@@ -85,7 +85,9 @@
     max-inline-size: var(--_max-inline);
     block-size: auto;
     border-radius: var(--frontier-radius-md);
-    box-shadow: var(--frontier-shadow-lg);
+    /* The large shadow, drawn around what the picture paints, not around its box. A drop shadow
+       takes half the blur of a box shadow. */
+    filter: drop-shadow(0 2px 4px var(--frontier-color-shadow-strong));
     cursor: zoom-in;
     object-fit: contain;
     touch-action: none;

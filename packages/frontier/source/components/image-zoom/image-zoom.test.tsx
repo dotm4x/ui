@@ -1,10 +1,11 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { useState } from 'react'
+import { StrictMode, useState } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { Button } from '../button/button.js'
 
+import { measureFlight } from './helpers/flight.js'
 import { ImageZoom } from './index.js'
 
 const picture = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
@@ -202,6 +203,94 @@ describe('ImageZoom', () => {
     expect(screen.getByRole('button', { name: 'Zoom in' })).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Zoom out' })).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Close' })).toBeTruthy()
+  })
+
+  describe('flight', () => {
+    // The image rests at 400 by `height`, 200 from the left and 100 from the top of the screen.
+    function place(rects: (element: Element) => [number, number, number, number]): void {
+      vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (
+        this: Element,
+      ) {
+        return DOMRect.fromRect(
+          Object.fromEntries(
+            ['x', 'y', 'width', 'height'].map((key, index) => [key, rects(this)[index]]),
+          ),
+        )
+      })
+    }
+
+    function measure(style: string, natural?: [number, number]) {
+      const frame = document.createElement('div')
+      const thumbnail = document.createElement('img')
+      thumbnail.setAttribute('style', style)
+      vi.spyOn(thumbnail, 'naturalWidth', 'get').mockReturnValue(natural?.[0] ?? 0)
+      vi.spyOn(thumbnail, 'naturalHeight', 'get').mockReturnValue(natural?.[1] ?? 0)
+      document.body.append(frame, thumbnail)
+      place((element) => (element === frame ? [200, 100, 400, 200] : [0, 0, 120, 120]))
+      const flight = measureFlight(frame, thumbnail)
+      frame.remove()
+      thumbnail.remove()
+
+      return flight
+    }
+
+    it('starts from what a padded thumbnail paints with contain', () => {
+      const flight = measure('padding: 10px; object-fit: contain', [400, 200])
+
+      expect(flight?.transform).toBe('translate(-340px, -140px) scale(0.25)')
+      expect(flight?.clip).toBeNull()
+    })
+
+    it('crops the start to the box of a thumbnail with cover', () => {
+      const flight = measure('padding: 10px; object-fit: cover', [400, 200])
+
+      expect(flight?.transform).toBe('translate(-340px, -140px) scale(0.5)')
+      expect(flight?.clip).toBe('inset(0px 100px 0px 100px round 0px)')
+    })
+
+    it('places the painted area where object-position puts it', () => {
+      const flight = measure('object-fit: contain; object-position: 50% 0%', [400, 200])
+
+      expect(flight?.transform).toBe('translate(-340px, -170px) scale(0.3)')
+    })
+
+    it('flies from the thumbnail when effects run twice, as in strict mode', async () => {
+      const running = new Set<Element>()
+      const flights: Keyframe[][] = []
+      Object.defineProperty(HTMLElement.prototype, 'animate', {
+        configurable: true,
+        writable: true,
+        value(this: HTMLElement, keyframes: Keyframe[]) {
+          if (this.classList.contains('frontier-image-zoom__frame')) {
+            flights.push(keyframes)
+          }
+
+          running.add(this)
+
+          return { cancel: () => running.delete(this), finished: Promise.resolve() }
+        },
+      })
+      // A frame that is still animating is measured where the animation puts it: on the thumbnail.
+      place((element) =>
+        element.classList.contains('frontier-image-zoom__frame') && !running.has(element)
+          ? [200, 100, 400, 400]
+          : [0, 0, 100, 100],
+      )
+
+      render(
+        <StrictMode>
+          <ImageZoom>
+            <ImageZoom.Trigger>
+              <img alt="Blue mountains" src={picture} />
+            </ImageZoom.Trigger>
+            <ImageZoom.Content />
+          </ImageZoom>
+        </StrictMode>,
+      )
+      await openImage()
+
+      expect(flights.at(-1)?.[0]?.transform).toBe('translate(-350px, -250px) scale(0.25)')
+    })
   })
 
   describe('closing', () => {
