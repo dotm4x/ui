@@ -70,6 +70,21 @@ The theme is named after its file. The command reports the roles that are missin
 - **Styles** — Design tokens and component styles through `@rayscale/frontier/styles.css`.
 - **Typeface** — Outfit, with Geist Mono for code, loaded by the stylesheet through `@fontsource-variable/outfit` and `@fontsource-variable/geist-mono`. The system font is the fallback.
 
+## Testing with Vitest
+
+The components import their own stylesheets. When Vitest loads the package with Node, as it does in the `node` environment, the test fails with `Unknown file extension ".css"`. Have Vite process the package instead:
+
+```ts
+// vitest.config.ts
+import { defineConfig } from 'vitest/config'
+
+export default defineConfig({
+  test: {
+    server: { deps: { inline: ['@rayscale/frontier'] } },
+  },
+})
+```
+
 ## Exports
 
 | Path                                   | Contents                                                |
