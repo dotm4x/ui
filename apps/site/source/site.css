@@ -1,9 +1,11 @@
-body {
-  background: var(--frontier-color-background);
-  color: var(--frontier-color-text);
-  line-height: var(--frontier-line-height-normal);
-}
+@layer frontier {
+  body {
+    background: var(--frontier-color-background);
+    color: var(--frontier-color-text);
+    line-height: var(--frontier-line-height-normal);
+  }
 
-a {
-  color: inherit;
+  a {
+    color: inherit;
+  }
 }

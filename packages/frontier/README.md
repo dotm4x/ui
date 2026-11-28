@@ -27,6 +27,19 @@ React and React DOM 18 or 19 are required as peer dependencies.
 
 The default mode is light. Set `data-mode="dark"` on the root element to switch every color role to its dark value.
 
+## Cascade layer
+
+The component styles, and the base rules of `styles.css`, sit in the `frontier` [cascade layer](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer). Styles of yours that are in no layer win over them, whatever their specificity. That includes a CSS reset, so put a reset in a layer that comes before `frontier`.
+
+Layers rank in the order a page first names them, so name yours before any of Frontier's styles load. With Tailwind CSS 4, start your global stylesheet with this line, and import that stylesheet first. Utilities then win over Frontier, and Frontier wins over the Tailwind reset.
+
+```css
+@layer theme, base, frontier, components, utilities;
+@import 'tailwindcss';
+```
+
+The tokens are not in a layer.
+
 ## Themes
 
 Frontier is the default theme. A theme is a stylesheet in your own project that sets the tokens of the system. Import it after the main stylesheet, and set `data-theme` and `data-mode` on the element where it applies, which can be the root element or any region.

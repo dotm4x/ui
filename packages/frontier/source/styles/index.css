@@ -11,28 +11,30 @@
 @import './tokens/spacing.css';
 @import './tokens/typeface.css';
 
-:root {
-  font-family: var(--frontier-font-family);
-}
+@layer frontier {
+  :root {
+    font-family: var(--frontier-font-family);
+  }
 
-body {
-  margin: 0;
-  font-family: inherit;
-}
+  body {
+    margin: 0;
+    font-family: inherit;
+  }
 
-:where([class^='frontier-'], [class*=' frontier-']):not(.frontier-scroll-area__scrollbar) {
-  scrollbar-width: none;
-}
+  :where([class^='frontier-'], [class*=' frontier-']):not(.frontier-scroll-area__scrollbar) {
+    scrollbar-width: none;
+  }
 
-:where([class^='frontier-'], [class*=' frontier-']):not(
-    .frontier-scroll-area__scrollbar
-  )::-webkit-scrollbar {
-  display: none;
-}
+  :where([class^='frontier-'], [class*=' frontier-']):not(
+      .frontier-scroll-area__scrollbar
+    )::-webkit-scrollbar {
+    display: none;
+  }
 
-button,
-input,
-textarea,
-select {
-  font: inherit;
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
 }

@@ -1,9 +1,11 @@
-.frontier-form {
-  display: flex;
-  flex-direction: column;
-  gap: var(--frontier-spacing-3);
-}
+@layer frontier {
+  .frontier-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--frontier-spacing-3);
+  }
 
-.frontier-form > .frontier-button {
-  align-self: flex-start;
+  .frontier-form > .frontier-button {
+    align-self: flex-start;
+  }
 }
