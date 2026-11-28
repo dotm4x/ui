@@ -1,3 +1,5 @@
-.frontier-magnifier {
-  cursor: crosshair;
+@layer frontier {
+  .frontier-magnifier {
+    cursor: crosshair;
+  }
 }

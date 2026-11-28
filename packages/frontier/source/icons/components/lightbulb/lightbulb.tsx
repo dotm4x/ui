@@ -1,0 +1,13 @@
+import { createIcon } from '../../create-icon.js'
+import type { TIconNode } from '../../types.js'
+
+const iconNode: TIconNode = [
+  ['path', { d: 'M9 15c0-2-3-3-3-6a6 6 0 0 1 12 0c0 3-3 4-3 6z' }],
+  ['path', { d: 'M10 18h4' }],
+  ['path', { d: 'M11 21h2' }],
+]
+
+/**
+ * Marks an idea, a tip, or advice.
+ */
+export const Lightbulb = createIcon({ name: 'Lightbulb', iconNode })

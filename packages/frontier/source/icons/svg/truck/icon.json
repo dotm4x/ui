@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "truck",
+  "description": "Represents shipping or delivery.",
+  "keywords": ["truck", "shipping", "delivery", "transport"],
+  "categories": ["commerce", "status"],
+  "aliases": ["shipping", "delivery"],
+  "useCases": ["shipping method", "order in transit"]
+}

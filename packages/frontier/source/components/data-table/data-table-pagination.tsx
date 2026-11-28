@@ -14,6 +14,11 @@ const defaultPageSizes = [10, 20, 25, 30, 40, 50]
 export function DataTablePagination<TData extends RowData>({
   table,
   pageSizeOptions = defaultPageSizes,
+  showSelectionCount = true,
+  pageSizeLabel = 'Rows per page',
+  getPageLabel = (page, pageCount) => `Page ${String(page)} of ${String(pageCount)}`,
+  getSelectionLabel = (selected, total) =>
+    `${String(selected)} of ${String(total)} row(s) selected.`,
 }: TDataTablePaginationProps<TData>): ReactElement {
   const pageSizeLabelId = useId()
   const pageIndex = table.state.pagination.pageIndex
@@ -24,12 +29,14 @@ export function DataTablePagination<TData extends RowData>({
 
   return (
     <div className="frontier-data-table__pagination">
-      <span className="frontier-data-table__selection" aria-live="polite">
-        {selectedCount} of {rowCount} row(s) selected.
-      </span>
+      {showSelectionCount ? (
+        <span className="frontier-data-table__selection" aria-live="polite">
+          {getSelectionLabel(selectedCount, rowCount)}
+        </span>
+      ) : null}
       <div className="frontier-data-table__pagination-controls">
         <div className="frontier-data-table__page-size">
-          <span id={pageSizeLabelId}>Rows per page</span>
+          <span id={pageSizeLabelId}>{pageSizeLabel}</span>
           <Select
             onValueChange={(value) => {
               if (value) {
@@ -52,7 +59,7 @@ export function DataTablePagination<TData extends RowData>({
           </Select>
         </div>
         <span className="frontier-data-table__page-info">
-          Page {pageIndex + 1} of {Math.max(pageCount, 1)}
+          {getPageLabel(pageIndex + 1, Math.max(pageCount, 1))}
         </span>
         <Pagination
           onPageChange={(page) => {

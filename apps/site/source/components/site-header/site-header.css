@@ -1,16 +1,18 @@
-/* The header never paints a surface of its own: the page shows through it. */
-.frontier-header.site-header:not(.frontier-header--expanded) {
-  --_header-surface: transparent;
+@layer frontier {
+  /* The header never paints a surface of its own: the page shows through it. */
+  .frontier-header.site-header:not(.frontier-header--expanded) {
+    --_header-surface: transparent;
 
-  box-shadow: none;
-}
+    box-shadow: none;
+  }
 
-.site-header__brand {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--frontier-spacing-2);
-  color: var(--frontier-color-text);
-  font-size: var(--frontier-font-size-lg);
-  font-weight: var(--frontier-font-weight-semibold);
-  text-decoration: none;
+  .site-header__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--frontier-spacing-2);
+    color: var(--frontier-color-text);
+    font-size: var(--frontier-font-size-lg);
+    font-weight: var(--frontier-font-weight-semibold);
+    text-decoration: none;
+  }
 }

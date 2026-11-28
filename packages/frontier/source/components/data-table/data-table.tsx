@@ -54,7 +54,12 @@ export function DataTable<TData extends RowData>({
   enableRowSelection = false,
   filterColumn,
   filterPlaceholder = 'Filter…',
+  getPageLabel,
+  getSelectionLabel,
+  noResultsDescription = 'No rows match the current filters.',
+  noResultsLabel = 'No results',
   pageSize = 10,
+  pageSizeLabel,
   pageSizeOptions = defaultPageSizes,
   toolbar,
 }: TDataTableProps<TData>): ReactElement {
@@ -170,8 +175,8 @@ export function DataTable<TData extends RowData>({
               <Table.Cell colSpan={allColumns.length}>
                 {emptyState ?? (
                   <Empty size="compact">
-                    <Empty.Title>No results</Empty.Title>
-                    <Empty.Description>No rows match the current filters.</Empty.Description>
+                    <Empty.Title>{noResultsLabel}</Empty.Title>
+                    <Empty.Description>{noResultsDescription}</Empty.Description>
                   </Empty>
                 )}
               </Table.Cell>
@@ -180,7 +185,14 @@ export function DataTable<TData extends RowData>({
         </Table.Body>
       </Table>
       {enablePagination ? (
-        <DataTablePagination pageSizeOptions={pageSizeOptions} table={table} />
+        <DataTablePagination
+          getPageLabel={getPageLabel}
+          getSelectionLabel={getSelectionLabel}
+          pageSizeLabel={pageSizeLabel}
+          pageSizeOptions={pageSizeOptions}
+          showSelectionCount={enableRowSelection}
+          table={table}
+        />
       ) : null}
     </div>
   )

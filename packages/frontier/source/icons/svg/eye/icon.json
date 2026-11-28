@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "eye",
+  "description": "Shows hidden content.",
+  "keywords": ["eye", "show", "view", "visible"],
+  "categories": ["security", "ui"],
+  "aliases": ["show", "view"],
+  "useCases": ["reveal a password", "preview"]
+}

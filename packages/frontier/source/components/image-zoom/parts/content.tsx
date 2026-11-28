@@ -73,6 +73,14 @@ function FlightAnchor({
   }, [getTrigger])
   const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
 
+  const cancelFlight = useCallback(() => {
+    for (const animation of animationsRef.current) {
+      animation.cancel()
+    }
+
+    animationsRef.current = []
+  }, [])
+
   const fly = useCallback(
     (direction: 'in' | 'out') => {
       const frame = frameRef.current
@@ -82,6 +90,8 @@ function FlightAnchor({
         return
       }
 
+      // An animation that is still running would move what is measured.
+      cancelFlight()
       const flight = measureFlight(frame, trigger)
       const { duration, easing } = readMotion(
         frame,
@@ -101,6 +111,14 @@ function FlightAnchor({
         : { borderRadius: rest, opacity: 0, transform: 'scale(0.94)' }
       const end = { borderRadius: rest, opacity: 1, transform: 'none' }
       const [from, to] = direction === 'in' ? [start, end] : [end, start]
+      // A cropped picture uncovers its sides on the way. It ends past its edges, to keep its shadow.
+      const shapes: Keyframe[] = [
+        { borderRadius: start.borderRadius, ...(flight?.clip ? { clipPath: flight.clip } : {}) },
+        {
+          borderRadius: end.borderRadius,
+          ...(flight?.clip ? { clipPath: `inset(-4rem round ${rest})` } : {}),
+        },
+      ]
 
       animationsRef.current = [
         frame.animate(
@@ -110,13 +128,10 @@ function FlightAnchor({
           ],
           options,
         ),
-        image.animate(
-          [{ borderRadius: from.borderRadius }, { borderRadius: to.borderRadius }],
-          options,
-        ),
+        image.animate(direction === 'in' ? shapes : shapes.reverse(), options),
       ]
     },
-    [frameRef, imageRef, reduceMotion],
+    [cancelFlight, frameRef, imageRef, reduceMotion],
   )
 
   useLayoutEffect(() => {
@@ -124,9 +139,10 @@ function FlightAnchor({
     fly('in')
 
     return () => {
+      cancelFlight()
       setMounted(false)
     }
-  }, [fly, setMounted])
+  }, [cancelFlight, fly, setMounted])
 
   const wasOpen = useRef(true)
   useLayoutEffect(() => {
@@ -134,13 +150,11 @@ function FlightAnchor({
       fly('out')
     } else if (!wasOpen.current && open) {
       // It opened again before it had gone, so it stops flying back.
-      for (const animation of animationsRef.current) {
-        animation.cancel()
-      }
+      cancelFlight()
     }
 
     wasOpen.current = open
-  }, [fly, open])
+  }, [cancelFlight, fly, open])
 
   return null
 }

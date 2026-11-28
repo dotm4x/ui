@@ -52,19 +52,24 @@ Use `DataTableColumnHeader` as a header to make a column sortable.
 
 Renders the toolbar, the table, and the pagination.
 
-| Prop                     | Type                   | Default | Description                                                       |
-| ------------------------ | ---------------------- | ------- | ----------------------------------------------------------------- |
-| `columns`                | `ColumnDef[]`          | —       | Column definitions from TanStack Table.                           |
-| `data`                   | `TData[]`              | —       | The rows.                                                         |
-| `filterColumn`           | `string`               | —       | Column that the filter input searches. Omit it to hide the input. |
-| `filterPlaceholder`      | `string`               | —       | Placeholder and accessible name of the filter input.              |
-| `enableRowSelection`     | `boolean`              | `false` | Adds a checkbox column and enables row selection.                 |
-| `enableColumnVisibility` | `boolean`              | `true`  | Shows the menu that hides and shows columns.                      |
-| `enablePagination`       | `boolean`              | `true`  | Shows the pagination controls.                                    |
-| `pageSize`               | `number`               | `10`    | Initial number of rows per page.                                  |
-| `pageSizeOptions`        | `number[]`             | —       | Page sizes offered by the pagination control.                     |
-| `emptyState`             | `ReactNode`            | —       | Replaces the default empty state.                                 |
-| `toolbar`                | `(table) => ReactNode` | —       | Replaces the default toolbar.                                     |
+| Prop                     | Type                          | Default                                | Description                                                       |
+| ------------------------ | ----------------------------- | -------------------------------------- | ----------------------------------------------------------------- |
+| `columns`                | `ColumnDef[]`                 | —                                      | Column definitions from TanStack Table.                           |
+| `data`                   | `TData[]`                     | —                                      | The rows.                                                         |
+| `filterColumn`           | `string`                      | —                                      | Column that the filter input searches. Omit it to hide the input. |
+| `filterPlaceholder`      | `string`                      | —                                      | Placeholder and accessible name of the filter input.              |
+| `enableRowSelection`     | `boolean`                     | `false`                                | Adds a checkbox column and enables row selection.                 |
+| `enableColumnVisibility` | `boolean`                     | `true`                                 | Shows the menu that hides and shows columns.                      |
+| `enablePagination`       | `boolean`                     | `true`                                 | Shows the pagination controls.                                    |
+| `pageSize`               | `number`                      | `10`                                   | Initial number of rows per page.                                  |
+| `pageSizeOptions`        | `number[]`                    | —                                      | Page sizes offered by the pagination control.                     |
+| `emptyState`             | `ReactNode`                   | —                                      | Replaces the default empty state.                                 |
+| `noResultsLabel`         | `string`                      | `'No results'`                         | Title of the default empty state.                                 |
+| `noResultsDescription`   | `string`                      | `'No rows match the current filters.'` | Text under that title.                                            |
+| `pageSizeLabel`          | `string`                      | `'Rows per page'`                      | Label of the page size control.                                   |
+| `getPageLabel`           | `(page, pageCount) => string` | —                                      | Text for the current page, as "Page 1 of 5".                      |
+| `getSelectionLabel`      | `(selected, total) => string` | —                                      | Text for the selected rows, shown with selection enabled.         |
+| `toolbar`                | `(table) => ReactNode`        | —                                      | Replaces the default toolbar.                                     |
 
 ### DataTableColumnHeader
 
@@ -89,10 +94,14 @@ A menu that hides and shows columns. Use it in a custom toolbar.
 
 The page controls. Use it in a custom layout.
 
-| Prop              | Type         | Default                | Description                         |
-| ----------------- | ------------ | ---------------------- | ----------------------------------- |
-| `table`           | `ReactTable` | —                      | The table that `DataTable` creates. |
-| `pageSizeOptions` | `number[]`   | 10, 20, 25, 30, 40, 50 | Page sizes that people can choose.  |
+| Prop                 | Type                          | Default                | Description                         |
+| -------------------- | ----------------------------- | ---------------------- | ----------------------------------- |
+| `table`              | `ReactTable`                  | —                      | The table that `DataTable` creates. |
+| `pageSizeOptions`    | `number[]`                    | 10, 20, 25, 30, 40, 50 | Page sizes that people can choose.  |
+| `showSelectionCount` | `boolean`                     | `true`                 | Shows how many rows are selected.   |
+| `pageSizeLabel`      | `string`                      | `'Rows per page'`      | Label of the page size control.     |
+| `getPageLabel`       | `(page, pageCount) => string` | —                      | Text for the current page.          |
+| `getSelectionLabel`  | `(selected, total) => string` | —                      | Text for the selected rows.         |
 
 ## Accessibility
 

@@ -65,6 +65,28 @@ export const iconMetadata: TIconMetadata[] = [
       "arrows",
       "ui"
     ],
+    "component": "ArrowLeft",
+    "contributors": [],
+    "description": "Points back to the previous destination.",
+    "keywords": [
+      "arrow",
+      "left",
+      "back",
+      "previous"
+    ],
+    "name": "arrow-left",
+    "tags": [],
+    "useCases": [
+      "go back",
+      "previous"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows",
+      "ui"
+    ],
     "component": "ArrowRight",
     "contributors": [],
     "description": "Points forward or to the next destination.",
@@ -462,6 +484,30 @@ export const iconMetadata: TIconMetadata[] = [
     ]
   },
   {
+    "aliases": [
+      "orders"
+    ],
+    "categories": [
+      "commerce",
+      "ui"
+    ],
+    "component": "ClipboardList",
+    "contributors": [],
+    "description": "Represents a list of orders, tasks, or records.",
+    "keywords": [
+      "clipboard",
+      "list",
+      "orders",
+      "tasks"
+    ],
+    "name": "clipboard-list",
+    "tags": [],
+    "useCases": [
+      "orders tab",
+      "task list"
+    ]
+  },
+  {
     "aliases": [],
     "categories": [
       "time"
@@ -576,6 +622,55 @@ export const iconMetadata: TIconMetadata[] = [
     "tags": [],
     "useCases": [
       "more actions"
+    ]
+  },
+  {
+    "aliases": [
+      "show",
+      "view"
+    ],
+    "categories": [
+      "security",
+      "ui"
+    ],
+    "component": "Eye",
+    "contributors": [],
+    "description": "Shows hidden content.",
+    "keywords": [
+      "eye",
+      "show",
+      "view",
+      "visible"
+    ],
+    "name": "eye",
+    "tags": [],
+    "useCases": [
+      "reveal a password",
+      "preview"
+    ]
+  },
+  {
+    "aliases": [
+      "hide"
+    ],
+    "categories": [
+      "security",
+      "ui"
+    ],
+    "component": "EyeOff",
+    "contributors": [],
+    "description": "Hides visible content.",
+    "keywords": [
+      "eye",
+      "hide",
+      "hidden",
+      "invisible"
+    ],
+    "name": "eye-off",
+    "tags": [],
+    "useCases": [
+      "conceal a password",
+      "hidden content"
     ]
   },
   {
@@ -865,6 +960,31 @@ export const iconMetadata: TIconMetadata[] = [
     ]
   },
   {
+    "aliases": [
+      "idea",
+      "tip"
+    ],
+    "categories": [
+      "content",
+      "ui"
+    ],
+    "component": "Lightbulb",
+    "contributors": [],
+    "description": "Marks an idea, a tip, or advice.",
+    "keywords": [
+      "lightbulb",
+      "idea",
+      "tip",
+      "hint"
+    ],
+    "name": "lightbulb",
+    "tags": [],
+    "useCases": [
+      "tip callout",
+      "suggestion"
+    ]
+  },
+  {
     "aliases": [],
     "categories": [
       "status"
@@ -884,6 +1004,30 @@ export const iconMetadata: TIconMetadata[] = [
     ]
   },
   {
+    "aliases": [
+      "sign-out"
+    ],
+    "categories": [
+      "account",
+      "ui"
+    ],
+    "component": "LogOut",
+    "contributors": [],
+    "description": "Ends the current session.",
+    "keywords": [
+      "log out",
+      "sign out",
+      "exit",
+      "leave"
+    ],
+    "name": "log-out",
+    "tags": [],
+    "useCases": [
+      "sign out",
+      "leave an account"
+    ]
+  },
+  {
     "aliases": [],
     "categories": [
       "communication"
@@ -900,6 +1044,54 @@ export const iconMetadata: TIconMetadata[] = [
     "tags": [],
     "useCases": [
       "email"
+    ]
+  },
+  {
+    "aliases": [
+      "location"
+    ],
+    "categories": [
+      "commerce",
+      "navigation"
+    ],
+    "component": "MapPin",
+    "contributors": [],
+    "description": "Marks a place or an address.",
+    "keywords": [
+      "map",
+      "pin",
+      "location",
+      "address"
+    ],
+    "name": "map-pin",
+    "tags": [],
+    "useCases": [
+      "delivery address",
+      "pickup point"
+    ]
+  },
+  {
+    "aliases": [
+      "chat"
+    ],
+    "categories": [
+      "communication",
+      "ui"
+    ],
+    "component": "MessageCircle",
+    "contributors": [],
+    "description": "Represents a chat message or a conversation.",
+    "keywords": [
+      "message",
+      "chat",
+      "comment",
+      "conversation"
+    ],
+    "name": "message-circle",
+    "tags": [],
+    "useCases": [
+      "contact by chat",
+      "comments"
     ]
   },
   {
@@ -940,6 +1132,30 @@ export const iconMetadata: TIconMetadata[] = [
     "tags": [],
     "useCases": [
       "dark theme"
+    ]
+  },
+  {
+    "aliases": [
+      "delivered"
+    ],
+    "categories": [
+      "commerce",
+      "status"
+    ],
+    "component": "PackageCheck",
+    "contributors": [],
+    "description": "Represents a parcel that was delivered or verified.",
+    "keywords": [
+      "package",
+      "parcel",
+      "delivered",
+      "check"
+    ],
+    "name": "package-check",
+    "tags": [],
+    "useCases": [
+      "delivered order",
+      "received parcel"
     ]
   },
   {
@@ -1167,6 +1383,31 @@ export const iconMetadata: TIconMetadata[] = [
     ]
   },
   {
+    "aliases": [
+      "cart"
+    ],
+    "categories": [
+      "commerce",
+      "ui"
+    ],
+    "component": "ShoppingCart",
+    "contributors": [],
+    "description": "Represents a shopping cart.",
+    "keywords": [
+      "shopping",
+      "cart",
+      "basket",
+      "checkout"
+    ],
+    "name": "shopping-cart",
+    "tags": [],
+    "useCases": [
+      "open the cart",
+      "checkout",
+      "add to cart"
+    ]
+  },
+  {
     "aliases": [],
     "categories": [
       "ui"
@@ -1228,6 +1469,30 @@ export const iconMetadata: TIconMetadata[] = [
     ]
   },
   {
+    "aliases": [
+      "shop"
+    ],
+    "categories": [
+      "commerce",
+      "navigation"
+    ],
+    "component": "Store",
+    "contributors": [],
+    "description": "Represents a shop or a storefront.",
+    "keywords": [
+      "store",
+      "shop",
+      "storefront",
+      "retail"
+    ],
+    "name": "store",
+    "tags": [],
+    "useCases": [
+      "store tab",
+      "pickup in store"
+    ]
+  },
+  {
     "aliases": [],
     "categories": [
       "theme"
@@ -1263,6 +1528,31 @@ export const iconMetadata: TIconMetadata[] = [
     "tags": [],
     "useCases": [
       "warning message"
+    ]
+  },
+  {
+    "aliases": [
+      "shipping",
+      "delivery"
+    ],
+    "categories": [
+      "commerce",
+      "status"
+    ],
+    "component": "Truck",
+    "contributors": [],
+    "description": "Represents shipping or delivery.",
+    "keywords": [
+      "truck",
+      "shipping",
+      "delivery",
+      "transport"
+    ],
+    "name": "truck",
+    "tags": [],
+    "useCases": [
+      "shipping method",
+      "order in transit"
     ]
   },
   {
