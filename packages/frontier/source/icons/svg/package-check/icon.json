@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "package-check",
+  "description": "Represents a parcel that was delivered or verified.",
+  "keywords": ["package", "parcel", "delivered", "check"],
+  "categories": ["commerce", "status"],
+  "aliases": ["delivered"],
+  "useCases": ["delivered order", "received parcel"]
+}

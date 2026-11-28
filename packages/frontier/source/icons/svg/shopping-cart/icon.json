@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "shopping-cart",
+  "description": "Represents a shopping cart.",
+  "keywords": ["shopping", "cart", "basket", "checkout"],
+  "categories": ["commerce", "ui"],
+  "aliases": ["cart"],
+  "useCases": ["open the cart", "checkout", "add to cart"]
+}

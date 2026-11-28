@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "arrow-left",
+  "description": "Points back to the previous destination.",
+  "keywords": ["arrow", "left", "back", "previous"],
+  "categories": ["arrows", "ui"],
+  "aliases": [],
+  "useCases": ["go back", "previous"]
+}

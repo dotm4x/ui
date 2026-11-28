@@ -1,0 +1,14 @@
+import { createIcon } from '../../create-icon.js'
+import type { TIconNode } from '../../types.js'
+
+const iconNode: TIconNode = [
+  ['path', { d: 'M10 6.3a9 9 0 0 1 2-.3c4 0 7 2 9 6a12 12 0 0 1-2 3' }],
+  ['path', { d: 'M15 17.5a9 9 0 0 1-3 .5c-4 0-7-2-9-6a12 12 0 0 1 3.5-4.5' }],
+  ['path', { d: 'M9.9 9.9a3 3 0 0 0 4.2 4.2' }],
+  ['path', { d: 'm4 4 16 16' }],
+]
+
+/**
+ * Hides visible content.
+ */
+export const EyeOff = createIcon({ name: 'EyeOff', iconNode })

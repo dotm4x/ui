@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "lightbulb",
+  "description": "Marks an idea, a tip, or advice.",
+  "keywords": ["lightbulb", "idea", "tip", "hint"],
+  "categories": ["content", "ui"],
+  "aliases": ["idea", "tip"],
+  "useCases": ["tip callout", "suggestion"]
+}

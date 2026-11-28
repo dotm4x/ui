@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "log-out",
+  "description": "Ends the current session.",
+  "keywords": ["log out", "sign out", "exit", "leave"],
+  "categories": ["account", "ui"],
+  "aliases": ["sign-out"],
+  "useCases": ["sign out", "leave an account"]
+}

@@ -1,0 +1,13 @@
+import { createIcon } from '../../create-icon.js'
+import type { TIconNode } from '../../types.js'
+
+const iconNode: TIconNode = [
+  ['path', { d: 'M5 4h14l2 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z' }],
+  ['path', { d: 'M5 12v8h14v-8' }],
+  ['path', { d: 'M10 20v-4h4v4' }],
+]
+
+/**
+ * Represents a shop or a storefront.
+ */
+export const Store = createIcon({ name: 'Store', iconNode })

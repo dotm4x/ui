@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "map-pin",
+  "description": "Marks a place or an address.",
+  "keywords": ["map", "pin", "location", "address"],
+  "categories": ["commerce", "navigation"],
+  "aliases": ["location"],
+  "useCases": ["delivery address", "pickup point"]
+}

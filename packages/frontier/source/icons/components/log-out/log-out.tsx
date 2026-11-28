@@ -1,0 +1,13 @@
+import { createIcon } from '../../create-icon.js'
+import type { TIconNode } from '../../types.js'
+
+const iconNode: TIconNode = [
+  ['path', { d: 'M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4' }],
+  ['path', { d: 'M9 12h11' }],
+  ['path', { d: 'm16 8 4 4-4 4' }],
+]
+
+/**
+ * Ends the current session.
+ */
+export const LogOut = createIcon({ name: 'LogOut', iconNode })

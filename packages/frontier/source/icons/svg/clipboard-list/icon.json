@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "clipboard-list",
+  "description": "Represents a list of orders, tasks, or records.",
+  "keywords": ["clipboard", "list", "orders", "tasks"],
+  "categories": ["commerce", "ui"],
+  "aliases": ["orders"],
+  "useCases": ["orders tab", "task list"]
+}

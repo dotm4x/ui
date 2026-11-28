@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "eye-off",
+  "description": "Hides visible content.",
+  "keywords": ["eye", "hide", "hidden", "invisible"],
+  "categories": ["security", "ui"],
+  "aliases": ["hide"],
+  "useCases": ["conceal a password", "hidden content"]
+}

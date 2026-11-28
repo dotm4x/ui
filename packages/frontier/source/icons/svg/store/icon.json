@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "store",
+  "description": "Represents a shop or a storefront.",
+  "keywords": ["store", "shop", "storefront", "retail"],
+  "categories": ["commerce", "navigation"],
+  "aliases": ["shop"],
+  "useCases": ["store tab", "pickup in store"]
+}
