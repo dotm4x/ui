@@ -24,9 +24,20 @@ export interface TDataTablePaginationProps<TData extends RowData> {
   table: ReactTable<TDataTableFeatures, TData>
   /** Available page sizes. Defaults to 10, 20, 25, 30, 40, and 50. */
   pageSizeOptions?: number[] | undefined
+  /** Shows how many rows are selected. Defaults to `true`. */
+  showSelectionCount?: boolean | undefined
+  /** Label of the page size control. Defaults to `Rows per page`. */
+  pageSizeLabel?: string | undefined
+  /** Text for the current page, counted from 1. Defaults to `Page 1 of 5`. */
+  getPageLabel?: ((page: number, pageCount: number) => string) | undefined
+  /** Text for the selected rows. Defaults to `0 of 12 row(s) selected.` */
+  getSelectionLabel?: ((selected: number, total: number) => string) | undefined
 }
 
-export interface TDataTableProps<TData extends RowData> {
+export interface TDataTableProps<TData extends RowData> extends Pick<
+  TDataTablePaginationProps<TData>,
+  'getPageLabel' | 'getSelectionLabel' | 'pageSizeLabel'
+> {
   /** Column definitions from TanStack Table. */
   columns: ColumnDef<TDataTableFeatures, TData>[]
   /** Rows rendered by the table. */
@@ -47,6 +58,10 @@ export interface TDataTableProps<TData extends RowData> {
   pageSizeOptions?: number[] | undefined
   /** Replaces the default empty state. */
   emptyState?: ReactNode | undefined
+  /** Title of the default empty state. Defaults to `No results`. */
+  noResultsLabel?: string | undefined
+  /** Text under that title. Defaults to `No rows match the current filters.` */
+  noResultsDescription?: string | undefined
   /** Replaces the default toolbar. */
   toolbar?: ((table: ReactTable<TDataTableFeatures, TData>) => ReactNode) | undefined
 }

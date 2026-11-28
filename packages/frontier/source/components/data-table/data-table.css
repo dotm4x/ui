@@ -74,6 +74,8 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--frontier-spacing-4);
+    /* The controls stay at the end when there is no selection count before them. */
+    margin-inline-start: auto;
   }
 
   .frontier-data-table__page-size {
@@ -83,8 +85,9 @@
     white-space: nowrap;
   }
 
+  /* The list is as wide as its trigger, and two digits must fit next to the check mark. */
   .frontier-data-table__page-size .frontier-select__trigger {
-    min-width: 4.5rem;
+    min-width: 5.5rem;
   }
 
   .frontier-data-table__pagination .frontier-pagination {
@@ -100,6 +103,7 @@
     .frontier-data-table__pagination-controls {
       align-items: flex-start;
       flex-direction: column;
+      margin-inline-start: 0;
     }
   }
 }

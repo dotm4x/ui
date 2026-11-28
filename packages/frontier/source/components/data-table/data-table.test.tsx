@@ -112,6 +112,43 @@ describe('DataTable', () => {
     expect(screen.getByText('No results')).toBeInTheDocument()
   })
 
+  it('counts the selected rows only when selection is enabled', () => {
+    render(<DataTable columns={columns} data={payments} />)
+
+    expect(screen.queryByText(/row\(s\) selected/)).not.toBeInTheDocument()
+  })
+
+  it('takes its own page and selection labels', () => {
+    render(
+      <DataTable
+        columns={columns}
+        data={payments}
+        enableRowSelection
+        getPageLabel={(page, pageCount) => `Página ${String(page)} de ${String(pageCount)}`}
+        getSelectionLabel={(selected, total) => `${String(selected)} de ${String(total)} filas`}
+        pageSizeLabel="Filas por página"
+      />,
+    )
+
+    expect(screen.getByText('Página 1 de 2')).toBeInTheDocument()
+    expect(screen.getByText('0 de 12 filas')).toBeInTheDocument()
+    expect(screen.getByRole('combobox', { name: 'Filas por página' })).toBeInTheDocument()
+  })
+
+  it('takes its own empty state labels', () => {
+    render(
+      <DataTable
+        columns={columns}
+        data={[]}
+        noResultsDescription="Ninguna fila coincide."
+        noResultsLabel="Sin resultados"
+      />,
+    )
+
+    expect(screen.getByText('Sin resultados')).toBeInTheDocument()
+    expect(screen.getByText('Ninguna fila coincide.')).toBeInTheDocument()
+  })
+
   it('hides pagination when requested', () => {
     render(<DataTable columns={columns} data={payments} enablePagination={false} pageSize={5} />)
 
