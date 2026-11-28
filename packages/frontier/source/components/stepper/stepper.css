@@ -23,6 +23,14 @@
     list-style: none;
   }
 
+  /* Titles wrap, and a step is never narrower than its longest word. When the steps still do not
+     fit, the list scrolls instead of drawing one over another. The padding keeps the focus ring. */
+  .frontier-stepper[data-orientation='horizontal'] .frontier-stepper__list {
+    margin: calc(-1 * var(--frontier-spacing-1));
+    padding: var(--frontier-spacing-1);
+    overflow-x: auto;
+  }
+
   .frontier-stepper[data-orientation='vertical'] .frontier-stepper__list {
     flex: 0 0 auto;
     flex-direction: column;
@@ -33,11 +41,10 @@
     display: flex;
     flex: 1 1 0;
     align-items: center;
-    min-width: 0;
   }
 
   .frontier-stepper__item:last-child {
-    flex: 0 0 auto;
+    flex: 0 1 auto;
   }
 
   .frontier-stepper[data-orientation='vertical'] .frontier-stepper__item {
@@ -153,7 +160,6 @@
     font-size: var(--frontier-font-size-sm);
     font-weight: var(--frontier-font-weight-medium);
     line-height: var(--frontier-line-height-normal);
-    white-space: nowrap;
   }
 
   .frontier-stepper__item[data-status='upcoming'] .frontier-stepper__title {
