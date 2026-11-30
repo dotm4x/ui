@@ -14,17 +14,18 @@ import { writeText } from './helpers/editor.js'
 import { MentionNode } from './helpers/mention-node.js'
 import { MentionSync } from './parts/sync.js'
 import { MentionTypeahead } from './parts/typeahead.js'
-import type { TMentionsProps } from './types.js'
+import type { TMentionsInputProps } from './types.js'
 
+import '../../internal/styles/chip.css'
 import '../../internal/styles/floating-surface.css'
 import '../../internal/styles/option-list.css'
 import '../../internal/styles/visually-hidden.css'
-import './mentions.css'
+import './mentions-input.css'
 
 export type {
   TMentionDetails,
   TMentionItem,
-  TMentionsProps,
+  TMentionsInputProps,
   TMentionTrigger,
   TMentionValue,
 } from './types.js'
@@ -50,7 +51,7 @@ function MentionLabel({ children, id }: { children: ReactNode; id: string }): Re
  * character is, and undo brings it back. The value is plain text, with the chips written as their
  * text. It forwards its ref to the editable element. It is built on Lexical.
  */
-export const Mentions = forwardRef<HTMLDivElement, TMentionsProps>(function Mentions(
+export const MentionsInput = forwardRef<HTMLDivElement, TMentionsInputProps>(function MentionsInput(
   {
     'aria-label': ariaLabel,
     className,
@@ -94,8 +95,8 @@ export const Mentions = forwardRef<HTMLDivElement, TMentionsProps>(function Ment
         },
         dependencies: [PlainTextExtension, HistoryExtension],
         editable,
-        name: '@rayscale/frontier/Mentions',
-        namespace: 'frontier-mentions',
+        name: '@rayscale/frontier/MentionsInput',
+        namespace: 'frontier-mentions-input',
         nodes: [MentionNode],
         onError: (cause: Error) => {
           throw cause
@@ -117,8 +118,8 @@ export const Mentions = forwardRef<HTMLDivElement, TMentionsProps>(function Ment
     >
       <LexicalExtensionComposer contentEditable={null} extension={initial.editor}>
         {label && <MentionLabel id={labelId}>{label}</MentionLabel>}
-        <Field.Box className="frontier-mentions__box">
-          <div className="frontier-mentions__area">
+        <Field.Box className="frontier-mentions-input__box">
+          <div className="frontier-mentions-input__area">
             <ContentEditable
               ref={ref}
               aria-describedby={describedBy || undefined}
@@ -131,13 +132,13 @@ export const Mentions = forwardRef<HTMLDivElement, TMentionsProps>(function Ment
               aria-readonly={readOnly || undefined}
               className={classNames(
                 'frontier-field__control',
-                'frontier-mentions__input',
-                singleLine && 'frontier-mentions__input--single',
+                'frontier-mentions-input__input',
+                singleLine && 'frontier-mentions-input__input--single',
                 className,
               )}
               id={fieldId}
               placeholder={
-                <div aria-hidden="true" className="frontier-mentions__placeholder">
+                <div aria-hidden="true" className="frontier-mentions-input__placeholder">
                   {placeholder}
                 </div>
               }
@@ -145,7 +146,7 @@ export const Mentions = forwardRef<HTMLDivElement, TMentionsProps>(function Ment
               onKeyDown={onKeyDown}
             />
           </div>
-          {footer && <div className="frontier-mentions__footer">{footer}</div>}
+          {footer && <div className="frontier-mentions-input__footer">{footer}</div>}
         </Field.Box>
         <MentionSync
           editable={editable}

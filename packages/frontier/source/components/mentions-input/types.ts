@@ -51,8 +51,8 @@ export interface TMentionDetails {
   mentions: readonly TMentionValue[]
 }
 
-/** Props for the {@link Mentions} component. */
-export interface TMentionsProps {
+/** Props for the {@link MentionsInput} component. */
+export interface TMentionsInputProps {
   /** The triggers, each with its own list. */
   triggers: readonly TMentionTrigger[]
   /** Name of the field for assistive technology, when it has no `label`. */

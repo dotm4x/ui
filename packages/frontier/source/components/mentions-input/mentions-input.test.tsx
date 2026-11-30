@@ -11,10 +11,10 @@ import { createRef, useState } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import {
-  Mentions,
+  MentionsInput,
   type TMentionDetails,
   type TMentionItem,
-  type TMentionsProps,
+  type TMentionsInputProps,
   type TMentionTrigger,
 } from './index.js'
 
@@ -34,8 +34,8 @@ const triggers: readonly TMentionTrigger[] = [
   { char: '/', items: commands, atStart: true, label: 'Commands' },
 ]
 
-function renderMentions(props: Partial<TMentionsProps> = {}) {
-  return render(<Mentions label="Message" triggers={triggers} {...props} />)
+function renderMentions(props: Partial<TMentionsInputProps> = {}) {
+  return render(<MentionsInput label="Message" triggers={triggers} {...props} />)
 }
 
 function getField(): HTMLElement {
@@ -104,7 +104,7 @@ function getText(): string {
 }
 
 function getChips(): HTMLElement[] {
-  return Array.from(getField().querySelectorAll<HTMLElement>('.frontier-mentions__chip'))
+  return Array.from(getField().querySelectorAll<HTMLElement>('.frontier-mentions-input__chip'))
 }
 
 async function expectClosed(): Promise<void> {
@@ -126,7 +126,7 @@ afterEach(() => {
   cleanup()
 })
 
-describe('Mentions', () => {
+describe('MentionsInput', () => {
   it('is a labelled multi-line text box with a placeholder', () => {
     renderMentions({ placeholder: 'Write a message' })
 
@@ -136,7 +136,7 @@ describe('Mentions', () => {
   })
 
   it('takes a name from aria-label when it has no label', () => {
-    render(<Mentions aria-label="Comment" triggers={triggers} />)
+    render(<MentionsInput aria-label="Comment" triggers={triggers} />)
 
     expect(screen.getByRole('textbox', { name: 'Comment' })).toBeTruthy()
   })
@@ -341,7 +341,12 @@ describe('Mentions', () => {
 
       return (
         <>
-          <Mentions label="Message" triggers={triggers} value={value} onValueChange={setValue} />
+          <MentionsInput
+            label="Message"
+            triggers={triggers}
+            value={value}
+            onValueChange={setValue}
+          />
           <button
             type="button"
             onClick={() => {
@@ -425,7 +430,7 @@ describe('Mentions', () => {
   it('sends its text with a form', async () => {
     const { container } = render(
       <form>
-        <Mentions defaultValue="hi @ana" label="Message" name="message" triggers={triggers} />
+        <MentionsInput defaultValue="hi @ana" label="Message" name="message" triggers={triggers} />
       </form>,
     )
     const form = container.querySelector('form')
@@ -450,7 +455,7 @@ describe('Mentions', () => {
   it('shows the controls of the footer, and forwards the ref and the class name', () => {
     const ref = createRef<HTMLDivElement>()
     render(
-      <Mentions
+      <MentionsInput
         ref={ref}
         className="extra"
         footer={<button type="button">Send</button>}

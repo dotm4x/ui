@@ -5,7 +5,7 @@ import { ArrowUp, Plus } from '../../icons/index.js'
 import { Avatar } from '../avatar/avatar.js'
 import { Button } from '../button/button.js'
 
-import { Mentions } from './mentions.js'
+import { MentionsInput } from './mentions-input.js'
 import type { TMentionItem, TMentionTrigger, TMentionValue } from './types.js'
 
 const people: readonly TMentionItem[] = [
@@ -59,7 +59,7 @@ function ChatExample() {
 
   return (
     <div style={{ display: 'grid', gap: '0.75rem' }}>
-      <Mentions
+      <MentionsInput
         description="Enter sends. Shift and Enter starts a new line."
         footer={
           <>
@@ -104,7 +104,7 @@ function RemoteExample() {
   )
 
   return (
-    <Mentions
+    <MentionsInput
       description="The list comes from a search of your own."
       label="Comment"
       placeholder="Type @"
@@ -115,8 +115,8 @@ function RemoteExample() {
 }
 
 const meta = {
-  title: 'Components/Mentions',
-  component: Mentions,
+  title: 'Components/MentionsInput',
+  component: MentionsInput,
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
@@ -152,7 +152,7 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<typeof Mentions>
+} satisfies Meta<typeof MentionsInput>
 
 export default meta
 

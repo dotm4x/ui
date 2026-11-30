@@ -1,12 +1,12 @@
 ---
-title: Mentions
+title: Mentions input
 description: A text field where typing @ or / opens a list, and the chosen item becomes a chip in the text.
 ---
 
 ## Usage
 
 ```tsx
-import { Mentions } from '@rayscale/frontier'
+import { MentionsInput } from '@rayscale/frontier'
 
 const people = [
   { id: 'ana', label: 'Ana García', insert: '@ana' },
@@ -14,11 +14,13 @@ const people = [
 ]
 
 export function Example() {
-  return <Mentions label="Comment" triggers={[{ char: '@', items: people, label: 'People' }]} />
+  return (
+    <MentionsInput label="Comment" triggers={[{ char: '@', items: people, label: 'People' }]} />
+  )
 }
 ```
 
-Mentions is a text field where people mention things, such as `@` for a person or `/` for a command. Typing a trigger opens a list at the cursor. They filter it by typing, move through it with the arrow keys or the pointer, and the item they choose becomes a chip in the text.
+MentionsInput is a text field where people mention things, such as `@` for a person or `/` for a command. Typing a trigger opens a list at the cursor. They filter it by typing, move through it with the arrow keys or the pointer, and the item they choose becomes a chip in the text.
 
 A chip behaves as one character. The cursor stays outside it, one press of Backspace or Delete takes it away whole, and undo brings it back. The spell checker does not underline it.
 
@@ -54,7 +56,7 @@ Set `filter` to `false` to show the items as you give them, and use `onQueryChan
 
 ## API reference
 
-### Mentions
+### MentionsInput
 
 It forwards its ref to the editable element.
 

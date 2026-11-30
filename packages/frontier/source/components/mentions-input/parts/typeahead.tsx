@@ -31,7 +31,7 @@ import { FloatingPopup } from '../../../internal/primitives/floating-popup/float
 import { filterItems, findMention, getNextIndex, type TMentionMatch } from '../helpers/match.js'
 import { createMentionNode, MentionNode } from '../helpers/mention-node.js'
 import { getMentionText } from '../helpers/parse.js'
-import type { TMentionItem, TMentionsProps, TMentionTrigger } from '../types.js'
+import type { TMentionItem, TMentionsInputProps, TMentionTrigger } from '../types.js'
 
 /** The trigger that people are typing after, and where it is in the editor. */
 interface TTracked {
@@ -87,7 +87,7 @@ export function MentionTypeahead({
   onQueryChange,
   onSelect,
   triggers,
-}: Pick<TMentionsProps, 'onQueryChange' | 'onSelect' | 'triggers'>): ReactElement {
+}: Pick<TMentionsInputProps, 'onQueryChange' | 'onSelect' | 'triggers'>): ReactElement {
   const [editor] = useLexicalComposerContext()
   const listId = useId()
   const [tracked, setTracked] = useState<TTracked | null>(null)
@@ -307,7 +307,7 @@ export function MentionTypeahead({
           positionerProps={{ anchor }}
           popupProps={{
             className: classNames(
-              'frontier-mentions__popup',
+              'frontier-mentions-input__popup',
               'frontier-floating-surface',
               'frontier-option-popup',
             ),
@@ -319,7 +319,7 @@ export function MentionTypeahead({
                 <AnimatedHighlight />
                 <ul
                   aria-label={shown.label ?? 'Suggestions'}
-                  className="frontier-mentions__list frontier-option-list"
+                  className="frontier-mentions-input__list frontier-option-list"
                   id={listId}
                   role="listbox"
                 >
@@ -328,7 +328,7 @@ export function MentionTypeahead({
                       key={item.id}
                       aria-disabled={item.disabled === true ? true : undefined}
                       aria-selected={item === active}
-                      className="frontier-mentions__item frontier-option"
+                      className="frontier-mentions-input__item frontier-option"
                       data-disabled={item.disabled === true ? '' : undefined}
                       data-highlighted={item === active && item.disabled !== true ? '' : undefined}
                       id={`${listId}-${String(index)}`}
@@ -347,14 +347,16 @@ export function MentionTypeahead({
                       }}
                     >
                       {item.icon && (
-                        <span aria-hidden="true" className="frontier-mentions__icon">
+                        <span aria-hidden="true" className="frontier-mentions-input__icon">
                           {item.icon}
                         </span>
                       )}
-                      <span className="frontier-mentions__text">
+                      <span className="frontier-mentions-input__text">
                         {item.label}
                         {item.description && (
-                          <span className="frontier-mentions__description">{item.description}</span>
+                          <span className="frontier-mentions-input__description">
+                            {item.description}
+                          </span>
                         )}
                       </span>
                     </li>

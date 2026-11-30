@@ -1,4 +1,4 @@
-import { Mentions } from '@rayscale/frontier'
+import { MentionsInput } from '@rayscale/frontier'
 import { useState } from 'react'
 
 const people = [
@@ -17,7 +17,7 @@ export default function OwnSearch() {
 
   return (
     <div style={{ width: '24rem', maxWidth: '100%', minHeight: '16rem' }}>
-      <Mentions
+      <MentionsInput
         label="Comment"
         placeholder="Type @"
         triggers={[{ char: '@', items: results, filter: false, label: 'People' }]}

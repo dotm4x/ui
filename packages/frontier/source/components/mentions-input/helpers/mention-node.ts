@@ -50,7 +50,7 @@ export class MentionNode extends DecoratorNode<null> {
 
   public override createDOM(): HTMLElement {
     const element = document.createElement('span')
-    element.className = 'frontier-mentions__chip'
+    element.className = 'frontier-mentions-input__chip frontier-chip'
     element.setAttribute('contenteditable', 'false')
     // A chip is a name, not prose: the browser does not underline it as a mistake.
     element.setAttribute('spellcheck', 'false')

@@ -1,4 +1,4 @@
-import { Mentions } from '@rayscale/frontier'
+import { MentionsInput } from '@rayscale/frontier'
 
 const people = [
   { id: 'ana', label: 'Ana García', insert: '@ana' },
@@ -14,7 +14,7 @@ const commands = [
 export default function Commands() {
   return (
     <div style={{ width: '24rem', maxWidth: '100%', minHeight: '16rem' }}>
-      <Mentions
+      <MentionsInput
         defaultValue="/summarize the notes of @ana"
         label="Message"
         triggers={[

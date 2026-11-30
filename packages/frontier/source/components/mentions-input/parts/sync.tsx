@@ -3,10 +3,10 @@ import { $getRoot, COMMAND_PRIORITY_HIGH, KEY_ENTER_COMMAND } from 'lexical'
 import { useEffect, useLayoutEffect, useRef } from 'react'
 
 import { readMentions, writeText } from '../helpers/editor.js'
-import type { TMentionsProps } from '../types.js'
+import type { TMentionsInputProps } from '../types.js'
 
 interface TMentionSyncProps extends Pick<
-  TMentionsProps,
+  TMentionsInputProps,
   'onSubmit' | 'onValueChange' | 'singleLine' | 'triggers' | 'value'
 > {
   readonly editable: boolean

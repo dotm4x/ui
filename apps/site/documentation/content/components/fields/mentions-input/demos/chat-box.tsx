@@ -1,4 +1,4 @@
-import { ArrowUp, Button, Mentions, Plus } from '@rayscale/frontier'
+import { ArrowUp, Button, MentionsInput, Plus } from '@rayscale/frontier'
 import { useState } from 'react'
 
 const people = [
@@ -19,7 +19,7 @@ export default function ChatBox() {
 
   return (
     <div style={{ display: 'grid', gap: '0.75rem', width: '26rem', maxWidth: '100%' }}>
-      <Mentions
+      <MentionsInput
         description="Enter sends. Shift and Enter starts a new line."
         footer={
           <>

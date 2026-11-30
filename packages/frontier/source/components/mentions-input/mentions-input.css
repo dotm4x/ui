@@ -1,17 +1,17 @@
 @layer frontier {
   /* The text and the controls under it share one box. */
-  .frontier-mentions__box {
+  .frontier-mentions-input__box {
     flex-direction: column;
     align-items: stretch;
     gap: 0;
   }
 
-  .frontier-mentions__area {
+  .frontier-mentions-input__area {
     position: relative;
     display: flex;
   }
 
-  .frontier-mentions__input {
+  .frontier-mentions-input__input {
     box-sizing: border-box;
     min-block-size: calc(var(--_rows) * 1lh + var(--frontier-spacing-4));
     line-height: var(--frontier-line-height-relaxed);
@@ -19,12 +19,12 @@
     white-space: pre-wrap;
   }
 
-  .frontier-mentions__input--single {
+  .frontier-mentions-input__input--single {
     overflow-x: auto;
     white-space: pre;
   }
 
-  .frontier-mentions__placeholder {
+  .frontier-mentions-input__placeholder {
     position: absolute;
     inset-block-start: var(--frontier-spacing-2);
     inset-inline: 0;
@@ -37,7 +37,7 @@
     pointer-events: none;
   }
 
-  .frontier-mentions__footer {
+  .frontier-mentions-input__footer {
     display: flex;
     align-items: center;
     gap: var(--frontier-spacing-2);
@@ -45,41 +45,27 @@
   }
 
   /* The editor writes each paragraph as a block. */
-  .frontier-mentions__input > p {
+  .frontier-mentions-input__input > p {
     margin: 0;
   }
 
-  /* A chip keeps the height of the line, so the text around it does not move. */
-  .frontier-mentions__chip {
-    display: inline-block;
-    padding-inline: var(--frontier-spacing-2);
-    border-radius: var(--frontier-radius-full);
-    background: var(--frontier-color-info-subtle);
-    box-shadow: inset 0 0 0 var(--frontier-border-width-subtle) var(--frontier-color-info-border);
-    color: var(--frontier-color-info);
-    font-weight: var(--frontier-font-weight-medium);
-    line-height: inherit;
-    white-space: nowrap;
-    cursor: default;
-  }
-
   /* The popup shares its look with Select: the same surface, list, and options. */
-  .frontier-mentions__popup {
+  .frontier-mentions-input__popup {
     min-inline-size: calc(var(--frontier-spacing-16) * 3);
     max-inline-size: min(24rem, var(--available-width));
     padding: var(--frontier-spacing-2);
   }
 
-  .frontier-mentions__list {
+  .frontier-mentions-input__list {
     gap: var(--frontier-spacing-1);
   }
 
-  .frontier-mentions__item {
+  .frontier-mentions-input__item {
     gap: var(--frontier-spacing-3);
     padding-block: var(--frontier-spacing-2);
   }
 
-  .frontier-mentions__icon {
+  .frontier-mentions-input__icon {
     display: inline-flex;
     flex-shrink: 0;
     align-items: center;
@@ -87,7 +73,7 @@
     color: var(--frontier-color-text-muted);
   }
 
-  .frontier-mentions__text {
+  .frontier-mentions-input__text {
     display: flex;
     flex: 1 1 auto;
     flex-direction: column;
@@ -95,7 +81,7 @@
     min-inline-size: 0;
   }
 
-  .frontier-mentions__description {
+  .frontier-mentions-input__description {
     color: var(--frontier-color-text-muted);
     font-size: var(--frontier-font-size-sm);
     line-height: var(--frontier-line-height-normal);
