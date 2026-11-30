@@ -93,6 +93,11 @@
     font-size: var(--frontier-font-size-sm);
   }
 
+  /* It stays in the page to announce itself, so without a message it takes no room. */
+  .frontier-command__empty:empty {
+    padding: 0;
+  }
+
   .frontier-command__separator {
     height: 1px;
     margin: var(--frontier-spacing-1) 0;
