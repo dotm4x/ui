@@ -2,6 +2,7 @@ import { Slider as BaseSlider } from '@base-ui/react/slider'
 import { type CSSProperties, forwardRef, useCallback, useId, useState } from 'react'
 
 import { classNames } from '../../internal/helpers/class-names.js'
+import { getPressMoveProps } from '../../internal/helpers/press-move.js'
 
 import { getMarkPercentage, getSliderMarks, hasMarkLabel, isMarkActive } from './helpers/marks.js'
 import type { TSliderProps, TSliderValue } from './types.js'
@@ -220,6 +221,7 @@ export const Slider = forwardRef<HTMLDivElement, TSliderProps>(function Slider(
   return (
     <BaseSlider.Root<TSliderValue>
       {...props}
+      {...getPressMoveProps(props)}
       ref={ref}
       id={sliderId}
       className={classNames('frontier-slider', `frontier-slider--${orientation}`, className)}

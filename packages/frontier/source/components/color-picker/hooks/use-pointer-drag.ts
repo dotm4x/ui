@@ -1,5 +1,7 @@
 import { type PointerEvent as ReactPointerEvent, useRef, useState } from 'react'
 
+import { endPress, followPress, startPress } from '../../../internal/helpers/press-move.js'
+
 export interface TDragPoint {
   readonly rect: DOMRect
   readonly x: number
@@ -36,6 +38,8 @@ export function usePointerDrag(
   }
 
   function finish(event: ReactPointerEvent<HTMLElement>): void {
+    endPress(event)
+
     if (!active.current) {
       return
     }
@@ -65,11 +69,13 @@ export function usePointerDrag(
       event.currentTarget.setPointerCapture(event.pointerId)
       event.currentTarget.querySelector('input')?.focus()
       active.current = true
+      startPress(event)
       setDragging(true)
       onDrag(point)
     },
     onPointerMove(event) {
       if (active.current) {
+        followPress(event)
         onDrag(report(event))
       }
     },

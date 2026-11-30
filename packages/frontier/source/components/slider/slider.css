@@ -94,6 +94,18 @@
       scale var(--frontier-duration-fast) var(--frontier-easing-standard);
   }
 
+  /* While dragged, the thumb stays under the pointer. A press or a key still glides. */
+  .frontier-slider[data-moving] .frontier-slider__indicator {
+    transition: none;
+  }
+
+  .frontier-slider[data-moving] .frontier-slider__thumb {
+    transition:
+      border-color var(--frontier-duration-fast) var(--frontier-easing-standard),
+      box-shadow var(--frontier-duration-fast) var(--frontier-easing-standard),
+      scale var(--frontier-duration-fast) var(--frontier-easing-standard);
+  }
+
   .frontier-slider__mark {
     position: absolute;
     z-index: 1;

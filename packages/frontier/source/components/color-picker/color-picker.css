@@ -1,8 +1,8 @@
 @layer frontier {
   /*
    * The area, the sliders, and the wheel share one thumb, and it moves like the thumb of Slider: it
-   * glides to a new position, also while it is dragged, it grows a little when pressed, and its
-   * border darkens on hover.
+   * glides to a new position, it stays under the pointer while dragged, it grows a little when
+   * pressed, and its border darkens on hover.
    */
   .frontier-color-area__thumb,
   .frontier-color-slider__thumb,
@@ -221,6 +221,20 @@
   .frontier-color-wheel__thumb {
     inset-block-start: calc(var(--_thickness) / 2);
     inset-inline-start: 50%;
+  }
+
+  /* While dragged, the thumb stays under the pointer. A press or a key still glides. */
+  .frontier-color-area[data-moving] .frontier-color-area__thumb,
+  .frontier-color-slider[data-moving] .frontier-color-slider__thumb,
+  .frontier-color-wheel[data-moving] .frontier-color-wheel__thumb {
+    transition:
+      border-color var(--frontier-duration-fast) var(--frontier-easing-standard),
+      box-shadow var(--frontier-duration-fast) var(--frontier-easing-standard),
+      scale var(--frontier-duration-fast) var(--frontier-easing-standard);
+  }
+
+  .frontier-color-wheel[data-moving] .frontier-color-wheel__arm {
+    transition: none;
   }
 
   /* Swatches */
