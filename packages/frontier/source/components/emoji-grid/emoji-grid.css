@@ -17,6 +17,8 @@
     font-family: var(--frontier-font-family);
     font-size: var(--frontier-font-size-sm);
     isolation: isolate;
+    /* It is a keyboard of pictures: a drag over it must not select them as text. */
+    user-select: none;
   }
 
   .frontier-emoji-grid__search {
@@ -54,6 +56,7 @@
     background: transparent;
     color: inherit;
     font: inherit;
+    user-select: text;
   }
 
   .frontier-emoji-grid__input::placeholder {
@@ -84,13 +87,22 @@
   /* The mark behind the tab of the category in view, which slides from one to another. */
   .frontier-emoji-grid__mark {
     position: absolute;
+    display: grid;
     inset-block: 0 var(--frontier-spacing-1);
     inset-inline-start: var(--frontier-spacing-2);
     inline-size: calc((100% - 2 * var(--frontier-spacing-2)) / var(--_emoji-grid-categories));
-    border-radius: var(--frontier-radius-md);
-    background: var(--frontier-color-surface-active);
+    place-items: center;
     translate: calc(var(--_emoji-grid-category) * 100%) 0;
     transition: translate var(--frontier-duration-enter) var(--frontier-easing-spring);
+  }
+
+  /* A circle, also when the tabs are narrower than they are tall. */
+  .frontier-emoji-grid__mark::before {
+    inline-size: min(100%, var(--_emoji-grid-cell));
+    border-radius: var(--frontier-radius-full);
+    background: var(--frontier-color-surface-active);
+    content: '';
+    aspect-ratio: 1;
   }
 
   .frontier-emoji-grid__mark:dir(rtl) {
@@ -102,12 +114,15 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    inline-size: min(100%, var(--_emoji-grid-cell));
     min-inline-size: 0;
     min-block-size: 0;
     padding: 0;
     border: 0;
-    border-radius: var(--frontier-radius-md);
+    border-radius: var(--frontier-radius-full);
     background: none;
+    aspect-ratio: 1;
+    place-self: center;
     font-size: var(--frontier-font-size-md);
     line-height: 1;
     cursor: pointer;
@@ -165,7 +180,6 @@
 
   .frontier-emoji-grid__list {
     padding-block-end: var(--frontier-spacing-2);
-    user-select: none;
   }
 
   .frontier-emoji-grid__row {
@@ -174,7 +188,14 @@
     scroll-margin-block: var(--frontier-spacing-2);
   }
 
+  .frontier-emoji-grid__recent > .frontier-emoji-grid__row {
+    position: relative;
+  }
+
   .frontier-emoji-grid__emoji {
+    position: relative;
+    /* Over the highlight that glides from one emoji to the next. */
+    z-index: 1;
     display: inline-flex;
     flex: none;
     align-items: center;
@@ -183,7 +204,8 @@
     block-size: var(--_emoji-grid-cell, var(--frontier-control-size-small));
     padding: 0;
     border: 0;
-    border-radius: var(--frontier-radius-md);
+    /* The highlight takes this shape. */
+    border-radius: var(--frontier-radius-full);
     background: transparent;
     font-family: var(--frimousse-emoji-font);
     font-size: var(--frontier-font-size-lg);
@@ -193,15 +215,17 @@
 
   /*
    * In the list each cell takes its share of what the scrollbar leaves, also in a row that is not
-   * full.
+   * full, and stays square so that it is a circle.
    */
   .frontier-emoji-grid__viewport .frontier-emoji-grid__emoji {
     flex: 0 0 calc(100% / var(--_emoji-grid-columns));
     min-inline-size: 0;
+    block-size: auto;
+    aspect-ratio: 1;
   }
 
-  .frontier-emoji-grid__emoji:hover,
-  .frontier-emoji-grid__emoji[data-active],
+  /* The tones have no highlight of their own. */
+  .frontier-emoji-grid__tones .frontier-emoji-grid__emoji:hover,
   .frontier-emoji-grid__emoji[aria-pressed='true'] {
     background: var(--frontier-color-surface-sunken);
   }

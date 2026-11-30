@@ -23,7 +23,7 @@ function Emoji({ emoji, ...props }: EmojiPickerListEmojiProps): ReactElement {
     <button
       {...props}
       className="frontier-emoji-grid__emoji"
-      data-active={emoji.isActive || undefined}
+      data-highlighted={emoji.isActive || undefined}
       type="button"
     >
       {emoji.emoji}

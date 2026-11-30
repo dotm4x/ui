@@ -5,6 +5,8 @@ import { Search } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import type { TCssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
 import { omitUndefined } from '../../internal/helpers/omit-undefined.js'
+import { AnimatedHighlight } from '../../internal/primitives/animated-highlight/animated-highlight.js'
+import { useHighlightTarget } from '../../internal/primitives/animated-highlight/use-highlight-target.js'
 import { Skeleton } from '../skeleton/skeleton.js'
 
 import { Categories } from './categories.js'
@@ -72,6 +74,13 @@ export const EmojiGrid = forwardRef<HTMLDivElement, TEmojiGridProps>(function Em
   const [internalTone, setInternalTone] = useState(defaultSkinTone)
   const [query, setQuery] = useState('')
   const viewportRef = useRef<HTMLDivElement>(null)
+  const recentRef = useRef<HTMLDivElement>(null)
+  // The list says which emoji is active; the recent ones are outside it and say it themselves.
+  const recentHighlight = useHighlightTarget({
+    containerRef: recentRef,
+    enabled: true,
+    selector: '.frontier-emoji-grid__emoji',
+  })
   const tone = skinTone ?? internalTone
   const texts = { ...defaultLabels, ...labels }
   const inlineStyle: TCssCustomProperties = {
@@ -116,7 +125,15 @@ export const EmojiGrid = forwardRef<HTMLDivElement, TEmojiGridProps>(function Em
           <div aria-hidden="true" className="frontier-emoji-grid__heading">
             {texts.recent}
           </div>
-          <div className="frontier-emoji-grid__row">
+          <div
+            ref={recentRef}
+            className="frontier-emoji-grid__row"
+            onBlurCapture={recentHighlight.handleBlurCapture}
+            onFocusCapture={recentHighlight.handleFocusCapture}
+            onPointerLeave={recentHighlight.handlePointerLeave}
+            onPointerOver={recentHighlight.handlePointerOver}
+          >
+            <AnimatedHighlight followTargetShape />
             {recent.map((emoji) => (
               <button
                 key={emoji}
@@ -132,6 +149,7 @@ export const EmojiGrid = forwardRef<HTMLDivElement, TEmojiGridProps>(function Em
         </div>
       )}
       <Frimousse.Viewport ref={viewportRef} className="frontier-emoji-grid__viewport">
+        <AnimatedHighlight followTargetShape />
         <Frimousse.Loading className="frontier-emoji-grid__loading">
           <span className="frontier-visually-hidden">{texts.loading}</span>
           <span aria-hidden="true" className="frontier-emoji-grid__placeholder-heading">

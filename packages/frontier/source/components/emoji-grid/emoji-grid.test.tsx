@@ -67,6 +67,23 @@ describe('EmojiGrid', () => {
     expect(screen.queryByRole('group', { name: 'Recent' })).toBeNull()
   })
 
+  it('moves one highlight to the recent emoji under the pointer', async () => {
+    const user = userEvent.setup()
+    render(
+      <EmojiGrid
+        emojiVersion={15}
+        recentEmojis={['🎉', '🔥']}
+        resolveEmojiData={resolveEmojiData}
+      />,
+    )
+    const group = screen.getByRole('group', { name: 'Recent' })
+
+    await user.hover(screen.getByRole('button', { name: '🔥' }))
+
+    expect(group.querySelectorAll('.frontier-animated-highlight')).toHaveLength(1)
+    expect(group.querySelector('[data-highlighted]')?.textContent).toBe('🔥')
+  })
+
   it('lets people choose a skin tone', async () => {
     const user = userEvent.setup()
     const onSkinToneChange = vi.fn()
