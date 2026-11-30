@@ -1434,6 +1434,27 @@ export const iconMetadata: TIconMetadata[] = [
     "categories": [
       "ui"
     ],
+    "component": "Smile",
+    "contributors": [],
+    "description": "A smiling face, for emoji and reactions.",
+    "keywords": [
+      "smile",
+      "emoji",
+      "face",
+      "reaction"
+    ],
+    "name": "smile",
+    "tags": [],
+    "useCases": [
+      "emoji picker",
+      "reaction"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "ui"
+    ],
     "component": "Sparkles",
     "contributors": [],
     "description": "Marks something new or highlighted.",

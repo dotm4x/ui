@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "smile",
+  "description": "A smiling face, for emoji and reactions.",
+  "keywords": ["smile", "emoji", "face", "reaction"],
+  "categories": ["ui"],
+  "aliases": [],
+  "useCases": ["emoji picker", "reaction"]
+}

@@ -66,6 +66,7 @@ export const iconMotions: ReadonlyMap<string, TIconMotion> = new Map<string, TIc
   ['Pipette', 'tilt'],
   ['Plus', 'turn'],
   ['Pointer', 'tilt'],
+  ['Smile', 'pop'],
   ['Star', 'pop'],
   ['Store', 'pop'],
   ['Search', 'tilt'],
