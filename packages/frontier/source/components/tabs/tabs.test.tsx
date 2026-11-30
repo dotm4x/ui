@@ -658,73 +658,16 @@ describe('Tabs transition lifecycle', () => {
   })
 })
 
-describe('Tabs animated highlight', () => {
-  function getHighlightedTabs(tablist: HTMLElement) {
-    return Array.from(tablist.querySelectorAll<HTMLElement>('[data-highlighted]'))
-  }
-
-  it('renders one shared highlight as the first child of the tab list', () => {
-    render(<BasicTabs />)
-    const tablist = screen.getByRole('tablist', { name: 'Example' })
-    const highlights = tablist.querySelectorAll('.frontier-animated-highlight')
-    expect(highlights).toHaveLength(1)
-    expect(tablist.firstElementChild).toBe(highlights[0])
-    expect(highlights[0]).toHaveAttribute('aria-hidden', 'true')
-  })
-
-  it('moves the highlight to the pointer-hovered tab and clears it on leave', async () => {
+describe('Tabs hover', () => {
+  it('has no sliding highlight, only the color of the text changes', async () => {
     const user = userEvent.setup()
     render(<BasicTabs />)
     const tablist = screen.getByRole('tablist', { name: 'Example' })
-    const code = screen.getByRole('tab', { name: 'Code' })
-    await user.hover(code)
-    expect(getHighlightedTabs(tablist)).toEqual([code])
-    await user.unhover(code)
-    expect(getHighlightedTabs(tablist)).toEqual([])
-  })
 
-  it('keeps a single highlight target while the pointer moves between tabs', async () => {
-    const user = userEvent.setup()
-    render(<BasicTabs />)
-    const tablist = screen.getByRole('tablist', { name: 'Example' })
-    const preview = screen.getByRole('tab', { name: 'Preview' })
-    const code = screen.getByRole('tab', { name: 'Code' })
-    await user.hover(preview)
-    await user.hover(code)
-    expect(getHighlightedTabs(tablist)).toEqual([code])
-  })
-
-  it('never highlights a disabled tab', async () => {
-    const user = userEvent.setup()
-    render(<BasicTabs />)
-    const tablist = screen.getByRole('tablist', { name: 'Example' })
-    const disabled = screen.getByRole('tab', { name: 'Disabled' })
-    await user.hover(disabled)
-    expect(getHighlightedTabs(tablist)).toEqual([])
-  })
-
-  it('highlights the keyboard-focused tab when it matches :focus-visible', async () => {
-    const user = userEvent.setup()
-    const originalMatches: unknown = Reflect.get(Element.prototype, 'matches')
-    vi.spyOn(Element.prototype, 'matches').mockImplementation(function (
-      this: Element,
-      selector: string,
-    ) {
-      if (selector === ':focus-visible') {
-        return this === document.activeElement
-      }
-
-      if (typeof originalMatches !== 'function') {
-        throw new Error('Expected Element.matches to exist.')
-      }
-
-      return Reflect.apply(originalMatches, this, [selector]) as boolean
-    })
-    render(<BasicTabs />)
-    const tablist = screen.getByRole('tablist', { name: 'Example' })
-    const preview = screen.getByRole('tab', { name: 'Preview' })
+    await user.hover(screen.getByRole('tab', { name: 'Code' }))
     await user.tab()
-    expect(document.activeElement).toBe(preview)
-    expect(getHighlightedTabs(tablist)).toEqual([preview])
+
+    expect(tablist.querySelector('.frontier-animated-highlight')).toBeNull()
+    expect(tablist.querySelector('[data-highlighted]')).toBeNull()
   })
 })

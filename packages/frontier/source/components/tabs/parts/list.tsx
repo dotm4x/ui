@@ -2,7 +2,6 @@ import { Tabs as BaseTabs } from '@base-ui/react/tabs'
 import { motion, useReducedMotion } from 'motion/react'
 import {
   forwardRef,
-  type FocusEvent as ReactFocusEvent,
   type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
   useCallback,
@@ -17,9 +16,8 @@ import {
   type TSelectorDragItem,
   useSelectorDrag,
 } from '../../../internal/helpers/use-selector-drag.js'
-import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
 import { springLayout } from '../../../styles/motion.js'
-import { tabsHighlightContext, tabsPanelContext } from '../context.js'
+import { tabsPanelContext } from '../context.js'
 import type { TTabsListProps } from '../types.js'
 
 function resolveIndicatorTransition(reduceMotion: boolean | null, dragging: boolean) {
@@ -43,14 +41,10 @@ export const TabsList = forwardRef<HTMLDivElement, TTabsListProps>(function Tabs
   {
     children,
     className,
-    onBlur,
     onClickCapture,
-    onFocus,
     onPointerCancel,
     onPointerDown,
-    onPointerLeave,
     onPointerMove,
-    onPointerOver,
     onPointerUp,
     ...props
   },
@@ -59,23 +53,7 @@ export const TabsList = forwardRef<HTMLDivElement, TTabsListProps>(function Tabs
   const listRef = useRef<HTMLDivElement | null>(null)
   const [indicatorBounds, setIndicatorBounds] = useState<TSelectorBounds | null>(null)
   const [verticalState, setIsVertical] = useState(false)
-  const [hoveredValue, setHoveredValue] = useState<string | null>(null)
-  const [focusedValue, setFocusedValue] = useState<string | null>(null)
   const reduceMotion = useReducedMotion()
-  const highlightedValue = hoveredValue ?? focusedValue
-
-  const getHighlightableValue = useCallback((target: EventTarget | null) => {
-    const list = listRef.current
-    const tab =
-      target instanceof Element
-        ? target.closest<HTMLElement>('[role="tab"][data-selector-value]')
-        : null
-    if (!list || !tab || !list.contains(tab) || tab.hasAttribute('data-disabled')) {
-      return null
-    }
-
-    return tab.dataset.selectorValue ?? null
-  }, [])
 
   const getItems = useCallback(() => {
     const list = listRef.current
@@ -236,33 +214,8 @@ export const TabsList = forwardRef<HTMLDivElement, TTabsListProps>(function Tabs
         onClickCapture?.(event)
         drag.onClickCapture(event)
       }}
-      onFocus={(event: ReactFocusEvent<HTMLDivElement>) => {
-        onFocus?.(event)
-        const keyboardFocus =
-          event.target instanceof Element && event.target.matches(':focus-visible')
-        setFocusedValue(keyboardFocus ? getHighlightableValue(event.target) : null)
-      }}
-      onBlur={(event: ReactFocusEvent<HTMLDivElement>) => {
-        onBlur?.(event)
-        setFocusedValue(null)
-      }}
-      onPointerOver={(event: ReactPointerEvent<HTMLDivElement>) => {
-        onPointerOver?.(event)
-        if (event.pointerType === 'touch') {
-          return
-        }
-
-        setHoveredValue(getHighlightableValue(event.target))
-      }}
-      onPointerLeave={(event: ReactPointerEvent<HTMLDivElement>) => {
-        onPointerLeave?.(event)
-        setHoveredValue(null)
-      }}
     >
-      <tabsHighlightContext.Provider value={highlightedValue}>
-        <AnimatedHighlight className="frontier-tabs__highlight" />
-        {children}
-      </tabsHighlightContext.Provider>
+      {children}
       {indicatorBounds && (
         <motion.span
           className="frontier-tabs__indicator"

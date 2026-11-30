@@ -9,4 +9,3 @@ export interface TTabsPanelContextValue {
 }
 
 export const tabsPanelContext = createContext<TTabsPanelContextValue | null>(null)
-export const tabsHighlightContext = createContext<string | null>(null)

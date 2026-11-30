@@ -56,12 +56,8 @@
     color: var(--frontier-color-on-primary);
   }
 
-  .frontier-tabs__trigger:hover:not(:disabled):not([aria-selected='true']) {
+  .frontier-tabs__trigger:hover:not(:disabled, [aria-disabled='true'], [aria-selected='true']) {
     color: var(--frontier-color-text);
-  }
-
-  .frontier-tabs__list > .frontier-tabs__highlight {
-    border-radius: var(--frontier-radius-full);
   }
 
   .frontier-tabs__trigger:focus-visible {
