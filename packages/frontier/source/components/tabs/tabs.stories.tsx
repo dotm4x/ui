@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 
+import { Smile } from '../../icons/index.js'
 import { Button } from '../button/button.js'
 
 import { Tabs } from './tabs.js'
@@ -176,6 +177,36 @@ function ControlledTabsExample() {
       <span>Selected value: {value ?? 'none'}</span>
     </div>
   )
+}
+
+export const Icons: TStory = {
+  parameters: {
+    docs: {
+      description: {
+        story: 'A tab with only an icon or an emoji becomes a circle. Name it with `aria-label`.',
+      },
+    },
+  },
+  render: () => (
+    <Tabs defaultValue="happy">
+      <Tabs.List aria-label="Mood">
+        <Tabs.Trigger aria-label="Happy" value="happy">
+          😀
+        </Tabs.Trigger>
+        <Tabs.Trigger aria-label="Party" value="party">
+          🎉
+        </Tabs.Trigger>
+        <Tabs.Trigger aria-label="Face" value="face">
+          <Smile aria-hidden="true" />
+        </Tabs.Trigger>
+        <Tabs.Trigger value="text">With text</Tabs.Trigger>
+      </Tabs.List>
+      <Tabs.Content value="happy">Happy</Tabs.Content>
+      <Tabs.Content value="party">Party</Tabs.Content>
+      <Tabs.Content value="face">Face</Tabs.Content>
+      <Tabs.Content value="text">With text</Tabs.Content>
+    </Tabs>
+  ),
 }
 
 export const Disabled: TStory = {

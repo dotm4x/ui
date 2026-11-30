@@ -671,3 +671,46 @@ describe('Tabs hover', () => {
     expect(tablist.querySelector('[data-highlighted]')).toBeNull()
   })
 })
+
+describe('Tabs round trigger', () => {
+  /** jsdom has no layout, so every label is as large as its text is long. */
+  function measureLabels(): void {
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(18)
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      return this.dataset.wide === undefined && this.querySelector('[data-wide]') === null ? 18 : 60
+    })
+  }
+
+  it('is a circle for one icon or emoji, and not for text or two things', () => {
+    measureLabels()
+    render(
+      <Tabs defaultValue="icon">
+        <Tabs.List aria-label="Views">
+          <Tabs.Trigger aria-label="Grid" value="icon">
+            <svg />
+          </Tabs.Trigger>
+          <Tabs.Trigger aria-label="Family" value="emoji">
+            👨‍👩‍👧
+          </Tabs.Trigger>
+          <Tabs.Trigger value="text">API</Tabs.Trigger>
+          <Tabs.Trigger aria-label="Both" value="both">
+            <span data-wide="">
+              <svg />
+              <svg />
+            </span>
+          </Tabs.Trigger>
+        </Tabs.List>
+      </Tabs>,
+    )
+    const isRound = (name: string): boolean =>
+      screen.getByRole('tab', { name }).hasAttribute('data-round')
+
+    expect(isRound('Grid')).toBe(true)
+    expect(isRound('Family')).toBe(true)
+    expect(isRound('API')).toBe(false)
+    expect(isRound('Both')).toBe(false)
+    vi.restoreAllMocks()
+  })
+})

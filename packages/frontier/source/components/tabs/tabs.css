@@ -76,6 +76,14 @@
     pointer-events: none;
   }
 
+  /* A tab with only an icon or an emoji is a circle as tall as the list. */
+  .frontier-tabs__trigger[data-round] {
+    inline-size: var(--frontier-control-size-medium);
+    min-block-size: var(--frontier-control-size-medium);
+    padding: 0;
+    aspect-ratio: 1;
+  }
+
   .frontier-tabs__indicator {
     position: absolute;
     z-index: 1;
@@ -138,6 +146,11 @@
     min-height: var(--frontier-control-size-medium);
     text-align: start;
     white-space: normal;
+  }
+
+  .frontier-tabs[data-orientation='vertical'] .frontier-tabs__trigger[data-round] {
+    align-self: center;
+    justify-content: center;
   }
 
   .frontier-tabs[data-orientation='vertical'] .frontier-tabs__indicator {
