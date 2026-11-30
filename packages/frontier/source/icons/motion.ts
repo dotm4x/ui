@@ -43,6 +43,7 @@ export const iconMotions: ReadonlyMap<string, TIconMotion> = new Map<string, TIc
   ['FileVideo', 'lift'],
   ['Folder', 'lift'],
   ['FolderOpen', 'lift'],
+  ['GripVertical', 'pop'],
   ['Home', 'pop'],
   ['Inbox', 'lift'],
   ['Info', 'pop'],

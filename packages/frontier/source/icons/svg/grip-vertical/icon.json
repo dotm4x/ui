@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "grip-vertical",
+  "description": "Marks a handle that is dragged to move something.",
+  "keywords": ["grip", "drag", "handle", "reorder"],
+  "categories": ["actions", "ui"],
+  "aliases": [],
+  "useCases": ["reorder", "drag handle"]
+}

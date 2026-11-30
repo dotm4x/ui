@@ -826,6 +826,28 @@ export const iconMetadata: TIconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "actions",
+      "ui"
+    ],
+    "component": "GripVertical",
+    "contributors": [],
+    "description": "Marks a handle that is dragged to move something.",
+    "keywords": [
+      "grip",
+      "drag",
+      "handle",
+      "reorder"
+    ],
+    "name": "grip-vertical",
+    "tags": [],
+    "useCases": [
+      "reorder",
+      "drag handle"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
       "navigation"
     ],
     "component": "Home",

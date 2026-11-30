@@ -1,0 +1,66 @@
+---
+title: Image compare
+description: Two pictures of the same thing, laid over each other, with a divider that people drag.
+---
+
+## Usage
+
+```tsx
+import { ImageCompare } from '@rayscale/frontier'
+
+export function Example() {
+  return (
+    <ImageCompare
+      after={<img alt="The room after painting" src="/after.jpg" />}
+      before={<img alt="The room before painting" src="/before.jpg" />}
+    />
+  )
+}
+```
+
+An image compare shows the difference between two pictures of the same thing, such as a photo before and after editing. People drag the divider, press anywhere on the picture, or use the keyboard.
+
+Use pictures of the same shape. `after` gives the component its size, and `before` is cut to fit it.
+
+## Examples
+
+### Default
+
+<Demo name="default" />
+
+### Vertical
+
+`orientation="vertical"` puts `before` above a flat line that moves up and down.
+
+<Demo name="vertical" />
+
+### Controlled
+
+<Demo name="controlled" />
+
+## API reference
+
+### ImageCompare
+
+It accepts the attributes of a `div`. `ref` is forwarded to the outer element.
+
+| Prop               | Type                           | Default        | Description                                      |
+| ------------------ | ------------------------------ | -------------- | ------------------------------------------------ |
+| `before`           | `ReactNode`                    | —              | What shows before the divider.                   |
+| `after`            | `ReactNode`                    | —              | What shows after the divider; it gives the size. |
+| `orientation`      | `'horizontal' \| 'vertical'`   | `'horizontal'` | Axis along which the divider moves.              |
+| `position`         | `number`                       | —              | Divider from 0 to 100, in controlled mode.       |
+| `defaultPosition`  | `number`                       | `50`           | Where the divider starts.                        |
+| `onPositionChange` | `(position: number) => void`   | —              | Called when people move the divider.             |
+| `disabled`         | `boolean`                      | `false`        | Keeps the divider where it is.                   |
+| `label`            | `string`                       | `'Comparison'` | Name of the divider for screen readers.          |
+| `getValueText`     | `(position: number) => string` | `'50% before'` | Writes the position for screen readers.          |
+
+## Accessibility
+
+<Callout title="Describe both pictures">
+  Give each image an `alt` that says which one it is and what it shows.
+</Callout>
+
+- The divider is a slider: the arrow keys move it, Page Up and Page Down move it further, and Home and End go to the ends.
+- Its name and value are in English by default. Change them with `label` and `getValueText`.

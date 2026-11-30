@@ -1,0 +1,68 @@
+---
+title: Sortable
+description: A list that people put in order, by dragging or with the keyboard.
+---
+
+## Usage
+
+```tsx
+import { Sortable } from '@rayscale/frontier'
+import { useState } from 'react'
+
+export function Example() {
+  const [tasks, setTasks] = useState(['Write', 'Review', 'Ship'])
+
+  return (
+    <Sortable<string> aria-label="Tasks" value={tasks} onValueChange={setTasks}>
+      {tasks.map((task) => (
+        <Sortable.Item key={task} label={task} value={task} />
+      ))}
+    </Sortable>
+  )
+}
+```
+
+A sortable list lets people choose the order of a few things, such as tasks, columns, or steps. Each item has a handle to drag it by, so that the rest of it can be pressed and scrolled as usual.
+
+The list is controlled: keep the order in your state, and render one `Sortable.Item` for each value, in that order. Each value must be different from the others.
+
+## Examples
+
+### Default
+
+<Demo name="default" />
+
+### Horizontal
+
+<Demo name="horizontal" />
+
+## API reference
+
+### Sortable
+
+It accepts the attributes of a `ul`.
+
+| Prop            | Type                         | Default      | Description                |
+| --------------- | ---------------------------- | ------------ | -------------------------- |
+| `value`         | `readonly TValue[]`          | —            | The items, in their order. |
+| `onValueChange` | `(value: TValue[]) => void`  | —            | Called with the new order. |
+| `orientation`   | `'vertical' \| 'horizontal'` | `'vertical'` | Axis of the list.          |
+| `disabled`      | `boolean`                    | `false`      | Keeps the order as it is.  |
+
+### Sortable.Item
+
+| Prop       | Type        | Default | Description                            |
+| ---------- | ----------- | ------- | -------------------------------------- |
+| `value`    | `TValue`    | —       | The value that the item stands for.    |
+| `label`    | `string`    | —       | Name of the item, for screen readers.  |
+| `children` | `ReactNode` | `label` | What the item shows beside its handle. |
+
+## Accessibility
+
+<Callout title="Name every item">
+  `label` names the handle, and is what screen readers hear while the item moves.
+</Callout>
+
+- Space or Enter on a handle picks its item up. The arrow keys of the list move it, and Home and End take it to the ends.
+- Space or Enter drops it, and so does moving the focus away. Escape puts it back where it was.
+- Each move is announced, in English.
