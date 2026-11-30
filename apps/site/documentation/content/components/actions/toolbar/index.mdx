@@ -1,0 +1,74 @@
+---
+title: Toolbar
+description: A row of controls that work on the same thing, with one stop for Tab.
+---
+
+## Usage
+
+```tsx
+import { Toggle, Toolbar } from '@rayscale/frontier'
+
+export function Example() {
+  return (
+    <Toolbar aria-label="Formatting">
+      <Toolbar.Button>Undo</Toolbar.Button>
+      <Toolbar.Button render={<Toggle size="small" />}>Bold</Toolbar.Button>
+    </Toolbar>
+  )
+}
+```
+
+A toolbar groups the controls that work on the same thing, such as those of a text editor or a drawing. Keyboard users reach it with one press of Tab and move through it with the arrow keys.
+
+## Examples
+
+### Buttons, toggles, selects, and menus
+
+A [toggle group](/documentation/components/selection/toggle-group) joins the toolbar by itself. `Toolbar.Button` is a ghost button, and `render` puts another control in its place: a toggle, a `Select.Trigger`, or another button. Menus and popovers take a `Toolbar.Button` as their trigger.
+
+<Demo name="default" />
+
+### Selection controls
+
+Put one checkbox, switch, or text field in `Toolbar.Input` with `render`. Controls that use the arrow keys themselves, such as a segmented control, a radio group, a slider, or a rating, go in `Toolbar.Widget`: they keep their keys, and people reach them with Tab.
+
+<Demo name="selection" />
+
+### Vertical
+
+<Demo name="vertical" />
+
+## Which part to use
+
+| Control                                      | Part                                         |
+| -------------------------------------------- | -------------------------------------------- |
+| Button                                       | `Toolbar.Button`                             |
+| Toggle                                       | `Toolbar.Button render={<Toggle />}`         |
+| ToggleGroup                                  | As it is                                     |
+| Select                                       | `Toolbar.Button render={<Select.Trigger />}` |
+| DropdownMenu, Popover                        | `Toolbar.Button` inside the trigger          |
+| Checkbox, Switch, Input                      | `Toolbar.Input render={…}`                   |
+| SegmentedControl, RadioGroup, Slider, Rating | `Toolbar.Widget`                             |
+| Link                                         | `Toolbar.Link`                               |
+
+## API reference
+
+| Part                | Props                                                                                            |
+| ------------------- | ------------------------------------------------------------------------------------------------ |
+| `Toolbar`           | `orientation` (`'horizontal'`), `disabled`, `loopFocus` (`true`), and the attributes of a `div`. |
+| `Toolbar.Button`    | `render` (a small ghost `Button`), `disabled`, `focusableWhenDisabled` (`true`), `nativeButton`. |
+| `Toolbar.Input`     | `render`, `disabled`, `focusableWhenDisabled` (`true`).                                          |
+| `Toolbar.Widget`    | The attributes of a `div`.                                                                       |
+| `Toolbar.Group`     | `disabled`, and the attributes of a `div`.                                                       |
+| `Toolbar.Separator` | The attributes of a `div`. It turns across the toolbar.                                          |
+| `Toolbar.Link`      | The attributes of an `a`.                                                                        |
+
+## Accessibility
+
+<Callout title="Name the toolbar">
+  Pass `aria-label` or `aria-labelledby` that says what its controls work on.
+</Callout>
+
+- Tab moves into the toolbar and out of it. The arrow keys move between its items.
+- In a text field inside the toolbar, the arrow keys move the cursor, and leave the field from its ends.
+- Controls in `Toolbar.Widget` are separate Tab stops. Keep them few, and at the end when you can.

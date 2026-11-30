@@ -1,0 +1,49 @@
+---
+title: Password input
+description: An input for a password, with a button that shows and hides it.
+---
+
+## Usage
+
+```tsx
+import { PasswordInput } from '@rayscale/frontier'
+
+export function Example() {
+  return <PasswordInput label="Password" />
+}
+```
+
+A password input is an [input](/documentation/components/fields/input) that hides what people write until they press its button.
+
+## Examples
+
+### Default
+
+<Demo name="default" />
+
+### New password
+
+Pass `autoComplete="new-password"` where people choose a password, so that password managers offer one.
+
+<Demo name="newPassword" />
+
+## API reference
+
+### PasswordInput
+
+It takes the props of `Input`, except `type`, `trailingIcon`, and `trailingIconInteractive`. `ref` is forwarded to the native input.
+
+| Prop           | Type     | Default              | Description                                      |
+| -------------- | -------- | -------------------- | ------------------------------------------------ |
+| `autoComplete` | `string` | `'current-password'` | What the browser fills the field with.           |
+| `showLabel`    | `string` | `'Show password'`    | Name of the button while the password is hidden. |
+| `hideLabel`    | `string` | `'Hide password'`    | Name of the button while the password is shown.  |
+
+## Accessibility
+
+<Callout title="Always give it a label">
+  The label names the input. Write one, or pass `aria-label`.
+</Callout>
+
+- The button is reached with Tab, and its name says what it will do. Change the names for other languages.
+- The spell checker and automatic capitals are off, so a shown password stays as written.

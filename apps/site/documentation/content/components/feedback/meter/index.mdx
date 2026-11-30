@@ -1,0 +1,64 @@
+---
+title: Meter
+description: A bar that shows how much of a known range an amount takes.
+---
+
+## Usage
+
+```tsx
+import { Meter } from '@rayscale/frontier'
+
+export function Example() {
+  return <Meter showValue label="Storage used" value={62} />
+}
+```
+
+A meter shows an amount within a range that you know, such as the storage used, a battery level, or a score. It looks like a linear [progress](/documentation/components/feedback/progress) bar, which is for a task that moves towards its end instead.
+
+## Examples
+
+### Default
+
+<Demo name="default" />
+
+### Levels and sizes
+
+Choose the color by what the amount means, and say it in the label too.
+
+<Demo name="levels" />
+
+### Format
+
+`format` takes the options of `Intl.NumberFormat`. Without it, the number is the percent of the range.
+
+<Demo name="format" />
+
+## API reference
+
+### Meter
+
+It accepts the attributes of a `div`. `ref` is forwarded to the element with the `meter` role.
+
+| Prop         | Type                                        | Default     | Description                               |
+| ------------ | ------------------------------------------- | ----------- | ----------------------------------------- |
+| `value`      | `number`                                    | —           | The amount, kept between `min` and `max`. |
+| `min`        | `number`                                    | `0`         | Value of an empty bar.                    |
+| `max`        | `number`                                    | `100`       | Value of a full bar.                      |
+| `label`      | `ReactNode`                                 | —           | Visible label.                            |
+| `showValue`  | `boolean`                                   | `false`     | Shows the number beside the label.        |
+| `format`     | `Intl.NumberFormatOptions`                  | Percent     | How the number is written.                |
+| `locale`     | `Intl.LocalesArgument`                      | —           | Language the number is written in.        |
+| `size`       | `'small' \| 'medium' \| 'large'`            | `'medium'`  | Bar thickness preset.                     |
+| `thickness`  | `number \| string`                          | —           | Bar thickness in pixels or CSS.           |
+| `color`      | `'primary' \| 'success' \| 'danger'` or CSS | `'primary'` | Indicator color.                          |
+| `trackColor` | `'subtle' \| 'default' \| 'strong'` or CSS  | `'default'` | Track color.                              |
+| `radius`     | radius token, `number`, or `string`         | Pill        | Corner radius of the bar.                 |
+
+## Accessibility
+
+<Callout title="Always give it a label">
+  The label says what the amount is. Write one, or pass `aria-label`.
+</Callout>
+
+- The bar has the `meter` role, with its value and its limits.
+- Color alone does not say that a level is bad. Say it in words as well.
