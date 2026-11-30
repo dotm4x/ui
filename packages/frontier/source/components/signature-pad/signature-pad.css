@@ -1,0 +1,78 @@
+@layer frontier {
+  .frontier-signature-pad__box {
+    position: relative;
+    overflow: hidden;
+    border: var(--frontier-border-width) solid var(--frontier-color-border-strong);
+    border-radius: var(--frontier-radius-lg);
+    background: var(--frontier-color-surface);
+    box-shadow: var(--frontier-shadow-sm);
+    transition:
+      border-color var(--frontier-duration-fast) var(--frontier-easing-standard),
+      box-shadow var(--frontier-duration-fast) var(--frontier-easing-standard);
+  }
+
+  .frontier-signature-pad__box:focus-within {
+    border-color: var(--frontier-color-focus);
+    box-shadow: 0 0 0 var(--frontier-focus-ring-width) var(--frontier-color-focus-ring);
+  }
+
+  .frontier-signature-pad__surface {
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 3;
+    fill: var(--frontier-color-text);
+    cursor: crosshair;
+    /* A finger draws here instead of scrolling the page. */
+    touch-action: none;
+    user-select: none;
+  }
+
+  .frontier-signature-pad__placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--frontier-color-text-subtle);
+    pointer-events: none;
+  }
+
+  .frontier-signature-pad__actions {
+    position: absolute;
+    inset-block-start: var(--frontier-spacing-2);
+    inset-inline-end: var(--frontier-spacing-2);
+    display: flex;
+    gap: var(--frontier-spacing-1);
+  }
+
+  .frontier-signature-pad[data-invalid] .frontier-signature-pad__box {
+    border-color: var(--frontier-color-danger);
+  }
+
+  .frontier-signature-pad[data-invalid] .frontier-signature-pad__box:focus-within {
+    box-shadow: 0 0 0 var(--frontier-focus-ring-width) var(--frontier-color-danger-border);
+  }
+
+  .frontier-signature-pad[data-disabled] .frontier-signature-pad__box {
+    border-color: var(--frontier-color-border-disabled);
+    background: var(--frontier-color-disabled);
+  }
+
+  .frontier-signature-pad[data-disabled] .frontier-signature-pad__surface {
+    fill: var(--frontier-color-on-disabled);
+    cursor: not-allowed;
+  }
+
+  .frontier-signature-pad[data-readonly] .frontier-signature-pad__box {
+    background: var(--frontier-color-surface-sunken);
+  }
+
+  .frontier-signature-pad[data-readonly] .frontier-signature-pad__surface {
+    cursor: default;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .frontier-signature-pad__box {
+      transition: none;
+    }
+  }
+}

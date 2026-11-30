@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "volume-off",
+  "description": "Represents muted sound.",
+  "keywords": ["mute", "silent", "speaker"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["represents muted sound"]
+}

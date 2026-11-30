@@ -259,6 +259,44 @@ export const iconMetadata: TIconMetadata[] = [
     ]
   },
   {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Captions",
+    "contributors": [],
+    "description": "Toggles captions.",
+    "keywords": [
+      "captions",
+      "subtitles",
+      "cc"
+    ],
+    "name": "captions",
+    "tags": [],
+    "useCases": [
+      "toggles captions"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Cast",
+    "contributors": [],
+    "description": "Plays on another device.",
+    "keywords": [
+      "cast",
+      "airplay",
+      "screen"
+    ],
+    "name": "cast",
+    "tags": [],
+    "useCases": [
+      "plays on another device"
+    ]
+  },
+  {
     "aliases": [
       "tick",
       "done",
@@ -1093,6 +1131,24 @@ export const iconMetadata: TIconMetadata[] = [
     ]
   },
   {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Maximize",
+    "contributors": [],
+    "description": "Enters full screen.",
+    "keywords": [
+      "fullscreen",
+      "expand"
+    ],
+    "name": "maximize",
+    "tags": [],
+    "useCases": [
+      "enters full screen"
+    ]
+  },
+  {
     "aliases": [
       "chat"
     ],
@@ -1114,6 +1170,24 @@ export const iconMetadata: TIconMetadata[] = [
     "useCases": [
       "contact by chat",
       "comments"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Minimize",
+    "contributors": [],
+    "description": "Exits full screen.",
+    "keywords": [
+      "fullscreen",
+      "shrink"
+    ],
+    "name": "minimize",
+    "tags": [],
+    "useCases": [
+      "exits full screen"
     ]
   },
   {
@@ -1241,6 +1315,43 @@ export const iconMetadata: TIconMetadata[] = [
     ]
   },
   {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Pause",
+    "contributors": [],
+    "description": "Pauses media.",
+    "keywords": [
+      "pause",
+      "media"
+    ],
+    "name": "pause",
+    "tags": [],
+    "useCases": [
+      "pauses media"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "PictureInPicture",
+    "contributors": [],
+    "description": "Floats a video in a small window.",
+    "keywords": [
+      "pip",
+      "floating",
+      "video"
+    ],
+    "name": "picture-in-picture",
+    "tags": [],
+    "useCases": [
+      "floats a video in a small window"
+    ]
+  },
+  {
     "aliases": [
       "eyedropper"
     ],
@@ -1261,6 +1372,25 @@ export const iconMetadata: TIconMetadata[] = [
     "useCases": [
       "color pickers",
       "sampling a color"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Play",
+    "contributors": [],
+    "description": "Plays media.",
+    "keywords": [
+      "play",
+      "start",
+      "media"
+    ],
+    "name": "play",
+    "tags": [],
+    "useCases": [
+      "plays media"
     ]
   },
   {
@@ -1312,6 +1442,62 @@ export const iconMetadata: TIconMetadata[] = [
     "useCases": [
       "actions",
       "interaction"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Repeat",
+    "contributors": [],
+    "description": "Repeats playback.",
+    "keywords": [
+      "repeat",
+      "loop"
+    ],
+    "name": "repeat",
+    "tags": [],
+    "useCases": [
+      "repeats playback"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "RotateCcw",
+    "contributors": [],
+    "description": "Goes back a few seconds.",
+    "keywords": [
+      "rewind",
+      "back",
+      "replay"
+    ],
+    "name": "rotate-ccw",
+    "tags": [],
+    "useCases": [
+      "goes back a few seconds"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "RotateCw",
+    "contributors": [],
+    "description": "Goes forward a few seconds.",
+    "keywords": [
+      "forward",
+      "skip",
+      "redo"
+    ],
+    "name": "rotate-cw",
+    "tags": [],
+    "useCases": [
+      "goes forward a few seconds"
     ]
   },
   {
@@ -1427,6 +1613,42 @@ export const iconMetadata: TIconMetadata[] = [
       "open the cart",
       "checkout",
       "add to cart"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "SkipBack",
+    "contributors": [],
+    "description": "Goes to the previous track.",
+    "keywords": [
+      "previous",
+      "track"
+    ],
+    "name": "skip-back",
+    "tags": [],
+    "useCases": [
+      "goes to the previous track"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "SkipForward",
+    "contributors": [],
+    "description": "Goes to the next track.",
+    "keywords": [
+      "next",
+      "track"
+    ],
+    "name": "skip-forward",
+    "tags": [],
+    "useCases": [
+      "goes to the next track"
     ]
   },
   {
@@ -1644,6 +1866,25 @@ export const iconMetadata: TIconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "actions"
+    ],
+    "component": "Undo",
+    "contributors": [],
+    "description": "Reverts the last change.",
+    "keywords": [
+      "undo",
+      "back",
+      "revert"
+    ],
+    "name": "undo",
+    "tags": [],
+    "useCases": [
+      "undo a stroke"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
       "files",
       "actions"
     ],
@@ -1698,6 +1939,44 @@ export const iconMetadata: TIconMetadata[] = [
     "useCases": [
       "profile",
       "avatar fallback"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Volume",
+    "contributors": [],
+    "description": "Represents sound.",
+    "keywords": [
+      "volume",
+      "sound",
+      "speaker"
+    ],
+    "name": "volume",
+    "tags": [],
+    "useCases": [
+      "represents sound"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "VolumeOff",
+    "contributors": [],
+    "description": "Represents muted sound.",
+    "keywords": [
+      "mute",
+      "silent",
+      "speaker"
+    ],
+    "name": "volume-off",
+    "tags": [],
+    "useCases": [
+      "represents muted sound"
     ]
   },
   {

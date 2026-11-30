@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "picture-in-picture",
+  "description": "Floats a video in a small window.",
+  "keywords": ["pip", "floating", "video"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["floats a video in a small window"]
+}

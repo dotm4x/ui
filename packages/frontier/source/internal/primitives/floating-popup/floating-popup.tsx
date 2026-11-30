@@ -1,6 +1,7 @@
 import type { ComponentType, ReactElement, ReactNode } from 'react'
 
 import { omitUndefined } from '../../helpers/omit-undefined.js'
+import { usePortalContainer } from '../../helpers/portal-container.js'
 
 export type TFloatingSide = 'top' | 'right' | 'bottom' | 'left'
 
@@ -28,7 +29,7 @@ interface TPositionerBaseProps {
 }
 
 interface TFloatingPopupProps<TPopupProps extends object, TPositionerProps extends object> {
-  Portal: ComponentType<{ children?: ReactNode }>
+  Portal: ComponentType<{ children?: ReactNode; container?: HTMLElement }>
   Positioner: ComponentType<TPositionerBaseProps & TPositionerProps>
   Popup: ComponentType<TPopupProps>
   /** Placement with defaults already applied. */
@@ -44,6 +45,7 @@ export function FloatingPopup<TPopupProps extends object, TPositionerProps exten
 ): ReactElement {
   const { Portal, Popup, Positioner, placement, popupProps, positionerClassName, positionerProps } =
     props
+  const portal = usePortalContainer()
 
   const positioner: TPositionerBaseProps & TPositionerProps = Object.assign(
     {},
@@ -53,7 +55,7 @@ export function FloatingPopup<TPopupProps extends object, TPositionerProps exten
   )
 
   return (
-    <Portal>
+    <Portal {...portal}>
       <Positioner {...positioner}>
         <Popup {...popupProps} />
       </Positioner>

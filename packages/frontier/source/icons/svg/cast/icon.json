@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "cast",
+  "description": "Plays on another device.",
+  "keywords": ["cast", "airplay", "screen"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["plays on another device"]
+}

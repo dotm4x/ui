@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "skip-back",
+  "description": "Goes to the previous track.",
+  "keywords": ["previous", "track"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["goes to the previous track"]
+}

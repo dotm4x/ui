@@ -1,0 +1,56 @@
+---
+title: Phone input
+description: A phone number with its country.
+---
+
+## Usage
+
+```tsx
+import { PhoneInput } from '@rayscale/frontier'
+
+export function Example() {
+  return <PhoneInput defaultCountry="ES" label="Phone" locale="es" name="phone" />
+}
+```
+
+## Examples
+
+### Default
+
+<Demo name="default" />
+
+The value is in E.164 form, such as `+34612345678`, whatever the field shows. Pasting or writing a
+number that starts with `+` picks its country.
+
+### Flags
+
+Flags are emoji, which Windows shows as two letters. Give `renderFlag` to draw your own.
+
+```tsx
+<PhoneInput renderFlag={(country) => <img alt="" src={`/flags/${country}.svg`} />} />
+```
+
+## API reference
+
+| Prop                 | Type                                              | Default | Description                            |
+| -------------------- | ------------------------------------------------- | ------- | -------------------------------------- |
+| `value`              | `string`                                          | —       | E.164 number, in controlled mode.      |
+| `defaultValue`       | `string`                                          | `''`    | Number to start with.                  |
+| `onValueChange`      | `(value: string, details: TPhoneDetails) => void` | —       | The number, its country, and validity. |
+| `country`            | `TPhoneCountry`                                   | —       | Country, in controlled mode.           |
+| `defaultCountry`     | `TPhoneCountry`                                   | `'US'`  | Country to start with.                 |
+| `onCountryChange`    | `(country: TPhoneCountry) => void`                | —       | Called when it changes.                |
+| `countries`          | `TPhoneCountry[]`                                 | all     | Countries offered.                     |
+| `preferredCountries` | `TPhoneCountry[]`                                 | —       | Countries listed first.                |
+| `locale`             | `string`                                          | browser | Language of the country names.         |
+| `renderFlag`         | `(country: TPhoneCountry) => ReactNode`           | emoji   | Draws a flag.                          |
+| `name`, `form`       | `string`                                          | —       | Submits the number with a form.        |
+| `labels`             | `Partial<TPhoneInputLabels>`                      | —       | Translations of the list.              |
+
+It also takes `label`, `description`, `error`, `invalid`, `disabled`, `readOnly`, `required`,
+`placeholder`, and `className`. `ref` is forwarded to the input.
+
+## Accessibility
+
+`details.valid` checks the length and pattern of a number, not whether it exists. Confirm it with a
+message when that matters.

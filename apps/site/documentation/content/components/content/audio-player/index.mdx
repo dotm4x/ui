@@ -1,0 +1,86 @@
+---
+title: Audio player
+description: Plays audio with a waveform, speeds, a playlist, and the system's media controls.
+---
+
+## Usage
+
+```tsx
+import { AudioPlayer } from '@rayscale/frontier'
+
+export function Example() {
+  return <AudioPlayer artist="Ada" src="/episode-4.mp3" title="Episode 4" />
+}
+```
+
+## Examples
+
+### Default
+
+<Demo name="default" />
+
+### Playlist
+
+Give `tracks` instead of `src`. When one ends, the next one starts.
+
+<Demo name="playlist" />
+
+### Waveform
+
+Without `peaks`, the waveform downloads and decodes the whole file, which a server on another origin
+must allow with CORS. When it cannot, a plain seek bar takes its place. Give `peaks`, and the
+track's `duration`, for long files.
+
+```tsx
+<AudioPlayer peaks={peaks} src="/long-episode.mp3" />
+```
+
+### Composition
+
+```tsx
+<AudioPlayer.Root title="Voice note">
+  <AudioPlayer.Media src="/note.mp3" />
+  <AudioPlayer.Controls>
+    <AudioPlayer.PlayButton />
+    <AudioPlayer.Waveform height={32} />
+    <AudioPlayer.Time />
+  </AudioPlayer.Controls>
+</AudioPlayer.Root>
+```
+
+A control of your own reads the state with `useMediaPlayer`, one value at a time.
+
+```tsx
+const paused = useMediaPlayer((state) => state.paused)
+```
+
+## API reference
+
+### AudioPlayer
+
+| Prop                 | Type                          | Default      | Description                                       |
+| -------------------- | ----------------------------- | ------------ | ------------------------------------------------- |
+| `src`                | `string`                      | —            | Address of the audio. Leave it out with `tracks`. |
+| `tracks`             | `TAudioTrack[]`               | —            | The playlist.                                     |
+| `trackIndex`         | `number`                      | —            | Current track, in controlled mode.                |
+| `defaultTrackIndex`  | `number`                      | `0`          | First track.                                      |
+| `onTrackIndexChange` | `(index: number) => void`     | —            | Called when the track changes.                    |
+| `title`              | `string`                      | —            | Name of what plays, and of the player.            |
+| `artist`             | `string`                      | —            | Author.                                           |
+| `artwork`            | `string`                      | —            | Cover image.                                      |
+| `variant`            | `'waveform' \| 'bar'`         | `'waveform'` | How progress is drawn.                            |
+| `peaks`              | `number[][]`                  | —            | Precomputed waveform.                             |
+| `seekSeconds`        | `number`                      | `10`         | Seconds that the seek buttons and keys move.      |
+| `playbackRates`      | `number[]`                    | —            | Speeds in the menu.                               |
+| `labels`             | `Partial<TMediaPlayerLabels>` | —            | Translations of the accessible names.             |
+
+`autoPlay`, `loop`, `preload`, and `crossOrigin` go to the `<audio>` element.
+
+## Accessibility
+
+- With focus inside the player: Space or K plays and pauses, the left and right arrows or J and L
+  seek, up and down change the volume, M mutes, `<` and `>` change the speed, and 0 to 9 jump to
+  that tenth.
+- The waveform is a slider, with the arrow keys, Home, and End.
+- Names are in English by default. Change them with `labels`.
+- Give a transcript of speech next to the player.

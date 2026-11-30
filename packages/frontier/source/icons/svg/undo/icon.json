@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "undo",
+  "description": "Reverts the last change.",
+  "keywords": ["undo", "back", "revert"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["undo a stroke"]
+}

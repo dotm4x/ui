@@ -1,0 +1,90 @@
+---
+title: Video player
+description: Plays video with chapters, thumbnails, captions, quality, full screen, and casting.
+---
+
+## Usage
+
+```tsx
+import { VideoPlayer } from '@rayscale/frontier'
+
+export function Example() {
+  return (
+    <VideoPlayer poster="/demo.jpg" src="/demo.mp4" title="Product tour">
+      <track kind="captions" label="English" src="/en.vtt" srcLang="en" />
+    </VideoPlayer>
+  )
+}
+```
+
+The controls sit over the picture and hide while it plays untouched. A narrow player leaves out the
+seek buttons and the volume.
+
+## Examples
+
+### Default
+
+<Demo name="default" />
+
+### Tracks
+
+Everything about the content comes from `<track>` elements. Set `crossOrigin` when they, or the
+video, come from another origin.
+
+| Track                                        | Adds                                     |
+| -------------------------------------------- | ---------------------------------------- |
+| `kind="captions"` or `kind="subtitles"`      | The captions button and menu.            |
+| `kind="chapters" default`                    | Chapter marks and names on the seek bar. |
+| `kind="metadata" label="thumbnails" default` | Pictures under the pointer.              |
+
+A thumbnails track is a WebVTT file whose cues are image addresses, with `#xywh=x,y,width,height`
+for a tile of a sprite.
+
+### Streaming and casting
+
+`VideoPlayer` plays what the browser plays. For HLS everywhere, and a quality menu, install
+`@videojs/hlsjs-video` and render its media component in place of `VideoPlayer.Media`. A stream with
+no end shows a button that jumps to the live edge.
+
+```tsx
+<VideoPlayer.Root>
+  <HlsJsVideo playsInline src="/stream.m3u8" />
+  <VideoPlayer.Overlay />
+  <VideoPlayer.Status />
+  <VideoPlayer.Controls>
+    <VideoPlayer.PlayButton />
+    <VideoPlayer.LiveButton />
+    <VideoPlayer.SettingsMenu />
+  </VideoPlayer.Controls>
+</VideoPlayer.Root>
+```
+
+The casting button appears when the browser finds a device, such as AirPlay in Safari. Google Cast
+needs the `@videojs/google-cast` extension.
+
+## API reference
+
+### VideoPlayer
+
+| Prop            | Type                          | Default | Description                                |
+| --------------- | ----------------------------- | ------- | ------------------------------------------ |
+| `src`           | `string`                      | —       | Address of the video.                      |
+| `poster`        | `string`                      | —       | Image shown before it plays.               |
+| `title`         | `string`                      | —       | Name of what plays, and of the player.     |
+| `artist`        | `string`                      | —       | Author, for the system's media controls.   |
+| `artwork`       | `string`                      | —       | Image for the system's media controls.     |
+| `seekSeconds`   | `number`                      | `10`    | Seconds that buttons, keys, and taps move. |
+| `playbackRates` | `number[]`                    | —       | Speeds in the menu.                        |
+| `labels`        | `Partial<TMediaPlayerLabels>` | —       | Translations of the accessible names.      |
+
+`autoPlay`, `loop`, `muted`, `preload`, and `crossOrigin` go to the `<video>` element.
+
+## Accessibility
+
+<Callout title="Give captions">A video with speech needs a captions track.</Callout>
+
+- With focus inside the player: Space or K plays and pauses, the left and right arrows or J and L
+  seek, up and down change the volume, M mutes, F enters full screen, C shows captions, I opens
+  picture in picture, `<` and `>` change the speed, and 0 to 9 jump to that tenth.
+- A click plays or pauses. On touch, a tap shows the controls and a double tap on a side seeks.
+- Names are in English by default. Change them with `labels`.

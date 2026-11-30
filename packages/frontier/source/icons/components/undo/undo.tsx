@@ -1,0 +1,12 @@
+import { createIcon } from '../../create-icon.js'
+import type { TIconNode } from '../../types.js'
+
+const iconNode: TIconNode = [
+  ['path', { d: 'M9 14 4 9l5-5' }],
+  ['path', { d: 'M4 9h10.5a5.5 5.5 0 0 1 0 11H11' }],
+]
+
+/**
+ * Reverts the last change.
+ */
+export const Undo = createIcon({ name: 'Undo', iconNode })

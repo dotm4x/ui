@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "volume",
+  "description": "Represents sound.",
+  "keywords": ["volume", "sound", "speaker"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["represents sound"]
+}

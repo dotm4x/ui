@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "repeat",
+  "description": "Repeats playback.",
+  "keywords": ["repeat", "loop"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["repeats playback"]
+}

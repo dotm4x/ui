@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "minimize",
+  "description": "Exits full screen.",
+  "keywords": ["fullscreen", "shrink"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["exits full screen"]
+}

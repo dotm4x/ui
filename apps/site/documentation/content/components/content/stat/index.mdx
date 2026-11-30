@@ -1,0 +1,43 @@
+---
+title: Stat
+description: A metric with its label, figure, and change.
+---
+
+## Usage
+
+```tsx
+import { Stat } from '@rayscale/frontier'
+
+export function Example() {
+  return (
+    <Stat.Group>
+      <Stat.Root>
+        <Stat.Label>Cancellations</Stat.Label>
+        <Stat.Value value={27} />
+        <Stat.Change goodWhen="down" value={-0.12} />
+      </Stat.Root>
+    </Stat.Group>
+  )
+}
+```
+
+## Examples
+
+### Default
+
+<Demo name="default" />
+
+## API reference
+
+| Part               | Description                                                       |
+| ------------------ | ----------------------------------------------------------------- |
+| `Stat.Group`       | Metrics in as many columns as fit.                                |
+| `Stat.Root`        | The card of one metric.                                           |
+| `Stat.Label`       | What is measured.                                                 |
+| `Stat.Value`       | `value` with `format` and `locale`, or any children.              |
+| `Stat.Change`      | `value`, `goodWhen` (`'up'` by default), and children as context. |
+| `Stat.Description` | Any other detail, such as a chart.                                |
+
+## Accessibility
+
+The arrow is decorative: the sign of the number says which way it moved, so keep one in `format`.

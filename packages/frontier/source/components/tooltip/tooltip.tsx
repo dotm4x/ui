@@ -1,6 +1,8 @@
 import { Tooltip as BaseTooltip } from '@base-ui/react/tooltip'
 import { cloneElement, type ReactElement, useId } from 'react'
 
+import { usePortalContainer } from '../../internal/helpers/portal-container.js'
+
 import './tooltip.css'
 
 /** Preferred side of the trigger where the tooltip is displayed. */
@@ -35,6 +37,7 @@ export function Tooltip({
   placement = 'top',
 }: TTooltipProps): ReactElement {
   const tooltipId = useId()
+  const portal = usePortalContainer()
   const existingDescribedBy = children.props['aria-describedby']
   const describedBy = disabled
     ? existingDescribedBy
@@ -50,7 +53,7 @@ export function Tooltip({
         />
       </span>
       {!disabled && (
-        <BaseTooltip.Portal keepMounted>
+        <BaseTooltip.Portal keepMounted {...portal}>
           <BaseTooltip.Positioner side={placement} sideOffset={6}>
             <BaseTooltip.Popup id={tooltipId} role="tooltip" className="frontier-tooltip__content">
               {content}

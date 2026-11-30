@@ -21,6 +21,7 @@ export const Slider = forwardRef<HTMLDivElement, TSliderProps>(function Slider(
     'aria-label': ariaLabel,
     'aria-labelledby': ariaLabelledBy,
     'aria-valuetext': ariaValueText,
+    buffered,
     className,
     defaultValue,
     description,
@@ -285,6 +286,19 @@ export const Slider = forwardRef<HTMLDivElement, TSliderProps>(function Slider(
       )}
       <BaseSlider.Control className="frontier-slider__control">
         <BaseSlider.Track className="frontier-slider__track">
+          {buffered !== undefined && (
+            <span
+              className="frontier-slider__buffered"
+              aria-hidden
+              style={
+                {
+                  '--_slider-buffered': `${String(
+                    getMarkPercentage(Math.min(Math.max(buffered, min), max), min, max),
+                  )}%`,
+                } as CSSProperties
+              }
+            />
+          )}
           <BaseSlider.Indicator className="frontier-slider__indicator" />
           {resolvedMarks.map((mark) => (
             <span

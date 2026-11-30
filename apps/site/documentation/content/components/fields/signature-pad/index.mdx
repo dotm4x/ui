@@ -1,0 +1,66 @@
+---
+title: Signature pad
+description: A pad to sign on with a mouse, a finger, or a pen.
+---
+
+## Usage
+
+```tsx
+import { SignaturePad } from '@rayscale/frontier'
+
+export function Example() {
+  return <SignaturePad label="Signature" name="signature" />
+}
+```
+
+## Examples
+
+### Default
+
+<Demo name="default" />
+
+### Export
+
+The value is the list of strokes. Keep it to draw the signature again, or turn it into a picture.
+
+```tsx
+const [signature, setSignature] = useState<TSignature>([])
+
+const svg = signatureToSvg(signature, { color: '#000000' })
+const png = await signatureToImage(signature)
+```
+
+With `name`, a form receives an SVG data URL in black, or an empty value. A hidden field is not
+checked by the browser, so check that it has a value before accepting it.
+
+## API reference
+
+### SignaturePad
+
+It accepts the attributes of a `div`. `ref` is forwarded to the outer element.
+
+| Prop            | Type                           | Default       | Description                           |
+| --------------- | ------------------------------ | ------------- | ------------------------------------- |
+| `value`         | `TSignature`                   | —             | Strokes, in controlled mode.          |
+| `defaultValue`  | `TSignature`                   | `[]`          | Strokes to start with.                |
+| `onValueChange` | `(value: TSignature) => void`  | —             | Called after each change.             |
+| `label`         | `ReactNode`                    | —             | Name of the field.                    |
+| `description`   | `ReactNode`                    | —             | Help under the pad.                   |
+| `error`         | `ReactNode`                    | —             | Message that marks it invalid.        |
+| `invalid`       | `boolean`                      | `false`       | Marks it invalid without a message.   |
+| `disabled`      | `boolean`                      | `false`       | Turns the pad off.                    |
+| `readOnly`      | `boolean`                      | `false`       | Shows a signature without editing.    |
+| `name`          | `string`                       | —             | Name in a form.                       |
+| `form`          | `string`                       | —             | Id of its form.                       |
+| `placeholder`   | `string`                       | `'Sign here'` | Text on the empty pad.                |
+| `strokeWidth`   | `number`                       | `8`           | Thickness of the strokes.             |
+| `labels`        | `Partial<TSignaturePadLabels>` | —             | Translations of the accessible names. |
+
+## Accessibility
+
+<Callout title="Offer another way to sign">
+  Drawing needs a pointer. Let people who cannot draw type their name or upload a picture instead.
+</Callout>
+
+- Ctrl or Command with Z undoes a stroke while focus is on the pad.
+- Names are in English by default. Change them with `labels` and `placeholder`.
