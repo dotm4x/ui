@@ -146,7 +146,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, TPhoneInputProps>(functio
                 {renderFlag(selected)}
               </span>
               <span>+{getCountryCallingCode(selected)}</span>
-              <ChevronDown size={16} />
+              <ChevronDown />
             </Button>
           </Popover.Trigger>
           <Popover.Content

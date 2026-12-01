@@ -159,7 +159,7 @@ export function Emoji(): ReactElement {
       disabled={inactive}
       render={
         <EmojiPicker
-          className="frontier-rich-text-editor__emoji"
+          className="frontier-rich-text-editor__control frontier-rich-text-editor__emoji"
           placeholder={labels.emoji}
           value={null}
           onValueChange={(emoji) => {

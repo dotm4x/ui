@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { createRef } from 'react'
 import { describe, expect, it } from 'vitest'
 
@@ -29,6 +29,18 @@ describe('Icon', () => {
     expect(container.querySelector('[data-testid="default"]')).toHaveAttribute('width', '24')
     expect(container.querySelector('[data-testid="small"]')).toHaveAttribute('width', '16')
     expect(container.querySelector('[data-testid="small"]')).toHaveAttribute('height', '16')
+  })
+
+  it('marks a size that was asked for, so the scale of the controls leaves it alone', () => {
+    render(
+      <>
+        <Check data-testid="scaled" />
+        <Check data-testid="asked" size={24} />
+      </>,
+    )
+
+    expect(screen.getByTestId('scaled')).not.toHaveAttribute('data-sized')
+    expect(screen.getByTestId('asked')).toHaveAttribute('data-sized')
   })
 
   it('forwards its class name, native props, and ref', () => {

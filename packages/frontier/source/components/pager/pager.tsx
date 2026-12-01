@@ -24,9 +24,9 @@ function PagerLink({
       <Card className="frontier-pager__card">
         <Card.Header>
           <span className="frontier-pager__direction">
-            {nextState ? null : <ChevronLeft aria-hidden="true" size={16} />}
+            {nextState ? null : <ChevronLeft aria-hidden="true" />}
             {directionLabel}
-            {nextState ? <ChevronRight aria-hidden="true" size={16} /> : null}
+            {nextState ? <ChevronRight aria-hidden="true" /> : null}
           </span>
           <Card.Title as="p" className="frontier-pager__title">
             {item.label}

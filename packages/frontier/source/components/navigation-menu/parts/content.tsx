@@ -35,7 +35,6 @@ export const NavigationMenuTrigger = forwardRef<HTMLButtonElement, TNavigationMe
           className="frontier-navigation-menu__trigger-icon"
           aria-hidden="true"
           focusable="false"
-          size={16}
         />
       </BaseNavigationMenu.Trigger>
     )

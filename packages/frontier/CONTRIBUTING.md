@@ -237,7 +237,9 @@ the component that first needed them.
 - Draw on the 24-unit grid. The SVG carries the stroke, caps, and joins for designers, and the
   `Icon` primitive applies the same icon tokens at runtime; a component never sets its own stroke,
   cap, or size.
-- Size icons with the named scale (`inline`, `control`, `standalone`) instead of raw pixels.
+- Size icons with the named scale (`--frontier-icon-size-inline`, `-control`, `-standalone`) instead
+  of raw pixels. Icons inside controls take `control` by themselves; set `--frontier-icon-size` on a
+  control for another step, and give an icon a `size` only when it must not follow the scale.
 - Icons are decorative: they are hidden from assistive technology, and the control that contains one
   carries the accessible name.
 - Add an icon only when no existing icon carries the meaning.

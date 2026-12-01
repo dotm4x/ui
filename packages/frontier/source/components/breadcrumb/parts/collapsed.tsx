@@ -13,7 +13,7 @@ export function BreadcrumbCollapsed({ entries }: { entries: ReactNode[] }): Reac
           className="frontier-breadcrumb__trigger"
           aria-label="Show hidden breadcrumb items"
         >
-          <Ellipsis size={16} aria-hidden="true" />
+          <Ellipsis aria-hidden="true" />
         </button>
       </DropdownMenu.Trigger>
       <DropdownMenu.Content align="start">{entries.map(renderHiddenEntry)}</DropdownMenu.Content>

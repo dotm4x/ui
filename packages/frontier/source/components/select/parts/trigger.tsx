@@ -61,7 +61,7 @@ export const SelectIcon = forwardRef<HTMLSpanElement, TSelectIconProps>(function
       className={classNames('frontier-select__icon', className)}
       {...props}
     >
-      {children ?? <ChevronDown size={16} aria-hidden="true" />}
+      {children ?? <ChevronDown aria-hidden="true" />}
     </BaseSelect.Icon>
   )
 })

@@ -4,6 +4,28 @@
     flex: none;
   }
 
+  /* Size. Inside a control an icon takes its size from the scale, not from the grid it is drawn
+     on. A control chooses another step with `--frontier-icon-size`. The rule has no specificity,
+     so a component can size its icons itself, and a `size` given to an icon always wins. */
+  :where(
+      button,
+      a[href],
+      summary,
+      [role='button'],
+      [role='link'],
+      [role='tab'],
+      [role='radio'],
+      [role='menuitem'],
+      [role='menuitemcheckbox'],
+      [role='menuitemradio'],
+      [role='option'],
+      [role='treeitem']
+    )
+    :where(.frontier-icon:not([data-sized])) {
+    inline-size: var(--frontier-icon-size, var(--frontier-icon-size-control));
+    block-size: var(--frontier-icon-size, var(--frontier-icon-size-control));
+  }
+
   /* Movement. An icon moves while it is told to with `data-animate`, or while the control that
      holds it is hovered, focused, pressed, or highlighted. Any button, link, tab, menu item, or
      option is such a control, and `data-icon-trigger` marks any other. At rest it is the icon as

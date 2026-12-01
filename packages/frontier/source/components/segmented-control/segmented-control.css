@@ -171,8 +171,8 @@
   }
 
   .frontier-segmented-control__icon > :where(svg) {
-    width: 1.15em;
-    height: 1.15em;
+    width: var(--frontier-icon-size-inline);
+    height: var(--frontier-icon-size-inline);
   }
 
   .frontier-segmented-control__label {

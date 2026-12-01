@@ -54,7 +54,7 @@ export function FileUploadList({
               aria-label={addLabel}
               onClick={openPicker}
             >
-              <Plus size={22} aria-hidden="true" />
+              <Plus aria-hidden="true" />
             </button>
           </li>
         )}
@@ -131,7 +131,7 @@ export function FileUploadPreview({ className, ...props }: TFileUploadPreviewPro
       {imageUrl ? (
         <img className="frontier-file-upload__image" src={imageUrl} alt="" />
       ) : (
-        <Icon size={18} aria-hidden="true" />
+        <Icon aria-hidden="true" />
       )}
     </span>
   )
@@ -194,7 +194,7 @@ export function FileUploadRemove({
       }}
       {...props}
     >
-      {children ?? <X size={16} aria-hidden="true" />}
+      {children ?? <X aria-hidden="true" />}
     </Button>
   )
 }

@@ -25,7 +25,7 @@ export function BreadcrumbDropdown({ label, items }: TBreadcrumbDropdownProps): 
       <DropdownMenu.Trigger>
         <button type="button" className="frontier-breadcrumb__trigger">
           {label}
-          <ChevronDown size={14} aria-hidden="true" />
+          <ChevronDown aria-hidden="true" />
         </button>
       </DropdownMenu.Trigger>
       <DropdownMenu.Content align="start">

@@ -59,9 +59,7 @@ export function CopyButton({
   }
 
   // Icons of the caller are swapped as they are; the built-in pair turns one into the other.
-  const swapped = copied
-    ? (copiedIcon ?? <Check animate size={16} />)
-    : (icon ?? <Copy size={16} />)
+  const swapped = copied ? (copiedIcon ?? <Check animate />) : (icon ?? <Copy />)
 
   return (
     <>
@@ -77,7 +75,7 @@ export function CopyButton({
         variant={variant}
       >
         {icon === undefined && copiedIcon === undefined ? (
-          <MorphIcon icon={copied ? Check : Copy} size={16} />
+          <MorphIcon icon={copied ? Check : Copy} />
         ) : (
           swapped
         )}

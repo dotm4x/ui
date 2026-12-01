@@ -77,8 +77,8 @@
   }
 
   .frontier-item__media > :where(svg) {
-    inline-size: var(--frontier-spacing-5);
-    block-size: var(--frontier-spacing-5);
+    inline-size: var(--frontier-icon-size-control);
+    block-size: var(--frontier-icon-size-control);
   }
 
   .frontier-item__media > :where(img) {

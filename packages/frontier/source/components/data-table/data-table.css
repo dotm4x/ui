@@ -39,11 +39,9 @@
 
   .frontier-data-table__sort-icons {
     display: inline-flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    width: 0.75rem;
-    height: 1rem;
+    min-width: var(--frontier-icon-size-control);
     color: var(--frontier-color-text-subtle);
     line-height: 1;
   }

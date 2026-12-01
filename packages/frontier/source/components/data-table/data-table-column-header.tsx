@@ -29,12 +29,12 @@ export function DataTableColumnHeader<TData extends RowData, TValue = unknown>({
       <span>{title}</span>
       <span aria-hidden="true" className="frontier-data-table__sort-icons">
         {sorted === 'asc' || sorted === 'desc' ? (
-          <MorphIcon icon={sorted === 'asc' ? ArrowUp : ArrowDown} size={12} />
+          <MorphIcon icon={sorted === 'asc' ? ArrowUp : ArrowDown} />
         ) : null}
         {sorted === false ? (
           <>
-            <ArrowUp size={9} />
-            <ArrowDown size={9} />
+            <ArrowUp size={12} />
+            <ArrowDown size={12} />
           </>
         ) : null}
       </span>

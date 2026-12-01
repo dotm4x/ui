@@ -16,7 +16,7 @@ export const CommandInput = forwardRef<HTMLInputElement, TCommandInputProps>(fun
         ref={ref}
         aria-label="Search commands"
         placeholder="Search commands"
-        render={<Input leadingIcon={<Search size={16} aria-hidden="true" />} />}
+        render={<Input leadingIcon={<Search aria-hidden="true" />} />}
         {...props}
       />
     </div>

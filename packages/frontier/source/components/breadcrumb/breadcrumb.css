@@ -63,4 +63,14 @@
   .frontier-breadcrumb__menu-link {
     text-decoration: none;
   }
+
+  /* A trail is small text, so its icons are the smaller step. */
+  .frontier-breadcrumb {
+    --frontier-icon-size: var(--frontier-icon-size-inline);
+  }
+
+  .frontier-breadcrumb__separator > :where(svg) {
+    inline-size: var(--frontier-icon-size-inline);
+    block-size: var(--frontier-icon-size-inline);
+  }
 }

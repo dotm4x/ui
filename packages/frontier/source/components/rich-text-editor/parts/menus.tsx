@@ -39,7 +39,7 @@ export function BlockType(): ReactElement {
           render={<Button size="small" variant="ghost" />}
         >
           <span>{labels.blocks[selection.block]}</span>
-          <ChevronDown size={16} />
+          <ChevronDown />
         </Toolbar.Button>
       </DropdownMenu.Trigger>
       <DropdownMenu.Content aria-label={labels.blockType}>

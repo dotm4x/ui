@@ -95,8 +95,8 @@
 
   .frontier-image-cropper__zoom > :where(svg) {
     flex: none;
-    inline-size: var(--frontier-spacing-4);
-    block-size: var(--frontier-spacing-4);
+    inline-size: var(--frontier-icon-size-control);
+    block-size: var(--frontier-icon-size-control);
   }
 
   .frontier-image-cropper[data-disabled] .frontier-image-cropper__frame {

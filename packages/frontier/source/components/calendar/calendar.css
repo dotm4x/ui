@@ -27,8 +27,8 @@
   }
 
   .frontier-calendar__nav-icon {
-    width: var(--frontier-spacing-4);
-    height: var(--frontier-spacing-4);
+    width: var(--frontier-icon-size-control);
+    height: var(--frontier-icon-size-control);
   }
   .frontier-calendar__viewport {
     position: relative;

@@ -59,7 +59,7 @@ export function FileUploadIcon({
       {...props}
       aria-hidden="true"
     >
-      {children ?? <Upload animate={dragging} size={20} />}
+      {children ?? <Upload animate={dragging} />}
     </span>
   )
 }
@@ -105,7 +105,7 @@ export function FileUploadTrigger({
       }}
       {...props}
     >
-      {children ?? (inlineState ? <Paperclip size={16} aria-hidden="true" /> : 'Browse files')}
+      {children ?? (inlineState ? <Paperclip aria-hidden="true" /> : 'Browse files')}
     </Button>
   )
 }

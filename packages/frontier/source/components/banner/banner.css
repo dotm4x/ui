@@ -83,8 +83,8 @@
   }
 
   .frontier-banner__icon > :where(svg) {
-    inline-size: var(--frontier-spacing-4);
-    block-size: var(--frontier-spacing-4);
+    inline-size: var(--frontier-icon-size-control);
+    block-size: var(--frontier-icon-size-control);
   }
 
   .frontier-banner__message {

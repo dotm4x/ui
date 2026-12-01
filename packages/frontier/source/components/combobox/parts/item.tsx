@@ -22,7 +22,7 @@ export const ComboboxItem = forwardRef<HTMLDivElement, TComboboxItemProps>(funct
     >
       <span className="frontier-combobox__item-text frontier-option__text">{children}</span>
       <BaseCombobox.ItemIndicator className="frontier-combobox__item-indicator frontier-option__indicator">
-        <Check size={16} aria-hidden="true" />
+        <Check aria-hidden="true" />
       </BaseCombobox.ItemIndicator>
     </BaseCombobox.Item>
   )
