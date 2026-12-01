@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
+import { findCommand } from './helpers/find-command.js'
 import { isSafeImage, isSafeLink, toLink } from './helpers/safe-url.js'
 import { RichTextEditor } from './index.js'
 
@@ -159,6 +160,13 @@ describe('RichTextEditor', () => {
     expect(content()).toHaveAttribute('contenteditable', 'false')
     // A toolbar keeps its disabled buttons focusable, and says that they are off.
     expect(screen.getByRole('button', { name: 'Bold' })).toHaveAttribute('aria-disabled', 'true')
+  })
+
+  it('opens the block menu for a slash that starts a word', () => {
+    expect(findCommand('/')).toEqual({ query: '', start: 0 })
+    expect(findCommand('Write /head')).toEqual({ query: 'head', start: 6 })
+    expect(findCommand('and/or')).toBeUndefined()
+    expect(findCommand('/ done')).toBeUndefined()
   })
 
   it('accepts only addresses that cannot run code', () => {

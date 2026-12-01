@@ -40,6 +40,8 @@
   button.frontier-rich-text-editor__control {
     flex: none;
     inline-size: var(--frontier-control-size-small);
+    min-inline-size: var(--frontier-control-size-small);
+    block-size: var(--frontier-control-size-small);
     min-block-size: var(--frontier-control-size-small);
     padding: 0;
   }
@@ -285,11 +287,8 @@
   }
 
   .frontier-rich-text-editor__slash {
-    position: absolute;
-    inset-block-start: var(--frontier-spacing-6);
-    z-index: var(--frontier-layer-overlay);
     min-inline-size: 12rem;
-    max-block-size: 20rem;
+    max-block-size: min(20rem, var(--available-height, 20rem));
     overflow: auto;
   }
 }
