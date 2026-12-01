@@ -2,7 +2,7 @@
 
 import { type ReactElement, useEffect, useRef, useState } from 'react'
 
-import { Check, Copy } from '../../icons/index.js'
+import { Check, Copy, MorphIcon } from '../../icons/index.js'
 import { copyToClipboard } from '../../internal/helpers/clipboard.js'
 import { Button } from '../button/button.js'
 
@@ -58,6 +58,11 @@ export function CopyButton({
     accessibleLabel = copied ? copiedLabel : label
   }
 
+  // Icons of the caller are swapped as they are; the built-in pair turns one into the other.
+  const swapped = copied
+    ? (copiedIcon ?? <Check animate size={16} />)
+    : (icon ?? <Copy size={16} />)
+
   return (
     <>
       <Button
@@ -71,9 +76,11 @@ export function CopyButton({
         type={type}
         variant={variant}
       >
-        {copied
-          ? (copiedIcon ?? <Check animate aria-hidden="true" size={16} />)
-          : (icon ?? <Copy aria-hidden="true" size={16} />)}
+        {icon === undefined && copiedIcon === undefined ? (
+          <MorphIcon icon={copied ? Check : Copy} size={16} />
+        ) : (
+          swapped
+        )}
         {showLabel ? <span>{copied ? copiedLabel : label}</span> : null}
       </Button>
       <span

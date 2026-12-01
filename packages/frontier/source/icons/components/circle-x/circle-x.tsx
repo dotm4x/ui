@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/circle-x/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -10,4 +11,4 @@ const iconNode: TIconNode = [
 /**
  * Marks a failure or an error.
  */
-export const CircleX = createIcon({ name: 'CircleX', iconNode })
+export const CircleX = createAnimatedIcon({ name: 'CircleX', iconNode, ...ownMotion })

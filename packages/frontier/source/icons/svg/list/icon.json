@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "list",
+  "description": "A bulleted list.",
+  "keywords": ["list", "editor"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": ["a bulleted list"]
+}

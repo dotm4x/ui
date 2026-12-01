@@ -226,6 +226,11 @@ the component that first needed them.
 - Add an icon as `source/icons/svg/{name}/icon.svg` plus an `icon.json` that satisfies
   `source/icons/metadata.schema.json`. That pair is the only source: the React components, the
   barrel, and the metadata module are generated from it.
+- Every icon has an animation of its own, in an `animation.ts` beside its SVG that exports
+  `ownMotion`. Its tracks move shapes by their order in the generated component, which groups them
+  by element, keep the icon whole (no
+  stroke tracing itself), and end as the icon is drawn.
+  A `morph` form is three strokes of five points, with an unused stroke hidden on a drawn one.
 - Run `pnpm --filter @rayscale/frontier generate:icons` after changing an icon source. The build
   regenerates everything through `prebuild`, so never edit `components/`, `generated.ts`, or
   `metadata.generated.ts` by hand.

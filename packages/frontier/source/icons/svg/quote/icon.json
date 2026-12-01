@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "quote",
+  "description": "Quotes someone.",
+  "keywords": ["quote", "editor"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": ["quotes someone"]
+}

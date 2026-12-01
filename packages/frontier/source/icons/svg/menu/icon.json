@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "menu",
+  "description": "Opens a menu.",
+  "keywords": ["menu", "hamburger", "navigation"],
+  "categories": ["navigation"],
+  "aliases": ["hamburger"],
+  "useCases": ["opens a menu"]
+}

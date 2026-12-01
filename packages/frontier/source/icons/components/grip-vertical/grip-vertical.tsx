@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/grip-vertical/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -13,4 +14,4 @@ const iconNode: TIconNode = [
 /**
  * Marks a handle that is dragged to move something.
  */
-export const GripVertical = createIcon({ name: 'GripVertical', iconNode })
+export const GripVertical = createAnimatedIcon({ name: 'GripVertical', iconNode, ...ownMotion })

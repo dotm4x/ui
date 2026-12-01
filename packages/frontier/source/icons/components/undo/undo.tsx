@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/undo/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -9,4 +10,4 @@ const iconNode: TIconNode = [
 /**
  * Reverts the last change.
  */
-export const Undo = createIcon({ name: 'Undo', iconNode })
+export const Undo = createAnimatedIcon({ name: 'Undo', iconNode, ...ownMotion })

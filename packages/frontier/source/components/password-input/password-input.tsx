@@ -1,6 +1,6 @@
 import { forwardRef, useId, useState } from 'react'
 
-import { Eye, EyeOff } from '../../icons/index.js'
+import { Eye, EyeOff, MorphIcon } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import { Button } from '../button/button.js'
 import { Input, type TInputProps } from '../input/input.js'
@@ -38,7 +38,6 @@ export const PasswordInput = forwardRef<HTMLInputElement, TPasswordInputProps>(
     const generatedId = useId()
     const inputId = id ?? generatedId
     const [visible, setVisible] = useState(false)
-    const Icon = visible ? EyeOff : Eye
 
     return (
       <Input
@@ -64,7 +63,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, TPasswordInputProps>(
               setVisible(!visible)
             }}
           >
-            <Icon aria-hidden="true" />
+            <MorphIcon icon={visible ? EyeOff : Eye} />
           </Button>
         }
       />

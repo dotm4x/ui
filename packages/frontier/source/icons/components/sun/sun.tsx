@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/sun/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -16,4 +17,4 @@ const iconNode: TIconNode = [
 /**
  * Represents the light theme or day.
  */
-export const Sun = createIcon({ name: 'Sun', iconNode })
+export const Sun = createAnimatedIcon({ name: 'Sun', iconNode, ...ownMotion })

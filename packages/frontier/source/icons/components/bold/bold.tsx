@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/bold/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -9,4 +10,4 @@ const iconNode: TIconNode = [
 /**
  * Applies bold emphasis to text.
  */
-export const Bold = createIcon({ name: 'Bold', iconNode })
+export const Bold = createAnimatedIcon({ name: 'Bold', iconNode, ...ownMotion })

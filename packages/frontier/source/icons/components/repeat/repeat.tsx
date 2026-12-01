@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/repeat/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -11,4 +12,4 @@ const iconNode: TIconNode = [
 /**
  * Repeats playback.
  */
-export const Repeat = createIcon({ name: 'Repeat', iconNode })
+export const Repeat = createAnimatedIcon({ name: 'Repeat', iconNode, ...ownMotion })

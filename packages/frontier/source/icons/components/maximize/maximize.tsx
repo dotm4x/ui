@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/maximize/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -11,4 +12,4 @@ const iconNode: TIconNode = [
 /**
  * Enters full screen.
  */
-export const Maximize = createIcon({ name: 'Maximize', iconNode })
+export const Maximize = createAnimatedIcon({ name: 'Maximize', iconNode, ...ownMotion })

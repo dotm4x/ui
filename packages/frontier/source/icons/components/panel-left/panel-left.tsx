@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/panel-left/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -9,4 +10,4 @@ const iconNode: TIconNode = [
 /**
  * Toggles a side panel.
  */
-export const PanelLeft = createIcon({ name: 'PanelLeft', iconNode })
+export const PanelLeft = createAnimatedIcon({ name: 'PanelLeft', iconNode, ...ownMotion })

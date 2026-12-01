@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/triangle-alert/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -10,4 +11,4 @@ const iconNode: TIconNode = [
 /**
  * Warns about a risk or a problem.
  */
-export const TriangleAlert = createIcon({ name: 'TriangleAlert', iconNode })
+export const TriangleAlert = createAnimatedIcon({ name: 'TriangleAlert', iconNode, ...ownMotion })

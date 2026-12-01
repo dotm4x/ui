@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/rotate-cw/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -9,4 +10,4 @@ const iconNode: TIconNode = [
 /**
  * Goes forward a few seconds.
  */
-export const RotateCw = createIcon({ name: 'RotateCw', iconNode })
+export const RotateCw = createAnimatedIcon({ name: 'RotateCw', iconNode, ...ownMotion })

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "redo",
+  "description": "Does it again.",
+  "keywords": ["redo", "editor"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["does it again"]
+}

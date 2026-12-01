@@ -36,25 +36,49 @@ An icon is decorative: it is hidden from assistive technology, and the control t
 
 ## Movement
 
-Every icon moves in one way that matches its meaning. Arrows and chevrons nudge along their direction. A plus, a cross, and a gear turn. A check and a pulse draw themselves. A bell rings, and a warning shakes. A loader sweeps. Documents, folders, and boxes lift. Tools such as a pen or a search tilt, and the rest pop.
+Every built-in icon has an animation of its own, in which its shapes move on their own timing: the
+bell swings and its clapper follows, the arrow shoots ahead of its shaft, a file lifts its corner.
+The icon stays whole while it moves, and ends as it is drawn.
 
-The control that holds the icon starts the movement, so an icon moves when its control is hovered, focused, pressed, or highlighted. Any button, link, tab, menu item, or option is such a control, and disabled ones do not start it. Icons return to the icon as drawn when the control is left.
+The control that holds the icon starts it, so an icon plays when its control is hovered, focused,
+pressed, or highlighted. Any button, link, tab, menu item, or option is such a control,
+`data-icon-trigger` marks any other, and disabled ones do not start it.
 
 ### In a button
 
 <Demo name="buttons" />
 
-### Completion
+## Playing an icon
 
-The check of a copied value draws itself as it appears.
-
-<Demo name="copied" />
-
-### Progress
-
-Set `animate` to move an icon without a control. A loader sweeps while it is set.
+Set `animate` to play an icon when it appears or when something happens, without a control.
+`LoaderCircle` repeats for as long as it is set.
 
 <Demo name="progress" />
+
+### From code
+
+Create controls with `useIconAnimation`, pass them to one or more icons with `controls`,
+and call `play` when something happens. `play` resolves when the animation ends.
+
+<Demo name="from-code" />
+
+### Turning into another icon
+
+`MorphIcon` shows the icon given to `icon`, and turns it into the next one when it changes. `Play`,
+`Pause`, `Stop`, `X`, `Menu`, `Check`, `Copy`, `Plus`, `Minus`, the arrows, and the chevrons change
+shape between any two of them. Other pairs fade, and the new icon plays its animation. Media
+players, `CopyButton`, `PasswordInput`, `VoiceRecorder`, `ModelViewer`, and sorted data table
+columns use it.
+
+<Demo name="morph" />
+
+## Generic movements
+
+The `motion` prop gives an icon one generic movement instead: a nudge in a direction, `turn`,
+`draw`, `ring`, `shake`, `sweep`, `pop`, `lift`, or `tilt`. On a built-in icon it replaces the
+animation of its own, and `createIcon` takes it for custom icons.
+
+## Reduced motion
 
 Movement is removed when the reduced motion preference is on, and the icon stays as drawn. Never rely on movement alone to show a state.
 

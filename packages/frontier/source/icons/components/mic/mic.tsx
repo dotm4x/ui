@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/mic/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -10,4 +11,4 @@ const iconNode: TIconNode = [
 /**
  * Records sound.
  */
-export const Mic = createIcon({ name: 'Mic', iconNode })
+export const Mic = createAnimatedIcon({ name: 'Mic', iconNode, ...ownMotion })

@@ -7,6 +7,7 @@ import { Spinner } from '../../../components/spinner/index.js'
 import { Tooltip } from '../../../components/tooltip/index.js'
 import {
   Cast,
+  MorphIcon,
   Pause,
   Play,
   Repeat,
@@ -90,7 +91,7 @@ export function PlayButton({ className, variant }: TMediaPlayButtonProps): React
         }
       }}
     >
-      {paused ? <Play /> : <Pause />}
+      <MorphIcon icon={paused ? Play : Pause} />
     </ControlButton>
   )
 }
@@ -137,7 +138,7 @@ export function VolumeControl({ className }: TMediaControlProps): ReactElement {
           }
         }}
       >
-        {silent ? <VolumeOff /> : <Volume />}
+        <MorphIcon icon={silent ? VolumeOff : Volume} />
       </ControlButton>
       {availability === 'available' && (
         <Slider

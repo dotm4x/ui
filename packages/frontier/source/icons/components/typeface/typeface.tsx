@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/typeface/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -11,4 +12,4 @@ const iconNode: TIconNode = [
 /**
  * A capital and a lowercase letter that stand for a typeface.
  */
-export const Typeface = createIcon({ name: 'Typeface', iconNode })
+export const Typeface = createAnimatedIcon({ name: 'Typeface', iconNode, ...ownMotion })

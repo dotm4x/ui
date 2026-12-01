@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/square-pen/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -9,4 +10,4 @@ const iconNode: TIconNode = [
 /**
  * Edits content.
  */
-export const SquarePen = createIcon({ name: 'SquarePen', iconNode })
+export const SquarePen = createAnimatedIcon({ name: 'SquarePen', iconNode, ...ownMotion })

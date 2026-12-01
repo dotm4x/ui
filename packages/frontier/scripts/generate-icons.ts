@@ -34,6 +34,8 @@ interface TMetadataFields {
 }
 
 interface TPreparedIcon {
+  /** Whether the source has an `animation.ts` with the icon's own motion. */
+  animated: boolean
   component: string
   description: string
   metadata: TMetadataFields
@@ -171,13 +173,26 @@ function describeIcon(component: string, metadata: TMetadataFields): string {
   return (description || `${component} icon.`).replace(/\*\//g, '*\\/')
 }
 
-function generateComponent({ component, description, nodes }: TPreparedIcon): string {
+function generateComponent({
+  animated,
+  component,
+  description,
+  name,
+  nodes,
+}: TPreparedIcon): string {
   const nodeLiteral = nodes
     .map(([tag, attributes]) => `  [${JSON.stringify(tag)}, ${JSON.stringify(attributes)}],`)
     .join('\n')
 
-  return `import { createIcon } from '../../create-icon.js'
-import type { TIconNode } from '../../types.js'
+  const factory = animated ? 'createAnimatedIcon' : 'createIcon'
+  const factoryFile = animated ? 'create-animated-icon' : 'create-icon'
+  const motionImport = animated
+    ? `import { ownMotion } from '../../svg/${name}/animation.js'\n`
+    : ''
+  const options = animated ? ', ...ownMotion' : ''
+
+  return `import { ${factory} } from '../../${factoryFile}.js'
+${motionImport}import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
 ${nodeLiteral}
@@ -186,7 +201,7 @@ ${nodeLiteral}
 /**
  * ${description}
  */
-export const ${component} = createIcon({ name: '${component}', iconNode })
+export const ${component} = ${factory}({ name: '${component}', iconNode${options} })
 `
 }
 
@@ -257,7 +272,10 @@ function main(): void {
     const metadata = validateMetadata(name, readJson(metadataFilePath), metadataFilePath)
     const nodes = parseSvg(name, svgPath, readFileSync(svgPath, 'utf8'))
 
-    return { component, description: describeIcon(component, metadata), metadata, name, nodes }
+    const animated = existsSync(join(sourceDir, 'animation.ts'))
+    const description = describeIcon(component, metadata)
+
+    return { animated, component, description, metadata, name, nodes }
   })
 
   rmSync(componentsRoot, { force: true, recursive: true })

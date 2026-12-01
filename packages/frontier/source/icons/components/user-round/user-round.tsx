@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/user-round/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -9,4 +10,4 @@ const iconNode: TIconNode = [
 /**
  * Represents a person or an account.
  */
-export const UserRound = createIcon({ name: 'UserRound', iconNode })
+export const UserRound = createAnimatedIcon({ name: 'UserRound', iconNode, ...ownMotion })

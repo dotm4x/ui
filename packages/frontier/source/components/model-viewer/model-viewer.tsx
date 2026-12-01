@@ -9,7 +9,7 @@ import {
   useState,
 } from 'react'
 
-import { Box, Maximize, Minus, Plus, RotateCcw, X } from '../../icons/index.js'
+import { Box, Maximize, Minus, MorphIcon, Plus, RotateCcw, X } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import { portalContainerContext } from '../../internal/helpers/portal-container.js'
 import { Button } from '../button/index.js'
@@ -473,7 +473,7 @@ const Viewer = forwardRef<HTMLDivElement, TModelViewerProps>(function ModelViewe
                 label={expanded ? text.collapse : text.expand}
                 onClick={expanded ? collapse : expand}
               >
-                {expanded ? <X /> : <Maximize />}
+                <MorphIcon icon={expanded ? X : Maximize} />
               </Control>
             </div>
           )}

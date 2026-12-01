@@ -25,6 +25,63 @@ export const iconMetadata: TIconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "formatting"
+    ],
+    "component": "AlignCenter",
+    "contributors": [],
+    "description": "Centers text.",
+    "keywords": [
+      "align",
+      "center",
+      "editor"
+    ],
+    "name": "align-center",
+    "tags": [],
+    "useCases": [
+      "centers text"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "formatting"
+    ],
+    "component": "AlignLeft",
+    "contributors": [],
+    "description": "Aligns text to the left.",
+    "keywords": [
+      "align",
+      "left",
+      "editor"
+    ],
+    "name": "align-left",
+    "tags": [],
+    "useCases": [
+      "aligns text to the left"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "formatting"
+    ],
+    "component": "AlignRight",
+    "contributors": [],
+    "description": "Aligns text to the right.",
+    "keywords": [
+      "align",
+      "right",
+      "editor"
+    ],
+    "name": "align-right",
+    "tags": [],
+    "useCases": [
+      "aligns text to the right"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
       "files"
     ],
     "component": "Archive",
@@ -663,6 +720,24 @@ export const iconMetadata: TIconMetadata[] = [
     ]
   },
   {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Eraser",
+    "contributors": [],
+    "description": "Removes formatting.",
+    "keywords": [
+      "eraser",
+      "editor"
+    ],
+    "name": "eraser",
+    "tags": [],
+    "useCases": [
+      "removes formatting"
+    ]
+  },
+  {
     "aliases": [
       "show",
       "view"
@@ -905,6 +980,24 @@ export const iconMetadata: TIconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "actions"
+    ],
+    "component": "Hyperlink",
+    "contributors": [],
+    "description": "Links to another place.",
+    "keywords": [
+      "link",
+      "editor"
+    ],
+    "name": "hyperlink",
+    "tags": [],
+    "useCases": [
+      "links to another place"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
       "communication"
     ],
     "component": "Inbox",
@@ -1047,6 +1140,62 @@ export const iconMetadata: TIconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "formatting"
+    ],
+    "component": "List",
+    "contributors": [],
+    "description": "A bulleted list.",
+    "keywords": [
+      "list",
+      "editor"
+    ],
+    "name": "list",
+    "tags": [],
+    "useCases": [
+      "a bulleted list"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "formatting"
+    ],
+    "component": "ListChecks",
+    "contributors": [],
+    "description": "A checklist.",
+    "keywords": [
+      "list",
+      "checks",
+      "editor"
+    ],
+    "name": "list-checks",
+    "tags": [],
+    "useCases": [
+      "a checklist"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "formatting"
+    ],
+    "component": "ListOrdered",
+    "contributors": [],
+    "description": "A numbered list.",
+    "keywords": [
+      "list",
+      "ordered",
+      "editor"
+    ],
+    "name": "list-ordered",
+    "tags": [],
+    "useCases": [
+      "a numbered list"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
       "status"
     ],
     "component": "LoaderCircle",
@@ -1146,6 +1295,27 @@ export const iconMetadata: TIconMetadata[] = [
     "tags": [],
     "useCases": [
       "enters full screen"
+    ]
+  },
+  {
+    "aliases": [
+      "hamburger"
+    ],
+    "categories": [
+      "navigation"
+    ],
+    "component": "Menu",
+    "contributors": [],
+    "description": "Opens a menu.",
+    "keywords": [
+      "menu",
+      "hamburger",
+      "navigation"
+    ],
+    "name": "menu",
+    "tags": [],
+    "useCases": [
+      "opens a menu"
     ]
   },
   {
@@ -1354,6 +1524,24 @@ export const iconMetadata: TIconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "files"
+    ],
+    "component": "Picture",
+    "contributors": [],
+    "description": "A picture.",
+    "keywords": [
+      "image",
+      "editor"
+    ],
+    "name": "picture",
+    "tags": [],
+    "useCases": [
+      "a picture"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
       "actions"
     ],
     "component": "PictureInPicture",
@@ -1461,6 +1649,42 @@ export const iconMetadata: TIconMetadata[] = [
     "useCases": [
       "actions",
       "interaction"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "formatting"
+    ],
+    "component": "Quote",
+    "contributors": [],
+    "description": "Quotes someone.",
+    "keywords": [
+      "quote",
+      "editor"
+    ],
+    "name": "quote",
+    "tags": [],
+    "useCases": [
+      "quotes someone"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Redo",
+    "contributors": [],
+    "description": "Does it again.",
+    "keywords": [
+      "redo",
+      "editor"
+    ],
+    "name": "redo",
+    "tags": [],
+    "useCases": [
+      "does it again"
     ]
   },
   {
@@ -1792,6 +2016,24 @@ export const iconMetadata: TIconMetadata[] = [
     "useCases": [
       "store tab",
       "pickup in store"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "formatting"
+    ],
+    "component": "Strikethrough",
+    "contributors": [],
+    "description": "Crosses text out.",
+    "keywords": [
+      "strikethrough",
+      "editor"
+    ],
+    "name": "strikethrough",
+    "tags": [],
+    "useCases": [
+      "crosses text out"
     ]
   },
   {

@@ -418,6 +418,53 @@
     }
   }
 
+  /* Its shapes may travel past the grid while they play. */
+  .frontier-icon[data-own] {
+    overflow: visible;
+  }
+
+  /* An icon with its own animation plays it from code. The control that holds it only cues it,
+     with an animation that does nothing but report that it started. */
+  @media (prefers-reduced-motion: no-preference) {
+    :is(
+        button,
+        a[href],
+        summary,
+        [role='button'],
+        [role='link'],
+        [role='tab'],
+        [role='menuitem'],
+        [role='menuitemcheckbox'],
+        [role='menuitemradio'],
+        [role='option'],
+        [data-icon-trigger]
+      ):is(:hover, :focus-visible, :active, [data-highlighted]):not(
+        :disabled,
+        [aria-disabled='true'],
+        [data-disabled]
+      )
+      .frontier-icon[data-own] {
+      animation: frontier-icon-cue 1ms;
+    }
+
+    /* An icon that takes the place of another fades in. */
+    .frontier-icon[data-enter] > * {
+      animation: frontier-icon-enter var(--frontier-duration-enter) var(--frontier-easing-standard);
+    }
+  }
+
+  @keyframes frontier-icon-cue {
+    to {
+      visibility: visible;
+    }
+  }
+
+  @keyframes frontier-icon-enter {
+    from {
+      opacity: 0;
+    }
+  }
+
   /* Reduced motion removes the movement. A drawn icon is already complete, and the other icons
      stay as drawn. */
   @media (prefers-reduced-motion: reduce) {

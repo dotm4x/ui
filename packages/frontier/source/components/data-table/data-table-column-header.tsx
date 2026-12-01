@@ -1,7 +1,7 @@
 import type { RowData } from '@tanstack/react-table'
 import type { ReactElement } from 'react'
 
-import { ArrowDown, ArrowUp } from '../../icons/index.js'
+import { ArrowDown, ArrowUp, MorphIcon } from '../../icons/index.js'
 import { Button } from '../button/button.js'
 
 import type { TDataTableColumnHeaderProps } from './types.js'
@@ -28,8 +28,9 @@ export function DataTableColumnHeader<TData extends RowData, TValue = unknown>({
     >
       <span>{title}</span>
       <span aria-hidden="true" className="frontier-data-table__sort-icons">
-        {sorted === 'asc' ? <ArrowUp size={12} /> : null}
-        {sorted === 'desc' ? <ArrowDown size={12} /> : null}
+        {sorted === 'asc' || sorted === 'desc' ? (
+          <MorphIcon icon={sorted === 'asc' ? ArrowUp : ArrowDown} size={12} />
+        ) : null}
         {sorted === false ? (
           <>
             <ArrowUp size={9} />

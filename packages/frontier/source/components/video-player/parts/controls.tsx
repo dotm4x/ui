@@ -1,6 +1,13 @@
 import type { ReactElement } from 'react'
 
-import { Captions, Maximize, Minimize, PictureInPicture, Settings } from '../../../icons/index.js'
+import {
+  Captions,
+  Maximize,
+  Minimize,
+  MorphIcon,
+  PictureInPicture,
+  Settings,
+} from '../../../icons/index.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { useMediaContext } from '../../../internal/primitives/media/context.js'
 import {
@@ -202,7 +209,7 @@ export function FullscreenButton({ className }: TMediaControlProps): ReactElemen
         void (active ? exit() : enter()).catch(() => undefined)
       }}
     >
-      {active ? <Minimize /> : <Maximize />}
+      <MorphIcon icon={active ? Minimize : Maximize} />
     </ControlButton>
   ) : null
 }

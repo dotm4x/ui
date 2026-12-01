@@ -86,8 +86,8 @@ const Change = forwardRef<HTMLDivElement, TStatChangeProps>(function StatChange(
       data-tone={tone}
     >
       <span className="frontier-stat__amount">
-        {direction === 'up' && <ArrowUp />}
-        {direction === 'down' && <ArrowDown />}
+        {direction === 'up' && <ArrowUp animate />}
+        {direction === 'down' && <ArrowDown animate />}
         {new Intl.NumberFormat(locale, format).format(value)}
       </span>
       {children !== undefined && <span className="frontier-stat__context">{children}</span>}

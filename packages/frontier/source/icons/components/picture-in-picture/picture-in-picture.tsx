@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/picture-in-picture/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -9,4 +10,8 @@ const iconNode: TIconNode = [
 /**
  * Floats a video in a small window.
  */
-export const PictureInPicture = createIcon({ name: 'PictureInPicture', iconNode })
+export const PictureInPicture = createAnimatedIcon({
+  name: 'PictureInPicture',
+  iconNode,
+  ...ownMotion,
+})

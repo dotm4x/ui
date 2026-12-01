@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "strikethrough",
+  "description": "Crosses text out.",
+  "keywords": ["strikethrough", "editor"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": ["crosses text out"]
+}

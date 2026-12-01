@@ -2,7 +2,7 @@ import { forwardRef, type SyntheticEvent, useEffect, useRef, useState } from 're
 import WaveSurfer from 'wavesurfer.js'
 import RecordPlugin from 'wavesurfer.js/plugins/record'
 
-import { Check, Mic, Pause, Trash } from '../../icons/index.js'
+import { Check, Mic, MorphIcon, Pause, Trash } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import { formatTime } from '../../internal/primitives/media/format.js'
 import { AudioPlayer } from '../audio-player/index.js'
@@ -243,7 +243,7 @@ export const VoiceRecorder = forwardRef<HTMLDivElement, TVoiceRecorderProps>(fun
                     }
                   }}
                 >
-                  {status === 'paused' ? <Mic /> : <Pause />}
+                  <MorphIcon icon={status === 'paused' ? Mic : Pause} />
                 </Button>
               </Tooltip>
               <Tooltip content={text.finish}>

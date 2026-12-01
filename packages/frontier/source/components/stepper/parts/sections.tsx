@@ -76,7 +76,8 @@ export const StepperItem = forwardRef<HTMLLIElement, TStepperItemProps>(function
 export const StepperIndicator = forwardRef<HTMLSpanElement, TStepperIndicatorProps>(
   function StepperIndicator({ children, className, ...props }, ref) {
     const item = useStepperItem()
-    const fallback = item.status === 'completed' ? <Check /> : item.value
+    // The check draws itself as the step is completed.
+    const fallback = item.status === 'completed' ? <Check animate /> : item.value
 
     return (
       <span

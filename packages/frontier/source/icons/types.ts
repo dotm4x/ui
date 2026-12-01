@@ -30,8 +30,8 @@ export type TIconMotion =
 export type TIconProps = Omit<ComponentPropsWithoutRef<'svg'>, 'children' | 'height' | 'width'> & {
   iconNode: TIconNode
   /**
-   * The movement of the icon. Built-in icons choose their own. The icon moves when the control
-   * around it is hovered, focused, or pressed.
+   * A generic movement, played when the control around the icon is hovered, focused, or pressed.
+   * On a built-in icon it replaces the animation of its own.
    */
   motion?: TIconMotion | undefined
   /** Plays the movement while `true`, and once when the icon appears with it set. */
@@ -43,7 +43,7 @@ export type TIconProps = Omit<ComponentPropsWithoutRef<'svg'>, 'children' | 'hei
 export interface TCreateIconOptions {
   name: string
   iconNode: TIconNode
-  /** The movement of the icon. Defaults to the movement the built-in set gives this name. */
+  /** The generic movement of the icon. Without one it stays still. */
   motion?: TIconMotion | undefined
 }
 
@@ -52,6 +52,80 @@ export type TIconComponent = ForwardRefExoticComponent<
   Omit<TIconProps, 'iconNode'> & RefAttributes<SVGSVGElement>
 > & {
   iconNode: TIconNode
+}
+
+/** What one shape of an icon does while the icon plays its own animation. */
+export interface TIconTrack {
+  /** The values each property goes through. The last one leaves the icon as drawn. */
+  keyframes: {
+    transform?: string[]
+    opacity?: number[]
+  }
+  /** Which shapes move, by their order in the drawing. All of them by default. */
+  parts?: number[]
+  /** The point on the 24-unit grid the shapes turn and scale around. Defaults to the center. */
+  origin?: string
+  /** When the track starts, as a share of the whole animation. Defaults to `0`. */
+  delay?: number
+  /** How long the track lasts, as a share of the whole animation. Defaults to `1`. */
+  duration?: number
+  /** Defaults to `easeInOut`. */
+  ease?: 'easeInOut' | 'linear'
+}
+
+/** The animation of one icon, as the tracks that play together. */
+export type TIconAnimation = readonly TIconTrack[]
+
+/**
+ * An icon drawn as three strokes of five points, each stroke as `[x1, y1, … x5, y5]`. Two icons
+ * with this form can turn into each other. A stroke an icon does not need hides on one it draws.
+ */
+export type TIconMorph = readonly (readonly number[])[]
+
+/** Something that can play, such as one icon on the page. */
+export interface TIconPlayer {
+  /** Plays from the start. It resolves when the animation ends. */
+  play: () => Promise<void>
+  /** Ends the animation and leaves the icon as drawn. */
+  stop: () => void
+}
+
+/** Plays and stops the icons these controls are given to. */
+export interface TIconControls extends TIconPlayer {
+  /** Adds an icon, and returns the way to take it out. Icons call this themselves. */
+  connect: (player: TIconPlayer) => () => void
+}
+
+export type TAnimatedIconProps = Omit<TIconProps, 'iconNode'> & {
+  /** Plays the icon from code. Create them with `useIconAnimation`. */
+  controls?: TIconControls | undefined
+}
+
+/** What makes one icon move: its animation, and the form it morphs with. */
+export interface TIconOwnMotion {
+  animation: TIconAnimation
+  /** The form the icon turns into other icons with. */
+  morph?: TIconMorph | undefined
+  /** Repeats the animation while `animate` is `true`, as a loader does. */
+  loop?: boolean | undefined
+}
+
+export interface TCreateAnimatedIconOptions extends TIconOwnMotion {
+  name: string
+  iconNode: TIconNode
+}
+
+/** An icon with its own animation, which plays on hover and from code. */
+export type TAnimatedIconComponent = ForwardRefExoticComponent<
+  TAnimatedIconProps & RefAttributes<SVGSVGElement>
+> &
+  TIconOwnMotion & {
+    iconNode: TIconNode
+  }
+
+export type TMorphIconProps = Omit<TIconProps, 'iconNode' | 'motion'> & {
+  /** The icon to show. Changing it turns the previous icon into this one. */
+  icon: TIconComponent & Partial<TIconOwnMotion>
 }
 
 /** Descriptive metadata for one icon, derived from its `icon.json`. */

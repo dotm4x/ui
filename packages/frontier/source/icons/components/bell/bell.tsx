@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/bell/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -9,4 +10,4 @@ const iconNode: TIconNode = [
 /**
  * Represents notifications.
  */
-export const Bell = createIcon({ name: 'Bell', iconNode })
+export const Bell = createAnimatedIcon({ name: 'Bell', iconNode, ...ownMotion })

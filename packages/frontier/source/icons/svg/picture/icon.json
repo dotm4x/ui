@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "picture",
+  "description": "A picture.",
+  "keywords": ["image", "editor"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["a picture"]
+}

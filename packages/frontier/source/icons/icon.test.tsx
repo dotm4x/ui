@@ -2,8 +2,10 @@ import { render } from '@testing-library/react'
 import { createRef } from 'react'
 import { describe, expect, it } from 'vitest'
 
-import { ArrowRight, Check, createIcon, Icon, iconMetadata, Info } from './index.js'
-import { iconMotions } from './motion.js'
+import * as icons from './generated.js'
+import { createIcon, Icon, iconMetadata } from './index.js'
+
+const { Check } = icons
 
 describe('Icon', () => {
   it('draws its shapes on the 24-unit grid and stays out of the accessibility tree', () => {
@@ -60,35 +62,46 @@ describe('Icon', () => {
     expect(container.querySelector('path')).toHaveAttribute('d', 'M4 12h16')
   })
   describe('movement', () => {
-    it('gives each built-in icon the movement that matches its meaning', () => {
-      const { container } = render(
-        <>
-          <ArrowRight data-testid="arrow" />
-          <Check data-testid="check" />
-          <Info data-testid="info" />
-        </>,
-      )
+    const builtIn = iconMetadata.map((icon) => {
+      const component = icons[icon.component as keyof typeof icons]
 
-      expect(container.querySelector('[data-testid="arrow"]')).toHaveAttribute(
-        'data-motion',
-        'nudge-right',
-      )
-      expect(container.querySelector('[data-testid="check"]')).toHaveAttribute(
-        'data-motion',
-        'draw',
-      )
-      expect(container.querySelector('[data-testid="info"]')).toHaveAttribute('data-motion', 'pop')
+      return [icon.component, component] as const
     })
 
-    it.each(iconMetadata.map((icon) => icon.component))('animates %s', (component) => {
-      expect(iconMotions.has(component)).toBe(true)
+    const atRest =
+      /^(?:(?:translate[XY]?\(0px(?:, 0px)?\)|scale[XY]?\(1\)|rotate\((?:0|-?360)deg\)) ?)+$/
+
+    // A track that points at no shape, or ends away from the drawing, fails silently on screen.
+    it.each(builtIn)('gives %s an animation that fits its drawing', (_, icon) => {
+      expect(icon.animation.length).toBeGreaterThan(0)
+
+      for (const { parts = [], keyframes, delay = 0, duration = 1 } of icon.animation) {
+        expect(parts.filter((part) => part >= icon.iconNode.length)).toEqual([])
+        expect(delay + duration).toBeLessThanOrEqual(1.4)
+        expect(keyframes.opacity?.at(-1) ?? 1).toBe(1)
+      }
+
+      expect(icon.morph?.map((stroke) => stroke.length) ?? [10, 10, 10]).toEqual([10, 10, 10])
+
+      // The shapes of a morphing icon are reused by the next one, so nothing may stay turned.
+      if (icon.morph) {
+        for (const { keyframes } of icon.animation) {
+          expect(keyframes.transform?.at(-1) ?? 'scale(1)').toMatch(atRest)
+        }
+      }
     })
 
-    it('plays the movement only when animate is true', () => {
+    const Pulse = createIcon({
+      name: 'Pulse',
+      iconNode: [['path', { d: 'M3 12h18' }]],
+      motion: 'draw',
+    })
+
+    it('plays a generic movement only when animate is true', () => {
       const { container } = render(
         <>
-          <Check animate data-testid="on" />
-          <Check animate={false} data-testid="off" />
+          <Pulse animate data-testid="on" />
+          <Pulse animate={false} data-testid="off" />
         </>,
       )
 
@@ -97,20 +110,9 @@ describe('Icon', () => {
     })
 
     it('normalizes the path length of a drawn icon, so one rule draws any stroke', () => {
-      const { container } = render(
-        <>
-          <Check data-testid="check" />
-          <ArrowRight data-testid="arrow" />
-        </>,
-      )
+      const { container } = render(<Pulse />)
 
-      expect(container.querySelector('[data-testid="check"] path')).toHaveAttribute(
-        'pathLength',
-        '1',
-      )
-      expect(container.querySelector('[data-testid="arrow"] path')).not.toHaveAttribute(
-        'pathLength',
-      )
+      expect(container.querySelector('path')).toHaveAttribute('pathLength', '1')
     })
 
     it('lets a custom icon choose its movement, and lets an instance override it', () => {

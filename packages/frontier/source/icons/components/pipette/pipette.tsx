@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/pipette/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -15,4 +16,4 @@ const iconNode: TIconNode = [
 /**
  * Picks a color from anywhere on the screen.
  */
-export const Pipette = createIcon({ name: 'Pipette', iconNode })
+export const Pipette = createAnimatedIcon({ name: 'Pipette', iconNode, ...ownMotion })

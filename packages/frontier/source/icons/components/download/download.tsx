@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/download/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -10,4 +11,4 @@ const iconNode: TIconNode = [
 /**
  * Brings a file or package to the device.
  */
-export const Download = createIcon({ name: 'Download', iconNode })
+export const Download = createAnimatedIcon({ name: 'Download', iconNode, ...ownMotion })

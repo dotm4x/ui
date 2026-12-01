@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/shapes/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -10,4 +11,4 @@ const iconNode: TIconNode = [
 /**
  * A triangle, a circle, and a square that stand for a set of icons.
  */
-export const Shapes = createIcon({ name: 'Shapes', iconNode })
+export const Shapes = createAnimatedIcon({ name: 'Shapes', iconNode, ...ownMotion })

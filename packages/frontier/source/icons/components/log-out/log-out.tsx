@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/log-out/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -10,4 +11,4 @@ const iconNode: TIconNode = [
 /**
  * Ends the current session.
  */
-export const LogOut = createIcon({ name: 'LogOut', iconNode })
+export const LogOut = createAnimatedIcon({ name: 'LogOut', iconNode, ...ownMotion })
