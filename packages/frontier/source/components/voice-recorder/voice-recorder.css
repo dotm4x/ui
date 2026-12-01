@@ -1,0 +1,81 @@
+@layer frontier {
+  .frontier-voice-recorder {
+    inline-size: 100%;
+    color: var(--frontier-color-text);
+    font-family: var(--frontier-font-family);
+    font-size: var(--frontier-font-size-sm);
+  }
+
+  .frontier-voice-recorder__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--frontier-spacing-2);
+    box-sizing: border-box;
+    padding: var(--frontier-spacing-3);
+    border: var(--frontier-border-width) solid var(--frontier-color-border);
+    border-radius: var(--frontier-radius-lg);
+    background: var(--frontier-color-surface);
+  }
+
+  .frontier-voice-recorder__start {
+    gap: var(--frontier-spacing-2);
+  }
+
+  .frontier-voice-recorder__dot {
+    flex: none;
+    inline-size: var(--frontier-spacing-2);
+    block-size: var(--frontier-spacing-2);
+    border-radius: var(--frontier-radius-full);
+    background: var(--frontier-color-danger);
+    animation: frontier-voice-recorder-blink var(--frontier-duration-slow)
+      var(--frontier-easing-standard) infinite alternate;
+  }
+
+  .frontier-voice-recorder[data-status='paused'] .frontier-voice-recorder__dot {
+    background: var(--frontier-color-text-subtle);
+    animation: none;
+  }
+
+  .frontier-voice-recorder__time {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The wave takes its color from here, and room only while recording. */
+  .frontier-voice-recorder__wave {
+    flex: 0;
+    min-inline-size: 0;
+    color: var(--frontier-color-text);
+  }
+
+  .frontier-voice-recorder:is([data-status='recording'], [data-status='paused'])
+    .frontier-voice-recorder__wave {
+    flex: 1 1 6rem;
+  }
+
+  .frontier-voice-recorder__playback {
+    flex: 1 1 6rem;
+    min-inline-size: 0;
+  }
+
+  .frontier-voice-recorder__preview.frontier-voice-recorder__preview {
+    padding: var(--frontier-spacing-3);
+  }
+
+  .frontier-voice-recorder__error {
+    color: var(--frontier-color-danger);
+    font-size: var(--frontier-font-size-xs);
+  }
+
+  @keyframes frontier-voice-recorder-blink {
+    to {
+      opacity: 0.25;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .frontier-voice-recorder__dot {
+      animation: none;
+    }
+  }
+}

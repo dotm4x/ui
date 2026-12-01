@@ -1,0 +1,47 @@
+---
+title: Banner
+description: A message across the top of a page.
+---
+
+## Usage
+
+```tsx
+import { Banner } from '@rayscale/frontier'
+
+export function Example() {
+  return (
+    <Banner dismissible sticky>
+      Frontier now has media players.
+    </Banner>
+  )
+}
+```
+
+## Examples
+
+### Default
+
+<Demo name="default" />
+
+## API reference
+
+It accepts the attributes of a `div`. `ref` is forwarded to the bar.
+
+| Prop           | Type                                                        | Default     | Description                       |
+| -------------- | ----------------------------------------------------------- | ----------- | --------------------------------- |
+| `tone`         | `'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'neutral'` | What the message means.           |
+| `icon`         | `ReactNode`                                                 | —           | Icon before the message.          |
+| `actions`      | `ReactNode`                                                 | —           | A link or button.                 |
+| `dismissible`  | `boolean`                                                   | `false`     | Adds a close button.              |
+| `open`         | `boolean`                                                   | —           | Whether it shows, controlled.     |
+| `defaultOpen`  | `boolean`                                                   | `true`      | Whether it shows at first.        |
+| `onOpenChange` | `(open: boolean) => void`                                   | —           | Called when people close it.      |
+| `sticky`       | `boolean`                                                   | `false`     | Stays at the top while scrolling. |
+| `dismissLabel` | `string`                                                    | `'Dismiss'` | Name of the close button.         |
+
+It does not remember that it was closed. Save that in `onOpenChange` and pass `open`.
+
+## Accessibility
+
+It is a region named `Announcement`; name it with `aria-label` when there are several. For news that
+must interrupt, such as an error just now, use `Toast` or an alert.

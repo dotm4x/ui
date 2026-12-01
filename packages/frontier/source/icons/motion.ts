@@ -3,6 +3,9 @@ import type { TIconMotion } from './types.js'
 /** The movement that each built-in icon makes, by component name. */
 export const iconMotions: ReadonlyMap<string, TIconMotion> = new Map<string, TIconMotion>([
   ['Activity', 'draw'],
+  ['Trash', 'shake'],
+  ['Stop', 'pop'],
+  ['Mic', 'pop'],
   ['Play', 'pop'],
   ['Pause', 'pop'],
   ['RotateCcw', 'turn'],

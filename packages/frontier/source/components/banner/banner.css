@@ -1,0 +1,111 @@
+@layer frontier {
+  .frontier-banner__collapse {
+    inline-size: 100%;
+    overflow: hidden;
+  }
+
+  .frontier-banner__collapse[data-sticky] {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--frontier-layer-sticky);
+  }
+
+  .frontier-banner {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--frontier-spacing-2) var(--frontier-spacing-3);
+    box-sizing: border-box;
+    min-block-size: var(--frontier-control-size-large);
+    padding: var(--frontier-spacing-2) var(--frontier-spacing-4);
+    border-block-end: var(--frontier-border-width-subtle) solid transparent;
+    color: var(--frontier-color-text);
+    font-family: var(--frontier-font-family);
+    font-size: var(--frontier-font-size-sm);
+    line-height: var(--frontier-line-height-normal);
+    text-align: center;
+  }
+
+  /* Room for the close button on both sides keeps the message in the middle. */
+  .frontier-banner[data-dismissible] {
+    padding-inline: calc(var(--frontier-control-size-large) + var(--frontier-spacing-2));
+  }
+
+  .frontier-banner[data-tone='neutral'] {
+    /* Everything inside is drawn on the inverse of the page. */
+    --frontier-color-text: var(--frontier-color-on-primary);
+
+    background: var(--frontier-color-primary);
+    color: var(--frontier-color-on-primary);
+  }
+
+  .frontier-banner[data-tone='info'] {
+    border-block-end-color: var(--frontier-color-info-border);
+    background: var(--frontier-color-info-subtle);
+  }
+
+  .frontier-banner[data-tone='info'] > .frontier-banner__icon {
+    color: var(--frontier-color-info);
+  }
+
+  .frontier-banner[data-tone='success'] {
+    border-block-end-color: var(--frontier-color-success-border);
+    background: var(--frontier-color-success-subtle);
+  }
+
+  .frontier-banner[data-tone='success'] > .frontier-banner__icon {
+    color: var(--frontier-color-success);
+  }
+
+  .frontier-banner[data-tone='warning'] {
+    border-block-end-color: var(--frontier-color-warning-border);
+    background: var(--frontier-color-warning-subtle);
+  }
+
+  .frontier-banner[data-tone='warning'] > .frontier-banner__icon {
+    color: var(--frontier-color-warning);
+  }
+
+  .frontier-banner[data-tone='danger'] {
+    border-block-end-color: var(--frontier-color-danger-border);
+    background: var(--frontier-color-danger-subtle);
+  }
+
+  .frontier-banner[data-tone='danger'] > .frontier-banner__icon {
+    color: var(--frontier-color-danger);
+  }
+
+  .frontier-banner__icon {
+    display: inline-flex;
+    flex: none;
+  }
+
+  .frontier-banner__icon > :where(svg) {
+    inline-size: var(--frontier-spacing-4);
+    block-size: var(--frontier-spacing-4);
+  }
+
+  .frontier-banner__message {
+    min-inline-size: 0;
+  }
+
+  .frontier-banner__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--frontier-spacing-2);
+    font-weight: var(--frontier-font-weight-semibold);
+  }
+
+  .frontier-banner__actions > :where(a) {
+    color: inherit;
+  }
+
+  .frontier-banner .frontier-banner__dismiss {
+    position: absolute;
+    inset-inline-end: var(--frontier-spacing-2);
+    color: inherit;
+  }
+}

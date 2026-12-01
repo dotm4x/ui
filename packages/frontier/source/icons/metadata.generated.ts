@@ -1177,6 +1177,25 @@ export const iconMetadata: TIconMetadata[] = [
     "categories": [
       "actions"
     ],
+    "component": "Mic",
+    "contributors": [],
+    "description": "Records sound.",
+    "keywords": [
+      "microphone",
+      "record",
+      "voice"
+    ],
+    "name": "mic",
+    "tags": [],
+    "useCases": [
+      "records sound"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
     "component": "Minimize",
     "contributors": [],
     "description": "Exits full screen.",
@@ -1734,6 +1753,24 @@ export const iconMetadata: TIconMetadata[] = [
     ]
   },
   {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Stop",
+    "contributors": [],
+    "description": "Stops recording or playback.",
+    "keywords": [
+      "stop",
+      "end"
+    ],
+    "name": "stop",
+    "tags": [],
+    "useCases": [
+      "stops recording or playback"
+    ]
+  },
+  {
     "aliases": [
       "shop"
     ],
@@ -1774,6 +1811,25 @@ export const iconMetadata: TIconMetadata[] = [
     "tags": [],
     "useCases": [
       "light theme"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Trash",
+    "contributors": [],
+    "description": "Deletes something.",
+    "keywords": [
+      "delete",
+      "remove",
+      "bin"
+    ],
+    "name": "trash",
+    "tags": [],
+    "useCases": [
+      "deletes something"
     ]
   },
   {
