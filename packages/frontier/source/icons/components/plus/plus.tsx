@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/plus/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -9,4 +10,4 @@ const iconNode: TIconNode = [
 /**
  * Adds or creates something, as in a new item.
  */
-export const Plus = createIcon({ name: 'Plus', iconNode })
+export const Plus = createAnimatedIcon({ name: 'Plus', iconNode, ...ownMotion })

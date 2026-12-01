@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "hyperlink",
+  "description": "Links to another place.",
+  "keywords": ["link", "editor"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["links to another place"]
+}

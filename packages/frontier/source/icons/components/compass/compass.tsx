@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/compass/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -9,4 +10,4 @@ const iconNode: TIconNode = [
 /**
  * Guides the way to a destination.
  */
-export const Compass = createIcon({ name: 'Compass', iconNode })
+export const Compass = createAnimatedIcon({ name: 'Compass', iconNode, ...ownMotion })

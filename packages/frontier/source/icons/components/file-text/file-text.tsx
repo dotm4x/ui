@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/file-text/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -11,4 +12,4 @@ const iconNode: TIconNode = [
 /**
  * Represents a text document.
  */
-export const FileText = createIcon({ name: 'FileText', iconNode })
+export const FileText = createAnimatedIcon({ name: 'FileText', iconNode, ...ownMotion })

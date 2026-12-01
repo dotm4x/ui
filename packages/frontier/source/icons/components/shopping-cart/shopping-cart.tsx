@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/shopping-cart/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -10,4 +11,4 @@ const iconNode: TIconNode = [
 /**
  * Represents a shopping cart.
  */
-export const ShoppingCart = createIcon({ name: 'ShoppingCart', iconNode })
+export const ShoppingCart = createAnimatedIcon({ name: 'ShoppingCart', iconNode, ...ownMotion })

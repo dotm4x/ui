@@ -272,7 +272,7 @@ export const MenuSubmenuTrigger = forwardRef<HTMLDivElement, TMenuSubmenuTrigger
         {...props}
       >
         {children}
-        <ChevronRight size={16} aria-hidden="true" className="frontier-menu__submenu-chevron" />
+        <ChevronRight aria-hidden="true" className="frontier-menu__submenu-chevron" />
       </BaseMenu.SubmenuTrigger>
     )
   },
@@ -304,7 +304,7 @@ export const MenuCheckboxItem = forwardRef<HTMLDivElement, TMenuCheckboxItemProp
         {...props}
       >
         <BaseMenu.CheckboxItemIndicator className="frontier-menu__item-indicator" keepMounted>
-          <Check size={16} aria-hidden="true" />
+          <Check aria-hidden="true" />
         </BaseMenu.CheckboxItemIndicator>
         {children}
       </BaseMenu.CheckboxItem>

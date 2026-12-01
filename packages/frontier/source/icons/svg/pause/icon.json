@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "pause",
+  "description": "Pauses media.",
+  "keywords": ["pause", "media"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["pauses media"]
+}

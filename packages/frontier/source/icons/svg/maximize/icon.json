@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "maximize",
+  "description": "Enters full screen.",
+  "keywords": ["fullscreen", "expand"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["enters full screen"]
+}

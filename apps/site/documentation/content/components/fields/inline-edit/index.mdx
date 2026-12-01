@@ -1,0 +1,50 @@
+---
+title: Inline edit
+description: Text that turns into a field where it is.
+---
+
+## Usage
+
+```tsx
+import { InlineEdit } from '@rayscale/frontier'
+
+export function Example() {
+  return (
+    <InlineEdit
+      label="Project name"
+      defaultValue="Frontier"
+      validate={(value) => (value.trim() ? undefined : 'Write a name.')}
+      onValueChange={(value) => save(value)}
+    />
+  )
+}
+```
+
+## Examples
+
+### Default
+
+<Demo name="default" />
+
+## API reference
+
+It accepts the attributes of a `span`.
+
+| Prop            | Type                                     | Default   | Description                       |
+| --------------- | ---------------------------------------- | --------- | --------------------------------- |
+| `label`         | `string`                                 | —         | What is edited.                   |
+| `value`         | `string`                                 | —         | Text, in controlled mode.         |
+| `defaultValue`  | `string`                                 | `''`      | Text to start with.               |
+| `onValueChange` | `(value: string) => void`                | —         | Called when a change is saved.    |
+| `onCancel`      | `() => void`                             | —         | Called when it is left unsaved.   |
+| `validate`      | `(value: string) => string \| undefined` | —         | Why a text cannot be saved.       |
+| `multiline`     | `boolean`                                | `false`   | Several lines.                    |
+| `placeholder`   | `string`                                 | `'Empty'` | Text while empty.                 |
+| `disabled`      | `boolean`                                | `false`   | Turns it off.                     |
+| `readOnly`      | `boolean`                                | `false`   | Shows the text without editing.   |
+| `labels`        | `Partial<TInlineEditLabels>`             | —         | Translations of the button names. |
+
+## Accessibility
+
+- Enter saves and Escape cancels. With `multiline`, Ctrl or Command with Enter saves.
+- Leaving the field saves too, unless the text is not valid.

@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/chevrons-left/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -9,4 +10,4 @@ const iconNode: TIconNode = [
 /**
  * Jumps to the first item.
  */
-export const ChevronsLeft = createIcon({ name: 'ChevronsLeft', iconNode })
+export const ChevronsLeft = createAnimatedIcon({ name: 'ChevronsLeft', iconNode, ...ownMotion })

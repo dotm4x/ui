@@ -1,9 +1,9 @@
-import type { ComponentProps, MouseEvent, ReactElement } from 'react'
+import { type ComponentProps, type MouseEvent, type ReactElement, useContext } from 'react'
 
 import { Paperclip, Upload } from '../../../icons/index.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { Button } from '../../button/button.js'
-import { useFileUploadContext } from '../context.js'
+import { fileUploadContext, useFileUploadContext } from '../context.js'
 import type {
   TFileUploadDropzoneProps,
   TFileUploadIconProps,
@@ -28,6 +28,8 @@ export function FileUploadDropzone({
   return (
     <div
       className={classNames('frontier-file-upload__dropzone', className)}
+      // Pointing at the zone plays its icon.
+      data-icon-trigger=""
       onClick={select ? handleClick : undefined}
       {...props}
     >
@@ -48,13 +50,16 @@ export function FileUploadIcon({
   className,
   ...props
 }: TFileUploadIconProps): ReactElement {
+  // The arrow also plays as files are dragged over the zone.
+  const dragging = useContext(fileUploadContext)?.dragging
+
   return (
     <span
       className={classNames('frontier-file-upload__icon', className)}
       {...props}
       aria-hidden="true"
     >
-      {children ?? <Upload size={20} />}
+      {children ?? <Upload animate={dragging} />}
     </span>
   )
 }
@@ -100,7 +105,7 @@ export function FileUploadTrigger({
       }}
       {...props}
     >
-      {children ?? (inlineState ? <Paperclip size={16} aria-hidden="true" /> : 'Browse files')}
+      {children ?? (inlineState ? <Paperclip aria-hidden="true" /> : 'Browse files')}
     </Button>
   )
 }

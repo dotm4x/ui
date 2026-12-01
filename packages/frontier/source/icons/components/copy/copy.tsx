@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/copy/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -9,4 +10,4 @@ const iconNode: TIconNode = [
 /**
  * Copies content.
  */
-export const Copy = createIcon({ name: 'Copy', iconNode })
+export const Copy = createAnimatedIcon({ name: 'Copy', iconNode, ...ownMotion })

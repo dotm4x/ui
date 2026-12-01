@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/italic/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -10,4 +11,4 @@ const iconNode: TIconNode = [
 /**
  * Applies italic emphasis to text.
  */
-export const Italic = createIcon({ name: 'Italic', iconNode })
+export const Italic = createAnimatedIcon({ name: 'Italic', iconNode, ...ownMotion })

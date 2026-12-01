@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/underline/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -9,4 +10,4 @@ const iconNode: TIconNode = [
 /**
  * Underlines text.
  */
-export const Underline = createIcon({ name: 'Underline', iconNode })
+export const Underline = createAnimatedIcon({ name: 'Underline', iconNode, ...ownMotion })

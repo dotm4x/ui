@@ -69,6 +69,8 @@ export type TSliderProps = Omit<
   locale?: Intl.LocalesArgument | undefined
   /** Larger keyboard increment. Defaults to `10`. */
   largeStep?: number | undefined
+  /** End of an already loaded range, such as buffered media, drawn from the start of the track. */
+  buffered?: number | undefined
   /** Marks the slider as invalid even when no error is displayed. */
   invalid?: boolean | undefined
   /** Current value when the slider is controlled. */

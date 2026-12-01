@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "align-right",
+  "description": "Aligns text to the right.",
+  "keywords": ["align", "right", "editor"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": ["aligns text to the right"]
+}

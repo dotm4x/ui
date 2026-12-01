@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/laptop/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -9,4 +10,4 @@ const iconNode: TIconNode = [
 /**
  * Represents a computer or the system theme.
  */
-export const Laptop = createIcon({ name: 'Laptop', iconNode })
+export const Laptop = createAnimatedIcon({ name: 'Laptop', iconNode, ...ownMotion })

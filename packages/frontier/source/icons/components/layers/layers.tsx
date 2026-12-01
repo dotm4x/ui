@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/layers/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -10,4 +11,4 @@ const iconNode: TIconNode = [
 /**
  * Represents content stacked above other content.
  */
-export const Layers = createIcon({ name: 'Layers', iconNode })
+export const Layers = createAnimatedIcon({ name: 'Layers', iconNode, ...ownMotion })

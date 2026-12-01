@@ -1,0 +1,51 @@
+---
+title: Item
+description: A row with media, a title, a description, and actions.
+---
+
+## Usage
+
+```tsx
+import { Item } from '@rayscale/frontier'
+
+export function Example() {
+  return (
+    <Item.Group>
+      <Item.Root render={<a href="/settings" />}>
+        <Item.Content>
+          <Item.Title>Settings</Item.Title>
+          <Item.Description>Theme and language</Item.Description>
+        </Item.Content>
+      </Item.Root>
+    </Item.Group>
+  )
+}
+```
+
+## Examples
+
+### Default
+
+<Demo name="default" />
+
+## API reference
+
+| Part               | Description                                         |
+| ------------------ | --------------------------------------------------- |
+| `Item.Group`       | A list of items; plain ones are separated by lines. |
+| `Item.Root`        | One row.                                            |
+| `Item.Media`       | An icon, an avatar, or an image.                    |
+| `Item.Content`     | The title and description.                          |
+| `Item.Title`       | Name, on one line.                                  |
+| `Item.Description` | Detail under the title.                             |
+| `Item.Actions`     | Controls at the end.                                |
+
+| Prop of `Item.Root` | Type                              | Default    | Description                         |
+| ------------------- | --------------------------------- | ---------- | ----------------------------------- |
+| `variant`           | `'plain' \| 'outline' \| 'muted'` | `'plain'`  | Look.                               |
+| `size`              | `'small' \| 'medium'`             | `'medium'` | Spacing.                            |
+| `render`            | `ReactElement`                    | —          | A link or button to render instead. |
+
+## Accessibility
+
+An item that is a link or a button must not hold other controls in `Item.Actions`.

@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/search-x/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -11,4 +12,4 @@ const iconNode: TIconNode = [
 /**
  * Shows that a search found nothing.
  */
-export const SearchX = createIcon({ name: 'SearchX', iconNode })
+export const SearchX = createAnimatedIcon({ name: 'SearchX', iconNode, ...ownMotion })

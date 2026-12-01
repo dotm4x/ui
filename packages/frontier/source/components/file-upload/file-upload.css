@@ -255,4 +255,9 @@
       transition: none;
     }
   }
+
+  .frontier-file-upload__icon > :where(svg) {
+    inline-size: var(--frontier-icon-size-control);
+    block-size: var(--frontier-icon-size-control);
+  }
 }

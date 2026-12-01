@@ -1,0 +1,58 @@
+---
+title: QR code
+description: A QR code with round modules, colors, and a logo.
+---
+
+## Usage
+
+```tsx
+import { QRCode } from '@rayscale/frontier'
+
+export function Example() {
+  return <QRCode label="Link to the menu" logo="/logo.svg" value="https://example.com/menu" />
+}
+```
+
+## Examples
+
+### Default
+
+<Demo name="default" />
+
+### Export
+
+```tsx
+const svg = qrCodeToSvg(value, { variant: 'tiles' })
+const png = await qrCodeToImage(value, { size: 2048, logo: '/logo.png' })
+```
+
+A logo from another origin must allow CORS to be part of a PNG. In an SVG file it stays a link, so
+use a data URL to keep it inside.
+
+## API reference
+
+It accepts the attributes of an `svg`. `ref` is forwarded to it.
+
+| Prop              | Type                                | Default                  | Description                  |
+| ----------------- | ----------------------------------- | ------------------------ | ---------------------------- |
+| `value`           | `string`                            | —                        | What the code says.          |
+| `size`            | `number \| string`                  | `192`                    | Width and height.            |
+| `variant`         | `'rounded' \| 'tiles' \| 'square'`  | `'rounded'`              | Shape of the modules.        |
+| `eyeVariant`      | `'rounded' \| 'circle' \| 'square'` | follows `variant`        | Shape of the corner markers. |
+| `color`           | `string`                            | near black               | Color of the modules.        |
+| `eyeColor`        | `string`                            | `color`                  | Color of the corner markers. |
+| `background`      | `string`                            | white                    | Color behind the code.       |
+| `logo`            | `string`                            | —                        | Image in the middle.         |
+| `logoSize`        | `number`                            | `0.22`                   | Its width, up to `0.3`.      |
+| `errorCorrection` | `'L' \| 'M' \| 'Q' \| 'H'`          | `'M'`, `'H'` with a logo | Damage it survives.          |
+| `margin`          | `number`                            | `4`                      | Quiet zone, in modules.      |
+| `label`           | `string`                            | `'QR code: …'`           | Name for screen readers.     |
+
+## Accessibility
+
+<Callout title="Offer the link too">
+  People using the same device cannot scan its screen. Put a link or a copy button beside the code.
+</Callout>
+
+Long values make dense codes, above all with a logo: give them more size. Scan a code with a real
+phone before printing it, above all with light colors, a large logo, or no margin.

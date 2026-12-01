@@ -229,8 +229,8 @@
 
   .frontier-toast__icon svg,
   .frontier-toast__close svg {
-    width: 1em;
-    height: 1em;
+    width: var(--frontier-icon-size-control);
+    height: var(--frontier-icon-size-control);
   }
 
   .frontier-toast--success .frontier-toast__icon {

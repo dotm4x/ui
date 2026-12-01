@@ -4,18 +4,19 @@ import type { ReactElement } from 'react'
 import { Bell, Check, CircleX, Info, TriangleAlert, X } from '../../../icons/index.js'
 import type { TToastData } from '../types.js'
 
+// Each icon plays as its notification arrives.
 function VariantIcon(props: { variant: string }): ReactElement {
   switch (props.variant) {
     case 'success':
-      return <Check aria-hidden="true" />
+      return <Check animate />
     case 'error':
-      return <CircleX aria-hidden="true" />
+      return <CircleX animate />
     case 'warning':
-      return <TriangleAlert aria-hidden="true" />
+      return <TriangleAlert animate />
     case 'info':
-      return <Info aria-hidden="true" />
+      return <Info animate />
     default:
-      return <Bell aria-hidden="true" />
+      return <Bell animate />
   }
 }
 

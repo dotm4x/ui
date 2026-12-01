@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/paperclip/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -11,4 +12,4 @@ const iconNode: TIconNode = [
 /**
  * Attaches a file.
  */
-export const Paperclip = createIcon({ name: 'Paperclip', iconNode })
+export const Paperclip = createAnimatedIcon({ name: 'Paperclip', iconNode, ...ownMotion })

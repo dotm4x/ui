@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "captions",
+  "description": "Toggles captions.",
+  "keywords": ["captions", "subtitles", "cc"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["toggles captions"]
+}

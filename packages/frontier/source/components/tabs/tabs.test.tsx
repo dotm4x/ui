@@ -658,73 +658,59 @@ describe('Tabs transition lifecycle', () => {
   })
 })
 
-describe('Tabs animated highlight', () => {
-  function getHighlightedTabs(tablist: HTMLElement) {
-    return Array.from(tablist.querySelectorAll<HTMLElement>('[data-highlighted]'))
+describe('Tabs hover', () => {
+  it('has no sliding highlight, only the color of the text changes', async () => {
+    const user = userEvent.setup()
+    render(<BasicTabs />)
+    const tablist = screen.getByRole('tablist', { name: 'Example' })
+
+    await user.hover(screen.getByRole('tab', { name: 'Code' }))
+    await user.tab()
+
+    expect(tablist.querySelector('.frontier-animated-highlight')).toBeNull()
+    expect(tablist.querySelector('[data-highlighted]')).toBeNull()
+  })
+})
+
+describe('Tabs round trigger', () => {
+  /** jsdom has no layout, so every label is as large as its text is long. */
+  function measureLabels(): void {
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(18)
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      return this.dataset.wide === undefined && this.querySelector('[data-wide]') === null ? 18 : 60
+    })
   }
 
-  it('renders one shared highlight as the first child of the tab list', () => {
-    render(<BasicTabs />)
-    const tablist = screen.getByRole('tablist', { name: 'Example' })
-    const highlights = tablist.querySelectorAll('.frontier-animated-highlight')
-    expect(highlights).toHaveLength(1)
-    expect(tablist.firstElementChild).toBe(highlights[0])
-    expect(highlights[0]).toHaveAttribute('aria-hidden', 'true')
-  })
+  it('is a circle for one icon or emoji, and not for text or two things', () => {
+    measureLabels()
+    render(
+      <Tabs defaultValue="icon">
+        <Tabs.List aria-label="Views">
+          <Tabs.Trigger aria-label="Grid" value="icon">
+            <svg />
+          </Tabs.Trigger>
+          <Tabs.Trigger aria-label="Family" value="emoji">
+            👨‍👩‍👧
+          </Tabs.Trigger>
+          <Tabs.Trigger value="text">API</Tabs.Trigger>
+          <Tabs.Trigger aria-label="Both" value="both">
+            <span data-wide="">
+              <svg />
+              <svg />
+            </span>
+          </Tabs.Trigger>
+        </Tabs.List>
+      </Tabs>,
+    )
+    const isRound = (name: string): boolean =>
+      screen.getByRole('tab', { name }).hasAttribute('data-round')
 
-  it('moves the highlight to the pointer-hovered tab and clears it on leave', async () => {
-    const user = userEvent.setup()
-    render(<BasicTabs />)
-    const tablist = screen.getByRole('tablist', { name: 'Example' })
-    const code = screen.getByRole('tab', { name: 'Code' })
-    await user.hover(code)
-    expect(getHighlightedTabs(tablist)).toEqual([code])
-    await user.unhover(code)
-    expect(getHighlightedTabs(tablist)).toEqual([])
-  })
-
-  it('keeps a single highlight target while the pointer moves between tabs', async () => {
-    const user = userEvent.setup()
-    render(<BasicTabs />)
-    const tablist = screen.getByRole('tablist', { name: 'Example' })
-    const preview = screen.getByRole('tab', { name: 'Preview' })
-    const code = screen.getByRole('tab', { name: 'Code' })
-    await user.hover(preview)
-    await user.hover(code)
-    expect(getHighlightedTabs(tablist)).toEqual([code])
-  })
-
-  it('never highlights a disabled tab', async () => {
-    const user = userEvent.setup()
-    render(<BasicTabs />)
-    const tablist = screen.getByRole('tablist', { name: 'Example' })
-    const disabled = screen.getByRole('tab', { name: 'Disabled' })
-    await user.hover(disabled)
-    expect(getHighlightedTabs(tablist)).toEqual([])
-  })
-
-  it('highlights the keyboard-focused tab when it matches :focus-visible', async () => {
-    const user = userEvent.setup()
-    const originalMatches: unknown = Reflect.get(Element.prototype, 'matches')
-    vi.spyOn(Element.prototype, 'matches').mockImplementation(function (
-      this: Element,
-      selector: string,
-    ) {
-      if (selector === ':focus-visible') {
-        return this === document.activeElement
-      }
-
-      if (typeof originalMatches !== 'function') {
-        throw new Error('Expected Element.matches to exist.')
-      }
-
-      return Reflect.apply(originalMatches, this, [selector]) as boolean
-    })
-    render(<BasicTabs />)
-    const tablist = screen.getByRole('tablist', { name: 'Example' })
-    const preview = screen.getByRole('tab', { name: 'Preview' })
-    await user.tab()
-    expect(document.activeElement).toBe(preview)
-    expect(getHighlightedTabs(tablist)).toEqual([preview])
+    expect(isRound('Grid')).toBe(true)
+    expect(isRound('Family')).toBe(true)
+    expect(isRound('API')).toBe(false)
+    expect(isRound('Both')).toBe(false)
+    vi.restoreAllMocks()
   })
 })

@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/calendar-range/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -12,4 +13,4 @@ const iconNode: TIconNode = [
 /**
  * Represents a span between two dates.
  */
-export const CalendarRange = createIcon({ name: 'CalendarRange', iconNode })
+export const CalendarRange = createAnimatedIcon({ name: 'CalendarRange', iconNode, ...ownMotion })

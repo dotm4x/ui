@@ -1,17 +1,14 @@
 import type { CSSProperties, ReactElement } from 'react'
 
 import type { TCssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
-import { resolveRadius } from '../../internal/helpers/resolve-radius.js'
-
 import {
-  isProgressSize,
   resolveColor,
-  resolveDiameter,
-  resolveMax,
   resolveThickness,
   resolveTrackColor,
-  resolveValue,
-} from './helpers/resolve.js'
+} from '../../internal/helpers/resolve-bar.js'
+import { resolveRadius } from '../../internal/helpers/resolve-radius.js'
+
+import { isProgressSize, resolveDiameter, resolveMax, resolveValue } from './helpers/resolve.js'
 import { CircularIndicator } from './parts/circular-indicator.js'
 import type { TProgressProps } from './types.js'
 

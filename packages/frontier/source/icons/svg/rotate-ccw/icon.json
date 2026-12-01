@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "rotate-ccw",
+  "description": "Goes back a few seconds.",
+  "keywords": ["rewind", "back", "replay"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["goes back a few seconds"]
+}

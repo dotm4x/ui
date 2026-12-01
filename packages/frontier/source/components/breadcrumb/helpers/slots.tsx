@@ -8,7 +8,7 @@ import type { TBreadcrumbDropdownProps, TBreadcrumbItemProps } from '../types.js
 
 export const minVisibleItems = 3
 
-export const defaultSeparator = <ChevronRight size={14} aria-hidden="true" />
+export const defaultSeparator = <ChevronRight aria-hidden="true" />
 
 /** Renders one hidden entry as a menu row. Unknown children are skipped. */
 export function renderHiddenEntry(entry: ReactNode): ReactNode {

@@ -23,7 +23,7 @@ export function DataTableViewOptions<TData extends RowData>({
     <DropdownMenu>
       <DropdownMenu.Trigger>
         <Button className={className} size="small" type="button" variant="outline">
-          <Settings aria-hidden="true" size={16} />
+          <Settings aria-hidden="true" />
           {label}
         </Button>
       </DropdownMenu.Trigger>

@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/search/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -9,4 +10,4 @@ const iconNode: TIconNode = [
 /**
  * Finds content, as in a search field or a lookup action.
  */
-export const Search = createIcon({ name: 'Search', iconNode })
+export const Search = createAnimatedIcon({ name: 'Search', iconNode, ...ownMotion })

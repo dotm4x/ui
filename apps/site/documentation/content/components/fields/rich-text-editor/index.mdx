@@ -1,0 +1,80 @@
+---
+title: Rich text editor
+description: Writes formatted text and stores it as Markdown, HTML, or JSON.
+---
+
+## Usage
+
+```tsx
+import { RichTextEditor } from '@rayscale/frontier'
+import { useState } from 'react'
+
+export function Example() {
+  const [post, setPost] = useState('')
+
+  return <RichTextEditor label="Article" value={post} onValueChange={setPost} />
+}
+```
+
+The value is Markdown unless `format` says otherwise. The editor writes documents; to show one on a
+page, render the Markdown or HTML there. Clean HTML that people wrote before showing it.
+
+## Examples
+
+### Default
+
+<Demo name="default" />
+
+## Formats
+
+| Format     | Keeps                                                                              |
+| ---------- | ---------------------------------------------------------------------------------- |
+| `markdown` | Headings, marks, lists, checklists, quotes, code, tables, images, links, dividers. |
+| `html`     | The same, and underline, colors, and alignment.                                    |
+| `json`     | Everything, as the document of the editor.                                         |
+
+Controls a format cannot keep are left out. Markdown does not keep underline, colors, or alignment.
+Changing `format` needs a new editor, so give it as the `key` too.
+
+## Writing
+
+Type Markdown such as `## `, `- `, `1. `, `> `, `**bold**`, or three backticks, and it turns into
+formatting. Type `/` for a list of blocks. Selecting text opens a menu with its marks and link.
+The source button shows the document as text in its format.
+
+## Images
+
+Pass `onImageUpload` to accept files: store the file and resolve with its address. Without it, images
+are added by address.
+
+## Parts
+
+Without children the editor shows `Toolbar`, `Content`, `Footer`, `BubbleMenu`, and `SlashMenu`.
+Give children to choose them and their order. `Toolbar` takes `History`, `BlockType`, `Marks`,
+`Clear`, `Color`, `Align`, `Link`, `Image`, `Insert`, `Emoji`, and `Source` the same way.
+
+## API reference
+
+It accepts the attributes of a `div`. `ref` is forwarded to it.
+
+| Prop            | Type                              | Default      | Description                    |
+| --------------- | --------------------------------- | ------------ | ------------------------------ |
+| `format`        | `'markdown' \| 'html' \| 'json'`  | `'markdown'` | The format of the value.       |
+| `value`         | `string`                          | —            | The document, when controlled. |
+| `defaultValue`  | `string`                          | —            | The first document.            |
+| `onValueChange` | `(value: string) => void`         | —            | Called after each change.      |
+| `onImageUpload` | `(file: File) => Promise<string>` | —            | Stores an image file.          |
+| `placeholder`   | `string`                          | —            | Text of an empty document.     |
+| `label`         | `ReactNode`                       | —            | Visible label.                 |
+| `description`   | `ReactNode`                       | —            | Helper text.                   |
+| `error`         | `ReactNode`                       | —            | Error message.                 |
+| `invalid`       | `boolean`                         | `false`      | Marks it as invalid.           |
+| `disabled`      | `boolean`                         | `false`      | Turns it off.                  |
+| `readOnly`      | `boolean`                         | `false`      | Stops changes.                 |
+| `name`          | `string`                          | —            | Field name in a form.          |
+| `labels`        | `Partial<TRichTextEditorLabels>`  | —            | Translations.                  |
+
+## Accessibility
+
+Give it a `label` or an `aria-label`. The toolbar is one Tab stop, and the arrow keys move through it.
+Links and images that could run code are refused, from the controls and from stored documents.

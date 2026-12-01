@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "list-ordered",
+  "description": "A numbered list.",
+  "keywords": ["list", "ordered", "editor"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": ["a numbered list"]
+}

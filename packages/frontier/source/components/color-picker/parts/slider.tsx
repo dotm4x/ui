@@ -3,6 +3,7 @@ import { forwardRef } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
 import type { TCssCustomProperties } from '../../../internal/helpers/css-custom-properties.js'
+import { getPressMoveProps } from '../../../internal/helpers/press-move.js'
 import { useColorControl } from '../context.js'
 import {
   getChannelGradient,
@@ -69,6 +70,7 @@ export const ColorPickerSlider = forwardRef<HTMLDivElement, TColorSliderProps>(
     return (
       <BaseSlider.Root<number>
         {...props}
+        {...getPressMoveProps(props)}
         ref={ref}
         className={classNames(
           'frontier-color-slider',

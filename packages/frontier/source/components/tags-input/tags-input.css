@@ -1,0 +1,79 @@
+@layer frontier {
+  .frontier-tags-input {
+    flex-wrap: wrap;
+    gap: var(--frontier-spacing-2);
+    /* With one row it is as tall as any other field: the padding comes out of the minimum. */
+    min-block-size: calc(var(--frontier-control-size-large) - 2 * var(--frontier-spacing-2));
+    padding-block: var(--frontier-spacing-2);
+    cursor: text;
+  }
+
+  .frontier-tags-input__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--frontier-spacing-1);
+    max-inline-size: 100%;
+    font-size: var(--frontier-font-size-sm);
+    line-height: var(--frontier-spacing-6);
+  }
+
+  .frontier-tags-input__text {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .frontier-tags-input__tag[data-selected] {
+    background: var(--frontier-color-info);
+    box-shadow: none;
+    color: var(--frontier-color-surface);
+  }
+
+  .frontier-field[data-disabled] .frontier-tags-input__tag {
+    background: transparent;
+    box-shadow: inset 0 0 0 var(--frontier-border-width-subtle)
+      var(--frontier-color-border-disabled);
+    color: var(--frontier-color-on-disabled);
+  }
+
+  .frontier-tags-input__tag:has(.frontier-tags-input__remove) {
+    padding-inline-end: 0;
+  }
+
+  .frontier-tags-input__remove {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--frontier-spacing-6);
+    block-size: var(--frontier-spacing-6);
+    padding: 0;
+    border: 0;
+    border-radius: var(--frontier-radius-full);
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .frontier-tags-input__remove:hover {
+    background: color-mix(in srgb, currentColor 16%, transparent);
+  }
+
+  .frontier-tags-input__remove:focus-visible {
+    outline: var(--frontier-focus-width) solid var(--frontier-color-focus);
+    outline-offset: var(--frontier-focus-offset-inset);
+  }
+
+  .frontier-tags-input__remove > :where(svg) {
+    inline-size: 1em;
+    block-size: 1em;
+  }
+
+  /* The field takes the room left after the tags, and wraps under them when there is little. */
+  .frontier-tags-input > .frontier-tags-input__input {
+    flex: 1 1 8rem;
+    inline-size: auto;
+    padding-block: 0;
+    line-height: var(--frontier-spacing-6);
+  }
+}

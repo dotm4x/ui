@@ -1,0 +1,69 @@
+---
+title: Tags input
+description: A field where people write several tags, each shown as a chip they can remove.
+---
+
+## Usage
+
+```tsx
+import { TagsInput } from '@rayscale/frontier'
+
+export function Example() {
+  return <TagsInput label="Topics" defaultValue={['design']} />
+}
+```
+
+A tags input takes a list of short texts that people write themselves, such as topics, keywords, or email addresses. Enter or a comma turns the text into a chip, pasted text is split at commas and line breaks, and leaving the field keeps what was written. Repeated and empty tags are ignored.
+
+Use a [combobox](/documentation/components/fields/combobox) when people choose from a known list, and a [mentions input](/documentation/components/fields/mentions-input) when the chips are part of a longer text.
+
+## Examples
+
+### Default
+
+<Demo name="default" />
+
+### Limit
+
+With `max`, text that does not fit stays in the field.
+
+<Demo name="limit" />
+
+### Controlled
+
+Pass `value` and `onValueChange` to check the tags and show an error.
+
+<Demo name="controlled" />
+
+## API reference
+
+### TagsInput
+
+It accepts the attributes of a text `input`, and these props. `ref` is forwarded to the input, and `className` is added to it.
+
+| Prop             | Type                                 | Default                        | Description                                            |
+| ---------------- | ------------------------------------ | ------------------------------ | ------------------------------------------------------ |
+| `value`          | `readonly string[]`                  | —                              | Tags in controlled mode.                               |
+| `defaultValue`   | `readonly string[]`                  | `[]`                           | Tags at the start, in uncontrolled mode.               |
+| `onValueChange`  | `(value: readonly string[]) => void` | —                              | Called with the tags every time one is added or taken. |
+| `max`            | `number`                             | —                              | Most tags the field accepts.                           |
+| `label`          | `ReactNode`                          | —                              | Visible label.                                         |
+| `description`    | `ReactNode`                          | —                              | Helper text.                                           |
+| `error`          | `ReactNode`                          | —                              | Error message; also marks the field as invalid.        |
+| `invalid`        | `boolean`                            | `false`                        | Marks the field as invalid without a message.          |
+| `name`           | `string`                             | —                              | Sends one form value for each tag under this name.     |
+| `getRemoveLabel` | `(tag: string) => string`            | `` (tag) => `Remove ${tag}` `` | Names the button that removes a tag.                   |
+
+## Accessibility
+
+<Callout title="Always give it a label">
+  The label names the input and says what the tags are. Write one, or pass `aria-label` when the
+  design has no room for it.
+</Callout>
+
+- Enter adds the written tag. With the field empty, Enter sends the form as usual.
+- Backspace in the empty field removes the last tag.
+- Ctrl+A, or Command+A, selects every tag, and then Backspace or Delete removes them all. With text written, the first press selects the text and the second one the tags. Any other key drops the selection.
+- Each tag has a button that removes it, reached with Tab, and named after the tag. Change the names for other languages with `getRemoveLabel`.
+- Added and removed tags are announced, in English.
+- The error is announced when it appears, and is linked to the input along with the description.

@@ -1,0 +1,38 @@
+---
+title: Voice recorder
+description: Records a voice note and plays it back.
+---
+
+## Usage
+
+```tsx
+import { VoiceRecorder } from '@rayscale/frontier'
+
+export function Example() {
+  return <VoiceRecorder onRecordingComplete={(audio, { duration }) => upload(audio, duration)} />
+}
+```
+
+The audio is a `Blob` in the format the browser records, usually WebM or MP4; its `type` says which.
+
+## Examples
+
+### Default
+
+<Demo name="default" />
+
+## API reference
+
+It accepts the attributes of a `div`. `ref` is forwarded to it.
+
+| Prop                  | Type                                                   | Default | Description                  |
+| --------------------- | ------------------------------------------------------ | ------- | ---------------------------- |
+| `onRecordingComplete` | `(audio: Blob, details: { duration: number }) => void` | —       | Called when it is finished.  |
+| `onDiscard`           | `() => void`                                           | —       | Called when it is deleted.   |
+| `maxDuration`         | `number`                                               | —       | Seconds after which it ends. |
+| `disabled`            | `boolean`                                              | `false` | Turns it off.                |
+| `labels`              | `Partial<TVoiceRecorderLabels>`                        | —       | Translations.                |
+
+## Accessibility
+
+Microphones need a secure page: HTTPS or `localhost`. Offer writing the message too.

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "mic",
+  "description": "Records sound.",
+  "keywords": ["microphone", "record", "voice"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["records sound"]
+}

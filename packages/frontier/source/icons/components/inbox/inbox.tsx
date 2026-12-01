@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/inbox/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -9,4 +10,4 @@ const iconNode: TIconNode = [
 /**
  * Represents incoming items or an empty list.
  */
-export const Inbox = createIcon({ name: 'Inbox', iconNode })
+export const Inbox = createAnimatedIcon({ name: 'Inbox', iconNode, ...ownMotion })

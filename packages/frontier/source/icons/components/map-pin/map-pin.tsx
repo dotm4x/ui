@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/map-pin/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -9,4 +10,4 @@ const iconNode: TIconNode = [
 /**
  * Marks a place or an address.
  */
-export const MapPin = createIcon({ name: 'MapPin', iconNode })
+export const MapPin = createAnimatedIcon({ name: 'MapPin', iconNode, ...ownMotion })

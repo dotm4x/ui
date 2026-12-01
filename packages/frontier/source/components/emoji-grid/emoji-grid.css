@@ -1,0 +1,326 @@
+@layer frontier {
+  .frontier-emoji-grid {
+    --_emoji-grid-cell: var(--frontier-control-size-small);
+
+    box-sizing: content-box;
+    display: flex;
+    flex-direction: column;
+    inline-size: calc(
+      var(--_emoji-grid-columns) * var(--_emoji-grid-cell) + 2 * var(--frontier-spacing-2)
+    );
+    max-inline-size: 100%;
+    overflow: hidden;
+    border: var(--frontier-border-width) solid var(--frontier-color-border);
+    border-radius: var(--frontier-radius-lg);
+    background: var(--frontier-color-surface);
+    color: var(--frontier-color-text);
+    font-family: var(--frontier-font-family);
+    font-size: var(--frontier-font-size-sm);
+    isolation: isolate;
+    /* It is a keyboard of pictures: a drag over it must not select them as text. */
+    user-select: none;
+  }
+
+  .frontier-emoji-grid__search {
+    display: flex;
+    align-items: center;
+    gap: var(--frontier-spacing-2);
+    margin: var(--frontier-spacing-2);
+    padding-inline: var(--frontier-spacing-3);
+    border: var(--frontier-border-width) solid var(--frontier-color-border-strong);
+    border-radius: var(--frontier-radius-lg);
+    transition:
+      border-color var(--frontier-duration-fast) var(--frontier-easing-standard),
+      box-shadow var(--frontier-duration-fast) var(--frontier-easing-standard);
+  }
+
+  .frontier-emoji-grid__search:focus-within {
+    border-color: var(--frontier-color-focus);
+    box-shadow: 0 0 0 var(--frontier-focus-ring-width) var(--frontier-color-focus-ring);
+  }
+
+  .frontier-emoji-grid__search > :where(svg) {
+    flex: none;
+    inline-size: var(--frontier-icon-size-control);
+    block-size: var(--frontier-icon-size-control);
+    color: var(--frontier-color-text-muted);
+  }
+
+  .frontier-emoji-grid__input {
+    inline-size: 100%;
+    min-inline-size: 0;
+    block-size: var(--frontier-control-size-small);
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    user-select: text;
+  }
+
+  .frontier-emoji-grid__input::placeholder {
+    color: var(--frontier-color-text-subtle);
+  }
+
+  /* The tabs share the width. The doubled class wins over the look of a toolbar on its own. */
+  .frontier-emoji-grid__categories.frontier-emoji-grid__categories,
+  .frontier-emoji-grid__categories-placeholder {
+    position: relative;
+    display: grid;
+    flex: none;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    align-items: stretch;
+    box-sizing: content-box;
+    gap: 0;
+    inline-size: auto;
+    block-size: var(--_emoji-grid-cell);
+    padding: 0 var(--frontier-spacing-2) var(--frontier-spacing-1);
+    border: 0;
+    border-block-end: var(--frontier-border-width-subtle) solid var(--frontier-color-border);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  /* The mark behind the tab of the category in view, which slides from one to another. */
+  .frontier-emoji-grid__mark {
+    position: absolute;
+    display: grid;
+    inset-block: 0 var(--frontier-spacing-1);
+    inset-inline-start: var(--frontier-spacing-2);
+    inline-size: calc((100% - 2 * var(--frontier-spacing-2)) / var(--_emoji-grid-categories));
+    place-items: center;
+    translate: calc(var(--_emoji-grid-category) * 100%) 0;
+    transition: translate var(--frontier-duration-enter) var(--frontier-easing-spring);
+  }
+
+  /* A circle, also when the tabs are narrower than they are tall. */
+  .frontier-emoji-grid__mark::before {
+    inline-size: min(100%, var(--_emoji-grid-cell));
+    border-radius: var(--frontier-radius-full);
+    background: var(--frontier-color-surface-active);
+    content: '';
+    aspect-ratio: 1;
+  }
+
+  .frontier-emoji-grid__mark:dir(rtl) {
+    translate: calc(var(--_emoji-grid-category) * -100%) 0;
+  }
+
+  .frontier-emoji-grid__categories .frontier-emoji-grid__category {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: min(100%, var(--_emoji-grid-cell));
+    min-inline-size: 0;
+    min-block-size: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--frontier-radius-full);
+    background: none;
+    aspect-ratio: 1;
+    place-self: center;
+    font-size: var(--frontier-font-size-md);
+    line-height: 1;
+    cursor: pointer;
+    filter: grayscale(1);
+    opacity: 0.65;
+    transition:
+      filter var(--frontier-duration-base) var(--frontier-easing-standard),
+      opacity var(--frontier-duration-base) var(--frontier-easing-standard),
+      scale var(--frontier-duration-base) var(--frontier-easing-spring);
+  }
+
+  .frontier-emoji-grid__categories .frontier-emoji-grid__category:hover,
+  .frontier-emoji-grid__categories .frontier-emoji-grid__category[aria-current='true'] {
+    filter: none;
+    opacity: 1;
+  }
+
+  .frontier-emoji-grid__categories .frontier-emoji-grid__category:active {
+    scale: 0.9;
+  }
+
+  .frontier-emoji-grid__categories .frontier-emoji-grid__category:focus-visible {
+    outline: var(--frontier-focus-width) solid var(--frontier-color-focus);
+    outline-offset: var(--frontier-focus-offset-inset);
+  }
+
+  .frontier-emoji-grid__categories .frontier-emoji-grid__category[data-disabled] {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .frontier-emoji-grid__recent {
+    flex: none;
+  }
+
+  .frontier-emoji-grid__heading {
+    /* The list gives it the height it measured, which counts the padding. */
+    box-sizing: border-box;
+    padding: var(--frontier-spacing-2) var(--frontier-spacing-3) var(--frontier-spacing-1);
+    background: var(--frontier-color-surface);
+    color: var(--frontier-color-text-muted);
+    font-size: var(--frontier-font-size-xs);
+    font-weight: var(--frontier-font-weight-semibold);
+    line-height: var(--frontier-line-height-normal);
+  }
+
+  .frontier-emoji-grid__viewport {
+    position: relative;
+    block-size: 16rem;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    outline: none;
+    scrollbar-width: thin;
+  }
+
+  .frontier-emoji-grid__list {
+    padding-block-end: var(--frontier-spacing-2);
+  }
+
+  .frontier-emoji-grid__row {
+    display: flex;
+    padding-inline: var(--frontier-spacing-2);
+    scroll-margin-block: var(--frontier-spacing-2);
+  }
+
+  .frontier-emoji-grid__recent > .frontier-emoji-grid__row {
+    position: relative;
+  }
+
+  .frontier-emoji-grid__emoji {
+    position: relative;
+    /* Over the highlight that glides from one emoji to the next. */
+    z-index: 1;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--_emoji-grid-cell, var(--frontier-control-size-small));
+    block-size: var(--_emoji-grid-cell, var(--frontier-control-size-small));
+    padding: 0;
+    border: 0;
+    /* The highlight takes this shape. */
+    border-radius: var(--frontier-radius-full);
+    background: transparent;
+    font-family: var(--frimousse-emoji-font);
+    font-size: var(--frontier-font-size-lg);
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  /*
+   * In the list each cell takes its share of what the scrollbar leaves, also in a row that is not
+   * full, and stays square so that it is a circle.
+   */
+  .frontier-emoji-grid__viewport .frontier-emoji-grid__emoji {
+    flex: 0 0 calc(100% / var(--_emoji-grid-columns));
+    min-inline-size: 0;
+    block-size: auto;
+    aspect-ratio: 1;
+  }
+
+  /* The tones have no highlight of their own. */
+  .frontier-emoji-grid__tones .frontier-emoji-grid__emoji:hover,
+  .frontier-emoji-grid__emoji[aria-pressed='true'] {
+    background: var(--frontier-color-surface-sunken);
+  }
+
+  .frontier-emoji-grid__emoji:focus-visible {
+    outline: var(--frontier-focus-width) solid var(--frontier-color-focus);
+    outline-offset: var(--frontier-focus-offset-inset);
+  }
+
+  .frontier-emoji-grid__loading,
+  .frontier-emoji-grid__empty {
+    position: absolute;
+    inset: 0;
+  }
+
+  .frontier-emoji-grid__loading {
+    display: grid;
+    grid-template-columns: repeat(var(--_emoji-grid-columns), minmax(0, 1fr));
+    grid-auto-rows: var(--_emoji-grid-cell);
+    align-content: start;
+    padding-inline: var(--frontier-spacing-2);
+    overflow: hidden;
+  }
+
+  /* A circle in the middle of each cell, where an emoji will be. */
+  .frontier-emoji-grid__placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .frontier-emoji-grid__placeholder-heading {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    padding-inline-start: var(--frontier-spacing-1);
+  }
+
+  .frontier-emoji-grid__empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--frontier-color-text-muted);
+  }
+
+  .frontier-emoji-grid__footer {
+    display: flex;
+    align-items: center;
+    gap: var(--frontier-spacing-2);
+    padding: var(--frontier-spacing-2);
+    border-block-start: var(--frontier-border-width-subtle) solid var(--frontier-color-border);
+  }
+
+  .frontier-emoji-grid__preview {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--frontier-spacing-2);
+    min-inline-size: 0;
+    padding-inline-start: var(--frontier-spacing-1);
+    color: var(--frontier-color-text-muted);
+  }
+
+  .frontier-emoji-grid__preview-emoji {
+    flex: none;
+    font-size: var(--frontier-font-size-xl);
+    line-height: 1;
+  }
+
+  .frontier-emoji-grid__preview-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .frontier-emoji-grid__preview-label::first-letter {
+    text-transform: uppercase;
+  }
+
+  .frontier-emoji-grid__tone-trigger {
+    font-size: var(--frontier-font-size-lg);
+  }
+
+  /* The tones open in a row, no wider than they need. */
+  .frontier-emoji-grid__tones.frontier-emoji-grid__tones {
+    display: flex;
+    inline-size: auto;
+    padding: var(--frontier-spacing-1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .frontier-emoji-grid__search,
+    .frontier-emoji-grid__mark,
+    .frontier-emoji-grid__categories .frontier-emoji-grid__category {
+      transition: none;
+    }
+  }
+}

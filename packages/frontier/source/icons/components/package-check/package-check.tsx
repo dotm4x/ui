@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/package-check/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -11,4 +12,4 @@ const iconNode: TIconNode = [
 /**
  * Represents a parcel that was delivered or verified.
  */
-export const PackageCheck = createIcon({ name: 'PackageCheck', iconNode })
+export const PackageCheck = createAnimatedIcon({ name: 'PackageCheck', iconNode, ...ownMotion })

@@ -1,0 +1,294 @@
+@layer frontier {
+  .frontier-rich-text-editor {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    overflow: clip;
+    border: var(--frontier-border-width) solid var(--frontier-color-border);
+    border-radius: var(--frontier-radius-lg);
+    background: var(--frontier-color-surface);
+    color: var(--frontier-color-text);
+    font-family: var(--frontier-font-family);
+    font-size: var(--frontier-font-size-md);
+  }
+
+  .frontier-rich-text-editor:focus-within {
+    border-color: var(--frontier-color-focus);
+  }
+
+  .frontier-rich-text-editor[data-invalid] {
+    border-color: var(--frontier-color-danger);
+  }
+
+  .frontier-rich-text-editor[data-disabled] {
+    background: var(--frontier-color-disabled);
+    color: var(--frontier-color-text-disabled);
+  }
+
+  /* The toolbar is the head of the editor, not a surface of its own. */
+  div.frontier-rich-text-editor__toolbar {
+    box-sizing: border-box;
+    gap: var(--frontier-spacing-1);
+    inline-size: 100%;
+    border: 0;
+    border-block-end: var(--frontier-border-width) solid var(--frontier-color-border);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  button.frontier-rich-text-editor__control {
+    flex: none;
+    inline-size: var(--frontier-control-size-small);
+    min-inline-size: var(--frontier-control-size-small);
+    block-size: var(--frontier-control-size-small);
+    min-block-size: var(--frontier-control-size-small);
+    padding: 0;
+  }
+
+  .frontier-rich-text-editor__emoji {
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .frontier-rich-text-editor__area {
+    position: relative;
+    max-block-size: 32rem;
+    overflow: auto;
+  }
+
+  .frontier-rich-text-editor__content {
+    box-sizing: border-box;
+    min-block-size: 12rem;
+    padding: var(--frontier-spacing-4);
+    outline: none;
+    line-height: var(--frontier-line-height-relaxed);
+    overflow-wrap: break-word;
+  }
+
+  .frontier-rich-text-editor__placeholder {
+    position: absolute;
+    inset-block-start: var(--frontier-spacing-4);
+    inset-inline: var(--frontier-spacing-4);
+    color: var(--frontier-color-text-muted);
+    line-height: var(--frontier-line-height-relaxed);
+    pointer-events: none;
+  }
+
+  .frontier-rich-text-editor__source {
+    min-block-size: 12rem;
+    padding: var(--frontier-spacing-4);
+    font-family: var(--frontier-font-family-mono);
+    font-size: var(--frontier-font-size-sm);
+  }
+
+  .frontier-rich-text-editor__content > * {
+    margin-block: 0 var(--frontier-spacing-3);
+  }
+
+  .frontier-rich-text-editor__content > :last-child {
+    margin-block-end: 0;
+  }
+
+  .frontier-rich-text-editor__content :is(h1, h2, h3, h4, h5, h6) {
+    line-height: var(--frontier-line-height-tight);
+    font-weight: var(--frontier-font-weight-semibold);
+  }
+
+  .frontier-rich-text-editor__content h1 {
+    font-size: var(--frontier-font-size-2xl);
+  }
+
+  .frontier-rich-text-editor__content h2 {
+    font-size: var(--frontier-font-size-xl);
+  }
+
+  .frontier-rich-text-editor__content h3 {
+    font-size: var(--frontier-font-size-lg);
+  }
+
+  .frontier-rich-text-editor__content p {
+    margin-block-start: 0;
+  }
+
+  .frontier-rich-text-editor__content a {
+    color: var(--frontier-color-primary);
+    text-decoration: underline;
+  }
+
+  .frontier-rich-text-editor__content blockquote {
+    margin-inline: 0;
+    padding-inline-start: var(--frontier-spacing-3);
+    border-inline-start: 3px solid var(--frontier-color-border);
+    color: var(--frontier-color-text-muted);
+  }
+
+  .frontier-rich-text-editor__content code {
+    border-radius: var(--frontier-radius-sm);
+    background: var(--frontier-color-surface-sunken);
+    font-family: var(--frontier-font-family-mono);
+    font-size: 0.9em;
+  }
+
+  .frontier-rich-text-editor__content :not(pre) > code {
+    padding-inline: var(--frontier-spacing-1);
+  }
+
+  /* A code block is a `code` element of its own, directly in the document. */
+  .frontier-rich-text-editor__content > code {
+    display: block;
+    padding: var(--frontier-spacing-3);
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  .frontier-rich-text-editor__content :is(ul, ol) {
+    padding-inline-start: var(--frontier-spacing-6);
+  }
+
+  .frontier-rich-text-editor__content ul.frontier-rich-text-editor__checklist {
+    padding-inline-start: 0;
+    list-style: none;
+  }
+
+  .frontier-rich-text-editor__nested {
+    list-style: none;
+  }
+
+  /* The box of a checklist item is drawn before its text, where a click ticks it. */
+  .frontier-rich-text-editor__checked,
+  .frontier-rich-text-editor__unchecked {
+    position: relative;
+    padding-inline-start: var(--frontier-spacing-6);
+    list-style: none;
+    outline: none;
+  }
+
+  .frontier-rich-text-editor__checked::before,
+  .frontier-rich-text-editor__unchecked::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0.35em;
+    inset-inline-start: 0;
+    box-sizing: border-box;
+    inline-size: 1em;
+    block-size: 1em;
+    border: var(--frontier-border-width) solid var(--frontier-color-border);
+    border-radius: var(--frontier-radius-sm);
+    cursor: pointer;
+  }
+
+  .frontier-rich-text-editor__checked {
+    color: var(--frontier-color-text-muted);
+    text-decoration: line-through;
+  }
+
+  .frontier-rich-text-editor__checked::before {
+    border-color: var(--frontier-color-primary);
+    background: var(--frontier-color-primary);
+  }
+
+  .frontier-rich-text-editor__checked::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 0.45em;
+    inset-inline-start: 0.35em;
+    inline-size: 0.2em;
+    block-size: 0.5em;
+    border: solid var(--frontier-color-on-primary);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    pointer-events: none;
+  }
+
+  .frontier-rich-text-editor__underline {
+    text-decoration: underline;
+  }
+
+  .frontier-rich-text-editor__strikethrough {
+    text-decoration: line-through;
+  }
+
+  .frontier-rich-text-editor__underline-strikethrough {
+    text-decoration: underline line-through;
+  }
+
+  .frontier-rich-text-editor__content hr {
+    block-size: 0;
+    border: 0;
+    border-block-start: var(--frontier-border-width) solid var(--frontier-color-border);
+  }
+
+  .frontier-rich-text-editor__content table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .frontier-rich-text-editor__content :is(th, td) {
+    padding: var(--frontier-spacing-2);
+    border: var(--frontier-border-width) solid var(--frontier-color-border);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .frontier-rich-text-editor__content th {
+    background: var(--frontier-color-surface-sunken);
+    font-weight: var(--frontier-font-weight-semibold);
+  }
+
+  .frontier-rich-text-editor__content :is(th, td) > p {
+    margin: 0;
+  }
+
+  .frontier-rich-text-editor__image img {
+    max-inline-size: 100%;
+    block-size: auto;
+    border-radius: var(--frontier-radius-md);
+    vertical-align: middle;
+  }
+
+  .frontier-rich-text-editor__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--frontier-spacing-3);
+    padding: var(--frontier-spacing-2) var(--frontier-spacing-4);
+    border-block-start: var(--frontier-border-width) solid var(--frontier-color-border);
+    color: var(--frontier-color-text-muted);
+    font-size: var(--frontier-font-size-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .frontier-rich-text-editor__form {
+    display: grid;
+    gap: var(--frontier-spacing-3);
+    min-inline-size: 16rem;
+  }
+
+  .frontier-rich-text-editor__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--frontier-spacing-2);
+  }
+
+  .frontier-rich-text-editor__positioner {
+    z-index: var(--frontier-layer-overlay);
+  }
+
+  /* While it asks for an address the menu is a surface; its toolbar already is one. */
+  .frontier-rich-text-editor__bubble.frontier-floating-surface {
+    padding: var(--frontier-spacing-3);
+  }
+
+  div.frontier-rich-text-editor__marks {
+    flex-wrap: nowrap;
+    gap: var(--frontier-spacing-1);
+    padding: var(--frontier-spacing-1);
+  }
+
+  .frontier-rich-text-editor__slash {
+    min-inline-size: 12rem;
+    max-block-size: min(20rem, var(--available-height, 20rem));
+    overflow: auto;
+  }
+}

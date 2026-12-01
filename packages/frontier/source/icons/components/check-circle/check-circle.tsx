@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/check-circle/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -9,4 +10,4 @@ const iconNode: TIconNode = [
 /**
  * Confirms that something succeeded or is complete.
  */
-export const CheckCircle = createIcon({ name: 'CheckCircle', iconNode })
+export const CheckCircle = createAnimatedIcon({ name: 'CheckCircle', iconNode, ...ownMotion })

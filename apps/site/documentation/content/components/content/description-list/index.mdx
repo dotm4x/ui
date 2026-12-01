@@ -1,0 +1,38 @@
+---
+title: Description list
+description: Names and values of one thing, such as an order or a profile.
+---
+
+## Usage
+
+```tsx
+import { DescriptionList } from '@rayscale/frontier'
+
+export function Example() {
+  return (
+    <DescriptionList.Root>
+      <DescriptionList.Item>
+        <DescriptionList.Term>Plan</DescriptionList.Term>
+        <DescriptionList.Details>Team</DescriptionList.Details>
+      </DescriptionList.Item>
+    </DescriptionList.Root>
+  )
+}
+```
+
+## Examples
+
+### Default
+
+<Demo name="default" />
+
+## API reference
+
+It renders a native `<dl>` with `DescriptionList.Item`, `DescriptionList.Term`, and
+`DescriptionList.Details`.
+
+| Prop of `Root` | Type                         | Default        | Description                                           |
+| -------------- | ---------------------------- | -------------- | ----------------------------------------------------- |
+| `orientation`  | `'horizontal' \| 'vertical'` | `'horizontal'` | Where details go. Narrow lists stack.                 |
+| `columns`      | `1 \| 2 \| 3`                | `1`            | More than one lets a vertical list flow into columns. |
+| `divided`      | `boolean`                    | `false`        | Lines between items.                                  |

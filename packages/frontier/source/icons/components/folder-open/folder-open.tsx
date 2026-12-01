@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/folder-open/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -9,4 +10,4 @@ const iconNode: TIconNode = [
 /**
  * Represents an open folder or an empty collection.
  */
-export const FolderOpen = createIcon({ name: 'FolderOpen', iconNode })
+export const FolderOpen = createAnimatedIcon({ name: 'FolderOpen', iconNode, ...ownMotion })

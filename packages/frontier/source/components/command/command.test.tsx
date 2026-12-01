@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
+
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -194,5 +197,13 @@ describe('Command filtering and navigation', () => {
     const option = screen.getByRole('option', { name: /New note/ })
     expect(within(option).getByText('Mod')).toBeTruthy()
     expect(within(option).getByText('N')).toBeTruthy()
+  })
+
+  it('takes no room for the empty message while there are results', () => {
+    const styles = readFileSync(path.join(import.meta.dirname, 'command.css'), 'utf8')
+    render(<Command items={createItems()} />)
+
+    expect(document.querySelector('.frontier-command__empty')).toBeEmptyDOMElement()
+    expect(styles).toMatch(/\.frontier-command__empty:empty\s*\{\s*padding: 0;/)
   })
 })

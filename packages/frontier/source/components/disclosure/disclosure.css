@@ -21,8 +21,8 @@
 
   .frontier-disclosure__chevron {
     flex: 0 0 auto;
-    width: var(--frontier-spacing-4);
-    height: var(--frontier-spacing-4);
+    width: var(--frontier-icon-size-inline);
+    height: var(--frontier-icon-size-inline);
     color: var(--frontier-color-text-muted);
     transition: transform var(--frontier-duration-base) var(--frontier-easing-standard);
   }

@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/palette/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -17,4 +18,4 @@ const iconNode: TIconNode = [
 /**
  * Represents the colors and look of an interface.
  */
-export const Palette = createIcon({ name: 'Palette', iconNode })
+export const Palette = createAnimatedIcon({ name: 'Palette', iconNode, ...ownMotion })

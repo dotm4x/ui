@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/arrow-up/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -9,4 +10,4 @@ const iconNode: TIconNode = [
 /**
  * Points up.
  */
-export const ArrowUp = createIcon({ name: 'ArrowUp', iconNode })
+export const ArrowUp = createAnimatedIcon({ name: 'ArrowUp', iconNode, ...ownMotion })

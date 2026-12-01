@@ -7,7 +7,7 @@ import type { TIconProps } from './types.js'
 import './icon.css'
 
 export const Icon = forwardRef<SVGSVGElement, TIconProps>(function Icon(props, ref) {
-  const { animate, className, iconNode, motion, size = 24, ...rest } = props
+  const { animate, className, iconNode, motion, size, ...rest } = props
 
   return (
     <svg
@@ -17,15 +17,17 @@ export const Icon = forwardRef<SVGSVGElement, TIconProps>(function Icon(props, r
       className={classNames('frontier-icon', className)}
       data-animate={animate === true ? '' : undefined}
       data-motion={motion}
+      // A size that was asked for is kept: the scale of the controls leaves this icon alone.
+      data-sized={size === undefined ? undefined : ''}
       fill="none"
       focusable="false"
-      height={size}
+      height={size ?? 24}
       stroke="currentColor"
       strokeLinecap="round"
       strokeLinejoin="round"
       strokeWidth={2}
       viewBox="0 0 24 24"
-      width={size}
+      width={size ?? 24}
       xmlns="http://www.w3.org/2000/svg"
     >
       {iconNode.map(([tag, attributes], index) =>

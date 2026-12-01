@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/layout-grid/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -11,4 +12,4 @@ const iconNode: TIconNode = [
 /**
  * Represents a grid of items.
  */
-export const LayoutGrid = createIcon({ name: 'LayoutGrid', iconNode })
+export const LayoutGrid = createAnimatedIcon({ name: 'LayoutGrid', iconNode, ...ownMotion })

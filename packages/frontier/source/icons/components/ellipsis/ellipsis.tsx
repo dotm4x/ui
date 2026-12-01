@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/ellipsis/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -10,4 +11,4 @@ const iconNode: TIconNode = [
 /**
  * Shows that more options are available.
  */
-export const Ellipsis = createIcon({ name: 'Ellipsis', iconNode })
+export const Ellipsis = createAnimatedIcon({ name: 'Ellipsis', iconNode, ...ownMotion })

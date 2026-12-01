@@ -51,4 +51,10 @@
       transition: none;
     }
   }
+
+  /* These buttons are as tall as a line of text. */
+  .frontier-combobox__trigger,
+  .frontier-combobox__clear {
+    --frontier-icon-size: var(--frontier-icon-size-inline);
+  }
 }

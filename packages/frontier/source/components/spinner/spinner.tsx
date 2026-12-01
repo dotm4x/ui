@@ -1,6 +1,6 @@
 import type { HTMLAttributes, ReactElement } from 'react'
 
-import { LoaderCircle } from '../../icons/index.js'
+import { Icon, LoaderCircle } from '../../icons/index.js'
 
 import './spinner.css'
 
@@ -31,7 +31,8 @@ export function Spinner({
 
   return (
     <span {...props} className={classes} role="status" aria-label={ariaLabel ?? label}>
-      <LoaderCircle className="frontier-spinner__icon" aria-hidden="true" motion={undefined} />
+      {/* The shapes alone: the spinner turns them itself, whatever holds it. */}
+      <Icon className="frontier-spinner__icon" iconNode={LoaderCircle.iconNode} />
     </span>
   )
 }

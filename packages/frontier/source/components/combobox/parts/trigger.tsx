@@ -14,7 +14,7 @@ export const ComboboxTrigger = forwardRef<HTMLButtonElement, TComboboxTriggerPro
         aria-label={props['aria-label'] ?? 'Show options'}
         {...props}
       >
-        {children ?? <ChevronDown size={16} aria-hidden="true" />}
+        {children ?? <ChevronDown aria-hidden="true" />}
       </BaseCombobox.Trigger>
     )
   },
@@ -29,7 +29,7 @@ export const ComboboxClear = forwardRef<HTMLButtonElement, TComboboxClearProps>(
         aria-label={props['aria-label'] ?? 'Clear selection'}
         {...props}
       >
-        {children ?? <X size={16} aria-hidden="true" />}
+        {children ?? <X aria-hidden="true" />}
       </BaseCombobox.Clear>
     )
   },

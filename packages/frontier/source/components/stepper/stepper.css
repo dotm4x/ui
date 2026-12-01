@@ -131,8 +131,8 @@
   }
 
   .frontier-stepper__indicator > :where(svg) {
-    width: 1.125em;
-    height: 1.125em;
+    width: var(--frontier-icon-size-inline);
+    height: var(--frontier-icon-size-inline);
   }
 
   .frontier-stepper__item[data-status='completed'] .frontier-stepper__indicator,

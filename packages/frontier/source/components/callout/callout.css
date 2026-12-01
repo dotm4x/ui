@@ -49,8 +49,8 @@
   }
 
   .frontier-callout__icon > svg {
-    width: var(--frontier-spacing-5);
-    height: var(--frontier-spacing-5);
+    width: var(--frontier-icon-size-control);
+    height: var(--frontier-icon-size-control);
   }
 
   .frontier-callout__content {

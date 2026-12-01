@@ -1,4 +1,5 @@
-import { createIcon } from '../../create-icon.js'
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/clock/animation.js'
 import type { TIconNode } from '../../types.js'
 
 const iconNode: TIconNode = [
@@ -9,4 +10,4 @@ const iconNode: TIconNode = [
 /**
  * Represents time of day or duration.
  */
-export const Clock = createIcon({ name: 'Clock', iconNode })
+export const Clock = createAnimatedIcon({ name: 'Clock', iconNode, ...ownMotion })

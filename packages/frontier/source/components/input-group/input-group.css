@@ -73,8 +73,8 @@
   }
 
   .frontier-input-group__text > :where(svg) {
-    width: 1.125em;
-    height: 1.125em;
+    width: var(--frontier-icon-size-control);
+    height: var(--frontier-icon-size-control);
   }
 
   .frontier-field[data-invalid] .frontier-input-group__addon {

@@ -25,6 +25,63 @@ export const iconMetadata: TIconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "formatting"
+    ],
+    "component": "AlignCenter",
+    "contributors": [],
+    "description": "Centers text.",
+    "keywords": [
+      "align",
+      "center",
+      "editor"
+    ],
+    "name": "align-center",
+    "tags": [],
+    "useCases": [
+      "centers text"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "formatting"
+    ],
+    "component": "AlignLeft",
+    "contributors": [],
+    "description": "Aligns text to the left.",
+    "keywords": [
+      "align",
+      "left",
+      "editor"
+    ],
+    "name": "align-left",
+    "tags": [],
+    "useCases": [
+      "aligns text to the left"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "formatting"
+    ],
+    "component": "AlignRight",
+    "contributors": [],
+    "description": "Aligns text to the right.",
+    "keywords": [
+      "align",
+      "right",
+      "editor"
+    ],
+    "name": "align-right",
+    "tags": [],
+    "useCases": [
+      "aligns text to the right"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
       "files"
     ],
     "component": "Archive",
@@ -256,6 +313,44 @@ export const iconMetadata: TIconMetadata[] = [
     "tags": [],
     "useCases": [
       "date range"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Captions",
+    "contributors": [],
+    "description": "Toggles captions.",
+    "keywords": [
+      "captions",
+      "subtitles",
+      "cc"
+    ],
+    "name": "captions",
+    "tags": [],
+    "useCases": [
+      "toggles captions"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Cast",
+    "contributors": [],
+    "description": "Plays on another device.",
+    "keywords": [
+      "cast",
+      "airplay",
+      "screen"
+    ],
+    "name": "cast",
+    "tags": [],
+    "useCases": [
+      "plays on another device"
     ]
   },
   {
@@ -625,6 +720,24 @@ export const iconMetadata: TIconMetadata[] = [
     ]
   },
   {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Eraser",
+    "contributors": [],
+    "description": "Removes formatting.",
+    "keywords": [
+      "eraser",
+      "editor"
+    ],
+    "name": "eraser",
+    "tags": [],
+    "useCases": [
+      "removes formatting"
+    ]
+  },
+  {
     "aliases": [
       "show",
       "view"
@@ -826,6 +939,28 @@ export const iconMetadata: TIconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "actions",
+      "ui"
+    ],
+    "component": "GripVertical",
+    "contributors": [],
+    "description": "Marks a handle that is dragged to move something.",
+    "keywords": [
+      "grip",
+      "drag",
+      "handle",
+      "reorder"
+    ],
+    "name": "grip-vertical",
+    "tags": [],
+    "useCases": [
+      "reorder",
+      "drag handle"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
       "navigation"
     ],
     "component": "Home",
@@ -840,6 +975,24 @@ export const iconMetadata: TIconMetadata[] = [
     "tags": [],
     "useCases": [
       "home page"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Hyperlink",
+    "contributors": [],
+    "description": "Links to another place.",
+    "keywords": [
+      "link",
+      "editor"
+    ],
+    "name": "hyperlink",
+    "tags": [],
+    "useCases": [
+      "links to another place"
     ]
   },
   {
@@ -987,6 +1140,62 @@ export const iconMetadata: TIconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "formatting"
+    ],
+    "component": "List",
+    "contributors": [],
+    "description": "A bulleted list.",
+    "keywords": [
+      "list",
+      "editor"
+    ],
+    "name": "list",
+    "tags": [],
+    "useCases": [
+      "a bulleted list"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "formatting"
+    ],
+    "component": "ListChecks",
+    "contributors": [],
+    "description": "A checklist.",
+    "keywords": [
+      "list",
+      "checks",
+      "editor"
+    ],
+    "name": "list-checks",
+    "tags": [],
+    "useCases": [
+      "a checklist"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "formatting"
+    ],
+    "component": "ListOrdered",
+    "contributors": [],
+    "description": "A numbered list.",
+    "keywords": [
+      "list",
+      "ordered",
+      "editor"
+    ],
+    "name": "list-ordered",
+    "tags": [],
+    "useCases": [
+      "a numbered list"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
       "status"
     ],
     "component": "LoaderCircle",
@@ -1071,6 +1280,45 @@ export const iconMetadata: TIconMetadata[] = [
     ]
   },
   {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Maximize",
+    "contributors": [],
+    "description": "Enters full screen.",
+    "keywords": [
+      "fullscreen",
+      "expand"
+    ],
+    "name": "maximize",
+    "tags": [],
+    "useCases": [
+      "enters full screen"
+    ]
+  },
+  {
+    "aliases": [
+      "hamburger"
+    ],
+    "categories": [
+      "navigation"
+    ],
+    "component": "Menu",
+    "contributors": [],
+    "description": "Opens a menu.",
+    "keywords": [
+      "menu",
+      "hamburger",
+      "navigation"
+    ],
+    "name": "menu",
+    "tags": [],
+    "useCases": [
+      "opens a menu"
+    ]
+  },
+  {
     "aliases": [
       "chat"
     ],
@@ -1092,6 +1340,43 @@ export const iconMetadata: TIconMetadata[] = [
     "useCases": [
       "contact by chat",
       "comments"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Mic",
+    "contributors": [],
+    "description": "Records sound.",
+    "keywords": [
+      "microphone",
+      "record",
+      "voice"
+    ],
+    "name": "mic",
+    "tags": [],
+    "useCases": [
+      "records sound"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Minimize",
+    "contributors": [],
+    "description": "Exits full screen.",
+    "keywords": [
+      "fullscreen",
+      "shrink"
+    ],
+    "name": "minimize",
+    "tags": [],
+    "useCases": [
+      "exits full screen"
     ]
   },
   {
@@ -1219,6 +1504,61 @@ export const iconMetadata: TIconMetadata[] = [
     ]
   },
   {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Pause",
+    "contributors": [],
+    "description": "Pauses media.",
+    "keywords": [
+      "pause",
+      "media"
+    ],
+    "name": "pause",
+    "tags": [],
+    "useCases": [
+      "pauses media"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "Picture",
+    "contributors": [],
+    "description": "A picture.",
+    "keywords": [
+      "image",
+      "editor"
+    ],
+    "name": "picture",
+    "tags": [],
+    "useCases": [
+      "a picture"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "PictureInPicture",
+    "contributors": [],
+    "description": "Floats a video in a small window.",
+    "keywords": [
+      "pip",
+      "floating",
+      "video"
+    ],
+    "name": "picture-in-picture",
+    "tags": [],
+    "useCases": [
+      "floats a video in a small window"
+    ]
+  },
+  {
     "aliases": [
       "eyedropper"
     ],
@@ -1239,6 +1579,25 @@ export const iconMetadata: TIconMetadata[] = [
     "useCases": [
       "color pickers",
       "sampling a color"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Play",
+    "contributors": [],
+    "description": "Plays media.",
+    "keywords": [
+      "play",
+      "start",
+      "media"
+    ],
+    "name": "play",
+    "tags": [],
+    "useCases": [
+      "plays media"
     ]
   },
   {
@@ -1290,6 +1649,98 @@ export const iconMetadata: TIconMetadata[] = [
     "useCases": [
       "actions",
       "interaction"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "formatting"
+    ],
+    "component": "Quote",
+    "contributors": [],
+    "description": "Quotes someone.",
+    "keywords": [
+      "quote",
+      "editor"
+    ],
+    "name": "quote",
+    "tags": [],
+    "useCases": [
+      "quotes someone"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Redo",
+    "contributors": [],
+    "description": "Does it again.",
+    "keywords": [
+      "redo",
+      "editor"
+    ],
+    "name": "redo",
+    "tags": [],
+    "useCases": [
+      "does it again"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Repeat",
+    "contributors": [],
+    "description": "Repeats playback.",
+    "keywords": [
+      "repeat",
+      "loop"
+    ],
+    "name": "repeat",
+    "tags": [],
+    "useCases": [
+      "repeats playback"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "RotateCcw",
+    "contributors": [],
+    "description": "Goes back a few seconds.",
+    "keywords": [
+      "rewind",
+      "back",
+      "replay"
+    ],
+    "name": "rotate-ccw",
+    "tags": [],
+    "useCases": [
+      "goes back a few seconds"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "RotateCw",
+    "contributors": [],
+    "description": "Goes forward a few seconds.",
+    "keywords": [
+      "forward",
+      "skip",
+      "redo"
+    ],
+    "name": "rotate-cw",
+    "tags": [],
+    "useCases": [
+      "goes forward a few seconds"
     ]
   },
   {
@@ -1410,6 +1861,63 @@ export const iconMetadata: TIconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "actions"
+    ],
+    "component": "SkipBack",
+    "contributors": [],
+    "description": "Goes to the previous track.",
+    "keywords": [
+      "previous",
+      "track"
+    ],
+    "name": "skip-back",
+    "tags": [],
+    "useCases": [
+      "goes to the previous track"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "SkipForward",
+    "contributors": [],
+    "description": "Goes to the next track.",
+    "keywords": [
+      "next",
+      "track"
+    ],
+    "name": "skip-forward",
+    "tags": [],
+    "useCases": [
+      "goes to the next track"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "ui"
+    ],
+    "component": "Smile",
+    "contributors": [],
+    "description": "A smiling face, for emoji and reactions.",
+    "keywords": [
+      "smile",
+      "emoji",
+      "face",
+      "reaction"
+    ],
+    "name": "smile",
+    "tags": [],
+    "useCases": [
+      "emoji picker",
+      "reaction"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
       "ui"
     ],
     "component": "Sparkles",
@@ -1469,6 +1977,24 @@ export const iconMetadata: TIconMetadata[] = [
     ]
   },
   {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Stop",
+    "contributors": [],
+    "description": "Stops recording or playback.",
+    "keywords": [
+      "stop",
+      "end"
+    ],
+    "name": "stop",
+    "tags": [],
+    "useCases": [
+      "stops recording or playback"
+    ]
+  },
+  {
     "aliases": [
       "shop"
     ],
@@ -1495,6 +2021,24 @@ export const iconMetadata: TIconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "formatting"
+    ],
+    "component": "Strikethrough",
+    "contributors": [],
+    "description": "Crosses text out.",
+    "keywords": [
+      "strikethrough",
+      "editor"
+    ],
+    "name": "strikethrough",
+    "tags": [],
+    "useCases": [
+      "crosses text out"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
       "theme"
     ],
     "component": "Sun",
@@ -1509,6 +2053,25 @@ export const iconMetadata: TIconMetadata[] = [
     "tags": [],
     "useCases": [
       "light theme"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Trash",
+    "contributors": [],
+    "description": "Deletes something.",
+    "keywords": [
+      "delete",
+      "remove",
+      "bin"
+    ],
+    "name": "trash",
+    "tags": [],
+    "useCases": [
+      "deletes something"
     ]
   },
   {
@@ -1601,6 +2164,25 @@ export const iconMetadata: TIconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "actions"
+    ],
+    "component": "Undo",
+    "contributors": [],
+    "description": "Reverts the last change.",
+    "keywords": [
+      "undo",
+      "back",
+      "revert"
+    ],
+    "name": "undo",
+    "tags": [],
+    "useCases": [
+      "undo a stroke"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
       "files",
       "actions"
     ],
@@ -1655,6 +2237,44 @@ export const iconMetadata: TIconMetadata[] = [
     "useCases": [
       "profile",
       "avatar fallback"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Volume",
+    "contributors": [],
+    "description": "Represents sound.",
+    "keywords": [
+      "volume",
+      "sound",
+      "speaker"
+    ],
+    "name": "volume",
+    "tags": [],
+    "useCases": [
+      "represents sound"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "VolumeOff",
+    "contributors": [],
+    "description": "Represents muted sound.",
+    "keywords": [
+      "mute",
+      "silent",
+      "speaker"
+    ],
+    "name": "volume-off",
+    "tags": [],
+    "useCases": [
+      "represents muted sound"
     ]
   },
   {

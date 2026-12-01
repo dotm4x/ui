@@ -109,7 +109,6 @@ export const StackedTrigger = forwardRef<HTMLButtonElement, TNavigationMenuTrigg
           className="frontier-navigation-menu__trigger-icon"
           aria-hidden="true"
           focusable="false"
-          size={16}
         />
       </button>
     )

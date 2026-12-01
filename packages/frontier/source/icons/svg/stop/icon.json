@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "stop",
+  "description": "Stops recording or playback.",
+  "keywords": ["stop", "end"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["stops recording or playback"]
+}

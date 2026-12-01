@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "eraser",
+  "description": "Removes formatting.",
+  "keywords": ["eraser", "editor"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["removes formatting"]
+}

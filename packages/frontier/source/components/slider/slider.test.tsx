@@ -31,6 +31,21 @@ describe('Slider', () => {
     expect(slider).toHaveAttribute('aria-valuenow', '0')
   })
 
+  it('draws the loaded range, kept inside the track', () => {
+    const { container, rerender } = render(<Slider label="Seek" buffered={40} />)
+    const loaded = () => container.querySelector('.frontier-slider__buffered')
+
+    expect(loaded()).toHaveStyle({ '--_slider-buffered': '40%' })
+
+    rerender(<Slider label="Seek" buffered={400} />)
+
+    expect(loaded()).toHaveStyle({ '--_slider-buffered': '100%' })
+
+    rerender(<Slider label="Seek" />)
+
+    expect(loaded()).not.toBeInTheDocument()
+  })
+
   it('supports uncontrolled values and keyboard changes', async () => {
     const user = userEvent.setup()
     const onValueChange = vi.fn()

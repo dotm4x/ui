@@ -1,0 +1,46 @@
+---
+title: Emoji picker
+description: A button that opens a panel to choose one emoji.
+---
+
+## Usage
+
+```tsx
+import { EmojiPicker } from '@rayscale/frontier'
+
+export function Example() {
+  return <EmojiPicker onValueChange={(emoji) => console.log(emoji)} />
+}
+```
+
+An emoji picker is a button that shows the chosen emoji and opens an [emoji grid](/documentation/components/selection/emoji-grid) to choose another, such as for the icon of a project or a reaction.
+
+## Examples
+
+### Default
+
+<Demo name="default" />
+
+## API reference
+
+### EmojiPicker
+
+It accepts the attributes of a `button`, and these props. `ref` is forwarded to the button.
+
+| Prop            | Type                      | Default              | Description                       |
+| --------------- | ------------------------- | -------------------- | --------------------------------- |
+| `value`         | `string \| null`          | —                    | Chosen emoji in controlled mode.  |
+| `defaultValue`  | `string`                  | —                    | Emoji at the start.               |
+| `onValueChange` | `(emoji: string) => void` | —                    | Called with the chosen emoji.     |
+| `open`          | `boolean`                 | —                    | Open state in controlled mode.    |
+| `defaultOpen`   | `boolean`                 | `false`              | Starts open.                      |
+| `onOpenChange`  | `(open: boolean) => void` | —                    | Called when it opens or closes.   |
+| `placeholder`   | `string`                  | `'Choose an emoji'`  | Name of the button and the panel. |
+| `children`      | `ReactNode`               | The emoji, or a face | What the button shows.            |
+
+It also takes `columns`, `locale`, `labels`, `skinTone`, `defaultSkinTone`, `onSkinToneChange`, `recentEmojis`, `onEmojiSelect`, `emojiDataUrl`, `emojiVersion`, and `resolveEmojiData`, as the emoji grid does. The skin tone lasts while the panel is closed.
+
+## Accessibility
+
+- The button is named by `placeholder` and the chosen emoji. Change the name for other languages.
+- Escape closes the panel and returns the focus to the button.

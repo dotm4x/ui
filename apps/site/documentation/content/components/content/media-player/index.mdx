@@ -1,0 +1,52 @@
+---
+title: Media player
+description: The hook that reads and drives the audio and video players, for controls of your own.
+---
+
+## Usage
+
+```tsx
+import { Button, useMediaPlayer, VideoPlayer } from '@rayscale/frontier'
+
+function Restart() {
+  const seek = useMediaPlayer((state) => state.seek)
+
+  return (
+    <Button size="small" variant="ghost" onClick={() => void seek(0)}>
+      Start over
+    </Button>
+  )
+}
+
+export function Example() {
+  return (
+    <VideoPlayer.Root>
+      <VideoPlayer.Media src="/demo.mp4" />
+      <VideoPlayer.Controls>
+        <Restart />
+      </VideoPlayer.Controls>
+    </VideoPlayer.Root>
+  )
+}
+```
+
+Call it inside `AudioPlayer.Root` or `VideoPlayer.Root`. Select one value at a time: the component
+renders again only when it changes.
+
+## API reference
+
+### useMediaPlayer
+
+`useMediaPlayer(selector)` returns what `selector` picks from the `TMediaPlayerState`.
+
+| State                                           | Actions                                           |
+| ----------------------------------------------- | ------------------------------------------------- |
+| `paused`, `started`, `ended`, `waiting`         | `play`, `pause`                                   |
+| `currentTime`, `duration`, `buffered`           | `seek`                                            |
+| `volume`, `muted`                               | `setVolume`, `setMuted`                           |
+| `playbackRate`, `playbackRates`                 | `setPlaybackRate`                                 |
+| `textTrackList`, `subtitlesShowing`             | `selectSubtitlesTrack`                            |
+| `videoRenditionList`, `audioTrackList`          | `selectVideoRendition`, `selectAudioTrack`        |
+| `fullscreen`, `pictureInPicture`                | `requestFullscreen`, `requestPictureInPicture`, … |
+| `remotePlaybackAvailability`, `controlsVisible` | `promptRemotePlayback`, `requestControlsLock`     |
+| `error`                                         | `dismissError`                                    |

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "play",
+  "description": "Plays media.",
+  "keywords": ["play", "start", "media"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["plays media"]
+}

@@ -1,0 +1,78 @@
+---
+title: Image cropper
+description: A frame where people move and zoom a picture to choose the part to keep.
+---
+
+## Usage
+
+```tsx
+import { cropImage, ImageCropper, type TImageCropArea } from '@rayscale/frontier'
+import { useState } from 'react'
+
+export function Example({ src }: { src: string }) {
+  const [area, setArea] = useState<TImageCropArea | null>(null)
+
+  return (
+    <>
+      <ImageCropper alt="Your photo" src={src} onCropChange={setArea} />
+      <button
+        type="button"
+        onClick={async () => {
+          if (area) await upload(await cropImage(src, area, { width: 512 }))
+        }}
+      >
+        Save
+      </button>
+    </>
+  )
+}
+```
+
+An image cropper is for pictures that need a given shape, such as a profile photo or a cover. People drag the picture, pinch it, turn the wheel, or use the slider under the frame.
+
+`onCropChange` gives the part in the frame, in pixels of the picture. Send it to your server, or cut it in the browser with `cropImage`. A picture from another origin can be cut only when its server allows it with CORS.
+
+## Examples
+
+### Default
+
+<Demo name="default" />
+
+### Profile picture
+
+<Demo name="avatar" />
+
+## API reference
+
+### ImageCropper
+
+It accepts the attributes of a `div`. `ref` is forwarded to the outer element.
+
+| Prop           | Type                             | Default       | Description                                  |
+| -------------- | -------------------------------- | ------------- | -------------------------------------------- |
+| `src`          | `string`                         | —             | Address of the picture.                      |
+| `alt`          | `string`                         | —             | Says what the picture shows.                 |
+| `aspect`       | `number`                         | `1`           | Width of the frame divided by its height.    |
+| `shape`        | `'rectangle' \| 'circle'`        | `'rectangle'` | Shape of the part that is kept.              |
+| `onCropChange` | `(area: TImageCropArea) => void` | —             | Called with `x`, `y`, `width`, and `height`. |
+| `zoom`         | `number`                         | —             | Zoom in controlled mode.                     |
+| `defaultZoom`  | `number`                         | `1`           | Zoom at the start.                           |
+| `maxZoom`      | `number`                         | `3`           | Largest zoom.                                |
+| `onZoomChange` | `(zoom: number) => void`         | —             | Called when people change the zoom.          |
+| `showZoom`     | `boolean`                        | `true`        | Shows the zoom slider.                       |
+| `disabled`     | `boolean`                        | `false`       | Keeps the picture still.                     |
+| `frameLabel`   | `string`                         | `'Crop area'` | Name of the frame.                           |
+| `instructions` | `string`                         | In English    | Tells screen reader users how to move it.    |
+| `zoomLabel`    | `string`                         | `'Zoom'`      | Name of the slider.                          |
+
+### cropImage
+
+`cropImage(source, area, options)` returns a `Promise<Blob>`. `source` is an address or a loaded `img`. The options are `width` (that of the area), `type` (`'image/png'`), and `quality`.
+
+## Accessibility
+
+<Callout title="Describe the picture">Write an `alt` that says what the picture shows.</Callout>
+
+- The frame takes the focus. The arrow keys move the picture, further with Shift, and plus and minus zoom.
+- The zoom slider has a name and says its value as a percent.
+- Change the texts for other languages with `frameLabel`, `instructions`, and `zoomLabel`.

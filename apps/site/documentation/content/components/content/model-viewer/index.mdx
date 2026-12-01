@@ -1,0 +1,77 @@
+---
+title: Model viewer
+description: A 3D model people turn, zoom, and open in full view.
+---
+
+## Usage
+
+```tsx
+import { ModelViewer } from '@rayscale/frontier'
+
+export function Example() {
+  return (
+    <ModelViewer alt="Oak chair" ar poster="/chair.jpg" src="/chair.glb">
+      <ModelViewer.Hotspot label="Seat" normal="0 1 0" position="0 0.45 0">
+        Solid oak.
+      </ModelViewer.Hotspot>
+    </ModelViewer>
+  )
+}
+```
+
+It reads `.glb` and `.gltf`; convert other formats first. It draws with
+[`<model-viewer>`](https://modelviewer.dev), loaded when the first model is shown. A model on
+another origin must allow CORS. AR appears only on devices that offer it, over HTTPS.
+
+## Examples
+
+### Default
+
+<Demo name="default" />
+
+## Full view
+
+The model flies to the middle of the screen over a dimmed, blurred page. Escape, the close button,
+or a click beside the model brings it back.
+
+## Plain
+
+`appearance="plain"` shows only the model, for a product page: no box or buttons, the wheel scrolls
+the page, and a click opens the full view with the buttons and variants. `controls` and
+`expandOnClick` change each part on its own, and the class name styles the size.
+
+```tsx
+<ModelViewer alt="Running shoe" appearance="plain" autoRotate src="/shoe.glb" />
+```
+
+## API reference
+
+It accepts the attributes of a `div`. `ref` is forwarded to it. Size it with CSS; it is 4 by 3.
+
+| Prop              | Type                          | Default             | Description                       |
+| ----------------- | ----------------------------- | ------------------- | --------------------------------- |
+| `src`             | `string`                      | —                   | The model.                        |
+| `alt`             | `string`                      | —                   | What the model is.                |
+| `poster`          | `string`                      | —                   | Image while it loads.             |
+| `autoRotate`      | `boolean`                     | `false`             | Turns on its own.                 |
+| `disableZoom`     | `boolean`                     | `false`             | No zooming.                       |
+| `ar`              | `boolean`                     | `false`             | Offers AR.                        |
+| `iosSrc`          | `string`                      | —                   | A `.usdz` model for iOS.          |
+| `cameraOrbit`     | `string`                      | `'0deg 75deg 105%'` | Starting view.                    |
+| `exposure`        | `number`                      | `1`                 | Brightness.                       |
+| `shadowIntensity` | `number`                      | `1`                 | Shadow under the model.           |
+| `variant`         | `string`                      | —                   | Material variant, controlled.     |
+| `onVariantChange` | `(variant: string) => void`   | —                   | Called when people pick one.      |
+| `appearance`      | `'surface' \| 'plain'`        | `'surface'`         | Framed, or only the model.        |
+| `controls`        | `boolean`                     | `true` on a surface | Buttons and variants in the page. |
+| `expandOnClick`   | `boolean`                     | `true` when plain   | A click opens the full view.      |
+| `onLoad`          | `() => void`                  | —                   | The model shows.                  |
+| `onError`         | `() => void`                  | —                   | It cannot be shown.               |
+| `labels`          | `Partial<TModelViewerLabels>` | —                   | Translations.                     |
+
+`ModelViewer.Hotspot` takes `position`, `label`, `normal`, and children.
+
+## Accessibility
+
+- Write an `alt` that says what the model is. The arrow keys turn it while it has focus.
+- Give what a hotspot says elsewhere too when it matters.

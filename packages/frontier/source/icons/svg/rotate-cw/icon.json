@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "rotate-cw",
+  "description": "Goes forward a few seconds.",
+  "keywords": ["forward", "skip", "redo"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["goes forward a few seconds"]
+}
