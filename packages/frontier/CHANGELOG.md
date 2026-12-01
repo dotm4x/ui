@@ -1,5 +1,62 @@
 # @rayscale/frontier
 
+## 0.1.0-alpha.4
+
+### Minor Changes
+
+- d78b42b: Add `Banner`, `VoiceRecorder` to record voice notes with a live waveform, and `ModelViewer` to turn
+  and zoom 3D models, with full view, hotspots, material variants, and AR, using
+  `@google/model-viewer`. The `Mic`, `Stop`, and `Trash` icons are new.
+- fa2ed49: Add `EmojiGrid`, a panel to find an emoji with search, categories, skin tones, and recent emoji, and
+  `EmojiPicker`, a button that opens it. Both are built on Frimousse. Add the `Smile` icon.
+- dd8d821: Add `Item`, `DescriptionList`, `Stat`, `InlineEdit`, and `PhoneInput`. `PhoneInput` offers every
+  country, formats while typing, and gives numbers in E.164 form, using libphonenumber-js.
+- d5bb325: Give every built-in icon an animation of its own, playable from code with `useIconAnimation`, in
+  place of the generic movements. Add `MorphIcon`, which turns one icon into another,
+  `createAnimatedIcon`, and the `Menu` icon. Media players, `CopyButton`, `PasswordInput`,
+  `VoiceRecorder`, `ModelViewer`, and sorted data table columns turn their icons into one another;
+  toasts, completed steps, statistics, and the file dropzone play theirs. `createIcon` no longer
+  borrows the movement of a built-in icon with the same name.
+- 29571df: Add `ImageCompare`, two pictures laid over each other with a divider that people drag
+  sideways or up and down.
+- 29571df: Add `ImageCropper`, a frame to move and zoom a picture, and `cropImage`, which cuts the chosen part.
+- dd8d821: Add `AudioPlayer` and `VideoPlayer`, built on Video.js 10 and wavesurfer.js: a waveform, playlists,
+  chapters, thumbnails, captions, quality, speeds, picture in picture, full screen, casting, live
+  streams, and keyboard and touch controls. `useMediaPlayer` reads their state for controls of your own.
+  `Slider` gains `buffered` to draw a loaded range, and the media icons are new.
+- b738149: Rename `Mentions` to `MentionsInput`, and `TMentionsProps` to `TMentionsInputProps`. This breaks
+  existing imports. Its CSS classes now start with `frontier-mentions-input`.
+- 5d01695: Add `Meter`, a bar that shows how much of a known range an amount takes.
+- 5d01695: Add `PasswordInput`, an input for a password with a button that shows and hides it.
+- ded2e74: Add `QRCode`, with rounded, tiled, or square modules, styled corner markers, colors, and a logo,
+  plus `qrCodeToSvg` and `qrCodeToImage` to export it. It encodes with uqr.
+- 27b1ea2: Add `RichTextEditor`, an editor of formatted text that reads and writes Markdown, HTML, or JSON,
+  with a toolbar, a selection menu, a `/` menu, tables, code blocks, images, and a source view. Add the
+  `AlignCenter`, `AlignLeft`, `AlignRight`, `Eraser`, `Hyperlink`, `List`, `ListChecks`,
+  `ListOrdered`, `Picture`, `Quote`, `Redo`, and `Strikethrough` icons.
+- 4da8ad9: A tab of `Tabs` that holds only an icon or an emoji is now a circle. The category tabs of
+  `EmojiGrid` are round too. Its emoji share a
+  highlight that glides between them, and dragging over it no longer selects them as text.
+- dd8d821: Add `SignaturePad`, to sign with a mouse, a finger, or a pen, with undo, clear, and form support,
+  plus `signatureToSvg` and `signatureToImage` to turn the strokes into a picture. It draws with
+  perfect-freehand. The `Undo` icon is new.
+- 29571df: Add `Sortable`, a list that people put in order by dragging or with the keyboard, and the `GripVertical` icon.
+- 5d01695: Add `TagsInput`, a field where people write several tags, each shown as a chip they can remove.
+- 5d01695: Add `Toolbar`, which groups buttons, toggles, selects, menus, and other controls under one Tab stop.
+- 29571df: Add `Tour`, a guided walk that lights up one element of the page at a time.
+
+### Patch Changes
+
+- 46efaf7: `Command` no longer leaves a blank strip under its results.
+- 203ad95: `Slider` and `ColorPicker` follow the pointer without delay while dragged. A press on another point
+  and the keyboard still glide.
+- 53a5856: Size icons with a scale: add `--frontier-icon-size-inline`, `--frontier-icon-size-control`, and
+  `--frontier-icon-size-standalone`. Icons inside controls are now 20 pixels instead of 24, and every
+  component follows the same steps; a `size` given to an icon still wins. Open the `/` menu of
+  `RichTextEditor` at the caret with an animation.
+- 472291c: `Tabs` no longer slides a highlight behind the tab under the pointer or with the focus. Hovering a
+  tab only changes the color of its text.
+
 ## 0.1.0-alpha.3
 
 ### Minor Changes
