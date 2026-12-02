@@ -1,7 +1,10 @@
 @layer frontier {
+  .frontier-cursor-card__positioner {
+    z-index: var(--frontier-layer-tooltip);
+  }
+
   .frontier-cursor-card {
     box-sizing: border-box;
-    z-index: var(--frontier-layer-tooltip);
     width: max-content;
     max-width: min(20rem, calc(100vw - var(--frontier-spacing-8)));
     padding: var(--frontier-spacing-2) var(--frontier-spacing-3);

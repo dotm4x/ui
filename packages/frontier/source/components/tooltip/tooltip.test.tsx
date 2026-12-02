@@ -27,6 +27,23 @@ describe('Tooltip', () => {
     expect(trigger.getAttribute('aria-describedby')).toBe(tooltip.id)
   })
 
+  it('stacks its positioned element on the tooltip layer', async () => {
+    const user = userEvent.setup()
+
+    render(
+      <Tooltip content="More information">
+        <button type="button">Help</button>
+      </Tooltip>,
+    )
+    await user.hover(screen.getByRole('button', { name: 'Help' }))
+
+    // A layer on the popup inside is ignored: it is the positioner that stacks.
+    expect(await screen.findByRole('tooltip')).toHaveAttribute('class', 'frontier-tooltip__content')
+    expect((await screen.findByRole('tooltip')).parentElement).toHaveClass(
+      'frontier-tooltip__positioner',
+    )
+  })
+
   it('waits for the configured delay before showing', async () => {
     const user = userEvent.setup()
 

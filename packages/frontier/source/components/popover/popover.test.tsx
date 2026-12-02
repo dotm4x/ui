@@ -68,6 +68,13 @@ describe('Popover', () => {
     expect(await screen.findByRole('dialog', { name: 'Filters' })).toBeInTheDocument()
   })
 
+  it('stacks its positioned element above a dialog, not only its popup', () => {
+    renderPopover({ defaultOpen: true })
+
+    // A layer on the popup inside is ignored: it is the positioner that stacks.
+    expect(screen.getByRole('dialog').parentElement).toHaveClass('frontier-floating-positioner')
+  })
+
   it('starts open when defaultOpen is true', () => {
     renderPopover({ defaultOpen: true })
     expect(screen.getByRole('dialog', { name: 'Filters' })).toBeInTheDocument()

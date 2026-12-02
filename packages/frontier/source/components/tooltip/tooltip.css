@@ -4,8 +4,11 @@
     vertical-align: middle;
   }
 
-  .frontier-tooltip__content {
+  .frontier-tooltip__positioner {
     z-index: var(--frontier-layer-tooltip);
+  }
+
+  .frontier-tooltip__content {
     width: max-content;
     max-width: min(16rem, calc(100vw - var(--frontier-spacing-8)));
     max-height: calc(100vh - var(--frontier-spacing-4));

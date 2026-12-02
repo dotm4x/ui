@@ -3,7 +3,11 @@ import type { CSSProperties } from 'react'
 import { useState } from 'react'
 
 import { Button } from '../button/button.js'
+import { DropdownMenu } from '../dropdown-menu/index.js'
 import { Input } from '../input/input.js'
+import { Popover } from '../popover/index.js'
+import { Select } from '../select/index.js'
+import { Tooltip } from '../tooltip/index.js'
 
 import { Dialog, type TDialogSize } from './dialog.js'
 
@@ -292,4 +296,70 @@ export const Controlled: TStory = {
     },
   },
   render: () => <ControlledDialog />,
+}
+
+function PopupsDialog() {
+  return (
+    <Dialog>
+      <Dialog.Trigger>
+        <Button variant="secondary">Choose a plan</Button>
+      </Dialog.Trigger>
+      <Dialog.Content>
+        <Dialog.Header>
+          <Dialog.Title>Choose a plan</Dialog.Title>
+          <Dialog.Description>Every popup opens above the dialog.</Dialog.Description>
+        </Dialog.Header>
+        <div style={{ display: 'grid', gap: '1rem' }}>
+          <Select.Root defaultValue="team">
+            <Select.Label>Plan</Select.Label>
+            <Select.Trigger>
+              <Select.Value />
+              <Select.Icon />
+            </Select.Trigger>
+            <Select.Content>
+              <Select.List>
+                <Select.Item value="solo">Solo</Select.Item>
+                <Select.Item value="team">Team</Select.Item>
+                <Select.Item value="company">Company</Select.Item>
+              </Select.List>
+            </Select.Content>
+          </Select.Root>
+          <div style={{ display: 'flex', gap: '0.5rem' }}>
+            <DropdownMenu>
+              <DropdownMenu.Trigger>
+                <Button variant="outline">Menu</Button>
+              </DropdownMenu.Trigger>
+              <DropdownMenu.Content>
+                <DropdownMenu.Item>Duplicate</DropdownMenu.Item>
+                <DropdownMenu.Item>Archive</DropdownMenu.Item>
+              </DropdownMenu.Content>
+            </DropdownMenu>
+            <Popover>
+              <Popover.Trigger>
+                <Button variant="outline">Popover</Button>
+              </Popover.Trigger>
+              <Popover.Content>Details about the plan.</Popover.Content>
+            </Popover>
+            <Tooltip content="A tooltip above the dialog">
+              <Button variant="outline">Tooltip</Button>
+            </Tooltip>
+          </div>
+        </div>
+        <Dialog.Footer>
+          <Dialog.Close>Close</Dialog.Close>
+        </Dialog.Footer>
+      </Dialog.Content>
+    </Dialog>
+  )
+}
+
+export const WithPopups: TStory = {
+  parameters: {
+    docs: {
+      description: {
+        story: 'Selects, menus, popovers, and tooltips opened inside a dialog show above it.',
+      },
+    },
+  },
+  render: () => <PopupsDialog />,
 }

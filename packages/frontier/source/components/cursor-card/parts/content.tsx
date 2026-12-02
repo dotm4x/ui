@@ -27,6 +27,7 @@ export const CursorCardContent = forwardRef<HTMLDivElement, TCursorCardContentPr
         Positioner={BaseTooltip.Positioner}
         Popup={BaseTooltip.Popup}
         placement={{ side, align, sideOffset, alignOffset }}
+        positionerClassName="frontier-cursor-card__positioner"
         popupProps={{
           ...props,
           ref,

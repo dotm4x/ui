@@ -1,7 +1,10 @@
 import type { ComponentType, ReactElement, ReactNode } from 'react'
 
+import { classNames } from '../../helpers/class-names.js'
 import { omitUndefined } from '../../helpers/omit-undefined.js'
 import { usePortalContainer } from '../../helpers/portal-container.js'
+
+import '../../styles/floating-surface.css'
 
 export type TFloatingSide = 'top' | 'right' | 'bottom' | 'left'
 
@@ -51,7 +54,7 @@ export function FloatingPopup<TPopupProps extends object, TPositionerProps exten
     {},
     positionerProps,
     omitUndefined(placement),
-    positionerClassName ? { className: positionerClassName } : {},
+    { className: classNames('frontier-floating-positioner', positionerClassName) },
   )
 
   return (

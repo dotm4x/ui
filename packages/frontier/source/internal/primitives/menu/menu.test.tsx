@@ -178,7 +178,12 @@ describe('Menu primitive', () => {
 
       await userEvent.keyboard('{ArrowRight}')
 
-      expect(await screen.findByRole('menuitem', { name: 'Inbox' })).toHaveFocus()
+      const inbox = await screen.findByRole('menuitem', { name: 'Inbox' })
+
+      // The item is there before the focus reaches it.
+      await waitFor(() => {
+        expect(inbox).toHaveFocus()
+      })
     })
 
     it('closes the whole menu when a submenu item is activated', async () => {

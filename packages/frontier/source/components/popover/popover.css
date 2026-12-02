@@ -1,7 +1,6 @@
 @layer frontier {
   .frontier-popover {
     box-sizing: border-box;
-    z-index: var(--frontier-layer-overlay);
     width: min(20rem, calc(100vw - var(--frontier-spacing-8)));
     max-height: calc(100dvh - var(--frontier-spacing-8));
     padding: var(--frontier-spacing-4);
