@@ -54,7 +54,11 @@ export function Tooltip({
       </span>
       {!disabled && (
         <BaseTooltip.Portal keepMounted {...portal}>
-          <BaseTooltip.Positioner side={placement} sideOffset={6}>
+          <BaseTooltip.Positioner
+            className="frontier-tooltip__positioner"
+            side={placement}
+            sideOffset={6}
+          >
             <BaseTooltip.Popup id={tooltipId} role="tooltip" className="frontier-tooltip__content">
               {content}
             </BaseTooltip.Popup>

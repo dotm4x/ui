@@ -1,4 +1,10 @@
 @layer frontier {
+  /* The positioned element is what stacks, so the layer goes on it and not on the popup inside.
+     It has no specificity: a popup that needs another layer sets its own. */
+  :where(.frontier-floating-positioner) {
+    z-index: var(--frontier-layer-overlay);
+  }
+
   .frontier-floating-surface {
     background: var(--frontier-color-surface-floating);
     color: var(--frontier-color-text);
