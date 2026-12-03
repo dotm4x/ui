@@ -679,6 +679,28 @@ export const iconMetadata: TIconMetadata[] = [
     ]
   },
   {
+    "aliases": [
+      "random"
+    ],
+    "categories": [
+      "actions"
+    ],
+    "component": "Dice",
+    "contributors": [],
+    "description": "Picks something at random.",
+    "keywords": [
+      "dice",
+      "random",
+      "shuffle",
+      "chance"
+    ],
+    "name": "dice",
+    "tags": [],
+    "useCases": [
+      "picks something at random"
+    ]
+  },
+  {
     "aliases": [],
     "categories": [
       "files",
