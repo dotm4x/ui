@@ -29,7 +29,7 @@ export function Example() {
 }
 ```
 
-An alert dialog interrupts people to ask one question that needs an answer before they go on, such as deleting data or leaving a page with unsaved work. It is a [dialog](/documentation/components/overlays/dialog) with three differences:
+An alert dialog interrupts people to ask one question that needs an answer before they go on, such as deleting data or leaving a page with unsaved work. It is a [dialog](/documentation/components/dialog) with three differences:
 
 - It is announced as an alert dialog, so assistive technology reads the question right away.
 - Pressing outside it does nothing, and it has no close button. People answer with the cancel or the action, or press Escape to cancel.
@@ -59,7 +59,7 @@ The action closes the dialog when it is pressed. Call `preventDefault` in its `o
 
 ### AlertDialog
 
-The root. It takes the props of [Dialog](/documentation/components/overlays/dialog): `open`, `defaultOpen`, and `onOpenChange`.
+The root. It takes the props of [Dialog](/documentation/components/dialog): `open`, `defaultOpen`, and `onOpenChange`.
 
 ### AlertDialog.Trigger
 
@@ -75,7 +75,7 @@ The same parts as in `Dialog`. The title names the dialog and the description sa
 
 ### AlertDialog.Cancel
 
-A button that closes the dialog without doing anything. It takes the props of a [button](/documentation/components/actions/button), with `variant` `outline` by default. The focus starts on it.
+A button that closes the dialog without doing anything. It takes the props of a [button](/documentation/components/button), with `variant` `outline` by default. The focus starts on it.
 
 ### AlertDialog.Action
 

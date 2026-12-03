@@ -38,7 +38,13 @@ async function resolvePage(params: TProps['params']) {
 export async function generateMetadata({ params }: TProps): Promise<Metadata> {
   const { page } = await resolvePage(params)
 
-  return { title: page.frontmatter.title, description: page.frontmatter.description }
+  // A guideline shares its name with the component it is about, so its title says which it is.
+  const { title } = page.frontmatter
+
+  return {
+    title: page.file.endsWith('.md') ? `${title} guidelines` : title,
+    description: page.frontmatter.description,
+  }
 }
 
 export default async function Page({ params }: TProps): Promise<ReactElement> {

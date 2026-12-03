@@ -15,4 +15,38 @@
     font-weight: var(--frontier-font-weight-semibold);
     text-decoration: none;
   }
+
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--frontier-spacing-3);
+  }
+
+  .site-header__github {
+    color: var(--frontier-color-text-muted);
+    font-size: var(--frontier-font-size-sm);
+    text-decoration: none;
+  }
+
+  .site-header__github:hover {
+    color: var(--frontier-color-text);
+  }
+
+  .site-header__github {
+    display: inline-flex;
+  }
+
+  /* Centered on the bar, whatever the brand and the actions measure. The header turns
+     compact at 48rem, where the menu button stays beside the actions. */
+  @media (width > 48rem) {
+    .site-header .site-header__nav {
+      position: absolute;
+      inset-inline-start: 50%;
+      translate: -50%;
+    }
+
+    .site-header__actions {
+      margin-inline-start: auto;
+    }
+  }
 }

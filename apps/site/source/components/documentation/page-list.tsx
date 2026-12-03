@@ -18,15 +18,20 @@ function byOrder(a: TDocumentationPage, b: TDocumentationPage): number {
   )
 }
 
-/** The pages directly under a path that appear in the documentation, in reading order. */
-function childrenOf(path: string, pages: readonly TDocumentationPage[]): TDocumentationPage[] {
-  const depth = path.split('/').length + 1
+/** Where a page sits among the others, which for a component is inside its group. */
+function placeOf(page: TDocumentationPage): string {
+  return page.treePath ?? page.path
+}
+
+/** The pages directly under a place that appear in the documentation, in reading order. */
+function childrenOf(place: string, pages: readonly TDocumentationPage[]): TDocumentationPage[] {
+  const depth = place.split('/').length + 1
 
   return pages
     .filter(
       (page) =>
-        page.path.startsWith(`${path}/`) &&
-        page.path.split('/').length === depth &&
+        placeOf(page).startsWith(`${place}/`) &&
+        placeOf(page).split('/').length === depth &&
         page.frontmatter.sidebar !== false,
     )
     .sort(byOrder)
@@ -65,9 +70,9 @@ export function PageList({
   current: TDocumentationPage
   pages: readonly TDocumentationPage[]
 }): ReactElement {
-  const children = childrenOf(current.path, pages)
+  const children = childrenOf(placeOf(current), pages)
   const groups = children
-    .map((page) => ({ page, items: childrenOf(page.path, pages) }))
+    .map((page) => ({ page, items: childrenOf(placeOf(page), pages) }))
     .filter(({ items }) => items.length > 0)
   const leaves = children.filter((page) => !groups.some((group) => group.page === page))
 

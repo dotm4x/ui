@@ -244,6 +244,9 @@ importers:
       remark-gfm:
         specifier: 4.0.1
         version: 4.0.1
+      simple-icons:
+        specifier: ^16.39.0
+        version: 16.39.0
       yaml:
         specifier: 2.9.1
         version: 2.9.1
@@ -4132,6 +4135,10 @@ packages:
 
   signal-polyfill@0.2.3:
     resolution: {integrity: sha512-9lnybFqkhtuH5xJ0IoRMs+k0HhiNEHAqcedRL2gKGI9bLyPWqlhrNSXTi8PRTwx5XiMktQh954gR5q3dBimwXA==}
+
+  simple-icons@16.39.0:
+    resolution: {integrity: sha512-LHSABBcOUtTnBTclT0cNigYQkcYrJQONMD3E3FTIfkg3i2BOH7y8U8dYJapwxODMLgK5QRNlmKGzLZF1gLE6mQ==}
+    engines: {node: '>=0.12.18'}
 
   sisteransi@2.0.0:
     resolution: {integrity: sha512-2WCqLdt12eN6ehLI50S2/ZxoowXU3DD1KVPRyVP0WEsFahrGZZmCdq1K59qjJljMRIDTwx1D9YaRK+hDneBUMg==}
@@ -8470,6 +8477,8 @@ snapshots:
       '@types/hast': 3.0.5
 
   signal-polyfill@0.2.3: {}
+
+  simple-icons@16.39.0: {}
 
   sisteransi@2.0.0: {}
 

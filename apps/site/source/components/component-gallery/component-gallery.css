@@ -1,0 +1,56 @@
+@layer frontier {
+  .component-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: var(--frontier-spacing-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .component-gallery__item {
+    position: relative;
+    display: grid;
+    gap: var(--frontier-spacing-2);
+    margin: 0;
+  }
+
+  .component-gallery__preview {
+    display: grid;
+    place-items: center;
+    block-size: 10rem;
+    overflow: hidden;
+    border: var(--frontier-border-width) solid var(--frontier-color-border);
+    border-radius: var(--frontier-radius-lg);
+    background: var(--frontier-color-surface);
+  }
+
+  .component-gallery__item:hover .component-gallery__preview {
+    border-color: var(--frontier-color-text);
+  }
+
+  .component-gallery__miniature {
+    display: grid;
+    justify-items: center;
+    inline-size: 18rem;
+    zoom: 0.8;
+  }
+
+  .component-gallery__link {
+    color: var(--frontier-color-text);
+    font-weight: var(--frontier-font-weight-medium);
+    text-decoration: none;
+  }
+
+  .component-gallery__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .component-gallery__link:focus-visible::after {
+    border-radius: var(--frontier-radius-lg);
+    outline: var(--frontier-focus-width) solid var(--frontier-color-focus);
+    outline-offset: var(--frontier-focus-offset);
+  }
+}

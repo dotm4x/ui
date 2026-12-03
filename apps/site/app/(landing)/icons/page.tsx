@@ -1,10 +1,16 @@
 import type { Metadata } from 'next'
 import type { ReactElement } from 'react'
 
-import { IconsCover } from '#/pages/icons-cover/index.js'
+export const metadata: Metadata = { title: 'Icons', robots: { index: false } }
 
-export const metadata: Metadata = { title: 'Icons' }
-
+/** The page moved into the documentation. A static site has no server to redirect with. */
 export default function Page(): ReactElement {
-  return <IconsCover />
+  return (
+    <main>
+      <meta httpEquiv="refresh" content="0; url=/documentation/icons" />
+      <p>
+        This page moved to <a href="/documentation/icons">the documentation</a>.
+      </p>
+    </main>
+  )
 }

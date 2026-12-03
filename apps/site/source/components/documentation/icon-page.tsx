@@ -2,10 +2,14 @@
 
 import {
   Badge,
+  Button,
   CopyButton,
   Disclosure,
+  Play,
   SegmentedControl,
+  type TAnimatedIconComponent,
   type TSegmentedControlOption,
+  useIconAnimation,
 } from '@rayscale/frontier'
 import Link from 'next/link'
 import { type ReactElement, useMemo, useState } from 'react'
@@ -16,6 +20,7 @@ import {
   toImportStatement,
   toJsxSnippet,
   toJsxUsage,
+  toPlaySnippet,
   toSvgMarkup,
 } from '#/documentation/icon-catalog.js'
 
@@ -77,7 +82,8 @@ export function IconPage({ name }: IconPageProps): ReactElement | null {
     return null
   }
 
-  const Current = entry.iconComponent
+  const animation = useIconAnimation()
+  const Current = entry.iconComponent as TAnimatedIconComponent
 
   return (
     <div className="icon-page">
@@ -88,7 +94,7 @@ export function IconPage({ name }: IconPageProps): ReactElement | null {
       </header>
 
       <div className="icon-page__preview" data-color={color}>
-        <Current aria-hidden="true" size={Number(size)} />
+        <Current aria-hidden="true" controls={animation} size={Number(size)} />
       </div>
 
       <div className="icon-page__controls">
@@ -109,6 +115,15 @@ export function IconPage({ name }: IconPageProps): ReactElement | null {
       </div>
 
       <div className="icon-page__actions">
+        <Button
+          size="small"
+          onClick={() => {
+            animation.play().catch(() => undefined)
+          }}
+        >
+          <Play />
+          Play animation
+        </Button>
         <CopyButton label="Copy SVG" value={toSvgMarkup(entry)} />
         <CopyButton label="Copy JSX" value={toJsxUsage(entry)} />
         <CopyButton label="Copy import" value={toImportStatement(entry)} />
@@ -118,6 +133,8 @@ export function IconPage({ name }: IconPageProps): ReactElement | null {
         <h2 id="icon-page-usage">Usage</h2>
         <HighlightedCode code={toJsxSnippet(entry)} language="tsx" />
         <p>An icon is decorative. Name the control that contains it, never the icon itself.</p>
+        <p>It moves when its control is pointed at or pressed. To play it from code:</p>
+        <HighlightedCode code={toPlaySnippet(entry)} language="tsx" />
         <Disclosure className="icon-page__markup" title="SVG markup">
           <HighlightedCode code={toSvgMarkup(entry)} language="xml" />
         </Disclosure>

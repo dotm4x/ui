@@ -1,0 +1,63 @@
+---
+title: Theming
+description: Restyle the whole interface with CSS variables, without changing how it works.
+order: 15
+icon: palette
+---
+
+The [theme editor](/themes) takes the whole window: pick an accent, corners, a typeface, density,
+shadows, and motion, or change any variable, and take the stylesheet.
+
+<Callout>[Open the theme editor](/themes)</Callout>
+
+## A theme is not the design language
+
+The [design language](/documentation/guidelines) says what every
+interface does: its states, behavior, motion, contrast, and what each color is for. A theme only
+says what that looks like. Change the theme and nothing works differently.
+
+| The design language keeps       | A theme changes                        |
+| ------------------------------- | -------------------------------------- |
+| The job of every color role     | The color of every role, in both modes |
+| Readable contrast and focus     | The color and offset of focus          |
+| The order of the corner steps   | The corners and border widths          |
+| States, motion, and interaction | Shadows                                |
+
+Frontier is the default theme. Light and dark are modes of a theme, not themes of their own, so a
+theme defines both. See [what a theme keeps](/documentation/guidelines/foundations/themes).
+
+## Make a theme
+
+A theme is a stylesheet of your own. Import it after the styles of the package.
+
+```css
+[data-theme='acme'] {
+  --frontier-color-primary: #2563eb;
+  --frontier-color-on-primary: #fff;
+  --frontier-color-primary-hover: color-mix(in srgb, #2563eb, black 12%);
+  --frontier-color-primary-active: color-mix(in srgb, #2563eb, black 24%);
+}
+
+[data-theme='acme'][data-mode='dark'] {
+  --frontier-color-primary: #60a5fa;
+  --frontier-color-on-primary: #0b1220;
+}
+```
+
+```html
+<html data-theme="acme" data-mode="dark"></html>
+```
+
+Both attributes go on the same element, which can be the root or any region.
+`data-theme="frontier"` brings the default theme back inside a region.
+
+## Your own styles
+
+The styles of the package are in the `frontier` cascade layer, so a rule of yours in no layer wins
+over them without more specificity.
+
+## Every variable
+
+The picture of each one is drawn with the variable itself. The button copies it.
+
+<TokenReference />

@@ -19,7 +19,7 @@ export function Example() {
 
 A magnifier lets people look at the detail of an image without leaving the page or opening anything: the lens follows the pointer over the image and shows the part under it larger. It is useful for products, maps, and pictures with fine detail.
 
-It is built on the [cursor card](/documentation/components/overlays/cursor-card), so the lens opens when the pointer enters the image, follows it, and closes when it leaves, with the same animation as other floating surfaces. It needs a pointer that hovers, so it does not open on a touch screen. Where people may not have one, give them another way to see the picture closely, such as [image zoom](/documentation/components/content/image-zoom).
+It is built on the [cursor card](/documentation/components/cursor-card), so the lens opens when the pointer enters the image, follows it, and closes when it leaves, with the same animation as other floating surfaces. It needs a pointer that hovers, so it does not open on a touch screen. Where people may not have one, give them another way to see the picture closely, such as [image zoom](/documentation/components/image-zoom).
 
 The child must be one `img`. The lens shows the same picture, so it is only as sharp as the file. To see more detail than the page shows, pass `src` with a larger file: the page loads a small one, and the lens a sharp one.
 

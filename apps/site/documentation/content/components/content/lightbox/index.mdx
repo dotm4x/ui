@@ -29,7 +29,7 @@ export function Example() {
 
 A lightbox shows a gallery of pictures one at a time, large, over the page. Pressing a small image opens its picture in the middle of the screen, where people zoom it, go to the next and the previous one, and jump to any picture with a strip of small ones. The picture flies out of the small image that was pressed, and flies back to the one that is shown when it closes, even when people went to another picture.
 
-It is built on [image zoom](/documentation/components/content/image-zoom), so a picture zooms, drags, and closes the same way, and it is a modal dialog: the focus stays inside, Escape closes it, and the page behind it cannot be used.
+It is built on [image zoom](/documentation/components/image-zoom), so a picture zooms, drags, and closes the same way, and it is a modal dialog: the focus stays inside, Escape closes it, and the page behind it cannot be used.
 
 You give it the `items`, in the order people go through them, and place a `Lightbox.Trigger` for each one wherever you want, such as in a grid or a row. The trigger and the item share an `id`. The small images can be any size or shape: only the enlarged picture needs to show the whole of it.
 
@@ -93,7 +93,7 @@ The small image that opens a picture. Its child must be one `img`, and its `valu
 
 ### Lightbox.Content
 
-Renders the dialog: the picture over a blurred background and the controls. It takes the props of [`ImageZoom.Content`](/documentation/components/content/image-zoom), except those about the source, and `thumbnails`.
+Renders the dialog: the picture over a blurred background and the controls. It takes the props of [`ImageZoom.Content`](/documentation/components/image-zoom), except those about the source, and `thumbnails`.
 
 | Prop         | Type      | Default | Description                                                            |
 | ------------ | --------- | ------- | ---------------------------------------------------------------------- |

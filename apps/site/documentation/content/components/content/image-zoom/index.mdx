@@ -101,7 +101,7 @@ A bar over the image that holds the actions. It renders a `<div>` with `role="gr
 
 ### ImageZoom.ZoomIn, ImageZoom.ZoomOut, ImageZoom.Close
 
-Buttons for the toolbar. They take the props of a [button](/documentation/components/actions/button), and their `aria-label` is "Zoom in", "Zoom out", and "Close", so change it for other languages. A zoom button is disabled at its limit. Call `preventDefault` in `onClick` to stop what the button does.
+Buttons for the toolbar. They take the props of a [button](/documentation/components/button), and their `aria-label` is "Zoom in", "Zoom out", and "Close", so change it for other languages. A zoom button is disabled at its limit. Call `preventDefault` in `onClick` to stop what the button does.
 
 ### ImageZoom.Caption
 
@@ -109,7 +109,7 @@ Text over the image, under it. It renders a `<p>` and takes its attributes.
 
 ## Several images
 
-One `ImageZoom` can have several triggers. Give each trigger a `value`, and control which one is shown with `value` and `onValueChange`: the image that opens is the one that was pressed, another can be shown while it is open by changing `value`, and it flies back to the trigger of the image that is shown. The picture that replaces another slides in from the side it is on in the page, or from the side that `direction` says, and the next one loads before it is shown, so the image never has a wrong size for a moment. [Lightbox](/documentation/components/content/lightbox) is built this way, and adds the controls to go through the pictures.
+One `ImageZoom` can have several triggers. Give each trigger a `value`, and control which one is shown with `value` and `onValueChange`: the image that opens is the one that was pressed, another can be shown while it is open by changing `value`, and it flies back to the trigger of the image that is shown. The picture that replaces another slides in from the side it is on in the page, or from the side that `direction` says, and the next one loads before it is shown, so the image never has a wrong size for a moment. [Lightbox](/documentation/components/lightbox) is built this way, and adds the controls to go through the pictures.
 
 ## Zooming
 
