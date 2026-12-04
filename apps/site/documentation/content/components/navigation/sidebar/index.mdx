@@ -63,22 +63,19 @@ The button at the bottom folds it down to icons and opens it again, and the page
 
 ### Sidebar
 
-Renders the navigation landmark and the layout around the content. `Sidebar.Root` is the same component. It accepts the attributes of a `<div>`.
+Renders the navigation landmark and the layout around the content. `Sidebar` is the same component. It accepts the attributes of a `<div>`.
 
 | Prop               | Type                      | Default     | Description                                                                         |
 | ------------------ | ------------------------- | ----------- | ----------------------------------------------------------------------------------- |
 | `open`             | `boolean`                 | —           | Whether the sidebar is expanded on large screens, in controlled mode.               |
 | `defaultOpen`      | `boolean`                 | `true`      | Whether it starts expanded, in uncontrolled mode.                                   |
 | `onOpenChange`     | `(open: boolean) => void` | —           | Called when expanding or collapsing is requested.                                   |
-| `width`            | `number \| string`        | `'16rem'`   | Width when expanded.                                                                |
-| `collapsedWidth`   | `number \| string`        | `'3rem'`    | Width when collapsed to icons.                                                      |
-| `mobileWidth`      | `number \| string`        | `'18rem'`   | Width of the sheet on small screens.                                                |
 | `keyboardShortcut` | `string \| false`         | `'b'`       | Key that toggles the sidebar with the modifier key. `false` turns the shortcut off. |
-| `animateOnHover`   | `boolean`                 | `true`      | Uses one sliding surface to highlight the item under the pointer.                   |
 | `label`            | `string`                  | `'Sidebar'` | Accessible name of the navigation landmark.                                         |
+| `contained`        | `boolean`                 | `false`     | Takes the height of its parent instead of the window.                               |
 | `children`         | `ReactNode`               | —           | The sections of the sidebar and an optional `Sidebar.Inset`.                        |
 
-The sidebar is as tall as the window. Set the `--frontier-sidebar-height` custom property on a parent to fit it into a smaller frame.
+The sidebar is as tall as the window. Pass `contained` to make it take the height of its parent.
 
 ### Sidebar.Header, Sidebar.Content, Sidebar.Footer
 

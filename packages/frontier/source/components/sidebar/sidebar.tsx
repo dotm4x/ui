@@ -51,8 +51,6 @@ export type {
 export interface TSidebarComponent extends ForwardRefExoticComponent<
   TSidebarRootProps & RefAttributes<HTMLDivElement>
 > {
-  /** Renders the layout provider, sidebar landmark, and optional inset. */
-  Root: typeof SidebarRoot
   /** Pins brand or utility content above the scrollable navigation. */
   Header: typeof SidebarHeader
   /** Displays a mark and brand name, hiding the name in icon-only mode. */
@@ -94,11 +92,10 @@ export interface TSidebarComponent extends ForwardRefExoticComponent<
 }
 
 /**
- * Composable navigation layout. Use `Sidebar.Root` around sidebar sections and
+ * Composable navigation layout. Use `Sidebar` around sidebar sections and
  * place an optional `Sidebar.Inset` directly inside it as a sibling section.
  */
 export const Sidebar: TSidebarComponent = Object.assign(SidebarRoot, {
-  Root: SidebarRoot,
   Header: SidebarHeader,
   Brand: SidebarBrand,
   Content: SidebarContent,

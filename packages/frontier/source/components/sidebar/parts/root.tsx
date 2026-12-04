@@ -25,11 +25,8 @@ export const SidebarRoot = forwardRef<HTMLDivElement, TSidebarRootProps>(functio
     open,
     defaultOpen = true,
     onOpenChange,
-    width = '16rem',
-    collapsedWidth = '3rem',
-    mobileWidth = '18rem',
     keyboardShortcut = 'b',
-    animateOnHover = true,
+    contained = false,
     label = 'Sidebar',
     className,
     style,
@@ -47,20 +44,16 @@ export const SidebarRoot = forwardRef<HTMLDivElement, TSidebarRootProps>(functio
     setMobileOpen,
     setOpen,
     toggleSidebar,
-    sidebarStyle,
     mobileSheetStyle,
   } = useSidebarRoot({
     open,
     defaultOpen,
     onOpenChange,
     keyboardShortcut,
-    width,
-    collapsedWidth,
-    mobileWidth,
   })
   const { handlePointerOver, handlePointerLeave, handleFocusCapture, handleBlurCapture } =
     useHighlightTarget({
-      enabled: animateOnHover,
+      enabled: true,
       containerRef: sidebarRef,
       selector: sidebarHighlightSelector,
     })
@@ -90,9 +83,7 @@ export const SidebarRoot = forwardRef<HTMLDivElement, TSidebarRootProps>(functio
       aria-label={label}
       data-state={mobileState || openState ? 'expanded' : 'collapsed'}
       data-collapsible={mobileState || openState ? 'none' : 'icon'}
-      data-animate-on-hover={animateOnHover ? 'true' : 'false'}
       className="frontier-sidebar"
-      style={sidebarStyle}
       onPointerOver={handlePointerOver}
       onPointerLeave={handlePointerLeave}
       onFocusCapture={handleFocusCapture}
@@ -109,6 +100,7 @@ export const SidebarRoot = forwardRef<HTMLDivElement, TSidebarRootProps>(functio
         {...props}
         ref={ref}
         className={classes}
+        data-contained={contained || undefined}
         data-state={openState ? 'expanded' : 'collapsed'}
         data-mobile={mobileState ? 'true' : undefined}
         style={{ ...style }}

@@ -1,8 +1,7 @@
 import { Activity, Box, Home, Sidebar } from '@rayscale/frontier'
 
-// The sidebar is as tall as the window. Here it takes the height of its frame.
+// `contained` makes the sidebar take the height of this frame instead of the window.
 const frame = {
-  '--frontier-sidebar-height': '28rem',
   width: '100%',
   height: '28rem',
   border: 'var(--frontier-border-width) solid var(--frontier-color-border)',
@@ -13,7 +12,7 @@ const frame = {
 export default function Collapsed() {
   return (
     <div style={frame}>
-      <Sidebar label="Workspace" defaultOpen={false}>
+      <Sidebar contained label="Workspace" defaultOpen={false}>
         <Sidebar.Header>
           <Sidebar.Brand icon={<Box aria-hidden="true" />}>Acme</Sidebar.Brand>
         </Sidebar.Header>

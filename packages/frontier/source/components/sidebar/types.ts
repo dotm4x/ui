@@ -9,7 +9,7 @@ import type {
 import type { TButtonProps } from '../button/button.js'
 import type { TTreeProps } from '../tree/types.js'
 
-/** Props for `Sidebar.Root`, including layout and expansion controls. */
+/** Props for `Sidebar`, including layout and expansion controls. */
 export type TSidebarRootProps = HTMLAttributes<HTMLDivElement> & {
   /** Current desktop expansion state. Mobile sheet visibility stays internal. */
   open?: boolean | undefined
@@ -17,16 +17,10 @@ export type TSidebarRootProps = HTMLAttributes<HTMLDivElement> & {
   defaultOpen?: boolean | undefined
   /** Called whenever desktop expansion is requested to change. */
   onOpenChange?: ((open: boolean) => void) | undefined
-  /** Expanded desktop width. Defaults to `16rem`. */
-  width?: number | string | undefined
-  /** Icon-only desktop width. Defaults to `3rem`. */
-  collapsedWidth?: number | string | undefined
-  /** Mobile sheet width. Defaults to `18rem`. */
-  mobileWidth?: number | string | undefined
   /** Modifier shortcut key. `false` disables the shortcut; defaults to `b`. */
   keyboardShortcut?: string | false | undefined
-  /** Enables one shared sliding surface for menu and submenu hover. Defaults to `true`. */
-  animateOnHover?: boolean | undefined
+  /** Takes the height of its parent instead of the window, to live inside a frame. */
+  contained?: boolean | undefined
   /** Accessible name of the sidebar navigation landmark. */
   label?: string | undefined
   /** Sidebar sections and an optional direct `Sidebar.Inset` child. */

@@ -16,7 +16,7 @@ export function useSidebarContext(componentName: string): TSidebarContextValue {
   const context = useContext(sidebarContext)
 
   if (!context) {
-    throw new Error(`${componentName} must be used within Sidebar.Root.`)
+    throw new Error(`${componentName} must be used within Sidebar.`)
   }
 
   return context

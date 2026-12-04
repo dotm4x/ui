@@ -122,7 +122,7 @@ export const SidebarItem = forwardRef<HTMLElement, TSidebarItemProps>(function S
   )
 
   return label ? (
-    <Tooltip content={label} placement="right" disabled={open || mobile}>
+    <Tooltip content={label} side="right" disabled={open || mobile}>
       {item}
     </Tooltip>
   ) : (

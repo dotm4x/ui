@@ -65,7 +65,7 @@ export const SidebarSubmenu = forwardRef<HTMLDivElement, TSidebarSubmenuProps>(
     )
 
     return (
-      <Collapsible.Root
+      <Collapsible
         {...props}
         ref={ref}
         open={openState}
@@ -74,7 +74,7 @@ export const SidebarSubmenu = forwardRef<HTMLDivElement, TSidebarSubmenuProps>(
         className={['frontier-sidebar__submenu', className].filter(Boolean).join(' ')}
       >
         {!sidebarOpen && !mobile ? (
-          <Tooltip content={label} placement="right">
+          <Tooltip content={label} side="right">
             {trigger}
           </Tooltip>
         ) : (
@@ -83,7 +83,7 @@ export const SidebarSubmenu = forwardRef<HTMLDivElement, TSidebarSubmenuProps>(
         <Collapsible.Content id={submenuId} className="frontier-sidebar__submenu-content">
           <ul className="frontier-sidebar__submenu-list">{children}</ul>
         </Collapsible.Content>
-      </Collapsible.Root>
+      </Collapsible>
     )
   },
 )

@@ -14,12 +14,15 @@
     display: flex;
     width: 100%;
     min-width: 0;
-    min-height: var(--frontier-sidebar-height, 100dvh);
+    min-height: 100dvh;
     color: var(--frontier-color-text);
     font-family: var(--frontier-font-family);
   }
 
   .frontier-sidebar {
+    /* The tree of a collapsed sidebar reads it too. */
+    --_sidebar-collapsed-width: 3rem;
+
     position: sticky;
     inset-block-start: 0;
     z-index: 1;
@@ -28,14 +31,29 @@
     display: flex;
     flex: 0 0 auto;
     flex-direction: column;
-    width: var(--_sidebar-width, 16rem);
+    width: 16rem;
     min-width: 0;
-    height: var(--frontier-sidebar-height, 100dvh);
+    height: 100dvh;
     min-height: 0;
     overflow: visible;
     border-inline-end: var(--frontier-border-width) solid var(--frontier-color-border-subtle);
     background: var(--frontier-color-surface);
     transition: width var(--_sidebar-duration) var(--_sidebar-easing);
+  }
+
+  /* Inside a frame the sidebar takes the height of its parent instead of the window. */
+  .frontier-sidebar-layout[data-contained] {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .frontier-sidebar-layout[data-contained] .frontier-sidebar {
+    height: 100%;
+  }
+
+  .frontier-sidebar-layout[data-contained] .frontier-sidebar__inset {
+    min-height: 0;
+    overflow: auto;
   }
 
   .frontier-sidebar__highlight {
@@ -207,28 +225,17 @@
       color var(--frontier-duration-fast) var(--frontier-easing-standard);
   }
 
-  .frontier-sidebar[data-animate-on-hover='true']
-    .frontier-sidebar__item:hover:not(:disabled):not([aria-disabled='true']),
-  .frontier-sidebar[data-animate-on-hover='true']
-    .frontier-sidebar__submenu-trigger:hover:not(:disabled) {
+  .frontier-sidebar .frontier-sidebar__item:hover:not(:disabled):not([aria-disabled='true']),
+  .frontier-sidebar .frontier-sidebar__submenu-trigger:hover:not(:disabled) {
     background: transparent;
     color: var(--frontier-color-text);
   }
 
-  .frontier-sidebar[data-animate-on-hover='false']
-    .frontier-sidebar__item:hover:not(:disabled):not([aria-disabled='true']),
-  .frontier-sidebar[data-animate-on-hover='false']
-    .frontier-sidebar__submenu-trigger:hover:not(:disabled) {
-    background: var(--frontier-color-surface-hover);
-    color: var(--frontier-color-text);
-  }
-
-  .frontier-sidebar[data-animate-on-hover='true'] .frontier-button--ghost:hover:not(:disabled) {
+  .frontier-sidebar .frontier-button--ghost:hover:not(:disabled) {
     background: transparent;
   }
 
-  .frontier-sidebar[data-animate-on-hover='true']
-    .frontier-tree__row:hover:not(:disabled):not([aria-disabled='true']) {
+  .frontier-sidebar .frontier-tree__row:hover:not(:disabled):not([aria-disabled='true']) {
     background: transparent;
     color: var(--frontier-color-text);
   }
@@ -334,6 +341,16 @@
     border: 0;
     padding-inline-end: var(--frontier-spacing-8);
     text-align: start;
+  }
+
+  /* The trigger is a button, whose own styles may load later: these keep it lined up as an item. */
+  .frontier-sidebar .frontier-sidebar__submenu-trigger {
+    justify-content: flex-start;
+    gap: var(--frontier-spacing-3);
+    /* It has no border, which the items do, so the padding makes up for it. */
+    padding-inline-start: calc(var(--frontier-spacing-3) + var(--frontier-border-width));
+    font-size: var(--frontier-font-size-sm);
+    font-weight: var(--frontier-font-weight-regular);
   }
 
   .frontier-sidebar__submenu-trigger[aria-expanded='true'] {
@@ -517,7 +534,7 @@
     box-sizing: border-box;
     flex: 1 1 auto;
     min-width: 0;
-    min-height: var(--frontier-sidebar-height, 100dvh);
+    min-height: 100dvh;
   }
 
   .frontier-sidebar[data-collapsible='icon'] [data-sidebar='group-action'],
