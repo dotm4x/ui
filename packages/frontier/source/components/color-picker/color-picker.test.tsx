@@ -486,3 +486,27 @@ describe('ColorPicker', () => {
     })
   })
 })
+
+describe('ColorPicker.Swatches ring', () => {
+  it('marks the chosen color for its one ring, and names colors as asked', async () => {
+    const user = userEvent.setup()
+    render(
+      <ColorPicker.Swatches
+        colors={['#ff0000', '#0000ff']}
+        defaultValue="#ff0000"
+        getColorLabel={(color) => (color === '#ff0000' ? 'Red' : 'Blue')}
+      />,
+    )
+
+    await user.click(screen.getByRole('radio', { name: 'Blue' }))
+
+    const group = screen.getByRole('radiogroup')
+    expect(group.querySelectorAll('.frontier-color-swatches__ring')).toHaveLength(1)
+    expect(screen.getByRole('radio', { name: 'Blue' }).parentElement).toHaveAttribute(
+      'data-checked',
+    )
+    expect(screen.getByRole('radio', { name: 'Red' }).parentElement).not.toHaveAttribute(
+      'data-checked',
+    )
+  })
+})

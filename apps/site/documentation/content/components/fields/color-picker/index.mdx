@@ -142,10 +142,11 @@ Text changes the color when people press Enter or leave the field, and only when
 
 A group of ready-made colors, shown as radio buttons. It renders a `<div>` with `role="radiogroup"` and forwards its ref and its attributes.
 
-| Prop     | Type                | Default    | Description                                     |
-| -------- | ------------------- | ---------- | ----------------------------------------------- |
-| `colors` | `readonly string[]` | —          | The colors people can choose, as any CSS color. |
-| `label`  | `string`            | `'Colors'` | Name of the group.                              |
+| Prop            | Type                        | Default    | Description                                     |
+| --------------- | --------------------------- | ---------- | ----------------------------------------------- |
+| `colors`        | `readonly string[]`         | —          | The colors people can choose, as any CSS color. |
+| `label`         | `string`                    | `'Colors'` | Name of the group.                              |
+| `getColorLabel` | `(color: string) => string` | The color  | Name of each color.                             |
 
 ### ColorPicker.EyeDropper
 
