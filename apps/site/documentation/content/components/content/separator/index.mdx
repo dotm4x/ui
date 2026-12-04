@@ -35,25 +35,18 @@ Placed between two blocks, it draws a horizontal rule that takes the width of it
 
 <Demo name="colors" />
 
-### Thickness
-
-`thickness` sets its weight in pixels.
-
-<Demo name="thickness" />
-
 ## API reference
 
 ### Separator
 
 Renders a `<div>` with the line. It accepts the attributes of a `<div>`, except `children`. The table lists the props `Separator` adds.
 
-| Prop          | Type                                       | Default          | Description                                                               |
-| ------------- | ------------------------------------------ | ---------------- | ------------------------------------------------------------------------- |
-| `orientation` | `'horizontal' \| 'vertical'`               | `'horizontal'`   | Direction of the line.                                                    |
-| `decorative`  | `boolean`                                  | `false`          | Removes the separator from the accessibility tree when it is only visual. |
-| `color`       | `'subtle' \| 'default' \| 'strong'` or CSS | the border color | A border color name, or any CSS color.                                    |
-| `thickness`   | `number \| string`                         | the border width | Thickness. A number is pixels, and any other string is used as CSS.       |
-| `className`   | `string`                                   | —                | Additional CSS class.                                                     |
+| Prop          | Type                                | Default        | Description                                                               |
+| ------------- | ----------------------------------- | -------------- | ------------------------------------------------------------------------- |
+| `orientation` | `'horizontal' \| 'vertical'`        | `'horizontal'` | Direction of the line.                                                    |
+| `decorative`  | `boolean`                           | `false`        | Removes the separator from the accessibility tree when it is only visual. |
+| `variant`     | `'subtle' \| 'default' \| 'strong'` | `'default'`    | How visible the line is.                                                  |
+| `className`   | `string`                            | —              | Additional CSS class.                                                     |
 
 ## Accessibility
 

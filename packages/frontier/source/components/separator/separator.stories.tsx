@@ -55,29 +55,6 @@ export const Vertical: TStory = {
   ),
 }
 
-export const Custom: TStory = {
-  parameters: {
-    docs: {
-      description: {
-        story: 'Separators support custom thickness, semantic colors, and custom CSS color values.',
-      },
-    },
-  },
-  render: (args) => (
-    <div style={{ display: 'grid', gap: 24, width: 320 }}>
-      <Separator {...args} thickness={4} color="strong" />
-      <Separator {...args} thickness="0.5rem" color="var(--frontier-color-primary)" />
-      <div style={{ display: 'flex', alignItems: 'stretch', gap: 16, height: 48 }}>
-        <span>Thick</span>
-        <Separator {...args} orientation="vertical" thickness={4} color="strong" />
-        <span>Subtle</span>
-        <Separator {...args} orientation="vertical" color="subtle" />
-        <span>Default</span>
-      </div>
-    </div>
-  ),
-}
-
 export const Semantic: TStory = {
   parameters: {
     docs: {
