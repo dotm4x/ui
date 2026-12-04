@@ -1,5 +1,6 @@
 import { type ElementType, forwardRef } from 'react'
 
+import { AutoSize } from '../../../internal/primitives/auto-size/auto-size.js'
 import type {
   TCardContentProps,
   TCardDescriptionProps,
@@ -10,7 +11,7 @@ import type {
 } from '../types.js'
 
 export const CardRoot = forwardRef<HTMLElement, TCardProps>(function CardRoot(
-  { as: Element = 'div', children, className, padding = 'default', ...props },
+  { as: Element = 'div', autoSize = false, children, className, padding = 'default', ...props },
   ref,
 ) {
   const Component = Element as ElementType
@@ -20,7 +21,13 @@ export const CardRoot = forwardRef<HTMLElement, TCardProps>(function CardRoot(
 
   return (
     <Component ref={ref} className={classes} {...props}>
-      {children}
+      {autoSize ? (
+        <AutoSize axis="vertical" className="frontier-card__size">
+          {children}
+        </AutoSize>
+      ) : (
+        children
+      )}
     </Component>
   )
 })

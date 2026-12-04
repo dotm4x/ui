@@ -127,3 +127,14 @@ describe('Card', () => {
     expect(PublicCard.Footer).toBe(Card.Footer)
   })
 })
+
+describe('Card autoSize', () => {
+  it('wraps the content only when asked to', () => {
+    const { container, rerender } = render(<Card>Body</Card>)
+    expect(container.querySelector('.frontier-card__size')).toBeNull()
+
+    rerender(<Card autoSize>Body</Card>)
+    expect(container.querySelector('.frontier-card__size')).toHaveTextContent('Body')
+    expect(container.firstElementChild).not.toHaveAttribute('autosize')
+  })
+})

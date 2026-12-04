@@ -14,6 +14,8 @@ export type TCardProps = HTMLAttributes<HTMLElement> & {
    * sit flush with the card edges.
    */
   padding?: TCardPadding | undefined
+  /** Animates the height when the content changes size. Defaults to `false`. */
+  autoSize?: boolean | undefined
 }
 
 /** Props for {@link CardHeader}, in addition to native `div` attributes. */

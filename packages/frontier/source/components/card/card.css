@@ -14,6 +14,13 @@
     font-family: var(--frontier-font-family);
   }
 
+  /* With `autoSize` the parts sit one level down, and keep the same space between them. */
+  .frontier-card__size > .frontier-auto-size__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--frontier-spacing-4);
+  }
+
   .frontier-card--padding-none {
     --_card-padding: 0;
 
