@@ -8,6 +8,7 @@ import {
   useState,
 } from 'react'
 
+import { holdInside } from '../../internal/helpers/hold-inside.js'
 import { selectEdgeRadioOnKeyDown } from '../../internal/helpers/radio-edge-keys.js'
 import { springSelector } from '../../styles/motion.js'
 
@@ -16,9 +17,8 @@ function resolveIndicatorTransition(still: boolean, dragging: boolean) {
     return { duration: 0 }
   }
 
-  // Position and size follow the drag together: a size that lags would stick out at an end.
   if (dragging) {
-    return { duration: 0 }
+    return { left: { duration: 0 }, width: springSelector }
   }
 
   return springSelector
@@ -57,7 +57,7 @@ export const SegmentedControl: TSegmentedControlComponent = forwardRef(function 
     id,
     label,
     name,
-    onChange,
+    onValueChange,
     onKeyDown,
     options,
     size = 'medium',
@@ -69,6 +69,7 @@ export const SegmentedControl: TSegmentedControlComponent = forwardRef(function 
   const {
     controlId,
     groupName,
+    containerRef,
     setContainerRef,
     selectedValue,
     selectedOption,
@@ -84,7 +85,7 @@ export const SegmentedControl: TSegmentedControlComponent = forwardRef(function 
     disabled,
     id,
     name,
-    onChange,
+    onValueChange,
     forwardedRef: ref,
   })
 
@@ -138,6 +139,7 @@ export const SegmentedControl: TSegmentedControlComponent = forwardRef(function 
           data-disabled={disabled || (selectedOption.disabled ?? false) || undefined}
           aria-hidden="true"
           initial={false}
+          style={holdInside(containerRef.current?.clientWidth ?? 0, indicatorBounds.left)}
           animate={{
             left: indicatorBounds.left,
             width: indicatorBounds.width,

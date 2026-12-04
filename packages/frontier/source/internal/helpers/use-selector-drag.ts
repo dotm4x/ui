@@ -164,7 +164,9 @@ export function useSelectorDrag<TValue extends string>({
       const verticalState = orientation === 'vertical'
       const clientPosition = verticalState ? event.clientY : event.clientX
       const item = getItemAtPosition(clientPosition)
-      if (!item || item.disabled) {
+      // A disabled item is followed too, so the drag never stalls half way. Releasing on it
+      // selects nothing, and the indicator goes back.
+      if (!item) {
         return
       }
 

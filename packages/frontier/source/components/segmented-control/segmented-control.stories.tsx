@@ -147,7 +147,7 @@ function ControlledDemo() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
       <SegmentedControl
         value={period}
-        onChange={setPeriod}
+        onValueChange={setPeriod}
         aria-label="Controlled period selector"
         options={[
           { label: 'Day', value: 'day' },
@@ -279,7 +279,7 @@ function InteractivePeriodDemo() {
       <SegmentedControl
         label="Analytics Timeframe"
         value={period}
-        onChange={setPeriod}
+        onValueChange={setPeriod}
         options={[
           {
             label: 'Day',
@@ -331,7 +331,7 @@ function DraggableDemo() {
     <div style={{ display: 'grid', gap: '16px', maxWidth: '520px' }}>
       <SegmentedControl
         value={period}
-        onChange={setPeriod}
+        onValueChange={setPeriod}
         aria-label="Draggable timeframe"
         options={[
           { label: 'Day', value: 'day' },

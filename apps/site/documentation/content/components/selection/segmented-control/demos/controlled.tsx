@@ -13,7 +13,7 @@ export default function Controlled() {
 
   return (
     <>
-      <SegmentedControl label="Layout" options={options} value={view} onChange={setView} />
+      <SegmentedControl label="Layout" options={options} value={view} onValueChange={setView} />
       <p>Showing the {view} view.</p>
     </>
   )

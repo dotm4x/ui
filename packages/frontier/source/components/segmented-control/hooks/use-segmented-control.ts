@@ -22,7 +22,7 @@ interface TUseSegmentedControlOptions<TValue extends string> {
   disabled: boolean
   id: string | undefined
   name: string | undefined
-  onChange: ((value: TValue) => void) | undefined
+  onValueChange: ((value: TValue) => void) | undefined
   forwardedRef: ForwardedRef<HTMLDivElement>
 }
 
@@ -33,7 +33,7 @@ export function useSegmentedControl<TValue extends string>({
   disabled,
   id,
   name,
-  onChange,
+  onValueChange,
   forwardedRef,
 }: TUseSegmentedControlOptions<TValue>): {
   controlId: string
@@ -94,7 +94,7 @@ export function useSegmentedControl<TValue extends string>({
       setUncontrolledValue(optionValue)
     }
 
-    onChange?.(optionValue)
+    onValueChange?.(optionValue)
   }
 
   const getItemBounds = useCallback(

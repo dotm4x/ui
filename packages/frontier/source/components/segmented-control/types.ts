@@ -29,7 +29,7 @@ export type TSegmentedControlProps<TValue extends string = string> = Omit<
   /** Initial value in uncontrolled mode. */
   defaultValue?: TValue | undefined
   /** Called with the selected value when the selection changes. */
-  onChange?: ((value: TValue) => void) | undefined
+  onValueChange?: ((value: TValue) => void) | undefined
   /** Disables all options. */
   disabled?: boolean | undefined
   /** Visual size. Defaults to `medium`. */

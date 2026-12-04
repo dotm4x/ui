@@ -11,6 +11,7 @@ import {
   useState,
 } from 'react'
 
+import { holdInside } from '../../../internal/helpers/hold-inside.js'
 import {
   type TSelectorBounds,
   type TSelectorDragItem,
@@ -25,9 +26,13 @@ function resolveIndicatorTransition(still: boolean, dragging: boolean) {
     return { duration: 0 }
   }
 
-  // Position and size follow the drag together: a size that lags would stick out at an end.
   if (dragging) {
-    return { duration: 0 }
+    return {
+      left: { duration: 0 },
+      top: { duration: 0 },
+      width: springSelector,
+      height: springSelector,
+    }
   }
 
   return springSelector
@@ -247,6 +252,10 @@ export const TabsList = forwardRef<HTMLDivElement, TTabsListProps>(function Tabs
           data-orientation={verticalState ? 'vertical' : 'horizontal'}
           aria-hidden="true"
           initial={false}
+          style={holdInside(
+            verticalState ? 0 : (listRef.current?.scrollWidth ?? 0),
+            indicatorBounds.left,
+          )}
           animate={
             verticalState
               ? {

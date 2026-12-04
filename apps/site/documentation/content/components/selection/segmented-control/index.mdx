@@ -43,7 +43,7 @@ An option can carry an icon next to its label.
 
 ### Controlled
 
-Pass `value` and `onChange` to keep the selection in your component. The control is generic, so the callback receives the union of your option values.
+Pass `value` and `onValueChange` to keep the selection in your component. The control is generic, so the callback receives the union of your option values.
 
 <Demo name="controlled" />
 
@@ -59,16 +59,16 @@ Disable the whole control, or only one option.
 
 Renders a group of native radio options. It forwards its ref and the attributes of a `<div>`, except `onChange` and `defaultValue`. The table lists the props `SegmentedControl` adds.
 
-| Prop           | Type                             | Default    | Description                                                 |
-| -------------- | -------------------------------- | ---------- | ----------------------------------------------------------- |
-| `options`      | `readonly Option[]`              | —          | The options of the group. See the fields below.             |
-| `value`        | `string`                         | —          | Selected value, in controlled mode.                         |
-| `defaultValue` | `string`                         | —          | Value selected at the start, in uncontrolled mode.          |
-| `onChange`     | `(value: string) => void`        | —          | Called with the selected value when the selection changes.  |
-| `disabled`     | `boolean`                        | `false`    | Disables every option.                                      |
-| `size`         | `'small' \| 'medium' \| 'large'` | `'medium'` | Size of the control.                                        |
-| `name`         | `string`                         | —          | Name shared by the radio inputs when the form is submitted. |
-| `label`        | `ReactNode`                      | —          | Visible label of the group, shown above the control.        |
+| Prop            | Type                             | Default    | Description                                                 |
+| --------------- | -------------------------------- | ---------- | ----------------------------------------------------------- |
+| `options`       | `readonly Option[]`              | —          | The options of the group. See the fields below.             |
+| `value`         | `string`                         | —          | Selected value, in controlled mode.                         |
+| `defaultValue`  | `string`                         | —          | Value selected at the start, in uncontrolled mode.          |
+| `onValueChange` | `(value: string) => void`        | —          | Called with the selected value when the selection changes.  |
+| `disabled`      | `boolean`                        | `false`    | Disables every option.                                      |
+| `size`          | `'small' \| 'medium' \| 'large'` | `'medium'` | Size of the control.                                        |
+| `name`          | `string`                         | —          | Name shared by the radio inputs when the form is submitted. |
+| `label`         | `ReactNode`                      | —          | Visible label of the group, shown above the control.        |
 
 Each option has these fields.
 
