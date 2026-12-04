@@ -91,7 +91,7 @@ export const TabsList = forwardRef<HTMLDivElement, TTabsListProps>(function Tabs
       const listRect = list.getBoundingClientRect()
       const tabRect = tab.getBoundingClientRect()
       return {
-        left: tabRect.left - listRect.left - list.clientLeft,
+        left: tabRect.left - listRect.left - list.clientLeft + list.scrollLeft,
         width: tabRect.width,
         top: tabRect.top - listRect.top - list.clientTop,
         height: tabRect.height,
@@ -121,7 +121,7 @@ export const TabsList = forwardRef<HTMLDivElement, TTabsListProps>(function Tabs
     const vertical = list.closest('.frontier-tabs')?.getAttribute('data-orientation') === 'vertical'
     setIsVertical(vertical)
     setIndicatorBounds({
-      left: tabRect.left - listRect.left - list.clientLeft,
+      left: tabRect.left - listRect.left - list.clientLeft + list.scrollLeft,
       width: tabRect.width,
       top: tabRect.top - listRect.top - list.clientTop,
       height: tabRect.height,
@@ -156,6 +156,23 @@ export const TabsList = forwardRef<HTMLDivElement, TTabsListProps>(function Tabs
     },
     [ref],
   )
+
+  // A selected tab that is cut off by the edge of the list is scrolled into it.
+  useLayoutEffect(() => {
+    const list = listRef.current
+    const tab = list?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')
+    if (!list || !tab) {
+      return
+    }
+
+    const listRect = list.getBoundingClientRect()
+    const tabRect = tab.getBoundingClientRect()
+    const past =
+      Math.min(0, tabRect.left - listRect.left) || Math.max(0, tabRect.right - listRect.right)
+    if (past !== 0) {
+      list.scrollLeft += past
+    }
+  }, [selectedValue])
 
   useLayoutEffect(() => {
     const list = listRef.current

@@ -20,6 +20,7 @@
     gap: var(--frontier-spacing-1);
     isolation: isolate;
     overflow-x: auto;
+    scroll-behavior: smooth;
     touch-action: pan-y;
     user-select: none;
   }
@@ -73,6 +74,9 @@
   }
 
   .frontier-tabs__trigger-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--frontier-spacing-2);
     pointer-events: none;
   }
 
@@ -179,6 +183,10 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .frontier-tabs__list {
+      scroll-behavior: auto;
+    }
+
     .frontier-tabs__trigger {
       transition: none;
     }

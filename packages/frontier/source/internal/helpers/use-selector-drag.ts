@@ -121,7 +121,7 @@ export function useSelectorDrag<TValue extends string>({
       const startPosition = verticalState ? event.clientY : event.clientX
       const indicatorPosition = verticalState
         ? containerRect.top + container.clientTop + (indicatorBounds.top ?? 0)
-        : containerRect.left + container.clientLeft + indicatorBounds.left
+        : containerRect.left + container.clientLeft - container.scrollLeft + indicatorBounds.left
 
       dragRef.current = {
         pointerId: event.pointerId,
@@ -184,7 +184,7 @@ export function useSelectorDrag<TValue extends string>({
         clientPosition -
         (verticalState
           ? containerRect.top + container.clientTop
-          : containerRect.left + container.clientLeft) -
+          : containerRect.left + container.clientLeft - container.scrollLeft) -
         drag.offset
 
       if (verticalState) {
