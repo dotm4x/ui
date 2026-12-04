@@ -1,19 +1,27 @@
 import { motion } from 'motion/react'
-import { type ForwardedRef, forwardRef, type KeyboardEvent, type ReactNode, type Ref } from 'react'
+import {
+  type ForwardedRef,
+  forwardRef,
+  type KeyboardEvent,
+  type ReactNode,
+  type Ref,
+  useState,
+} from 'react'
 
 import { selectEdgeRadioOnKeyDown } from '../../internal/helpers/radio-edge-keys.js'
-import { springLayout } from '../../styles/motion.js'
+import { springSelector } from '../../styles/motion.js'
 
-function resolveIndicatorTransition(reduceMotion: boolean | null, dragging: boolean) {
-  if (reduceMotion) {
+function resolveIndicatorTransition(still: boolean, dragging: boolean) {
+  if (still) {
     return { duration: 0 }
   }
 
+  // Position and size follow the drag together: a size that lags would stick out at an end.
   if (dragging) {
-    return { left: { duration: 0 }, width: springLayout }
+    return { duration: 0 }
   }
 
-  return springLayout
+  return springSelector
 }
 
 import { useSegmentedControl } from './hooks/use-segmented-control.js'
@@ -80,6 +88,10 @@ export const SegmentedControl: TSegmentedControlComponent = forwardRef(function 
     forwardedRef: ref,
   })
 
+  // The indicator travels only for the person. What moves it before they touch the control, such
+  // as styles or fonts arriving late, or a stored value read after loading, places it at once.
+  const [engaged, setEngaged] = useState(false)
+
   const labelId = label ? `${controlId}-label` : undefined
   const resolvedAriaLabelledBy = ariaLabelledBy ?? labelId
   const classes = ['frontier-segmented-control', `frontier-segmented-control--${size}`, className]
@@ -99,6 +111,12 @@ export const SegmentedControl: TSegmentedControlComponent = forwardRef(function 
       aria-disabled={disabled || undefined}
       data-disabled={disabled || undefined}
       data-dragging={drag.dragging || undefined}
+      onPointerDownCapture={() => {
+        setEngaged(true)
+      }}
+      onKeyDownCapture={() => {
+        setEngaged(true)
+      }}
       onPointerDown={drag.onPointerDown}
       onPointerMove={drag.onPointerMove}
       onPointerUp={drag.onPointerUp}
@@ -113,6 +131,9 @@ export const SegmentedControl: TSegmentedControlComponent = forwardRef(function 
     >
       {selectedOption && indicatorBounds && (
         <motion.span
+          // A hidden one measures nothing. A new element once shown appears in place, instead of
+          // travelling there from the start.
+          key={indicatorBounds.width > 0 ? 'placed' : 'unplaced'}
           className="frontier-segmented-control__indicator"
           data-disabled={disabled || (selectedOption.disabled ?? false) || undefined}
           aria-hidden="true"
@@ -121,7 +142,7 @@ export const SegmentedControl: TSegmentedControlComponent = forwardRef(function 
             left: indicatorBounds.left,
             width: indicatorBounds.width,
           }}
-          transition={resolveIndicatorTransition(reduceMotion, drag.dragging)}
+          transition={resolveIndicatorTransition(!engaged || Boolean(reduceMotion), drag.dragging)}
         />
       )}
 

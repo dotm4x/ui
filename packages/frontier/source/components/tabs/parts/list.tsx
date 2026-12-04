@@ -16,25 +16,21 @@ import {
   type TSelectorDragItem,
   useSelectorDrag,
 } from '../../../internal/helpers/use-selector-drag.js'
-import { springLayout } from '../../../styles/motion.js'
+import { springSelector } from '../../../styles/motion.js'
 import { tabsPanelContext } from '../context.js'
 import type { TTabsListProps } from '../types.js'
 
-function resolveIndicatorTransition(reduceMotion: boolean | null, dragging: boolean) {
-  if (reduceMotion) {
+function resolveIndicatorTransition(still: boolean, dragging: boolean) {
+  if (still) {
     return { duration: 0 }
   }
 
+  // Position and size follow the drag together: a size that lags would stick out at an end.
   if (dragging) {
-    return {
-      left: { duration: 0 },
-      top: { duration: 0 },
-      width: springLayout,
-      height: springLayout,
-    }
+    return { duration: 0 }
   }
 
-  return springLayout
+  return springSelector
 }
 
 export const TabsList = forwardRef<HTMLDivElement, TTabsListProps>(function TabsList(
@@ -54,6 +50,9 @@ export const TabsList = forwardRef<HTMLDivElement, TTabsListProps>(function Tabs
   const [indicatorBounds, setIndicatorBounds] = useState<TSelectorBounds | null>(null)
   const [verticalState, setIsVertical] = useState(false)
   const reduceMotion = useReducedMotion()
+  // The indicator travels only for the person. What moves it before they touch the control, such
+  // as styles or fonts arriving late, or a stored value read after loading, places it at once.
+  const [engaged, setEngaged] = useState(false)
 
   const getItems = useCallback(() => {
     const list = listRef.current
@@ -211,6 +210,12 @@ export const TabsList = forwardRef<HTMLDivElement, TTabsListProps>(function Tabs
       activateOnFocus
       className={['frontier-tabs__list', className].filter(Boolean).join(' ')}
       data-dragging={drag.dragging || undefined}
+      onPointerDownCapture={() => {
+        setEngaged(true)
+      }}
+      onKeyDownCapture={() => {
+        setEngaged(true)
+      }}
       onPointerDown={(event: ReactPointerEvent<HTMLDivElement>) => {
         onPointerDown?.(event)
         drag.onPointerDown(event)
@@ -235,6 +240,9 @@ export const TabsList = forwardRef<HTMLDivElement, TTabsListProps>(function Tabs
       {children}
       {indicatorBounds && (
         <motion.span
+          // A hidden one measures nothing. A new element once shown appears in place, instead of
+          // travelling there from the start.
+          key={indicatorBounds.width > 0 ? 'placed' : 'unplaced'}
           className="frontier-tabs__indicator"
           data-orientation={verticalState ? 'vertical' : 'horizontal'}
           aria-hidden="true"
@@ -250,7 +258,7 @@ export const TabsList = forwardRef<HTMLDivElement, TTabsListProps>(function Tabs
                   width: indicatorBounds.width,
                 }
           }
-          transition={resolveIndicatorTransition(reduceMotion, drag.dragging)}
+          transition={resolveIndicatorTransition(!engaged || Boolean(reduceMotion), drag.dragging)}
         />
       )}
     </BaseTabs.List>

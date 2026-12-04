@@ -741,3 +741,24 @@ describe('SegmentedControl', () => {
     })
   })
 })
+
+describe('a hidden SegmentedControl', () => {
+  it.each(['day', 'month'])('measures nothing for %s, whatever the padding', (value) => {
+    // jsdom lays nothing out, as for a control in a hidden tab panel.
+    const { container } = render(
+      <SegmentedControl
+        aria-label="Timeframe"
+        options={[
+          { label: 'Day', value: 'day' },
+          { label: 'Month', value: 'month' },
+        ]}
+        defaultValue={value}
+        style={{ padding: 3 }}
+      />,
+    )
+
+    expect(
+      container.querySelector<HTMLElement>('.frontier-segmented-control__indicator')?.style.width,
+    ).toMatch(/^0(px)?$/)
+  })
+})

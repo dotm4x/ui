@@ -114,8 +114,10 @@ export function useSegmentedControl<TValue extends string>({
       const first = options[0]?.value === optionValue
       const last = options[options.length - 1]?.value === optionValue
 
-      const extendLeft = first ? paddingLeft : 0
-      const extendRight = last ? paddingRight : 0
+      // A hidden item has no padding to reach into, and must measure nothing at all.
+      const shown = itemRect.width > 0
+      const extendLeft = shown && first ? paddingLeft : 0
+      const extendRight = shown && last ? paddingRight : 0
 
       return {
         left: itemRect.left - containerRect.left - container.clientLeft - extendLeft,

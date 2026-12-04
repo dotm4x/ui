@@ -54,6 +54,17 @@ export const springLayout = {
 } as const
 
 /**
+ * Travel spring of a selection indicator that can be dragged (Tabs, Segmented control). It does not
+ * overshoot, and it takes no speed from the drag, so a fast release never throws it past the end.
+ */
+export const springSelector = {
+  type: 'spring',
+  stiffness: 450,
+  damping: 43,
+  velocity: 0,
+} as const
+
+/**
  * Travel spring for the shared hover highlight (Select, Combobox).
  * stiffness: 500, damping: 46. Slightly over-damped, so the highlight
  * settles without overshooting between options.
