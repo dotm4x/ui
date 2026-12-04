@@ -1,6 +1,13 @@
 'use client'
 
-import { Button, ChevronDown, ChevronLeft, ChevronRight, Dialog } from '@rayscale/frontier'
+import {
+  Button,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChoiceGrid,
+  Dialog,
+} from '@rayscale/frontier'
 import { type CSSProperties, type ReactElement, useState } from 'react'
 
 import { type TView, views } from './view-list.js'
@@ -53,6 +60,10 @@ export function ViewPicker({
   style: CSSProperties
 }): ReactElement {
   const [open, setOpen] = useState(false)
+  // Thumbnails take the theme's colors only: its corners and sizes would turn them into blobs.
+  const colors = Object.fromEntries(
+    Object.entries(style).filter(([token]) => token.startsWith('--frontier-color-')),
+  )
   const index = views.findIndex((view) => view.value === value)
   const current = views[index] ?? views[0]
   const step = (by: number) => {
@@ -83,7 +94,7 @@ export function ViewPicker({
             size="small"
             variant="outline"
           >
-            <Thumb mode={mode} style={style} view={current} />
+            <Thumb mode={mode} style={colors} view={current} />
             <span>{current.label}</span>
             <ChevronDown />
           </Button>
@@ -93,25 +104,31 @@ export function ViewPicker({
             <Dialog.Title>Previews</Dialog.Title>
             <Dialog.Description>See your theme on a different kind of screen.</Dialog.Description>
           </Dialog.Header>
-          <ul className="theme-editor__gallery">
+          <ChoiceGrid
+            aria-label="Previews"
+            value={value}
+            onValueChange={(next) => {
+              const chosen = views.find((view) => view.value === next)
+
+              if (chosen) {
+                onChange(chosen.value)
+                // Long enough to see the border reach the card.
+                setTimeout(() => {
+                  setOpen(false)
+                }, 400)
+              }
+            }}
+          >
             {views.map((view) => (
-              <li key={view.value}>
-                <button
-                  aria-pressed={view.value === value}
-                  className="theme-editor__view-card"
-                  type="button"
-                  onClick={() => {
-                    onChange(view.value)
-                    setOpen(false)
-                  }}
-                >
-                  <Thumb mode={mode} style={style} view={view} />
-                  <strong>{view.label}</strong>
-                  <small>{view.about}</small>
-                </button>
-              </li>
+              <ChoiceGrid.Item key={view.value} value={view.value}>
+                <ChoiceGrid.Media>
+                  <Thumb mode={mode} style={colors} view={view} />
+                </ChoiceGrid.Media>
+                <ChoiceGrid.Title>{view.label}</ChoiceGrid.Title>
+                <ChoiceGrid.Description>{view.about}</ChoiceGrid.Description>
+              </ChoiceGrid.Item>
             ))}
-          </ul>
+          </ChoiceGrid>
         </Dialog.Content>
       </Dialog>
       <Button

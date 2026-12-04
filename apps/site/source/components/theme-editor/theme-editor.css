@@ -49,11 +49,10 @@
   }
 
   /* The accents and "Another color" flow as one row, so the last never sits apart. */
-  div.theme-editor__swatches {
-    display: contents;
+  .theme-editor__swatches {
+    gap: var(--frontier-spacing-3);
   }
 
-  div.theme-editor__swatches > button,
   .theme-editor__accents button.theme-editor__another {
     inline-size: var(--frontier-control-size-small);
     min-inline-size: 0;
@@ -129,11 +128,11 @@
     border-start-start-radius: 1.5rem;
   }
 
-  .theme-editor__variables,
-  .theme-editor__list {
-    display: grid;
-    gap: var(--frontier-spacing-3);
-    inline-size: 100%;
+  /* The panel is a dense tool: smaller controls, by token, so the preview is not touched. */
+  .theme-editor__panel-body {
+    --frontier-control-size-medium: 2rem;
+    --frontier-radius-md: 0.5rem;
+    --frontier-font-size-md: var(--frontier-font-size-xs);
   }
 
   /* The tabs share the whole width of the panel. */
@@ -167,41 +166,99 @@
     padding-block-start: var(--frontier-spacing-4);
   }
 
-  .theme-editor__variable {
-    display: flex;
-    align-items: center;
+  .theme-editor__variables {
+    display: grid;
+    inline-size: 100%;
+  }
+
+  .theme-editor__group.theme-editor__group {
     justify-content: space-between;
-    gap: var(--frontier-spacing-2);
-    min-inline-size: 0;
+    inline-size: 100%;
+    padding-block: var(--frontier-spacing-2);
+    font-size: var(--frontier-font-size-xs);
+    font-weight: var(--frontier-font-weight-semibold);
+  }
+
+  .theme-editor__group svg {
+    flex: none;
+    transition: rotate var(--frontier-duration-fast);
+  }
+
+  .theme-editor__group[data-panel-open] svg {
+    rotate: 180deg;
+  }
+
+  .theme-editor__group small {
+    margin-inline-start: auto;
+    padding-inline: var(--frontier-spacing-2);
+    color: var(--frontier-color-text-muted);
+    font-weight: var(--frontier-font-weight-regular);
+  }
+
+  /* The name column is as wide as the longest name of the group, so short names leave their room
+     to the value. */
+  .theme-editor__list {
+    display: grid;
+    grid-template-columns: fit-content(7rem) var(--frontier-control-size-small) minmax(0, 1fr);
+    gap: var(--frontier-spacing-1);
+    padding-block-end: var(--frontier-spacing-3);
+  }
+
+  /* One line per variable: its name, a slot to undo it, and its value. */
+  .theme-editor__variable {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
+    gap: var(--frontier-spacing-1);
   }
 
   .theme-editor__name {
-    flex: 0 0 7.5rem;
-    overflow-wrap: anywhere;
+    overflow: hidden;
+    color: var(--frontier-color-text-muted);
     font-size: var(--frontier-font-size-xs);
-  }
-
-  .theme-editor__variable > :has(.theme-editor__text) {
-    flex: 1;
-    min-inline-size: 0;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .theme-editor__reset {
     display: flex;
-    flex: 0 0 var(--frontier-control-size-small);
     justify-content: center;
   }
 
-  /* A number field fills what its reset slot leaves. */
-  .theme-editor__reset + * {
-    flex: 1;
+  .theme-editor__variable > :last-child {
     min-inline-size: 0;
+  }
+
+  .theme-editor__number {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 4.75rem;
+    align-items: center;
+    gap: var(--frontier-spacing-3);
   }
 
   .theme-editor__text {
     inline-size: 100%;
+    min-inline-size: 0;
     font-family: var(--frontier-font-family-mono);
     font-size: var(--frontier-font-size-xs);
+  }
+
+  .theme-editor__swatch.theme-editor__swatch {
+    inline-size: 1.5rem;
+    min-inline-size: 0;
+    block-size: 1.5rem;
+    min-block-size: 0;
+    padding: 0;
+  }
+
+  /* A name over its kind. */
+  .theme-editor__font-option {
+    display: grid;
+  }
+
+  .theme-editor__font-option small {
+    color: var(--frontier-color-text-muted);
   }
 
   .theme-editor__font {
@@ -233,23 +290,30 @@
     font-family: var(--frontier-font-family);
   }
 
-  /* In the editor the stage is a canvas to move around; elsewhere it is a plain box. */
-  .theme-editor__view .theme-editor__stage,
-  .theme-editor__stacked .theme-editor__stage {
-    min-block-size: 0;
+  .theme-editor__canvas {
     block-size: 100%;
-    padding: 0;
   }
 
-  .theme-editor__stacked .theme-editor__stage {
+  .theme-editor__stacked .theme-editor__canvas {
     flex: none;
     block-size: 70dvh;
   }
 
+  .theme-editor__canvas .theme-editor__paper {
+    background-color: var(--frontier-color-surface-sunken);
+    transition-property: background-color, background-position, background-size;
+  }
+
   /* The screens are laid out at a desktop width, and the zoom makes them fit. */
-  .theme-editor__stage .theme-editor__board {
-    box-sizing: border-box;
+  .theme-editor__canvas .theme-editor__board {
     width: 64rem;
+  }
+
+  /* The screens lie straight on the canvas: the themed box paints nothing of its own. */
+  .theme-editor__stage.theme-editor__frame {
+    min-block-size: 0;
+    padding: 0;
+    background: none;
   }
 
   .theme-editor__switcher {
@@ -282,46 +346,8 @@
     max-block-size: calc(100dvh - 4rem);
   }
 
-  .theme-editor__gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
-    gap: var(--frontier-spacing-4);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .theme-editor__view-card {
-    display: grid;
-    gap: var(--frontier-spacing-1);
-    inline-size: 100%;
-    padding: var(--frontier-spacing-2);
-    border: var(--frontier-border-width) solid transparent;
-    border-radius: var(--frontier-radius-lg);
-    background: none;
-    color: var(--frontier-color-text);
-    font: inherit;
-    text-align: start;
-    cursor: pointer;
-  }
-
-  .theme-editor__view-card:hover {
-    background: var(--frontier-color-surface-hover);
-  }
-
-  .theme-editor__view-card:focus-visible {
-    outline: var(--frontier-focus-width) solid var(--frontier-color-focus);
-  }
-
-  .theme-editor__view-card[aria-pressed='true'] {
-    border-color: var(--frontier-color-primary);
-  }
-
-  .theme-editor__view-card small {
-    color: var(--frontier-color-text-muted);
-  }
-
   .theme-editor__thumb {
+    box-sizing: border-box;
     display: grid;
     grid-template-columns: repeat(12, 1fr);
     grid-template-rows: repeat(8, 1fr);

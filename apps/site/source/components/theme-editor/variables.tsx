@@ -1,14 +1,15 @@
 'use client'
 
 import {
-  Accordion,
   Button,
+  ChevronDown,
+  Collapsible,
   ColorPicker,
   ColorSwatch,
   Input,
-  NumberField,
   Popover,
   RotateCcw,
+  Slider,
 } from '@rayscale/frontier'
 import { type ReactElement, useState } from 'react'
 
@@ -16,34 +17,19 @@ import { toHex } from './colors.js'
 import { LiveColorPicker } from './live-color-picker.js'
 import { isColorToken, isSafeValue, type TMode, type TTheme } from './theme.js'
 import type { TTokenGroup } from './token-groups.js'
-
-const short = (token: string) => token.replace(/^--frontier-(?:color-)?/, '')
-
-function unitOf(value: string): string {
-  return /[a-z%]+$/i.exec(value)?.[0] ?? ''
-}
-
-function stepOf(unit: string, token: string): number {
-  if (unit === 'rem') {
-    return 0.0625
-  }
-
-  if (token.includes('line-height')) {
-    return 0.05
-  }
-
-  return token.includes('font-weight') ? 100 : 1
-}
+import { rangeOf, tokenLabel } from './token-label.js'
 
 /** A value typed by hand; the theme takes it on Enter or on leaving the field. */
 function TextValue({
   label,
   value,
   onCommit,
+  leading,
 }: {
   label: string
   value: string
   onCommit: (value: string) => void
+  leading?: ReactElement
 }): ReactElement {
   const [draft, setDraft] = useState<string>()
   const commit = () => {
@@ -59,6 +45,8 @@ function TextValue({
     <Input
       aria-label={label}
       className="theme-editor__text"
+      leadingIcon={leading}
+      leadingIconInteractive
       spellCheck={false}
       value={draft ?? value}
       onBlur={commit}
@@ -71,6 +59,50 @@ function TextValue({
         }
       }}
     />
+  )
+}
+
+const unitOf = (value: string) => /[a-z%]+$/i.exec(value)?.[0] ?? ''
+
+/** A slider and a field for one number. Dragging only paints; letting go changes the theme. */
+function NumberValue({
+  name,
+  value,
+  onPreview,
+  onCommit,
+}: {
+  name: string
+  value: string
+  onPreview: (value: string) => void
+  onCommit: (value: string) => void
+}): ReactElement {
+  const [draft, setDraft] = useState<number>()
+  const unit = unitOf(value)
+  const number = draft ?? Number.parseFloat(value)
+  const label = tokenLabel(name)
+
+  return (
+    <div className="theme-editor__number">
+      <Slider
+        {...rangeOf(name, unit, Number.parseFloat(value))}
+        thumbLabels={[`${label} slider`]}
+        value={number}
+        onValueChange={(next) => {
+          if (typeof next === 'number') {
+            setDraft(next)
+            onPreview(`${String(next)}${unit}`)
+          }
+        }}
+        onValueCommitted={(next) => {
+          setDraft(undefined)
+
+          if (typeof next === 'number') {
+            onCommit(`${String(next)}${unit}`)
+          }
+        }}
+      />
+      <TextValue label={label} value={`${String(number)}${unit}`} onCommit={onCommit} />
+    </div>
   )
 }
 
@@ -96,123 +128,120 @@ export function Variables({
   expanded?: boolean
 }): ReactElement {
   const [open, setOpen] = useState<string[]>(() => groups.slice(0, 1).map((group) => group.id))
+  const ownOf = (name: string) => (isColorToken(name) ? theme[mode] : theme.shared)[name]
 
-  const field = (name: string) => {
-    const own = (isColorToken(name) ? theme[mode] : theme.shared)[name]
-    const value = own ?? valueOf(name)
-    // The slot is there with or without the button, so the field never changes size.
-    const reset = (
-      <span className="theme-editor__reset">
-        {own !== undefined && (
-          <Button
-            aria-label={`Reset ${short(name)}`}
-            size="icon-small"
-            variant="ghost"
-            onClick={() => {
-              onChange(name, undefined)
-            }}
-          >
-            <RotateCcw />
-          </Button>
-        )}
-      </span>
-    )
+  const control = (name: string, value: string) => {
+    const label = tokenLabel(name)
+    const commit = (next: string) => {
+      onChange(name, next)
+    }
 
     if (isColorToken(name)) {
       return (
-        <div key={name} className="theme-editor__variable">
-          <Popover>
-            <Popover.Trigger>
-              <Button
-                aria-label={`Pick ${short(name)}`}
-                className="theme-editor__color"
-                size="icon-small"
-                variant="ghost"
-              >
-                <ColorSwatch color={value || 'transparent'} label={short(name)} size="sm" />
-              </Button>
-            </Popover.Trigger>
-            <Popover.Content align="start" aria-label={short(name)}>
-              <LiveColorPicker
-                value={toHex(value)}
-                onPreview={(color) => {
-                  onPreview({ [name]: color })
-                }}
-                onCommit={(color) => {
-                  onChange(name, color)
-                }}
-              >
-                <div className="theme-editor__picker">
-                  <ColorPicker.Area />
-                  <ColorPicker.Slider channel="hue" />
-                  <ColorPicker.Input label={`${short(name)} color`} />
-                </div>
-              </LiveColorPicker>
-            </Popover.Content>
-          </Popover>
-          <span className="theme-editor__name">{short(name)}</span>
-          {reset}
-          <TextValue
-            label={short(name)}
-            value={value}
-            onCommit={(next) => {
-              onChange(name, next)
-            }}
-          />
-        </div>
+        <TextValue
+          label={label}
+          leading={
+            <Popover>
+              <Popover.Trigger>
+                <Button
+                  aria-label={`Pick ${label}`}
+                  className="theme-editor__swatch"
+                  size="icon-small"
+                  variant="ghost"
+                >
+                  <ColorSwatch color={value || 'transparent'} label={label} size="sm" />
+                </Button>
+              </Popover.Trigger>
+              <Popover.Content align="start" aria-label={label}>
+                <LiveColorPicker
+                  value={toHex(value)}
+                  onCommit={commit}
+                  onPreview={(color) => {
+                    onPreview({ [name]: color })
+                  }}
+                >
+                  <div className="theme-editor__picker">
+                    <ColorPicker.Area />
+                    <ColorPicker.Slider channel="hue" />
+                    <ColorPicker.Input label={`${label} color`} />
+                  </div>
+                </LiveColorPicker>
+              </Popover.Content>
+            </Popover>
+          }
+          value={value}
+          onCommit={commit}
+        />
       )
     }
 
     // Lists, functions and words are not numbers: typed as they are.
-    if (!/^-?[\d.]+[a-z%]*$/i.test(value)) {
-      return (
-        <div key={name} className="theme-editor__variable">
-          <span className="theme-editor__name">{short(name)}</span>
-          {reset}
-          <TextValue
-            label={short(name)}
-            value={value}
-            onCommit={(next) => {
-              onChange(name, next)
-            }}
-          />
-        </div>
-      )
-    }
+    return /^-?[\d.]+[a-z%]*$/i.test(value) ? (
+      <NumberValue
+        name={name}
+        value={value}
+        onCommit={commit}
+        onPreview={(next) => {
+          onPreview({ [name]: next })
+        }}
+      />
+    ) : (
+      <TextValue label={label} value={value} onCommit={commit} />
+    )
+  }
 
-    const unit = unitOf(value)
-    const number = Number.parseFloat(value)
+  const row = (name: string) => {
+    const own = ownOf(name)
 
     return (
       <div key={name} className="theme-editor__variable">
-        {reset}
-        <NumberField
-          label={unit ? `${short(name)} (${unit})` : short(name)}
-          min={name.includes('offset') ? -8 : 0}
-          step={stepOf(unit, name)}
-          value={Number.isFinite(number) ? number : null}
-          format={{ maximumFractionDigits: 4 }}
-          onValueChange={(next) => {
-            onChange(name, next === null ? undefined : `${String(next)}${unit}`)
-          }}
-        />
+        <span className="theme-editor__name" title={name}>
+          {tokenLabel(name)}
+        </span>
+        {/* The slot is there with or without the button, so the field never changes size. */}
+        <span className="theme-editor__reset">
+          {own !== undefined && (
+            <Button
+              aria-label={`Reset ${tokenLabel(name)}`}
+              size="icon-small"
+              variant="ghost"
+              onClick={() => {
+                onChange(name, undefined)
+              }}
+            >
+              <RotateCcw />
+            </Button>
+          )}
+        </span>
+        {control(name, own ?? valueOf(name))}
       </div>
     )
   }
 
   return (
     <div className="theme-editor__variables">
-      <Accordion
-        type="multiple"
-        value={expanded ? groups.map((group) => group.id) : open}
-        onValueChange={setOpen}
-      >
-        {groups.map((group) => (
-          <Accordion.Item key={group.id} title={group.title} value={group.id}>
-            <div className="theme-editor__list">{group.names.map(field)}</div>
-          </Accordion.Item>
-        ))}
-      </Accordion>
+      {groups.map((group) => {
+        const changed = group.names.filter((name) => ownOf(name) !== undefined).length
+
+        return (
+          <Collapsible
+            key={group.id}
+            open={expanded || open.includes(group.id)}
+            onOpenChange={(next) => {
+              setOpen(next ? [...open, group.id] : open.filter((id) => id !== group.id))
+            }}
+          >
+            <Collapsible.Trigger className="theme-editor__group" data-icon-press="">
+              <span>{group.title}</span>
+              {changed > 0 && <small>{changed} changed</small>}
+              <ChevronDown />
+            </Collapsible.Trigger>
+            <Collapsible.Content>
+              <div className="theme-editor__list">{group.names.map(row)}</div>
+            </Collapsible.Content>
+          </Collapsible>
+        )
+      })}
     </div>
   )
 }

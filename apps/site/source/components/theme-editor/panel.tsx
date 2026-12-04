@@ -3,7 +3,6 @@
 import {
   Button,
   ColorPicker,
-  ColorSwatch,
   Input,
   Plus,
   Popover,
@@ -111,25 +110,26 @@ export function Panel({
             <div className="theme-editor__tab">
               <Section title="Accent">
                 <div className="theme-editor__accents">
-                  <ToggleGroup
-                    aria-label="Accent"
+                  <ColorPicker.Swatches
                     className="theme-editor__swatches"
-                    type="single"
-                    value={accent ?? null}
-                    onValueChange={(name) => {
-                      const chosen = accents.find((item) => item.name === name)
+                    colors={accents.map((item) => item.swatch)}
+                    format="hex"
+                    getColorLabel={(color) =>
+                      accents.find((item) => item.swatch === color)?.name ?? color
+                    }
+                    label="Accent"
+                    // A color of the visitor's own matches no swatch, so none is marked.
+                    value={accents.find((item) => item.name === accent)?.swatch ?? '#010203'}
+                    onValueChange={(color) => {
+                      const chosen = accents.find(
+                        (item) => item.swatch.toLowerCase() === color.toLowerCase(),
+                      )
 
                       if (chosen) {
                         onChange(withAccent(theme, chosen.colors))
                       }
                     }}
-                  >
-                    {accents.map((item) => (
-                      <ToggleGroup.Item key={item.name} aria-label={item.name} value={item.name}>
-                        <ColorSwatch color={item.swatch} label={item.name} size="sm" />
-                      </ToggleGroup.Item>
-                    ))}
-                  </ToggleGroup>
+                  />
                   <Popover>
                     <Popover.Trigger>
                       <Button

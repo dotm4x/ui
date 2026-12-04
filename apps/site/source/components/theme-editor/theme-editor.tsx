@@ -196,19 +196,28 @@ export function ThemeEditor({ tokens }: { tokens: readonly TToken[] }): ReactEle
     </ScrollArea>
   )
 
+  // The canvas is part of the tool: only its paper and the screens on it take the theme.
   const preview = (
-    <div
-      ref={stage}
-      className="theme-editor__stage"
-      data-mode={mode}
-      data-theme="frontier"
-      style={{ ...theme.shared, ...theme[mode] }}
-    >
+    <div className="theme-editor__canvas">
       {/* Keyed by the view, so each one starts fitted. */}
       <InfiniteCanvas.Root key={view} aria-label="Preview canvas" fitOnMount>
-        <InfiniteCanvas.Background />
+        {/* The paper and its dots take the theme; the controls stay part of the tool. */}
+        <InfiniteCanvas.Background
+          className="theme-editor__paper"
+          data-mode={mode}
+          data-theme="frontier"
+          style={{ ...theme.shared, ...theme[mode] }}
+        />
         <InfiniteCanvas.Content className="theme-editor__board">
-          <Canvas view={view} />
+          <div
+            ref={stage}
+            className="theme-editor__stage theme-editor__frame"
+            data-mode={mode}
+            data-theme="frontier"
+            style={{ ...theme.shared, ...theme[mode] }}
+          >
+            <Canvas view={view} />
+          </div>
         </InfiniteCanvas.Content>
         <InfiniteCanvas.Controls />
       </InfiniteCanvas.Root>
