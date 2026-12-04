@@ -1,5 +1,14 @@
 import { ScrollArea as BaseScrollArea } from '@base-ui/react/scroll-area'
-import { type CSSProperties, forwardRef, type HTMLAttributes, type ReactNode } from 'react'
+import {
+  type CSSProperties,
+  forwardRef,
+  type HTMLAttributes,
+  type ReactNode,
+  useCallback,
+  useRef,
+} from 'react'
+
+import { useScrollBlur } from './use-scroll-blur.js'
 
 import './scroll-area.css'
 
@@ -10,8 +19,7 @@ export type TScrollAreaScrollbar = 'none' | 'vertical' | 'horizontal' | 'both' |
 
 /**
  * `none` shows no edge indicator, `fade` fades the content at edges with hidden content,
- * and `blur` blurs the content at those edges, gradually sharpening toward the middle.
- * The blur needs `backdrop-filter` support. Without it, `blur` falls back to `fade`.
+ * and `blur` fades them too, while each item blurs and shrinks as it nears one.
  */
 export type TScrollAreaEdgeEffect = 'none' | 'fade' | 'blur'
 
@@ -30,7 +38,7 @@ export type TScrollAreaProps = Omit<HTMLAttributes<HTMLDivElement>, 'className' 
    */
   edgeEffect?: TScrollAreaEdgeEffect | undefined
   /**
-   * Length of the edge effect, such as `"24px"`. Defaults to `24px`.
+   * Length of the edge effect, such as `"24px"`. Defaults to `24px`, or `40px` for `blur`.
    */
   edgeEffectSize?: string | undefined
   /** Applied to the root wrapper. */
@@ -70,6 +78,21 @@ export const ScrollArea = forwardRef<HTMLDivElement, TScrollAreaProps>(function 
     (scrollbarMode === 'horizontal' || scrollbarMode === 'both' || scrollbarMode === 'auto')
   const resolvedEdgeEffect: TScrollAreaEdgeEffect = edgeEffect ?? 'none'
 
+  const viewport = useRef<HTMLDivElement>(null)
+  const setViewport = useCallback(
+    (element: HTMLDivElement | null) => {
+      viewport.current = element
+
+      if (typeof ref === 'function') {
+        ref(element)
+      } else if (ref) {
+        ref.current = element
+      }
+    },
+    [ref],
+  )
+  useScrollBlur(viewport, resolvedEdgeEffect === 'blur')
+
   const rootClassName = [
     'frontier-scroll-area',
     scrollbarMode === 'auto' && 'frontier-scroll-area--auto-scrollbar',
@@ -90,7 +113,7 @@ export const ScrollArea = forwardRef<HTMLDivElement, TScrollAreaProps>(function 
   return (
     <BaseScrollArea.Root className={rootClassName} style={rootStyle}>
       <BaseScrollArea.Viewport
-        ref={ref}
+        ref={setViewport}
         className="frontier-scroll-area__viewport"
         style={viewportStyle}
         {...viewportProps}
@@ -127,23 +150,6 @@ export const ScrollArea = forwardRef<HTMLDivElement, TScrollAreaProps>(function 
 
       {showVerticalScrollbar && showHorizontalScrollbar && (
         <BaseScrollArea.Corner className="frontier-scroll-area__corner" />
-      )}
-
-      {resolvedEdgeEffect === 'blur' && (
-        <>
-          {verticalAxis && (
-            <>
-              <div className="frontier-scroll-area__edge frontier-scroll-area__edge--top" />
-              <div className="frontier-scroll-area__edge frontier-scroll-area__edge--bottom" />
-            </>
-          )}
-          {horizontalAxis && (
-            <>
-              <div className="frontier-scroll-area__edge frontier-scroll-area__edge--start" />
-              <div className="frontier-scroll-area__edge frontier-scroll-area__edge--end" />
-            </>
-          )}
-        </>
       )}
     </BaseScrollArea.Root>
   )

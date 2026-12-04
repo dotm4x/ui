@@ -2,7 +2,6 @@
   .frontier-scroll-area {
     --_scroll-area-fade-size: var(--frontier-spacing-6);
     --_scroll-area-edge-size: var(--_scroll-area-fade-size);
-    --_scroll-area-blur: var(--frontier-blur-subtle);
 
     position: relative;
     display: flex;
@@ -73,55 +72,15 @@
     -webkit-mask-image: var(--_mask-vertical), var(--_mask-horizontal);
     -webkit-mask-composite: source-in;
   }
-  @supports (backdrop-filter: blur(1px)) {
-    .frontier-scroll-area--blur .frontier-scroll-area__viewport {
-      mask-image: none;
-      -webkit-mask-image: none;
-    }
-  }
-  .frontier-scroll-area__edge {
-    position: absolute;
-    z-index: 1;
-    pointer-events: none;
-    backdrop-filter: blur(var(--_scroll-area-blur));
-    -webkit-backdrop-filter: blur(var(--_scroll-area-blur));
+  .frontier-scroll-area--blur {
+    --_scroll-area-fade-size: var(--frontier-spacing-10);
   }
 
-  .frontier-scroll-area__edge--top {
-    inset-block: 0 auto;
-    inset-inline: 0;
-    height: var(--_fade-top);
-    mask-image: linear-gradient(to bottom, var(--frontier-color-mask), transparent);
-    -webkit-mask-image: linear-gradient(to bottom, var(--frontier-color-mask), transparent);
+  /* Read back by the script that blurs the items: no scroll can land on the viewport itself. */
+  .frontier-scroll-area--blur .frontier-scroll-area__viewport {
+    scroll-margin-block-start: var(--_scroll-area-edge-size);
   }
 
-  .frontier-scroll-area__edge--bottom {
-    inset-block: auto 0;
-    inset-inline: 0;
-    height: var(--_fade-bottom);
-    mask-image: linear-gradient(to top, var(--frontier-color-mask), transparent);
-    -webkit-mask-image: linear-gradient(to top, var(--frontier-color-mask), transparent);
-  }
-
-  .frontier-scroll-area__edge--start {
-    inset-block: 0;
-    inset-inline: 0 auto;
-    width: var(--_fade-start);
-    mask-image: linear-gradient(to right, var(--frontier-color-mask), transparent);
-    -webkit-mask-image: linear-gradient(to right, var(--frontier-color-mask), transparent);
-  }
-
-  .frontier-scroll-area__edge--end {
-    inset-block: 0;
-    inset-inline: auto 0;
-    width: var(--_fade-end);
-    mask-image: linear-gradient(to left, var(--frontier-color-mask), transparent);
-    -webkit-mask-image: linear-gradient(to left, var(--frontier-color-mask), transparent);
-  }
-
-  .frontier-scroll-area--blur:has(:focus-visible) .frontier-scroll-area__edge {
-    display: none;
-  }
   .frontier-scroll-area__content--vertical {
     overflow-x: clip;
   }
