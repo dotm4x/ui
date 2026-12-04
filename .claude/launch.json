@@ -12,6 +12,12 @@
       "runtimeExecutable": "pnpm",
       "runtimeArgs": ["--filter", "@rayscale/frontier", "storybook", "--no-open"],
       "port": 6006
+    },
+    {
+      "name": "mcp",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@frontier/mcp", "dev"],
+      "port": 8787
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "name": "@frontier/mcp",
+  "version": "0.0.0",
+  "private": true,
+  "description": "An MCP server for the Frontier documentation, guidelines, components, and icons.",
+  "type": "module",
+  "scripts": {
+    "generate": "node scripts/generate-content.mjs",
+    "predev": "pnpm generate",
+    "dev": "wrangler dev --port 8787",
+    "pretest": "pnpm generate",
+    "test": "vitest run",
+    "pretypecheck": "pnpm generate",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@frontier/themes": "workspace:*",
+    "@modelcontextprotocol/server": "2.4.0",
+    "agents": "0.34.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "vitest": "5.1.0",
+    "wrangler": "^4.170.0"
+  }
+}
