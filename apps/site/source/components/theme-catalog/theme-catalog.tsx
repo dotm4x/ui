@@ -1,5 +1,7 @@
 'use client'
 
+import { catalog, findThemes, type TCatalogTheme } from '@frontier/themes/options'
+import { encodeTheme, type TMode, toCss } from '@frontier/themes/theme'
 import {
   Badge,
   Button,
@@ -12,9 +14,6 @@ import {
   Tabs,
 } from '@rayscale/frontier'
 import { type ReactElement, useState } from 'react'
-
-import { catalog, findThemes, type TCatalogTheme } from '#/components/theme-editor/options.js'
-import { encodeTheme, type TMode, toCss } from '#/components/theme-editor/theme.js'
 
 import './theme-catalog.css'
 

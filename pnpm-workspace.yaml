@@ -4,3 +4,6 @@ packages:
 
 allowBuilds:
   esbuild: true
+  # The Workers runtime that `wrangler dev` starts.
+  workerd: true
+  core-js-pure: false

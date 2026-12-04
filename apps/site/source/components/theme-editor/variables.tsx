@@ -1,5 +1,6 @@
 'use client'
 
+import { isColorToken, isSafeValue, type TMode, type TTheme } from '@frontier/themes/theme'
 import {
   Button,
   ChevronDown,
@@ -15,7 +16,6 @@ import { type ReactElement, useState } from 'react'
 
 import { toHex } from './colors.js'
 import { LiveColorPicker } from './live-color-picker.js'
-import { isColorToken, isSafeValue, type TMode, type TTheme } from './theme.js'
 import type { TTokenGroup } from './token-groups.js'
 import { rangeOf, tokenLabel } from './token-label.js'
 

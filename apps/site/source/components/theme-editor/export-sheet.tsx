@@ -1,12 +1,12 @@
 'use client'
 
+import { encodeTheme, toCss, toThemeName, type TTheme } from '@frontier/themes/theme'
 import { Button, CopyButton, Input, Sheet, Upload } from '@rayscale/frontier'
 import { type ReactElement, useState } from 'react'
 
 import { HighlightedCode } from '#/components/documentation/highlighted-code.js'
 
 import { downloadCss } from './download.js'
-import { encodeTheme, toCss, toThemeName, type TTheme } from './theme.js'
 
 /** The stylesheet of the theme: copy, download, or share. */
 export function ExportSheet({

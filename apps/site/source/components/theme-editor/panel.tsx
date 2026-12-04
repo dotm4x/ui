@@ -1,6 +1,19 @@
 'use client'
 
 import {
+  accents,
+  answerOf,
+  corners,
+  customAccent,
+  density,
+  motion,
+  shadows,
+  type TChoice,
+  withAccent,
+  withAnswer,
+} from '@frontier/themes/options'
+import type { TMode, TTheme } from '@frontier/themes/theme'
+import {
   Button,
   ColorPicker,
   Input,
@@ -17,19 +30,6 @@ import type { TToken } from '#/components/token-reference/tokens.js'
 
 import { FontPicker } from './font-picker.js'
 import { LiveColorPicker } from './live-color-picker.js'
-import {
-  accents,
-  answerOf,
-  corners,
-  customAccent,
-  density,
-  motion,
-  shadows,
-  type TChoice,
-  withAccent,
-  withAnswer,
-} from './options.js'
-import type { TMode, TTheme } from './theme.js'
 import { groupTokens, searchTokens } from './token-groups.js'
 import { Variables } from './variables.js'
 

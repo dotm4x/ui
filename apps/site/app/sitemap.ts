@@ -1,6 +1,6 @@
+import { catalog } from '@frontier/themes/options'
 import type { MetadataRoute } from 'next'
 
-import { catalog } from '#/components/theme-editor/options.js'
 import { loadDocumentation } from '#/documentation/pages.js'
 import { siteUrl } from '#/documentation/site-url.js'
 

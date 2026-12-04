@@ -58,7 +58,7 @@ Set both attributes on the same element, so a region does not depend on the mode
 A theme sets only what it changes and inherits the rest from the default one. A color role it changes is set in both modes, under `[data-theme='<name>']` and `[data-theme='<name>'][data-mode='dark']`. Check a stylesheet against the guidelines with:
 
 ```sh
-pnpm --filter @rayscale/frontier check:themes path/to/acme-theme.css
+pnpm --filter @frontier/themes check:themes path/to/acme-theme.css
 ```
 
 The theme is named after its file. The command reports the roles that are missing and every contrast requirement that is not met. See [Themes](../../guidelines/foundations/themes.md).

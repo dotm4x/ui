@@ -1,13 +1,13 @@
 'use client'
 
+import { catalog, relatedThemes } from '@frontier/themes/options'
+import { encodeTheme, type TMode, toCss } from '@frontier/themes/theme'
 import { Badge, Button, CopyButton, SegmentedControl, SquarePen, Tabs } from '@rayscale/frontier'
 import { type ReactElement, useState } from 'react'
 
 import { HighlightedCode } from '#/components/documentation/highlighted-code.js'
 import { ThemeCard } from '#/components/theme-catalog/theme-catalog.js'
 import { Canvas } from '#/components/theme-editor/canvas.js'
-import { catalog, relatedThemes } from '#/components/theme-editor/options.js'
-import { encodeTheme, type TMode, toCss } from '#/components/theme-editor/theme.js'
 
 import '#/components/theme-editor/theme-editor.css'
 import './theme-detail.css'

@@ -1,9 +1,9 @@
+import { catalog } from '@frontier/themes/options'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import type { ReactElement } from 'react'
 
 import { ThemeDetail } from '#/components/theme-detail/index.js'
-import { catalog } from '#/components/theme-editor/options.js'
 import { LandingLayout } from '#/layout/landing-layout.js'
 
 interface TProps {

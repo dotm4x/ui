@@ -1,5 +1,14 @@
 'use client'
 
+import { presets, shuffled } from '@frontier/themes/options'
+import {
+  decodeTheme,
+  emptyTheme,
+  encodeTheme,
+  isColorToken,
+  type TMode,
+  type TTheme,
+} from '@frontier/themes/theme'
 import {
   Button,
   Dice,
@@ -32,16 +41,7 @@ import { ContrastBadge } from './contrast-badge.js'
 import { ExportSheet } from './export-sheet.js'
 import { historyReducer, startHistory } from './history.js'
 import { ImportDialog } from './import-dialog.js'
-import { presets, shuffled } from './options.js'
 import { Panel } from './panel.js'
-import {
-  decodeTheme,
-  emptyTheme,
-  encodeTheme,
-  isColorToken,
-  type TMode,
-  type TTheme,
-} from './theme.js'
 import { useGoogleFonts } from './use-google-fonts.js'
 import { useSmoothChange } from './use-smooth-change.js'
 import { ViewPicker } from './view-picker.js'

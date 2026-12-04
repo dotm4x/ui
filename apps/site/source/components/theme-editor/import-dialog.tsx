@@ -1,9 +1,8 @@
 'use client'
 
+import { fromCss, type TTheme } from '@frontier/themes/theme'
 import { Button, Dialog, Download, Textarea } from '@rayscale/frontier'
 import { type ReactElement, useState } from 'react'
-
-import { fromCss, type TTheme } from './theme.js'
 
 /** Takes a stylesheet somebody already has, to keep editing it. */
 export function ImportDialog({ onChange }: { onChange: (theme: TTheme) => void }): ReactElement {

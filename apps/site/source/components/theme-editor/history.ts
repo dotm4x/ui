@@ -1,4 +1,4 @@
-import type { TTheme } from './theme.js'
+import type { TTheme } from '@frontier/themes/theme'
 
 export interface THistory {
   past: readonly TTheme[]

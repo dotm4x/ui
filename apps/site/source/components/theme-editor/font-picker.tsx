@@ -1,9 +1,8 @@
 'use client'
 
+import { googleFamily, googleFontValue } from '@frontier/themes/google-fonts'
 import { Combobox } from '@rayscale/frontier'
 import { type ReactElement, useEffect, useState } from 'react'
-
-import { googleFamily, googleFontValue } from './google-fonts.js'
 
 type TFont = readonly [family: string, category: string, variable: number]
 
@@ -54,7 +53,7 @@ export function FontPicker({
 
   // The list is long: it stays out of the first load of the editor.
   useEffect(() => {
-    import('./google-fonts.json')
+    import('@frontier/themes/google-fonts.json')
       .then((list) => {
         setFonts(list.default as unknown as readonly TFont[])
       })

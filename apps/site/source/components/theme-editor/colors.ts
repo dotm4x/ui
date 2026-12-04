@@ -1,4 +1,4 @@
-import type { TRgb } from './theme.js'
+import type { TRgb } from '@frontier/themes/theme'
 
 /** Any CSS color as numbers, drawn by the browser itself, or nothing where it cannot draw. */
 export function toRgb(color: string): TRgb | undefined {
