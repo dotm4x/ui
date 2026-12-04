@@ -57,9 +57,9 @@ const Title = part('frontier-item__title')
 const Description = part('frontier-item__description')
 const Actions = part('frontier-item__actions')
 
-export interface TItemComponent {
-  /** One row. It becomes interactive when `render` gives it a link or a button. */
-  Root: typeof Root
+type TItemRootComponent = typeof Root
+
+export interface TItemComponent extends TItemRootComponent {
   /** A list of items, separated by lines. */
   Group: typeof Group
   /** An icon, an avatar, or a picture at the start. */
@@ -75,12 +75,11 @@ export interface TItemComponent {
 }
 
 /** A row with media, a title, a description, and actions, for lists of people, files, or settings. */
-export const Item: TItemComponent = {
-  Root,
+export const Item: TItemComponent = Object.assign(Root, {
   Group,
   Media,
   Content,
   Title,
   Description,
   Actions,
-}
+})

@@ -10,7 +10,7 @@ describe('Item', () => {
   it('composes its parts in a row', () => {
     render(
       <Item.Group data-testid="group">
-        <Item.Root variant="outline" size="small">
+        <Item variant="outline" size="small">
           <Item.Media>M</Item.Media>
           <Item.Content>
             <Item.Title>Ada</Item.Title>
@@ -19,7 +19,7 @@ describe('Item', () => {
           <Item.Actions>
             <button type="button">Invite</button>
           </Item.Actions>
-        </Item.Root>
+        </Item>
       </Item.Group>,
     )
 
@@ -44,7 +44,7 @@ describe('Item', () => {
   it('renders a link that keeps the item look and the ref', () => {
     let element: HTMLElement | null = null
     render(
-      <Item.Root
+      <Item
         ref={(node) => {
           element = node
         }}

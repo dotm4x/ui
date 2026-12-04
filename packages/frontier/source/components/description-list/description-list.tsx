@@ -74,9 +74,9 @@ const Details = forwardRef<HTMLElement, TDescriptionListPartProps>(function Desc
   )
 })
 
-export interface TDescriptionListComponent {
-  /** The `<dl>` that holds the items. */
-  Root: typeof Root
+type TDescriptionListRootComponent = typeof Root
+
+export interface TDescriptionListComponent extends TDescriptionListRootComponent {
   /** Groups a term with its details. */
   Item: typeof Item
   /** The name of a piece of data. */
@@ -86,4 +86,8 @@ export interface TDescriptionListComponent {
 }
 
 /** Names and values of one thing, such as an order, a profile, or an invoice. */
-export const DescriptionList: TDescriptionListComponent = { Root, Item, Term, Details }
+export const DescriptionList: TDescriptionListComponent = Object.assign(Root, {
+  Item,
+  Term,
+  Details,
+})

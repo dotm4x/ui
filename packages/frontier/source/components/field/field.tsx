@@ -23,11 +23,21 @@ export type {
  * Built on Base UI Field; use `Field.Control` for the control or pass any
  * Base UI or One input to it with `render`.
  */
-export const Field = {
-  Root: FieldRoot,
+type TFieldRootComponent = typeof FieldRoot
+
+/** The Field and its parts. */
+export interface TFieldComponent extends TFieldRootComponent {
+  Label: typeof FieldLabel
+  Box: typeof FieldBox
+  Control: typeof FieldControl
+  Description: typeof FieldDescription
+  Error: typeof FieldError
+}
+
+export const Field: TFieldComponent = Object.assign(FieldRoot, {
   Label: FieldLabel,
   Box: FieldBox,
   Control: FieldControl,
   Description: FieldDescription,
   Error: FieldError,
-}
+})

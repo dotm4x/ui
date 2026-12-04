@@ -16,13 +16,13 @@ function Position() {
 
 const setup = (props: TInfiniteCanvasProps = {}) => {
   render(
-    <InfiniteCanvas.Root {...props}>
+    <InfiniteCanvas {...props}>
       <InfiniteCanvas.Content>
         <input aria-label="Name" />
       </InfiniteCanvas.Content>
       <InfiniteCanvas.Controls />
       <Position />
-    </InfiniteCanvas.Root>,
+    </InfiniteCanvas>,
   )
 
   return {

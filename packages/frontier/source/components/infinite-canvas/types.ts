@@ -7,7 +7,7 @@ export interface TCanvasView {
   zoom: number
 }
 
-/** Props of `InfiniteCanvas.Root`. */
+/** Props of `InfiniteCanvas`. */
 export type TInfiniteCanvasProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue'> & {
   /** The view, when the application holds it. */
   view?: TCanvasView | undefined

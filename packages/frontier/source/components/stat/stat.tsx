@@ -95,9 +95,9 @@ const Change = forwardRef<HTMLDivElement, TStatChangeProps>(function StatChange(
   )
 })
 
-export interface TStatComponent {
-  /** The card of one metric. */
-  Root: typeof Root
+type TStatRootComponent = typeof Root
+
+export interface TStatComponent extends TStatRootComponent {
   /** Several metrics in as many columns as fit. */
   Group: typeof Group
   /** What is measured. */
@@ -111,4 +111,10 @@ export interface TStatComponent {
 }
 
 /** A metric with its label, figure, and change, for dashboards. */
-export const Stat: TStatComponent = { Root, Group, Label, Value, Change, Description }
+export const Stat: TStatComponent = Object.assign(Root, {
+  Group,
+  Label,
+  Value,
+  Change,
+  Description,
+})

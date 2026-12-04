@@ -7,7 +7,7 @@ import { InfiniteCanvas, useInfiniteCanvas } from './index.js'
 
 const meta = {
   title: 'Components/InfiniteCanvas',
-  component: InfiniteCanvas.Root,
+  component: InfiniteCanvas,
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
@@ -17,7 +17,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof InfiniteCanvas.Root>
+} satisfies Meta<typeof InfiniteCanvas>
 
 export default meta
 
@@ -34,7 +34,7 @@ export const Default: TStory = {
     },
   },
   render: () => (
-    <InfiniteCanvas.Root style={size}>
+    <InfiniteCanvas style={size}>
       <InfiniteCanvas.Background />
       <InfiniteCanvas.Content>
         <Card style={{ padding: '2rem' }}>
@@ -42,7 +42,7 @@ export const Default: TStory = {
         </Card>
       </InfiniteCanvas.Content>
       <InfiniteCanvas.Controls />
-    </InfiniteCanvas.Root>
+    </InfiniteCanvas>
   ),
 }
 
@@ -63,7 +63,7 @@ export const OwnControls: TStory = {
     },
   },
   render: () => (
-    <InfiniteCanvas.Root fitOnMount style={size}>
+    <InfiniteCanvas fitOnMount style={size}>
       <InfiniteCanvas.Background variant="grid" />
       <InfiniteCanvas.Content>
         <Card style={{ padding: '2rem', width: '60rem' }}>A wide board</Card>
@@ -71,6 +71,6 @@ export const OwnControls: TStory = {
       <InfiniteCanvas.Controls position="top-left">
         <Center />
       </InfiniteCanvas.Controls>
-    </InfiniteCanvas.Root>
+    </InfiniteCanvas>
   ),
 }

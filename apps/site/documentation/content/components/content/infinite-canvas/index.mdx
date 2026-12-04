@@ -10,13 +10,13 @@ import { InfiniteCanvas } from '@rayscale/frontier'
 
 export function Example() {
   return (
-    <InfiniteCanvas.Root style={{ height: '30rem' }}>
+    <InfiniteCanvas style={{ height: '30rem' }}>
       <InfiniteCanvas.Background />
       <InfiniteCanvas.Content>
         <Board />
       </InfiniteCanvas.Content>
       <InfiniteCanvas.Controls />
-    </InfiniteCanvas.Root>
+    </InfiniteCanvas>
   )
 }
 ```
@@ -46,7 +46,7 @@ Whatever you put inside is placed on the surface and moves with it, so people ca
 
 ## API reference
 
-### InfiniteCanvas.Root
+### InfiniteCanvas
 
 Renders a `<div>` with the role `application` and takes its attributes. Its name is "Canvas"; change it with `aria-label`.
 

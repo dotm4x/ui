@@ -8,7 +8,7 @@ import { Item } from './index.js'
 
 const meta = {
   title: 'Components/Item',
-  component: Item.Root,
+  component: Item,
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
@@ -31,7 +31,7 @@ const meta = {
     variant: { control: 'inline-radio', options: ['plain', 'outline', 'muted'] },
     size: { control: 'inline-radio', options: ['small', 'medium'] },
   },
-} satisfies Meta<typeof Item.Root>
+} satisfies Meta<typeof Item>
 
 export default meta
 
@@ -40,7 +40,7 @@ type TStory = StoryObj<typeof meta>
 export const Default: TStory = {
   parameters: { docs: { description: { story: 'A person with one action.' } } },
   render: (args) => (
-    <Item.Root {...args}>
+    <Item {...args}>
       <Item.Media>
         <Avatar>
           <Avatar.Fallback>AL</Avatar.Fallback>
@@ -55,7 +55,7 @@ export const Default: TStory = {
           Invite
         </Button>
       </Item.Actions>
-    </Item.Root>
+    </Item>
   ),
 }
 
@@ -69,7 +69,7 @@ export const Links: TStory = {
         { icon: <Settings />, title: 'Preferences', detail: 'Theme, language, and region' },
         { icon: <FileText />, title: 'Invoices', detail: 'Download past payments' },
       ].map((entry) => (
-        <Item.Root key={entry.title} render={<a href="#top" />}>
+        <Item key={entry.title} render={<a href="#top" />}>
           <Item.Media>{entry.icon}</Item.Media>
           <Item.Content>
             <Item.Title>{entry.title}</Item.Title>
@@ -78,7 +78,7 @@ export const Links: TStory = {
           <Item.Actions>
             <ChevronRight />
           </Item.Actions>
-        </Item.Root>
+        </Item>
       ))}
     </Item.Group>
   ),

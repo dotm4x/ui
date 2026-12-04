@@ -7,21 +7,21 @@ const meta = {
     layout: 'centered',
   },
   title: 'Components/Field',
-  component: Field.Root,
+  component: Field,
   tags: ['autodocs'],
   args: {
     className: 'frontier-story-field',
   },
   render: (args) => (
-    <Field.Root {...args}>
+    <Field {...args}>
       <Field.Label>Email address</Field.Label>
       <Field.Box>
         <Field.Control placeholder="you@example.com" />
       </Field.Box>
       <Field.Description>We will only use this to contact you.</Field.Description>
-    </Field.Root>
+    </Field>
   ),
-} satisfies Meta<typeof Field.Root>
+} satisfies Meta<typeof Field>
 
 export default meta
 
@@ -49,13 +49,13 @@ export const Invalid: TStory = {
     invalid: true,
   },
   render: (args) => (
-    <Field.Root {...args}>
+    <Field {...args}>
       <Field.Label>Email address</Field.Label>
       <Field.Box>
         <Field.Control defaultValue="not-an-email" />
       </Field.Box>
       <Field.Error match>Enter a valid email address.</Field.Error>
-    </Field.Root>
+    </Field>
   ),
 }
 
@@ -81,12 +81,12 @@ export const CustomControl: TStory = {
     },
   },
   render: (args) => (
-    <Field.Root {...args}>
+    <Field {...args}>
       <Field.Label>Notes</Field.Label>
       <Field.Box>
         <Field.Control render={<textarea rows={3} />} />
       </Field.Box>
       <Field.Description>Shown to the reviewer.</Field.Description>
-    </Field.Root>
+    </Field>
   ),
 }

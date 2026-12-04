@@ -11,12 +11,12 @@ import { Item } from '@rayscale/frontier'
 export function Example() {
   return (
     <Item.Group>
-      <Item.Root render={<a href="/settings" />}>
+      <Item render={<a href="/settings" />}>
         <Item.Content>
           <Item.Title>Settings</Item.Title>
           <Item.Description>Theme and language</Item.Description>
         </Item.Content>
-      </Item.Root>
+      </Item>
     </Item.Group>
   )
 }
@@ -35,18 +35,18 @@ Combine the media, content, and actions parts to build a row, and leave out the 
 | Part               | Description                                         |
 | ------------------ | --------------------------------------------------- |
 | `Item.Group`       | A list of items; plain ones are separated by lines. |
-| `Item.Root`        | One row.                                            |
+| `Item`             | One row.                                            |
 | `Item.Media`       | An icon, an avatar, or an image.                    |
 | `Item.Content`     | The title and description.                          |
 | `Item.Title`       | Name, on one line.                                  |
 | `Item.Description` | Detail under the title.                             |
 | `Item.Actions`     | Controls at the end.                                |
 
-| Prop of `Item.Root` | Type                              | Default    | Description                         |
-| ------------------- | --------------------------------- | ---------- | ----------------------------------- |
-| `variant`           | `'plain' \| 'outline' \| 'muted'` | `'plain'`  | Look.                               |
-| `size`              | `'small' \| 'medium'`             | `'medium'` | Spacing.                            |
-| `render`            | `ReactElement`                    | —          | A link or button to render instead. |
+| Prop of `Item` | Type                              | Default    | Description                         |
+| -------------- | --------------------------------- | ---------- | ----------------------------------- |
+| `variant`      | `'plain' \| 'outline' \| 'muted'` | `'plain'`  | Look.                               |
+| `size`         | `'small' \| 'medium'`             | `'medium'` | Spacing.                            |
+| `render`       | `ReactElement`                    | —          | A link or button to render instead. |
 
 ## Accessibility
 

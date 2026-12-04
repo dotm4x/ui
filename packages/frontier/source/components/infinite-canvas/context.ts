@@ -12,7 +12,7 @@ export function useCanvasContext(): TInfiniteCanvasContext {
   const context = useContext(infiniteCanvasContext)
 
   if (!context) {
-    throw new Error('InfiniteCanvas parts must be inside InfiniteCanvas.Root')
+    throw new Error('InfiniteCanvas parts must be inside InfiniteCanvas')
   }
 
   return context
