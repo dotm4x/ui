@@ -17,7 +17,6 @@ const meta = {
   args: { label: 'Storage used', showValue: true, value: 62 },
   argTypes: {
     size: { control: 'inline-radio', options: ['small', 'medium', 'large'] },
-    color: { control: 'inline-radio', options: ['primary', 'success', 'danger'] },
   },
   decorators: [
     (Story) => (
@@ -51,8 +50,8 @@ export const Levels: TStory = {
   },
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--frontier-spacing-4)' }}>
-      <Meter showValue color="success" label="Battery" value={86} />
-      <Meter showValue color="danger" label="Disk" value={94} />
+      <Meter showValue variant="success" label="Battery" value={86} />
+      <Meter showValue variant="danger" label="Disk" value={94} />
     </div>
   ),
 }

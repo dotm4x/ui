@@ -41,20 +41,17 @@ Choose the color by what the amount means, and say it in the label too.
 
 It accepts the attributes of a `div`. `ref` is forwarded to the element with the `meter` role.
 
-| Prop         | Type                                        | Default     | Description                               |
-| ------------ | ------------------------------------------- | ----------- | ----------------------------------------- |
-| `value`      | `number`                                    | —           | The amount, kept between `min` and `max`. |
-| `min`        | `number`                                    | `0`         | Value of an empty bar.                    |
-| `max`        | `number`                                    | `100`       | Value of a full bar.                      |
-| `label`      | `ReactNode`                                 | —           | Visible label.                            |
-| `showValue`  | `boolean`                                   | `false`     | Shows the number beside the label.        |
-| `format`     | `Intl.NumberFormatOptions`                  | Percent     | How the number is written.                |
-| `locale`     | `Intl.LocalesArgument`                      | —           | Language the number is written in.        |
-| `size`       | `'small' \| 'medium' \| 'large'`            | `'medium'`  | Bar thickness preset.                     |
-| `thickness`  | `number \| string`                          | —           | Bar thickness in pixels or CSS.           |
-| `color`      | `'primary' \| 'success' \| 'danger'` or CSS | `'primary'` | Indicator color.                          |
-| `trackColor` | `'subtle' \| 'default' \| 'strong'` or CSS  | `'default'` | Track color.                              |
-| `radius`     | radius token, `number`, or `string`         | Pill        | Corner radius of the bar.                 |
+| Prop        | Type                                 | Default     | Description                                  |
+| ----------- | ------------------------------------ | ----------- | -------------------------------------------- |
+| `value`     | `number`                             | —           | The amount, kept between `min` and `max`.    |
+| `min`       | `number`                             | `0`         | Value of an empty bar.                       |
+| `max`       | `number`                             | `100`       | Value of a full bar.                         |
+| `label`     | `ReactNode`                          | —           | Visible label.                               |
+| `showValue` | `boolean`                            | `false`     | Shows the number beside the label.           |
+| `format`    | `Intl.NumberFormatOptions`           | Percent     | How the number is written.                   |
+| `locale`    | `Intl.LocalesArgument`               | —           | Language the number is written in.           |
+| `size`      | `'small' \| 'medium' \| 'large'`     | `'medium'`  | Bar thickness preset.                        |
+| `variant`   | `'primary' \| 'success' \| 'danger'` | `'primary'` | What the amount means, which sets its color. |
 
 ## Accessibility
 
