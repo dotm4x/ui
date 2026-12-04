@@ -1,5 +1,30 @@
 # @rayscale/frontier
 
+## 0.1.0-alpha.6
+
+### Minor Changes
+
+- d7510c8: Add `BottomNavigation`: a floating, translucent bar of destinations with a gliding highlight, an
+  accessory action, and a way to shrink or leave while the page scrolls down.
+- d4636eb: `ChoiceGrid.Item` can be a link: give it `href` and `aria-label`.
+- 9d6e451: Add `ChoiceGrid`: cards to choose one of, with a highlight that glides between them.
+- 09e3af8: Add the `Dice` icon, for picking something at random.
+- 3057cae: Add `InfiniteCanvas` and `useInfiniteCanvas`: a surface to pan and zoom what is on it, with a
+  background that follows the view and zoom controls.
+- ab73916: The ring of `ColorPicker.Swatches` now travels to the color chosen. Add `getColorLabel` to name each
+  color for assistive technologies.
+
+### Patch Changes
+
+- 97e22c0: The `Accordion` chevron no longer plays its animation on hover.
+- e5007a2: `Button` grows one pixel per side on hover, and shrinks as much on press, instead of scaling by a
+  percentage that made wide buttons spill over their neighbors.
+- e5007a2: `Button` now plays its icon only when pressed, no longer on hover or focus.
+- d4636eb: The moving surfaces of `ChoiceGrid` and `ColorPicker.Swatches` no longer follow items of another one
+  nested inside them.
+- 66e3e2c: `Combobox.Empty` no longer leaves a blank strip at the bottom of the popup when there are matches.
+- 66e3e2c: The `Combobox` popup is now as wide as its field, not only as its text input.
+
 ## 0.1.0-alpha.5
 
 ### Patch Changes
