@@ -28,7 +28,8 @@
 
   /* Movement. An icon moves while it is told to with `data-animate`, or while the control that
      holds it is hovered, focused, pressed, or highlighted. Any button, link, tab, menu item, or
-     option is such a control, and `data-icon-trigger` marks any other. At rest it is the icon as
+     option is such a control, and `data-icon-trigger` marks any other. A control with
+     `data-icon-press` moves its icons only while pressed. At rest it is the icon as
      drawn. */
   .frontier-icon[data-motion] > * {
     transform-box: view-box;
@@ -58,7 +59,7 @@
           [role='menuitemradio'],
           [role='option'],
           [data-icon-trigger]
-        ):is(:hover, :focus-visible, :active, [data-highlighted]):not(
+        ):is(:active, :is(:hover, :focus-visible, [data-highlighted]):not([data-icon-press])):not(
           :disabled,
           [aria-disabled='true'],
           [data-disabled]
@@ -84,7 +85,7 @@
           [role='menuitemradio'],
           [role='option'],
           [data-icon-trigger]
-        ):is(:hover, :focus-visible, :active, [data-highlighted]):not(
+        ):is(:active, :is(:hover, :focus-visible, [data-highlighted]):not([data-icon-press])):not(
           :disabled,
           [aria-disabled='true'],
           [data-disabled]
@@ -109,7 +110,7 @@
           [role='menuitemradio'],
           [role='option'],
           [data-icon-trigger]
-        ):is(:hover, :focus-visible, :active, [data-highlighted]):not(
+        ):is(:active, :is(:hover, :focus-visible, [data-highlighted]):not([data-icon-press])):not(
           :disabled,
           [aria-disabled='true'],
           [data-disabled]
@@ -134,7 +135,7 @@
           [role='menuitemradio'],
           [role='option'],
           [data-icon-trigger]
-        ):is(:hover, :focus-visible, :active, [data-highlighted]):not(
+        ):is(:active, :is(:hover, :focus-visible, [data-highlighted]):not([data-icon-press])):not(
           :disabled,
           [aria-disabled='true'],
           [data-disabled]
@@ -159,7 +160,7 @@
           [role='menuitemradio'],
           [role='option'],
           [data-icon-trigger]
-        ):is(:hover, :focus-visible, :active, [data-highlighted]):not(
+        ):is(:active, :is(:hover, :focus-visible, [data-highlighted]):not([data-icon-press])):not(
           :disabled,
           [aria-disabled='true'],
           [data-disabled]
@@ -184,7 +185,7 @@
           [role='menuitemradio'],
           [role='option'],
           [data-icon-trigger]
-        ):is(:hover, :focus-visible, :active, [data-highlighted]):not(
+        ):is(:active, :is(:hover, :focus-visible, [data-highlighted]):not([data-icon-press])):not(
           :disabled,
           [aria-disabled='true'],
           [data-disabled]
@@ -209,7 +210,7 @@
           [role='menuitemradio'],
           [role='option'],
           [data-icon-trigger]
-        ):is(:hover, :focus-visible, :active, [data-highlighted]):not(
+        ):is(:active, :is(:hover, :focus-visible, [data-highlighted]):not([data-icon-press])):not(
           :disabled,
           [aria-disabled='true'],
           [data-disabled]
@@ -234,7 +235,7 @@
           [role='menuitemradio'],
           [role='option'],
           [data-icon-trigger]
-        ):is(:hover, :focus-visible, :active, [data-highlighted]):not(
+        ):is(:active, :is(:hover, :focus-visible, [data-highlighted]):not([data-icon-press])):not(
           :disabled,
           [aria-disabled='true'],
           [data-disabled]
@@ -259,7 +260,7 @@
           [role='menuitemradio'],
           [role='option'],
           [data-icon-trigger]
-        ):is(:hover, :focus-visible, :active, [data-highlighted]):not(
+        ):is(:active, :is(:hover, :focus-visible, [data-highlighted]):not([data-icon-press])):not(
           :disabled,
           [aria-disabled='true'],
           [data-disabled]
@@ -285,7 +286,7 @@
           [role='menuitemradio'],
           [role='option'],
           [data-icon-trigger]
-        ):is(:hover, :focus-visible, :active, [data-highlighted]):not(
+        ):is(:active, :is(:hover, :focus-visible, [data-highlighted]):not([data-icon-press])):not(
           :disabled,
           [aria-disabled='true'],
           [data-disabled]
@@ -311,7 +312,7 @@
           [role='menuitemradio'],
           [role='option'],
           [data-icon-trigger]
-        ):is(:hover, :focus-visible, :active, [data-highlighted]):not(
+        ):is(:active, :is(:hover, :focus-visible, [data-highlighted]):not([data-icon-press])):not(
           :disabled,
           [aria-disabled='true'],
           [data-disabled]
@@ -336,7 +337,7 @@
           [role='menuitemradio'],
           [role='option'],
           [data-icon-trigger]
-        ):is(:hover, :focus-visible, :active, [data-highlighted]):not(
+        ):is(:active, :is(:hover, :focus-visible, [data-highlighted]):not([data-icon-press])):not(
           :disabled,
           [aria-disabled='true'],
           [data-disabled]
@@ -361,7 +362,7 @@
           [role='menuitemradio'],
           [role='option'],
           [data-icon-trigger]
-        ):is(:hover, :focus-visible, :active, [data-highlighted]):not(
+        ):is(:active, :is(:hover, :focus-visible, [data-highlighted]):not([data-icon-press])):not(
           :disabled,
           [aria-disabled='true'],
           [data-disabled]
@@ -460,7 +461,7 @@
         [role='menuitemradio'],
         [role='option'],
         [data-icon-trigger]
-      ):is(:hover, :focus-visible, :active, [data-highlighted]):not(
+      ):is(:active, :is(:hover, :focus-visible, [data-highlighted]):not([data-icon-press])):not(
         :disabled,
         [aria-disabled='true'],
         [data-disabled]

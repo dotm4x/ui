@@ -1,0 +1,24 @@
+{
+  "name": "@frontier/themes",
+  "version": "0.0.0",
+  "private": true,
+  "description": "What a Frontier theme is: its stylesheet, its choices, its catalogue, and its check.",
+  "type": "module",
+  "exports": {
+    "./theme": "./source/theme.ts",
+    "./options": "./source/options.ts",
+    "./google-fonts": "./source/google-fonts.ts",
+    "./google-fonts.json": "./source/google-fonts.json",
+    "./check": "./source/check.ts"
+  },
+  "scripts": {
+    "check:themes": "node --experimental-strip-types source/check.ts",
+    "fonts": "node scripts/google-fonts.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "vitest": "5.1.0"
+  }
+}

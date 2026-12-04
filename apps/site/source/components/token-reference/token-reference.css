@@ -1,0 +1,169 @@
+@layer frontier {
+  .token-list {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: var(--frontier-border-width) solid var(--frontier-color-border);
+    border-radius: var(--frontier-radius-lg);
+    list-style: none;
+  }
+
+  .token {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--frontier-spacing-3);
+    margin: 0;
+    padding: var(--frontier-spacing-2) var(--frontier-spacing-3);
+  }
+
+  .token + .token {
+    border-block-start: var(--frontier-border-width) solid var(--frontier-color-border);
+  }
+
+  .token__preview {
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .token__modes {
+    display: flex;
+    gap: var(--frontier-spacing-1);
+  }
+
+  /* Each mode sits on its own surface, as it would in an app. */
+  .token__modes > span {
+    display: flex;
+    padding: var(--frontier-spacing-1);
+    border-radius: var(--frontier-radius-sm);
+    background: var(--frontier-color-surface);
+  }
+
+  .token__box {
+    display: block;
+    box-sizing: border-box;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    border: var(--frontier-border-width) solid var(--frontier-color-border);
+    border-radius: var(--frontier-radius-sm);
+  }
+
+  .token__bar {
+    display: block;
+    block-size: 0.75rem;
+    background: var(--frontier-color-primary);
+  }
+
+  .token__type {
+    font-size: var(--frontier-font-size-lg);
+    line-height: 1.2;
+  }
+
+  .token__text {
+    display: grid;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .token__value {
+    color: var(--frontier-color-text-muted);
+    font-size: var(--frontier-font-size-xs);
+  }
+
+  .token__control {
+    display: block;
+    inline-size: 3rem;
+    border-radius: var(--frontier-radius-sm);
+    background: var(--frontier-color-primary);
+  }
+
+  .token__line {
+    display: block;
+    inline-size: 3.5rem;
+    border-block-start: 0 solid var(--frontier-color-text);
+  }
+
+  .token__preview:has(.token__focus) {
+    overflow: visible;
+  }
+
+  .token__focus {
+    display: block;
+    inline-size: 2.5rem;
+    block-size: 1.5rem;
+    margin: var(--frontier-spacing-1);
+    border-radius: var(--frontier-radius-sm);
+    background: var(--frontier-color-surface-sunken);
+    outline: var(--frontier-focus-width) solid var(--frontier-color-focus);
+    outline-offset: var(--frontier-focus-offset);
+  }
+
+  /* Two squares: the second one sits on the layer of the variable. */
+  .token__layers {
+    position: relative;
+    display: block;
+    inline-size: 2.75rem;
+    block-size: 2.5rem;
+    isolation: isolate;
+  }
+
+  .token__layers > span {
+    position: absolute;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    border: var(--frontier-border-width) solid var(--frontier-color-text);
+    border-radius: var(--frontier-radius-sm);
+    background: var(--frontier-color-surface);
+  }
+
+  .token__layers > span:last-child {
+    inset-block-start: 0.75rem;
+    inset-inline-start: 1rem;
+    background: var(--frontier-color-primary);
+  }
+
+  .token__blur {
+    position: relative;
+    font-size: var(--frontier-font-size-xl);
+    font-weight: var(--frontier-font-weight-bold);
+  }
+
+  .token__blur > span {
+    position: absolute;
+    inset: 0;
+    inset-inline-start: 50%;
+  }
+
+  .token__track {
+    position: relative;
+    display: block;
+    inline-size: 4rem;
+    block-size: 0.75rem;
+    border-radius: var(--frontier-radius-full);
+    background: var(--frontier-color-surface-sunken);
+  }
+
+  .token__dot {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 0.75rem;
+    border-radius: 50%;
+    background: var(--frontier-color-primary);
+    transition-property: inset-inline-start;
+  }
+
+  .token:hover .token__dot,
+  .token:focus-within .token__dot {
+    inset-inline-start: calc(100% - 0.75rem);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .token__dot {
+      transition: none;
+    }
+  }
+}

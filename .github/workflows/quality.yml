@@ -32,8 +32,15 @@ jobs:
       - name: Check formatting
         run: pnpm format:check
 
+      # The MCP server imports an index made from the repository, which is not committed.
+      - name: Generate the MCP content
+        run: pnpm --filter @frontier/mcp generate
+
       - name: Lint
         run: pnpm lint
 
       - name: Type-check
         run: pnpm typecheck
+
+      - name: Test the themes and the MCP server
+        run: pnpm --filter @frontier/themes --filter @frontier/mcp test

@@ -1,0 +1,61 @@
+'use client'
+
+import { Button, Command, iconMetadata, Search } from '@rayscale/frontier'
+import { useRouter } from 'next/navigation'
+import { type ReactElement, useMemo, useState } from 'react'
+
+import type { TSearchGroup } from '#/documentation/search-entries.js'
+
+import './site-search.css'
+
+/** Finds any page or icon: a button in the header, and `⌘K` or `Ctrl K` from anywhere. */
+export function SiteSearch({ groups }: { groups: readonly TSearchGroup[] }): ReactElement {
+  const router = useRouter()
+  const [open, setOpen] = useState(false)
+
+  const items = useMemo(() => {
+    const icons = {
+      label: 'Icons',
+      items: iconMetadata.map((icon) => ({
+        label: icon.component,
+        href: `/documentation/icons/${icon.name}`,
+        description: icon.description,
+      })),
+    }
+
+    return [...groups, icons].map((group) => ({
+      label: group.label,
+      items: group.items.map((entry) => ({
+        value: entry.href,
+        label: entry.label,
+        description: entry.description,
+        onSelect: () => {
+          setOpen(false)
+          router.push(entry.href)
+        },
+      })),
+    }))
+  }, [groups, router])
+
+  return (
+    <>
+      <Button
+        aria-label="Search the documentation"
+        className="site-search"
+        size="small"
+        variant="outline"
+        onClick={() => {
+          setOpen(true)
+        }}
+      >
+        <Search />
+        <span className="site-search__text">Search</span>
+      </Button>
+      <Command.Dialog items={items} label="Search" open={open} onOpenChange={setOpen}>
+        <Command.Input placeholder="Search components, guides, and icons" />
+        <Command.List />
+        <Command.Empty>Nothing matches. Try a shorter word.</Command.Empty>
+      </Command.Dialog>
+    </>
+  )
+}

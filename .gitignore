@@ -24,3 +24,7 @@ storybook-static/
 out/
 next-env.d.ts
 *.tsbuildinfo
+
+# Local state of Wrangler, and the content index of the MCP server
+.wrangler/
+apps/mcp/source/content.generated.json

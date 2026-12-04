@@ -2,7 +2,7 @@
 
 **A design language for the web.**
 
-Frontier is a design language and the React implementation that follows it. It brings together guidelines, design tokens, components, icons, and a typeface, so an interface can be built from one set of rules.
+Frontier is a theme-first design language and the React implementation that follows it: the language says how an interface behaves, and a theme says how it looks. It brings together guidelines, design tokens, components, icons, and a typeface, so an interface can be built from one set of rules.
 
 The guidelines state design intent. The packages implement it and do not extend it.
 
@@ -21,7 +21,7 @@ The guidelines state design intent. The packages implement it and do not extend 
 
 ## Design language
 
-The design language defines the visual foundations and principles behind everything in the workspace. It is built around five layers:
+The design language defines the principles and foundations behind everything in the workspace, which every theme keeps. It is built around five layers:
 
 - **Principles** — The values behind every decision.
 - **Foundations** — Color, typeface, spacing, shape, elevation, focus, motion, and accessibility.

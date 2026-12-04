@@ -32,7 +32,9 @@ repository-wide rules.
 - State the rule and the reason behind it. Explain consequences that are not obvious.
 - Use conceptual examples. Do not name CSS properties, APIs, classes, components of a specific
   framework, or implementation workarounds.
-- Do not restate values. Link to `foundations/values.md`.
+- A rule must hold in every theme. What a theme decides, such as a family, a curve, or a duration,
+  does not belong in a rule.
+- Do not restate values.
 - Use sentence case for headings.
 - Keep one rule per paragraph; do not duplicate a rule that another document owns.
 - Document exceptions where the owning rule lives, with the reason and the condition.
@@ -58,7 +60,8 @@ Do not redefine shared guidance to match one implementation's incidental behavio
 - Every described movement does a job: it confirms input, explains a change, reveals a temporary
   surface, or shows progress.
 - No rule is duplicated; related documents link to the owner.
-- Values are stated only in `foundations/values.md`.
+- No rule depends on the look of one theme.
+- The values of the Frontier theme are stated only in `foundations/values.md`.
 - No implementation details, class names, or framework APIs.
 - Terminology matches the rest of the guidelines.
 - Each Do and Don't pair sits with the rule that owns it and illustrates a rule that exists.

@@ -1,0 +1,83 @@
+---
+title: Infinite canvas
+description: A surface with no edges, to pan and zoom what is on it.
+---
+
+## Usage
+
+```tsx
+import { InfiniteCanvas } from '@rayscale/frontier'
+
+export function Example() {
+  return (
+    <InfiniteCanvas.Root style={{ height: '30rem' }}>
+      <InfiniteCanvas.Background />
+      <InfiniteCanvas.Content>
+        <Board />
+      </InfiniteCanvas.Content>
+      <InfiniteCanvas.Controls />
+    </InfiniteCanvas.Root>
+  )
+}
+```
+
+An infinite canvas is the base of an editor: a board, a diagram, or a preview that people move around and look at closely. It fills the box it is in, so give it or its parent a height. What is on it stays interactive.
+
+## Examples
+
+### Default
+
+<Demo name="default" />
+
+### Your own controls
+
+`useInfiniteCanvas` reads the view and changes it from any part inside the canvas. Children of `InfiniteCanvas.Controls` join its toolbar.
+
+<Demo name="controls" />
+
+## Moving and zooming
+
+- Drag with `Space` held or with the middle button. On a touch screen, drag the empty canvas, and pinch to zoom.
+- The wheel moves, with `Shift` sideways. `Ctrl` or `⌘` with the wheel zooms around the pointer.
+- With the canvas focused, the arrows move, `+` and `-` zoom, `0` goes to 100%, and `1` fits the width.
+- A box inside that can still scroll keeps the wheel.
+
+## API reference
+
+### InfiniteCanvas.Root
+
+Renders a `<div>` with the role `application` and takes its attributes. Its name is "Canvas"; change it with `aria-label`.
+
+| Prop           | Type                          | Default                   | Description                                 |
+| -------------- | ----------------------------- | ------------------------- | ------------------------------------------- |
+| `view`         | `TCanvasView`                 | —                         | `{ x, y, zoom }`, in controlled mode.       |
+| `defaultView`  | `TCanvasView`                 | `{ x: 0, y: 0, zoom: 1 }` | The first view.                             |
+| `onViewChange` | `(view: TCanvasView) => void` | —                         | Called with every new view.                 |
+| `minZoom`      | `number`                      | `0.1`                     | Smallest scale.                             |
+| `maxZoom`      | `number`                      | `4`                       | Largest scale.                              |
+| `fitOnMount`   | `boolean`                     | `false`                   | Starts with the width of the content shown. |
+
+### InfiniteCanvas.Content
+
+What is moved and scaled. It renders a `<div>` as wide as what it holds.
+
+### InfiniteCanvas.Background
+
+Decoration that follows the view.
+
+| Prop      | Type               | Default  | Description                   |
+| --------- | ------------------ | -------- | ----------------------------- |
+| `variant` | `'dots' \| 'grid'` | `'dots'` | The pattern.                  |
+| `gap`     | `number`           | `20`     | Pixels between marks at 100%. |
+
+### InfiniteCanvas.Controls
+
+A [toolbar](/documentation/components/toolbar) with zoom out, the percentage, which resets to 100%, zoom in, and fit.
+
+| Prop       | Type                                                           | Default          | Description           |
+| ---------- | -------------------------------------------------------------- | ---------------- | --------------------- |
+| `position` | `'top-left' \| 'top-right' \| 'bottom-left' \| 'bottom-right'` | `'bottom-right'` | Corner of the canvas. |
+
+### useInfiniteCanvas
+
+Returns `view`, `zoomTo`, `zoomIn`, `zoomOut`, `panBy`, and `fit`.

@@ -9,9 +9,18 @@ const pageFile = 'index.mdx'
 const ignoredFolders = new Set(['assets', 'demos', 'node_modules'])
 const statuses = new Set(['draft', 'beta', 'stable'])
 
-/** Maps a content file, relative to the content directory, to its URL path. */
+function foldersOf(file: string): string[] {
+  return file.replaceAll('\\', '/').split('/').slice(0, -1)
+}
+
+/**
+ * Maps a content file, relative to the content directory, to its URL path. The group of a
+ * component is left out of its address.
+ */
 export function pagePathFromFile(file: string): string {
-  const segments = file.replaceAll('\\', '/').split('/').slice(0, -1)
+  const folders = foldersOf(file)
+  const segments =
+    folders[0] === 'components' && folders.length === 3 ? [folders[0], folders[2]] : folders
 
   return ['/documentation', ...segments].join('/')
 }
@@ -80,8 +89,12 @@ async function collect(
     } else if (entry.isFile() && entry.name === pageFile) {
       const source = await readFile(join(directory, entry.name), 'utf8')
 
+      const path = pagePathFromFile(relative)
+      const treePath = ['/documentation', ...foldersOf(relative)].join('/')
+
       pages.push({
-        path: pagePathFromFile(relative),
+        path,
+        ...(treePath === path ? {} : { treePath }),
         file: relative,
         frontmatter: parseFrontmatter(source, relative),
       })

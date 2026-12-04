@@ -1,0 +1,11 @@
+@layer frontier {
+  .site-search {
+    gap: var(--frontier-spacing-2);
+  }
+
+  @media (max-width: 48rem) {
+    .site-search__text {
+      display: none;
+    }
+  }
+}

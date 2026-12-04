@@ -1,69 +1,91 @@
-'use client'
-
-import { Button, Card } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import { PackageManagerTabs } from '#/components/documentation/package-manager-tabs.js'
+import { Hero } from './hero.js'
+import { IconWall } from './icon-wall.js'
+import { Mosaic } from './mosaic.js'
+import { Showpieces } from './showpieces.js'
 
 import './home.css'
 
-const features = [
+const reasons = [
   {
-    title: 'Components',
-    href: '/components',
-    description: 'Accessible React components built on native HTML, with their API and usage.',
+    title: 'Accessible from the start',
+    body: 'Components render native elements, work with a keyboard, and name what they do.',
   },
   {
-    title: 'Icons',
-    href: '/icons',
-    description: 'A set of icons that share one grid and one stroke.',
+    title: 'One set of tokens',
+    body: 'Color, corners, spacing, and motion are CSS variables. Change one and all of it follows.',
+  },
+  {
+    title: 'Motion you can turn off',
+    body: 'Everything that moves respects the reduced motion preference of the person.',
+  },
+  {
+    title: 'One stylesheet',
+    body: 'Import it once. Your own styles win over it without fighting specificity.',
   },
 ]
 
-/** The landing page. */
 export function Home(): ReactElement {
   return (
     <main className="home">
-      <section className="home__hero" aria-labelledby="home-title">
-        <h1 id="home-title">A design language for the web.</h1>
-        <p>
-          Frontier brings together guidelines, design tokens, components, and icons, so an interface
-          can be built from one set of rules.
-        </p>
-        <div className="home__actions">
-          <Button asChild>
-            <a href="/documentation">Get started</a>
-          </Button>
-          <Button asChild variant="outline">
-            <a href="/components">Browse components</a>
-          </Button>
+      <Hero />
+
+      <section className="home__section" aria-labelledby="home-try">
+        <div className="home__heading">
+          <h2 id="home-try">The real components</h2>
+          <p>
+            Everything below works. To give it your own look, open the{' '}
+            <a href="/themes/editor">theme editor</a>.
+          </p>
         </div>
+        <Mosaic />
       </section>
-      <section className="home__section" aria-labelledby="home-system">
-        <h2 id="home-system">One system</h2>
-        <ul className="home__features">
-          {features.map((feature) => (
-            <li key={feature.href}>
-              <Card as="article">
-                <Card.Header>
-                  <Card.Title as="h3">
-                    <a href={feature.href}>{feature.title}</a>
-                  </Card.Title>
-                  <Card.Description>{feature.description}</Card.Description>
-                </Card.Header>
-              </Card>
-            </li>
+
+      <section className="home__section" aria-labelledby="home-icons">
+        <div className="home__heading">
+          <h2 id="home-icons">Icons that move</h2>
+          <p>
+            Every icon has an animation of its own. Point at one, play it from code, or turn it into
+            another.
+          </p>
+        </div>
+        <IconWall />
+      </section>
+
+      <section className="home__section" aria-labelledby="home-large">
+        <div className="home__heading">
+          <h2 id="home-large">The hard ones are done</h2>
+          <p>Editors, players, and viewers, with the same tokens as the smallest button.</p>
+        </div>
+        <Showpieces />
+      </section>
+
+      <section className="home__section" aria-labelledby="home-why">
+        <div className="home__heading">
+          <h2 id="home-why">What it is made of</h2>
+        </div>
+        <dl className="home__reasons">
+          {reasons.map(({ title, body }) => (
+            <div key={title}>
+              <dt>{title}</dt>
+              <dd>{body}</dd>
+            </div>
           ))}
-        </ul>
+        </dl>
       </section>
-      <section className="home__section" aria-labelledby="home-install">
-        <h2 id="home-install">Install</h2>
-        <PackageManagerTabs
-          pnpm="pnpm add @rayscale/frontier"
-          npm="npm install @rayscale/frontier"
-          yarn="yarn add @rayscale/frontier"
-          bun="bun add @rayscale/frontier"
-        />
+
+      <section className="home__section" aria-labelledby="home-agents">
+        <div className="home__heading">
+          <h2 id="home-agents">Ready for your coding assistant</h2>
+          <p>
+            Point it at{' '}
+            <a href="/llms.txt" data-native="">
+              llms.txt
+            </a>
+            : every component and guide, in plain text.
+          </p>
+        </div>
       </section>
     </main>
   )

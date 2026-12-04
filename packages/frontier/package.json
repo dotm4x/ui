@@ -1,6 +1,6 @@
 {
   "name": "@rayscale/frontier",
-  "version": "0.1.0-alpha.5",
+  "version": "0.1.0-alpha.6",
   "description": "A design language for the web.",
   "repository": {
     "type": "git",
@@ -39,7 +39,6 @@
   },
   "scripts": {
     "generate:icons": "node --experimental-strip-types scripts/generate-icons.ts && pnpm exec prettier --write \"source/icons/components/**/*.{ts,tsx}\" \"source/icons/generated.ts\"",
-    "check:themes": "node --experimental-strip-types scripts/check-themes.ts",
     "prebuild": "node -e \"for (const path of ['source/icons/components', 'source/icons/generated.ts', 'source/icons/metadata.generated.ts']) require('node:fs').rmSync(path, { force: true, recursive: true })\" && pnpm generate:icons",
     "build": "node -e \"require('node:fs').rmSync('dist', { force: true, recursive: true })\" && tsc -p tsconfig.build.json && node scripts/copy-styles.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json",

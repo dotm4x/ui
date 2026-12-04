@@ -34,7 +34,12 @@ export function ClientLinks(): null {
         return
       }
 
-      if ((anchor.target !== '' && anchor.target !== '_self') || anchor.hasAttribute('download')) {
+      // A file, such as `llms.txt`, is not a page of the app: the browser opens it.
+      if (
+        (anchor.target !== '' && anchor.target !== '_self') ||
+        anchor.hasAttribute('download') ||
+        anchor.hasAttribute('data-native')
+      ) {
         return
       }
 

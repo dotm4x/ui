@@ -75,12 +75,12 @@
     margin-block-end: 0;
   }
 
-  .documentation-prose ul,
-  .documentation-prose ol {
+  /* The text of a page, never the lists a component draws inside a demo: it would reshape it. */
+  .documentation-prose :is(ul, ol):not(:where(.documentation-demo__preview *)) {
     padding-inline-start: var(--frontier-spacing-6);
   }
 
-  .documentation-prose li + li {
+  .documentation-prose li + li:not(:where(.documentation-demo__preview *)) {
     margin-block-start: var(--frontier-spacing-1);
   }
 

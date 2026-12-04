@@ -1,0 +1,60 @@
+---
+title: Theming
+description: Give the interface your own look with a theme, without changing how it works.
+order: 15
+icon: palette
+---
+
+Frontier is theme first. The [design language](/documentation/guidelines) says what every interface does, and a theme decides what it looks like. Change the theme and nothing works differently.
+
+<Callout>[Open the theme editor](/themes/editor)</Callout>
+
+## Choose a theme
+
+The [theme catalogue](/themes) has themes ready to take. Each one shows itself on real screens, in light and dark, and gives you its stylesheet.
+
+## Make your own
+
+The [theme editor](/themes/editor) starts from any theme. Pick the accent, typeface, corners, density, shadows, and motion, watch them on whole screens, and export the result. Your work stays in the browser, and you can share it as a link.
+
+## Use it
+
+Import the stylesheet of the theme after the styles of the package, and name the theme on the root or on any region.
+
+```tsx
+import '@rayscale/frontier/styles.css'
+import './acme.css'
+```
+
+```html
+<html data-theme="acme" data-mode="dark"></html>
+```
+
+Both attributes go on the same element. `data-theme="frontier"` brings the default theme back inside a region.
+
+## What a theme decides
+
+A theme states only what it changes and inherits the rest. A color it changes is changed in light and in dark.
+
+| A theme decides              | Every theme keeps             |
+| ---------------------------- | ----------------------------- |
+| Colors, in both modes        | The job of every color role   |
+| Typeface, sizes, and weights | Readable text                 |
+| Corners and borders          | Concentric shapes             |
+| Density                      | Targets large enough to hit   |
+| Shadows and motion           | Behavior, and reduced motion  |
+| The look of focus            | Focus that can always be seen |
+
+See [Themes](/documentation/guidelines/foundations/themes) in the guidelines, and [the Frontier theme](/documentation/guidelines/foundations/frontier), the default one.
+
+## Your own styles
+
+The styles of the package are in the `frontier` cascade layer, so a rule of yours in no layer wins over them without more specificity.
+
+## Reference for developers
+
+The editor writes these for you. They are listed here for the cases where you write a stylesheet by hand.
+
+The picture of each one is drawn with the variable itself. The button copies it.
+
+<TokenReference />

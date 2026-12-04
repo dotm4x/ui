@@ -31,7 +31,7 @@ function createTrieNode(segment: string, path: string): TTrieNode {
 function insert(root: TTrieNode, page: TDocumentationPage): void {
   let node = root
 
-  for (const segment of segmentsOf(page.path)) {
+  for (const segment of segmentsOf(page.treePath ?? page.path)) {
     const path = `${node.path}/${segment}`
     const existing = node.children.get(segment)
     const next = existing ?? createTrieNode(segment, path)
@@ -77,7 +77,7 @@ function toNode(trie: TTrieNode, orders: Map<string, number>): TDocumentationNav
   }
 
   if (trie.children.size === 0) {
-    return { ...base, href: trie.path }
+    return { ...base, href: page?.path ?? trie.path }
   }
 
   const children = [...trie.children.values()].map((child) => toNode(child, orders))
@@ -181,13 +181,17 @@ export function getBreadcrumbs(
   path: string,
 ): TDocumentationBreadcrumb[] {
   const trail: TDocumentationBreadcrumb[] = [{ label: 'Documentation', href: rootPath }]
+  const placed = pages.find((page) => page.path === path)?.treePath ?? path
   let current = rootPath
 
-  for (const segment of segmentsOf(path)) {
+  for (const segment of segmentsOf(placed)) {
     current = `${current}/${segment}`
-    const match = pages.find((page) => page.path === current)
+    const match = pages.find((page) => (page.treePath ?? page.path) === current)
 
-    trail.push({ label: match?.frontmatter.title ?? sentenceCase(segment), href: current })
+    trail.push({
+      label: match?.frontmatter.title ?? sentenceCase(segment),
+      href: match?.path ?? current,
+    })
   }
 
   return trail

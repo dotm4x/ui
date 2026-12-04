@@ -1,6 +1,9 @@
 import type { MDXComponents } from 'mdx/types'
 
+import { Changelog } from '#/components/changelog/index.js'
+import { ComponentGallery } from '#/components/component-gallery/index.js'
 import { DoDont } from '#/components/guideline-examples/index.js'
+import { TokenReference } from '#/components/token-reference/index.js'
 import type { TDocumentationPage } from '#/documentation/types.js'
 
 import { Demo } from './demo.js'
@@ -25,7 +28,7 @@ export function createMdxComponents(
   page: TDocumentationPage,
   pages: readonly TDocumentationPage[],
 ): MDXComponents {
-  return {
+  const elements: MDXComponents = {
     table: DocumentationTable,
     thead: DocumentationTableHeader,
     tbody: DocumentationTableBody,
@@ -38,6 +41,13 @@ export function createMdxComponents(
     h4: createHeading('h4'),
     pre: DocumentationPre,
     Callout: DocumentationCallout,
+  }
+
+  return {
+    ...elements,
+    Changelog: () => <Changelog components={elements} />,
+    ComponentGallery: () => <ComponentGallery pages={pages} />,
+    TokenReference,
     Demo: ({ name }: { name: string }) => <Demo page={page} name={name} />,
     PackageManagerTabs,
     PageList: () => <PageList current={page} pages={pages} />,

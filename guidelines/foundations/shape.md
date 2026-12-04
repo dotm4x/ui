@@ -1,8 +1,6 @@
 # Shape
 
-Shape is one of the main ways Frontier expresses its friendly character. Corners, borders, and curves signal approachability. A consistent shape language also tells the user which elements belong together.
-
-See [Values](./values.md#radius) for the radius scale and [Values](./values.md#borders) for border widths.
+Corners, borders, and curves tell the user which elements belong together. How round they are is decided by the [theme](./themes.md).
 
 ## Corners
 
@@ -24,7 +22,7 @@ Two border widths are available. Use the subtle hairline for separators and nest
 
 ## Full rounding
 
-Fully rounded shapes, such as capsules and circles, are reserved for small, self-contained elements: status markers, badges, avatars, and switches. Large containers and text fields should not be fully rounded, because the curve would reduce the space available for content.
+Where a theme uses fully rounded shapes, such as capsules and circles, they are reserved for small, self-contained elements: status markers, badges, avatars, and switches. Large containers and text fields should not be fully rounded, because the curve would reduce the space available for content.
 
 | Do                                           | Don't                                          |
 | -------------------------------------------- | ---------------------------------------------- |
@@ -40,4 +38,4 @@ A single radius family is used. Each size takes its step on that scale. Dense co
 
 ## Principle
 
-Shape should feel warm and approachable without sacrificing structure. The user should always be able to tell where one element ends and another begins.
+Shape may express any character without sacrificing structure. The user should always be able to tell where one element ends and another begins.

@@ -28,19 +28,43 @@ export function SiteFooter(): ReactElement {
               <a href="/documentation/installation">Installation</a>
             </li>
             <li>
-              <a href="/components">Components</a>
+              <a href="/documentation/theming">Theming</a>
+            </li>
+            <li>
+              <a href="/documentation/changelog">Changelog</a>
             </li>
           </ul>
         </Footer.Section>
         <Footer.Section>
-          <Footer.Heading>System</Footer.Heading>
+          <Footer.Heading>Library</Footer.Heading>
           <ul className="site-footer__links">
             <li>
-              <a href="/icons">Icons</a>
+              <a href="/documentation/components">Components</a>
             </li>
-            <li></li>
+            <li>
+              <a href="/documentation/icons">Icons</a>
+            </li>
             <li>
               <a href="/documentation/guidelines">Guidelines</a>
+            </li>
+            <li>
+              <a href="/themes">Themes</a>
+            </li>
+          </ul>
+        </Footer.Section>
+        <Footer.Section>
+          <Footer.Heading>Elsewhere</Footer.Heading>
+          <ul className="site-footer__links">
+            <li>
+              <a href="https://github.com/rayscale/frontier">GitHub</a>
+            </li>
+            <li>
+              <a href="https://www.npmjs.com/package/@rayscale/frontier">npm</a>
+            </li>
+            <li>
+              <a href="/llms.txt" data-native="">
+                llms.txt
+              </a>
             </li>
           </ul>
         </Footer.Section>

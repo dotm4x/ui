@@ -1,0 +1,443 @@
+/* The example screens: a theme is judged on something that looks like a product. */
+@layer frontier {
+  .screen-frame {
+    container-type: inline-size;
+  }
+
+  .screen {
+    color: var(--frontier-color-text);
+    font-size: var(--frontier-font-size-sm);
+  }
+
+  .screen h1,
+  .screen h2,
+  .screen h3,
+  .screen p {
+    margin: 0;
+  }
+
+  .screen ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .screen-muted {
+    color: var(--frontier-color-text-muted);
+  }
+
+  .screen-figure {
+    font-size: var(--frontier-font-size-2xl);
+    font-weight: var(--frontier-font-weight-bold);
+    line-height: 1.1;
+  }
+
+  .screen-panel {
+    display: grid;
+    align-content: start;
+    gap: var(--frontier-spacing-3);
+    min-inline-size: 0;
+    padding: var(--frontier-spacing-5);
+    background: var(--frontier-color-surface);
+  }
+
+  .screen-stack {
+    display: grid;
+    align-content: start;
+    gap: var(--frontier-spacing-3);
+    min-inline-size: 0;
+  }
+
+  .screen-row,
+  .screen-bar,
+  .screen-stepper {
+    display: flex;
+    align-items: center;
+    gap: var(--frontier-spacing-2);
+  }
+
+  .screen-bar {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .screen-stepper {
+    justify-content: center;
+    gap: var(--frontier-spacing-5);
+  }
+
+  .screen-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: var(--frontier-spacing-4);
+    align-items: stretch;
+  }
+
+  /* An application: a side list and a main column, in one frame. */
+  .screen-app {
+    display: flex;
+    overflow: hidden;
+    border: var(--frontier-border-width-subtle) solid var(--frontier-color-border-subtle);
+    border-radius: var(--frontier-radius-xl);
+    background: var(--frontier-color-surface);
+  }
+
+  .screen-side {
+    display: grid;
+    flex: 0 0 11rem;
+    align-content: start;
+    gap: var(--frontier-spacing-1);
+    padding: var(--frontier-spacing-4);
+  }
+
+  .screen-app > .screen-side {
+    border-inline-end: var(--frontier-border-width-subtle) solid var(--frontier-color-border-subtle);
+  }
+
+  .screen-side strong {
+    padding: var(--frontier-spacing-2);
+  }
+
+  .screen-side span {
+    padding: var(--frontier-spacing-2);
+    border-radius: var(--frontier-radius-sm);
+    color: var(--frontier-color-text-muted);
+  }
+
+  .screen-side span[data-active='true'] {
+    background: var(--frontier-color-surface-active);
+    color: var(--frontier-color-text);
+    font-weight: var(--frontier-font-weight-medium);
+  }
+
+  .screen-main {
+    display: grid;
+    flex: 1;
+    align-content: start;
+    gap: var(--frontier-spacing-4);
+    min-inline-size: 0;
+    padding: var(--frontier-spacing-5);
+  }
+
+  .screen-figures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: var(--frontier-spacing-3);
+  }
+
+  .screen-split {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--frontier-spacing-5);
+  }
+
+  .screen-empty {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .screen-scroll {
+    overflow: auto;
+  }
+
+  .screen-table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    text-align: start;
+  }
+
+  .screen-table th,
+  .screen-table td {
+    padding: var(--frontier-spacing-3) var(--frontier-spacing-2);
+    border-block-end: var(--frontier-border-width-subtle) solid var(--frontier-color-border-subtle);
+    text-align: start;
+    white-space: nowrap;
+  }
+
+  .screen-pricing {
+    display: grid;
+    gap: var(--frontier-spacing-8);
+    padding: var(--frontier-spacing-6);
+    border-radius: var(--frontier-radius-xl);
+    background: var(--frontier-color-surface);
+  }
+
+  .screen-pricing h2 {
+    font-size: var(--frontier-font-size-3xl);
+  }
+
+  .screen-plans {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  }
+
+  .screen-plans section {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: var(--frontier-spacing-4);
+    padding: var(--frontier-spacing-4);
+    border-inline-start: var(--frontier-border-width-subtle) solid
+      var(--frontier-color-border-subtle);
+  }
+
+  .screen-plans section[data-featured='true'] {
+    border-radius: var(--frontier-radius-lg);
+    background: var(--frontier-color-surface-highlight);
+  }
+
+  .screen-plans ul {
+    display: grid;
+    align-content: start;
+    gap: var(--frontier-spacing-2);
+  }
+
+  .screen-plans li {
+    display: flex;
+    gap: var(--frontier-spacing-2);
+  }
+
+  .screen-plans li svg {
+    flex: none;
+    inline-size: 1rem;
+    block-size: 1rem;
+    color: var(--frontier-color-primary);
+  }
+
+  .screen-store {
+    display: grid;
+    gap: var(--frontier-spacing-4);
+    padding: var(--frontier-spacing-4);
+    border-radius: var(--frontier-radius-xl);
+    background: var(--frontier-color-surface);
+  }
+
+  .screen-notice {
+    padding: var(--frontier-spacing-2);
+    border-radius: var(--frontier-radius-sm);
+    background: var(--frontier-color-primary);
+    color: var(--frontier-color-on-primary);
+    text-align: center;
+  }
+
+  .screen-brand {
+    font-size: var(--frontier-font-size-xl);
+  }
+
+  .screen-hero {
+    display: grid;
+    justify-items: start;
+    align-content: end;
+    gap: var(--frontier-spacing-3);
+    min-block-size: 14rem;
+    padding: var(--frontier-spacing-6);
+    border-radius: var(--frontier-radius-lg);
+    background: linear-gradient(
+      120deg,
+      color-mix(in srgb, var(--frontier-color-primary) 30%, var(--frontier-color-surface)),
+      var(--frontier-color-surface-sunken)
+    );
+  }
+
+  .screen-hero h2 {
+    font-size: var(--frontier-font-size-3xl);
+  }
+
+  ul.screen-products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: var(--frontier-spacing-5);
+  }
+
+  .screen-products li {
+    display: grid;
+    gap: var(--frontier-spacing-1);
+  }
+
+  .screen-photo {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border-radius: var(--frontier-radius-lg);
+    background: var(--frontier-color-surface-sunken);
+  }
+
+  .screen-photo .frontier-badge {
+    position: absolute;
+    inset-block-start: var(--frontier-spacing-3);
+    inset-inline-start: var(--frontier-spacing-3);
+  }
+
+  /* A shoe, drawn from two shapes in the color of the product. */
+  .screen-photo > span:last-child {
+    inline-size: 70%;
+    block-size: 28%;
+    border-block-end: 0.5rem solid var(--frontier-color-border);
+    border-radius: 45% 60% 1rem 1rem / 100% 80% 1rem 1rem;
+    background: currentColor;
+  }
+
+  .screen-signin {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    min-block-size: 34rem;
+    border-radius: var(--frontier-radius-xl);
+    background: var(--frontier-color-surface);
+  }
+
+  .screen-signin aside {
+    display: grid;
+    align-content: space-between;
+    padding: var(--frontier-spacing-8);
+    background: var(--frontier-color-primary);
+    color: var(--frontier-color-on-primary);
+  }
+
+  .screen-signin blockquote {
+    margin: 0;
+    font-size: var(--frontier-font-size-xl);
+  }
+
+  .screen-signin footer {
+    margin-block-start: var(--frontier-spacing-3);
+    font-size: var(--frontier-font-size-sm);
+  }
+
+  .screen-signin > .screen-stack {
+    align-content: center;
+    inline-size: min(20rem, 100%);
+    margin-inline: auto;
+    padding: var(--frontier-spacing-6);
+    box-sizing: border-box;
+  }
+
+  .screen-or {
+    color: var(--frontier-color-text-muted);
+    text-align: center;
+  }
+
+  .screen-danger {
+    border-color: var(--frontier-color-danger-border);
+  }
+
+  .screen-docs {
+    display: flex;
+    gap: var(--frontier-spacing-6);
+    padding: var(--frontier-spacing-8);
+    border-radius: var(--frontier-radius-xl);
+    background: var(--frontier-color-surface);
+  }
+
+  .screen-docs article {
+    display: grid;
+    flex: 1;
+    justify-items: start;
+    gap: var(--frontier-spacing-4);
+    min-inline-size: 0;
+    max-inline-size: 38rem;
+    font-size: var(--frontier-font-size-md);
+    line-height: var(--frontier-line-height-normal);
+  }
+
+  .screen-docs h1 {
+    font-size: var(--frontier-font-size-3xl);
+  }
+
+  .screen-docs h2 {
+    margin-block-start: var(--frontier-spacing-4);
+    font-size: var(--frontier-font-size-xl);
+  }
+
+  .screen-lead {
+    color: var(--frontier-color-text-muted);
+    font-size: var(--frontier-font-size-lg);
+  }
+
+  .screen-docs a {
+    color: var(--frontier-color-primary);
+  }
+
+  .screen-docs pre {
+    box-sizing: border-box;
+    overflow: auto;
+    inline-size: 100%;
+    margin: 0;
+    padding: var(--frontier-spacing-4);
+    border-radius: var(--frontier-radius-md);
+    background: var(--frontier-color-surface-sunken);
+    font-family: var(--frontier-font-family-mono);
+    font-size: var(--frontier-font-size-sm);
+  }
+
+  .screen-docs article ul {
+    padding-inline-start: var(--frontier-spacing-5);
+    list-style: disc;
+  }
+
+  .screen-docs blockquote {
+    margin: 0;
+    padding-inline-start: var(--frontier-spacing-4);
+    border-inline-start: 3px solid var(--frontier-color-primary);
+    color: var(--frontier-color-text-muted);
+  }
+
+  ul.screen-palette {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    gap: var(--frontier-spacing-3);
+  }
+
+  .screen-palette li {
+    display: grid;
+    gap: var(--frontier-spacing-1);
+    padding: var(--frontier-spacing-2);
+    border-radius: var(--frontier-radius-lg);
+    background: var(--frontier-color-surface);
+  }
+
+  .screen-palette li > div {
+    display: grid;
+    place-items: center;
+    block-size: 5rem;
+    border: var(--frontier-border-width-subtle) solid var(--frontier-color-border-subtle);
+    border-radius: var(--frontier-radius-md);
+    font-size: var(--frontier-font-size-2xl);
+  }
+
+  .screen-ramp {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    overflow: hidden;
+    border-radius: var(--frontier-radius-lg);
+  }
+
+  .screen-ramp span {
+    display: grid;
+    align-content: end;
+    min-block-size: 6rem;
+  }
+
+  .screen-ramp small {
+    padding: var(--frontier-spacing-1);
+    background: var(--frontier-color-surface);
+    color: var(--frontier-color-text);
+  }
+
+  /* The canvas may be narrow: the editor's panel takes part of the window. */
+  @container (width < 40rem) {
+    .screen-side {
+      display: none;
+    }
+
+    .screen-split,
+    .screen-signin {
+      grid-template-columns: 1fr;
+    }
+
+    .screen-signin aside {
+      display: none;
+    }
+  }
+}

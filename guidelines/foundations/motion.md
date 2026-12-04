@@ -1,8 +1,8 @@
 # Motion
 
-Motion is part of Frontier's identity and one of its main ways of communicating change. It should feel fluid, responsive, and purposeful. Motion is never decoration for its own sake. It shows the user what changed, where it came from, and where it went.
+Motion is one of the main ways of communicating change. It should feel responsive and purposeful. Motion is never decoration for its own sake. It shows the user what changed, where it came from, and where it went.
 
-See [Values](./values.md#motion) for the durations and easing curves.
+Its durations and curves are decided by the [theme](./themes.md).
 
 ## Purpose
 
@@ -23,7 +23,7 @@ Icons follow the same purposes. See [Icons](./icons.md#animation).
 
 ## Character
 
-Motion for movement that follows the user, such as a highlight travelling between options, should feel springy. The movement settles quickly and does not overshoot in a way that calls attention to itself. Motion for fades, entrances, and exits should feel calm and direct. Bounce is not part of the vocabulary for exits or for content that the user is reading.
+A theme decides the character: how springy or how plain movement feels. In any theme, movement that follows the user settles quickly, and fades, entrances, and exits are direct. Bounce does not belong on exits or on content the user is reading.
 
 | Do                                                    | Don't                                        |
 | ----------------------------------------------------- | -------------------------------------------- |
@@ -48,7 +48,7 @@ Following the pointer during a direct manipulation gesture is not decorative mov
 
 ## Principle
 
-Motion should explain change. It should feel alive without distracting, and it should always be possible to use the interface without it.
+Motion should explain change. It should never distract, and it should always be possible to use the interface without it.
 
 ## Press response
 

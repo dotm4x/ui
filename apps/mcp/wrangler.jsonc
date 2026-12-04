@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "frontier-mcp",
+  "main": "source/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // Change it when the site is deployed.
+  "vars": { "siteUrl": "http://localhost:3000" },
+}

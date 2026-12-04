@@ -1,8 +1,8 @@
 # Colors
 
-Color communicates roles. It tells the user what a surface is for, what a piece of text means, and what status something carries. Decoration is secondary. The palette is restrained: mostly neutral surfaces, with a small set of accents and status colors used sparingly.
+Color communicates roles. It tells the user what a surface is for, what a piece of text means, and what status something carries. Decoration is secondary. How much color an interface has, and which, is decided by its theme.
 
-See [Values](./values.md#colors) for the exact colors of each role.
+See [Themes](./themes.md) for what a theme may change.
 
 ## Roles
 
@@ -10,9 +10,9 @@ Each color has a job. Designs should use the role, not a specific color value.
 
 - **Surface** holds the page, containers, popups, and emphasis areas.
 - **Text** appears in a primary and a secondary strength. Secondary text supports, and never replaces, primary information.
-- **Primary** marks the main action and the active indicator. It is the only accent in the system.
+- **Primary** marks the main action and the active indicator. It is the main accent of a theme.
 - **Status** colors (danger, success, warning, and information) signal the outcome of an action or the condition of an item. They always appear with text or an icon.
-- **Highlight** is a neutral surface that marks the option under the pointer or keyboard.
+- **Highlight** is a quiet surface that marks the option under the pointer or keyboard.
 
 | Do                                                                  | Don't                                                        |
 | ------------------------------------------------------------------- | ------------------------------------------------------------ |

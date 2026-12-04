@@ -1,23 +1,19 @@
 # Expression
 
-Frontier should feel friendly, warm, and a little playful. Its character is approachable and human. It is not sterile, industrial, or corporate. Expression is carried by shape, motion, typeface, and the way feedback responds to the user.
+An interface may have a character of its own: warm or austere, playful or plain. A [theme](../foundations/themes.md) decides it, through color, shape, typeface, depth, and the feel of motion. [The Frontier theme](../foundations/frontier.md) is one such character.
 
-## Warmth through shape
+## One character at a time
 
-Rounded forms and soft curves make interactive elements feel approachable. Sharp corners and hard edges read as cold, so they are avoided for interactive surfaces. Shape is one of the first things a person notices, and it sets the tone for everything else.
+A theme speaks with one voice. Its corners, type, and motion should feel as if they belong together, across every component. A region that looks like it comes from somewhere else reads as a mistake.
 
-## Personality through motion
+## Expression is carried by the theme
 
-Motion is part of Frontier's identity. Movement should feel fluid and responsive, as if objects have weight and follow the user's attention. A well-timed transition can say more about the product than any color.
+Express character through what a theme decides, not through behavior. A component does the same thing in every theme, so what a person has learned stays true.
 
-## Playful, not childish
+## Never at the cost of use
 
-Playful choices stay within a restrained, adult range. Exaggerated bounce, cartoonish treatments, and decoration that competes with content weaken the product. A small amount of surprise in a moment of feedback is welcome. Constant surprise is not.
-
-## Voice through type
-
-The typeface carries part of this character, but readability comes first. A warm voice that reduces legibility works against expression. See [Typeface](../foundations/typeface.md).
+Character that lowers contrast, hides focus, shrinks targets, or competes with content weakens the product, however distinctive it looks.
 
 ## Principle
 
-Expression should make Frontier feel like a considered product made for people. It must never come at the cost of clarity or access.
+Expression should make a product feel considered and made for people. It must never come at the cost of clarity or access.

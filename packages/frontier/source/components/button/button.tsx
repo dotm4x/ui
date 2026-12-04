@@ -2,8 +2,10 @@ import { motion, useReducedMotion } from 'motion/react'
 import {
   Children,
   type ElementType,
+  type FocusEvent,
   isValidElement,
   type MouseEvent,
+  type PointerEvent,
   type ReactElement,
   type ReactNode,
 } from 'react'
@@ -11,6 +13,7 @@ import {
 import { springInteractive } from '../../styles/motion.js'
 
 import { getMotionComponent } from './helpers/motion.js'
+import { useGrowMotion } from './helpers/use-grow-motion.js'
 import type { TButtonProps } from './types.js'
 
 import './button.css'
@@ -35,6 +38,7 @@ export function Button({
   ...props
 }: TButtonProps): ReactElement {
   const reduceMotion = useReducedMotion()
+  const grow = useGrowMotion()
   const motionDisabled = disabled || reduceMotion
 
   const classes = [
@@ -73,11 +77,27 @@ export function Button({
       <Component
         {...motionAndHtmlProps}
         {...childProps}
+        // The icon moves on a press, not as the pointer passes.
+        data-icon-press=""
         aria-disabled={disabled ? true : (childProps['aria-disabled'] as boolean | undefined)}
         className={mergedClassName}
-        whileHover={motionDisabled ? undefined : (whileHover ?? { scale: 1.03 })}
-        whileTap={motionDisabled ? undefined : (whileTap ?? { scale: 0.97 })}
+        whileHover={motionDisabled ? undefined : (whileHover ?? { ...grow.hover })}
+        whileTap={motionDisabled ? undefined : (whileTap ?? { ...grow.tap })}
         transition={transition ?? springInteractive}
+        onPointerEnter={(event: PointerEvent<HTMLElement>) => {
+          ;(
+            ({ ...props, ...childProps }).onPointerEnter as
+              ((event: PointerEvent<HTMLElement>) => void) | undefined
+          )?.(event)
+          grow.measure(event)
+        }}
+        onFocus={(event: FocusEvent<HTMLElement>) => {
+          ;(
+            ({ ...props, ...childProps }).onFocus as
+              ((event: FocusEvent<HTMLElement>) => void) | undefined
+          )?.(event)
+          grow.measure(event)
+        }}
         onClick={(event: MouseEvent) => {
           handleChildClick?.(event)
           handlePropsClick?.(event)
@@ -91,13 +111,22 @@ export function Button({
   return (
     <motion.button
       {...props}
+      data-icon-press=""
       type={type}
       disabled={disabled}
       className={classes}
       {...(motionDisabled
         ? {}
-        : { whileHover: whileHover ?? { scale: 1.03 }, whileTap: whileTap ?? { scale: 0.97 } })}
+        : { whileHover: whileHover ?? { ...grow.hover }, whileTap: whileTap ?? { ...grow.tap } })}
       transition={transition ?? springInteractive}
+      onPointerEnter={(event) => {
+        props.onPointerEnter?.(event)
+        grow.measure(event)
+      }}
+      onFocus={(event) => {
+        props.onFocus?.(event)
+        grow.measure(event)
+      }}
     >
       <span className="frontier-button__content">{children}</span>
     </motion.button>

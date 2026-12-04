@@ -109,7 +109,7 @@ It fills its container, and is never narrower than 16rem. Set its size with `cla
 
 ### ColorPicker.Slider
 
-A slider for one channel. It is built the same way as [Slider](/documentation/components/selection/slider), so the thumb, the dragging, and the keyboard work the same. The track shows the channel from its lowest to its highest value, so people can see what each position gives. It renders a `<div>` and forwards its ref and its attributes.
+A slider for one channel. It is built the same way as [Slider](/documentation/components/slider), so the thumb, the dragging, and the keyboard work the same. The track shows the channel from its lowest to its highest value, so people can see what each position gives. It renders a `<div>` and forwards its ref and its attributes.
 
 | Prop          | Type                                                                             | Default            | Description                       |
 | ------------- | -------------------------------------------------------------------------------- | ------------------ | --------------------------------- |
@@ -130,7 +130,7 @@ It is 12rem wide by default. Set its size with `className` or `style`.
 
 ### ColorPicker.Input
 
-A field with the color as text, or with one channel as a number. It takes the props of an [input](/documentation/components/fields/input), such as `label`, `description`, and `error`.
+A field with the color as text, or with one channel as a number. It takes the props of an [input](/documentation/components/input), such as `label`, `description`, and `error`.
 
 | Prop      | Type                                                                             | Default | Description                                                      |
 | --------- | -------------------------------------------------------------------------------- | ------- | ---------------------------------------------------------------- |
@@ -142,18 +142,19 @@ Text changes the color when people press Enter or leave the field, and only when
 
 A group of ready-made colors, shown as radio buttons. It renders a `<div>` with `role="radiogroup"` and forwards its ref and its attributes.
 
-| Prop     | Type                | Default    | Description                                     |
-| -------- | ------------------- | ---------- | ----------------------------------------------- |
-| `colors` | `readonly string[]` | —          | The colors people can choose, as any CSS color. |
-| `label`  | `string`            | `'Colors'` | Name of the group.                              |
+| Prop            | Type                        | Default    | Description                                     |
+| --------------- | --------------------------- | ---------- | ----------------------------------------------- |
+| `colors`        | `readonly string[]`         | —          | The colors people can choose, as any CSS color. |
+| `label`         | `string`                    | `'Colors'` | Name of the group.                              |
+| `getColorLabel` | `(color: string) => string` | The color  | Name of each color.                             |
 
 ### ColorPicker.EyeDropper
 
-A button that takes a color from anywhere on the screen, through the browser's eyedropper. It is a [button](/documentation/components/actions/button), so it takes the props of a button. It renders nothing in browsers that do not support the eyedropper. Its `aria-label` is "Pick a color from the screen", so change it for other languages. The alpha of the color stays as it was.
+A button that takes a color from anywhere on the screen, through the browser's eyedropper. It is a [button](/documentation/components/button), so it takes the props of a button. It renders nothing in browsers that do not support the eyedropper. Its `aria-label` is "Pick a color from the screen", so change it for other languages. The alpha of the color stays as it was.
 
 ### ColorPicker.Preview
 
-Shows the current color, with the checkerboard behind it. It is a [color swatch](/documentation/components/content/color-swatch), so it takes its props, except `color`.
+Shows the current color, with the checkerboard behind it. It is a [color swatch](/documentation/components/color-swatch), so it takes its props, except `color`.
 
 ## Accessibility
 

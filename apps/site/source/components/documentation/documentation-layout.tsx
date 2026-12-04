@@ -2,6 +2,7 @@ import type { ReactElement, ReactNode } from 'react'
 
 import { SiteHeader } from '#/components/site-header/index.js'
 import { loadDocumentation } from '#/documentation/pages.js'
+import { searchGroups } from '#/documentation/search-entries.js'
 
 import { DocumentationBreadcrumbs } from './documentation-breadcrumbs.js'
 import { DocumentationNav, DocumentationNavSheet } from './documentation-nav.js'
@@ -19,7 +20,7 @@ export async function DocumentationLayout({
 
   return (
     <DocumentationProvider pages={pages}>
-      <SiteHeader />
+      <SiteHeader search={searchGroups(pages)} />
       <div className="documentation-layout">
         <DocumentationNav />
         <div className="documentation-layout__inset">

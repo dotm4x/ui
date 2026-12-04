@@ -108,6 +108,8 @@ export type TColorSwatchesProps = Omit<
     disabled?: boolean | undefined
     /** Name of the group. Defaults to `Colors`. */
     label?: string | undefined
+    /** Name of each color for assistive technologies. Defaults to the color itself. */
+    getColorLabel?: ((color: string) => string) | undefined
   }
 
 /** Props for `ColorPicker.EyeDropper`. It is a button, so it takes the props of a button. */

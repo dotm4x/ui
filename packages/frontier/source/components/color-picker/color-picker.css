@@ -239,6 +239,7 @@
 
   /* Swatches */
   .frontier-color-swatches {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     gap: var(--frontier-spacing-2);
@@ -248,18 +249,23 @@
     display: inline-flex;
     border-radius: var(--frontier-radius-full);
     cursor: pointer;
-    /* The ring is always there, so it can grow out of the swatch and fade when the choice changes. */
-    outline: var(--frontier-focus-width) solid transparent;
-    outline-offset: 0;
-    transition:
-      outline-color var(--frontier-duration-base) var(--frontier-easing-standard),
-      outline-offset var(--frontier-duration-base) var(--frontier-easing-standard),
-      box-shadow var(--frontier-duration-fast) var(--frontier-easing-standard);
+    transition: box-shadow var(--frontier-duration-fast) var(--frontier-easing-standard);
   }
 
-  .frontier-color-swatches__item:has(input:checked) {
-    outline-color: var(--frontier-color-text);
+  /* Only a line around the chosen swatch: it paints no surface of its own. */
+  .frontier-color-swatches > .frontier-color-swatches__ring {
+    z-index: 1;
+    background: none;
+    outline: var(--frontier-focus-width) solid var(--frontier-color-text);
     outline-offset: var(--frontier-focus-offset);
+  }
+
+  /* High contrast may drop the ring's line, so the swatch keeps one of its own there. */
+  @media (forced-colors: active) {
+    .frontier-color-swatches__item[data-checked] {
+      outline: var(--frontier-focus-width) solid Highlight;
+      outline-offset: var(--frontier-focus-offset);
+    }
   }
 
   .frontier-color-swatches__item:has(input:focus-visible) {

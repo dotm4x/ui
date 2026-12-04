@@ -1,0 +1,41 @@
+@layer frontier {
+  div.component-gallery {
+    margin-block-start: var(--frontier-spacing-3);
+  }
+
+  .component-gallery__preview {
+    position: relative;
+    block-size: 10rem;
+    overflow: hidden;
+    border: var(--frontier-border-width) solid var(--frontier-color-border);
+    border-radius: var(--frontier-radius-lg);
+    background: var(--frontier-color-surface);
+  }
+
+  /* Drawn at a fixed width and then shrunk, centered even when the card is narrower than it. A
+     demo taller than the card starts at its top. A transform and not `zoom`: components measure
+     themselves by their layout, which `zoom` distorts and a transform leaves alone. */
+  .component-gallery__miniature {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    display: grid;
+    /* A definite column, so a demo that asks for all the width gets it. */
+    grid-template-columns: 100%;
+    align-content: safe center;
+    justify-items: safe center;
+    inline-size: 18rem;
+    min-block-size: calc(10rem / 0.68);
+    transform-origin: top center;
+    translate: -50% 0;
+    scale: 0.68;
+  }
+
+  .component-gallery__none {
+    display: grid;
+    block-size: 100%;
+    place-items: center;
+    color: var(--frontier-color-text-muted);
+    font-size: var(--frontier-font-size-sm);
+  }
+}

@@ -2,6 +2,7 @@ import { forwardRef, useId } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { selectEdgeRadioOnKeyDown } from '../../../internal/helpers/radio-edge-keys.js'
+import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
 import { ColorSwatch } from '../../color-swatch/color-swatch.js'
 import { useColorControl } from '../context.js'
 import { isSameColor, parseColor } from '../helpers/color.js'
@@ -18,6 +19,7 @@ export const ColorPickerSwatches = forwardRef<HTMLDivElement, TColorSwatchesProp
       defaultValue,
       disabled,
       format,
+      getColorLabel,
       label = 'Colors',
       onKeyDown,
       onValueChange,
@@ -48,10 +50,21 @@ export const ColorPickerSwatches = forwardRef<HTMLDivElement, TColorSwatchesProp
           selectEdgeRadioOnKeyDown(event)
         }}
       >
+        {/* One ring, which travels to the color chosen. */}
+        <AnimatedHighlight
+          followTargetShape
+          attributes={['data-checked']}
+          className="frontier-color-swatches__ring"
+          selector=":scope > [data-checked]"
+        />
         {colors.map((color) => (
-          <label key={color} className="frontier-color-swatches__item">
+          <label
+            key={color}
+            className="frontier-color-swatches__item"
+            data-checked={isSameColor(color, control.value) ? '' : undefined}
+          >
             <input
-              aria-label={color}
+              aria-label={getColorLabel?.(color) ?? color}
               checked={isSameColor(color, control.value)}
               className="frontier-color-swatches__input frontier-visually-hidden"
               disabled={control.disabled}

@@ -1,0 +1,427 @@
+@layer frontier {
+  /* A tool, not a page: it takes the window, and its parts scroll by themselves. */
+  .theme-editor {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    block-size: calc(100dvh - var(--theme-editor-header, 4.25rem));
+    min-block-size: 32rem;
+    border-block-start: var(--frontier-border-width) solid var(--frontier-color-border);
+  }
+
+  .theme-editor__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--frontier-spacing-3);
+    padding: var(--frontier-spacing-3) var(--frontier-spacing-4);
+    border-block-end: var(--frontier-border-width) solid var(--frontier-color-border);
+  }
+
+  div.theme-editor__toolbar {
+    /* The preset and its buttons stay on one line, whatever the window measures. */
+    flex-flow: row nowrap;
+    flex-shrink: 0;
+    inline-size: max-content;
+    max-inline-size: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .theme-editor__failing svg {
+    color: var(--frontier-color-danger);
+  }
+
+  .theme-editor__preset {
+    inline-size: 10rem;
+    text-transform: capitalize;
+  }
+
+  .theme-editor__actions,
+  .theme-editor__buttons,
+  .theme-editor__accents {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--frontier-spacing-1);
+  }
+
+  /* The accents and "Another color" flow as one row, so the last never sits apart. */
+  .theme-editor__swatches {
+    gap: var(--frontier-spacing-3);
+  }
+
+  .theme-editor__accents button.theme-editor__another {
+    inline-size: var(--frontier-control-size-small);
+    min-inline-size: 0;
+    block-size: var(--frontier-control-size-small);
+    min-block-size: 0;
+    padding: 0;
+  }
+
+  .theme-editor__split {
+    min-block-size: 0;
+    block-size: 100%;
+  }
+
+  .theme-editor__panel,
+  .theme-editor__view {
+    block-size: 100%;
+  }
+
+  .theme-editor__panel-body {
+    display: grid;
+    gap: var(--frontier-spacing-6);
+    padding: var(--frontier-spacing-5);
+  }
+
+  .theme-editor__section {
+    display: grid;
+    gap: var(--frontier-spacing-3);
+    justify-items: start;
+    min-inline-size: 0;
+  }
+
+  .theme-editor__section > h2 {
+    margin: 0;
+    font-size: var(--frontier-font-size-sm);
+    font-weight: var(--frontier-font-weight-semibold);
+  }
+
+  .theme-editor__tiles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--frontier-spacing-2);
+    inline-size: 100%;
+  }
+
+  .theme-editor__tiles > * {
+    display: grid;
+    justify-items: center;
+    gap: var(--frontier-spacing-2);
+    block-size: auto;
+    padding: var(--frontier-spacing-3) var(--frontier-spacing-1);
+    border: var(--frontier-border-width) solid var(--frontier-color-border);
+    border-radius: var(--frontier-radius-md);
+    font-size: var(--frontier-font-size-xs);
+  }
+
+  /* A corner drawn as it would come out. */
+  .theme-editor__corner {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    border-block-start: 2px solid currentColor;
+    border-inline-start: 2px solid currentColor;
+  }
+
+  .theme-editor__corner[data-corner='small'] {
+    border-start-start-radius: 0.375rem;
+  }
+
+  .theme-editor__corner[data-corner='default'] {
+    border-start-start-radius: 0.75rem;
+  }
+
+  .theme-editor__corner[data-corner='large'] {
+    border-start-start-radius: 1.5rem;
+  }
+
+  /* The panel is a dense tool: smaller controls, by token, so the preview is not touched. */
+  .theme-editor__panel-body {
+    --frontier-control-size-medium: 2rem;
+    --frontier-radius-md: 0.5rem;
+    --frontier-font-size-md: var(--frontier-font-size-xs);
+  }
+
+  /* The tabs share the whole width of the panel. */
+  .theme-editor__tabs {
+    min-block-size: 0;
+    gap: 0;
+    inline-size: 100%;
+  }
+
+  .theme-editor__tabs > [role='tab'] {
+    flex: 1;
+    justify-content: center;
+    block-size: var(--frontier-control-size-small);
+    min-block-size: 0;
+    padding-block: 0;
+    padding-inline: var(--frontier-spacing-2);
+    font-size: var(--frontier-font-size-xs);
+  }
+
+  /* Sets the quick choices apart from the full list below them. */
+  h2.theme-editor__all {
+    padding-block-start: var(--frontier-spacing-4);
+    border-block-start: var(--frontier-border-width-subtle) solid var(--frontier-color-border);
+    font-size: var(--frontier-font-size-sm);
+    font-weight: var(--frontier-font-weight-semibold);
+  }
+
+  .theme-editor__tab {
+    display: grid;
+    gap: var(--frontier-spacing-4);
+    padding-block-start: var(--frontier-spacing-4);
+  }
+
+  .theme-editor__variables {
+    display: grid;
+    inline-size: 100%;
+  }
+
+  .theme-editor__group.theme-editor__group {
+    justify-content: space-between;
+    inline-size: 100%;
+    padding-block: var(--frontier-spacing-2);
+    font-size: var(--frontier-font-size-xs);
+    font-weight: var(--frontier-font-weight-semibold);
+  }
+
+  .theme-editor__group svg {
+    flex: none;
+    transition: rotate var(--frontier-duration-fast);
+  }
+
+  .theme-editor__group[data-panel-open] svg {
+    rotate: 180deg;
+  }
+
+  .theme-editor__group small {
+    margin-inline-start: auto;
+    padding-inline: var(--frontier-spacing-2);
+    color: var(--frontier-color-text-muted);
+    font-weight: var(--frontier-font-weight-regular);
+  }
+
+  /* The name column is as wide as the longest name of the group, so short names leave their room
+     to the value. */
+  .theme-editor__list {
+    display: grid;
+    grid-template-columns: fit-content(7rem) var(--frontier-control-size-small) minmax(0, 1fr);
+    gap: var(--frontier-spacing-1);
+    padding-block-end: var(--frontier-spacing-3);
+  }
+
+  /* One line per variable: its name, a slot to undo it, and its value. */
+  .theme-editor__variable {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
+    gap: var(--frontier-spacing-1);
+  }
+
+  .theme-editor__name {
+    overflow: hidden;
+    color: var(--frontier-color-text-muted);
+    font-size: var(--frontier-font-size-xs);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .theme-editor__reset {
+    display: flex;
+    justify-content: center;
+  }
+
+  .theme-editor__variable > :last-child {
+    min-inline-size: 0;
+  }
+
+  .theme-editor__number {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 4.75rem;
+    align-items: center;
+    gap: var(--frontier-spacing-3);
+  }
+
+  .theme-editor__text {
+    inline-size: 100%;
+    min-inline-size: 0;
+    font-family: var(--frontier-font-family-mono);
+    font-size: var(--frontier-font-size-xs);
+  }
+
+  .theme-editor__swatch.theme-editor__swatch {
+    inline-size: 1.5rem;
+    min-inline-size: 0;
+    block-size: 1.5rem;
+    min-block-size: 0;
+    padding: 0;
+  }
+
+  /* A name over its kind. */
+  .theme-editor__font-option {
+    display: grid;
+  }
+
+  .theme-editor__font-option small {
+    color: var(--frontier-color-text-muted);
+  }
+
+  .theme-editor__font {
+    display: grid;
+    gap: var(--frontier-spacing-2);
+  }
+
+  /* A name over its kind. */
+  .theme-editor__font-option {
+    display: grid;
+  }
+
+  .theme-editor__font-option small {
+    color: var(--frontier-color-text-muted);
+  }
+
+  .theme-editor__picker {
+    display: grid;
+    gap: var(--frontier-spacing-3);
+    min-inline-size: 14rem;
+  }
+
+  .theme-editor__stage {
+    box-sizing: border-box;
+    min-block-size: calc(100dvh - 8.5rem);
+    padding: var(--frontier-spacing-8);
+    background: var(--frontier-color-surface-sunken);
+    color: var(--frontier-color-text);
+    font-family: var(--frontier-font-family);
+  }
+
+  .theme-editor__canvas {
+    block-size: 100%;
+  }
+
+  .theme-editor__stacked .theme-editor__canvas {
+    flex: none;
+    block-size: 70dvh;
+  }
+
+  .theme-editor__canvas .theme-editor__paper {
+    background-color: var(--frontier-color-surface-sunken);
+    transition-property: background-color, background-position, background-size;
+  }
+
+  /* The screens are laid out at a desktop width, and the zoom makes them fit. */
+  .theme-editor__canvas .theme-editor__board {
+    width: 64rem;
+  }
+
+  /* The screens lie straight on the canvas: the themed box paints nothing of its own. */
+  .theme-editor__stage.theme-editor__frame {
+    min-block-size: 0;
+    padding: 0;
+    background: none;
+  }
+
+  .theme-editor__switcher {
+    display: flex;
+    align-items: center;
+    gap: var(--frontier-spacing-1);
+  }
+
+  /* A fixed width, so the arrows stay put while walking through the names. */
+  .theme-editor__current.theme-editor__current {
+    min-inline-size: 11rem;
+  }
+
+  .theme-editor__current .theme-editor__thumb {
+    gap: 1px;
+    block-size: 1.25rem;
+    aspect-ratio: 3 / 2;
+    padding: 2px;
+    border-radius: var(--frontier-radius-xs);
+  }
+
+  .theme-editor__current .theme-editor__thumb > span {
+    border-radius: 1px;
+  }
+
+  .theme-editor__views.theme-editor__views {
+    overflow: auto;
+    inline-size: min(52rem, calc(100vw - 2rem));
+    max-inline-size: none;
+    max-block-size: calc(100dvh - 4rem);
+  }
+
+  .theme-editor__thumb {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    gap: 3px;
+    aspect-ratio: 3 / 2;
+    padding: var(--frontier-spacing-2);
+    border: var(--frontier-border-width-subtle) solid var(--frontier-color-border-subtle);
+    border-radius: var(--frontier-radius-md);
+    background: var(--frontier-color-surface);
+  }
+
+  .theme-editor__thumb > span {
+    border-radius: var(--frontier-radius-xs);
+    background: var(--frontier-color-text);
+  }
+
+  .theme-editor__thumb > [data-paint='soft'] {
+    background: color-mix(in srgb, var(--frontier-color-text) 12%, transparent);
+  }
+
+  .theme-editor__thumb > [data-paint='accent'] {
+    background: var(--frontier-color-primary);
+  }
+
+  .theme-editor__checks {
+    display: grid;
+    gap: var(--frontier-spacing-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .theme-editor__checks li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--frontier-spacing-4);
+    margin: 0;
+    font-size: var(--frontier-font-size-sm);
+  }
+
+  .theme-editor__checks li[data-passed='false'] {
+    color: var(--frontier-color-danger);
+  }
+
+  .theme-editor__export {
+    display: grid;
+    gap: var(--frontier-spacing-4);
+    min-inline-size: 0;
+    overflow: auto;
+  }
+
+  .theme-editor__stacked {
+    overflow: auto;
+  }
+}
+
+/* Names an icon-only option: icons are always hidden from assistive technology. */
+.theme-editor__hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .theme-editor__stage--smooth,
+  .theme-editor__stage--smooth * {
+    transition-property:
+      border-radius, box-shadow, padding, margin, gap, block-size, inline-size, min-block-size,
+      min-inline-size, font-size, color, background-color, border-color !important;
+    transition-duration: 220ms !important;
+    transition-timing-function: ease !important;
+    transition-delay: 0s !important;
+  }
+}

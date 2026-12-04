@@ -51,23 +51,26 @@ export const ComboboxInput = forwardRef<HTMLInputElement, TComboboxInputProps>(
     { children, className, description, error, invalid, label, leadingIcon, ...props },
     ref,
   ) {
+    // The popup takes the width of the group: the input alone is narrower than the field.
     return (
-      <BaseCombobox.Input
-        ref={ref}
-        className={className}
-        render={
-          <Input
-            description={description}
-            error={error}
-            invalid={invalid}
-            label={label}
-            leadingIcon={leadingIcon}
-            trailingIcon={children}
-            trailingIconInteractive
-          />
-        }
-        {...props}
-      />
+      <BaseCombobox.InputGroup className="frontier-combobox__field">
+        <BaseCombobox.Input
+          ref={ref}
+          className={className}
+          render={
+            <Input
+              description={description}
+              error={error}
+              invalid={invalid}
+              label={label}
+              leadingIcon={leadingIcon}
+              trailingIcon={children}
+              trailingIconInteractive
+            />
+          }
+          {...props}
+        />
+      </BaseCombobox.InputGroup>
     )
   },
 )

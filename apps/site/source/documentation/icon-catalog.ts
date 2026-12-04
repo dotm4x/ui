@@ -159,3 +159,13 @@ export function getRelatedIcons(entry: TIconCatalogEntry, limit = 8): TIconCatal
     .slice(0, limit)
     .map(({ candidate }) => candidate)
 }
+
+/** The code that plays the animation of an icon when something happens. */
+export function toPlaySnippet(entry: { component: string }): string {
+  return `const animation = useIconAnimation()
+
+<${entry.component} controls={animation} />
+
+// Later, when something happens:
+await animation.play()`
+}

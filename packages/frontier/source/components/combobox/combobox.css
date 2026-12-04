@@ -46,6 +46,11 @@
     font-size: var(--frontier-font-size-sm);
   }
 
+  /* It stays in the popup to announce itself, so with matches it must take no room. */
+  .frontier-combobox__empty:empty {
+    padding: 0;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .frontier-combobox__popup[data-ending-style] {
       transition: none;

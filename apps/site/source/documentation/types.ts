@@ -21,6 +21,11 @@ export interface TDocumentationPage {
   /** Content file, relative to the content directory, such as `components/button/index.mdx`. */
   file: string
   frontmatter: TDocumentationFrontmatter
+  /**
+   * Where the page sits in the sidebar, when its address is shorter than that: a component keeps
+   * its group there, as in `/documentation/components/actions/button`.
+   */
+  treePath?: string | undefined
 }
 
 /** A node of the navigation tree. */
