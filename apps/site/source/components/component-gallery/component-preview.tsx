@@ -68,6 +68,8 @@ export function ComponentPreview({
 
   return (
     <div ref={frame} aria-hidden="true" className="component-gallery__preview" inert>
+      {/* A page about a hook has nothing to draw. */}
+      {!Example && <span className="component-gallery__none">No preview</span>}
       {near && Example && (
         <Quiet>
           <Suspense fallback={null}>

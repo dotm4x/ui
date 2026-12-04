@@ -7,7 +7,7 @@ import { createHeading } from '#/components/documentation/documentation-heading.
 import { contentDirectory } from '#/documentation/pages.js'
 import type { TDocumentationPage } from '#/documentation/types.js'
 
-import { ComponentPreview } from './component-preview.js'
+import { ComponentCards } from './component-cards.js'
 
 import './component-gallery.css'
 
@@ -48,25 +48,20 @@ export function ComponentGallery({
         return (
           <section key={group.path} aria-labelledby={id}>
             <GroupHeading id={id}>{group.frontmatter.title}</GroupHeading>
-            <ul className="component-gallery">
-              {components.map((page) => {
+            <ComponentCards
+              cards={components.map((page) => {
                 const directory = page.file.split('/').slice(0, -1).join('/')
                 const file = previewOf(directory)
 
-                return (
-                  <li key={page.path} className="component-gallery__item">
-                    <ComponentPreview
-                      directory={file === undefined ? undefined : directory}
-                      file={file}
-                    />
-                    {/* The name is the link, and it covers the whole card. */}
-                    <a className="component-gallery__link" href={page.path}>
-                      {page.frontmatter.title}
-                    </a>
-                  </li>
-                )
+                return {
+                  path: page.path,
+                  title: page.frontmatter.title,
+                  directory: file === undefined ? undefined : directory,
+                  file,
+                }
               })}
-            </ul>
+              labelledBy={id}
+            />
           </section>
         )
       })}

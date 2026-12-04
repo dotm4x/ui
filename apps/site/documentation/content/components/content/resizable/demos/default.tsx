@@ -1,6 +1,7 @@
 import { Resizable } from '@rayscale/frontier'
 
 const frame = {
+  width: '100%',
   height: '14rem',
   border: 'var(--frontier-border-width) solid var(--frontier-color-border)',
   borderRadius: 'var(--frontier-radius-lg)',

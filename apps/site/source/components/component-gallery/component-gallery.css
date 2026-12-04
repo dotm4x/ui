@@ -1,23 +1,10 @@
 @layer frontier {
-  .component-gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-    gap: var(--frontier-spacing-4);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .component-gallery__item {
-    position: relative;
-    display: grid;
-    gap: var(--frontier-spacing-2);
-    margin: 0;
+  div.component-gallery {
+    margin-block-start: var(--frontier-spacing-3);
   }
 
   .component-gallery__preview {
-    display: grid;
-    place-items: center;
+    position: relative;
     block-size: 10rem;
     overflow: hidden;
     border: var(--frontier-border-width) solid var(--frontier-color-border);
@@ -25,32 +12,30 @@
     background: var(--frontier-color-surface);
   }
 
-  .component-gallery__item:hover .component-gallery__preview {
-    border-color: var(--frontier-color-text);
-  }
-
+  /* Drawn at a fixed width and then shrunk, centered even when the card is narrower than it. A
+     demo taller than the card starts at its top. A transform and not `zoom`: components measure
+     themselves by their layout, which `zoom` distorts and a transform leaves alone. */
   .component-gallery__miniature {
-    display: grid;
-    justify-items: center;
-    inline-size: 18rem;
-    zoom: 0.8;
-  }
-
-  .component-gallery__link {
-    color: var(--frontier-color-text);
-    font-weight: var(--frontier-font-weight-medium);
-    text-decoration: none;
-  }
-
-  .component-gallery__link::after {
-    content: '';
     position: absolute;
-    inset: 0;
+    top: 0;
+    left: 50%;
+    display: grid;
+    /* A definite column, so a demo that asks for all the width gets it. */
+    grid-template-columns: 100%;
+    align-content: safe center;
+    justify-items: safe center;
+    inline-size: 18rem;
+    min-block-size: calc(10rem / 0.68);
+    transform-origin: top center;
+    translate: -50% 0;
+    scale: 0.68;
   }
 
-  .component-gallery__link:focus-visible::after {
-    border-radius: var(--frontier-radius-lg);
-    outline: var(--frontier-focus-width) solid var(--frontier-color-focus);
-    outline-offset: var(--frontier-focus-offset);
+  .component-gallery__none {
+    display: grid;
+    block-size: 100%;
+    place-items: center;
+    color: var(--frontier-color-text-muted);
+    font-size: var(--frontier-font-size-sm);
   }
 }
