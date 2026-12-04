@@ -260,6 +260,31 @@ export const iconMetadata: TIconMetadata[] = [
     ]
   },
   {
+    "aliases": [
+      "robot"
+    ],
+    "categories": [
+      "ui"
+    ],
+    "component": "Bot",
+    "contributors": [],
+    "description": "Marks an assistant, agent, or automation.",
+    "keywords": [
+      "bot",
+      "robot",
+      "ai",
+      "agent",
+      "assistant"
+    ],
+    "name": "bot",
+    "tags": [],
+    "useCases": [
+      "AI assistant",
+      "agent",
+      "automation"
+    ]
+  },
+  {
     "aliases": [],
     "categories": [
       "objects"
