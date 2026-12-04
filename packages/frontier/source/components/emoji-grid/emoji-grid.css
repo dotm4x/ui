@@ -175,7 +175,6 @@
     overflow: hidden auto;
     overscroll-behavior: contain;
     outline: none;
-    scrollbar-width: thin;
   }
 
   .frontier-emoji-grid__list {

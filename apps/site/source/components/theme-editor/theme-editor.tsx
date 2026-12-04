@@ -181,7 +181,7 @@ export function ThemeEditor({ tokens }: { tokens: readonly TToken[] }): ReactEle
   )
 
   const controls = (
-    <ScrollArea className="theme-editor__panel">
+    <ScrollArea className="theme-editor__panel" scrollbar="vertical">
       <div className="theme-editor__panel-body">
         <Panel
           mode={mode}

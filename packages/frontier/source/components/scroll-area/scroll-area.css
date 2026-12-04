@@ -38,6 +38,15 @@
     overscroll-behavior: contain;
   }
 
+  /* The viewport scrolls natively, and the bars drawn here stand in for its own. */
+  .frontier-scroll-area__viewport {
+    scrollbar-width: none;
+  }
+
+  .frontier-scroll-area__viewport::-webkit-scrollbar {
+    display: none;
+  }
+
   .frontier-scroll-area__viewport:focus-visible {
     outline: var(--frontier-focus-width) solid var(--frontier-color-focus);
     outline-offset: var(--frontier-focus-offset-inset);
@@ -121,18 +130,18 @@
     z-index: 1;
     display: flex;
     box-sizing: border-box;
-    padding: var(--frontier-border-width);
+    padding: 2px;
     transition: opacity var(--frontier-duration-fast) var(--frontier-easing-standard);
   }
 
   .frontier-scroll-area__scrollbar--vertical {
-    width: 14px;
+    width: 10px;
     margin-block: var(--frontier-spacing-1);
     margin-inline-end: var(--frontier-spacing-1);
   }
 
   .frontier-scroll-area__scrollbar--horizontal {
-    height: 14px;
+    height: 10px;
     margin-inline: var(--frontier-spacing-1);
     margin-block-end: var(--frontier-spacing-1);
   }
