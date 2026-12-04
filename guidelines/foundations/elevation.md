@@ -38,6 +38,10 @@ and static surfaces do not blur what is behind them, and blur is never used as d
 person prefers reduced transparency, the overlay is a solid dim without blur. See
 [Values](./values.md#blur) for the steps.
 
+The one exception is a navigation bar that floats over scrolling content. It may be translucent and
+blur what passes under it, so people see that the page continues behind it. Its labels and icons keep
+their contrast over any content, and the bar is solid when a person prefers reduced transparency.
+
 ## Principle
 
 Depth should tell the user what is temporary and what is permanent. Only content that truly floats should look like it does.
