@@ -73,7 +73,7 @@ Shows a toast and returns its id. Pass a string, or an object with the options b
 | Method                             | Description                                                                   |
 | ---------------------------------- | ----------------------------------------------------------------------------- |
 | `toast.success(message)`           | Shows a toast with the success variant.                                       |
-| `toast.error(message)`             | Shows a toast with the error variant.                                         |
+| `toast.danger(message)`            | Shows a toast with the error variant.                                         |
 | `toast.warning(message)`           | Shows a toast with the warning variant.                                       |
 | `toast.info(message)`              | Shows a toast with the info variant.                                          |
 | `toast.loading(message)`           | Shows a toast for something in progress.                                      |
@@ -84,16 +84,16 @@ Shows a toast and returns its id. Pass a string, or an object with the options b
 
 ### Toast options
 
-| Option        | Type                                                       | Default                 | Description                                                          |
-| ------------- | ---------------------------------------------------------- | ----------------------- | -------------------------------------------------------------------- |
-| `title`       | `ReactNode`                                                | —                       | Main text.                                                           |
-| `description` | `ReactNode`                                                | —                       | Secondary text.                                                      |
-| `variant`     | `'default' \| 'success' \| 'error' \| 'warning' \| 'info'` | `'default'`             | Meaning of the message.                                              |
-| `duration`    | `number`                                                   | the provider's duration | How long it stays, in milliseconds. `0` keeps it until it is closed. |
-| `icon`        | `ReactNode \| null`                                        | the icon of the variant | Icon shown before the text. `null` hides it.                         |
-| `action`      | `{ label: string; onClick: () => void }`                   | —                       | A button shown in the toast.                                         |
-| `id`          | `string`                                                   | generated               | Identifies the toast, so it can be updated or closed.                |
-| `className`   | `string`                                                   | —                       | Additional CSS class.                                                |
+| Option        | Type                                                        | Default                 | Description                                                          |
+| ------------- | ----------------------------------------------------------- | ----------------------- | -------------------------------------------------------------------- |
+| `title`       | `ReactNode`                                                 | —                       | Main text.                                                           |
+| `description` | `ReactNode`                                                 | —                       | Secondary text.                                                      |
+| `variant`     | `'default' \| 'success' \| 'danger' \| 'warning' \| 'info'` | `'default'`             | Meaning of the message.                                              |
+| `duration`    | `number`                                                    | the provider's duration | How long it stays, in milliseconds. `0` keeps it until it is closed. |
+| `icon`        | `ReactNode \| null`                                         | the icon of the variant | Icon shown before the text. `null` hides it.                         |
+| `action`      | `{ label: string; onClick: () => void }`                    | —                       | A button shown in the toast.                                         |
+| `id`          | `string`                                                    | generated               | Identifies the toast, so it can be updated or closed.                |
+| `className`   | `string`                                                    | —                       | Additional CSS class.                                                |
 
 ### createToastController
 

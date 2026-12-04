@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-export type TToastVariant = 'default' | 'success' | 'error' | 'warning' | 'info'
+export type TToastVariant = 'default' | 'success' | 'danger' | 'warning' | 'info'
 export type TToastPosition =
   'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'
 
@@ -34,7 +34,7 @@ export interface TToastPromiseMessages<TValue> {
 export interface TToastApi {
   (message: TToastInput): string
   success(message: TToastInput): string
-  error(message: TToastInput): string
+  danger(message: TToastInput): string
   warning(message: TToastInput): string
   info(message: TToastInput): string
   loading(message: TToastInput): string

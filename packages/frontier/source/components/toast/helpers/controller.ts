@@ -39,7 +39,7 @@ export function makeToastApi(manager: ToastManager<TToastData>): TToastApi {
     manager.add(toManagerOptions(inputOptions(input)))) as TToastApi
 
   toast.success = (input) => manager.add(toManagerOptions(inputOptions(input, 'success')))
-  toast.error = (input) => manager.add(toManagerOptions(inputOptions(input, 'error')))
+  toast.danger = (input) => manager.add(toManagerOptions(inputOptions(input, 'danger')))
   toast.warning = (input) => manager.add(toManagerOptions(inputOptions(input, 'warning')))
   toast.info = (input) => manager.add(toManagerOptions(inputOptions(input, 'info')))
   toast.loading = (input) =>
@@ -66,7 +66,7 @@ export function makeToastApi(manager: ToastManager<TToastData>): TToastApi {
       error: (error) => {
         const message =
           typeof messages.error === 'function' ? messages.error(error) : messages.error
-        return promiseOptions(message, 'error')
+        return promiseOptions(message, 'danger')
       },
     })
   toast.update = (id, options) => {

@@ -9,7 +9,7 @@ function VariantIcon(props: { variant: string }): ReactElement {
   switch (props.variant) {
     case 'success':
       return <Check animate />
-    case 'error':
+    case 'danger':
       return <CircleX animate />
     case 'warning':
       return <TriangleAlert animate />

@@ -28,8 +28,8 @@ function ToastExamples() {
       case 'success':
         toast.success('Changes saved successfully.')
         break
-      case 'error':
-        toast.error('Could not save changes.')
+      case 'danger':
+        toast.danger('Could not save changes.')
         break
       case 'warning':
         toast.warning('Your session is about to expire.')
@@ -54,7 +54,7 @@ function ToastExamples() {
         }}
       >
         <div style={{ width: '100%', display: 'grid', gap: '1rem' }}>
-          <Select.Root
+          <Select
             value={position}
             onValueChange={(val) => {
               if (val) {
@@ -77,9 +77,9 @@ function ToastExamples() {
                 <Select.Item value="bottom-right">Bottom Right</Select.Item>
               </Select.List>
             </Select.Content>
-          </Select.Root>
+          </Select>
 
-          <Select.Root
+          <Select
             value={variant}
             onValueChange={(val) => {
               if (val) {
@@ -101,7 +101,7 @@ function ToastExamples() {
                 <Select.Item value="info">Info</Select.Item>
               </Select.List>
             </Select.Content>
-          </Select.Root>
+          </Select>
         </div>
 
         <div
