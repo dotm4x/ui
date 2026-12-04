@@ -10,13 +10,13 @@ import type {
 } from '../types.js'
 
 export const EmptyRoot = forwardRef<HTMLDivElement, TEmptyRootProps>(function EmptyRoot(
-  { children, className, variant = 'default', size = 'default', ...props },
+  { children, className, variant = 'default', size = 'medium', ...props },
   ref,
 ) {
   const classes = [
     'frontier-empty',
     variant !== 'default' && `frontier-empty--${variant}`,
-    size !== 'default' && `frontier-empty--${size}`,
+    size !== 'medium' && `frontier-empty--${size}`,
     className,
   ]
     .filter(Boolean)

@@ -24,12 +24,12 @@ const meta = {
     },
     size: {
       control: 'inline-radio',
-      options: ['compact', 'default', 'spacious'],
+      options: ['small', 'medium', 'large'],
     },
   },
   args: {
     variant: 'default',
-    size: 'default',
+    size: 'medium',
   },
   decorators: [(story) => <div style={{ width: 480, maxWidth: '100%' }}>{story()}</div>],
   render: (args) => (
@@ -274,7 +274,7 @@ export const Compact: TStory = {
     },
   },
   args: {
-    size: 'compact',
+    size: 'small',
     variant: 'outline',
   },
   render: (args) => (
@@ -304,7 +304,7 @@ export const Spacious: TStory = {
     },
   },
   args: {
-    size: 'spacious',
+    size: 'large',
   },
   render: (args) => (
     <Empty {...args}>
@@ -340,7 +340,7 @@ export const InsideCard: TStory = {
         <Card.Description>Folders shared with you by teammates.</Card.Description>
       </Card.Header>
       <Card.Content>
-        <Empty size="compact">
+        <Empty size="small">
           <Empty.Header>
             <Empty.Media variant="icon">
               <FolderOpen />

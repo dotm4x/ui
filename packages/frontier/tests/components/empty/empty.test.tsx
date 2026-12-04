@@ -12,7 +12,7 @@ describe('Empty', () => {
     expect(empty.tagName).toBe('DIV')
     expect(empty).toHaveClass('frontier-empty')
     expect(empty).not.toHaveClass('frontier-empty--outline')
-    expect(empty).not.toHaveClass('frontier-empty--compact')
+    expect(empty).not.toHaveClass('frontier-empty--small')
   })
 
   it('exposes every compound member on the root at runtime', () => {
@@ -80,20 +80,20 @@ describe('Empty', () => {
 
   it('applies the compact and spacious size modifiers', () => {
     const { rerender } = render(
-      <Empty size="compact" data-testid="empty">
+      <Empty size="small" data-testid="empty">
         Body
       </Empty>,
     )
 
-    expect(screen.getByTestId('empty')).toHaveClass('frontier-empty--compact')
+    expect(screen.getByTestId('empty')).toHaveClass('frontier-empty--small')
 
     rerender(
-      <Empty size="spacious" data-testid="empty">
+      <Empty size="large" data-testid="empty">
         Body
       </Empty>,
     )
 
-    expect(screen.getByTestId('empty')).toHaveClass('frontier-empty--spacious')
+    expect(screen.getByTestId('empty')).toHaveClass('frontier-empty--large')
   })
 
   it('merges custom classes and forwards native attributes and refs', () => {

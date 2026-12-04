@@ -3,7 +3,7 @@ import { Empty, SearchX } from '@rayscale/frontier'
 export default function Sizes() {
   return (
     <div style={{ display: 'grid', gap: 16 }}>
-      {(['compact', 'default', 'spacious'] as const).map((size) => (
+      {(['small', 'medium', 'large'] as const).map((size) => (
         <Empty key={size} size={size} variant="outline">
           <Empty.Header>
             <Empty.Media variant="icon">

@@ -4,7 +4,7 @@ import type { HTMLAttributes, ReactNode } from 'react'
 export type TEmptyVariant = 'default' | 'outline' | 'surface'
 
 /** Density of the empty state container. */
-export type TEmptySize = 'compact' | 'default' | 'spacious'
+export type TEmptySize = 'small' | 'medium' | 'large'
 
 /** Media presentation. `icon` wraps an icon in a restrained container. */
 export type TEmptyMediaVariant = 'default' | 'icon'
