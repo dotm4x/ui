@@ -16,7 +16,12 @@ export function AccordionItem({
   return (
     <BaseAccordion.Item className={classes} disabled={disabled} value={value}>
       <BaseAccordion.Header className="frontier-accordion__heading">
-        <BaseAccordion.Trigger className="frontier-accordion__trigger" data-accordion-trigger>
+        <BaseAccordion.Trigger
+          className="frontier-accordion__trigger"
+          data-accordion-trigger
+          // The chevron says open or closed; moving as the pointer passes only distracts.
+          data-icon-press=""
+        >
           <span className="frontier-accordion__title">{title}</span>
           <ChevronDown className="frontier-accordion__chevron" aria-hidden="true" />
         </BaseAccordion.Trigger>
