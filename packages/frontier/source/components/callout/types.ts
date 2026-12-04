@@ -1,14 +1,14 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 
-/** Tone of the callout, mapped to the semantic color tokens. */
-export type TCalloutTone = 'info' | 'success' | 'warning' | 'danger'
+/** Variant of the callout, mapped to the semantic color tokens. */
+export type TCalloutVariant = 'info' | 'success' | 'warning' | 'danger'
 
 /** Accessible role of the callout. Defaults to `note`. */
 export type TCalloutRole = 'note' | 'alert' | 'status'
 
 export type TCalloutProps = HTMLAttributes<HTMLDivElement> & {
-  /** Semantic tone of the message. Defaults to `info`. */
-  tone?: TCalloutTone | undefined
+  /** Semantic variant of the message. Defaults to `info`. */
+  variant?: TCalloutVariant | undefined
   /** Accessible role. Use `alert` only for urgent, time-sensitive messages. */
   role?: TCalloutRole | undefined
   /**

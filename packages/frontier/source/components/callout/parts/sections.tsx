@@ -18,7 +18,7 @@ export const CalloutRoot = forwardRef<HTMLDivElement, TCalloutProps>(function Ca
     dismissLabel = 'Dismiss',
     onDismiss,
     role = 'note',
-    tone = 'info',
+    variant = 'info',
     ...props
   },
   ref,
@@ -28,7 +28,7 @@ export const CalloutRoot = forwardRef<HTMLDivElement, TCalloutProps>(function Ca
       ref={ref}
       role={role}
       data-dismissible={onDismiss ? '' : undefined}
-      data-tone={tone}
+      data-variant={variant}
       className={classNames('frontier-callout', className)}
       {...props}
     >

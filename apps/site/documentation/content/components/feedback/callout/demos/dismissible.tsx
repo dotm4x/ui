@@ -19,7 +19,7 @@ export default function Dismissible() {
 
   return (
     <Callout
-      tone="success"
+      variant="success"
       role="status"
       onDismiss={() => {
         setVisible(false)

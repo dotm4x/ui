@@ -18,7 +18,7 @@ export type {
   TCalloutProps,
   TCalloutRole,
   TCalloutTitleProps,
-  TCalloutTone,
+  TCalloutVariant,
 } from './types.js'
 
 export interface TCalloutComponent extends ForwardRefExoticComponent<
@@ -35,7 +35,7 @@ export interface TCalloutComponent extends ForwardRefExoticComponent<
 }
 
 /**
- * Renders a persistent inline message with a semantic tone. Compose it with
+ * Renders a persistent inline message with a semantic variant. Compose it with
  * `Callout.Icon`, `Callout.Content`, `Callout.Title`, and `Callout.Actions`.
  */
 export const Callout: TCalloutComponent = Object.assign(CalloutRoot, {
