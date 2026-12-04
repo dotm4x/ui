@@ -30,7 +30,7 @@ export type TFileUploadRootProps = Omit<
   /** Initially selected files for uncontrolled usage. */
   defaultValue?: File[] | undefined
   /** Called with the complete next selection whenever it changes. */
-  onFilesChange?: ((files: File[]) => void) | undefined
+  onValueChange?: ((files: File[]) => void) | undefined
   /** Called with the rejected files and their reasons after a selection attempt. */
   onFilesRejected?: ((rejections: TFileUploadRejection[]) => void) | undefined
   /** Prevents selection and removal. */

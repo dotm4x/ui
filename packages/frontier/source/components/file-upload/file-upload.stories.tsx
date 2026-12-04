@@ -69,7 +69,7 @@ function DefaultFileUpload({
       invalid={invalid}
       required={required}
       value={files}
-      onFilesChange={setFiles}
+      onValueChange={setFiles}
     >
       {mode === 'dropzone' || mode === 'media' ? <FileUpload.Dropzone /> : <FileUpload.Trigger />}
       <FileUpload.List>
@@ -176,7 +176,7 @@ export const Invalid: TStory = {
 function CustomContentFileUpload() {
   const [files, setFiles] = useState<File[]>([])
   return (
-    <FileUpload multiple value={files} onFilesChange={setFiles}>
+    <FileUpload multiple value={files} onValueChange={setFiles}>
       <FileUpload.Dropzone>
         <FileUpload.Title>Add your documents</FileUpload.Title>
         <FileUpload.Description>PDF files only</FileUpload.Description>
@@ -209,7 +209,7 @@ function ClearActionFileUpload() {
   const [files, setFiles] = useState<File[]>([])
   return (
     <div style={{ display: 'grid', gap: 12 }}>
-      <FileUpload multiple value={files} onFilesChange={setFiles}>
+      <FileUpload multiple value={files} onValueChange={setFiles}>
         <FileUpload.Trigger>Add files</FileUpload.Trigger>
         <FileUpload.List>
           {files.map((file) => (

@@ -22,7 +22,7 @@ interface TUseFileUploadRootOptions {
   minFileSize: number | undefined
   mode: TFileUploadMode
   multiple: boolean
-  onFilesChange: ((files: File[]) => void) | undefined
+  onValueChange: ((files: File[]) => void) | undefined
   onFilesRejected: ((rejections: TFileUploadRejection[]) => void) | undefined
   readOnly: boolean
   value: File[] | undefined
@@ -46,7 +46,7 @@ export function useFileUploadRoot({
   minFileSize,
   mode,
   multiple,
-  onFilesChange,
+  onValueChange,
   onFilesRejected,
   readOnly,
   value,
@@ -82,7 +82,7 @@ export function useFileUploadRoot({
       setInternalFiles(next)
     }
 
-    onFilesChange?.(next)
+    onValueChange?.(next)
   }
 
   const addFiles = (incoming: File[]) => {

@@ -24,7 +24,7 @@ function Uploader({
       maxFiles={maxFiles}
       maxFileSize={maxFileSize}
       value={files}
-      onFilesChange={setFiles}
+      onValueChange={setFiles}
     >
       {mode === 'dropzone' || mode === 'media' ? <FileUpload.Dropzone /> : <FileUpload.Trigger />}
       <FileUpload.List>

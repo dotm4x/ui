@@ -70,9 +70,9 @@ describe('FileUpload', () => {
 
   it('adds selected files in uncontrolled mode and reports them', async () => {
     const user = userEvent.setup()
-    const onFilesChange = vi.fn()
+    const onValueChange = vi.fn()
     const { container } = render(
-      <FileUpload multiple onFilesChange={onFilesChange}>
+      <FileUpload multiple onValueChange={onValueChange}>
         <FileUpload.List />
       </FileUpload>,
     )
@@ -80,7 +80,7 @@ describe('FileUpload', () => {
 
     await user.upload(getInput(container), [file])
 
-    expect(onFilesChange).toHaveBeenCalledWith([file])
+    expect(onValueChange).toHaveBeenCalledWith([file])
   })
 
   it('renders each file with its name, size, and remove button by default', async () => {
@@ -96,16 +96,16 @@ describe('FileUpload', () => {
 
   it('keeps the selection controlled by the value prop', async () => {
     const user = userEvent.setup()
-    const onFilesChange = vi.fn()
+    const onValueChange = vi.fn()
     const { container } = render(
-      <FileUpload multiple value={[]} onFilesChange={onFilesChange}>
+      <FileUpload multiple value={[]} onValueChange={onValueChange}>
         <FileUpload.List />
       </FileUpload>,
     )
 
     await user.upload(getInput(container), [createFile('a.txt')])
 
-    expect(onFilesChange).toHaveBeenCalledTimes(1)
+    expect(onValueChange).toHaveBeenCalledTimes(1)
     expect(screen.queryByText('a.txt')).not.toBeInTheDocument()
   })
 
@@ -177,9 +177,9 @@ describe('FileUpload', () => {
   it.each(['dropzone', 'compact', 'media'] as TFileUploadMode[])(
     'accepts a dropped file in %s mode',
     (mode) => {
-      const onFilesChange = vi.fn()
+      const onValueChange = vi.fn()
       const { container } = render(
-        <FileUpload mode={mode} multiple onFilesChange={onFilesChange}>
+        <FileUpload mode={mode} multiple onValueChange={onValueChange}>
           <FileUpload.Dropzone />
           <FileUpload.List />
         </FileUpload>,
@@ -194,7 +194,7 @@ describe('FileUpload', () => {
         dataTransfer: createDataTransfer([file]),
       })
 
-      expect(onFilesChange).toHaveBeenCalledWith([file])
+      expect(onValueChange).toHaveBeenCalledWith([file])
       expect(getRoot(container)).not.toHaveAttribute('data-drag-active')
     },
   )
@@ -228,14 +228,14 @@ describe('FileUpload', () => {
   })
 
   it('ignores dropped files when disabled', () => {
-    const onFilesChange = vi.fn()
-    const { container } = render(<FileUpload disabled onFilesChange={onFilesChange} />)
+    const onValueChange = vi.fn()
+    const { container } = render(<FileUpload disabled onValueChange={onValueChange} />)
 
     fireEvent.drop(getRoot(container), {
       dataTransfer: createDataTransfer([createFile('a.txt')]),
     })
 
-    expect(onFilesChange).not.toHaveBeenCalled()
+    expect(onValueChange).not.toHaveBeenCalled()
     expect(getInput(container)).toBeDisabled()
   })
 
@@ -255,10 +255,10 @@ describe('FileUpload', () => {
 
   it('hides editing controls and ignores selection when read only', async () => {
     const user = userEvent.setup()
-    const onFilesChange = vi.fn()
+    const onValueChange = vi.fn()
     const locked = createFile('locked.txt')
     const { container } = render(
-      <FileUpload readOnly value={[locked]} onFilesChange={onFilesChange}>
+      <FileUpload readOnly value={[locked]} onValueChange={onValueChange}>
         <FileUpload.List>
           <FileUpload.Item file={locked}>
             <FileUpload.Name />
@@ -271,7 +271,7 @@ describe('FileUpload', () => {
     expect(screen.getByRole('button', { name: 'Remove locked.txt' })).toBeDisabled()
     await user.upload(getInput(container), [createFile('new.txt')])
 
-    expect(onFilesChange).not.toHaveBeenCalled()
+    expect(onValueChange).not.toHaveBeenCalled()
   })
 
   it('creates an object URL for image previews and revokes it on unmount', async () => {
@@ -368,7 +368,7 @@ function FileUploadWithList(props: Partial<ComponentProps<typeof FileUpload>>) {
   const [files, setFiles] = useState<File[]>([])
 
   return (
-    <FileUpload value={files} onFilesChange={setFiles} {...props}>
+    <FileUpload value={files} onValueChange={setFiles} {...props}>
       <FileUpload.Dropzone />
       <FileUpload.List>
         {files.map((file) => (

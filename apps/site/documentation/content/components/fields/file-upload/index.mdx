@@ -13,7 +13,7 @@ export function Example() {
   const [files, setFiles] = useState<File[]>([])
 
   return (
-    <FileUpload value={files} onFilesChange={setFiles} multiple>
+    <FileUpload value={files} onValueChange={setFiles} multiple>
       <FileUpload.Dropzone />
       <FileUpload.List>
         {files.map((file) => (
@@ -74,7 +74,7 @@ Renders a `<div>` that holds the parts and a hidden native file input. It forwar
 | `maxFileSize`     | `number`                                         | —            | Largest size of a file, in bytes.                                                |
 | `value`           | `File[]`                                         | —            | Selected files, in controlled mode.                                              |
 | `defaultValue`    | `File[]`                                         | —            | Files selected at the start, in uncontrolled mode.                               |
-| `onFilesChange`   | `(files: File[]) => void`                        | —            | Called with the complete selection whenever it changes.                          |
+| `onValueChange`   | `(files: File[]) => void`                        | —            | Called with the complete selection whenever it changes.                          |
 | `onFilesRejected` | `(rejections: Rejection[]) => void`              | —            | Called with the files that were rejected and why.                                |
 | `disabled`        | `boolean`                                        | `false`      | Prevents choosing and removing files.                                            |
 | `readOnly`        | `boolean`                                        | `false`      | Prevents choosing and removing files, and keeps them visible.                    |
