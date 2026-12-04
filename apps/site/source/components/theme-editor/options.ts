@@ -182,31 +182,134 @@ export function withAnswer(theme: TTheme, choice: TChoice, value: string): TThem
   return { ...theme, shared: { ...rest, ...chosen?.tokens } }
 }
 
-function preset(name: string, accentName: string, answers: readonly [TChoice, string][]): TTheme {
-  const colors = accents.find((item) => item.name === accentName)?.colors
+/** `color` is the name of one of the accents, or any hex color that holds white text. */
+function preset(name: string, color: string, answers: readonly [TChoice, string][]): TTheme {
+  const colors = color.startsWith('#')
+    ? customAccent(color)
+    : (accents.find((item) => item.name === color)?.colors ?? { light: {}, dark: {} })
   const start: TTheme = { name, light: {}, dark: {}, shared: {} }
 
   return answers.reduce(
     (theme, [choice, value]) => withAnswer(theme, choice, value),
-    withAccent(start, colors ?? { light: {}, dark: {} }),
+    withAccent(start, colors),
   )
 }
 
-export const presets: readonly TTheme[] = [
-  preset('frontier', 'Ink', []),
-  preset('ocean', 'Blue', []),
-  preset('iris', 'Violet', [[corners, 'large']]),
-  preset('forest', 'Green', [
-    [corners, 'small'],
-    [shadows, 'none'],
-  ]),
-  preset('rose', 'Rose', [[motion, 'snappy']]),
-  preset('terminal', 'Teal', [
-    [corners, 'none'],
-    [typefaces, 'mono'],
-    [density, 'compact'],
-  ]),
+export interface TCatalogTheme {
+  theme: TTheme
+  description: string
+  tags: readonly string[]
+}
+
+function entry(description: string, tags: readonly string[], theme: TTheme): TCatalogTheme {
+  return { description, tags, theme }
+}
+
+/** The themes the site offers. They are written here: there is nothing to upload to yet. */
+export const catalog: readonly TCatalogTheme[] = [
+  entry('The theme Frontier ships with.', ['Minimal'], preset('frontier', 'Ink', [])),
+  entry(
+    'A calm blue for products people keep open.',
+    ['Minimal', 'Calm'],
+    preset('ocean', 'Blue', []),
+  ),
+  entry(
+    'Violet with generous corners.',
+    ['Colorful', 'Soft'],
+    preset('iris', 'Violet', [[corners, 'large']]),
+  ),
+  entry(
+    'Flat, green, and a little square.',
+    ['Minimal', 'Calm'],
+    preset('forest', 'Green', [
+      [corners, 'small'],
+      [shadows, 'none'],
+    ]),
+  ),
+  entry('Rose that answers quickly.', ['Colorful'], preset('rose', 'Rose', [[motion, 'snappy']])),
+  entry(
+    'Monospaced and tight, for tools.',
+    ['Technical', 'Dense'],
+    preset('terminal', 'Teal', [
+      [corners, 'none'],
+      [typefaces, 'mono'],
+      [density, 'compact'],
+    ]),
+  ),
+  entry(
+    'Serif type and slow motion, for reading.',
+    ['Editorial', 'Calm'],
+    preset('paper', 'Amber', [
+      [typefaces, 'serif'],
+      [corners, 'small'],
+      [motion, 'calm'],
+    ]),
+  ),
+  entry(
+    'Round, roomy, and bright.',
+    ['Colorful', 'Soft'],
+    preset('candy', '#a21caf', [
+      [corners, 'large'],
+      [density, 'roomy'],
+    ]),
+  ),
+  entry(
+    'Compact rows for screens full of data.',
+    ['Dense', 'Technical'],
+    preset('ledger', '#3730a3', [
+      [typefaces, 'system'],
+      [density, 'compact'],
+      [corners, 'small'],
+    ]),
+  ),
+  entry(
+    'Warm orange with deep shadows.',
+    ['Colorful'],
+    preset('ember', '#c2410c', [[shadows, 'strong']]),
+  ),
+  entry(
+    'Black and white with hard edges.',
+    ['Minimal', 'Editorial'],
+    preset('mono', 'Ink', [
+      [corners, 'none'],
+      [shadows, 'none'],
+      [typefaces, 'system'],
+    ]),
+  ),
+  entry(
+    'Big targets and easy corners.',
+    ['Soft', 'Calm'],
+    preset('meadow', '#3f6212', [
+      [density, 'roomy'],
+      [corners, 'large'],
+      [shadows, 'none'],
+    ]),
+  ),
 ]
+
+export const presets: readonly TTheme[] = catalog.map(({ theme }) => theme)
+
+/** The themes with the tag, if one is given, whose name, description or tags hold the words. */
+export function findThemes(query: string, tag: string | null): readonly TCatalogTheme[] {
+  const words = query.trim().toLowerCase()
+
+  return catalog.filter(
+    ({ theme, description, tags }) =>
+      (tag === null || tags.includes(tag)) &&
+      [theme.name, description, ...tags].join(' ').toLowerCase().includes(words),
+  )
+}
+
+/** The themes that share the most tags with one, the catalogue order breaking ties. */
+export function relatedThemes(name: string, limit = 3): readonly TCatalogTheme[] {
+  const tags = catalog.find(({ theme }) => theme.name === name)?.tags ?? []
+  const shared = (item: TCatalogTheme) => item.tags.filter((tag) => tags.includes(tag)).length
+
+  return catalog
+    .filter((item) => item.theme.name !== name && shared(item) > 0)
+    .sort((a, b) => shared(b) - shared(a))
+    .slice(0, limit)
+}
 
 /** A theme made of an answer to every choice, picked by `pick`, which gives a number below 1. */
 export function shuffled(name: string, pick: () => number): TTheme {

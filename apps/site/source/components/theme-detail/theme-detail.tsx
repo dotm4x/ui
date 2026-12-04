@@ -1,0 +1,116 @@
+'use client'
+
+import { Badge, Button, CopyButton, SegmentedControl, SquarePen, Tabs } from '@rayscale/frontier'
+import { type ReactElement, useState } from 'react'
+
+import { HighlightedCode } from '#/components/documentation/highlighted-code.js'
+import { ThemeCard } from '#/components/theme-catalog/theme-catalog.js'
+import { Canvas } from '#/components/theme-editor/canvas.js'
+import { catalog, relatedThemes } from '#/components/theme-editor/options.js'
+import { encodeTheme, type TMode, toCss } from '#/components/theme-editor/theme.js'
+
+import '#/components/theme-editor/theme-editor.css'
+import './theme-detail.css'
+
+const views = [
+  { value: 'cards', label: 'Cards' },
+  { value: 'dashboard', label: 'Dashboard' },
+  { value: 'settings', label: 'Settings' },
+] as const
+
+/** One theme of the catalogue: what it looks like, and its stylesheet. */
+export function ThemeDetail({ name }: { name: string }): ReactElement | null {
+  const [mode, setMode] = useState<TMode>('light')
+  const item = catalog.find(({ theme }) => theme.name === name)
+
+  if (!item) {
+    return null
+  }
+
+  const { theme, description, tags } = item
+  const css = toCss(theme)
+  const related = relatedThemes(name)
+
+  return (
+    <div className="theme-detail">
+      <a className="theme-detail__back" href="/themes">
+        All themes
+      </a>
+      <header className="theme-detail__heading">
+        <div>
+          <h1>{theme.name}</h1>
+          <p>{description}</p>
+          <div className="theme-detail__row">
+            {tags.map((tag) => (
+              <Badge key={tag} variant="outline">
+                {tag}
+              </Badge>
+            ))}
+          </div>
+        </div>
+        <div className="theme-detail__row">
+          <Button asChild size="icon" variant="outline">
+            <a
+              data-native
+              aria-label={`Customize ${theme.name}`}
+              href={`/themes/editor#theme=${encodeTheme(theme)}`}
+            >
+              <SquarePen />
+            </a>
+          </Button>
+          {css !== '' && <CopyButton label="Copy" size="medium" value={css} variant="primary" />}
+        </div>
+      </header>
+
+      <Tabs defaultValue="cards">
+        <div className="theme-detail__bar">
+          <Tabs.List aria-label="Preview">
+            {views.map((view) => (
+              <Tabs.Trigger key={view.value} value={view.value}>
+                {view.label}
+              </Tabs.Trigger>
+            ))}
+          </Tabs.List>
+          <SegmentedControl
+            aria-label="Preview mode"
+            options={[
+              { label: 'Light', value: 'light' },
+              { label: 'Dark', value: 'dark' },
+            ]}
+            size="small"
+            value={mode}
+            onChange={(next) => {
+              setMode(next)
+            }}
+          />
+        </div>
+        {views.map((view) => (
+          <Tabs.Content key={view.value} value={view.value}>
+            <div
+              className="theme-editor__stage theme-detail__stage"
+              data-mode={mode}
+              data-theme="frontier"
+              style={{ ...theme.shared, ...theme[mode] }}
+            >
+              <Canvas view={view.value} />
+            </div>
+          </Tabs.Content>
+        ))}
+      </Tabs>
+
+      {/* Frontier itself changes nothing, so it has no stylesheet to take. */}
+      {css !== '' && <HighlightedCode code={css} language="css" title={`${theme.name}.css`} />}
+
+      {related.length > 0 && (
+        <section aria-labelledby="more-like-this" className="theme-detail__more">
+          <h2 id="more-like-this">More like this</h2>
+          <ul className="theme-catalog__grid">
+            {related.map((other) => (
+              <ThemeCard key={other.theme.name} item={other} mode={mode} />
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  )
+}

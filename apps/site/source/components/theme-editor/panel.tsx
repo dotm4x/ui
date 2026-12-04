@@ -4,14 +4,20 @@ import {
   Button,
   ColorPicker,
   ColorSwatch,
+  Input,
   Plus,
   Popover,
+  Search,
   SegmentedControl,
-  Select,
+  Tabs,
   ToggleGroup,
 } from '@rayscale/frontier'
-import type { ReactElement, ReactNode } from 'react'
+import { type ReactElement, type ReactNode, useState } from 'react'
 
+import type { TToken } from '#/components/token-reference/tokens.js'
+
+import { FontPicker } from './font-picker.js'
+import { LiveColorPicker } from './live-color-picker.js'
 import {
   accents,
   answerOf,
@@ -21,11 +27,12 @@ import {
   motion,
   shadows,
   type TChoice,
-  typefaces,
   withAccent,
   withAnswer,
 } from './options.js'
-import type { TTheme } from './theme.js'
+import type { TMode, TTheme } from './theme.js'
+import { groupTokens, searchTokens } from './token-groups.js'
+import { Variables } from './variables.js'
 
 function Section({ title, children }: { title: string; children: ReactNode }): ReactElement {
   return (
@@ -36,14 +43,29 @@ function Section({ title, children }: { title: string; children: ReactNode }): R
   )
 }
 
-/** The six decisions that make a theme. */
+/** The controls of a theme: one search over every variable, or a tab per kind. */
 export function Panel({
   theme,
   onChange,
+  mode,
+  onPreview,
+  tokens,
+  valueOf,
+  onSet,
 }: {
   theme: TTheme
   onChange: (theme: TTheme) => void
+  mode: TMode
+  onPreview: (values: { [token: string]: string }) => void
+  tokens: readonly TToken[]
+  valueOf: (token: string) => string
+  onSet: (token: string, value: string | undefined) => void
 }): ReactElement {
+  const [query, setQuery] = useState('')
+  const [tab, setTab] = useState<string | null>('colors')
+  const names = tokens.map(({ name }) => name)
+  const found = query.trim() ? searchTokens(names, query) : null
+  const variables = { mode, theme, valueOf, onChange: onSet, onPreview }
   const primary = theme.light['--frontier-color-primary']
   const accent = accents.find(
     (item) => item.colors.light['--frontier-color-primary'] === primary,
@@ -65,103 +87,146 @@ export function Panel({
 
   return (
     <>
-      <Section title="Accent">
-        <div className="theme-editor__accents">
-          <ToggleGroup
-            aria-label="Accent"
-            className="theme-editor__swatches"
-            type="single"
-            value={accent ?? null}
-            onValueChange={(name) => {
-              const chosen = accents.find((item) => item.name === name)
+      <Input
+        aria-label="Search variables"
+        leadingIcon={<Search />}
+        placeholder="Search variables"
+        value={query}
+        onChange={(event) => {
+          setQuery(event.target.value)
+        }}
+      />
+      {found?.length === 0 && <p role="status">No variable matches.</p>}
+      {found && found.length > 0 && <Variables {...variables} expanded groups={found} />}
+      {/* Kept while searching, so it comes back where it was. */}
+      {found === null && (
+        <Tabs value={tab} onValueChange={setTab}>
+          <Tabs.List aria-label="Controls" className="theme-editor__tabs">
+            <Tabs.Trigger value="colors">Colors</Tabs.Trigger>
+            <Tabs.Trigger value="typography">Typography</Tabs.Trigger>
+            <Tabs.Trigger value="layout">Layout</Tabs.Trigger>
+            <Tabs.Trigger value="effects">Effects</Tabs.Trigger>
+          </Tabs.List>
+          <Tabs.Content value="colors">
+            <div className="theme-editor__tab">
+              <Section title="Accent">
+                <div className="theme-editor__accents">
+                  <ToggleGroup
+                    aria-label="Accent"
+                    className="theme-editor__swatches"
+                    type="single"
+                    value={accent ?? null}
+                    onValueChange={(name) => {
+                      const chosen = accents.find((item) => item.name === name)
 
-              if (chosen) {
-                onChange(withAccent(theme, chosen.colors))
-              }
-            }}
-          >
-            {accents.map((item) => (
-              <ToggleGroup.Item key={item.name} aria-label={item.name} value={item.name}>
-                <ColorSwatch color={item.swatch} label={item.name} size="sm" />
-              </ToggleGroup.Item>
-            ))}
-          </ToggleGroup>
-          <Popover>
-            <Popover.Trigger>
-              <Button aria-label="Another color" size="icon-small" variant="outline">
-                <Plus />
-              </Button>
-            </Popover.Trigger>
-            <Popover.Content align="start" aria-label="Another color">
-              <ColorPicker.Root
-                value={primary?.startsWith('#') ? primary : '#2563eb'}
-                onValueChange={(color) => {
-                  onChange(withAccent(theme, customAccent(color)))
-                }}
-              >
-                <div className="theme-editor__picker">
-                  <ColorPicker.Area />
-                  <ColorPicker.Slider channel="hue" />
-                  <ColorPicker.Input label="Accent color" />
+                      if (chosen) {
+                        onChange(withAccent(theme, chosen.colors))
+                      }
+                    }}
+                  >
+                    {accents.map((item) => (
+                      <ToggleGroup.Item key={item.name} aria-label={item.name} value={item.name}>
+                        <ColorSwatch color={item.swatch} label={item.name} size="sm" />
+                      </ToggleGroup.Item>
+                    ))}
+                  </ToggleGroup>
+                  <Popover>
+                    <Popover.Trigger>
+                      <Button
+                        aria-label="Another color"
+                        className="theme-editor__another"
+                        size="icon-small"
+                        variant="ghost"
+                      >
+                        <Plus />
+                      </Button>
+                    </Popover.Trigger>
+                    <Popover.Content align="start" aria-label="Another color">
+                      <LiveColorPicker
+                        value={primary?.startsWith('#') ? primary : '#2563eb'}
+                        onPreview={(color) => {
+                          onPreview(customAccent(color)[mode])
+                        }}
+                        onCommit={(color) => {
+                          onChange(withAccent(theme, customAccent(color)))
+                        }}
+                      >
+                        <div className="theme-editor__picker">
+                          <ColorPicker.Area />
+                          <ColorPicker.Slider channel="hue" />
+                          <ColorPicker.Input label="Accent color" />
+                        </div>
+                      </LiveColorPicker>
+                    </Popover.Content>
+                  </Popover>
                 </div>
-              </ColorPicker.Root>
-            </Popover.Content>
-          </Popover>
-        </div>
-      </Section>
-      <Section title={corners.label}>
-        <ToggleGroup
-          aria-label={corners.label}
-          className="theme-editor__tiles"
-          type="single"
-          value={answerOf(theme, corners) ?? null}
-          onValueChange={(value) => {
-            if (value !== null) {
-              onChange(withAnswer(theme, corners, value))
-            }
-          }}
-        >
-          {corners.options.map((option) => (
-            <ToggleGroup.Item key={option.value} value={option.value}>
-              <span
-                aria-hidden="true"
-                className="theme-editor__corner"
-                data-corner={option.value}
+              </Section>
+              <h2 className="theme-editor__all">All variables</h2>
+              <Variables {...variables} groups={groupTokens(names, 'colors')} />
+            </div>
+          </Tabs.Content>
+          <Tabs.Content value="typography">
+            <div className="theme-editor__tab">
+              <FontPicker
+                label="Font"
+                value={valueOf('--frontier-font-family')}
+                onChange={(value) => {
+                  onSet('--frontier-font-family', value)
+                }}
               />
-              {option.label}
-            </ToggleGroup.Item>
-          ))}
-        </ToggleGroup>
-      </Section>
-      <Section title={typefaces.label}>
-        <Select.Root
-          value={answerOf(theme, typefaces) ?? null}
-          onValueChange={(value) => {
-            onChange(withAnswer(theme, typefaces, value ?? 'default'))
-          }}
-        >
-          <Select.Trigger aria-label={typefaces.label}>
-            <Select.Value>
-              {(value: string | null) =>
-                typefaces.options.find((option) => option.value === value)?.label ?? 'Custom'
-              }
-            </Select.Value>
-            <Select.Icon />
-          </Select.Trigger>
-          <Select.Content>
-            <Select.List>
-              {typefaces.options.map((option) => (
-                <Select.Item key={option.value} value={option.value}>
-                  {option.label}
-                </Select.Item>
-              ))}
-            </Select.List>
-          </Select.Content>
-        </Select.Root>
-      </Section>
-      {segmented(density)}
-      {segmented(shadows)}
-      {segmented(motion)}
+              <FontPicker
+                category="monospace"
+                label="Monospace font"
+                value={valueOf('--frontier-font-family-mono')}
+                onChange={(value) => {
+                  onSet('--frontier-font-family-mono', value)
+                }}
+              />
+              <h2 className="theme-editor__all">All variables</h2>
+              <Variables {...variables} groups={groupTokens(names, 'typography')} />
+            </div>
+          </Tabs.Content>
+          <Tabs.Content value="layout">
+            <div className="theme-editor__tab">
+              <Section title={corners.label}>
+                <ToggleGroup
+                  aria-label={corners.label}
+                  className="theme-editor__tiles"
+                  type="single"
+                  value={answerOf(theme, corners) ?? null}
+                  onValueChange={(value) => {
+                    if (value !== null) {
+                      onChange(withAnswer(theme, corners, value))
+                    }
+                  }}
+                >
+                  {corners.options.map((option) => (
+                    <ToggleGroup.Item key={option.value} value={option.value}>
+                      <span
+                        aria-hidden="true"
+                        className="theme-editor__corner"
+                        data-corner={option.value}
+                      />
+                      {option.label}
+                    </ToggleGroup.Item>
+                  ))}
+                </ToggleGroup>
+              </Section>
+              {segmented(density)}
+              <h2 className="theme-editor__all">All variables</h2>
+              <Variables {...variables} groups={groupTokens(names, 'layout')} />
+            </div>
+          </Tabs.Content>
+          <Tabs.Content value="effects">
+            <div className="theme-editor__tab">
+              {segmented(shadows)}
+              {segmented(motion)}
+              <h2 className="theme-editor__all">All variables</h2>
+              <Variables {...variables} groups={groupTokens(names, 'effects')} />
+            </div>
+          </Tabs.Content>
+        </Tabs>
+      )}
     </>
   )
 }

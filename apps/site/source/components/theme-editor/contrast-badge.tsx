@@ -1,7 +1,7 @@
 'use client'
 
-import { Badge, Button, Popover } from '@rayscale/frontier'
-import type { ReactElement } from 'react'
+import { Button, Check, Popover, TriangleAlert } from '@rayscale/frontier'
+import { memo, type ReactElement } from 'react'
 
 import { toRgb } from './colors.js'
 import { contrast } from './theme.js'
@@ -15,7 +15,7 @@ const pairs: readonly [string, string, string, number][] = [
 ]
 
 /** How many of the contrasts a theme must keep it passes, and each of them on demand. */
-export function ContrastBadge({
+function ContrastBadgeView({
   computed,
 }: {
   computed: { [token: string]: string }
@@ -34,10 +34,14 @@ export function ContrastBadge({
   return (
     <Popover>
       <Popover.Trigger>
-        <Button aria-label="Contrast" size="small" variant="ghost">
-          <Badge variant={passed === results.length ? 'secondary' : 'danger'}>
-            AA {passed}/{results.length}
-          </Badge>
+        <Button
+          aria-label={`Contrast: AA ${String(passed)} of ${String(results.length)} pass`}
+          className={passed === results.length ? undefined : 'theme-editor__failing'}
+          size="small"
+          variant="outline"
+        >
+          {passed === results.length ? <Check /> : <TriangleAlert />}
+          AA {passed}/{results.length}
         </Button>
       </Popover.Trigger>
       <Popover.Content align="end" aria-label="Contrast">
@@ -55,3 +59,6 @@ export function ContrastBadge({
     </Popover>
   )
 }
+
+// Reading each color draws on a canvas: too slow to repeat on every step of a drag.
+export const ContrastBadge = memo(ContrastBadgeView)

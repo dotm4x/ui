@@ -8,3 +8,4 @@ pnpm-lock.yaml
 
 # Generated icon metadata (see packages/frontier/scripts/generate-icons.ts)
 **/source/icons/metadata.generated.ts
+apps/site/source/components/theme-editor/google-fonts.json

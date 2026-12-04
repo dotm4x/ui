@@ -70,8 +70,8 @@ export function IconWall(): ReactElement {
         >
           Play all
         </Button>
-        <Button render={<a href="/documentation/icons" />} variant="outline">
-          See all {iconMetadata.length} icons
+        <Button asChild variant="outline">
+          <a href="/documentation/icons">See all {iconMetadata.length} icons</a>
         </Button>
       </div>
     </div>

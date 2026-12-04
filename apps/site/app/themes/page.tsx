@@ -1,26 +1,20 @@
 import type { Metadata } from 'next'
 import type { ReactElement } from 'react'
 
-import { SiteHeader } from '#/components/site-header/index.js'
-import { ThemeEditorSection } from '#/components/theme-editor/index.js'
-import { loadDocumentation } from '#/documentation/pages.js'
-import { searchGroups } from '#/documentation/search-entries.js'
+import { ThemeCatalog } from '#/components/theme-catalog/index.js'
+import { LandingLayout } from '#/layout/landing-layout.js'
 
 export const metadata: Metadata = {
-  title: 'Theme editor',
-  description: 'Build a theme for Frontier, see it on real components, and take its stylesheet.',
+  title: 'Themes',
+  description: 'Themes for Frontier: see each on real components, take its stylesheet, or edit it.',
 }
 
-/** The theme editor takes the whole window: no sidebar and no footer. */
-export default async function Page(): Promise<ReactElement> {
-  const { pages } = await loadDocumentation()
-
+export default function Page(): ReactElement {
   return (
-    <>
-      <SiteHeader search={searchGroups(pages)} />
-      <main aria-label="Theme editor">
-        <ThemeEditorSection />
+    <LandingLayout>
+      <main>
+        <ThemeCatalog />
       </main>
-    </>
+    </LandingLayout>
   )
 }

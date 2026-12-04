@@ -36,7 +36,7 @@ export function Home(): ReactElement {
           <h2 id="home-try">The real components</h2>
           <p>
             Everything below works. To give it your own look, open the{' '}
-            <a href="/themes">theme editor</a>.
+            <a href="/themes/editor">theme editor</a>.
           </p>
         </div>
         <Mosaic />

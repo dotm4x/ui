@@ -45,9 +45,11 @@ export function Hero(): ReactElement {
           one stylesheet.
         </p>
         <div className="hero__actions">
-          <Button render={<a href="/documentation/installation" />}>Get started</Button>
-          <Button render={<a href="/documentation/components" />} variant="outline">
-            Browse components
+          <Button asChild>
+            <a href="/documentation/installation">Get started</a>
+          </Button>
+          <Button asChild variant="outline">
+            <a href="/documentation/components">Browse components</a>
           </Button>
         </div>
         <div className="hero__install">

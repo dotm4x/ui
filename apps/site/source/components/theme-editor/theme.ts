@@ -1,3 +1,5 @@
+import { googleFontUrls } from './google-fonts.js'
+
 /**
  * A theme as the editor holds it: only the variables that differ from Frontier. Colors differ in
  * light and dark; everything else is shared by both modes.
@@ -43,7 +45,12 @@ export function toCss(theme: TTheme): string {
     block(`${selector}[data-mode='dark']`, theme.dark),
   ].filter(Boolean)
 
-  return blocks.length === 0 ? '/* Nothing differs from Frontier yet. */\n' : blocks.join('\n')
+  // An import only counts at the top of its file.
+  const imports = googleFontUrls(theme.shared).map((url) => `@import url('${url}');\n`)
+
+  return blocks.length === 0
+    ? '/* Nothing differs from Frontier yet. */\n'
+    : [...imports, ...blocks].join('\n')
 }
 
 // What a value may not hold: it would close the declaration or load something.

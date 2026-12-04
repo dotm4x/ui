@@ -9,26 +9,13 @@ import {
   NumberField,
   Popover,
   RotateCcw,
-  Search,
 } from '@rayscale/frontier'
 import { type ReactElement, useState } from 'react'
 
-import type { TToken } from '#/components/token-reference/tokens.js'
-
 import { toHex } from './colors.js'
-import { isColorToken, type TMode, type TTheme } from './theme.js'
-
-const groups: readonly [string, string, RegExp][] = [
-  ['accent', 'Accent colors', /color-(?:primary|on-primary|secondary|on-secondary)/],
-  ['surfaces', 'Surfaces', /color-surface/],
-  ['text', 'Text colors', /color-text/],
-  ['lines', 'Borders and focus', /(?:color-(?:border|focus)|--frontier-(?:border|focus))/],
-  ['status', 'Status colors', /color-(?:on-)?(?:danger|success|warning|info)/],
-  ['radius', 'Corners', /--frontier-radius/],
-  ['type', 'Type', /--frontier-(?:font-size|font-weight|line-height)/],
-  ['sizes', 'Sizes and spacing', /--frontier-(?:control-size|icon-size|item-height|spacing)/],
-  ['effects', 'Blur and duration', /--frontier-(?:blur|duration)/],
-]
+import { LiveColorPicker } from './live-color-picker.js'
+import { isColorToken, isSafeValue, type TMode, type TTheme } from './theme.js'
+import type { TTokenGroup } from './token-groups.js'
 
 const short = (token: string) => token.replace(/^--frontier-(?:color-)?/, '')
 
@@ -48,46 +35,87 @@ function stepOf(unit: string, token: string): number {
   return token.includes('font-weight') ? 100 : 1
 }
 
-/** Every variable of the system, grouped and searchable, for what the quick choices leave out. */
+/** A value typed by hand; the theme takes it on Enter or on leaving the field. */
+function TextValue({
+  label,
+  value,
+  onCommit,
+}: {
+  label: string
+  value: string
+  onCommit: (value: string) => void
+}): ReactElement {
+  const [draft, setDraft] = useState<string>()
+  const commit = () => {
+    const next = draft?.trim()
+    setDraft(undefined)
+
+    if (next && next !== value && isSafeValue(next)) {
+      onCommit(next)
+    }
+  }
+
+  return (
+    <Input
+      aria-label={label}
+      className="theme-editor__text"
+      spellCheck={false}
+      value={draft ?? value}
+      onBlur={commit}
+      onChange={(event) => {
+        setDraft(event.target.value)
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter') {
+          commit()
+        }
+      }}
+    />
+  )
+}
+
+/** The variables of one tab, grouped, for what the quick choices leave out. */
 export function Variables({
-  tokens,
+  groups,
+  expanded = false,
   theme,
   mode,
   valueOf,
   onChange,
+  onPreview,
 }: {
-  tokens: readonly TToken[]
+  groups: readonly TTokenGroup[]
   theme: TTheme
   mode: TMode
   /** What the preview shows for a variable. */
   valueOf: (token: string) => string
   onChange: (token: string, value: string | undefined) => void
+  /** Paints values without changing the theme yet. */
+  onPreview: (values: { [token: string]: string }) => void
+  /** Opens every group, as for the results of a search. */
+  expanded?: boolean
 }): ReactElement {
-  const [query, setQuery] = useState('')
-  const [open, setOpen] = useState<string[]>([])
-  const wanted = query.trim().toLowerCase()
-  const shown = groups
-    .map(([id, title, match]) => ({
-      id,
-      title,
-      tokens: tokens.filter(({ name }) => match.test(name) && name.includes(wanted)),
-    }))
-    .filter((group) => group.tokens.length > 0)
+  const [open, setOpen] = useState<string[]>(() => groups.slice(0, 1).map((group) => group.id))
 
-  const field = ({ name }: TToken) => {
+  const field = (name: string) => {
     const own = (isColorToken(name) ? theme[mode] : theme.shared)[name]
     const value = own ?? valueOf(name)
-    const reset = own !== undefined && (
-      <Button
-        aria-label={`Reset ${short(name)}`}
-        size="icon-small"
-        variant="ghost"
-        onClick={() => {
-          onChange(name, undefined)
-        }}
-      >
-        <RotateCcw />
-      </Button>
+    // The slot is there with or without the button, so the field never changes size.
+    const reset = (
+      <span className="theme-editor__reset">
+        {own !== undefined && (
+          <Button
+            aria-label={`Reset ${short(name)}`}
+            size="icon-small"
+            variant="ghost"
+            onClick={() => {
+              onChange(name, undefined)
+            }}
+          >
+            <RotateCcw />
+          </Button>
+        )}
+      </span>
     )
 
     if (isColorToken(name)) {
@@ -95,27 +123,59 @@ export function Variables({
         <div key={name} className="theme-editor__variable">
           <Popover>
             <Popover.Trigger>
-              <Button className="theme-editor__color" variant="ghost">
+              <Button
+                aria-label={`Pick ${short(name)}`}
+                className="theme-editor__color"
+                size="icon-small"
+                variant="ghost"
+              >
                 <ColorSwatch color={value || 'transparent'} label={short(name)} size="sm" />
-                <span>{short(name)}</span>
               </Button>
             </Popover.Trigger>
             <Popover.Content align="start" aria-label={short(name)}>
-              <ColorPicker.Root
+              <LiveColorPicker
                 value={toHex(value)}
-                onValueChange={(color) => {
+                onPreview={(color) => {
+                  onPreview({ [name]: color })
+                }}
+                onCommit={(color) => {
                   onChange(name, color)
                 }}
               >
                 <div className="theme-editor__picker">
                   <ColorPicker.Area />
                   <ColorPicker.Slider channel="hue" />
-                  <ColorPicker.Input label={short(name)} />
+                  <ColorPicker.Input label={`${short(name)} color`} />
                 </div>
-              </ColorPicker.Root>
+              </LiveColorPicker>
             </Popover.Content>
           </Popover>
+          <span className="theme-editor__name">{short(name)}</span>
           {reset}
+          <TextValue
+            label={short(name)}
+            value={value}
+            onCommit={(next) => {
+              onChange(name, next)
+            }}
+          />
+        </div>
+      )
+    }
+
+    // Lists, functions and words are not numbers: typed as they are.
+    if (!/^-?[\d.]+[a-z%]*$/i.test(value)) {
+      return (
+        <div key={name} className="theme-editor__variable">
+          <span className="theme-editor__name">{short(name)}</span>
+          {reset}
+          <TextValue
+            label={short(name)}
+            value={value}
+            onCommit={(next) => {
+              onChange(name, next)
+            }}
+          />
         </div>
       )
     }
@@ -125,6 +185,7 @@ export function Variables({
 
     return (
       <div key={name} className="theme-editor__variable">
+        {reset}
         <NumberField
           label={unit ? `${short(name)} (${unit})` : short(name)}
           min={name.includes('offset') ? -8 : 0}
@@ -135,31 +196,20 @@ export function Variables({
             onChange(name, next === null ? undefined : `${String(next)}${unit}`)
           }}
         />
-        {reset}
       </div>
     )
   }
 
   return (
     <div className="theme-editor__variables">
-      <Input
-        aria-label="Search variables"
-        leadingIcon={<Search />}
-        placeholder="Search variables"
-        value={query}
-        onChange={(event) => {
-          setQuery(event.target.value)
-        }}
-      />
       <Accordion
         type="multiple"
-        // A search opens what it found.
-        value={wanted ? shown.map((group) => group.id) : open}
+        value={expanded ? groups.map((group) => group.id) : open}
         onValueChange={setOpen}
       >
-        {shown.map((group) => (
+        {groups.map((group) => (
           <Accordion.Item key={group.id} title={group.title} value={group.id}>
-            <div className="theme-editor__list">{group.tokens.map(field)}</div>
+            <div className="theme-editor__list">{group.names.map(field)}</div>
           </Accordion.Item>
         ))}
       </Accordion>

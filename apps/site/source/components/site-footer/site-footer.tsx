@@ -48,7 +48,7 @@ export function SiteFooter(): ReactElement {
               <a href="/documentation/guidelines">Guidelines</a>
             </li>
             <li>
-              <a href="/themes">Theme editor</a>
+              <a href="/themes">Themes</a>
             </li>
           </ul>
         </Footer.Section>
