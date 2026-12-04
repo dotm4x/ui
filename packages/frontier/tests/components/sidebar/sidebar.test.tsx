@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
@@ -173,12 +173,17 @@ describe('Sidebar', () => {
 
     await user.click(screen.getByRole('button', { name: 'Close sidebar' }))
 
-    expect(screen.queryByRole('dialog', { name: 'Sidebar' })).not.toBeInTheDocument()
+    // The sheet leaves with a transition, so it is gone a moment later.
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog', { name: 'Sidebar' })).not.toBeInTheDocument()
+    })
 
     await user.click(screen.getByRole('button', { name: 'Open sidebar' }))
     await user.click(screen.getByRole('link', { name: 'Overview' }))
 
-    expect(screen.queryByRole('dialog', { name: 'Sidebar' })).not.toBeInTheDocument()
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog', { name: 'Sidebar' })).not.toBeInTheDocument()
+    })
   })
 
   it('toggles from the platform keyboard shortcut', async () => {
