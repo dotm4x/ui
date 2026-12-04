@@ -32,14 +32,14 @@ const meta = {
     defaultValue: 3,
     max: 5,
     precision: 1,
-    size: 'md',
+    size: 'medium',
     allowClear: false,
     readOnly: false,
     disabled: false,
   },
   argTypes: {
     precision: { control: 'inline-radio', options: [1, 0.5] },
-    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+    size: { control: 'inline-radio', options: ['small', 'medium', 'large'] },
     max: { control: { type: 'number', min: 1, max: 10 } },
     allowClear: { control: 'boolean' },
     readOnly: { control: 'boolean' },
@@ -73,9 +73,9 @@ export const Sizes: TStory = {
   },
   render: (args) => (
     <div style={{ display: 'grid', gap: '0.75rem' }}>
-      <Rating {...args} size="sm" />
-      <Rating {...args} size="md" />
-      <Rating {...args} size="lg" />
+      <Rating {...args} size="small" />
+      <Rating {...args} size="medium" />
+      <Rating {...args} size="large" />
     </div>
   ),
 }

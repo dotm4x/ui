@@ -25,7 +25,7 @@ export type TRatingProps = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'de
   /** Shows the rating without letting people change it. */
   readOnly?: boolean | undefined
   /** Size of the shapes. Defaults to `md`. */
-  size?: 'sm' | 'md' | 'lg' | undefined
+  size?: 'small' | 'medium' | 'large' | undefined
   /** Rating, in controlled mode. `0` is no rating. */
   value?: number | undefined
 }

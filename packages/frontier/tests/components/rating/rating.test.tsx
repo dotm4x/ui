@@ -180,9 +180,9 @@ describe('Rating', () => {
 
   it('applies the size, forwards the ref, and merges the class name', () => {
     const ref = createRef<HTMLDivElement>()
-    render(<Rating ref={ref} className="extra" size="lg" />)
+    render(<Rating ref={ref} className="extra" size="large" />)
 
-    expect(ref.current?.classList.contains('frontier-rating--lg')).toBe(true)
+    expect(ref.current?.classList.contains('frontier-rating--large')).toBe(true)
     expect(ref.current?.classList.contains('extra')).toBe(true)
   })
 })

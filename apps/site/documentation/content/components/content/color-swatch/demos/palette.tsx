@@ -6,7 +6,7 @@ export default function Palette() {
   return (
     <div style={{ display: 'flex', gap: '0.5rem' }}>
       {colors.map((color) => (
-        <ColorSwatch key={color} color={color} size="lg" />
+        <ColorSwatch key={color} color={color} size="large" />
       ))}
     </div>
   )

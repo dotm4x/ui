@@ -20,7 +20,7 @@ const meta = {
   },
   argTypes: {
     color: { control: 'color', description: 'The color to show, as any CSS color.' },
-    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+    size: { control: 'inline-radio', options: ['small', 'medium', 'large'] },
   },
 } satisfies Meta<typeof ColorSwatch>
 
@@ -40,9 +40,9 @@ export const Sizes: TStory = {
   },
   render: (args) => (
     <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-      <ColorSwatch {...args} size="sm" />
-      <ColorSwatch {...args} size="md" />
-      <ColorSwatch {...args} size="lg" />
+      <ColorSwatch {...args} size="small" />
+      <ColorSwatch {...args} size="medium" />
+      <ColorSwatch {...args} size="large" />
     </div>
   ),
 }
@@ -56,7 +56,7 @@ export const Palette: TStory = {
   render: (args) => (
     <div style={{ display: 'flex', gap: '0.5rem' }}>
       {['#ef4444', '#f59e0b', '#22c55e', '#2563eb', '#9333ea'].map((color) => (
-        <ColorSwatch key={color} {...args} color={color} size="lg" />
+        <ColorSwatch key={color} {...args} color={color} size="large" />
       ))}
     </div>
   ),
@@ -71,5 +71,5 @@ export const Transparent: TStory = {
       },
     },
   },
-  args: { color: 'rgb(37 99 235 / 40%)', size: 'lg' },
+  args: { color: 'rgb(37 99 235 / 40%)', size: 'large' },
 }

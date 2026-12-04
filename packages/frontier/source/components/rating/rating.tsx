@@ -39,7 +39,7 @@ export const Rating = forwardRef<HTMLDivElement, TRatingProps>(function Rating(
     onValueChange,
     precision = 1,
     readOnly = false,
-    size = 'md',
+    size = 'medium',
     value,
     ...props
   },

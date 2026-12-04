@@ -14,7 +14,7 @@ export type { TColorSwatchProps } from './types.js'
  * the transparency is visible. It forwards its ref and the attributes of a `span`.
  */
 export const ColorSwatch = forwardRef<HTMLSpanElement, TColorSwatchProps>(function ColorSwatch(
-  { className, color, label, size = 'md', style, ...props },
+  { className, color, label, size = 'medium', style, ...props },
   ref,
 ) {
   const customProperties: TCssCustomProperties = { '--_color': color }

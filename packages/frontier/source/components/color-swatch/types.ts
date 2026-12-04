@@ -7,5 +7,5 @@ export type TColorSwatchProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'
   /** Name read out for the color. Defaults to the color itself. */
   label?: string | undefined
   /** Size of the swatch. Defaults to `md`. */
-  size?: 'sm' | 'md' | 'lg' | undefined
+  size?: 'small' | 'medium' | 'large' | undefined
 }
