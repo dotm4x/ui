@@ -10,7 +10,7 @@ import { TableOfContents } from '@rayscale/frontier'
 
 export function Example() {
   return (
-    <TableOfContents.Root aria-label="On this page">
+    <TableOfContents aria-label="On this page">
       <TableOfContents.Header>On this page</TableOfContents.Header>
       <TableOfContents.List>
         <TableOfContents.Item href="#introduction" label="Introduction" />
@@ -20,7 +20,7 @@ export function Example() {
           </TableOfContents.List>
         </TableOfContents.Item>
       </TableOfContents.List>
-    </TableOfContents.Root>
+    </TableOfContents>
   )
 }
 ```
@@ -43,7 +43,7 @@ It lists the headings of the page and links to each, so people can jump to the p
 
 ## API reference
 
-### TableOfContents.Root
+### TableOfContents
 
 Renders a `<nav>`. `TableOfContents` is the same component. It accepts the attributes of an element.
 

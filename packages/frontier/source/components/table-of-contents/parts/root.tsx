@@ -5,7 +5,13 @@ import type { MouseEvent as ReactMouseEvent } from 'react'
 import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
 import { tableOfContentsContext, type TTableOfContentsContextValue } from '../context.js'
 import { getFragmentId } from '../helpers/fragment.js'
+import { useReach } from '../helpers/use-reach.js'
 import type { TTableOfContentsRootProps } from '../types.js'
+
+/** How far down the screen a section counts as reached. */
+const readingLine = 0.25
+/** How long a clicked entry stays marked while the page travels to it, in milliseconds. */
+const clickHold = 1200
 
 export const TableOfContentsRoot = forwardRef<HTMLElement, TTableOfContentsRootProps>(
   function TableOfContentsRoot(
@@ -24,6 +30,7 @@ export const TableOfContentsRoot = forwardRef<HTMLElement, TTableOfContentsRootP
     const [activeId, setActiveId] = useState<string | null>(null)
     const prefersReducedMotion = useReducedMotion() ?? false
     const indicatorId = useId()
+    const reach = useReach(rootRef, activeId)
     const setRootRef = useCallback(
       (node: HTMLElement | null) => {
         rootRef.current = node
@@ -36,73 +43,44 @@ export const TableOfContentsRoot = forwardRef<HTMLElement, TTableOfContentsRootP
       [ref],
     )
 
+    // Read from the positions on every scroll: an observer of a band of the screen misses the
+    // sections that a fast scroll carries past it between two frames.
     useEffect(() => {
-      const root = rootRef.current
-      if (!root || typeof IntersectionObserver === 'undefined') {
-        return undefined
-      }
-
-      const targets = new Map<Element, string>()
-      root.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((link) => {
-        const id = getFragmentId(link.getAttribute('href') ?? '')
-        if (id) {
-          const target = document.getElementById(id)
-          if (target) {
-            targets.set(target, id)
-          }
+      const measure = (): void => {
+        if (lastClickRef.current && Date.now() - lastClickRef.current.time < clickHold) {
+          return
         }
-      })
 
-      if (targets.size === 0) {
-        return undefined
+        const targets = Array.from(
+          rootRef.current?.querySelectorAll<HTMLAnchorElement>('a[href^="#"]') ?? [],
+        ).flatMap((link) => {
+          const id = getFragmentId(link.getAttribute('href') ?? '')
+          const target = id ? document.getElementById(id) : null
+
+          return id && target ? [{ id, top: target.getBoundingClientRect().top }] : []
+        })
+        const atBottom =
+          window.scrollY > 0 &&
+          window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8
+        // The last section to have gone up past the reading line, or else the first.
+        const passed = targets
+          .filter(({ top }) => top <= window.innerHeight * readingLine)
+          .sort((first, second) => second.top - first.top)[0]
+        const active = atBottom ? targets.at(-1) : (passed ?? targets[0])
+
+        if (active) {
+          setActiveId(active.id)
+        }
       }
 
-      const visibleTargets = new Map<Element, number>()
-      const targetTops = new Map<Element, number>()
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            targetTops.set(entry.target, entry.boundingClientRect.top)
-            if (entry.isIntersecting) {
-              visibleTargets.set(entry.target, entry.boundingClientRect.top)
-            } else {
-              visibleTargets.delete(entry.target)
-            }
-          })
+      measure()
+      // Captured, so the scroll of a container around the sections counts as well.
+      window.addEventListener('scroll', measure, { capture: true, passive: true })
+      window.addEventListener('resize', measure)
 
-          let activeTarget: Element | undefined = [...visibleTargets.entries()].sort(
-            ([, firstTop], [, secondTop]) => firstTop - secondTop,
-          )[0]?.[0]
-          if (!activeTarget) {
-            const atBottom =
-              window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8
-            if (atBottom) {
-              activeTarget = [...targets.keys()][targets.size - 1]
-            } else {
-              const passed = [...targetTops.entries()]
-                .filter(([, top]) => top <= 0)
-                .sort(([, firstTop], [, secondTop]) => secondTop - firstTop)[0]?.[0]
-              activeTarget = passed
-            }
-          }
-
-          if (lastClickRef.current && Date.now() - lastClickRef.current.time < 1200) {
-            return
-          }
-
-          const nextId = activeTarget ? (targets.get(activeTarget) ?? null) : null
-          if (nextId) {
-            setActiveId(nextId)
-          }
-        },
-        { rootMargin: '-15% 0px -75% 0px' },
-      )
-
-      targets.forEach((_, target) => {
-        observer.observe(target)
-      })
       return () => {
-        observer.disconnect()
+        window.removeEventListener('scroll', measure, { capture: true })
+        window.removeEventListener('resize', measure)
       }
     }, [children])
 
@@ -149,6 +127,7 @@ export const TableOfContentsRoot = forwardRef<HTMLElement, TTableOfContentsRootP
       activeId,
       handleLinkClick,
       prefersReducedMotion,
+      reach,
       side,
     }
 

@@ -3,7 +3,7 @@ import type { AnchorHTMLAttributes, HTMLAttributes, ReactNode } from 'react'
 /** Supported placement of the table of contents relative to its content. */
 export type TTableOfContentsSide = 'left' | 'right'
 
-/** Props for the navigation landmark rendered by {@link TableOfContents.Root}. */
+/** Props for the navigation landmark rendered by {@link TableOfContents}. */
 export type TTableOfContentsRootProps = HTMLAttributes<HTMLElement> & {
   children?: ReactNode | undefined
   /** Side on which the table of contents is placed. Defaults to `left`. */
