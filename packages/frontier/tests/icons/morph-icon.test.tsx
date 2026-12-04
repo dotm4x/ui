@@ -135,4 +135,27 @@ describe('MorphIcon', () => {
     expect(screen.getByTestId('icon').querySelector('rect')).toBeInTheDocument()
     expect(animate).not.toHaveBeenCalled()
   })
+
+  it('measures the lines of icons with no morph form, and changes their shape', () => {
+    // jsdom cannot measure a path, so every line is read as the same point.
+    Object.assign(SVGElement.prototype, {
+      getTotalLength: () => 1,
+      getPointAtLength: () => ({ x: 12, y: 12 }),
+    })
+    const { rerender } = render(<MorphIcon icon={Eye} data-testid="icon" />)
+    const element = screen.getByTestId('icon')
+
+    rerender(<MorphIcon icon={EyeOff} data-testid="icon" />)
+    act(() => morph().onUpdate?.(0.5))
+
+    expect(paths()[0]).toMatch(/^M12\.00 12\.00L/)
+
+    act(() => morph().onComplete?.())
+
+    expect(paths()).toEqual(drawn(EyeOff))
+    expect(screen.getByTestId('icon')).toBe(element)
+    expect(element).not.toHaveAttribute('data-enter')
+    Reflect.deleteProperty(SVGElement.prototype, 'getTotalLength')
+    Reflect.deleteProperty(SVGElement.prototype, 'getPointAtLength')
+  })
 })

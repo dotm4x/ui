@@ -4,6 +4,7 @@ import { animate, useReducedMotion } from 'motion/react'
 import { forwardRef, useEffect, useRef, useState } from 'react'
 
 import { AnimatedIcon } from './animated-icon.js'
+import { drawMorph, planMorph, readStrokes, type TStroke } from './helpers/auto-morph.js'
 import { mergeRefs } from './helpers/merge-refs.js'
 import { readSeconds } from './helpers/read-seconds.js'
 import type { TIconAnimation, TIconMorph, TIconNode, TMorphIconProps } from './types.js'
@@ -34,19 +35,23 @@ function toNodes(form: TIconMorph): TIconNode {
   })
 }
 
+/** What is on screen while one icon becomes another: a form written by hand, or measured lines. */
+type TBetween = { form: TIconMorph } | { strokes: TStroke[] }
+
 /**
- * An icon that turns into the next one when `icon` changes, such as play into pause. Icons with a
- * morph form change shape; any other pair fades, and the new icon plays its own animation.
+ * An icon that turns into the next one when `icon` changes, such as play into pause. Two icons with
+ * a morph form use it. Any other pair is compared: the same drawing rotated turns, close drawings
+ * change shape, and the rest swap, the new icon coming in and playing its own animation.
  */
 export const MorphIcon = forwardRef<SVGSVGElement, TMorphIconProps>(function MorphIcon(
   { animate: playing, icon, ...props },
   ref,
 ) {
   const node = useRef<SVGSVGElement>(null)
-  // The icon at rest, and whether it took the place of another.
-  const [rest, setRest] = useState({ icon, changed: false })
-  const [frame, setFrame] = useState<TIconMorph | undefined>(undefined)
-  const current = useRef<TIconMorph | undefined>(undefined)
+  // The icon at rest, and how many came in without changing shape.
+  const [rest, setRest] = useState({ icon, swaps: 0, swapped: false })
+  const [frame, setFrame] = useState<TIconNode>()
+  const current = useRef<TBetween>(undefined)
   const reduceMotion = useReducedMotion()
 
   useEffect(() => {
@@ -54,58 +59,83 @@ export const MorphIcon = forwardRef<SVGSVGElement, TMorphIconProps>(function Mor
       return undefined
     }
 
-    // A change half way starts from the shape on screen.
-    const from = current.current ?? rest.icon.morph
-    const to = icon.morph
-
-    const settle = () => {
+    const settle = (swapped: boolean) => {
       current.current = undefined
       setFrame(undefined)
-      setRest({ icon, changed: true })
+      setRest(({ swaps }) => ({ icon, swaps: swaps + Number(swapped), swapped }))
     }
 
-    if (!from || !to || reduceMotion) {
-      settle()
+    if (reduceMotion) {
+      settle(true)
       return undefined
     }
 
-    const playback = animate(0, 1, {
-      duration: node.current ? readSeconds(node.current, '--frontier-duration-enter', 0.36) : 0,
-      ease: [0.32, 0.72, 0, 1],
-      onUpdate: (progress) => {
-        current.current = mix(from, to, progress)
-        setFrame(current.current)
+    // A change half way starts from the shape on screen.
+    const between = current.current
+    const options = {
+      type: 'spring',
+      visualDuration: node.current
+        ? readSeconds(node.current, '--frontier-duration-enter', 0.36)
+        : 0,
+      bounce: 0.2,
+      onComplete: () => {
+        settle(false)
       },
-      onComplete: settle,
-    })
+    } as const
+    let from = rest.icon.morph
+
+    if (between) {
+      from = 'form' in between ? between.form : undefined
+    }
+
+    const to = icon.morph
+    let draw: (progress: number) => void
+
+    if (from && to) {
+      draw = (progress) => {
+        const form = mix(from, to, progress)
+
+        current.current = { form }
+        setFrame(toNodes(form))
+      }
+    } else {
+      const lines =
+        between && 'strokes' in between
+          ? between.strokes
+          : readStrokes(between ? toNodes(between.form) : rest.icon.iconNode)
+      const plan = planMorph(lines, readStrokes(icon.iconNode))
+
+      if (plan.kind === 'swap') {
+        settle(true)
+        return undefined
+      }
+
+      draw = (progress) => {
+        const { strokes, paths } = drawMorph(plan, progress)
+
+        current.current = { strokes }
+        setFrame(paths.map((d) => ['path', { d }]))
+      }
+    }
+
+    const playback = animate(0, 1, { ...options, onUpdate: draw })
 
     return () => {
       playback.stop()
     }
   }, [icon, rest.icon, reduceMotion])
 
-  if (frame || rest.icon.morph) {
-    return (
-      <AnimatedIcon
-        {...props}
-        ref={mergeRefs(node, ref)}
-        animate={playing}
-        animation={frame ? still : (rest.icon.animation ?? still)}
-        loop={rest.icon.loop}
-        iconNode={frame ? toNodes(frame) : rest.icon.iconNode}
-      />
-    )
-  }
-
-  const Rest = rest.icon
-
   return (
-    <Rest
-      key={Rest.displayName}
+    <AnimatedIcon
       {...props}
+      // A new element for an icon that comes in, so that it enters again.
+      key={rest.swaps}
       ref={mergeRefs(node, ref)}
-      animate={playing ?? rest.changed}
-      data-enter={rest.changed ? '' : undefined}
+      animate={playing ?? (rest.swapped && !frame)}
+      data-enter={rest.swapped && !frame ? '' : undefined}
+      animation={frame ? still : (rest.icon.animation ?? still)}
+      loop={rest.icon.loop}
+      iconNode={frame ?? rest.icon.iconNode}
     />
   )
 })

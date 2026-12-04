@@ -65,10 +65,11 @@ and call `play` when something happens. `play` resolves when the animation ends.
 ### Turning into another icon
 
 `MorphIcon` shows the icon given to `icon`, and turns it into the next one when it changes. `Play`,
-`Pause`, `Stop`, `X`, `Menu`, `Check`, `Copy`, `Plus`, `Minus`, the arrows, and the chevrons change
-shape between any two of them. Other pairs fade, and the new icon plays its animation. Media
-players, `CopyButton`, `PasswordInput`, `VoiceRecorder`, `ModelViewer`, and sorted data table
-columns use it.
+`Pause`, `Stop`, `X`, `Menu`, `Check`, `Copy`, `Plus`, `Minus`, the arrows, and the chevrons have
+a shape drawn for it. Any other pair is compared as it changes: the same drawing rotated turns,
+close drawings change shape, and the rest swap, the new icon coming in and playing its animation.
+Media players, `CopyButton`, `PasswordInput`, `VoiceRecorder`, `ModelViewer`, and sorted data
+table columns use it.
 
 <Demo name="morph" />
 
