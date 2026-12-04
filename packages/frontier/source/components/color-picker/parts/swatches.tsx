@@ -55,7 +55,7 @@ export const ColorPickerSwatches = forwardRef<HTMLDivElement, TColorSwatchesProp
           followTargetShape
           attributes={['data-checked']}
           className="frontier-color-swatches__ring"
-          selector="[data-checked]"
+          selector=":scope > [data-checked]"
         />
         {colors.map((color) => (
           <label

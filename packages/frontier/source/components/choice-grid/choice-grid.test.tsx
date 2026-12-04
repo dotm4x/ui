@@ -61,3 +61,45 @@ describe('ChoiceGrid', () => {
     ).toHaveLength(1)
   })
 })
+
+// Both surfaces look for their card among the children only; jsdom measures nothing to show it.
+describe('ChoiceGrid inside another', () => {
+  it('keeps the cards of the inner grid out of reach of the outer selectors', () => {
+    const { container } = render(
+      <ChoiceGrid aria-label="Outer">
+        <ChoiceGrid.Item value="a">
+          <ChoiceGrid aria-label="Inner" defaultValue="b">
+            <ChoiceGrid.Item value="b">B</ChoiceGrid.Item>
+          </ChoiceGrid>
+        </ChoiceGrid.Item>
+      </ChoiceGrid>,
+    )
+    const outer = container.firstElementChild
+
+    expect(outer?.querySelector(":scope > [data-choice][aria-pressed='true']")).toBeNull()
+  })
+})
+
+describe('ChoiceGrid links', () => {
+  it('is a plain link, outside the content of the card, with no chosen state', async () => {
+    const user = userEvent.setup()
+    render(
+      <ChoiceGrid aria-label="Pages">
+        <ChoiceGrid.Item aria-label="Button" href="/button">
+          <ChoiceGrid.Media>
+            <a href="/elsewhere">demo</a>
+          </ChoiceGrid.Media>
+        </ChoiceGrid.Item>
+      </ChoiceGrid>,
+    )
+    const link = screen.getByRole('link', { name: 'Button' })
+
+    expect(link).toHaveAttribute('href', '/button')
+    expect(link).not.toHaveAttribute('aria-pressed')
+    expect(link).toBeEmptyDOMElement()
+
+    await user.hover(link)
+
+    expect(link.parentElement).toHaveAttribute('data-highlighted')
+  })
+})

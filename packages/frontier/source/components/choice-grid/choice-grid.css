@@ -48,6 +48,18 @@
     opacity: 0.5;
   }
 
+  .frontier-choice-grid__link {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .frontier-choice-grid__link:focus-visible {
+    outline: var(--frontier-focus-width) solid var(--frontier-color-focus);
+    outline-offset: var(--frontier-focus-offset);
+  }
+
   .frontier-choice-grid__media {
     display: block;
     margin-block-end: var(--frontier-spacing-1);

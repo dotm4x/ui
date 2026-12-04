@@ -8,6 +8,7 @@ import {
   type KeyboardEvent,
   type RefAttributes,
   useContext,
+  useId,
   useState,
 } from 'react'
 
@@ -111,13 +112,14 @@ const ChoiceGridRoot = forwardRef<HTMLDivElement, TChoiceGridProps>(function Cho
           setHighlighted(undefined)
         }}
       >
-        <AnimatedHighlight followTargetShape />
+        {/* Own cards only: a card may hold another grid in its picture. */}
+        <AnimatedHighlight followTargetShape selector=":scope > [data-highlighted]" />
         {/* The border of the chosen card travels to the next one chosen. */}
         <AnimatedHighlight
           followTargetShape
           attributes={['aria-pressed']}
           className="frontier-choice-grid__ring"
-          selector="[data-choice][aria-pressed='true']"
+          selector=":scope > [data-choice][aria-pressed='true']"
         />
         {children}
       </div>
@@ -126,13 +128,33 @@ const ChoiceGridRoot = forwardRef<HTMLDivElement, TChoiceGridProps>(function Cho
 })
 
 const Item = forwardRef<HTMLButtonElement, TChoiceGridItemProps>(function ChoiceGridItem(
-  { value, className, onClick, onFocus, onPointerEnter, ...props },
+  { value = '', href, className, children, onClick, onFocus, onPointerEnter, ...props },
   ref,
 ) {
   const grid = useContext(choiceGridContext)
+  const id = useId()
 
   if (!grid) {
     throw new Error('ChoiceGrid.Item must be inside ChoiceGrid')
+  }
+
+  if (href !== undefined) {
+    // The link lies over the card instead of around it: a picture may hold links of its own.
+    return (
+      <div
+        className={classNames('frontier-choice-grid__item', className)}
+        data-highlighted={grid.highlighted === id ? '' : undefined}
+        onFocus={() => {
+          grid.highlight(id)
+        }}
+        onPointerEnter={() => {
+          grid.highlight(id)
+        }}
+      >
+        {children}
+        <a aria-label={props['aria-label']} className="frontier-choice-grid__link" href={href} />
+      </div>
+    )
   }
 
   const chosen = grid.value === value
@@ -163,7 +185,9 @@ const Item = forwardRef<HTMLButtonElement, TChoiceGridItemProps>(function Choice
         onPointerEnter?.(event)
         grid.highlight(value)
       }}
-    />
+    >
+      {children}
+    </button>
   )
 })
 
@@ -189,7 +213,7 @@ const part = (name: string, displayName: string) => {
 export interface TChoiceGridComponent extends ForwardRefExoticComponent<
   TChoiceGridProps & RefAttributes<HTMLDivElement>
 > {
-  /** One option: a button that holds its picture and its words. */
+  /** One option: a button that holds its picture and its words, or a link when it has `href`. */
   Item: typeof Item
   /** The picture of an option. */
   Media: ReturnType<typeof part>

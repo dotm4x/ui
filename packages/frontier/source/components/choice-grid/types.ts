@@ -14,7 +14,10 @@ export type TChoiceGridProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValu
 
 /** Props of `ChoiceGrid.Item`. */
 export type TChoiceGridItemProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'value'> & {
-  value: string
+  /** What choosing it reports. Needed unless the item is a link. */
+  value?: string | undefined
+  /** Makes the item a link to somewhere, with no chosen state. Name it with `aria-label`. */
+  href?: string | undefined
 }
 
 /** Props of the parts inside an item. */
