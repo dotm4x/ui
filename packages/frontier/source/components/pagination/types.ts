@@ -5,10 +5,12 @@ export type TPaginationSize = 'small' | 'medium'
 
 /** Props for the {@link Pagination} root, rendered as a navigation landmark. */
 export type TPaginationProps = Omit<ComponentPropsWithoutRef<'nav'>, 'children'> & {
-  /** The current page, counted from 1. Values outside the range are clamped for display only. */
-  page: number
   /** Total number of pages. Zero hides the page numbers. */
   pageCount: number
+  /** The current page, counted from 1. Values outside the range are clamped for display only. */
+  page?: number | undefined
+  /** The page at the start, in uncontrolled mode. Defaults to `1`. */
+  defaultPage?: number | undefined
   /** Called with the requested page. It is never called for the current page or an out-of-range page. */
   onPageChange?: ((page: number) => void) | undefined
   /** Number of page numbers shown on each side of the current page. Defaults to 1. */

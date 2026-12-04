@@ -1,4 +1,4 @@
-import { forwardRef } from 'react'
+import { forwardRef, useState } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { paginationContext } from '../context.js'
@@ -13,6 +13,7 @@ const defaultSiblingCount = 1
 export const PaginationRoot = forwardRef<HTMLElement, TPaginationProps>(function PaginationRoot(
   {
     page,
+    defaultPage = 1,
     pageCount,
     onPageChange,
     siblingCount = defaultSiblingCount,
@@ -25,13 +26,18 @@ export const PaginationRoot = forwardRef<HTMLElement, TPaginationProps>(function
   },
   ref,
 ) {
-  const currentPage = Math.min(Math.max(Math.floor(page), 1), Math.max(pageCount, 1))
+  const [uncontrolledPage, setUncontrolledPage] = useState(defaultPage)
+  const currentPage = Math.min(
+    Math.max(Math.floor(page ?? uncontrolledPage), 1),
+    Math.max(pageCount, 1),
+  )
 
   const goToPage = (target: number) => {
     if (disabled || target === currentPage || target < 1 || target > pageCount) {
       return
     }
 
+    setUncontrolledPage(target)
     onPageChange?.(target)
   }
 

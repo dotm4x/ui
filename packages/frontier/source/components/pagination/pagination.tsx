@@ -20,13 +20,6 @@ export type {
 export interface TPaginationComponent extends React.ForwardRefExoticComponent<
   TPaginationProps & React.RefAttributes<HTMLElement>
 > {
-  /**
-   * Shows a set of pages and navigation controls for a controlled page. The
-   * consumer owns the page state and decides what a page change does. With no
-   * children it renders the default layout, which composes the other parts.
-   * Forwards refs to the navigation element.
-   */
-  Root: typeof PaginationRoot
   /** Renders the button that jumps directly to the first page. */
   First: typeof PaginationFirst
   /** Renders the button that moves to the previous page. */
@@ -45,7 +38,6 @@ export interface TPaginationComponent extends React.ForwardRefExoticComponent<
 
 /** Page navigation for a controlled page. Compound: compose `Pagination.Items` with the page controls. */
 export const Pagination: TPaginationComponent = Object.assign(PaginationRoot, {
-  Root: PaginationRoot,
   First: PaginationFirst,
   Previous: PaginationPrevious,
   Items: PaginationItems,
