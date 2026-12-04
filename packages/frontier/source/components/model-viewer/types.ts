@@ -34,9 +34,11 @@ export type TModelViewerProps = Omit<HTMLAttributes<HTMLDivElement>, 'onError' |
   /** Strength of the shadow under the model, from `0` to `1`. Defaults to `1`. */
   shadowIntensity?: number | undefined
   /** Selected material variant, in controlled mode. */
-  variant?: string | undefined
+  materialVariant?: string | undefined
+  /** Material variant selected at the start, in uncontrolled mode. */
+  defaultMaterialVariant?: string | undefined
   /** Called when people pick a material variant of the model. */
-  onVariantChange?: ((variant: string) => void) | undefined
+  onMaterialVariantChange?: ((materialVariant: string) => void) | undefined
   /**
    * `surface` frames the model with its buttons. `plain` shows only the model: no
    * box or buttons, no zooming in the page, and a click opens the full view.

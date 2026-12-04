@@ -89,11 +89,12 @@ const Viewer = forwardRef<HTMLDivElement, TModelViewerProps>(function ModelViewe
     labels,
     onError,
     onLoad,
-    onVariantChange,
+    onMaterialVariantChange,
+    defaultMaterialVariant,
     poster,
     shadowIntensity = 1,
     src,
-    variant,
+    materialVariant,
     ...props
   },
   ref,
@@ -106,7 +107,9 @@ const Viewer = forwardRef<HTMLDivElement, TModelViewerProps>(function ModelViewe
   const [dialog, setDialog] = useState<HTMLDialogElement | null>(null)
   const [state, setState] = useState({ src, progress: 0, status: 'loading' })
   const [variants, setVariants] = useState<readonly string[]>([])
-  const [uncontrolledVariant, setUncontrolledVariant] = useState<string | undefined>(undefined)
+  const [uncontrolledVariant, setUncontrolledVariant] = useState<string | undefined>(
+    defaultMaterialVariant,
+  )
   const [expanded, setExpanded] = useState(false)
   const callbacks = useRef({ onError, onLoad })
   const opener = useRef<Element | null>(null)
@@ -118,7 +121,7 @@ const Viewer = forwardRef<HTMLDivElement, TModelViewerProps>(function ModelViewe
   const [leaving, setLeaving] = useState(false)
   // A new model starts loading again.
   const model = state.src === src ? state : { src, progress: 0, status: 'loading' }
-  const selected = variant ?? uncontrolledVariant ?? variants[0]
+  const selected = materialVariant ?? uncontrolledVariant ?? variants[0]
   // In the page a plain viewer leaves the wheel to the page.
   const quiet = plain && !expanded
   const zoomLocked = disableZoom || quiet
@@ -430,9 +433,9 @@ const Viewer = forwardRef<HTMLDivElement, TModelViewerProps>(function ModelViewe
               size="small"
               options={variants.map((name) => ({ value: name, label: name }))}
               value={selected ?? ''}
-              onChange={(next) => {
+              onValueChange={(next) => {
                 setUncontrolledVariant(next)
-                onVariantChange?.(next)
+                onMaterialVariantChange?.(next)
               }}
             />
           )}
