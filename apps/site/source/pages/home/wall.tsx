@@ -5,6 +5,7 @@ import { type ReactElement, useEffect, useRef } from 'react'
 
 import { columns } from './blocks.js'
 
+/** Where the loop starts, past the widest the edge effect gets. */
 const edge = 192
 /** Pixels a second. */
 const speed = 28
@@ -78,7 +79,8 @@ export function Wall(): ReactElement {
       role="region"
       orientation="horizontal"
       edgeEffect="blur"
-      edgeEffectSize={`${String(edge)}px`}
+      // A share of the window, so a phone keeps its middle sharp.
+      edgeEffectSize="clamp(2rem, 12vw, 12rem)"
     >
       <div className="wall__track">
         <Columns />

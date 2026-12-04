@@ -105,9 +105,10 @@ export const ScrollArea = forwardRef<HTMLDivElement, TScrollAreaProps>(function 
     ...style,
     ...(edgeEffectSize === undefined ? {} : { '--_scroll-area-edge-size': edgeEffectSize }),
   }
+  // An axis it does not scroll is left to what surrounds it, so the wheel still moves the page.
   const viewportStyle: CSSProperties = {
-    ...(verticalAxis ? {} : { overflowY: 'hidden' }),
-    ...(horizontalAxis ? {} : { overflowX: 'hidden' }),
+    ...(verticalAxis ? {} : { overflowY: 'hidden', overscrollBehaviorY: 'auto' }),
+    ...(horizontalAxis ? {} : { overflowX: 'hidden', overscrollBehaviorX: 'auto' }),
   }
 
   return (

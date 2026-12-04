@@ -464,3 +464,16 @@ describe('ScrollArea', () => {
     })
   })
 })
+
+describe('scroll chaining', () => {
+  it('holds only the axes it scrolls, so the page still scrolls over it', () => {
+    render(
+      <ScrollArea orientation="horizontal" data-testid="viewport">
+        Content
+      </ScrollArea>,
+    )
+
+    expect(screen.getByTestId('viewport').style.overscrollBehaviorY).toBe('auto')
+    expect(screen.getByTestId('viewport').style.overscrollBehaviorX).toBe('')
+  })
+})
