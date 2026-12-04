@@ -3,6 +3,7 @@ import {
   Children,
   type ElementType,
   type FocusEvent,
+  forwardRef,
   isValidElement,
   type MouseEvent,
   type PointerEvent,
@@ -24,19 +25,22 @@ export type { TButtonProps, TButtonSize, TButtonVariant } from './types.js'
  * Renders a native button with optional hover and press animations. Respects
  * reduced-motion preferences and defaults `type` to `button`.
  */
-export function Button({
-  variant = 'primary',
-  size = 'medium',
-  disabled = false,
-  asChild = false,
-  className,
-  children,
-  whileHover,
-  whileTap,
-  transition,
-  type = 'button',
-  ...props
-}: TButtonProps): ReactElement {
+export const Button = forwardRef<HTMLButtonElement, TButtonProps>(function Button(
+  {
+    variant = 'primary',
+    size = 'medium',
+    disabled = false,
+    asChild = false,
+    className,
+    children,
+    whileHover,
+    whileTap,
+    transition,
+    type = 'button',
+    ...props
+  },
+  ref,
+) {
   const reduceMotion = useReducedMotion()
   const grow = useGrowMotion()
   const motionDisabled = disabled || reduceMotion
@@ -63,13 +67,6 @@ export function Button({
     const handlePropsClick = (props as { onClick?: (event: MouseEvent) => void }).onClick
 
     const motionAndHtmlProps = { ...props }
-    delete motionAndHtmlProps.variant
-    delete motionAndHtmlProps.size
-    delete motionAndHtmlProps.asChild
-    delete motionAndHtmlProps.disabled
-    delete motionAndHtmlProps.type
-    delete motionAndHtmlProps.children
-    delete motionAndHtmlProps.className
 
     const Component = MotionComponent
 
@@ -77,6 +74,8 @@ export function Button({
       <Component
         {...motionAndHtmlProps}
         {...childProps}
+        // The child keeps its own ref when the button was given none.
+        ref={ref ?? (childProps.ref as typeof ref)}
         // The icon moves on a press, not as the pointer passes.
         data-icon-press=""
         aria-disabled={disabled ? true : (childProps['aria-disabled'] as boolean | undefined)}
@@ -111,6 +110,7 @@ export function Button({
   return (
     <motion.button
       {...props}
+      ref={ref}
       data-icon-press=""
       type={type}
       disabled={disabled}
@@ -131,4 +131,4 @@ export function Button({
       <span className="frontier-button__content">{children}</span>
     </motion.button>
   )
-}
+})

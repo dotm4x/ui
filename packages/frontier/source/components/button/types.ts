@@ -9,7 +9,6 @@ export type TButtonSize = 'small' | 'medium' | 'large' | 'icon' | 'icon-small' |
 
 /** Props for {@link Button}, including Motion props. */
 export type TButtonProps = Omit<HTMLMotionProps<'button'>, 'disabled' | 'children'> & {
-  [key: string]: unknown
   /** Button content. Icon-only buttons need an accessible name. */
   children?: ReactNode | undefined
   /** Visual appearance. Defaults to `primary`. */

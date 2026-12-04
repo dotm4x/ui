@@ -4,7 +4,7 @@ import type { TButtonProps, TButtonSize, TButtonVariant } from '../button/button
 
 export type TCopyButtonProps = Omit<
   TButtonProps,
-  'children' | 'onClick' | 'size' | 'type' | 'variant'
+  'children' | 'onClick' | 'onCopy' | 'onError' | 'size' | 'type' | 'variant'
 > & {
   /** Text copied to the clipboard. */
   value: string
