@@ -14,7 +14,6 @@ export type {
 export interface TCollapsibleComponent extends React.ForwardRefExoticComponent<
   TCollapsibleProps & React.RefAttributes<HTMLDivElement>
 > {
-  Root: typeof CollapsibleRoot
   /** Button that toggles the content of its collapsible section. */
   Trigger: typeof CollapsibleTrigger
   /** Region revealed by the collapsible trigger. */
@@ -23,7 +22,6 @@ export interface TCollapsibleComponent extends React.ForwardRefExoticComponent<
 
 /** Shows and hides a section of content. Compound: `Collapsible.Trigger` toggles `Collapsible.Content`. */
 export const Collapsible: TCollapsibleComponent = Object.assign(CollapsibleRoot, {
-  Root: CollapsibleRoot,
   Trigger: CollapsibleTrigger,
   Content: CollapsibleContent,
 })

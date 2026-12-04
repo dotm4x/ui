@@ -10,7 +10,7 @@ import { Stepper } from '@rayscale/frontier'
 
 export function Example() {
   return (
-    <Stepper.Root defaultValue={2}>
+    <Stepper defaultValue={2}>
       <Stepper.List aria-label="Checkout">
         <Stepper.Item value={1}>
           <Stepper.Indicator />
@@ -21,7 +21,7 @@ export function Example() {
           <Stepper.Title>Shipping</Stepper.Title>
         </Stepper.Item>
       </Stepper.List>
-    </Stepper.Root>
+    </Stepper>
   )
 }
 ```
@@ -64,7 +64,7 @@ Pass `value` and `onValueChange` to control the stepper from the page. The steps
 
 ## API reference
 
-### Stepper.Root
+### Stepper
 
 Renders a `<div>` that holds the steps and the content of the current step. It forwards its ref and the attributes of a `div`, except `defaultValue`.
 

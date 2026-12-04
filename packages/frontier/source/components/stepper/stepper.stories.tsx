@@ -17,7 +17,7 @@ function WizardExample() {
 
   return (
     <div style={{ display: 'grid', gap: '24px' }}>
-      <Stepper.Root value={step} onValueChange={setStep}>
+      <Stepper value={step} onValueChange={setStep}>
         <Stepper.List aria-label="Account setup">
           <Stepper.Item value={1}>
             <Stepper.Indicator />
@@ -41,7 +41,7 @@ function WizardExample() {
         <Stepper.Panel value={3} style={panelStyle}>
           Check your details before you finish.
         </Stepper.Panel>
-      </Stepper.Root>
+      </Stepper>
       <div style={{ display: 'flex', gap: '8px', justifyContent: 'space-between' }}>
         <Button
           variant="outline"
@@ -118,7 +118,7 @@ export const Default: TStory = {
     },
   },
   render: (args) => (
-    <Stepper.Root {...args}>
+    <Stepper {...args}>
       <Stepper.List aria-label="Account setup">
         {[1, 2, 3, 4].map((value) => (
           <Stepper.Item key={value} value={value}>
@@ -142,7 +142,7 @@ export const Default: TStory = {
         <strong>Review</strong>
         <div>Check your details before you finish.</div>
       </Stepper.Panel>
-    </Stepper.Root>
+    </Stepper>
   ),
 }
 
@@ -155,7 +155,7 @@ export const Labeled: TStory = {
     },
   },
   render: (args) => (
-    <Stepper.Root {...args}>
+    <Stepper {...args}>
       <Stepper.List aria-label="Checkout">
         {['Cart', 'Shipping', 'Payment', 'Review'].map((title, index) => (
           <Stepper.Item key={title} value={index + 1}>
@@ -164,7 +164,7 @@ export const Labeled: TStory = {
           </Stepper.Item>
         ))}
       </Stepper.List>
-    </Stepper.Root>
+    </Stepper>
   ),
 }
 
@@ -181,7 +181,7 @@ export const Icons: TStory = {
     defaultValue: 2,
   },
   render: (args) => (
-    <Stepper.Root {...args}>
+    <Stepper {...args}>
       <Stepper.List aria-label="Account setup">
         <Stepper.Item value={1}>
           <Stepper.Indicator>
@@ -208,7 +208,7 @@ export const Icons: TStory = {
           <Stepper.Title>Done</Stepper.Title>
         </Stepper.Item>
       </Stepper.List>
-    </Stepper.Root>
+    </Stepper>
   ),
 }
 
@@ -226,7 +226,7 @@ export const Vertical: TStory = {
     defaultValue: 3,
   },
   render: (args) => (
-    <Stepper.Root {...args}>
+    <Stepper {...args}>
       <Stepper.List aria-label="Order status">
         <Stepper.Item value={1}>
           <Stepper.Indicator />
@@ -253,7 +253,7 @@ export const Vertical: TStory = {
         <strong>Shipped</strong>
         <div>Your order is on its way to you.</div>
       </Stepper.Panel>
-    </Stepper.Root>
+    </Stepper>
   ),
 }
 

@@ -23,7 +23,7 @@ export function useStepperContext(): TStepperContextValue {
   const context = useContext(stepperContext)
 
   if (!context) {
-    throw new Error('Stepper parts must be rendered inside Stepper.Root.')
+    throw new Error('Stepper parts must be rendered inside Stepper.')
   }
 
   return context

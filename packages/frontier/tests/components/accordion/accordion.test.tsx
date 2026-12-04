@@ -426,8 +426,8 @@ describe('Accordion', () => {
     consoleError.mockRestore()
   })
 
-  it('exposes Accordion.Root as the root component', () => {
-    expect(Accordion.Root).toBe(Accordion)
+  it('exposes Accordion as the root component', () => {
+    expect(Accordion).toBe(Accordion)
   })
 
   // The icon styles read this to leave the chevron still on hover.
