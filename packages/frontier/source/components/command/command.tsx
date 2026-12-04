@@ -25,6 +25,7 @@ export type {
   TCommandItemProps,
   TCommandListProps,
   TCommandProps,
+  TCommandRootProps,
   TCommandSeparatorProps,
 } from './types.js'
 

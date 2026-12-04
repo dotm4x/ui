@@ -122,7 +122,7 @@ describe('Toolbar', () => {
               { label: 'Full', value: 'full' },
             ]}
             defaultValue="fit"
-            onChange={onChange}
+            onValueChange={onChange}
           />
         </Toolbar.Widget>
       </Toolbar>,

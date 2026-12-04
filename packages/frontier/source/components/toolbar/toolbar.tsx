@@ -136,9 +136,12 @@ const ToolbarWidget = forwardRef<HTMLDivElement, TToolbarWidgetProps>(function T
   )
 })
 
-type TToolbarComponent = ForwardRefExoticComponent<
+type TToolbarRootComponent = ForwardRefExoticComponent<
   TToolbarProps & RefAttributes<HTMLDivElement>
-> & {
+>
+
+/** The toolbar and its parts. */
+export interface TToolbarComponent extends TToolbarRootComponent {
   Button: typeof ToolbarButton
   Group: typeof ToolbarGroup
   Input: typeof ToolbarInput

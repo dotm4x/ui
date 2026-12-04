@@ -15,6 +15,7 @@ export type {
   TNavigationMenuContentProps,
   TNavigationMenuGroupProps,
   TNavigationMenuItemProps,
+  TNavigationMenuLayout,
   TNavigationMenuLinkProps,
   TNavigationMenuListProps,
   TNavigationMenuProps,

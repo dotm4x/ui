@@ -259,7 +259,12 @@ function SortableItem<TValue>({
   )
 }
 
-type TSortableComponent = typeof SortableRoot & { Item: typeof SortableItem }
+type TSortableRootComponent = typeof SortableRoot
+
+/** The list and its item. */
+export interface TSortableComponent extends TSortableRootComponent {
+  Item: typeof SortableItem
+}
 
 /**
  * A list that people put in order. Each item has a handle: they drag it, or press Space on it, move
