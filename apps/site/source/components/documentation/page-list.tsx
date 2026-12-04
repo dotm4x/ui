@@ -5,6 +5,7 @@ import type { ReactElement } from 'react'
 
 import { renderSidebarIcon } from '#/documentation/icons.js'
 import type { TDocumentationPage } from '#/documentation/types.js'
+import { sitePath } from '#/site-path.js'
 
 import { createHeading } from './documentation-heading.js'
 
@@ -45,7 +46,7 @@ function PageCards({ pages }: { pages: readonly TDocumentationPage[] }): ReactEl
           <Card as="article" className="documentation-page-list__card">
             <Card.Header>
               <Card.Title as="h3">
-                <a href={page.path}>{page.frontmatter.title}</a>
+                <a href={sitePath(page.path)}>{page.frontmatter.title}</a>
               </Card.Title>
               {page.frontmatter.description ? (
                 <Card.Description>{page.frontmatter.description}</Card.Description>
@@ -85,7 +86,7 @@ export function PageList({
         return (
           <section key={page.path} className="documentation-page-list__group" aria-labelledby={id}>
             <GroupHeading id={id}>
-              <a className="documentation-page-list__group-link" href={page.path}>
+              <a className="documentation-page-list__group-link" href={sitePath(page.path)}>
                 {renderSidebarIcon(page.frontmatter.icon)}
                 {page.frontmatter.title}
               </a>

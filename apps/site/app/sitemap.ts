@@ -13,7 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return ['/', '/themes', '/themes/editor', ...themes, ...pages.map((page) => page.path)].map(
     (path) => ({
-      url: new URL(path, siteUrl).href,
+      url: `${siteUrl}${path}`,
     }),
   )
 }

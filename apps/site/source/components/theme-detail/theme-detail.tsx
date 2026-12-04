@@ -8,6 +8,7 @@ import { type ReactElement, useState } from 'react'
 import { HighlightedCode } from '#/components/documentation/highlighted-code.js'
 import { ThemeCard } from '#/components/theme-catalog/theme-catalog.js'
 import { Canvas } from '#/components/theme-editor/canvas.js'
+import { sitePath } from '#/site-path.js'
 
 import '#/components/theme-editor/theme-editor.css'
 import './theme-detail.css'
@@ -33,7 +34,7 @@ export function ThemeDetail({ name }: { name: string }): ReactElement | null {
 
   return (
     <div className="theme-detail">
-      <a className="theme-detail__back" href="/themes">
+      <a className="theme-detail__back" href={sitePath('/themes')}>
         All themes
       </a>
       <header className="theme-detail__heading">
@@ -53,7 +54,7 @@ export function ThemeDetail({ name }: { name: string }): ReactElement | null {
             <a
               data-native
               aria-label={`Customize ${theme.name}`}
-              href={`/themes/editor#theme=${encodeTheme(theme)}`}
+              href={sitePath(`/themes/editor#theme=${encodeTheme(theme)}`)}
             >
               <SquarePen />
             </a>

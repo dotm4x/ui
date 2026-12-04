@@ -6,6 +6,7 @@ import { type ReactElement, useMemo, useState } from 'react'
 
 import { renderSidebarIcon } from '#/documentation/icons.js'
 import type { TDocumentationNavigationNode } from '#/documentation/types.js'
+import { sitePath } from '#/site-path.js'
 
 import { useDocumentationNavigation } from './documentation-provider.js'
 
@@ -13,7 +14,7 @@ function toTreeNode(node: TDocumentationNavigationNode): TTreeNode {
   return {
     id: node.id,
     label: node.label,
-    href: node.href,
+    href: node.href === undefined ? undefined : sitePath(node.href),
     icon: renderSidebarIcon(node.icon),
     children: node.children?.map(toTreeNode),
   }

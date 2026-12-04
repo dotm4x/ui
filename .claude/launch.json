@@ -18,6 +18,12 @@
       "runtimeExecutable": "pnpm",
       "runtimeArgs": ["--filter", "@frontier/mcp", "dev"],
       "port": 8787
+    },
+    {
+      "name": "site-worker",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@frontier/site", "preview:worker"],
+      "port": 8788
     }
   ]
 }

@@ -10,6 +10,7 @@ import { Logo } from '#/components/logo/index.js'
 import { ModeToggle } from '#/components/mode/index.js'
 import { SiteSearch } from '#/components/site-search/index.js'
 import type { TSearchGroup } from '#/documentation/search-entries.js'
+import { sitePath } from '#/site-path.js'
 
 import { useNarrow } from './use-narrow.js'
 
@@ -45,7 +46,7 @@ export function SiteHeader({ search }: TSiteHeaderProps): ReactElement {
   return (
     <>
       <Header mode="dynamic" className="site-header">
-        <a className="site-header__brand" href="/" aria-label="Frontier">
+        <a className="site-header__brand" href={sitePath('/')} aria-label="Frontier">
           <Logo />
         </a>
         {!bottomBar && (
@@ -53,7 +54,7 @@ export function SiteHeader({ search }: TSiteHeaderProps): ReactElement {
             <NavigationMenu.List>
               {links.map((link) => (
                 <NavigationMenu.Item key={link.href}>
-                  <NavigationMenu.Link href={link.href} active={current === link.href}>
+                  <NavigationMenu.Link href={sitePath(link.href)} active={current === link.href}>
                     {link.label}
                   </NavigationMenu.Link>
                 </NavigationMenu.Item>

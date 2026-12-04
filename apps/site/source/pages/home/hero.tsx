@@ -13,6 +13,8 @@ import {
 } from '@rayscale/frontier'
 import { type ReactElement, useEffect, useState } from 'react'
 
+import { sitePath } from '#/site-path.js'
+
 const install = 'pnpm add @rayscale/frontier'
 
 // Each one turns into the next, so the first thing on the page moves with a purpose.
@@ -46,10 +48,10 @@ export function Hero(): ReactElement {
         </p>
         <div className="hero__actions">
           <Button asChild>
-            <a href="/documentation/installation">Get started</a>
+            <a href={sitePath('/documentation/installation')}>Get started</a>
           </Button>
           <Button asChild variant="outline">
-            <a href="/documentation/components">Browse components</a>
+            <a href={sitePath('/documentation/components')}>Browse components</a>
           </Button>
         </div>
         <div className="hero__install">

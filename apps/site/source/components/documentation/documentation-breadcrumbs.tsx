@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import type { ReactElement } from 'react'
 
 import { getBreadcrumbs } from '#/documentation/navigation.js'
+import { sitePath } from '#/site-path.js'
 
 import { useDocumentationPages } from './documentation-provider.js'
 
@@ -19,7 +20,7 @@ export function DocumentationBreadcrumbs(): ReactElement {
       {trail.map((crumb, index) => (
         <Breadcrumb.Item
           key={crumb.href}
-          href={index === trail.length - 1 ? undefined : crumb.href}
+          href={index === trail.length - 1 ? undefined : sitePath(crumb.href)}
           current={index === trail.length - 1}
         >
           {crumb.label}

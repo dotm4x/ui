@@ -5,7 +5,7 @@ export function llmsIndex(pages: readonly TDocumentationPage[], siteUrl: string)
   const lines = pages.map(({ path, frontmatter }) => {
     const about = frontmatter.description ? `: ${frontmatter.description}` : ''
 
-    return `- [${frontmatter.title}](${new URL(path, siteUrl).href})${about}`
+    return `- [${frontmatter.title}](${siteUrl}${path})${about}`
   })
 
   return `# Frontier

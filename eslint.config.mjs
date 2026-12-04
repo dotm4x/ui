@@ -66,6 +66,7 @@ export default defineConfig(
       '**/node_modules/**',
       '**/dist/**',
       '**/.wrangler/**',
+      '**/.assets/**',
       '**/coverage/**',
       '**/build/**',
       '**/.pnpm-store/**',

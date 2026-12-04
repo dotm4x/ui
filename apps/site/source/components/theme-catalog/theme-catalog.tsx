@@ -15,6 +15,8 @@ import {
 } from '@rayscale/frontier'
 import { type ReactElement, useState } from 'react'
 
+import { sitePath } from '#/site-path.js'
+
 import './theme-catalog.css'
 
 const tags = [...new Set(catalog.flatMap((item) => item.tags))].sort()
@@ -56,14 +58,14 @@ export function ThemeCard({ item, mode }: { item: TCatalogTheme; mode: TMode }):
       <a
         aria-hidden="true"
         className="theme-catalog__cover"
-        href={`/themes/${item.theme.name}`}
+        href={sitePath(`/themes/${item.theme.name}`)}
         tabIndex={-1}
       >
         <Preview item={item} mode={mode} />
       </a>
       <div className="theme-catalog__about">
         <h2>
-          <a href={`/themes/${item.theme.name}`}>{item.theme.name}</a>
+          <a href={sitePath(`/themes/${item.theme.name}`)}>{item.theme.name}</a>
         </h2>
         <p>{item.description}</p>
         <div className="theme-catalog__row">
@@ -78,7 +80,7 @@ export function ThemeCard({ item, mode }: { item: TCatalogTheme; mode: TMode }):
             <a
               data-native
               aria-label={`Customize ${item.theme.name}`}
-              href={`/themes/editor#theme=${encodeTheme(item.theme)}`}
+              href={sitePath(`/themes/editor#theme=${encodeTheme(item.theme)}`)}
             >
               <SquarePen />
             </a>
@@ -108,7 +110,7 @@ export function ThemeCatalog(): ReactElement {
           <p>A theme changes colors, type, corners, and motion. The components stay the same.</p>
         </div>
         <Button asChild>
-          <a data-native href="/themes/editor">
+          <a data-native href={sitePath('/themes/editor')}>
             Make your own
           </a>
         </Button>

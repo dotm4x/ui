@@ -3,6 +3,8 @@
 import { Card } from '@rayscale/frontier'
 import { type ComponentType, lazy, type ReactElement, Suspense } from 'react'
 
+import { sitePath } from '#/site-path.js'
+
 interface TPiece {
   title: string
   href: string
@@ -85,7 +87,7 @@ const pieces: readonly TPiece[] = [
   ],
 ].map(([title, slug, load]) => ({
   title: title as string,
-  href: `/documentation/components/${slug as string}`,
+  href: sitePath(`/documentation/components/${slug as string}`),
   Example: lazy(load as () => Promise<{ default: ComponentType }>),
 }))
 

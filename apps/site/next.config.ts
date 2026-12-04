@@ -13,6 +13,8 @@ const config: NextConfig = {
   // The site is plain files: every page is rendered at build time.
   output: 'export',
   reactStrictMode: true,
+  // Set to serve the site from a folder of a domain, such as `/frontier`.
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH ?? '',
   // Shared with the MCP server, and kept as TypeScript sources.
   transpilePackages: ['@frontier/themes'],
   // Next blocks the scripts of the dev server for any origin but localhost, so a phone on the local

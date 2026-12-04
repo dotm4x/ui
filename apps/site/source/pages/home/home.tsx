@@ -1,5 +1,7 @@
 import type { ReactElement } from 'react'
 
+import { sitePath } from '#/site-path.js'
+
 import { Hero } from './hero.js'
 import { IconWall } from './icon-wall.js'
 import { Mosaic } from './mosaic.js'
@@ -36,7 +38,7 @@ export function Home(): ReactElement {
           <h2 id="home-try">The real components</h2>
           <p>
             Everything below works. To give it your own look, open the{' '}
-            <a href="/themes/editor">theme editor</a>.
+            <a href={sitePath('/themes/editor')}>theme editor</a>.
           </p>
         </div>
         <Mosaic />
@@ -80,7 +82,7 @@ export function Home(): ReactElement {
           <h2 id="home-agents">Ready for your coding assistant</h2>
           <p>
             Point it at{' '}
-            <a href="/llms.txt" data-native="">
+            <a href={sitePath('/llms.txt')} data-native="">
               llms.txt
             </a>
             : every component and guide, in plain text.

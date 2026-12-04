@@ -10,7 +10,9 @@
     "build": "next build --webpack",
     "typecheck": "next typegen && tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "build:worker": "node scripts/build-worker.mjs",
+    "preview:worker": "wrangler dev --port 8788"
   },
   "dependencies": {
     "@frontier/themes": "workspace:*",
@@ -34,6 +36,7 @@
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "jsdom": "31.0.0",
-    "vitest": "5.1.0"
+    "vitest": "5.1.0",
+    "wrangler": "^4.170.0"
   }
 }

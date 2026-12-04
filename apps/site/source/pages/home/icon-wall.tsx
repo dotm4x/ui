@@ -9,6 +9,8 @@ import {
 } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
+import { sitePath } from '#/site-path.js'
+
 const names = [
   'bell',
   'trash',
@@ -56,7 +58,11 @@ export function IconWall(): ReactElement {
       <ul className="icon-wall__grid">
         {wall.map(({ name, Icon }) => (
           <li key={name}>
-            <a aria-label={name} className="icon-wall__icon" href={`/documentation/icons/${name}`}>
+            <a
+              aria-label={name}
+              className="icon-wall__icon"
+              href={sitePath(`/documentation/icons/${name}`)}
+            >
               <Icon controls={all} size={28} />
             </a>
           </li>
@@ -71,7 +77,7 @@ export function IconWall(): ReactElement {
           Play all
         </Button>
         <Button asChild variant="outline">
-          <a href="/documentation/icons">See all {iconMetadata.length} icons</a>
+          <a href={sitePath('/documentation/icons')}>See all {iconMetadata.length} icons</a>
         </Button>
       </div>
     </div>

@@ -4,6 +4,7 @@ import { Footer } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
 import { Logo } from '#/components/logo/index.js'
+import { sitePath } from '#/site-path.js'
 
 import './site-footer.css'
 
@@ -22,16 +23,16 @@ export function SiteFooter(): ReactElement {
           <Footer.Heading>Documentation</Footer.Heading>
           <ul className="site-footer__links">
             <li>
-              <a href="/documentation">Introduction</a>
+              <a href={sitePath('/documentation')}>Introduction</a>
             </li>
             <li>
-              <a href="/documentation/installation">Installation</a>
+              <a href={sitePath('/documentation/installation')}>Installation</a>
             </li>
             <li>
-              <a href="/documentation/theming">Theming</a>
+              <a href={sitePath('/documentation/theming')}>Theming</a>
             </li>
             <li>
-              <a href="/documentation/changelog">Changelog</a>
+              <a href={sitePath('/documentation/changelog')}>Changelog</a>
             </li>
           </ul>
         </Footer.Section>
@@ -39,16 +40,16 @@ export function SiteFooter(): ReactElement {
           <Footer.Heading>Library</Footer.Heading>
           <ul className="site-footer__links">
             <li>
-              <a href="/documentation/components">Components</a>
+              <a href={sitePath('/documentation/components')}>Components</a>
             </li>
             <li>
-              <a href="/documentation/icons">Icons</a>
+              <a href={sitePath('/documentation/icons')}>Icons</a>
             </li>
             <li>
-              <a href="/documentation/guidelines">Guidelines</a>
+              <a href={sitePath('/documentation/guidelines')}>Guidelines</a>
             </li>
             <li>
-              <a href="/themes">Themes</a>
+              <a href={sitePath('/themes')}>Themes</a>
             </li>
           </ul>
         </Footer.Section>
@@ -62,7 +63,7 @@ export function SiteFooter(): ReactElement {
               <a href="https://www.npmjs.com/package/@rayscale/frontier">npm</a>
             </li>
             <li>
-              <a href="/llms.txt" data-native="">
+              <a href={sitePath('/llms.txt')} data-native="">
                 llms.txt
               </a>
             </li>
