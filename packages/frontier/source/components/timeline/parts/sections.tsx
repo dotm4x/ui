@@ -26,7 +26,7 @@ export const TimelineRoot = forwardRef<HTMLOListElement, TTimelineProps>(functio
 })
 
 export const TimelineItem = forwardRef<HTMLLIElement, TTimelineItemProps>(function TimelineItem(
-  { className, tone = 'neutral', ...props },
+  { className, variant = 'neutral', ...props },
   ref,
 ) {
   return (
@@ -34,7 +34,7 @@ export const TimelineItem = forwardRef<HTMLLIElement, TTimelineItemProps>(functi
       {...props}
       ref={ref}
       className={classNames('frontier-timeline__item', className)}
-      data-tone={tone}
+      data-variant={variant}
     />
   )
 })

@@ -22,15 +22,13 @@ export type {
   TTimelineProps,
   TTimelineTimeProps,
   TTimelineTitleProps,
-  TTimelineTone,
+  TTimelineVariant,
 } from './types.js'
 
 export interface TTimelineComponent extends ForwardRefExoticComponent<
   TTimelineProps & RefAttributes<HTMLOListElement>
 > {
-  /** The ordered list of events. It is the timeline itself. */
-  Root: typeof TimelineRoot
-  /** One event. Its `tone` sets the color of its indicator. */
+  /** One event. Its `variant` sets the color of its indicator. */
   Item: typeof TimelineItem
   /** The mark of an event: a dot, or a circle around the icon you pass. */
   Indicator: typeof TimelineIndicator
@@ -50,7 +48,6 @@ export interface TTimelineComponent extends ForwardRefExoticComponent<
  * `Timeline.Content`, and add `Timeline.Title`, `Timeline.Time`, and `Timeline.Description`.
  */
 export const Timeline: TTimelineComponent = Object.assign(TimelineRoot, {
-  Root: TimelineRoot,
   Item: TimelineItem,
   Indicator: TimelineIndicator,
   Content: TimelineContent,

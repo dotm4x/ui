@@ -10,7 +10,7 @@ import type {
 export type TTimelineOrientation = 'vertical' | 'horizontal'
 
 /** Meaning of an event, shown in the color of its indicator. */
-export type TTimelineTone = 'neutral' | 'info' | 'success' | 'warning' | 'danger'
+export type TTimelineVariant = 'neutral' | 'info' | 'success' | 'warning' | 'danger'
 
 /** Props for the {@link Timeline} component. It is an ordered list, so it takes the props of an `ol`. */
 export type TTimelineProps = OlHTMLAttributes<HTMLOListElement> & {
@@ -21,7 +21,7 @@ export type TTimelineProps = OlHTMLAttributes<HTMLOListElement> & {
 /** Props for `Timeline.Item`, which is one event. */
 export type TTimelineItemProps = LiHTMLAttributes<HTMLLIElement> & {
   /** Meaning of the event. Defaults to `neutral`. */
-  tone?: TTimelineTone | undefined
+  variant?: TTimelineVariant | undefined
 }
 
 /** Props for `Timeline.Indicator`. Without children it is a dot; with an icon it is a circle around it. */

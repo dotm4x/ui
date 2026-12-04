@@ -11,7 +11,7 @@ import { Timeline } from '@rayscale/frontier'
 export function Example() {
   return (
     <Timeline aria-label="Order history">
-      <Timeline.Item tone="success">
+      <Timeline.Item variant="success">
         <Timeline.Indicator />
         <Timeline.Content>
           <Timeline.Title>Delivered</Timeline.Title>
@@ -38,7 +38,7 @@ Put the newest event first or last, but keep one order for the whole list. A tim
 
 ### Default
 
-Without content, the indicator is a dot. Its color follows the `tone` of the event.
+Without content, the indicator is a dot. Its color follows the `variant` of the event.
 
 <Demo name="default" />
 
@@ -74,9 +74,9 @@ Renders an `<ol>`. It forwards its ref and the attributes of an `ol`. Give it an
 
 Renders one event as an `<li>`. It forwards its ref and the attributes of an `li`.
 
-| Prop   | Type                                                        | Default     | Description                                   |
-| ------ | ----------------------------------------------------------- | ----------- | --------------------------------------------- |
-| `tone` | `'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'neutral'` | Meaning of the event, as the indicator color. |
+| Prop      | Type                                                        | Default     | Description                                   |
+| --------- | ----------------------------------------------------------- | ----------- | --------------------------------------------- |
+| `variant` | `'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'neutral'` | Meaning of the event, as the indicator color. |
 
 ### Timeline.Indicator
 
@@ -100,8 +100,8 @@ Gives the details of the event. It renders a `<p>`.
 
 ## Accessibility
 
-<Callout title="Say the tone in the text">
-  The indicator is hidden from assistive technology and its color is not enough to tell the tone.
+<Callout title="Say the variant in the text">
+  The indicator is hidden from assistive technology and its color is not enough to tell the variant.
   Write it in the title, such as "Deployment failed", so everyone gets it.
 </Callout>
 
