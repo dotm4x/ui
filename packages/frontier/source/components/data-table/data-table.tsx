@@ -174,7 +174,7 @@ export function DataTable<TData extends RowData>({
             <Table.Row>
               <Table.Cell colSpan={allColumns.length}>
                 {emptyState ?? (
-                  <Empty size="compact">
+                  <Empty size="small">
                     <Empty.Title>{noResultsLabel}</Empty.Title>
                     <Empty.Description>{noResultsDescription}</Empty.Description>
                   </Empty>

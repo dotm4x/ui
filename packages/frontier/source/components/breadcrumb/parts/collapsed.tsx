@@ -6,7 +6,7 @@ import { renderHiddenEntry } from '../helpers/slots.js'
 
 export function BreadcrumbCollapsed({ entries }: { entries: ReactNode[] }): ReactElement {
   return (
-    <DropdownMenu.Root>
+    <DropdownMenu>
       <DropdownMenu.Trigger>
         <button
           type="button"
@@ -17,6 +17,6 @@ export function BreadcrumbCollapsed({ entries }: { entries: ReactNode[] }): Reac
         </button>
       </DropdownMenu.Trigger>
       <DropdownMenu.Content align="start">{entries.map(renderHiddenEntry)}</DropdownMenu.Content>
-    </DropdownMenu.Root>
+    </DropdownMenu>
   )
 }

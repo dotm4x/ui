@@ -140,7 +140,7 @@ export const TagsInput = forwardRef<HTMLInputElement, TTagsInputProps>(function 
   }
 
   return (
-    <Field.Root
+    <Field
       data-invalid={invalidState || undefined}
       data-readonly={readOnly ? true : undefined}
       disabled={disabled}
@@ -295,6 +295,6 @@ export const TagsInput = forwardRef<HTMLInputElement, TTagsInputProps>(function 
       <span aria-live="polite" className="frontier-visually-hidden" role="status">
         {announcement}
       </span>
-    </Field.Root>
+    </Field>
   )
 })

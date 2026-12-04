@@ -110,7 +110,7 @@ export const MentionsInput = forwardRef<HTMLDivElement, TMentionsInputProps>(fun
   const customProperties: TCssCustomProperties = { '--_rows': String(singleLine ? 1 : rows) }
 
   return (
-    <Field.Root
+    <Field
       data-invalid={invalidState || undefined}
       data-readonly={readOnly ? true : undefined}
       disabled={disabled}
@@ -167,6 +167,6 @@ export const MentionsInput = forwardRef<HTMLDivElement, TMentionsInputProps>(fun
         </Field.Error>
       )}
       {name !== undefined && <input name={name} type="hidden" value={text} />}
-    </Field.Root>
+    </Field>
   )
 })

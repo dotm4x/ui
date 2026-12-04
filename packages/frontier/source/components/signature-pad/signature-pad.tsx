@@ -96,7 +96,7 @@ export const SignaturePad = forwardRef<HTMLDivElement, TSignaturePadProps>(funct
   }
 
   return (
-    <Field.Root
+    <Field
       {...props}
       ref={ref}
       className={classNames('frontier-signature-pad', className)}
@@ -220,6 +220,6 @@ export const SignaturePad = forwardRef<HTMLDivElement, TSignaturePadProps>(funct
           }
         />
       )}
-    </Field.Root>
+    </Field>
   )
 })

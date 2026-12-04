@@ -119,7 +119,7 @@ const Editor = forwardRef<HTMLDivElement, TRichTextEditorProps>(function RichTex
     .join(' ')
 
   return (
-    <Field.Root
+    <Field
       data-invalid={invalidState || undefined}
       data-readonly={readOnly ? true : undefined}
       disabled={disabled}
@@ -175,7 +175,7 @@ const Editor = forwardRef<HTMLDivElement, TRichTextEditorProps>(function RichTex
         </Field.Error>
       )}
       {name !== undefined && <input name={name} type="hidden" value={text} />}
-    </Field.Root>
+    </Field>
   )
 })
 

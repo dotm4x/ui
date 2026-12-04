@@ -21,7 +21,7 @@ export function BreadcrumbMenuLink({
 
 export function BreadcrumbDropdown({ label, items }: TBreadcrumbDropdownProps): ReactElement {
   return (
-    <DropdownMenu.Root>
+    <DropdownMenu>
       <DropdownMenu.Trigger>
         <button type="button" className="frontier-breadcrumb__trigger">
           {label}
@@ -35,6 +35,6 @@ export function BreadcrumbDropdown({ label, items }: TBreadcrumbDropdownProps): 
           </BreadcrumbMenuLink>
         ))}
       </DropdownMenu.Content>
-    </DropdownMenu.Root>
+    </DropdownMenu>
   )
 }

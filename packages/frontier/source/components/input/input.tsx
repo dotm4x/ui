@@ -59,7 +59,7 @@ export const Input = forwardRef<HTMLInputElement, TInputProps>(function Input(
   const invalidAttribute = invalid || Boolean(error) ? true : ariaInvalid
 
   return (
-    <Field.Root
+    <Field
       data-invalid={invalidState || undefined}
       data-readonly={props.readOnly ? true : undefined}
       disabled={props.disabled}
@@ -99,6 +99,6 @@ export const Input = forwardRef<HTMLInputElement, TInputProps>(function Input(
           {error}
         </Field.Error>
       )}
-    </Field.Root>
+    </Field>
   )
 })

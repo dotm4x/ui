@@ -156,13 +156,13 @@ export const PhoneInput = forwardRef<HTMLInputElement, TPhoneInputProps>(functio
           >
             {open && (
               // A field of its own, or the search would take the label of the phone number.
-              <Field.Root>
+              <Field>
                 <Command items={groups()}>
                   <Command.Input aria-label={text.search} placeholder={text.search} />
                   <Command.List className="frontier-phone-input__list" aria-label={text.country} />
                   <Command.Empty>{text.empty}</Command.Empty>
                 </Command>
-              </Field.Root>
+              </Field>
             )}
           </Popover.Content>
         </Popover>

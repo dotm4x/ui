@@ -37,7 +37,7 @@ function MaybeTooltip({
   }
 
   return (
-    <Tooltip content={text} placement="right">
+    <Tooltip content={text} side="right">
       {children}
     </Tooltip>
   )
@@ -105,7 +105,7 @@ export function TreeItem({ node, level }: TTreeItemProps): ReactElement {
 
     return (
       <li className="frontier-tree__item">
-        <Collapsible.Root
+        <Collapsible
           className="frontier-tree__branch"
           data-tree-stagger={beenOpened ? 'true' : undefined}
           open={expandedState}
@@ -120,7 +120,7 @@ export function TreeItem({ node, level }: TTreeItemProps): ReactElement {
               ))}
             </ul>
           </Collapsible.Content>
-        </Collapsible.Root>
+        </Collapsible>
       </li>
     )
   }

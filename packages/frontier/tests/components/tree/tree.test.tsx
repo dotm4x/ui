@@ -433,9 +433,9 @@ describe('Tree', () => {
 
   it('can render inside Sidebar.Tree without a second highlight', () => {
     const { container } = render(
-      <Sidebar.Root defaultOpen={false}>
+      <Sidebar defaultOpen={false}>
         <Sidebar.Tree aria-label="Contents" items={items} />
-      </Sidebar.Root>,
+      </Sidebar>,
     )
 
     expect(screen.getByRole('list', { name: 'Contents' })).toBeInTheDocument()

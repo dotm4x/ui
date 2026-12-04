@@ -57,7 +57,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TTextareaProps>(function
   const invalidAttribute = invalid || Boolean(error) ? true : ariaInvalid
 
   return (
-    <Field.Root
+    <Field
       data-invalid={invalidState || undefined}
       data-readonly={props.readOnly ? true : undefined}
       disabled={props.disabled}
@@ -88,6 +88,6 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TTextareaProps>(function
           {error}
         </Field.Error>
       )}
-    </Field.Root>
+    </Field>
   )
 })

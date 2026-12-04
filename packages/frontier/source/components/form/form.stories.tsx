@@ -85,7 +85,7 @@ export const Groups: TStory = {
   render: () => (
     <SubmitDemo>
       <Input label="Name" name="name" />
-      <Fieldset.Root>
+      <Fieldset>
         <Fieldset.Legend>Preferences</Fieldset.Legend>
         <CheckboxGroup label="Topics" defaultValue={['news']}>
           <CheckboxGroup.Item name="topics" value="news" label="News" />
@@ -95,7 +95,7 @@ export const Groups: TStory = {
           <RadioGroupItem value="daily" label="Daily" />
           <RadioGroupItem value="weekly" label="Weekly" />
         </RadioGroup>
-      </Fieldset.Root>
+      </Fieldset>
       <Button type="submit">Save</Button>
     </SubmitDemo>
   ),

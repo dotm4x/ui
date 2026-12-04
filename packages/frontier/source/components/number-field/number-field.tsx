@@ -124,7 +124,7 @@ export const NumberField = forwardRef<HTMLInputElement, TNumberFieldProps>(funct
   )
 
   return (
-    <Field.Root
+    <Field
       data-invalid={invalidState || undefined}
       data-readonly={readOnly ? true : undefined}
       disabled={disabled}
@@ -180,6 +180,6 @@ export const NumberField = forwardRef<HTMLInputElement, TNumberFieldProps>(funct
           {error}
         </Field.Error>
       )}
-    </Field.Root>
+    </Field>
   )
 })

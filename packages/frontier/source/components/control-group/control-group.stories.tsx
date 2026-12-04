@@ -117,7 +117,7 @@ export const SelectComposition: TStory = {
   },
   render: () => (
     <ControlGroup aria-label="Filter controls">
-      <Select.Root defaultValue="all">
+      <Select defaultValue="all">
         <Select.Trigger aria-label="Category">
           <Select.Value placeholder="Category" />
           <Select.Icon />
@@ -129,7 +129,7 @@ export const SelectComposition: TStory = {
             <Select.Item value="private">Private</Select.Item>
           </Select.List>
         </Select.Content>
-      </Select.Root>
+      </Select>
       <Button variant="outline">Apply</Button>
     </ControlGroup>
   ),
@@ -155,7 +155,7 @@ export const FieldAndSelectComposition: TStory = {
   render: () => (
     <ControlGroup aria-label="Search and filter">
       <Input aria-label="Search notes" placeholder="Search notes" />
-      <Select.Root defaultValue="all">
+      <Select defaultValue="all">
         <Select.Trigger aria-label="Category">
           <Select.Value placeholder="Category" />
           <Select.Icon />
@@ -167,7 +167,7 @@ export const FieldAndSelectComposition: TStory = {
             <Select.Item value="private">Private</Select.Item>
           </Select.List>
         </Select.Content>
-      </Select.Root>
+      </Select>
     </ControlGroup>
   ),
   play: async ({ canvasElement }) => {
@@ -194,13 +194,13 @@ export const SplitButton: TStory = {
     <ControlGroup aria-label="Save actions">
       <Button>Save</Button>
       <ControlGroup.Separator />
-      <DropdownMenu.Root>
+      <DropdownMenu>
         <DropdownMenu.Trigger>More save options</DropdownMenu.Trigger>
         <DropdownMenu.Content>
           <DropdownMenu.Item>Save as a copy</DropdownMenu.Item>
           <DropdownMenu.Item>Save and close</DropdownMenu.Item>
         </DropdownMenu.Content>
-      </DropdownMenu.Root>
+      </DropdownMenu>
     </ControlGroup>
   ),
 }

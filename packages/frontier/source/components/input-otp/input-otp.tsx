@@ -91,7 +91,7 @@ export const InputOTP = forwardRef<HTMLInputElement, TInputOTPProps>(function In
   const resolvedGroups = resolveGroups(length, groups)
 
   return (
-    <Field.Root
+    <Field
       data-invalid={invalidState || undefined}
       data-readonly={readOnly ? true : undefined}
       disabled={disabled}
@@ -143,6 +143,6 @@ export const InputOTP = forwardRef<HTMLInputElement, TInputOTPProps>(function In
           {error}
         </Field.Error>
       )}
-    </Field.Root>
+    </Field>
   )
 })
