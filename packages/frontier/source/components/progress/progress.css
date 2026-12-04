@@ -158,4 +158,12 @@
       animation: none;
     }
   }
+
+  .frontier-progress--success {
+    --_progress-color: var(--frontier-color-success);
+  }
+
+  .frontier-progress--danger {
+    --_progress-color: var(--frontier-color-danger);
+  }
 }

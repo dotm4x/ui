@@ -59,17 +59,14 @@ A new value animates from the previous one.
 
 Renders a `<div>` with the `progressbar` role and forwards its attributes. The table lists the props `Progress` adds.
 
-| Prop         | Type                                                                          | Default     | Description                                                                                                  |
-| ------------ | ----------------------------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------ |
-| `value`      | `number`                                                                      | —           | Current progress, kept between `0` and `max`. Leave it out for indeterminate progress.                       |
-| `max`        | `number`                                                                      | `100`       | Value that means the task is done. Zero, negative, and non-finite values fall back to `100`.                 |
-| `thickness`  | `number \| string`                                                            | —           | Height of the bar or stroke width of the ring. A number is pixels, and a string is any CSS length.           |
-| `color`      | `'primary' \| 'success' \| 'danger' \| string`                                | `'primary'` | Color of the indicator. A name uses its token, and any other string is used as CSS.                          |
-| `trackColor` | `'subtle' \| 'default' \| 'strong' \| string`                                 | `'default'` | Color of the track. A name uses its border token, and any other string is used as CSS.                       |
-| `animation`  | `'smooth' \| 'none'`                                                          | `'smooth'`  | `smooth` animates changes and the indeterminate movement. `none` turns both off.                             |
-| `variant`    | `'linear' \| 'circular'`                                                      | `'linear'`  | Shape of the indicator.                                                                                      |
-| `size`       | `'small' \| 'medium' \| 'large'`                                              | `'medium'`  | Thickness of the bar. For a ring, the diameter, which also takes a number in pixels or any CSS length.       |
-| `radius`     | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl' \| 'full' \| number \| string` | pill shape  | Corner radius of the track. Only for the linear variant. A number is pixels, and a string is any CSS length. |
+| Prop        | Type                             | Default    | Description                                                                                  |
+| ----------- | -------------------------------- | ---------- | -------------------------------------------------------------------------------------------- |
+| `value`     | `number`                         | —          | Current progress, kept between `0` and `max`. Leave it out for indeterminate progress.       |
+| `max`       | `number`                         | `100`      | Value that means the task is done. Zero, negative, and non-finite values fall back to `100`. |
+| `shape`     | `'linear' \| 'circular'`         | `'linear'` | Shape of the indicator.                                                                      |
+| `animation` | `'smooth' \| 'none'`             | `'smooth'` | `smooth` animates changes and the indeterminate movement. `none` turns both off.             |
+| `variant`   | `'linear' \| 'circular'`         | `'linear'` | Shape of the indicator.                                                                      |
+| `size`      | `'small' \| 'medium' \| 'large'` | `'medium'` | Thickness of the bar, or diameter of the ring.                                               |
 
 ## Accessibility
 

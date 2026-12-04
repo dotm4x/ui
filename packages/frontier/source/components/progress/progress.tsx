@@ -1,14 +1,8 @@
-import type { CSSProperties, ReactElement } from 'react'
+import { type CSSProperties, forwardRef } from 'react'
 
 import type { TCssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
-import {
-  resolveColor,
-  resolveThickness,
-  resolveTrackColor,
-} from '../../internal/helpers/resolve-bar.js'
-import { resolveRadius } from '../../internal/helpers/resolve-radius.js'
 
-import { isProgressSize, resolveDiameter, resolveMax, resolveValue } from './helpers/resolve.js'
+import { resolveMax, resolveValue } from './helpers/resolve.js'
 import { CircularIndicator } from './parts/circular-indicator.js'
 import type { TProgressProps } from './types.js'
 
@@ -17,68 +11,41 @@ import './progress.css'
 export type {
   TProgressAnimation,
   TProgressCircularProps,
-  TProgressColor,
   TProgressLinearProps,
   TProgressProps,
-  TProgressRadiusToken,
+  TProgressShape,
   TProgressSize,
-  TProgressTrackColor,
   TProgressVariant,
 } from './types.js'
 
 /**
  * Renders a progress indicator as a linear bar (the default) or a circular
  * ring. Omit `value` for indeterminate progress, which shows ongoing activity
- * without exposing a completion value to assistive technology. Both variants
+ * without exposing a completion value to assistive technology. Both shapes
  * share the same progress semantics and ARIA attributes.
  */
-export function Progress({
-  animation = 'smooth',
-  className,
-  color,
-  max,
-  radius,
-  size = 'medium',
-  style,
-  thickness,
-  trackColor,
-  value,
-  variant = 'linear',
-  ...props
-}: TProgressProps): ReactElement {
+export const Progress = forwardRef<HTMLDivElement, TProgressProps>(function Progress(
+  {
+    animation = 'smooth',
+    className,
+    max,
+    shape = 'linear',
+    size = 'medium',
+    style,
+    value,
+    variant = 'primary',
+    ...props
+  },
+  ref,
+) {
   const effectiveMax = resolveMax(max)
   const effectiveValue = resolveValue(value, effectiveMax)
   const indeterminateState = effectiveValue === undefined
-  const circularState = variant === 'circular'
+  const circularState = shape === 'circular'
   const percentage =
     effectiveValue === undefined ? undefined : (effectiveValue / effectiveMax) * 100
 
   const inlineStyle: CSSProperties & TCssCustomProperties = { ...style }
-  const resolvedRadius = circularState ? undefined : resolveRadius(radius)
-  if (resolvedRadius !== undefined) {
-    inlineStyle.borderRadius = resolvedRadius
-  }
-
-  const resolvedDiameter = circularState ? resolveDiameter(size) : undefined
-  if (resolvedDiameter !== undefined) {
-    inlineStyle['--_progress-diameter'] = resolvedDiameter
-  }
-
-  const resolvedThickness = resolveThickness(thickness)
-  if (resolvedThickness !== undefined) {
-    inlineStyle['--_progress-thickness'] = resolvedThickness
-  }
-
-  const resolvedColor = resolveColor(color)
-  if (resolvedColor !== undefined) {
-    inlineStyle['--_progress-color'] = resolvedColor
-  }
-
-  const resolvedTrackColor = resolveTrackColor(trackColor)
-  if (resolvedTrackColor !== undefined) {
-    inlineStyle['--_progress-track-color'] = resolvedTrackColor
-  }
-
   if (percentage !== undefined) {
     inlineStyle['--_progress-value'] = `${String(percentage)}%`
   }
@@ -86,7 +53,8 @@ export function Progress({
   const classes = [
     'frontier-progress',
     circularState ? 'frontier-progress--circular' : 'frontier-progress--linear',
-    isProgressSize(size) && `frontier-progress--${size}`,
+    `frontier-progress--${size}`,
+    `frontier-progress--${variant}`,
     `frontier-progress--${animation}`,
     indeterminateState && 'frontier-progress--indeterminate',
     className,
@@ -96,6 +64,7 @@ export function Progress({
 
   return (
     <div
+      ref={ref}
       {...props}
       className={classes}
       style={inlineStyle}
@@ -111,4 +80,4 @@ export function Progress({
       )}
     </div>
   )
-}
+})
