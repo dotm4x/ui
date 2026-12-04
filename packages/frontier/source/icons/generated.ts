@@ -1,3 +1,4 @@
+export * from './components/accessibility/index.js'
 export * from './components/activity/index.js'
 export * from './components/align-center/index.js'
 export * from './components/align-left/index.js'

@@ -5,6 +5,29 @@ import type { TIconMetadata } from './types.js'
 
 export const iconMetadata: TIconMetadata[] = [
   {
+    "aliases": [
+      "a11y"
+    ],
+    "categories": [
+      "ui"
+    ],
+    "component": "Accessibility",
+    "contributors": [],
+    "description": "Marks accessibility settings or information.",
+    "keywords": [
+      "accessibility",
+      "a11y",
+      "person",
+      "inclusive"
+    ],
+    "name": "accessibility",
+    "tags": [],
+    "useCases": [
+      "accessibility settings",
+      "accessibility documentation"
+    ]
+  },
+  {
     "aliases": [],
     "categories": [
       "status"
