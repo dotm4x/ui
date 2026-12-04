@@ -1,5 +1,5 @@
 import { Dialog as BaseDialog } from '@base-ui/react/dialog'
-import { forwardRef, type ReactElement, useLayoutEffect } from 'react'
+import { forwardRef, useLayoutEffect } from 'react'
 
 import { X } from '../../../icons/index.js'
 import { omitUndefined } from '../../../internal/helpers/omit-undefined.js'
@@ -61,14 +61,18 @@ export const DialogContent = forwardRef<HTMLDivElement, TDialogContentProps>(fun
   )
 })
 
-export function DialogClose({ onClick, ...props }: TDialogCloseProps): ReactElement {
+export const DialogClose = forwardRef<HTMLButtonElement, TDialogCloseProps>(function DialogClose(
+  { onClick, ...props },
+  ref,
+) {
   useDialogContext('Dialog.Close')
 
   return (
     <BaseDialog.Close
+      ref={ref}
       render={
         <Button variant="outline" {...props} type="button" onClick={withConsumerClick(onClick)} />
       }
     />
   )
-}
+})

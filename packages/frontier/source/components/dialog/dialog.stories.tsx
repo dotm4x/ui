@@ -310,7 +310,7 @@ function PopupsDialog() {
           <Dialog.Description>Every popup opens above the dialog.</Dialog.Description>
         </Dialog.Header>
         <div style={{ display: 'grid', gap: '1rem' }}>
-          <Select.Root defaultValue="team">
+          <Select defaultValue="team">
             <Select.Label>Plan</Select.Label>
             <Select.Trigger>
               <Select.Value />
@@ -323,7 +323,7 @@ function PopupsDialog() {
                 <Select.Item value="company">Company</Select.Item>
               </Select.List>
             </Select.Content>
-          </Select.Root>
+          </Select>
           <div style={{ display: 'flex', gap: '0.5rem' }}>
             <DropdownMenu>
               <DropdownMenu.Trigger>
