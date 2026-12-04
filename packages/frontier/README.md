@@ -42,7 +42,7 @@ The tokens are not in a layer.
 
 ## Themes
 
-Frontier is the default theme. A theme is a stylesheet in your own project that sets the tokens of the system. Import it after the main stylesheet, and set `data-theme` and `data-mode` on the element where it applies, which can be the root element or any region.
+Frontier is theme first: components say how things behave, and a theme how they look. The default theme is Frontier. A theme is a stylesheet in your own project that sets the tokens of the system. Import it after the main stylesheet, and set `data-theme` and `data-mode` on the element where it applies, which can be the root element or any region.
 
 ```tsx
 import '@rayscale/frontier/styles.css'
@@ -55,20 +55,20 @@ import './acme-theme.css'
 
 Set both attributes on the same element, so a region does not depend on the mode around it. `data-theme="frontier"` restores the default theme inside a region.
 
-A theme sets every color role in both modes, under `[data-theme='<name>']` and `[data-theme='<name>'][data-mode='dark']`. Check a stylesheet against the guidelines with:
+A theme sets only what it changes and inherits the rest from the default one. A color role it changes is set in both modes, under `[data-theme='<name>']` and `[data-theme='<name>'][data-mode='dark']`. Check a stylesheet against the guidelines with:
 
 ```sh
 pnpm --filter @rayscale/frontier check:themes path/to/acme-theme.css
 ```
 
-The theme is named after its file. The command reports the roles that are missing and every contrast requirement that is not met. If a `.json` manifest with the same name sits next to the stylesheet, it is checked too. See [Themes](../../guidelines/foundations/themes.md).
+The theme is named after its file. The command reports the roles that are missing and every contrast requirement that is not met. See [Themes](../../guidelines/foundations/themes.md).
 
 ## What's included
 
 - **Components** — React components built on native HTML semantics, with composable parts for compound components, available from the package entry.
 - **Icons** — A set of icons that follow one grid and one stroke, available from the package entry.
 - **Styles** — Design tokens and component styles through `@rayscale/frontier/styles.css`.
-- **Typeface** — Outfit, with Geist Mono for code, loaded by the stylesheet through `@fontsource-variable/outfit` and `@fontsource-variable/geist-mono`. The system font is the fallback.
+- **Typeface** — For the default theme, Outfit, with Geist Mono for code, loaded by the stylesheet through `@fontsource-variable/outfit` and `@fontsource-variable/geist-mono`. The system font is the fallback.
 
 ## Testing with Vitest
 

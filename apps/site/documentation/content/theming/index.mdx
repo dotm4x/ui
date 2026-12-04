@@ -1,62 +1,59 @@
 ---
 title: Theming
-description: Restyle the whole interface with CSS variables, without changing how it works.
+description: Give the interface your own look with a theme, without changing how it works.
 order: 15
 icon: palette
 ---
 
-The [theme catalogue](/themes) has themes ready to take. The [theme editor](/themes/editor) takes the whole window: pick an accent, corners, a typeface, density,
-shadows, and motion, or change any variable, and take the stylesheet.
+Frontier is theme first. The [design language](/documentation/guidelines) says what every interface does, and a theme decides what it looks like. Change the theme and nothing works differently.
 
 <Callout>[Open the theme editor](/themes/editor)</Callout>
 
-## A theme is not the design language
+## Choose a theme
 
-The [design language](/documentation/guidelines) says what every
-interface does: its states, behavior, motion, contrast, and what each color is for. A theme only
-says what that looks like. Change the theme and nothing works differently.
+The [theme catalogue](/themes) has themes ready to take. Each one shows itself on real screens, in light and dark, and gives you its stylesheet.
 
-| The design language keeps       | A theme changes                        |
-| ------------------------------- | -------------------------------------- |
-| The job of every color role     | The color of every role, in both modes |
-| Readable contrast and focus     | The color and offset of focus          |
-| The order of the corner steps   | The corners and border widths          |
-| States, motion, and interaction | Shadows                                |
+## Make your own
 
-Frontier is the default theme. Light and dark are modes of a theme, not themes of their own, so a
-theme defines both. See [what a theme keeps](/documentation/guidelines/foundations/themes).
+The [theme editor](/themes/editor) starts from any theme. Pick the accent, typeface, corners, density, shadows, and motion, watch them on whole screens, and export the result. Your work stays in the browser, and you can share it as a link.
 
-## Make a theme
+## Use it
 
-A theme is a stylesheet of your own. Import it after the styles of the package.
+Import the stylesheet of the theme after the styles of the package, and name the theme on the root or on any region.
 
-```css
-[data-theme='acme'] {
-  --frontier-color-primary: #2563eb;
-  --frontier-color-on-primary: #fff;
-  --frontier-color-primary-hover: color-mix(in srgb, #2563eb, black 12%);
-  --frontier-color-primary-active: color-mix(in srgb, #2563eb, black 24%);
-}
-
-[data-theme='acme'][data-mode='dark'] {
-  --frontier-color-primary: #60a5fa;
-  --frontier-color-on-primary: #0b1220;
-}
+```tsx
+import '@rayscale/frontier/styles.css'
+import './acme.css'
 ```
 
 ```html
 <html data-theme="acme" data-mode="dark"></html>
 ```
 
-Both attributes go on the same element, which can be the root or any region.
-`data-theme="frontier"` brings the default theme back inside a region.
+Both attributes go on the same element. `data-theme="frontier"` brings the default theme back inside a region.
+
+## What a theme decides
+
+A theme states only what it changes and inherits the rest. A color it changes is changed in light and in dark.
+
+| A theme decides              | Every theme keeps             |
+| ---------------------------- | ----------------------------- |
+| Colors, in both modes        | The job of every color role   |
+| Typeface, sizes, and weights | Readable text                 |
+| Corners and borders          | Concentric shapes             |
+| Density                      | Targets large enough to hit   |
+| Shadows and motion           | Behavior, and reduced motion  |
+| The look of focus            | Focus that can always be seen |
+
+See [Themes](/documentation/guidelines/foundations/themes) in the guidelines, and [the Frontier theme](/documentation/guidelines/foundations/frontier), the default one.
 
 ## Your own styles
 
-The styles of the package are in the `frontier` cascade layer, so a rule of yours in no layer wins
-over them without more specificity.
+The styles of the package are in the `frontier` cascade layer, so a rule of yours in no layer wins over them without more specificity.
 
-## Every variable
+## Reference for developers
+
+The editor writes these for you. They are listed here for the cases where you write a stylesheet by hand.
 
 The picture of each one is drawn with the variable itself. The button copies it.
 

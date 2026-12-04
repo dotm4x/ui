@@ -1,49 +1,56 @@
 # Themes
 
-A theme is a named set of values that restyles the whole interface. It changes how Frontier looks without changing how it works. Frontier is the default theme, and [Values](./values.md) states its values. Light and dark are [modes](./colors.md#two-modes-one-meaning) of a theme, not themes of their own, so every theme defines both.
+A theme is a named set of values that decides how an interface looks. The guidelines decide how it works. Every interface has a theme, and [the Frontier theme](./frontier.md) is the default one. Light and dark are [modes](./colors.md#two-modes-one-meaning) of a theme, not themes of their own, so every theme defines both.
 
-## What a theme changes
+## What a theme decides
 
-A theme changes values and leaves the rules alone. These values are open to it:
+- **Color.** The color of every role, in both modes.
+- **Typeface.** The families for text and for code, the sizes, the weights, and the line heights.
+- **Shape.** The steps of the radius scale and the border widths.
+- **Density.** The sizes of controls and the steps of spacing.
+- **Depth.** The shadows and the blur behind modal content.
+- **Motion.** The durations and the easing curves.
+- **Focus.** The color, width, and offset of the focus indicator.
 
-- The color of every role, in both modes.
-- The steps of the radius scale and the border widths.
-- The color and the offset of focus.
-- The shadows.
+None of these is a departure from the guidelines. A theme with sharp corners, a serif typeface, or calm motion follows them as much as any other.
+
+A theme states only what it changes, and inherits the rest from the default theme. A color role it changes is changed in both modes, because a value chosen for one rarely works in the other.
 
 ## What a theme keeps
 
-A theme never changes what the guidelines require of every interface.
-
 - **Roles.** A role keeps its job. A theme does not add, remove, or reassign a role.
 - **Contrast.** Text and meaningful graphics meet WCAG AA in both modes, and focus stays visible against the surfaces it appears on. See [Colors](./colors.md#contrast) and [Accessibility](./accessibility.md).
-- **Structure.** Radius steps keep their order, so a larger container still has a larger curve than the control inside it. See [Shape](./shape.md).
-- **Behavior.** States, motion, and interaction follow the patterns and components. A theme does not change how anything responds.
-- **Precedence.** The principles keep their order, and clarity comes first. See [Principles](../principles/README.md).
+- **Structure.** The steps of a scale keep their order, so a larger step is never smaller than the one before it.
+- **Behavior.** States and interaction follow the patterns and components. A theme does not change what anything does in response to a person.
+- **Precedence.** Clarity comes before expression. See [Principles](../principles/README.md).
 
-## Conformant and extended
+## Limits
 
-A theme is one of two kinds, and it says which.
+Some choices are free only within a range, because past it the interface stops working.
 
-- **A conformant theme** changes only the values above and meets every requirement of [what a theme keeps](#what-a-theme-keeps). It is Frontier in another voice.
-- **An extended theme** departs from a guideline on purpose. A theme set in another typeface departs from [Typeface](./typeface.md), and a theme with sharp corners departs from [Shape](./shape.md). It names each departure, with the guideline and the reason, so the departure is a decision and not an accident.
-
-An extended theme can depart from how Frontier looks, never from whether people can use it. Contrast and focus always apply, so a departure never includes [Accessibility](./accessibility.md).
-
-When many extended themes depart from the same guideline, the guideline is the thing to question. A foundation changes only when the change affects the whole system, and a theme that needs a different value should first ask whether the foundation is wrong.
-
-## Declaring a theme
-
-A theme declares its name, its kind, and its departures. The declaration stays with the theme, so anyone who uses the theme can see what it keeps and what it changes.
-
-The requirements that a measurement can check are checked automatically in both modes. A conformant theme that fails a check is not conformant, and an extended theme that fails one is not finished.
+- **Density.** However compact the theme, a target stays large enough to hit. See [Spacing](./spacing.md).
+- **Typeface.** The smallest text stays readable, digits can be aligned, and code has a family of equal width. See [Typeface](./typeface.md).
+- **Motion.** However expressive, direct feedback feels immediate, and reduced motion is honored. See [Motion](./motion.md).
+- **Shape.** Nested corners stay concentric, and a corner never cuts into content. See [Shape](./shape.md).
+- **Depth.** What floats stays distinguishable from what it floats over. See [Elevation](./elevation.md).
 
 ## Applying a theme
 
 A theme applies to the root of a page or to any region inside it. A region uses its own theme, and a region without one uses the theme around it. People or the product choose a theme, and a component never chooses its own.
 
-Changing the theme or the mode changes values only. Content, layout, and behavior stay where they are, so the change is easy to follow. See [Continuity](../principles/continuity.md).
+Changing the theme or the mode changes how things look, never what they say, where they belong, or how they respond. See [Continuity](../principles/continuity.md).
+
+## Checking a theme
+
+Review a theme in both modes before it is offered to anyone.
+
+- Every pair of text and surface meets its contrast.
+- Focus is visible on every surface, including the accent.
+- Status colors can be told apart, and never carry meaning alone.
+- The smallest text and the smallest target are still usable.
+- Floating content is distinct from the page.
+- The interface still explains its changes with motion reduced.
 
 ## Principle
 
-A theme should change how Frontier feels, never whether it can be understood.
+A theme should change how an interface feels, never whether it can be understood.

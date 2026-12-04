@@ -6,7 +6,7 @@ Principles are the values that guide every design decision. They are short, stab
 
 - [Clarity](./clarity.md): every element communicates what it is and what state it is in.
 - [Restraint](./restraint.md): expression serves the task, and consistency governs when variation is justified.
-- [Expression](./expression.md): Frontier feels warm, friendly, and a little playful.
+- [Expression](./expression.md): a theme gives the interface its character.
 - [Continuity](./continuity.md): the user can follow every change.
 
 Accessibility is not listed here as a principle. It is a foundation, because it constrains every principle rather than competing with them. See [Accessibility](../foundations/accessibility.md).
@@ -23,15 +23,15 @@ The four principles are not equal in every decision. They form an order of prece
 
 - **Clarity** comes first. If the user cannot tell what an element is, what state it is in, or what will happen, nothing else justifies the design.
 - **Continuity** serves clarity. Movement that shows how one state became another makes change understandable. Movement that is only transition for its own sake does not.
-- **Expression** is bounded by clarity and restraint. It gives Frontier its warmth and playfulness, but it must not obscure meaning.
+- **Expression** is bounded by clarity and restraint. It gives a product its character, but it must not obscure meaning.
 - **Restraint** governs the amount of expression. It decides how much motion, color, and detail a moment can carry, and it keeps variation consistent.
 
 ## Trade-offs
 
 Some trade-offs are unavoidable, and the guidelines should not hide them.
 
-- **Expression versus speed.** A playful transition takes time. Short, direct feedback is preferred for frequent actions, and richer motion is reserved for moments that change context.
+- **Expression versus speed.** An expressive transition takes time. Short, direct feedback is preferred for frequent actions, and richer motion is reserved for moments that change context.
 - **Continuity versus simplicity.** A traveling highlight is more work to build than a per-option background, and it is worth that cost only where the user benefits from following the movement.
-- **Restraint versus delight.** A small playful detail is justified when it reinforces the feel of an interaction. It is not justified when it competes with the content.
+- **Restraint versus delight.** A small expressive detail is justified when it reinforces the feel of an interaction. It is not justified when it competes with the content.
 
 When these trade-offs are resolved, the resolution should be recorded in the document that owns the rule, with its reason.

@@ -1,21 +1,22 @@
 # Foundations
 
-Foundations are the shared rules that every component builds on. They define how an interface looks and behaves before any component is involved: color, shape, space, type, depth, motion, focus, and accessibility.
+Foundations are the shared rules that every component builds on. They define what color, shape, space, type, depth, motion, focus, and accessibility must do before any component is involved. How each of them looks is decided by a [theme](./themes.md).
 
 ## Guidelines in this category
 
 - [Colors](./colors.md): roles, modes, and contrast.
-- [Themes](./themes.md): named sets of values, and what every theme keeps.
-- [Shape](./shape.md): corners, borders, and the friendly curve.
+- [Themes](./themes.md): what a theme decides, what it keeps, and its limits.
+- [The Frontier theme](./frontier.md): the character of the default theme.
+- [Shape](./shape.md): corners, borders, and curves.
 - [Spacing](./spacing.md): grouping, rhythm, and target size.
 - [Layout](./layout.md): the grid, breakpoints, and reading width.
-- [Typeface](./typeface.md): the family, hierarchy, and readability.
+- [Typeface](./typeface.md): hierarchy and readability.
 - [Elevation](./elevation.md): layers, depth, and floating content.
 - [Motion](./motion.md): the character, timing, and reduction of movement.
 - [Focus](./focus.md): keyboard position and its visual treatment.
 - [Accessibility](./accessibility.md): the baseline every design must meet.
 - [Icons](./icons.md): grid, stroke, color, and usage rules for icons.
-- [Values](./values.md): the concrete values behind colors, spacing, shape, depth, motion, and type.
+- [Values](./values.md): the values of the Frontier theme.
 
 ## Relationship to the other categories
 

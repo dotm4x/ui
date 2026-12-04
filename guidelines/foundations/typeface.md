@@ -1,20 +1,12 @@
 # Typeface
 
-The typeface carries most of the content. It should be clear, calm, and friendly, and it supports the warm tone of the interface without drawing attention to itself.
-
-# Outfit
-
-**Frontier is set in Outfit.** Use Outfit for all interface text. Every weight from 300 to 700 comes from the same variable family, so no other typeface is part of the system.
-
-The system font is the fallback while Outfit loads or when it is unavailable. It is not a second typeface to choose; the interface falls back to it automatically.
-
-See [Values](./values.md#typeface) for the sizes, weights, and line heights.
-
-Code and other fixed-width text use Geist Mono, with the system monospace font as the fallback.
+The typeface carries most of the content. Which families an interface uses is decided by its [theme](./themes.md). These rules hold for any of them.
 
 ## Typeface rules
 
-One typeface family is used across the interface. Using a single family keeps the voice consistent, and it lets weight and size do the work of hierarchy.
+Use one family for interface text, and one of equal width for code. A single text family keeps the voice consistent, and lets weight and size do the work of hierarchy. A theme that adds a second family for headings gives it that job alone.
+
+A family must offer enough weights to build a hierarchy, tell similar letters and digits apart, and cover the languages the interface is written in. The system font stands in while a family loads or when it is unavailable.
 
 ## Hierarchy
 
