@@ -16,7 +16,7 @@ import type {
 } from '../types.js'
 
 export const CodeBlockRoot = forwardRef<HTMLDivElement, TCodeBlockProps>(function CodeBlockRoot(
-  { children, className, size = 'default', variant = 'default', ...props },
+  { children, className, size = 'medium', variant = 'default', ...props },
   ref,
 ) {
   return (
@@ -25,7 +25,7 @@ export const CodeBlockRoot = forwardRef<HTMLDivElement, TCodeBlockProps>(functio
       className={classNames(
         'frontier-code-block',
         variant !== 'default' && `frontier-code-block--${variant}`,
-        size !== 'default' && `frontier-code-block--${size}`,
+        size !== 'medium' && `frontier-code-block--${size}`,
         className,
       )}
       {...props}

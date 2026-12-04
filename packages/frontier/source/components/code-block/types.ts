@@ -3,10 +3,10 @@ import type { HTMLAttributes, ReactNode } from 'react'
 import type { TCopyButtonProps } from '../copy-button/types.js'
 
 /** Tone of the code block. */
-export type TCodeBlockVariant = 'default' | 'destructive'
+export type TCodeBlockVariant = 'default' | 'danger'
 
 /** Density of the code block. */
-export type TCodeBlockSize = 'default' | 'sm'
+export type TCodeBlockSize = 'medium' | 'small'
 
 /** Meaning of a single code line. */
 export type TCodeBlockLineVariant = 'default' | 'added' | 'removed' | 'highlighted'

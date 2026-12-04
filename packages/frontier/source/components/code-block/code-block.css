@@ -16,12 +16,12 @@
     overflow: hidden;
   }
 
-  .frontier-code-block--destructive {
+  .frontier-code-block--danger {
     --_code-block-border: var(--frontier-color-danger-border);
     --_code-block-header-background: var(--frontier-color-danger-subtle);
   }
 
-  .frontier-code-block--sm {
+  .frontier-code-block--small {
     --_code-block-padding: var(--frontier-spacing-3);
   }
 
@@ -47,7 +47,7 @@
     white-space: nowrap;
   }
 
-  .frontier-code-block--destructive .frontier-code-block__title {
+  .frontier-code-block--danger .frontier-code-block__title {
     color: var(--frontier-color-danger);
   }
 
@@ -88,7 +88,7 @@
     tab-size: 2;
   }
 
-  .frontier-code-block--sm .frontier-code-block__pre {
+  .frontier-code-block--small .frontier-code-block__pre {
     font-size: var(--frontier-font-size-xs);
   }
 

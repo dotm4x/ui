@@ -15,16 +15,16 @@ const meta = {
   argTypes: {
     variant: {
       control: 'inline-radio',
-      options: ['default', 'destructive'],
+      options: ['default', 'danger'],
     },
     size: {
       control: 'inline-radio',
-      options: ['default', 'sm'],
+      options: ['default', 'small'],
     },
   },
   args: {
     variant: 'default',
-    size: 'default',
+    size: 'medium',
   },
   decorators: [
     (TStory) => (
@@ -115,7 +115,7 @@ export const Diff: TStory = {
 export const Wrap: TStory = {
   parameters: { docs: { description: { story: 'Shows the wrap example of the code block.' } } },
   args: {
-    size: 'sm',
+    size: 'small',
   },
   render: (args) => (
     <CodeBlock {...args}>
