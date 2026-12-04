@@ -117,5 +117,5 @@ at runtime.
 
 Use [Conventional Commits](https://www.conventionalcommits.org/) messages, for example
 `feat: add input validation` or `fix: handle empty input`. The pre-commit hook formats and lints
-staged files, and the commit-message hook checks the message with Commitlint. Keep each commit
+staged files, without the lint rules that need type information or follow imports (CI runs those), and the commit-message hook checks the message with Commitlint. Keep each commit
 focused on one logical change; do not combine unrelated changes in the same commit.
