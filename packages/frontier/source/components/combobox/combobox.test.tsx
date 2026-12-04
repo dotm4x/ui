@@ -295,3 +295,18 @@ describe('Combobox animated highlight', () => {
     expect(screen.queryByRole('option', { name: 'Apple' })).not.toBeInTheDocument()
   })
 })
+
+// The popup is anchored to this group, so that it is as wide as the field and not the bare input.
+it('wraps the whole field in the group the popup is anchored to', () => {
+  render(
+    <Combobox items={fruits}>
+      <Combobox.Input label="Fruit">
+        <Combobox.Trigger />
+      </Combobox.Input>
+    </Combobox>,
+  )
+
+  const group = screen.getByRole('combobox', { name: 'Fruit' }).closest('.frontier-combobox__field')
+
+  expect(group).toContainElement(document.querySelector<HTMLElement>('.frontier-combobox__trigger'))
+})
