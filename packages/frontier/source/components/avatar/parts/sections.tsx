@@ -1,14 +1,19 @@
-import { Children, isValidElement, type ReactElement, type SyntheticEvent, useState } from 'react'
+import {
+  Children,
+  forwardRef,
+  isValidElement,
+  type ReactElement,
+  type SyntheticEvent,
+  useState,
+} from 'react'
 
 import { avatarContext, useAvatarContext } from '../context.js'
 import type { TAvatarFallbackProps, TAvatarImageProps, TAvatarProps } from '../types.js'
 
-export function AvatarRoot({
-  children,
-  className,
-  size = 'medium',
-  ...props
-}: TAvatarProps): ReactElement {
+export const AvatarRoot = forwardRef<HTMLElement, TAvatarProps>(function AvatarRoot(
+  { children, className, size = 'medium', ...props },
+  ref,
+) {
   const [loadedSource, setLoadedSource] = useState<string | null>(null)
   const childItems = Children.toArray(children)
   const imageChild = childItems.find(
@@ -32,7 +37,7 @@ export function AvatarRoot({
 
   return (
     <avatarContext.Provider value={{ activeSource, loadedSource, setLoadedSource }}>
-      <span {...props} className={classes}>
+      <span ref={ref} {...props} className={classes}>
         {!customFallback && (
           <span
             className="frontier-avatar__fallback frontier-avatar__fallback--default"
@@ -56,18 +61,12 @@ export function AvatarRoot({
       </span>
     </avatarContext.Provider>
   )
-}
+})
 
-export function AvatarImage({
-  alt,
-  className,
-  onError,
-  onLoad,
-  sizes,
-  src,
-  srcSet,
-  ...props
-}: TAvatarImageProps): ReactElement | null {
+export const AvatarImage = forwardRef<HTMLImageElement, TAvatarImageProps>(function AvatarImage(
+  { alt, className, onError, onLoad, sizes, src, srcSet, ...props },
+  ref,
+) {
   const { loadedSource, setLoadedSource } = useAvatarContext()
   const sourceKey = JSON.stringify([src ?? '', srcSet ?? '', sizes ?? ''])
   const loaded = loadedSource === sourceKey
@@ -88,6 +87,7 @@ export function AvatarImage({
 
   return (
     <img
+      ref={ref}
       {...props}
       alt={alt}
       className={['frontier-avatar__image', className].filter(Boolean).join(' ')}
@@ -99,22 +99,21 @@ export function AvatarImage({
       srcSet={srcSet}
     />
   )
-}
+})
 
-export function AvatarFallback({
-  children,
-  className,
-  ...props
-}: TAvatarFallbackProps): ReactElement {
-  const { activeSource, loadedSource } = useAvatarContext()
+export const AvatarFallback = forwardRef<HTMLSpanElement, TAvatarFallbackProps>(
+  function AvatarFallback({ children, className, ...props }, ref) {
+    const { activeSource, loadedSource } = useAvatarContext()
 
-  return (
-    <span
-      {...props}
-      className={['frontier-avatar__fallback', className].filter(Boolean).join(' ')}
-      hidden={activeSource !== null && loadedSource === activeSource}
-    >
-      {children}
-    </span>
-  )
-}
+    return (
+      <span
+        ref={ref}
+        {...props}
+        className={['frontier-avatar__fallback', className].filter(Boolean).join(' ')}
+        hidden={activeSource !== null && loadedSource === activeSource}
+      >
+        {children}
+      </span>
+    )
+  },
+)

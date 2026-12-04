@@ -89,12 +89,12 @@ export const Spacing: TStory = {
   parameters: {
     docs: {
       description: {
-        story: 'Avatar groups support custom overlap spacing between avatars.',
+        story: 'Avatar groups support their overlap.',
       },
     },
   },
   render: () => (
-    <AvatarGroup spacing={16}>
+    <AvatarGroup>
       <Avatar>
         <Avatar.Fallback>MX</Avatar.Fallback>
       </Avatar>
@@ -117,7 +117,7 @@ export const Vertical: TStory = {
     },
   },
   render: () => (
-    <AvatarGroup orientation="vertical" spacing={12}>
+    <AvatarGroup orientation="vertical">
       {['MX', 'AL', 'SR'].map((initials) => (
         <Avatar key={initials}>
           <Avatar.Fallback>{initials}</Avatar.Fallback>
@@ -156,14 +156,14 @@ export const Interactive: TStory = {
   },
   render: () => (
     <AvatarGroup size="large">
-      <Tooltip content="Open Max's profile" placement="bottom">
+      <Tooltip content="Open Max's profile" side="bottom">
         <a href="#max-profile" aria-label="MX Max Perez profile">
           <Avatar>
             <Avatar.Fallback>MX</Avatar.Fallback>
           </Avatar>
         </a>
       </Tooltip>
-      <Tooltip content="Open Alex's profile" placement="bottom">
+      <Tooltip content="Open Alex's profile" side="bottom">
         <a href="#alex-profile" aria-label="AL Alex Lee profile">
           <Avatar>
             <Avatar.Fallback>AL</Avatar.Fallback>

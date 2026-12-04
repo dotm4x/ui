@@ -46,7 +46,7 @@ Wrap the avatars in the group to overlap them. Each keeps its own fallback, so i
 
 ### Vertical
 
-`orientation="vertical"` stacks them, and `spacing` sets how much they overlap.
+`orientation="vertical"` stacks them.
 
 <Demo name="vertical" />
 
@@ -61,7 +61,6 @@ Renders a `<div>` that arranges its children. It accepts the attributes of a `<d
 | `children`    | `ReactNode`                                       | —              | The avatars.                                                                          |
 | `size`        | `'small' \| 'medium' \| 'large' \| 'extra-large'` | `'medium'`     | Size given to every avatar.                                                           |
 | `max`         | `number`                                          | —              | The most avatars shown. The rest are counted. A value of zero or less hides them all. |
-| `spacing`     | `number`                                          | `8`            | How much adjacent avatars overlap, in pixels.                                         |
 | `orientation` | `'horizontal' \| 'vertical'`                      | `'horizontal'` | Direction of the overlap.                                                             |
 | `overflow`    | `ReactNode`                                       | `+N`           | Content that replaces the count of hidden avatars.                                    |
 
