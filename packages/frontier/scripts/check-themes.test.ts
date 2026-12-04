@@ -9,7 +9,6 @@ import {
   parseColor,
   reportMode,
   resolveValue,
-  validateManifest,
 } from './check-themes.js'
 
 const passingRoles: { [role: string]: string } = {
@@ -47,6 +46,22 @@ describe('theme validator', () => {
       expect(parseColor('#fff')).toEqual({ r: 255, g: 255, b: 255, a: 1 })
       expect(parseColor('rgb(253 93 42 / 25%)')).toEqual({ r: 253, g: 93, b: 42, a: 0.25 })
       expect(parseColor('rgba(0, 0, 0, 0.5)')).toEqual({ r: 0, g: 0, b: 0, a: 0.5 })
+    })
+
+    it('mixes colors in srgb, with alpha', () => {
+      expect(parseColor('color-mix(in srgb, #000000, white 25%)')).toEqual({
+        r: 63.75,
+        g: 63.75,
+        b: 63.75,
+        a: 1,
+      })
+      expect(parseColor('color-mix(in srgb, #ff0000 40%, transparent)')).toEqual({
+        r: 255,
+        g: 0,
+        b: 0,
+        a: 0.4,
+      })
+      expect(() => parseColor('color-mix(in oklab, red, blue)')).toThrow('Cannot read the color')
     })
 
     it('rejects a color it cannot read', () => {
@@ -135,7 +150,7 @@ describe('theme validator', () => {
       `),
     )
 
-    it('lists the roles a theme leaves out, and the roles that do not exist', () => {
+    it('lists the roles a theme changes in one mode only, and the roles that do not exist', () => {
       const theme = collect(
         parseBlocks(`
           [data-theme='x'] { --frontier-color-text: #222222; --frontier-color-extra: #333333; }
@@ -147,71 +162,9 @@ describe('theme validator', () => {
         '--frontier-color-extra is not a color role of the system.',
       ])
     })
-  })
 
-  describe('manifests', () => {
-    const exists = (guideline: string): boolean => guideline === 'foundations/typeface'
-
-    it('accepts a conformant theme and an extended theme with a departure', () => {
-      const conformant = validateManifest(
-        { name: 'paper', title: 'Paper', description: 'Warm.', kind: 'conformant', departures: [] },
-        'paper',
-        exists,
-      )
-      const extended = validateManifest(
-        {
-          name: 'mono',
-          title: 'Mono',
-          description: 'Fixed width.',
-          kind: 'extended',
-          departures: [{ guideline: 'foundations/typeface', reason: 'It is set in a mono face.' }],
-        },
-        'mono',
-        exists,
-      )
-
-      expect(conformant.problems).toEqual([])
-      expect(extended.problems).toEqual([])
-      expect(extended.manifest?.departures).toHaveLength(1)
-    })
-
-    it('reports a kind that does not match its departures', () => {
-      const departure = { guideline: 'foundations/typeface', reason: 'A reason.' }
-
-      expect(
-        validateManifest(
-          { name: 'a', title: 'A', description: 'A.', kind: 'conformant', departures: [departure] },
-          'a',
-          exists,
-        ).problems,
-      ).toEqual(['A conformant theme has no departures. Make it extended, or remove them.'])
-      expect(
-        validateManifest(
-          { name: 'a', title: 'A', description: 'A.', kind: 'extended', departures: [] },
-          'a',
-          exists,
-        ).problems,
-      ).toEqual(['An extended theme names at least one departure.'])
-    })
-
-    it('reports a guideline that does not exist and a name that does not match', () => {
-      const result = validateManifest(
-        {
-          name: 'other',
-          title: 'A',
-          description: 'A.',
-          kind: 'extended',
-          departures: [{ guideline: 'foundations/missing', reason: 'A reason.' }],
-        },
-        'a',
-        exists,
-      )
-
-      expect(result.problems).toEqual([
-        'The name must be "a", like the file.',
-        'The guideline foundations/missing does not exist.',
-        'An extended theme names at least one departure.',
-      ])
+    it('lets a theme inherit the roles it leaves out of both modes', () => {
+      expect(findRoleProblems(base, collect(parseBlocks('')))).toEqual([])
     })
   })
 })

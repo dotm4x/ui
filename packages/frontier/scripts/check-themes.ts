@@ -1,16 +1,8 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
-type TThemeKind = 'conformant' | 'extended'
 type TThemeMode = 'light' | 'dark'
-
-interface TThemeDeparture {
-  /** The guideline, as its path under `guidelines/`, such as `foundations/typeface`. */
-  guideline: string
-  /** Why the theme departs from the guideline. */
-  reason: string
-}
 
 /** The result of one contrast requirement in one mode. */
 export interface TCheck {
@@ -33,7 +25,6 @@ export interface TModeReport {
 
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const tokensRoot = join(packageRoot, 'source', 'styles', 'tokens')
-const guidelinesRoot = resolve(packageRoot, '..', '..', 'guidelines')
 
 const rolePrefix = '--frontier-color-'
 
@@ -174,7 +165,78 @@ export function resolveValue(
   })
 }
 
-/** Reads a hex, `rgb()`, or `rgba()` color. */
+const named: { [name: string]: TColor } = {
+  white: { r: 255, g: 255, b: 255, a: 1 },
+  black: { r: 0, g: 0, b: 0, a: 1 },
+  transparent: { r: 0, g: 0, b: 0, a: 0 },
+}
+
+/** Splits at the commas that are not inside parentheses. */
+function splitArguments(text: string): string[] {
+  const parts = ['']
+  let depth = 0
+
+  for (const character of text) {
+    if (character === '(') {
+      depth += 1
+    } else if (character === ')') {
+      depth -= 1
+    }
+
+    if (character === ',' && depth === 0) {
+      parts.push('')
+    } else {
+      parts.push(`${parts.pop() ?? ''}${character}`)
+    }
+  }
+
+  return parts.map((part) => part.trim())
+}
+
+/** Mixes two colors as `color-mix(in srgb, …)` does, with premultiplied alpha. */
+function mixColors(inside: string): TColor | undefined {
+  const [space, ...sides] = splitArguments(inside)
+
+  if (space !== 'in srgb' || sides.length !== 2) {
+    return undefined
+  }
+
+  const [first, second] = sides.map((side) => {
+    const share = /\s+([\d.]+)%$/.exec(side)
+    const color = share ? side.slice(0, share.index) : side
+
+    return {
+      color: named[color] ?? parseColor(color),
+      share: share ? Number(share[1]) / 100 : undefined,
+    }
+  })
+
+  if (!first || !second) {
+    return undefined
+  }
+
+  const one = first.share ?? 1 - (second.share ?? 0.5)
+  const two = second.share ?? 1 - one
+  const total = one + two
+
+  if (total <= 0) {
+    return undefined
+  }
+
+  const weights = [one / total, two / total] as const
+  const alpha = first.color.a * weights[0] + second.color.a * weights[1]
+  const channel = (key: 'b' | 'g' | 'r') =>
+    alpha === 0
+      ? 0
+      : (first.color[key] * first.color.a * weights[0] +
+          second.color[key] * second.color.a * weights[1]) /
+        alpha
+
+  // Shares that add up to less than a whole leave the result see-through.
+  return { r: channel('r'), g: channel('g'), b: channel('b'), a: alpha * Math.min(1, total) }
+}
+
+/** Reads a hex, `rgb()`, `rgba()`, or `color-mix(in srgb, …)` color. */
 export function parseColor(value: string): TColor {
   const text = value.trim().toLowerCase()
   const hex = /^#([0-9a-f]{3,8})$/.exec(text)?.[1]
@@ -198,6 +260,13 @@ export function parseColor(value: string): TColor {
     const alpha = rgb[4] === undefined ? 1 : Number(rgb[4]) / (rgb[5] === '%' ? 100 : 1)
 
     return { r: Number(rgb[1]), g: Number(rgb[2]), b: Number(rgb[3]), a: alpha }
+  }
+
+  const mix = /^color-mix\((.*)\)$/.exec(text)?.[1]
+  const mixed = mix === undefined ? undefined : mixColors(mix)
+
+  if (mixed) {
+    return mixed
   }
 
   throw new Error(`Cannot read the color ${value}.`)
@@ -292,7 +361,10 @@ export function reportMode(variables: { [property: string]: string }): TModeRepo
   return { colors, checks }
 }
 
-/** Lists the color roles that a theme leaves out in either mode, or that the system does not have. */
+/**
+ * Lists the color roles that a theme changes in one mode only, or that the system does not have. A
+ * role it leaves out of both modes is inherited from the default theme.
+ */
 export function findRoleProblems(base: TCollected, theme: TCollected): string[] {
   const roles = Object.keys(base.light).filter((property) => property.startsWith(rolePrefix))
   const light = new Set(Object.keys({ ...theme.shared, ...theme.light }))
@@ -300,13 +372,10 @@ export function findRoleProblems(base: TCollected, theme: TCollected): string[] 
   const known = new Set(roles)
   const problems: string[] = []
 
+  // One mode only would leave the other with a value that was never chosen for it.
   for (const role of roles) {
-    if (!light.has(role)) {
-      problems.push(`${role} is not declared for the light mode.`)
-    }
-
-    if (!dark.has(role)) {
-      problems.push(`${role} is not declared for the dark mode.`)
+    if (light.has(role) !== dark.has(role)) {
+      problems.push(`${role} is not declared for the ${light.has(role) ? 'dark' : 'light'} mode.`)
     }
   }
 
@@ -317,74 +386,6 @@ export function findRoleProblems(base: TCollected, theme: TCollected): string[] 
   }
 
   return problems
-}
-
-interface TManifest {
-  name: string
-  kind: TThemeKind
-  departures: TThemeDeparture[]
-}
-
-function isRecord(value: unknown): value is { [key: string]: unknown } {
-  return typeof value === 'object' && value !== null
-}
-
-/** Checks a theme manifest, and lists what is wrong with it. */
-export function validateManifest(
-  value: unknown,
-  name: string,
-  guidelinePathExists: (guideline: string) => boolean,
-): { problems: string[]; manifest?: TManifest } {
-  const problems: string[] = []
-
-  if (!isRecord(value)) {
-    return { problems: ['The manifest must be an object.'] }
-  }
-
-  const { kind, departures } = value
-
-  if (value.name !== name) {
-    problems.push(`The name must be "${name}", like the file.`)
-  }
-
-  if (kind !== 'conformant' && kind !== 'extended') {
-    problems.push('The kind must be "conformant" or "extended".')
-  }
-
-  const listed: TThemeDeparture[] = []
-
-  if (!Array.isArray(departures)) {
-    problems.push('The manifest needs a list of departures, empty for a conformant theme.')
-  } else {
-    for (const departure of departures as unknown[]) {
-      if (
-        !isRecord(departure) ||
-        typeof departure.guideline !== 'string' ||
-        typeof departure.reason !== 'string' ||
-        departure.reason === ''
-      ) {
-        problems.push('Every departure needs a guideline and a reason.')
-      } else if (!guidelinePathExists(departure.guideline)) {
-        problems.push(`The guideline ${departure.guideline} does not exist.`)
-      } else {
-        listed.push({ guideline: departure.guideline, reason: departure.reason })
-      }
-    }
-  }
-
-  if (kind === 'conformant' && listed.length > 0) {
-    problems.push('A conformant theme has no departures. Make it extended, or remove them.')
-  }
-
-  if (kind === 'extended' && listed.length === 0) {
-    problems.push('An extended theme names at least one departure.')
-  }
-
-  if (problems.length > 0 || (kind !== 'conformant' && kind !== 'extended')) {
-    return { problems }
-  }
-
-  return { manifest: { name, kind, departures: listed }, problems }
 }
 
 function readBase(): TCollected {
@@ -414,36 +415,12 @@ function describeError(error: unknown): string {
   return error instanceof Error ? error.message : String(error)
 }
 
-/**
- * Lists what is wrong with a theme: the roles it leaves out, its manifest when it has one next to
- * the stylesheet, and every contrast requirement in both modes.
- */
-function checkTarget(
-  { name, stylesheet }: TTarget,
-  base: TCollected,
-): { problems: string[]; kind: string } {
+/** Lists what is wrong with a theme: the roles it changes in one mode only, and the contrasts it misses. */
+function checkTarget({ stylesheet }: TTarget, base: TCollected): string[] {
   const problems: string[] = []
   const theme = collect(parseBlocks(readFileSync(stylesheet, 'utf8')))
-  const manifestPath = join(dirname(stylesheet), `${name}.json`)
-  let kind = 'no manifest'
 
   problems.push(...findRoleProblems(base, theme))
-
-  if (existsSync(manifestPath)) {
-    try {
-      const result = validateManifest(
-        JSON.parse(readFileSync(manifestPath, 'utf8')) as unknown,
-        name,
-        (guideline) => existsSync(join(guidelinesRoot, `${guideline}.md`)),
-      )
-
-      problems.push(...result.problems)
-      kind = result.manifest?.kind ?? 'invalid manifest'
-    } catch (error) {
-      problems.push(`The manifest cannot be read: ${describeError(error)}`)
-      kind = 'invalid manifest'
-    }
-  }
 
   for (const mode of ['light', 'dark'] as const) {
     try {
@@ -459,7 +436,7 @@ function checkTarget(
     }
   }
 
-  return { problems, kind }
+  return problems
 }
 
 function main(): void {
@@ -475,13 +452,13 @@ function main(): void {
   const base = readBase()
 
   for (const target of targets) {
-    const { problems, kind } = checkTarget(target, base)
+    const problems = checkTarget(target, base)
 
     if (problems.length > 0) {
       console.error(`${target.name}\n${problems.map((line) => `  - ${line}`).join('\n')}`)
       process.exitCode = 1
     } else {
-      console.log(`${target.name}: ok (${kind})`)
+      console.log(`${target.name}: ok`)
     }
   }
 }
