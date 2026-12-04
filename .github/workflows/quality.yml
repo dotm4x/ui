@@ -36,8 +36,11 @@ jobs:
       - name: Generate the MCP content
         run: pnpm --filter @frontier/mcp generate
 
+      # The type-aware rules load every project at once, which is more than the default heap.
       - name: Lint
         run: pnpm lint
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
 
       - name: Type-check
         run: pnpm typecheck
