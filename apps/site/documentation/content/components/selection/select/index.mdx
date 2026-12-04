@@ -10,7 +10,7 @@ import { Select } from '@rayscale/frontier'
 
 export function Example() {
   return (
-    <Select.Root>
+    <Select>
       <Select.Label>Fruit</Select.Label>
       <Select.Trigger>
         <Select.Value placeholder="Pick a fruit" />
@@ -22,7 +22,7 @@ export function Example() {
           <Select.Item value="banana">Banana</Select.Item>
         </Select.List>
       </Select.Content>
-    </Select.Root>
+    </Select>
   )
 }
 ```
@@ -57,7 +57,7 @@ Disable the whole select, or only some options.
 
 ## API reference
 
-### Select.Root
+### Select
 
 Holds the state of the select and shares it with its parts. `Select` is the same component. It renders no element of its own.
 

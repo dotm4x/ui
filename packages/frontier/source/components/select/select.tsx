@@ -23,7 +23,6 @@ export type {
 } from './types.js'
 
 export interface TSelectComponent extends React.FC<TSelectProps> {
-  Root: typeof SelectRoot
   /** Renders the accessible label for the select. */
   Label: typeof SelectLabel
   /** Renders the trigger button for opening the select popup. */
@@ -52,7 +51,6 @@ export interface TSelectComponent extends React.FC<TSelectProps> {
  * DOM element each part renders.
  */
 export const Select: TSelectComponent = Object.assign(SelectRoot, {
-  Root: SelectRoot,
   Label: SelectLabel,
   Trigger: SelectTrigger,
   Value: SelectValue,

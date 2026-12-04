@@ -34,7 +34,7 @@ export const Default: TStory = {
   },
   render: () => (
     <div style={{ width: '16rem' }}>
-      <Select.Root>
+      <Select>
         <Select.Label>Fruit</Select.Label>
         <Select.Trigger>
           <Select.Value placeholder="Pick a fruit" />
@@ -49,7 +49,7 @@ export const Default: TStory = {
             ))}
           </Select.List>
         </Select.Content>
-      </Select.Root>
+      </Select>
     </div>
   ),
 }
@@ -64,7 +64,7 @@ export const DefaultValue: TStory = {
   },
   render: () => (
     <div style={{ width: '16rem' }}>
-      <Select.Root defaultValue="banana">
+      <Select defaultValue="banana">
         <Select.Label>Fruit</Select.Label>
         <Select.Trigger>
           <Select.Value placeholder="Pick a fruit" />
@@ -79,7 +79,7 @@ export const DefaultValue: TStory = {
             ))}
           </Select.List>
         </Select.Content>
-      </Select.Root>
+      </Select>
     </div>
   ),
   play: async ({ canvasElement }) => {
@@ -109,7 +109,7 @@ export const Controlled: TStory = {
 
     return (
       <div style={{ width: '16rem', display: 'grid', gap: '1rem' }}>
-        <Select.Root value={value} onValueChange={setValue}>
+        <Select value={value} onValueChange={setValue}>
           <Select.Label>Fruit</Select.Label>
           <Select.Trigger>
             <Select.Value placeholder="Pick a fruit" />
@@ -124,7 +124,7 @@ export const Controlled: TStory = {
               ))}
             </Select.List>
           </Select.Content>
-        </Select.Root>
+        </Select>
         <p>Selected: {value ?? 'none'}</p>
       </div>
     )
@@ -141,7 +141,7 @@ export const Groups: TStory = {
   },
   render: () => (
     <div style={{ width: '16rem' }}>
-      <Select.Root>
+      <Select>
         <Select.Label>Food</Select.Label>
         <Select.Trigger>
           <Select.Value placeholder="Pick a food" />
@@ -162,7 +162,7 @@ export const Groups: TStory = {
             </Select.Group>
           </Select.List>
         </Select.Content>
-      </Select.Root>
+      </Select>
     </div>
   ),
 }
@@ -177,7 +177,7 @@ export const LongList: TStory = {
   },
   render: () => (
     <div style={{ width: '16rem' }}>
-      <Select.Root>
+      <Select>
         <Select.Label>Number</Select.Label>
         <Select.Trigger>
           <Select.Value placeholder="Pick a number" />
@@ -192,7 +192,7 @@ export const LongList: TStory = {
             ))}
           </Select.List>
         </Select.Content>
-      </Select.Root>
+      </Select>
     </div>
   ),
 }
@@ -207,7 +207,7 @@ export const Disabled: TStory = {
   },
   render: () => (
     <div style={{ width: '16rem' }}>
-      <Select.Root defaultValue="apple" disabled>
+      <Select defaultValue="apple" disabled>
         <Select.Label>Fruit</Select.Label>
         <Select.Trigger>
           <Select.Value placeholder="Pick a fruit" />
@@ -222,7 +222,7 @@ export const Disabled: TStory = {
             ))}
           </Select.List>
         </Select.Content>
-      </Select.Root>
+      </Select>
     </div>
   ),
 }

@@ -13,7 +13,7 @@ function BasicSelect(props: {
   required?: boolean
 }) {
   return (
-    <Select.Root
+    <Select
       defaultValue={props.defaultValue}
       onValueChange={props.onValueChange}
       disabled={props.disabled}
@@ -33,7 +33,7 @@ function BasicSelect(props: {
           </Select.Item>
         </Select.List>
       </Select.Content>
-    </Select.Root>
+    </Select>
   )
 }
 
@@ -42,7 +42,7 @@ function ControlledSelect({ onChange }: { onChange: (value: string | null) => vo
 
   return (
     <>
-      <Select.Root
+      <Select
         value={value}
         onValueChange={(nextValue) => {
           setValue(nextValue)
@@ -58,7 +58,7 @@ function ControlledSelect({ onChange }: { onChange: (value: string | null) => vo
             <Select.Item value="banana">Banana</Select.Item>
           </Select.List>
         </Select.Content>
-      </Select.Root>
+      </Select>
       <output data-testid="controlled-value">{value ?? 'none'}</output>
     </>
   )
@@ -218,7 +218,7 @@ describe('Select', () => {
   it('renders group labels and separators', async () => {
     const user = userEvent.setup()
     render(
-      <Select.Root>
+      <Select>
         <Select.Trigger aria-label="Food">
           <Select.Value placeholder="Pick" />
         </Select.Trigger>
@@ -235,7 +235,7 @@ describe('Select', () => {
             </Select.Group>
           </Select.List>
         </Select.Content>
-      </Select.Root>,
+      </Select>,
     )
     await user.click(screen.getByRole('combobox', { name: 'Food' }))
     const listbox = await screen.findByRole('listbox')
@@ -272,11 +272,11 @@ describe('Select', () => {
   it('forwards the ref to the trigger button', () => {
     const ref = createRef<HTMLButtonElement>()
     render(
-      <Select.Root>
+      <Select>
         <Select.Trigger ref={ref} aria-label="Ref">
           <Select.Value placeholder="Pick" />
         </Select.Trigger>
-      </Select.Root>,
+      </Select>,
     )
     const trigger = screen.getByRole('combobox', { name: 'Ref' })
     expect(ref.current).toBe(trigger)
@@ -284,11 +284,11 @@ describe('Select', () => {
 
   it('forwards className and data attributes to parts', () => {
     render(
-      <Select.Root>
+      <Select>
         <Select.Trigger aria-label="Custom" className="custom-trigger" data-testid="trigger">
           <Select.Value placeholder="Pick" />
         </Select.Trigger>
-      </Select.Root>,
+      </Select>,
     )
     const trigger = screen.getByTestId('trigger')
     expect(trigger).toHaveClass('frontier-select__trigger', 'custom-trigger')

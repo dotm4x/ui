@@ -161,7 +161,6 @@ const DropdownMenuSubmenuTrigger = forwardRef<HTMLDivElement, TDropdownMenuSubme
 )
 
 export interface TDropdownMenuComponent extends React.FC<TDropdownMenuProps> {
-  Root: typeof DropdownMenuRoot
   /** Renders the trigger element that opens the dropdown menu. */
   Trigger: typeof DropdownMenuTrigger
   /** Renders the menu popup container. */
@@ -195,7 +194,6 @@ export interface TDropdownMenuComponent extends React.FC<TDropdownMenuProps> {
  * Forwards refs to the DOM element each part renders.
  */
 export const DropdownMenu: TDropdownMenuComponent = Object.assign(DropdownMenuRoot, {
-  Root: DropdownMenuRoot,
   Trigger: DropdownMenuTrigger,
   Content: DropdownMenuContent,
   Item: DropdownMenuItem,

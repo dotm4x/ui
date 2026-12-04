@@ -144,7 +144,6 @@ const ContextMenuSubmenuTrigger = forwardRef<HTMLDivElement, TContextMenuSubmenu
 )
 
 export interface TContextMenuComponent extends React.FC<TContextMenuProps> {
-  Root: typeof ContextMenuRoot
   /** Renders the trigger region that opens the menu on right click or long press. */
   Trigger: typeof ContextMenuTrigger
   /** Renders the popup container for menu items. */
@@ -177,7 +176,6 @@ export interface TContextMenuComponent extends React.FC<TContextMenuProps> {
  * beside their trigger. Forwards refs to the DOM element each part renders.
  */
 export const ContextMenu: TContextMenuComponent = Object.assign(ContextMenuRoot, {
-  Root: ContextMenuRoot,
   Trigger: ContextMenuTrigger,
   Content: ContextMenuContent,
   Item: ContextMenuItem,
