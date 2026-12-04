@@ -17,7 +17,7 @@ export function SiteFooter(): ReactElement {
           <span className="site-footer__brand">
             <Logo aria-hidden="false" aria-label="Frontier" role="img" />
           </span>
-          <p className="site-footer__summary">A design language for the web.</p>
+          <p className="site-footer__summary">Change the look. Keep the manners.</p>
         </Footer.Brand>
         <Footer.Section>
           <Footer.Heading>Documentation</Footer.Heading>
