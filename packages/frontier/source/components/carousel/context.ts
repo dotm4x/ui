@@ -20,7 +20,7 @@ export function useCarousel(): TCarouselContextValue {
   const context = useContext(carouselContext)
 
   if (!context) {
-    throw new Error('Carousel parts must be rendered inside Carousel.Root.')
+    throw new Error('Carousel parts must be rendered inside Carousel.')
   }
 
   return context

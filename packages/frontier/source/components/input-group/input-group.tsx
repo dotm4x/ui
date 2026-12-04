@@ -23,8 +23,6 @@ export type {
 export interface TInputGroupComponent extends ForwardRefExoticComponent<
   TInputGroupRootProps & RefAttributes<HTMLDivElement>
 > {
-  /** One bordered box that holds a field and its controls, with an optional label, description, and error. */
-  Root: typeof InputGroupRoot
   /** The single-line field of the group. */
   Input: typeof InputGroupInput
   /** The multi-line field of the group. */
@@ -41,7 +39,6 @@ export interface TInputGroupComponent extends ForwardRefExoticComponent<
  * `InputGroup.Textarea` and any number of `InputGroup.Addon`.
  */
 export const InputGroup: TInputGroupComponent = Object.assign(InputGroupRoot, {
-  Root: InputGroupRoot,
   Input: InputGroupInput,
   Textarea: InputGroupTextarea,
   Addon: InputGroupAddon,

@@ -10,7 +10,7 @@ import { Carousel } from '@rayscale/frontier'
 
 export function Example() {
   return (
-    <Carousel.Root aria-label="Photos">
+    <Carousel aria-label="Photos">
       <Carousel.Content>
         <Carousel.Item aria-label="1 of 3">One</Carousel.Item>
         <Carousel.Item aria-label="2 of 3">Two</Carousel.Item>
@@ -18,7 +18,7 @@ export function Example() {
       </Carousel.Content>
       <Carousel.Previous />
       <Carousel.Next />
-    </Carousel.Root>
+    </Carousel>
   )
 }
 ```
@@ -69,7 +69,7 @@ Pass `index` and `onIndexChange` to keep the current slide in the page, so that 
 
 ## API reference
 
-### Carousel.Root
+### Carousel
 
 Renders a `<div>` with `role="region"` and `aria-roledescription="carousel"`. It forwards its ref and the attributes of a `div`, except `defaultValue`. Give it an `aria-label`, and set `dir="rtl"` for right-to-left languages.
 

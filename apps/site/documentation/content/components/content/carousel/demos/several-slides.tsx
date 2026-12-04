@@ -15,7 +15,7 @@ const slide = {
 
 export default function SeveralSlides() {
   return (
-    <Carousel.Root aria-label="Photos" slidesPerView={2.5}>
+    <Carousel aria-label="Photos" slidesPerView={2.5}>
       <Carousel.Content>
         {slides.map((name, index) => (
           <Carousel.Item key={name} aria-label={`${String(index + 1)} of ${String(slides.length)}`}>
@@ -25,6 +25,6 @@ export default function SeveralSlides() {
       </Carousel.Content>
       <Carousel.Previous />
       <Carousel.Next />
-    </Carousel.Root>
+    </Carousel>
   )
 }

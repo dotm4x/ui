@@ -31,8 +31,6 @@ export type {
 } from './types.js'
 
 export interface TLightboxComponent extends FC<TLightboxProps> {
-  /** Holds the pictures and which one is shown, and shares them with the parts. */
-  Root: typeof LightboxRoot
   /** The small image that opens a picture. It takes an `img` and the `id` of the picture. */
   Trigger: typeof LightboxTrigger
   /** The enlarged picture over a blurred background, and what goes over it. */
@@ -68,7 +66,6 @@ export interface TLightboxComponent extends FC<TLightboxProps> {
  * `Lightbox.Content`, and choose the controls inside the content.
  */
 export const Lightbox: TLightboxComponent = Object.assign(LightboxRoot, {
-  Root: LightboxRoot,
   Trigger: LightboxTrigger,
   Content: LightboxContent,
   Toolbar: ImageZoom.Toolbar,

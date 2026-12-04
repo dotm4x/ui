@@ -19,7 +19,7 @@ const content = {
 export default function Disabled() {
   return (
     <div style={frame}>
-      <Resizable.Root disabled>
+      <Resizable disabled>
         <Resizable.Panel defaultSize={50}>
           <div style={content}>One</div>
         </Resizable.Panel>
@@ -27,7 +27,7 @@ export default function Disabled() {
         <Resizable.Panel defaultSize={50}>
           <div style={content}>Two</div>
         </Resizable.Panel>
-      </Resizable.Root>
+      </Resizable>
     </div>
   )
 }

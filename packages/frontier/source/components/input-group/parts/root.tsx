@@ -36,7 +36,7 @@ export const InputGroupRoot = forwardRef<HTMLDivElement, TInputGroupRootProps>(
           readOnly,
         }}
       >
-        <Field.Root
+        <Field
           data-invalid={invalidState || undefined}
           data-readonly={readOnly || undefined}
           disabled={disabled}
@@ -52,7 +52,7 @@ export const InputGroupRoot = forwardRef<HTMLDivElement, TInputGroupRootProps>(
               {error}
             </Field.Error>
           )}
-        </Field.Root>
+        </Field>
       </inputGroupContext.Provider>
     )
   },

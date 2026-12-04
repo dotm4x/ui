@@ -17,8 +17,6 @@ export type {
 export interface TResizableComponent extends ForwardRefExoticComponent<
   TResizableRootProps & RefAttributes<HTMLDivElement>
 > {
-  /** Lays out panels in a row or a column and keeps their sizes in step. */
-  Root: typeof ResizableRoot
   /** A region whose size changes when a neighboring handle moves. */
   Panel: typeof ResizablePanel
   /** The separator between two panels that people drag or move with the keyboard. */
@@ -27,10 +25,9 @@ export interface TResizableComponent extends ForwardRefExoticComponent<
 
 /**
  * Panels that people resize by dragging the handle between them or by using the arrow keys.
- * Compose it with `Resizable.Root`, `Resizable.Panel`, and `Resizable.Handle`.
+ * Compose it with `Resizable`, `Resizable.Panel`, and `Resizable.Handle`.
  */
 export const Resizable: TResizableComponent = Object.assign(ResizableRoot, {
-  Root: ResizableRoot,
   Panel: ResizablePanel,
   Handle: ResizableHandle,
 })

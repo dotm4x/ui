@@ -39,7 +39,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Panels that people resize by dragging the handle between them or by focusing it and using the arrow keys. Compose it with `Resizable.Root`, `Resizable.Panel`, and `Resizable.Handle`.',
+          'Panels that people resize by dragging the handle between them or by focusing it and using the arrow keys. Compose it with `Resizable`, `Resizable.Panel`, and `Resizable.Handle`.',
       },
     },
   },
@@ -72,7 +72,7 @@ export const Default: TStory = {
   },
   render: (args) => (
     <Frame>
-      <Resizable.Root {...args}>
+      <Resizable {...args}>
         <Resizable.Panel defaultSize={50} minSize={20}>
           <Content>One</Content>
         </Resizable.Panel>
@@ -80,7 +80,7 @@ export const Default: TStory = {
         <Resizable.Panel defaultSize={50} minSize={20}>
           <Content>Two</Content>
         </Resizable.Panel>
-      </Resizable.Root>
+      </Resizable>
     </Frame>
   ),
 }
@@ -95,7 +95,7 @@ export const Grip: TStory = {
   },
   render: (args) => (
     <Frame>
-      <Resizable.Root {...args}>
+      <Resizable {...args}>
         <Resizable.Panel defaultSize={50} minSize={20}>
           <Content>One</Content>
         </Resizable.Panel>
@@ -103,7 +103,7 @@ export const Grip: TStory = {
         <Resizable.Panel defaultSize={50} minSize={20}>
           <Content>Two</Content>
         </Resizable.Panel>
-      </Resizable.Root>
+      </Resizable>
     </Frame>
   ),
 }
@@ -121,7 +121,7 @@ export const Vertical: TStory = {
   },
   render: (args) => (
     <Frame>
-      <Resizable.Root {...args}>
+      <Resizable {...args}>
         <Resizable.Panel defaultSize={30} minSize={15}>
           <Content>Header</Content>
         </Resizable.Panel>
@@ -129,7 +129,7 @@ export const Vertical: TStory = {
         <Resizable.Panel defaultSize={70} minSize={15}>
           <Content>Content</Content>
         </Resizable.Panel>
-      </Resizable.Root>
+      </Resizable>
     </Frame>
   ),
 }
@@ -144,13 +144,13 @@ export const Nested: TStory = {
   },
   render: () => (
     <Frame>
-      <Resizable.Root>
+      <Resizable>
         <Resizable.Panel defaultSize={30} minSize={15}>
           <Content>Sidebar</Content>
         </Resizable.Panel>
         <Resizable.Handle grip aria-label="Resize sidebar" />
         <Resizable.Panel defaultSize={70} minSize={30}>
-          <Resizable.Root orientation="vertical">
+          <Resizable orientation="vertical">
             <Resizable.Panel defaultSize={60} minSize={20}>
               <Content>Editor</Content>
             </Resizable.Panel>
@@ -158,9 +158,9 @@ export const Nested: TStory = {
             <Resizable.Panel defaultSize={40} minSize={20}>
               <Content>Terminal</Content>
             </Resizable.Panel>
-          </Resizable.Root>
+          </Resizable>
         </Resizable.Panel>
-      </Resizable.Root>
+      </Resizable>
     </Frame>
   ),
 }
@@ -176,7 +176,7 @@ export const Collapsible: TStory = {
   },
   render: () => (
     <Frame>
-      <Resizable.Root>
+      <Resizable>
         <Resizable.Panel defaultSize={30} minSize={20} collapsible collapsedSize={0}>
           <Content>Sidebar</Content>
         </Resizable.Panel>
@@ -184,7 +184,7 @@ export const Collapsible: TStory = {
         <Resizable.Panel defaultSize={70}>
           <Content>Content</Content>
         </Resizable.Panel>
-      </Resizable.Root>
+      </Resizable>
     </Frame>
   ),
 }
@@ -200,7 +200,7 @@ export const Pixels: TStory = {
   },
   render: () => (
     <Frame>
-      <Resizable.Root>
+      <Resizable>
         <Resizable.Panel defaultSize="12rem" minSize="8rem" maxSize="20rem">
           <Content>Sidebar</Content>
         </Resizable.Panel>
@@ -208,7 +208,7 @@ export const Pixels: TStory = {
         <Resizable.Panel>
           <Content>Content</Content>
         </Resizable.Panel>
-      </Resizable.Root>
+      </Resizable>
     </Frame>
   ),
 }
@@ -226,7 +226,7 @@ export const Disabled: TStory = {
   },
   render: (args) => (
     <Frame>
-      <Resizable.Root {...args}>
+      <Resizable {...args}>
         <Resizable.Panel defaultSize={50}>
           <Content>One</Content>
         </Resizable.Panel>
@@ -234,7 +234,7 @@ export const Disabled: TStory = {
         <Resizable.Panel defaultSize={50}>
           <Content>Two</Content>
         </Resizable.Panel>
-      </Resizable.Root>
+      </Resizable>
     </Frame>
   ),
 }

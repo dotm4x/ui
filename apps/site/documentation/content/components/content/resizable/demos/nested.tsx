@@ -19,13 +19,13 @@ const content = {
 export default function Nested() {
   return (
     <div style={frame}>
-      <Resizable.Root>
+      <Resizable>
         <Resizable.Panel defaultSize={30} minSize={15}>
           <div style={content}>Sidebar</div>
         </Resizable.Panel>
         <Resizable.Handle grip aria-label="Resize sidebar" />
         <Resizable.Panel defaultSize={70} minSize={30}>
-          <Resizable.Root orientation="vertical">
+          <Resizable orientation="vertical">
             <Resizable.Panel defaultSize={60} minSize={20}>
               <div style={content}>Editor</div>
             </Resizable.Panel>
@@ -33,9 +33,9 @@ export default function Nested() {
             <Resizable.Panel defaultSize={40} minSize={20}>
               <div style={content}>Terminal</div>
             </Resizable.Panel>
-          </Resizable.Root>
+          </Resizable>
         </Resizable.Panel>
-      </Resizable.Root>
+      </Resizable>
     </div>
   )
 }

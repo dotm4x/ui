@@ -12,26 +12,26 @@ const meta = {
     layout: 'centered',
   },
   title: 'Components/Fieldset',
-  component: Fieldset.Root,
+  component: Fieldset,
   tags: ['autodocs'],
   render: (args) => (
-    <Fieldset.Root {...args}>
+    <Fieldset {...args}>
       <Fieldset.Legend>Contact</Fieldset.Legend>
-      <Field.Root>
+      <Field>
         <Field.Label>Email</Field.Label>
         <Field.Box>
           <Field.Control type="email" />
         </Field.Box>
-      </Field.Root>
-      <Field.Root>
+      </Field>
+      <Field>
         <Field.Label>Phone</Field.Label>
         <Field.Box>
           <Field.Control type="tel" />
         </Field.Box>
-      </Field.Root>
-    </Fieldset.Root>
+      </Field>
+    </Fieldset>
   ),
-} satisfies Meta<typeof Fieldset.Root>
+} satisfies Meta<typeof Fieldset>
 
 export default meta
 
@@ -56,21 +56,21 @@ export const Fields: TStory = {
     },
   },
   render: () => (
-    <Fieldset.Root>
+    <Fieldset>
       <Fieldset.Legend>Shipping address</Fieldset.Legend>
-      <Field.Root>
+      <Field>
         <Field.Label>Street</Field.Label>
         <Field.Box>
           <Field.Control />
         </Field.Box>
-      </Field.Root>
-      <Field.Root>
+      </Field>
+      <Field>
         <Field.Label>City</Field.Label>
         <Field.Box>
           <Field.Control />
         </Field.Box>
-      </Field.Root>
-    </Fieldset.Root>
+      </Field>
+    </Fieldset>
   ),
 }
 
@@ -83,19 +83,19 @@ export const Checkboxes: TStory = {
     },
   },
   render: () => (
-    <Fieldset.Root>
+    <Fieldset>
       <Fieldset.Legend>Account</Fieldset.Legend>
-      <Field.Root>
+      <Field>
         <Field.Label>Display name</Field.Label>
         <Field.Box>
           <Field.Control defaultValue="Ana Torres" />
         </Field.Box>
-      </Field.Root>
+      </Field>
       <CheckboxGroup label="Notifications" defaultValue={['email']}>
         <CheckboxGroup.Item value="email" label="Email notifications" />
         <CheckboxGroup.Item value="push" label="Push notifications" />
       </CheckboxGroup>
-    </Fieldset.Root>
+    </Fieldset>
   ),
 }
 
@@ -108,20 +108,20 @@ export const Radios: TStory = {
     },
   },
   render: () => (
-    <Fieldset.Root>
+    <Fieldset>
       <Fieldset.Legend>Account</Fieldset.Legend>
-      <Field.Root>
+      <Field>
         <Field.Label>Display name</Field.Label>
         <Field.Box>
           <Field.Control defaultValue="Ana Torres" />
         </Field.Box>
-      </Field.Root>
+      </Field>
       <RadioGroup label="Digest" defaultValue="daily">
         <RadioGroupItem value="instant" label="Instant" />
         <RadioGroupItem value="daily" label="Daily digest" />
         <RadioGroupItem value="weekly" label="Weekly summary" />
       </RadioGroup>
-    </Fieldset.Root>
+    </Fieldset>
   ),
 }
 
@@ -134,16 +134,16 @@ export const Disabled: TStory = {
     },
   },
   render: () => (
-    <Fieldset.Root disabled>
+    <Fieldset disabled>
       <Fieldset.Legend>Billing</Fieldset.Legend>
-      <Field.Root>
+      <Field>
         <Field.Label>Card number</Field.Label>
         <Field.Box>
           <Field.Control />
         </Field.Box>
-      </Field.Root>
+      </Field>
       <Checkbox label="Save card for future purchases" />
-    </Fieldset.Root>
+    </Fieldset>
   ),
 }
 
@@ -162,23 +162,23 @@ export const Form: TStory = {
       }}
       style={{ display: 'grid', gap: '24px', maxWidth: '420px' }}
     >
-      <Fieldset.Root>
+      <Fieldset>
         <Fieldset.Legend>Account</Fieldset.Legend>
-        <Field.Root>
+        <Field>
           <Field.Label>Username</Field.Label>
           <Field.Box>
             <Field.Control autoComplete="username" />
           </Field.Box>
-        </Field.Root>
-        <Field.Root>
+        </Field>
+        <Field>
           <Field.Label>Email</Field.Label>
           <Field.Box>
             <Field.Control type="email" autoComplete="email" />
           </Field.Box>
           <Field.Description>We use it for sign-in alerts.</Field.Description>
-        </Field.Root>
-      </Fieldset.Root>
-      <Fieldset.Root>
+        </Field>
+      </Fieldset>
+      <Fieldset>
         <Fieldset.Legend>Notifications</Fieldset.Legend>
         <CheckboxGroup label="Channels" defaultValue={['email']}>
           <CheckboxGroup.Item value="email" label="Email" />
@@ -188,7 +188,7 @@ export const Form: TStory = {
           <RadioGroupItem value="daily" label="Daily" />
           <RadioGroupItem value="weekly" label="Weekly" />
         </RadioGroup>
-      </Fieldset.Root>
+      </Fieldset>
     </form>
   ),
 }

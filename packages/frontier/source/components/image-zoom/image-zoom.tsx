@@ -25,8 +25,6 @@ export type {
 } from './types.js'
 
 export interface TImageZoomComponent extends FC<TImageZoomProps> {
-  /** Holds the open state and the zoom, and shares them with the parts. It renders no element. */
-  Root: typeof ImageZoomRoot
   /** The image that people press to see it larger. It takes one `img` as its child. */
   Trigger: typeof ImageZoomTrigger
   /** The enlarged image over a blurred background, and what goes over it. */
@@ -51,7 +49,6 @@ export interface TImageZoomComponent extends FC<TImageZoomProps> {
  * It is built on a modal dialog.
  */
 export const ImageZoom: TImageZoomComponent = Object.assign(ImageZoomRoot, {
-  Root: ImageZoomRoot,
   Trigger: ImageZoomTrigger,
   Content: ImageZoomContent,
   Toolbar: ImageZoomToolbar,

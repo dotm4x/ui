@@ -10,15 +10,15 @@ import { Field, Fieldset } from '@rayscale/frontier'
 
 export function Example() {
   return (
-    <Fieldset.Root>
+    <Fieldset>
       <Fieldset.Legend>Contact</Fieldset.Legend>
-      <Field.Root>
+      <Field>
         <Field.Label>Email</Field.Label>
         <Field.Box>
           <Field.Control type="email" />
         </Field.Box>
-      </Field.Root>
-    </Fieldset.Root>
+      </Field>
+    </Fieldset>
   )
 }
 ```
@@ -47,7 +47,7 @@ Disabling the fieldset disables every control inside it.
 
 ## API reference
 
-### Fieldset.Root
+### Fieldset
 
 Renders a native `<fieldset>`. It forwards its ref and accepts the attributes of a fieldset. `Fieldset` is the same component.
 

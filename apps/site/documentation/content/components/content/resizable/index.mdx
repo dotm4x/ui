@@ -10,11 +10,11 @@ import { Resizable } from '@rayscale/frontier'
 
 export function Example() {
   return (
-    <Resizable.Root>
+    <Resizable>
       <Resizable.Panel defaultSize={50}>One</Resizable.Panel>
       <Resizable.Handle aria-label="Resize panels" />
       <Resizable.Panel defaultSize={50}>Two</Resizable.Panel>
-    </Resizable.Root>
+    </Resizable>
   )
 }
 ```
@@ -67,7 +67,7 @@ A number is a percentage of the group. Pass a string with a unit, such as `"12re
 
 ## API reference
 
-### Resizable.Root
+### Resizable
 
 Renders a `<div>` that lays out its panels and handles. It forwards its ref and the attributes of a `div`.
 
@@ -97,7 +97,7 @@ A size is a number, read as a percentage of the group, or a string with a unit: 
 
 ### Resizable.Handle
 
-Renders the separator between two panels. It sits directly inside `Resizable.Root`, between the panels it resizes. It forwards its ref and the attributes of a `div`, except `id`.
+Renders the separator between two panels. It sits directly inside `Resizable`, between the panels it resizes. It forwards its ref and the attributes of a `div`, except `id`.
 
 | Prop       | Type      | Default | Description                                       |
 | ---------- | --------- | ------- | ------------------------------------------------- |

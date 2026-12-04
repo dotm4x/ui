@@ -19,7 +19,7 @@ const content = {
 export default function Vertical() {
   return (
     <div style={frame}>
-      <Resizable.Root orientation="vertical">
+      <Resizable orientation="vertical">
         <Resizable.Panel defaultSize={30} minSize={15}>
           <div style={content}>Header</div>
         </Resizable.Panel>
@@ -27,7 +27,7 @@ export default function Vertical() {
         <Resizable.Panel defaultSize={70} minSize={15}>
           <div style={content}>Content</div>
         </Resizable.Panel>
-      </Resizable.Root>
+      </Resizable>
     </div>
   )
 }

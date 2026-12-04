@@ -25,8 +25,6 @@ export type {
 export interface TCarouselComponent extends ForwardRefExoticComponent<
   TCarouselRootProps & RefAttributes<HTMLDivElement>
 > {
-  /** Holds the slides and the controls, and shares which slide is current. */
-  Root: typeof CarouselRoot
   /** The strip that holds the slides and moves as people drag it or use the controls. */
   Content: typeof CarouselContent
   /** One slide. */
@@ -41,12 +39,11 @@ export interface TCarouselComponent extends ForwardRefExoticComponent<
 
 /**
  * Shows a row or a column of slides that people drag, step through with buttons or the arrow keys,
- * or jump through with dots. Built on Embla Carousel. Compose it with `Carousel.Root`,
+ * or jump through with dots. Built on Embla Carousel. Compose it with `Carousel`,
  * `Carousel.Content`, and `Carousel.Item`, and add `Carousel.Previous`, `Carousel.Next`, and
  * `Carousel.Dots` as needed.
  */
 export const Carousel: TCarouselComponent = Object.assign(CarouselRoot, {
-  Root: CarouselRoot,
   Content: CarouselContent,
   Item: CarouselItem,
   Previous: CarouselPrevious,
