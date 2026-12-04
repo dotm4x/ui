@@ -10,7 +10,7 @@ const data = [
   { day: 'Sun', visits: 60 },
 ]
 
-export default function Bars() {
+export default function Default() {
   return (
     <Chart.Root data={data} xKey="day" config={{ visits: { label: 'Visits' } }}>
       <Chart.Legend />

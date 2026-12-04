@@ -76,6 +76,8 @@ on the server; the interactive parts run in the browser too.
 - Put one demo per file in `<page>/demos/`, named in kebab-case, such as `with-icon.tsx`, with
   a default export.
 - Reference it by its camelCase name: `<Demo name="withIcon" />`.
+- Every component page has a `default` demo, which its preview draws, and says what each demo
+  shows in a sentence before it. A test checks both.
 - Demos use the real components. They are checked like any other source.
 - A demo is a client component loaded in the browser, so it may use hooks. Do not add a
   `'use client'` line: the file is shown as written in the Code tab.

@@ -1,6 +1,6 @@
 import { NavigationMenu } from '@rayscale/frontier'
 
-export default function Links() {
+export default function Default() {
   return (
     <NavigationMenu aria-label="Main">
       <NavigationMenu.List>

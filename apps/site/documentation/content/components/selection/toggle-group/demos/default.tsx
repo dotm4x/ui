@@ -1,6 +1,6 @@
 import { ToggleGroup } from '@rayscale/frontier'
 
-export default function Single() {
+export default function Default() {
   return (
     <ToggleGroup type="single" aria-label="Alignment" defaultValue="left">
       <ToggleGroup.Item value="left">Left</ToggleGroup.Item>

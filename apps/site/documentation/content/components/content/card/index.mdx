@@ -27,9 +27,13 @@ Use a card to group content about one subject, so it reads as a unit. Every part
 
 ### Default
 
+Compose it from `Card.Header`, `Card.Content`, and `Card.Footer`, and use only the parts you need.
+
 <Demo name="default" />
 
 ### Content only
+
+A card that only holds content.
 
 <Demo name="contentOnly" />
 
@@ -55,6 +59,7 @@ Renders the container. It accepts the attributes of an element, and forwards its
 | ---------- | --------------------------------- | ----------- | --------------------------------------------------- |
 | `as`       | `'div' \| 'section' \| 'article'` | `'div'`     | Element that it renders.                            |
 | `padding`  | `'default' \| 'none'`             | `'default'` | Inner padding. `none` lets content reach the edges. |
+| `autoSize` | `boolean`                         | `false`     | Animates the height when the content changes size.  |
 | `children` | `ReactNode`                       | —           | The parts of the card.                              |
 
 ### Card.Header

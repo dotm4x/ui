@@ -1,8 +1,18 @@
 import { Bell, Box, Folder, Home, Sidebar } from '@rayscale/frontier'
 
+// The sidebar is as tall as the window. Here it takes the height of its frame.
+const frame = {
+  '--frontier-sidebar-height': '28rem',
+  width: '100%',
+  height: '28rem',
+  border: 'var(--frontier-border-width) solid var(--frontier-color-border)',
+  borderRadius: 'var(--frontier-radius-lg)',
+  overflow: 'hidden',
+}
+
 export default function Submenu() {
   return (
-    <div style={{ height: '24rem', width: '100%', position: 'relative', overflow: 'hidden' }}>
+    <div style={frame}>
       <Sidebar label="Workspace">
         <Sidebar.Header>
           <Sidebar.Brand icon={<Box aria-hidden="true" />}>Acme</Sidebar.Brand>

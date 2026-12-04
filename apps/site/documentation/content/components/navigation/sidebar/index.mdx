@@ -37,6 +37,8 @@ Use a sidebar for an application with many destinations, where the navigation st
 
 ### Default
 
+The button at the bottom folds it down to icons and opens it again, and the page takes the space left.
+
 <Demo name="default" />
 
 ### Collapsed
@@ -75,6 +77,8 @@ Renders the navigation landmark and the layout around the content. `Sidebar.Root
 | `animateOnHover`   | `boolean`                 | `true`      | Uses one sliding surface to highlight the item under the pointer.                   |
 | `label`            | `string`                  | `'Sidebar'` | Accessible name of the navigation landmark.                                         |
 | `children`         | `ReactNode`               | —           | The sections of the sidebar and an optional `Sidebar.Inset`.                        |
+
+The sidebar is as tall as the window. Set the `--frontier-sidebar-height` custom property on a parent to fit it into a smaller frame.
 
 ### Sidebar.Header, Sidebar.Content, Sidebar.Footer
 
