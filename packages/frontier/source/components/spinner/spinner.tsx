@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactElement } from 'react'
+import { forwardRef, type HTMLAttributes } from 'react'
 
 import { Icon, LoaderCircle } from '../../icons/index.js'
 
@@ -18,21 +18,18 @@ export type TSpinnerProps = HTMLAttributes<HTMLSpanElement> & {
 }
 
 /** Renders a decorative loading icon inside an accessible status element. */
-export function Spinner({
-  className,
-  label = 'Loading',
-  size = 'medium',
-  'aria-label': ariaLabel,
-  ...props
-}: TSpinnerProps): ReactElement {
+export const Spinner = forwardRef<HTMLSpanElement, TSpinnerProps>(function Spinner(
+  { className, label = 'Loading', size = 'medium', 'aria-label': ariaLabel, ...props },
+  ref,
+) {
   const classes = ['frontier-spinner', `frontier-spinner--${size}`, className]
     .filter(Boolean)
     .join(' ')
 
   return (
-    <span {...props} className={classes} role="status" aria-label={ariaLabel ?? label}>
+    <span ref={ref} {...props} className={classes} role="status" aria-label={ariaLabel ?? label}>
       {/* The shapes alone: the spinner turns them itself, whatever holds it. */}
       <Icon className="frontier-spinner__icon" iconNode={LoaderCircle.iconNode} />
     </span>
   )
-}
+})

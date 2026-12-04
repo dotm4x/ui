@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactElement, ReactNode } from 'react'
+import { forwardRef, type HTMLAttributes, type ReactNode } from 'react'
 
 import './badge.css'
 
@@ -20,13 +20,10 @@ export type TBadgeProps = HTMLAttributes<HTMLSpanElement> & {
 }
 
 /** Renders a non-interactive inline label. */
-export function Badge({
-  children,
-  className,
-  size = 'medium',
-  variant = 'default',
-  ...props
-}: TBadgeProps): ReactElement {
+export const Badge = forwardRef<HTMLSpanElement, TBadgeProps>(function Badge(
+  { children, className, size = 'medium', variant = 'default', ...props },
+  ref,
+) {
   const classes = [
     'frontier-badge',
     `frontier-badge--${variant}`,
@@ -37,8 +34,8 @@ export function Badge({
     .join(' ')
 
   return (
-    <span {...props} className={classes}>
+    <span ref={ref} {...props} className={classes}>
       {children}
     </span>
   )
-}
+})
