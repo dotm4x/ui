@@ -49,4 +49,11 @@
       margin-inline-start: auto;
     }
   }
+
+  /* Room under every page, so the floating bar never covers its end. */
+  @media (width <= 48rem) {
+    body:has(.site-bottom-bar) {
+      padding-block-end: calc(6rem + env(safe-area-inset-bottom, 0px));
+    }
+  }
 }

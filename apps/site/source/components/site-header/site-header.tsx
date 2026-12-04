@@ -11,6 +11,8 @@ import { ModeToggle } from '#/components/mode/index.js'
 import { SiteSearch } from '#/components/site-search/index.js'
 import type { TSearchGroup } from '#/documentation/search-entries.js'
 
+import { useNarrow } from './use-narrow.js'
+
 import './site-header.css'
 
 const links = [
@@ -34,35 +36,43 @@ export interface TSiteHeaderProps {
 
 /** The header of every page. It collapses its links into a panel on narrow screens. */
 export function SiteHeader({ search }: TSiteHeaderProps): ReactElement {
-  const current = currentLink(usePathname())
+  const pathname = usePathname()
+  const current = currentLink(pathname)
+  const narrow = useNarrow()
+  // The bar at the bottom takes over the links there; the editor keeps its menu.
+  const bottomBar = narrow && pathname !== '/themes/editor'
 
   return (
-    <Header mode="dynamic" className="site-header">
-      <a className="site-header__brand" href="/" aria-label="Frontier">
-        <Logo />
-      </a>
-      <Header.NavigationMenu className="site-header__nav" label="Main">
-        <NavigationMenu.List>
-          {links.map((link) => (
-            <NavigationMenu.Item key={link.href}>
-              <NavigationMenu.Link href={link.href} active={current === link.href}>
-                {link.label}
-              </NavigationMenu.Link>
-            </NavigationMenu.Item>
-          ))}
-        </NavigationMenu.List>
-      </Header.NavigationMenu>
-      <div className="site-header__actions">
-        <SiteSearch groups={search} />
-        <a
-          aria-label="Frontier on GitHub"
-          className="site-header__github"
-          href="https://github.com/rayscale/frontier"
-        >
-          <BrandIcon brand={siGithub} />
+    <>
+      <Header mode="dynamic" className="site-header">
+        <a className="site-header__brand" href="/" aria-label="Frontier">
+          <Logo />
         </a>
-        <ModeToggle />
-      </div>
-    </Header>
+        {!bottomBar && (
+          <Header.NavigationMenu className="site-header__nav" label="Main">
+            <NavigationMenu.List>
+              {links.map((link) => (
+                <NavigationMenu.Item key={link.href}>
+                  <NavigationMenu.Link href={link.href} active={current === link.href}>
+                    {link.label}
+                  </NavigationMenu.Link>
+                </NavigationMenu.Item>
+              ))}
+            </NavigationMenu.List>
+          </Header.NavigationMenu>
+        )}
+        <div className="site-header__actions">
+          <SiteSearch groups={search} />
+          <a
+            aria-label="Frontier on GitHub"
+            className="site-header__github"
+            href="https://github.com/rayscale/frontier"
+          >
+            <BrandIcon brand={siGithub} />
+          </a>
+          <ModeToggle />
+        </div>
+      </Header>
+    </>
   )
 }

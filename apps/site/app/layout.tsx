@@ -4,6 +4,7 @@ import type { ReactElement, ReactNode } from 'react'
 
 import { ClientLinks } from '#/components/client-links/index.js'
 import { ModeProvider, modeScript } from '#/components/mode/index.js'
+import { SiteBottomBar } from '#/components/site-header/index.js'
 import { siteUrl } from '#/documentation/site-url.js'
 
 import '@rayscale/frontier/styles.css'
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: ReactNode }): React
         <ModeProvider>
           <ClientLinks />
           {children}
+          <SiteBottomBar />
         </ModeProvider>
       </body>
     </html>
