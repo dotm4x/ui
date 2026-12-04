@@ -11,12 +11,12 @@ import '@rayscale/frontier/styles.css'
 import '#/site.css'
 
 const description =
-  'Accessible React components and animated icons, built from one set of tokens and one stylesheet.'
+  'Design system whose themes decide the look and whose guidelines decide the behavior. React components, icons, and an MCP server.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Frontier: React components that move with purpose',
+    default: 'Frontier: Change the look. Keep the manners.',
     template: '%s · Frontier',
   },
   description,

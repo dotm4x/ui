@@ -41,10 +41,10 @@ export function Hero(): ReactElement {
   return (
     <section className="hero" aria-labelledby="home-title">
       <div className="hero__text">
-        <h1 id="home-title">React components that move with purpose.</h1>
+        <h1 id="home-title">Change the look. Keep the manners.</h1>
         <p className="hero__lead">
-          Over a hundred accessible components and animated icons, built from one set of tokens and
-          one stylesheet.
+          Themes decide how it looks, and the guidelines decide how it behaves. Components, icons,
+          and an MCP server your assistant can read.
         </p>
         <div className="hero__actions">
           <Button asChild>

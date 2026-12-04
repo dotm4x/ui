@@ -26,6 +26,8 @@ workspace and `pnpm lint:fix` applies available ESLint fixes. Review automated c
 submitting them. To check specific files, pass paths to `pnpm format:files <paths>` and
 `pnpm lint:files <paths>`.
 
+`pnpm site` starts the documentation site, and `pnpm storybook` renders the styles and components.
+
 ## Code style
 
 - Write clear, descriptive names. Use PascalCase for types, camelCase for variables, functions,

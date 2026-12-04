@@ -1,6 +1,6 @@
 # @rayscale/frontier
 
-**A design language for the web.**
+**Change the look. Keep the manners.**
 
 The React implementation of the Frontier design language: components, icons, and design tokens, built to work together.
 
@@ -87,12 +87,11 @@ export default defineConfig({
 
 ## Exports
 
-| Path                                   | Contents                                                |
-| -------------------------------------- | ------------------------------------------------------- |
-| `@rayscale/frontier`                   | Components, icons, and their types.                     |
-| `@rayscale/frontier/styles.css`        | Design tokens, the font face, and component styles.     |
-| `@rayscale/frontier/themes/<name>.css` | The values of one theme, for use with `data-theme`.     |
-| `@rayscale/frontier/icon-metadata`     | Descriptive data of every icon, without the components. |
+| Path                               | Contents                                                |
+| ---------------------------------- | ------------------------------------------------------- |
+| `@rayscale/frontier`               | Components, icons, and their types.                     |
+| `@rayscale/frontier/styles.css`    | Design tokens, the font face, and component styles.     |
+| `@rayscale/frontier/icon-metadata` | Descriptive data of every icon, without the components. |
 
 ## Development
 

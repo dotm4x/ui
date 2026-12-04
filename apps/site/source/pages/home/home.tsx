@@ -81,11 +81,11 @@ export function Home(): ReactElement {
         <div className="home__heading">
           <h2 id="home-agents">Ready for your coding assistant</h2>
           <p>
-            Point it at{' '}
+            Connect the <a href={sitePath('/documentation/agents')}>MCP server</a>, or point it at{' '}
             <a href={sitePath('/llms.txt')} data-native="">
               llms.txt
             </a>
-            : every component and guide, in plain text.
+            .
           </p>
         </div>
       </section>

@@ -17,7 +17,9 @@ The site for the Frontier design language. It is a Next.js app that exports plai
 - **Documentation** — A navigation tree, breadcrumbs, a table of contents, and page navigation around every page.
 - **Component pages** — Live examples with their source, the API of each part, and accessibility notes. Every component has one.
 - **Icons** — A searchable catalog of every icon with its usage.
-- **Themes** — Light, dark, or the system setting, remembered between visits.
+- **Themes** — A catalogue, a page for each theme, and an editor to make your own.
+- **Agents** — How to connect an assistant to the MCP server, and the `llms.txt` index.
+- **Mode** — Light, dark, or the system setting, remembered between visits.
 
 ## Development
 
