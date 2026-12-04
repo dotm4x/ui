@@ -6,7 +6,7 @@ import { usePortalContainer } from '../../internal/helpers/portal-container.js'
 import './tooltip.css'
 
 /** Preferred side of the trigger where the tooltip is displayed. */
-export type TTooltipPlacement = 'top' | 'right' | 'bottom' | 'left'
+export type TTooltipSide = 'top' | 'right' | 'bottom' | 'left'
 
 /** Props for {@link Tooltip}. */
 export interface TTooltipProps {
@@ -17,11 +17,11 @@ export interface TTooltipProps {
   /** Additional CSS class for the trigger wrapper. */
   className?: string | undefined
   /** Delay before showing the tooltip, in milliseconds. Defaults to `350`. */
-  delay?: number | undefined
+  openDelay?: number | undefined
   /** Prevents the tooltip from being shown. Defaults to `false`. */
   disabled?: boolean | undefined
   /** Preferred position; Base UI flips and shifts it to fit within the viewport. */
-  placement?: TTooltipPlacement | undefined
+  side?: TTooltipSide | undefined
 }
 
 /**
@@ -32,9 +32,9 @@ export function Tooltip({
   children,
   className,
   content,
-  delay = 350,
+  openDelay = 350,
   disabled = false,
-  placement = 'top',
+  side = 'top',
 }: TTooltipProps): ReactElement {
   const tooltipId = useId()
   const portal = usePortalContainer()
@@ -48,7 +48,7 @@ export function Tooltip({
     <BaseTooltip.Root disabled={disabled}>
       <span className={wrapperClassName}>
         <BaseTooltip.Trigger
-          delay={delay}
+          delay={openDelay}
           render={cloneElement(children, describedBy ? { 'aria-describedby': describedBy } : {})}
         />
       </span>
@@ -56,7 +56,7 @@ export function Tooltip({
         <BaseTooltip.Portal keepMounted {...portal}>
           <BaseTooltip.Positioner
             className="frontier-tooltip__positioner"
-            side={placement}
+            side={side}
             sideOffset={6}
           >
             <BaseTooltip.Popup id={tooltipId} role="tooltip" className="frontier-tooltip__content">

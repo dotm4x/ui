@@ -48,7 +48,7 @@ describe('Tooltip', () => {
     const user = userEvent.setup()
 
     render(
-      <Tooltip content="More information" delay={300}>
+      <Tooltip content="More information" openDelay={300}>
         <button type="button">Help</button>
       </Tooltip>,
     )
@@ -121,7 +121,7 @@ describe('Tooltip', () => {
     const user = userEvent.setup()
 
     render(
-      <Tooltip content="More information" placement="bottom">
+      <Tooltip content="More information" side="bottom">
         <button type="button">Help</button>
       </Tooltip>,
     )
