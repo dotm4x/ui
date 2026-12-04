@@ -1,12 +1,15 @@
 import { type CallToolResult, McpServer } from '@modelcontextprotocol/server'
 import { z } from 'zod'
 
+import { checkCode } from './check-code.js'
 import type { TContent } from './content.js'
 import { checklistAreas, installGuide, reviewChecklist } from './guides.js'
 import {
   findComponent,
   findIcons,
+  getChanges,
   getGuideline,
+  getProps,
   listComponents,
   listGuidelines,
   searchDemos,
@@ -33,13 +36,32 @@ function missing(message: string): CallToolResult {
 /** Every tool only reads. */
 const annotations = { readOnlyHint: true, openWorldHint: false }
 
+/**
+ * Notes a search that found nothing, to know what is missing. Only the words, cut short, and
+ * nothing about who asked.
+ */
+function found<TResult>(tool: string, query: string, results: TResult[]): TResult[] {
+  if (results.length === 0) {
+    console.log(JSON.stringify({ event: 'empty_search', tool, query: query.slice(0, 80) }))
+  }
+
+  return results
+}
+
 export function createServer(content: TContent, siteUrl: string): McpServer {
+  // The content comes from the repository, which may be ahead of what npm has.
+  const described =
+    content.changes[0]?.version === 'unreleased'
+      ? `${content.version} plus changes not released yet`
+      : content.version
+
   const server = new McpServer(
-    { name: 'frontier', version: '0.0.0' },
+    { name: 'frontier', version: content.version },
     {
       instructions:
         'Documentation of Frontier, a theme-first React design system (@rayscale/frontier). ' +
-        'Search or list before reading. Guidelines state how an interface behaves; a theme decides how it looks.',
+        'Search or list before reading. Guidelines state how an interface behaves; a theme decides how it looks. ' +
+        `This describes version ${described}. After writing code, run check_code on it.`,
     },
   )
 
@@ -50,7 +72,7 @@ export function createServer(content: TContent, siteUrl: string): McpServer {
       inputSchema: z.object({ query: z.string().max(200) }),
       annotations,
     },
-    ({ query }) => text(searchDocs(content, query)),
+    ({ query }) => text(found('search_docs', query, searchDocs(content, query))),
   )
 
   server.registerTool(
@@ -145,7 +167,7 @@ export function createServer(content: TContent, siteUrl: string): McpServer {
       inputSchema: z.object({ query: z.string().max(100) }),
       annotations,
     },
-    ({ query }) => text(findIcons(content, query)),
+    ({ query }) => text(found('find_icon', query, findIcons(content, query))),
   )
 
   server.registerTool(
@@ -156,7 +178,83 @@ export function createServer(content: TContent, siteUrl: string): McpServer {
       inputSchema: z.object({ query: z.string().max(200) }),
       annotations,
     },
-    ({ query }) => text(searchDemos(content, query)),
+    ({ query }) => text(found('search_demos', query, searchDemos(content, query))),
+  )
+
+  server.registerTool(
+    'check_code',
+    {
+      description:
+        'Check code against the current API: imports, parts, props, and values that do not exist, with the release notes that explain them. Run it on code you write or migrate.',
+      inputSchema: z.object({ code: z.string().max(40_000) }),
+      annotations,
+    },
+    ({ code }) => {
+      const problems = checkCode(content, code)
+
+      return text({
+        version: described,
+        problems,
+        note: 'Only what can be read from the text is checked. Type-check the project too.',
+      })
+    },
+  )
+
+  server.registerTool(
+    'get_props',
+    {
+      description: 'The props of a component and its parts, read from its types.',
+      inputSchema: z.object({ component: z.string() }),
+      annotations,
+    },
+    ({ component }) => {
+      const props = getProps(content, component)
+
+      return props ? text(props) : missing(`No component "${component}". Use list_components.`)
+    },
+  )
+
+  server.registerTool(
+    'get_changes',
+    {
+      description:
+        'What changed, to migrate between versions: everything after `since`, or the latest changes.',
+      inputSchema: z.object({ since: z.string().optional() }),
+      annotations,
+    },
+    ({ since }) => {
+      const changes = getChanges(content, since)
+
+      return changes
+        ? text(changes)
+        : missing(`Versions: ${content.changes.map((item) => item.version).join(', ')}`)
+    },
+  )
+
+  server.registerTool(
+    'list_blocks',
+    {
+      description: 'List pieces of products built with the components, such as a sign in card.',
+      inputSchema: z.object({}),
+      annotations,
+    },
+    () => text(content.blocks.map(({ title, description }) => ({ title, description }))),
+  )
+
+  server.registerTool(
+    'get_block',
+    {
+      description: 'The code of a block, by the title list_blocks gives.',
+      inputSchema: z.object({ title: z.string() }),
+      annotations,
+    },
+    ({ title }) => {
+      const block = content.blocks.find((item) => item.title.toLowerCase() === title.toLowerCase())
+
+      return block
+        ? text(block.code)
+        : missing(`Blocks: ${content.blocks.map((item) => item.title).join(', ')}`)
+    },
   )
 
   server.registerTool(
