@@ -84,24 +84,22 @@
     margin-block-start: var(--frontier-spacing-1);
   }
 
-  .documentation-prose h2,
-  .documentation-prose h3,
-  .documentation-prose h4 {
+  .documentation-prose :is(h2, h3, h4):not(:where(.documentation-demo__preview *)) {
     scroll-margin-block-start: calc(var(--frontier-spacing-16) + var(--frontier-spacing-4));
     line-height: var(--frontier-line-height-tight);
   }
 
-  .documentation-prose h2 {
+  .documentation-prose h2:not(:where(.documentation-demo__preview *)) {
     margin-block: var(--frontier-spacing-10) 0;
     font-size: var(--frontier-font-size-2xl);
   }
 
-  .documentation-prose h3 {
+  .documentation-prose h3:not(:where(.documentation-demo__preview *)) {
     margin-block: var(--frontier-spacing-8) 0;
     font-size: var(--frontier-font-size-xl);
   }
 
-  .documentation-prose h4 {
+  .documentation-prose h4:not(:where(.documentation-demo__preview *)) {
     margin-block: var(--frontier-spacing-6) 0;
     font-size: var(--frontier-font-size-lg);
   }
@@ -195,5 +193,9 @@
     .documentation-heading__anchor {
       transition: none;
     }
+  }
+
+  .documentation-page-header__actions {
+    margin-inline-start: auto;
   }
 }

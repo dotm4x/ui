@@ -8,6 +8,7 @@ import type { TDocumentationPage } from '#/documentation/types.js'
 
 import { ClientTab, ClientTabs } from './client-tabs.js'
 import { Demo } from './demo.js'
+import { Action } from './documentation-action.js'
 import { DocumentationCallout } from './documentation-callout.js'
 import { DocumentationPre } from './documentation-code-block.js'
 import { createHeading } from './documentation-heading.js'
@@ -51,6 +52,7 @@ export function createMdxComponents(
     TokenReference,
     Demo: ({ name }: { name: string }) => <Demo page={page} name={name} />,
     PackageManagerTabs,
+    Action,
     ClientTabs,
     ClientTab,
     PageList: () => <PageList current={page} pages={pages} />,

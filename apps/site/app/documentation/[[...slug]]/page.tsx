@@ -6,8 +6,11 @@ import { DocumentationPageFrame } from '#/components/documentation/documentation
 import { DocumentationPageHeader } from '#/components/documentation/documentation-page-header.js'
 import { DocumentationPager } from '#/components/documentation/documentation-pager.js'
 import { createMdxComponents } from '#/components/documentation/mdx-components.js'
+import { PageActions } from '#/components/documentation/page-actions.js'
 import { compilePage } from '#/documentation/compile.js'
+import { markdownPath, pageMarkdown } from '#/documentation/markdown.js'
 import { findPage, loadDocumentation } from '#/documentation/pages.js'
+import { siteUrl } from '#/documentation/site-url.js'
 
 interface TProps {
   params: Promise<{ slug?: string[] }>
@@ -50,10 +53,14 @@ export async function generateMetadata({ params }: TProps): Promise<Metadata> {
 export default async function Page({ params }: TProps): Promise<ReactElement> {
   const { documentation, page } = await resolvePage(params)
   const Content = await compilePage(page)
+  const path = markdownPath(page)
+  const actions = (
+    <PageActions markdown={await pageMarkdown(page)} path={path} url={`${siteUrl}${path}`} />
+  )
 
   return (
     <DocumentationPageFrame
-      header={<DocumentationPageHeader page={page} />}
+      header={<DocumentationPageHeader page={page} actions={actions} />}
       pager={<DocumentationPager path={page.path} readingOrder={documentation.readingOrder} />}
     >
       <Content components={createMdxComponents(page, documentation.pages)} />

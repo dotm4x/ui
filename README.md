@@ -7,7 +7,7 @@
 
 [Documentation](https://rayscale.online/frontier) · [Components](https://rayscale.online/frontier/documentation/components) · [Icons](https://rayscale.online/frontier/documentation/icons) · [Themes](https://rayscale.online/frontier/themes) · [Agents](https://rayscale.online/frontier/documentation/agents)
 
-Frontier is a theme-first design system. Its guidelines decide how an interface behaves, and a theme decides how it looks, so you can make it yours without relearning it or breaking it.
+Accessible components and icons with considered defaults. Start with a design that works, and make it your own.
 
 > [!WARNING]
 > Frontier is in alpha. Components, tokens, and APIs are still changing.

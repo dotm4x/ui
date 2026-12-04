@@ -1,6 +1,7 @@
 'use client'
 
 import {
+  Accessibility,
   Bell,
   Book,
   Bot,
@@ -21,6 +22,7 @@ import {
 import type { ReactNode } from 'react'
 
 const sidebarIcons: { [name: string]: TIconComponent | undefined } = {
+  accessibility: Accessibility,
   bell: Bell,
   book: Book,
   bot: Bot,

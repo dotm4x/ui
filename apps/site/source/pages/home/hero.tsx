@@ -12,8 +12,8 @@ export function Hero(): ReactElement {
     <section className="hero" aria-labelledby="home-title">
       <h1 id="home-title">Change the look. Keep the manners.</h1>
       <p className="hero__lead">
-        Themes decide how it looks, and the guidelines decide how it behaves. Components, icons, and
-        an MCP server your assistant can read.
+        Accessible components and icons with considered defaults. Start with a design that works,
+        and make it your own.
       </p>
       <div className="hero__actions">
         <Button asChild>

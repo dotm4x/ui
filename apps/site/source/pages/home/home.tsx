@@ -10,18 +10,18 @@ import './home.css'
 const places = [
   {
     href: '/themes',
-    title: 'Themes',
-    body: 'Start from one in the catalogue, or make your own in the editor.',
+    title: 'Make it yours',
+    body: 'Start from a theme, and change only what you need.',
   },
   {
-    href: '/documentation/icons',
-    title: 'Icons that move',
-    body: 'Every icon has an animation of its own, and can turn into another.',
+    href: '/documentation/components',
+    title: 'Works for everyone',
+    body: 'Keyboard, focus, and motion are taken care of from the start.',
   },
   {
-    href: '/documentation/agents',
-    title: 'Ready for your assistant',
-    body: 'An MCP server with the documentation, the components, and the themes.',
+    href: '/documentation/installation',
+    title: 'Ready when you are',
+    body: 'Add it to your project and build with the pieces you need.',
   },
 ]
 

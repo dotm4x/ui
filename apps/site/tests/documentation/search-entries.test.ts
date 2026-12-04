@@ -36,6 +36,18 @@ describe('addresses and indexes', () => {
     ])
   })
 
+  it('gives each result the icon of its page, or of its section', () => {
+    const section = {
+      path: '/documentation/components/actions',
+      file: 'components/actions/index.mdx',
+      frontmatter: { title: 'Actions', icon: 'pointer' },
+    }
+    const [components, documentation] = searchGroups([...pages, section])
+
+    expect(components?.items.map((item) => item.icon)).toEqual(['pointer', 'pointer'])
+    expect(documentation?.items[0]?.icon).toBe('file-text')
+  })
+
   it('lists every page with its whole address for assistants', () => {
     expect(llmsIndex(pages, 'https://example.com')).toContain(
       '- [Button](https://example.com/documentation/components/button): Triggers an action.',

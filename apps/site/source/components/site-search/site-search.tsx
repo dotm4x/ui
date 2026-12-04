@@ -1,9 +1,11 @@
 'use client'
 
-import { Button, Command, iconMetadata, Search } from '@rayscale/frontier'
+import * as library from '@rayscale/frontier'
+import { Button, Command, iconMetadata, Search, type TIconComponent } from '@rayscale/frontier'
 import { useRouter } from 'next/navigation'
-import { type ReactElement, useMemo, useState } from 'react'
+import { type ReactElement, type ReactNode, useMemo, useState } from 'react'
 
+import { renderSidebarIcon } from '#/documentation/icons.js'
 import type { TSearchGroup } from '#/documentation/search-entries.js'
 
 import './site-search.css'
@@ -17,10 +19,22 @@ export function SiteSearch({ groups }: { groups: readonly TSearchGroup[] }): Rea
     const icons = {
       label: 'Icons',
       items: iconMetadata.map((icon) => ({
+        // Each icon is shown as itself.
+        icon: icon.component,
         label: icon.component,
         href: `/documentation/icons/${icon.name}`,
         description: icon.description,
       })),
+    }
+
+    const render = (group: string, name: string | undefined): ReactNode => {
+      if (group !== 'Icons') {
+        return renderSidebarIcon(name)
+      }
+
+      const Icon = (library as unknown as { [key: string]: TIconComponent | undefined })[name ?? '']
+
+      return Icon ? <Icon aria-hidden="true" /> : undefined
     }
 
     return [...groups, icons].map((group) => ({
@@ -29,6 +43,7 @@ export function SiteSearch({ groups }: { groups: readonly TSearchGroup[] }): Rea
         value: entry.href,
         label: entry.label,
         description: entry.description,
+        icon: render(group.label, entry.icon),
         onSelect: () => {
           setOpen(false)
           router.push(entry.href)

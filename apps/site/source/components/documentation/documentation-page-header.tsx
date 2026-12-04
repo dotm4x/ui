@@ -1,14 +1,20 @@
 'use client'
 
 import { Badge } from '@rayscale/frontier'
-import type { ReactElement } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 
 import type { TDocumentationPage } from '#/documentation/types.js'
 
 const statusVariants = { draft: 'warning', beta: 'info', stable: 'success' } as const
 
 /** The title, status, and description at the top of a page. */
-export function DocumentationPageHeader({ page }: { page: TDocumentationPage }): ReactElement {
+export function DocumentationPageHeader({
+  page,
+  actions,
+}: {
+  page: TDocumentationPage
+  actions?: ReactNode
+}): ReactElement {
   const { title, description, status } = page.frontmatter
 
   return (
@@ -16,6 +22,7 @@ export function DocumentationPageHeader({ page }: { page: TDocumentationPage }):
       <div className="documentation-page-header__title">
         <h1>{title}</h1>
         {status ? <Badge variant={statusVariants[status]}>{status}</Badge> : null}
+        {actions ? <div className="documentation-page-header__actions">{actions}</div> : null}
       </div>
       {description ? <p className="documentation-page-header__description">{description}</p> : null}
     </header>
