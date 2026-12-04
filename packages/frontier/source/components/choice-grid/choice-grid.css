@@ -1,0 +1,64 @@
+@layer frontier {
+  .frontier-choice-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--_choice-min), 100%), 1fr));
+    gap: var(--frontier-spacing-2);
+  }
+
+  .frontier-choice-grid__item {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    align-content: start;
+    gap: var(--frontier-spacing-1);
+    min-inline-size: 0;
+    padding: var(--frontier-spacing-2);
+    border: var(--frontier-border-width) solid transparent;
+    border-radius: var(--frontier-radius-lg);
+    background: none;
+    color: var(--frontier-color-text);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  /* Over the cards, and only a line: the highlight under them keeps its own surface. */
+  .frontier-choice-grid > .frontier-choice-grid__ring {
+    z-index: 2;
+    box-sizing: border-box;
+    border: var(--frontier-border-width) solid var(--frontier-color-primary);
+    background: none;
+  }
+
+  /* High contrast may drop the ring's line, so the card keeps a border of its own there. */
+  @media (forced-colors: active) {
+    .frontier-choice-grid__item[aria-pressed='true'] {
+      border-color: Highlight;
+    }
+  }
+
+  .frontier-choice-grid__item:focus-visible {
+    outline: var(--frontier-focus-width) solid var(--frontier-color-focus);
+    outline-offset: var(--frontier-focus-offset);
+  }
+
+  .frontier-choice-grid__item:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  .frontier-choice-grid__media {
+    display: block;
+    margin-block-end: var(--frontier-spacing-1);
+  }
+
+  .frontier-choice-grid__title {
+    font-weight: var(--frontier-font-weight-semibold);
+  }
+
+  .frontier-choice-grid__description {
+    color: var(--frontier-color-text-muted);
+    font-size: var(--frontier-font-size-sm);
+  }
+}
