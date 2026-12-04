@@ -1,4 +1,4 @@
-import type { CSSProperties, HTMLAttributes, PointerEvent, ReactElement } from 'react'
+import { type CSSProperties, forwardRef, type HTMLAttributes, type PointerEvent } from 'react'
 
 import { resolveRadius, type TRadiusToken } from '../../internal/helpers/resolve-radius.js'
 
@@ -22,11 +22,8 @@ export type TSkeletonProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> &
    * when the user prefers reduced motion.
    */
   animation?: TSkeletonAnimation | undefined
-  /**
-   * Border radius. A One token name maps to its radius token, a number is
-   * treated as pixels, and any other string is used as CSS as provided.
-   */
-  radius?: TSkeletonRadiusToken | number | (string & NonNullable<unknown>) | undefined
+  /** A step of the radius scale. */
+  radius?: TSkeletonRadiusToken | undefined
   /** Placeholder height. A number is treated as pixels. */
   height?: number | (string & NonNullable<unknown>) | undefined
   /** Placeholder width. A number is treated as pixels. */
@@ -45,17 +42,20 @@ export type TSkeletonProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> &
  * any loading layout. The element is hidden from assistive technology and is
  * not focusable, so announce the loading state on a surrounding container.
  */
-export function Skeleton({
-  className,
-  animation = 'shimmer',
-  height,
-  onPointerMove,
-  radius,
-  style,
-  variant = 'rectangular',
-  width,
-  ...props
-}: TSkeletonProps): ReactElement {
+export const Skeleton = forwardRef<HTMLSpanElement, TSkeletonProps>(function Skeleton(
+  {
+    className,
+    animation = 'shimmer',
+    height,
+    onPointerMove,
+    radius,
+    style,
+    variant = 'rectangular',
+    width,
+    ...props
+  },
+  ref,
+) {
   const handlePointerMove = (event: PointerEvent<HTMLSpanElement>) => {
     onPointerMove?.(event)
     event.currentTarget.style.setProperty(
@@ -96,6 +96,7 @@ export function Skeleton({
 
   return (
     <span
+      ref={ref}
       aria-hidden="true"
       {...props}
       className={classes}
@@ -103,4 +104,4 @@ export function Skeleton({
       onPointerMove={handlePointerMove}
     />
   )
-}
+})

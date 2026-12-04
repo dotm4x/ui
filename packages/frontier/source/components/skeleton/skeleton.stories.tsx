@@ -46,7 +46,7 @@ export const Dimensions: TStory = {
       <Skeleton width="100%" height="2rem" />
       <Skeleton width="60%" height="12px" />
       <Skeleton width={120} height={120} radius="lg" />
-      <Skeleton width="100%" height={96} radius={4} />
+      <Skeleton width="100%" height={96} radius="md" />
     </div>
   ),
 }
