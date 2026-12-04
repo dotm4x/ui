@@ -34,8 +34,6 @@ export type {
 export interface TChartComponent extends ForwardRefExoticComponent<
   TChartRootProps & RefAttributes<HTMLDivElement>
 > {
-  /** Holds the data and the series, and shares them with the parts of the chart. */
-  Root: typeof ChartRoot
   /** The drawing area. It measures its container, scales the data, and gives the marks their place. */
   Plot: typeof ChartPlot
   /** Grid lines behind the marks. */
@@ -58,11 +56,10 @@ export interface TChartComponent extends ForwardRefExoticComponent<
 
 /**
  * Charts a series of values for each position along an axis, as bars, lines, areas, or a mix of
- * them. Compose it with `Chart.Root` and `Chart.Plot`, and add the axes, grid, marks, tooltip, and
+ * them. Compose it with `Chart` and `Chart.Plot`, and add the axes, grid, marks, tooltip, and
  * legend you need.
  */
 export const Chart: TChartComponent = Object.assign(ChartRoot, {
-  Root: ChartRoot,
   Plot: ChartPlot,
   Grid: ChartGrid,
   XAxis: ChartXAxis,

@@ -39,8 +39,11 @@ function ActivePoint({ points }: { points: readonly TChartPoint[] }): ReactEleme
   )
 }
 
+/** Corner radius of the top of each bar, in pixels. */
+const barRadius = 4
+
 export const ChartBar = forwardRef<SVGGElement, TChartBarProps>(function ChartBar(
-  { className, dataKey, radius = 4, style, ...props },
+  { className, dataKey, style, ...props },
   ref,
 ) {
   const { data } = useChart()
@@ -86,7 +89,7 @@ export const ChartBar = forwardRef<SVGGElement, TChartBarProps>(function ChartBa
               Math.min(top, baseline),
               Math.max(0, slot - gap),
               Math.abs(top - baseline),
-              radius,
+              barRadius,
               grows,
             )}
           />

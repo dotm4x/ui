@@ -79,8 +79,6 @@ export type TChartYAxisProps = Omit<ComponentPropsWithoutRef<'g'>, 'children'> &
 export type TChartBarProps = Omit<ComponentPropsWithoutRef<'g'>, 'children'> & {
   /** Field of the data this series reads. */
   dataKey: string
-  /** Corner radius of the top of each bar, in pixels. Defaults to `4`. */
-  radius?: number | undefined
 }
 
 /** Props for a series drawn as a line. */

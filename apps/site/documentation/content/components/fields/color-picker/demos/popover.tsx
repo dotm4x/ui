@@ -2,11 +2,11 @@ import { Button, ColorPicker, Popover } from '@rayscale/frontier'
 
 export default function PopoverDemo() {
   return (
-    <ColorPicker.Root defaultValue="#2563eb">
+    <ColorPicker defaultValue="#2563eb">
       <Popover>
         <Popover.Trigger>
           <Button variant="outline">
-            <ColorPicker.Preview size="sm" />
+            <ColorPicker.Preview size="small" />
             Pick a color
           </Button>
         </Popover.Trigger>
@@ -21,6 +21,6 @@ export default function PopoverDemo() {
           </div>
         </Popover.Content>
       </Popover>
-    </ColorPicker.Root>
+    </ColorPicker>
   )
 }

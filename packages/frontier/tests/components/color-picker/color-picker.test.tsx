@@ -12,9 +12,9 @@ afterEach(() => {
 describe('ColorPicker', () => {
   it('writes the color in the chosen format', () => {
     render(
-      <ColorPicker.Root defaultValue="#2563eb" format="rgb">
+      <ColorPicker defaultValue="#2563eb" format="rgb">
         <ColorPicker.Input label="Color" />
-      </ColorPicker.Root>,
+      </ColorPicker>,
     )
 
     expect(screen.getByLabelText<HTMLInputElement>('Color').value).toBe('rgb(37, 99, 235)')
@@ -46,10 +46,10 @@ describe('ColorPicker', () => {
 
   it('shares the color between the parts', () => {
     render(
-      <ColorPicker.Root defaultValue="#ff0000">
+      <ColorPicker defaultValue="#ff0000">
         <ColorPicker.Slider channel="hue" />
         <ColorPicker.Input label="Color" />
-      </ColorPicker.Root>,
+      </ColorPicker>,
     )
 
     fireEvent.change(screen.getByRole('slider', { name: 'Hue' }), { target: { value: '120' } })
@@ -60,9 +60,9 @@ describe('ColorPicker', () => {
   it('reports the new color and its details', () => {
     const onValueChange = vi.fn<(value: string, details: TColorDetails) => void>()
     render(
-      <ColorPicker.Root defaultValue="#ff0000" onValueChange={onValueChange}>
+      <ColorPicker defaultValue="#ff0000" onValueChange={onValueChange}>
         <ColorPicker.Slider channel="hue" />
-      </ColorPicker.Root>,
+      </ColorPicker>,
     )
 
     fireEvent.change(screen.getByRole('slider', { name: 'Hue' }), { target: { value: '240' } })
@@ -80,7 +80,7 @@ describe('ColorPicker', () => {
       const [value, setValue] = useState('#ff0000')
 
       return (
-        <ColorPicker.Root value={value} onValueChange={setValue}>
+        <ColorPicker value={value} onValueChange={setValue}>
           <ColorPicker.Input label="Color" />
           <button
             type="button"
@@ -90,7 +90,7 @@ describe('ColorPicker', () => {
           >
             Blue
           </button>
-        </ColorPicker.Root>
+        </ColorPicker>
       )
     }
 
@@ -102,10 +102,10 @@ describe('ColorPicker', () => {
 
   it('keeps the hue when the saturation drops to zero', () => {
     render(
-      <ColorPicker.Root defaultValue="#00ff00">
+      <ColorPicker defaultValue="#00ff00">
         <ColorPicker.Area />
         <ColorPicker.Slider channel="hue" />
-      </ColorPicker.Root>,
+      </ColorPicker>,
     )
 
     fireEvent.change(screen.getByRole('slider', { name: 'Saturation' }), {
@@ -208,9 +208,9 @@ describe('ColorPicker', () => {
     it('changes the red, green, and blue channels', () => {
       const onValueChange = vi.fn<(value: string, details: TColorDetails) => void>()
       render(
-        <ColorPicker.Root defaultValue="#000000" onValueChange={onValueChange}>
+        <ColorPicker defaultValue="#000000" onValueChange={onValueChange}>
           <ColorPicker.Slider channel="green" />
-        </ColorPicker.Root>,
+        </ColorPicker>,
       )
 
       fireEvent.change(screen.getByRole('slider', { name: 'Green' }), { target: { value: '255' } })
@@ -349,9 +349,9 @@ describe('ColorPicker', () => {
     it('edits one channel as a number', () => {
       const onValueChange = vi.fn<(value: string, details: TColorDetails) => void>()
       render(
-        <ColorPicker.Root defaultValue="#000000" onValueChange={onValueChange}>
+        <ColorPicker defaultValue="#000000" onValueChange={onValueChange}>
           <ColorPicker.Input channel="red" />
-        </ColorPicker.Root>,
+        </ColorPicker>,
       )
 
       const input = screen.getByRole<HTMLInputElement>('spinbutton', { name: 'Red' })
@@ -363,9 +363,9 @@ describe('ColorPicker', () => {
 
     it('is disabled with the root', () => {
       render(
-        <ColorPicker.Root disabled>
+        <ColorPicker disabled>
           <ColorPicker.Input label="Color" />
-        </ColorPicker.Root>,
+        </ColorPicker>,
       )
 
       expect(screen.getByLabelText<HTMLInputElement>('Color').disabled).toBe(true)
@@ -438,9 +438,9 @@ describe('ColorPicker', () => {
       )
       const onValueChange = vi.fn<(value: string, details: TColorDetails) => void>()
       render(
-        <ColorPicker.Root onValueChange={onValueChange}>
+        <ColorPicker onValueChange={onValueChange}>
           <ColorPicker.EyeDropper />
-        </ColorPicker.Root>,
+        </ColorPicker>,
       )
 
       await user.click(screen.getByRole('button', { name: 'Pick a color from the screen' }))
@@ -462,9 +462,9 @@ describe('ColorPicker', () => {
       )
       const onValueChange = vi.fn<(value: string, details: TColorDetails) => void>()
       render(
-        <ColorPicker.Root onValueChange={onValueChange}>
+        <ColorPicker onValueChange={onValueChange}>
           <ColorPicker.EyeDropper />
-        </ColorPicker.Root>,
+        </ColorPicker>,
       )
 
       await user.click(screen.getByRole('button', { name: 'Pick a color from the screen' }))
@@ -476,9 +476,9 @@ describe('ColorPicker', () => {
   describe('Preview', () => {
     it('shows the current color', () => {
       render(
-        <ColorPicker.Root defaultValue="#2563eb">
+        <ColorPicker defaultValue="#2563eb">
           <ColorPicker.Preview />
-        </ColorPicker.Root>,
+        </ColorPicker>,
       )
 
       const preview = screen.getByRole('img', { name: '#2563eb' })

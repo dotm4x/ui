@@ -10,7 +10,7 @@ export interface TcolorPickerContextValue extends TColorState {
 export const colorPickerContext = createContext<TcolorPickerContextValue | null>(null)
 
 /**
- * The color a part works on: the one from `ColorPicker.Root` when there is one, otherwise one that
+ * The color a part works on: the one from `ColorPicker` when there is one, otherwise one that
  * the part keeps from its own props.
  */
 export function useColorControl(

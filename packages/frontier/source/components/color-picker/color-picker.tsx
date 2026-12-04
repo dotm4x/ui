@@ -30,8 +30,6 @@ export type {
 
 export interface TColorPickerComponent {
   (props: TColorPickerRootProps): ReactElement
-  /** Holds the color and shares it with the parts. It renders no element. */
-  Root: typeof ColorPickerRoot
   /** A square where people pick how vivid and how bright the color is. */
   Area: typeof ColorPickerArea
   /** A slider for one channel of the color, such as the hue or the alpha. */
@@ -49,12 +47,11 @@ export interface TColorPickerComponent {
 }
 
 /**
- * Lets people pick a color. Compose it with `ColorPicker.Root` and the parts you need:
+ * Lets people pick a color. Compose it with `ColorPicker` and the parts you need:
  * `Area`, `Slider`, `Wheel`, `Input`, `Swatches`, `EyeDropper`, and `Preview`. Every part also works
  * on its own, with its own `value` and `onValueChange`. Colors are read and written with culori.
  */
 export const ColorPicker: TColorPickerComponent = Object.assign(ColorPickerRoot, {
-  Root: ColorPickerRoot,
   Area: ColorPickerArea,
   Slider: ColorPickerSlider,
   Wheel: ColorPickerWheel,

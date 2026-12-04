@@ -30,7 +30,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Lets people pick a color. Compose `ColorPicker.Root` with an area, sliders, a wheel, fields, swatches, and an eyedropper. Colors are read and written with culori, as hex, rgb, hsl, or oklch.',
+          'Lets people pick a color. Compose `ColorPicker` with an area, sliders, a wheel, fields, swatches, and an eyedropper. Colors are read and written with culori, as hex, rgb, hsl, or oklch.',
       },
     },
   },
@@ -62,13 +62,13 @@ export const Default: TStory = {
     },
   },
   render: (args) => (
-    <ColorPicker.Root {...args}>
+    <ColorPicker {...args}>
       <div style={stack}>
         <ColorPicker.Area />
         <ColorPicker.Slider channel="hue" />
         <ColorPicker.Input label="Color" />
       </div>
-    </ColorPicker.Root>
+    </ColorPicker>
   ),
 }
 
@@ -82,14 +82,14 @@ export const WithAlpha: TStory = {
   },
   args: { alpha: true, defaultValue: '#2563ebcc' },
   render: (args) => (
-    <ColorPicker.Root {...args}>
+    <ColorPicker {...args}>
       <div style={stack}>
         <ColorPicker.Area />
         <ColorPicker.Slider channel="hue" />
         <ColorPicker.Slider channel="alpha" />
         <ColorPicker.Input label="Color" />
       </div>
-    </ColorPicker.Root>
+    </ColorPicker>
   ),
 }
 
@@ -98,13 +98,13 @@ export const Wheel: TStory = {
     docs: { description: { story: 'A wheel for the hue, with a slider for the brightness.' } },
   },
   render: (args) => (
-    <ColorPicker.Root {...args}>
+    <ColorPicker {...args}>
       <div style={{ ...stack, justifyItems: 'center' }}>
         <ColorPicker.Wheel />
         <ColorPicker.Slider channel="brightness" />
         <ColorPicker.Input label="Color" />
       </div>
-    </ColorPicker.Root>
+    </ColorPicker>
   ),
 }
 
@@ -113,12 +113,12 @@ export const Swatches: TStory = {
     docs: { description: { story: 'A group of ready-made colors to choose from.' } },
   },
   render: (args) => (
-    <ColorPicker.Root {...args}>
+    <ColorPicker {...args}>
       <div style={stack}>
         <ColorPicker.Swatches colors={palette} />
         <ColorPicker.Input label="Color" />
       </div>
-    </ColorPicker.Root>
+    </ColorPicker>
   ),
 }
 
@@ -132,7 +132,7 @@ export const Channels: TStory = {
     },
   },
   render: (args) => (
-    <ColorPicker.Root {...args}>
+    <ColorPicker {...args}>
       <div style={{ ...stack, width: '16rem' }}>
         {(['red', 'green', 'blue'] as const).map((channel) => (
           <div
@@ -144,7 +144,7 @@ export const Channels: TStory = {
           </div>
         ))}
       </div>
-    </ColorPicker.Root>
+    </ColorPicker>
   ),
 }
 
@@ -153,12 +153,12 @@ export const Vertical: TStory = {
     docs: { description: { story: 'A slider can be vertical, next to the area.' } },
   },
   render: (args) => (
-    <ColorPicker.Root {...args}>
+    <ColorPicker {...args}>
       <div style={{ display: 'flex', gap: '1rem' }}>
         <ColorPicker.Area />
         <ColorPicker.Slider channel="hue" orientation="vertical" style={{ blockSize: '10rem' }} />
       </div>
-    </ColorPicker.Root>
+    </ColorPicker>
   ),
 }
 
@@ -190,11 +190,11 @@ export const InAPopover: TStory = {
     },
   },
   render: (args) => (
-    <ColorPicker.Root {...args}>
+    <ColorPicker {...args}>
       <Popover>
         <Popover.Trigger>
           <Button variant="outline">
-            <ColorPicker.Preview size="sm" />
+            <ColorPicker.Preview size="small" />
             Pick a color
           </Button>
         </Popover.Trigger>
@@ -210,7 +210,7 @@ export const InAPopover: TStory = {
           </div>
         </Popover.Content>
       </Popover>
-    </ColorPicker.Root>
+    </ColorPicker>
   ),
 }
 
@@ -218,7 +218,7 @@ function ControlledExample() {
   const [color, setColor] = useState('#2563eb')
 
   return (
-    <ColorPicker.Root value={color} onValueChange={setColor}>
+    <ColorPicker value={color} onValueChange={setColor}>
       <div style={stack}>
         <ColorPicker.Area />
         <ColorPicker.Slider channel="hue" />
@@ -234,7 +234,7 @@ function ControlledExample() {
           </Button>
         </div>
       </div>
-    </ColorPicker.Root>
+    </ColorPicker>
   )
 }
 
@@ -255,12 +255,12 @@ export const Disabled: TStory = {
   },
   args: { disabled: true },
   render: (args) => (
-    <ColorPicker.Root {...args}>
+    <ColorPicker {...args}>
       <div style={stack}>
         <ColorPicker.Area />
         <ColorPicker.Slider channel="hue" />
         <ColorPicker.Input label="Color" />
       </div>
-    </ColorPicker.Root>
+    </ColorPicker>
   ),
 }

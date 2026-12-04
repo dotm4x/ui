@@ -20,7 +20,7 @@ const money = (value: number) => `$${value.toLocaleString()}`
 
 export default function Areas() {
   return (
-    <Chart.Root data={data} xKey="month" config={{ revenue: { label: 'Revenue' } }}>
+    <Chart data={data} xKey="month" config={{ revenue: { label: 'Revenue' } }}>
       <Chart.Plot aria-label="Revenue by month">
         <Chart.Grid />
         <Chart.XAxis />
@@ -28,6 +28,6 @@ export default function Areas() {
         <Chart.Area dataKey="revenue" />
         <Chart.Tooltip valueFormat={money} />
       </Chart.Plot>
-    </Chart.Root>
+    </Chart>
   )
 }

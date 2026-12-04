@@ -9,6 +9,9 @@ import type { TColorWheelProps } from '../types.js'
 
 import '../../../internal/styles/visually-hidden.css'
 
+/** Width of the hue ring, in pixels. */
+const thickness = 20
+
 export const ColorPickerWheel = forwardRef<HTMLDivElement, TColorWheelProps>(
   function ColorPickerWheel(
     {
@@ -20,7 +23,6 @@ export const ColorPickerWheel = forwardRef<HTMLDivElement, TColorWheelProps>(
       label = 'Hue',
       onValueChange,
       style,
-      thickness = 20,
       value,
       ...props
     },

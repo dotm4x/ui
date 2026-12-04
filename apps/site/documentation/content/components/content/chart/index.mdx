@@ -16,7 +16,7 @@ const data = [
 
 export function Example() {
   return (
-    <Chart.Root data={data} xKey="day" config={{ visits: { label: 'Visits' } }}>
+    <Chart data={data} xKey="day" config={{ visits: { label: 'Visits' } }}>
       <Chart.Plot aria-label="Visits by day of the week">
         <Chart.Grid />
         <Chart.XAxis />
@@ -24,7 +24,7 @@ export function Example() {
         <Chart.Bar dataKey="visits" />
         <Chart.Tooltip />
       </Chart.Plot>
-    </Chart.Root>
+    </Chart>
   )
 }
 ```
@@ -81,7 +81,7 @@ Leave out the axes and the grid and reduce the margins to get a small trend line
 
 ## API reference
 
-### Chart.Root
+### Chart
 
 Holds the data and the series and shares them with the other parts. It renders a `<div>`, forwards its ref, and accepts its attributes.
 
@@ -135,10 +135,9 @@ Labels the value scale along the left of the plot. It accepts the attributes of 
 
 Draws a series as bars. Bars of several series sit side by side. It accepts the attributes of a `<g>`.
 
-| Prop      | Type     | Default | Description                                           |
-| --------- | -------- | ------- | ----------------------------------------------------- |
-| `dataKey` | `string` | —       | Field of the data this series reads.                  |
-| `radius`  | `number` | `4`     | Corner radius of the free end of each bar, in pixels. |
+| Prop      | Type     | Default | Description                          |
+| --------- | -------- | ------- | ------------------------------------ |
+| `dataKey` | `string` | —       | Field of the data this series reads. |
 
 ### Chart.Line
 

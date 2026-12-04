@@ -13,11 +13,11 @@ const colors = [
 
 export default function Swatches() {
   return (
-    <ColorPicker.Root defaultValue="#2563eb">
+    <ColorPicker defaultValue="#2563eb">
       <div style={{ display: 'grid', gap: '1rem', width: '16rem' }}>
         <ColorPicker.Swatches colors={colors} />
         <ColorPicker.Input label="Color" />
       </div>
-    </ColorPicker.Root>
+    </ColorPicker>
   )
 }

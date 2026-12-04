@@ -10,18 +10,18 @@ import { ColorPicker } from '@rayscale/frontier'
 
 export function Example() {
   return (
-    <ColorPicker.Root defaultValue="#2563eb">
+    <ColorPicker defaultValue="#2563eb">
       <ColorPicker.Area />
       <ColorPicker.Slider channel="hue" />
       <ColorPicker.Input label="Color" />
-    </ColorPicker.Root>
+    </ColorPicker>
   )
 }
 ```
 
 A color picker lets people choose a color, by dragging, with the keyboard, by typing, or by taking one from a list. You build it from parts, so you choose how it looks: an area and a hue slider, a wheel, number fields for each channel, a list of ready-made colors, or any mix of them.
 
-`ColorPicker.Root` holds the color and shares it with the parts inside, so they stay in step. It renders no element, so it can wrap a trigger and a popover at once. Each part also works on its own, with its own `value` and `onValueChange`.
+`ColorPicker` holds the color and shares it with the parts inside, so they stay in step. It renders no element, so it can wrap a trigger and a popover at once. Each part also works on its own, with its own `value` and `onValueChange`.
 
 The value is a string. Colors are read and written with [culori](https://culorijs.org/), so the value can be written as hex, rgb, hsl, or oklch, and `defaultValue` and `value` accept any CSS color, such as `#2563eb`, `rgb(37 99 235)`, or `rebeccapurple`.
 
@@ -77,7 +77,7 @@ Pass `value` and `onValueChange` to keep the color in the page.
 
 ## API reference
 
-### ColorPicker.Root
+### ColorPicker
 
 Holds the color and shares it with the parts inside. It renders no element.
 
@@ -121,10 +121,9 @@ A slider for one channel. It is built the same way as [Slider](/documentation/co
 
 A ring where people pick the hue. It renders a `<div>` and forwards its ref and its attributes.
 
-| Prop        | Type     | Default | Description                  |
-| ----------- | -------- | ------- | ---------------------------- |
-| `label`     | `string` | `'Hue'` | Name of the wheel.           |
-| `thickness` | `number` | `20`    | Width of the ring in pixels. |
+| Prop    | Type     | Default | Description        |
+| ------- | -------- | ------- | ------------------ |
+| `label` | `string` | `'Hue'` | Name of the wheel. |
 
 It is 12rem wide by default. Set its size with `className` or `style`.
 

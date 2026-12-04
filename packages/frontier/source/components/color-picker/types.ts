@@ -29,7 +29,7 @@ export interface TColorDetails {
   hex: string
 }
 
-/** The props that every part takes to work on its own, without a `ColorPicker.Root` around it. */
+/** The props that every part takes to work on its own, without a `ColorPicker` around it. */
 export interface TColorValueProps {
   /** Format of the value. Defaults to `hex`. */
   format?: TColorFormat | undefined
@@ -43,7 +43,7 @@ export interface TColorValueProps {
   onValueChange?: ((value: string, details: TColorDetails) => void) | undefined
 }
 
-/** Props for `ColorPicker.Root`. */
+/** Props for `ColorPicker`. */
 export type TColorPickerRootProps = TColorValueProps & {
   /** Stops people from changing the color. */
   disabled?: boolean | undefined
@@ -82,8 +82,6 @@ export type TColorWheelProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValu
     disabled?: boolean | undefined
     /** Name of the wheel. Defaults to `Hue`. */
     label?: string | undefined
-    /** Width of the ring in pixels. Defaults to `20`. */
-    thickness?: number | undefined
   }
 
 /** Props for `ColorPicker.Input`. It takes the props of an input, except those that hold the value. */

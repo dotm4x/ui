@@ -12,7 +12,7 @@ const data = [
 
 export default function Default() {
   return (
-    <Chart.Root data={data} xKey="day" config={{ visits: { label: 'Visits' } }}>
+    <Chart data={data} xKey="day" config={{ visits: { label: 'Visits' } }}>
       <Chart.Legend />
       <Chart.Plot aria-label="Visits by day of the week">
         <Chart.Grid />
@@ -21,6 +21,6 @@ export default function Default() {
         <Chart.Bar dataKey="visits" />
         <Chart.Tooltip />
       </Chart.Plot>
-    </Chart.Root>
+    </Chart>
   )
 }

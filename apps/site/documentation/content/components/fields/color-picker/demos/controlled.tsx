@@ -5,7 +5,7 @@ export default function Controlled() {
   const [color, setColor] = useState('#2563eb')
 
   return (
-    <ColorPicker.Root value={color} onValueChange={setColor}>
+    <ColorPicker value={color} onValueChange={setColor}>
       <div style={{ display: 'grid', gap: '1rem', width: '16rem' }}>
         <ColorPicker.Area />
         <ColorPicker.Slider channel="hue" />
@@ -21,6 +21,6 @@ export default function Controlled() {
           </Button>
         </div>
       </div>
-    </ColorPicker.Root>
+    </ColorPicker>
   )
 }

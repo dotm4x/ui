@@ -38,7 +38,7 @@ export function useChart(): TChartContextValue {
   const context = useContext(chartContext)
 
   if (!context) {
-    throw new Error('Chart parts must be rendered inside Chart.Root.')
+    throw new Error('Chart parts must be rendered inside Chart.')
   }
 
   return context
