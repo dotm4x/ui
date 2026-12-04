@@ -6,6 +6,7 @@ import { DoDont } from '#/components/guideline-examples/index.js'
 import { TokenReference } from '#/components/token-reference/index.js'
 import type { TDocumentationPage } from '#/documentation/types.js'
 
+import { ClientTab, ClientTabs } from './client-tabs.js'
 import { Demo } from './demo.js'
 import { DocumentationCallout } from './documentation-callout.js'
 import { DocumentationPre } from './documentation-code-block.js'
@@ -50,6 +51,8 @@ export function createMdxComponents(
     TokenReference,
     Demo: ({ name }: { name: string }) => <Demo page={page} name={name} />,
     PackageManagerTabs,
+    ClientTabs,
+    ClientTab,
     PageList: () => <PageList current={page} pages={pages} />,
     IconGallery,
     DoDont,

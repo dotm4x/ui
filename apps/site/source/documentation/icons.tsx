@@ -3,6 +3,7 @@
 import {
   Bell,
   Book,
+  Bot,
   CheckCircle,
   Clock,
   Compass,
@@ -22,6 +23,7 @@ import type { ReactNode } from 'react'
 const sidebarIcons: { [name: string]: TIconComponent | undefined } = {
   bell: Bell,
   book: Book,
+  bot: Bot,
   'check-circle': CheckCircle,
   clock: Clock,
   compass: Compass,
