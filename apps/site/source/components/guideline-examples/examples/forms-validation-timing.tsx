@@ -5,7 +5,7 @@ import type { TExampleProps } from '../types.js'
 
 export default function FormsValidationTiming({ side }: TExampleProps): ReactElement {
   return (
-    <Field.Root invalid={side === 'dont'}>
+    <Field invalid={side === 'dont'}>
       <Field.Label>Email address</Field.Label>
       <Field.Box>
         <Field.Control defaultValue="a" />
@@ -15,6 +15,6 @@ export default function FormsValidationTiming({ side }: TExampleProps): ReactEle
       ) : (
         <Field.Description>We check it when you leave the field.</Field.Description>
       )}
-    </Field.Root>
+    </Field>
   )
 }

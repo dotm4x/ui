@@ -35,7 +35,7 @@ function Figure({
       <span className="screen-muted">{label}</span>
       <strong className="screen-figure">{value}</strong>
       <small className="screen-muted">{change}</small>
-      <Chart.Root data={trend} xKey="month" config={{ [dataKey]: { label } }}>
+      <Chart data={trend} xKey="month" config={{ [dataKey]: { label } }}>
         <Chart.Plot
           aria-label={`${label} by month`}
           height={80}
@@ -44,7 +44,7 @@ function Figure({
           {area ? <Chart.Area dataKey={dataKey} /> : <Chart.Line dataKey={dataKey} />}
           <Chart.Tooltip />
         </Chart.Plot>
-      </Chart.Root>
+      </Chart>
     </Panel>
   )
 }
@@ -102,11 +102,11 @@ export function Cards(): ReactElement {
             +
           </Button>
         </div>
-        <Chart.Root data={minutes} xKey="day" config={{ calories: { label: 'Calories' } }}>
+        <Chart data={minutes} xKey="day" config={{ calories: { label: 'Calories' } }}>
           <Chart.Plot aria-label="Calories by day" height={90}>
             <Chart.Bar dataKey="calories" />
           </Chart.Plot>
-        </Chart.Root>
+        </Chart>
         <Button variant="secondary">Set goal</Button>
       </Panel>
       <Panel>

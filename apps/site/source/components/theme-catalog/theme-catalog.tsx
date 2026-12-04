@@ -137,7 +137,7 @@ export function ThemeCatalog(): ReactElement {
           ]}
           size="small"
           value={mode}
-          onChange={(next) => {
+          onValueChange={(next) => {
             setMode(next)
           }}
         />

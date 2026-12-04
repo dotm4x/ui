@@ -70,7 +70,7 @@ export function Store(): ReactElement {
             </div>
             <div className="screen-row">
               {swatches.map((swatch) => (
-                <ColorSwatch key={swatch} color={swatch} label={swatch} size="sm" />
+                <ColorSwatch key={swatch} color={swatch} label={swatch} size="small" />
               ))}
             </div>
           </li>

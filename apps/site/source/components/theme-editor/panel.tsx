@@ -77,7 +77,7 @@ export function Panel({
         options={choice.options.map(({ label, value }) => ({ label, value }))}
         size="small"
         value={answerOf(theme, choice) ?? ''}
-        onChange={(value) => {
+        onValueChange={(value) => {
           onChange(withAnswer(theme, choice, value))
         }}
       />

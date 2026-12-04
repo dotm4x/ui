@@ -5,7 +5,7 @@ import type { TExampleProps } from '../types.js'
 
 export default function WritingConfirmation({ side }: TExampleProps): ReactElement {
   return (
-    <Callout tone="success">
+    <Callout variant="success">
       <Callout.Icon>
         <Check />
       </Callout.Icon>

@@ -80,7 +80,7 @@ export function ThemeDetail({ name }: { name: string }): ReactElement | null {
             ]}
             size="small"
             value={mode}
-            onChange={(next) => {
+            onValueChange={(next) => {
               setMode(next)
             }}
           />

@@ -61,7 +61,7 @@ export function PageActions({ markdown, path, url }: TPageActionsProps): ReactEl
         <MorphIcon icon={copied ? Check : Copy} />
         {copied ? 'Copied' : 'Copy page'}
       </Button>
-      <DropdownMenu.Root>
+      <DropdownMenu>
         <DropdownMenu.Trigger>
           <Button size="small" variant="outline" aria-label="More page actions">
             <ChevronDown />
@@ -93,7 +93,7 @@ export function PageActions({ markdown, path, url }: TPageActionsProps): ReactEl
             Open in Claude
           </DropdownMenu.Item>
         </DropdownMenu.Content>
-      </DropdownMenu.Root>
+      </DropdownMenu>
     </ControlGroup>
   )
 }

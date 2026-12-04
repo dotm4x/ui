@@ -12,20 +12,20 @@ const icons = {
 
 interface TDocumentationCalloutProps {
   title?: string | undefined
-  tone?: keyof typeof icons | undefined
+  variant?: keyof typeof icons | undefined
   children?: ReactNode
 }
 
 /** A message in a page. Write the text directly inside; MDX creates the paragraph. */
 export function DocumentationCallout({
   title,
-  tone = 'info',
+  variant = 'info',
   children,
 }: TDocumentationCalloutProps): ReactElement {
-  const Current = icons[tone]
+  const Current = icons[variant]
 
   return (
-    <Callout tone={tone} className="documentation-callout">
+    <Callout variant={variant} className="documentation-callout">
       <Callout.Icon>
         <Current aria-hidden="true" />
       </Callout.Icon>

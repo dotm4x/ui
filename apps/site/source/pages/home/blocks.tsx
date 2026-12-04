@@ -77,7 +77,7 @@ export const columns: readonly (() => ReactElement)[] = [
   (): ReactElement => (
     <>
       <Block title="Revenue" description="Team plan, this month.">
-        <Stat.Root>
+        <Stat>
           <Stat.Label>Collected</Stat.Label>
           <Stat.Value
             value={12400}
@@ -87,14 +87,14 @@ export const columns: readonly (() => ReactElement)[] = [
           <Stat.Change value={0.082} locale="en-US">
             vs last month
           </Stat.Change>
-        </Stat.Root>
-        <Chart.Root data={visits} xKey="day" config={{ visits: { label: 'Visits' } }}>
+        </Stat>
+        <Chart data={visits} xKey="day" config={{ visits: { label: 'Visits' } }}>
           <Chart.Plot aria-label="Visits by day of the week">
             <Chart.XAxis />
             <Chart.Bar dataKey="visits" />
             <Chart.Tooltip />
           </Chart.Plot>
-        </Chart.Root>
+        </Chart>
       </Block>
       <Block title="Notifications" description="Choose what reaches you.">
         <Switch label="Mentions" defaultChecked />

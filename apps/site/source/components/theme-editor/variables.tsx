@@ -149,7 +149,7 @@ export function Variables({
                   size="icon-small"
                   variant="ghost"
                 >
-                  <ColorSwatch color={value || 'transparent'} label={label} size="sm" />
+                  <ColorSwatch color={value || 'transparent'} label={label} size="small" />
                 </Button>
               </Popover.Trigger>
               <Popover.Content align="start" aria-label={label}>

@@ -5,7 +5,7 @@ import type { TExampleProps } from '../types.js'
 
 export default function FormsLabel({ side }: TExampleProps): ReactElement {
   return (
-    <Field.Root>
+    <Field>
       {side === 'do' ? <Field.Label>Email address</Field.Label> : null}
       <Field.Box>
         <Field.Control
@@ -16,6 +16,6 @@ export default function FormsLabel({ side }: TExampleProps): ReactElement {
       {side === 'do' ? (
         <Field.Description>Use the address you signed up with.</Field.Description>
       ) : null}
-    </Field.Root>
+    </Field>
   )
 }

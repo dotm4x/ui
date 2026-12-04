@@ -26,7 +26,7 @@ export function LiveColorPicker({
   const waiting = useRef<ReturnType<typeof setTimeout>>(undefined)
 
   return (
-    <ColorPicker.Root
+    <ColorPicker
       value={draft ?? value}
       onValueChange={(color) => {
         setDraft(color)
@@ -39,6 +39,6 @@ export function LiveColorPicker({
       }}
     >
       {children}
-    </ColorPicker.Root>
+    </ColorPicker>
   )
 }

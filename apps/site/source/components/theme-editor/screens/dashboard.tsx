@@ -75,7 +75,7 @@ export function Dashboard(): ReactElement {
               size="small"
             />
           </div>
-          <Chart.Root
+          <Chart
             data={visitors}
             xKey="week"
             config={{ desktop: { label: 'Desktop' }, mobile: { label: 'Mobile' } }}
@@ -87,7 +87,7 @@ export function Dashboard(): ReactElement {
               <Chart.Area dataKey="mobile" />
               <Chart.Tooltip />
             </Chart.Plot>
-          </Chart.Root>
+          </Chart>
         </Panel>
         <Panel className="screen-scroll">
           <table className="screen-table">

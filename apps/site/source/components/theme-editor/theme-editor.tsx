@@ -200,7 +200,7 @@ export function ThemeEditor({ tokens }: { tokens: readonly TToken[] }): ReactEle
   const preview = (
     <div className="theme-editor__canvas">
       {/* Keyed by the view, so each one starts fitted. */}
-      <InfiniteCanvas.Root key={view} aria-label="Preview canvas" fitOnMount>
+      <InfiniteCanvas key={view} aria-label="Preview canvas" fitOnMount>
         {/* The paper and its dots take the theme; the controls stay part of the tool. */}
         <InfiniteCanvas.Background
           className="theme-editor__paper"
@@ -220,7 +220,7 @@ export function ThemeEditor({ tokens }: { tokens: readonly TToken[] }): ReactEle
           </div>
         </InfiniteCanvas.Content>
         <InfiniteCanvas.Controls />
-      </InfiniteCanvas.Root>
+      </InfiniteCanvas>
     </div>
   )
 
@@ -228,7 +228,7 @@ export function ThemeEditor({ tokens }: { tokens: readonly TToken[] }): ReactEle
     <div className="theme-editor">
       <div className="theme-editor__bar">
         <Toolbar aria-label="Theme" className="theme-editor__toolbar">
-          <Select.Root
+          <Select
             value={presets.some((preset) => preset.name === theme.name) ? theme.name : null}
             onValueChange={(name) => {
               const preset = presets.find((item) => item.name === name)
@@ -251,7 +251,7 @@ export function ThemeEditor({ tokens }: { tokens: readonly TToken[] }): ReactEle
                 ))}
               </Select.List>
             </Select.Content>
-          </Select.Root>
+          </Select>
           {icon('Random', <Dice />, () => {
             change(shuffled('mine', Math.random))
           })}
@@ -309,7 +309,7 @@ export function ThemeEditor({ tokens }: { tokens: readonly TToken[] }): ReactEle
             ]}
             size="small"
             value={mode}
-            onChange={(next) => {
+            onValueChange={(next) => {
               setMode(next)
             }}
           />
@@ -325,7 +325,7 @@ export function ThemeEditor({ tokens }: { tokens: readonly TToken[] }): ReactEle
           {controls}
         </div>
       ) : (
-        <Resizable.Root className="theme-editor__split">
+        <Resizable className="theme-editor__split">
           <Resizable.Panel defaultSize="400px" maxSize="560px" minSize="320px">
             {controls}
           </Resizable.Panel>
@@ -333,7 +333,7 @@ export function ThemeEditor({ tokens }: { tokens: readonly TToken[] }): ReactEle
           <Resizable.Panel>
             <div className="theme-editor__view">{preview}</div>
           </Resizable.Panel>
-        </Resizable.Root>
+        </Resizable>
       )}
     </div>
   )

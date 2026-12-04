@@ -100,14 +100,14 @@ export function IconPage({ name }: IconPageProps): ReactElement | null {
       <div className="icon-page__controls">
         <SegmentedControl
           label="Size"
-          onChange={setSize}
+          onValueChange={setSize}
           options={sizeOptions}
           size="small"
           value={size}
         />
         <SegmentedControl
           label="Color"
-          onChange={setColor}
+          onValueChange={setColor}
           options={colorOptions}
           size="small"
           value={color}

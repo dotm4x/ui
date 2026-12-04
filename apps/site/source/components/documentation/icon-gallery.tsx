@@ -82,7 +82,7 @@ export default function IconGallery({
             type="search"
             value={query}
           />
-          <Select.Root
+          <Select
             onValueChange={(value) => {
               setCategory(value ?? 'all')
             }}
@@ -101,7 +101,7 @@ export default function IconGallery({
                 ))}
               </Select.List>
             </Select.Content>
-          </Select.Root>
+          </Select>
         </ControlGroup>
         <p className="icon-gallery__count" role="status" aria-live="polite">
           {filtered.length} of {iconCatalog.length} icons
