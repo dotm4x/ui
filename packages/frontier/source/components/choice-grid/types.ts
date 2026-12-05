@@ -18,6 +18,11 @@ export type TChoiceGridItemProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>,
   value?: string | undefined
   /** Makes the item a link to somewhere, with no chosen state. Name it with `aria-label`. */
   href?: string | undefined
+  /**
+   * Makes the only child the card itself, such as a router's link. Like `href`, it has no chosen
+   * state.
+   */
+  asChild?: boolean | undefined
 }
 
 /** Props of the parts inside an item. */

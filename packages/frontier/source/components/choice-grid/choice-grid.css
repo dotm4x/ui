@@ -21,6 +21,7 @@
     font: inherit;
     text-align: start;
     cursor: pointer;
+    text-decoration: none;
   }
 
   /* Over the cards, and only a line: the highlight under them keeps its own surface. */

@@ -1,11 +1,19 @@
 'use client'
 
 import {
+  type ButtonHTMLAttributes,
+  Children,
+  cloneElement,
   createContext,
   type CSSProperties,
+  type FocusEvent,
   forwardRef,
   type ForwardRefExoticComponent,
   type KeyboardEvent,
+  type MouseEvent,
+  type PointerEvent,
+  type ReactElement,
+  type Ref,
   type RefAttributes,
   useContext,
   useId,
@@ -128,7 +136,7 @@ const ChoiceGridRoot = forwardRef<HTMLDivElement, TChoiceGridProps>(function Cho
 })
 
 const Item = forwardRef<HTMLButtonElement, TChoiceGridItemProps>(function ChoiceGridItem(
-  { value = '', href, className, children, onClick, onFocus, onPointerEnter, ...props },
+  { value = '', href, asChild, className, children, onClick, onFocus, onPointerEnter, ...props },
   ref,
 ) {
   const grid = useContext(choiceGridContext)
@@ -136,6 +144,36 @@ const Item = forwardRef<HTMLButtonElement, TChoiceGridItemProps>(function Choice
 
   if (!grid) {
     throw new Error('ChoiceGrid.Item must be inside ChoiceGrid')
+  }
+
+  if (asChild) {
+    // The card is the child itself, so that a router's link keeps its own way of going there.
+    const child = Children.only(children) as ReactElement<
+      ButtonHTMLAttributes<HTMLButtonElement> & { ref?: Ref<HTMLButtonElement> }
+    >
+
+    return cloneElement(child, {
+      ...props,
+      ...child.props,
+      ref: ref ?? child.props.ref,
+      className: classNames('frontier-choice-grid__item', className, child.props.className),
+      'data-choice': '',
+      'data-highlighted': grid.highlighted === id ? '' : undefined,
+      onClick: (event: MouseEvent<HTMLButtonElement>) => {
+        child.props.onClick?.(event)
+        onClick?.(event)
+      },
+      onFocus: (event: FocusEvent<HTMLButtonElement>) => {
+        child.props.onFocus?.(event)
+        onFocus?.(event)
+        grid.highlight(id)
+      },
+      onPointerEnter: (event: PointerEvent<HTMLButtonElement>) => {
+        child.props.onPointerEnter?.(event)
+        onPointerEnter?.(event)
+        grid.highlight(id)
+      },
+    } as Partial<ButtonHTMLAttributes<HTMLButtonElement>>)
   }
 
   if (href !== undefined) {
