@@ -12,13 +12,25 @@ type TToggleGroupBaseProps = Omit<
   HTMLAttributes<HTMLDivElement>,
   'defaultValue' | 'onChange' | 'value'
 > & {
-  /** Disables every item in the group. Defaults to `false`. */
+  /**
+   * Disables every item in the group. Defaults to `false`.
+   * @default `false`
+   */
   disabled?: boolean | undefined
-  /** TLayout direction. Defaults to `horizontal`. */
+  /**
+   * TLayout direction. Defaults to `horizontal`.
+   * @default `'horizontal'`
+   */
   orientation?: TToggleGroupOrientation | undefined
-  /** Visual appearance inherited by each item. Defaults to `default`. */
+  /**
+   * Visual appearance inherited by each item. Defaults to `default`.
+   * @default `'default'`
+   */
   variant?: TToggleVariant | undefined
-  /** Visual size inherited by each item. Defaults to `medium`. */
+  /**
+   * Visual size inherited by each item. Defaults to `medium`.
+   * @default `'medium'`
+   */
   size?: TToggleSize | undefined
 }
 

@@ -25,7 +25,10 @@ export type THeaderProps = HTMLAttributes<HTMLElement> & {
 export type THeaderNavigationMenuProps = Omit<TNavigationMenuProps, 'layout'> & {
   /** Accessible name of the navigation landmark. */
   label?: string | undefined
-  /** Accessible name of the button that opens the compact panel. Defaults to `Menu`. */
+  /**
+   * Accessible name of the button that opens the compact panel. Defaults to `Menu`.
+   * @default `'Menu'`
+   */
   toggleLabel?: string | undefined
   /**
    * Forces the compact panel on or off. When omitted, the navigation becomes

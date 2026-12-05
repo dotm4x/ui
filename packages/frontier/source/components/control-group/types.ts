@@ -7,13 +7,19 @@ export type TControlGroupOrientation = 'horizontal' | 'vertical'
 
 /** Props for the ControlGroup root. */
 export type TControlGroupProps = Omit<HTMLAttributes<HTMLDivElement>, 'role'> & {
-  /** TLayout direction. Defaults to `horizontal`. */
+  /**
+   * TLayout direction. Defaults to `horizontal`.
+   * @default `'horizontal'`
+   */
   orientation?: TControlGroupOrientation | undefined
 }
 
 /** Props for the ControlGroup separator. */
 export type TControlGroupSeparatorProps = Omit<TSeparatorProps, 'orientation'> & {
-  /** Line direction. Defaults to the axis perpendicular to the group. */
+  /**
+   * Line direction. Defaults to the axis perpendicular to the group.
+   * @default perpendicular to the group
+   */
   orientation?: TSeparatorOrientation | undefined
 }
 

@@ -11,7 +11,10 @@ export type TTabsProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue' | '
   defaultValue?: string | null | undefined
   /** Called when the selected tab changes. */
   onValueChange?: ((value: string | null) => void) | undefined
-  /** Tab list orientation. Defaults to `horizontal`. */
+  /**
+   * Tab list orientation. Defaults to `horizontal`.
+   * @default `'horizontal'`
+   */
   orientation?: TTabsOrientation | undefined
 }
 

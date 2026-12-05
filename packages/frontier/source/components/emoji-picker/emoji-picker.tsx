@@ -40,7 +40,10 @@ export type TEmojiPickerProps = Omit<
   | 'value'
 > &
   TEmojiPickerGridProps & {
-    /** Open state at the start, in uncontrolled mode. */
+    /**
+     * Open state at the start, in uncontrolled mode.
+     * @default `false`
+     */
     defaultOpen?: boolean | undefined
     /** Emoji at the start, in uncontrolled mode. */
     defaultValue?: string | undefined
@@ -50,12 +53,21 @@ export type TEmojiPickerProps = Omit<
     onValueChange?: ((emoji: string) => void) | undefined
     /** Whether the panel is open, in controlled mode. */
     open?: boolean | undefined
-    /** Name of the button, and of the panel. Defaults to `Choose an emoji`. */
+    /**
+     * Name of the button, and of the panel. Defaults to `Choose an emoji`.
+     * @default `'Choose an emoji'`
+     */
     placeholder?: string | undefined
     /** Styles of the button. */
     style?: MotionStyle | undefined
     /** Chosen emoji in controlled mode. `null` means none. */
     value?: string | null | undefined
+  } & {
+    /**
+     * What the button shows.
+     * @default The emoji, or a face
+     */
+    children?: ButtonHTMLAttributes<HTMLButtonElement>['children'] | undefined
   }
 
 /**

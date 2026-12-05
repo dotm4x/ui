@@ -8,18 +8,33 @@ import './textarea.css'
 
 /** Props for a multi-line text input with an optional label, description, and error. */
 export type TTextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
-  /** Grows and shrinks the field with its content instead of scrolling. Needs `field-sizing` support. */
+  /**
+   * Grows and shrinks the field with its content instead of scrolling. Needs `field-sizing` support.
+   * @default `false`
+   */
   autoSize?: boolean | undefined
   /** Helper text associated with the textarea for assistive technologies. */
   description?: ReactNode | undefined
   /** Error message associated with the textarea; also marks it as invalid. */
   error?: ReactNode | undefined
-  /** Marks the textarea as invalid even when no error is displayed. */
+  /**
+   * Marks the textarea as invalid even when no error is displayed.
+   * @default `false`
+   */
   invalid?: boolean | undefined
   /** Visible label associated with the native textarea. */
   label?: ReactNode | undefined
-  /** Whether people can drag the corner to change the height. Defaults to `vertical`. */
+  /**
+   * Whether people can drag the corner to change the height. Defaults to `vertical`.
+   * @default `'vertical'`
+   */
   resize?: 'none' | 'vertical' | undefined
+} & {
+  /**
+   * Number of lines shown before the text scrolls.
+   * @default `3`
+   */
+  rows?: TextareaHTMLAttributes<HTMLTextAreaElement>['rows'] | undefined
 }
 
 /**

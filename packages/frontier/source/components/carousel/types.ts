@@ -13,23 +13,44 @@ export type TCarouselAlign = 'start' | 'center' | 'end'
  * give it an accessible name with `aria-label`. Set `dir="rtl"` for right-to-left languages.
  */
 export type TCarouselRootProps = Omit<ComponentPropsWithoutRef<'div'>, 'defaultValue'> & {
-  /** Where the current slide rests inside the viewport. Defaults to `start`. */
+  /**
+   * Where the current slide rests inside the viewport. Defaults to `start`.
+   * @default `'start'`
+   */
   align?: TCarouselAlign | undefined
-  /** Position of the slide that is current at the start, in uncontrolled mode. Defaults to `0`. */
+  /**
+   * Position of the slide that is current at the start, in uncontrolled mode. Defaults to `0`.
+   * @default `0`
+   */
   defaultIndex?: number | undefined
-  /** Lets people drag the slides freely and rest between them instead of snapping. Defaults to `false`. */
+  /**
+   * Lets people drag the slides freely and rest between them instead of snapping. Defaults to `false`.
+   * @default `false`
+   */
   dragFree?: boolean | undefined
   /** Position of the current slide, starting at 0, in controlled mode. */
   index?: number | undefined
-  /** Continues from the last slide to the first, and the other way around. Defaults to `false`. */
+  /**
+   * Continues from the last slide to the first, and the other way around. Defaults to `false`.
+   * @default `false`
+   */
   loop?: boolean | undefined
   /** Called with the position of the slide that became current. */
   onIndexChange?: ((index: number) => void) | undefined
-  /** Direction in which the slides sit side by side. Defaults to `horizontal`. */
+  /**
+   * Direction in which the slides sit side by side. Defaults to `horizontal`.
+   * @default `'horizontal'`
+   */
   orientation?: TCarouselOrientation | undefined
-  /** How many slides share the width, or the height when vertical. It can be fractional. Defaults to `1`. */
+  /**
+   * How many slides share the width, or the height when vertical. It can be fractional. Defaults to `1`.
+   * @default `1`
+   */
   slidesPerView?: number | undefined
-  /** How many slides one step moves. Defaults to `1`. */
+  /**
+   * How many slides one step moves. Defaults to `1`.
+   * @default `1`
+   */
   slidesToScroll?: number | undefined
 }
 
@@ -44,6 +65,9 @@ export type TCarouselButtonProps = TButtonProps
 
 /** Props for the row of buttons that jump to a slide. */
 export type TCarouselDotsProps = Omit<ComponentPropsWithoutRef<'div'>, 'children'> & {
-  /** Names the button of each slide. Defaults to `Go to slide 1`, `Go to slide 2`, and so on. */
+  /**
+   * Names the button of each slide. Defaults to `Go to slide 1`, `Go to slide 2`, and so on.
+   * @default `Go to slide 1`, and so on
+   */
   getLabel?: ((index: number, count: number) => string) | undefined
 }

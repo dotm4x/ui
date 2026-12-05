@@ -2,7 +2,10 @@ import type { HTMLAttributes, ReactNode } from 'react'
 
 /** Props for {@link Footer}, in addition to native `footer` attributes. */
 export type TFooterProps = HTMLAttributes<HTMLElement> & {
-  /** Renders the footer without a background. Defaults to `false`. */
+  /**
+   * Renders the footer without a background. Defaults to `false`.
+   * @default `false`
+   */
   transparent?: boolean | undefined
   /** Footer content, usually `Footer.Content` and `Footer.Bottom`. */
   children?: ReactNode | undefined
@@ -33,6 +36,7 @@ export type TFooterHeadingProps = HTMLAttributes<HTMLElement> & {
   /**
    * Element to render. Defaults to `h2`. Choose the level that fits the
    * page outline.
+   * @default `'h2'`
    */
   as?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'div' | undefined
 }

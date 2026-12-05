@@ -20,7 +20,10 @@ export type TInlineEditProps = Omit<
   label: string
   /** Text, in controlled mode. */
   value?: string | undefined
-  /** Text to start with. */
+  /**
+   * Text to start with.
+   * @default `''`
+   */
   defaultValue?: string | undefined
   /** Called when a change is saved, not while typing. */
   onValueChange?: ((value: string) => void) | undefined
@@ -28,11 +31,25 @@ export type TInlineEditProps = Omit<
   onCancel?: (() => void) | undefined
   /** Returns why a text cannot be saved, or nothing when it can. */
   validate?: ((value: string) => string | undefined) | undefined
-  /** Several lines, saved with Ctrl or Command and Enter. */
+  /**
+   * Several lines, saved with Ctrl or Command and Enter.
+   * @default `false`
+   */
   multiline?: boolean | undefined
-  /** Text shown while empty. Defaults to `Empty`. */
+  /**
+   * Text shown while empty. Defaults to `Empty`.
+   * @default `'Empty'`
+   */
   placeholder?: string | undefined
+  /**
+   * Keeps it from being used.
+   * @default `false`
+   */
   disabled?: boolean | undefined
+  /**
+   * Shows the value without letting it change.
+   * @default `false`
+   */
   readOnly?: boolean | undefined
   /** Translations of the button names. */
   labels?: Partial<TInlineEditLabels> | undefined

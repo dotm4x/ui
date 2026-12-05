@@ -12,13 +12,25 @@ export type TFloatingAlign = 'start' | 'center' | 'end'
 
 /** Where a floating popup sits relative to its trigger. */
 export interface TFloatingPlacement {
-  /** Side of the trigger the popup prefers. It flips when there is no room. */
+  /**
+   * Side of the trigger the popup prefers. It flips when there is no room.
+   * @default `'bottom'`
+   */
   side?: TFloatingSide | undefined
-  /** Alignment along the chosen side. */
+  /**
+   * Alignment along the chosen side.
+   * @default `'start'`
+   */
   align?: TFloatingAlign | undefined
-  /** Distance from the trigger, in pixels. */
+  /**
+   * Distance from the trigger, in pixels.
+   * @default `4`
+   */
   sideOffset?: number | undefined
-  /** Shift along the alignment axis, in pixels. */
+  /**
+   * Shift along the alignment axis, in pixels.
+   * @default `0`
+   */
   alignOffset?: number | undefined
 }
 

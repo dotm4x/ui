@@ -15,11 +15,17 @@ export type TSheetSize = 'small' | 'medium' | 'large'
 export interface TSheetProps {
   /** Controlled open state. Omit to let the sheet manage its own state. */
   open?: boolean | undefined
-  /** Initial open state when uncontrolled. Defaults to `false`. */
+  /**
+   * Initial open state when uncontrolled. Defaults to `false`.
+   * @default `false`
+   */
   defaultOpen?: boolean | undefined
   /** Called with the requested open state when the sheet opens or closes. */
   onOpenChange?: ((open: boolean) => void) | undefined
-  /** Edge the sheet slides in from. Defaults to `right`. */
+  /**
+   * Edge the sheet slides in from. Defaults to `right`.
+   * @default `'right'`
+   */
   side?: TSheetSide | undefined
   /** Sheet parts, such as `Sheet.Trigger` and `Sheet.Content`. */
   children?: ReactNode | undefined
@@ -33,11 +39,20 @@ export interface TSheetTriggerProps {
 
 /** Props for `Sheet.Content`, which renders the sheet surface. */
 export type TSheetContentProps = HTMLAttributes<HTMLDivElement> & {
-  /** Size of the sheet. Defaults to `medium`. */
+  /**
+   * Size of the sheet. Defaults to `medium`.
+   * @default `'medium'`
+   */
   size?: TSheetSize | undefined
-  /** Shows a close button in the top-right corner. Defaults to `true`. */
+  /**
+   * Shows a close button in the top-right corner. Defaults to `true`.
+   * @default `true`
+   */
   showCloseButton?: boolean | undefined
-  /** Closes the sheet when the backdrop is clicked. Defaults to `true`. */
+  /**
+   * Closes the sheet when the backdrop is clicked. Defaults to `true`.
+   * @default `true`
+   */
   closeOnBackdropClick?: boolean | undefined
 }
 

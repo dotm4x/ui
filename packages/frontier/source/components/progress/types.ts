@@ -30,17 +30,27 @@ type TProgressBaseProps = Omit<
   /**
    * TValue that represents completion. Defaults to `100`. Zero, negative, and
    * non-finite values fall back to `100`.
+   * @default `100`
    */
   max?: number | undefined
-  /** What the progress means. Defaults to `primary`. */
+  /**
+   * What the progress means. Defaults to `primary`.
+   * @default `'primary'`
+   */
   variant?: TProgressVariant | undefined
-  /** Animation for changes and indeterminate movement. Defaults to `smooth`. */
+  /**
+   * Animation for changes and indeterminate movement. Defaults to `smooth`.
+   * @default `'smooth'`
+   */
   animation?: TProgressAnimation | undefined
 }
 
 /** Props for a linear {@link Progress}, the default shape. */
 export type TProgressLinearProps = TProgressBaseProps & {
-  /** Visual shape. Defaults to `linear`. */
+  /**
+   * Visual shape. Defaults to `linear`.
+   * @default `'linear'`
+   */
   shape?: 'linear' | undefined
   /** Track thickness preset. Defaults to `medium`. */
   size?: TProgressSize | undefined
@@ -48,9 +58,15 @@ export type TProgressLinearProps = TProgressBaseProps & {
 
 /** Props for a circular {@link Progress}. */
 export type TProgressCircularProps = TProgressBaseProps & {
-  /** Visual shape. */
+  /**
+   * Visual shape.
+   * @default `'linear'`
+   */
   shape: 'circular'
-  /** Diameter preset. Defaults to `medium`. */
+  /**
+   * Diameter preset. Defaults to `medium`.
+   * @default `'medium'`
+   */
   size?: TProgressSize | undefined
 }
 

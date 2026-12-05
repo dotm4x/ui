@@ -11,12 +11,24 @@ export type TButtonSize = 'small' | 'medium' | 'large' | 'icon' | 'icon-small' |
 export type TButtonProps = Omit<HTMLMotionProps<'button'>, 'disabled' | 'children'> & {
   /** Button content. Icon-only buttons need an accessible name. */
   children?: ReactNode | undefined
-  /** Visual appearance. Defaults to `primary`. */
+  /**
+   * Visual appearance. Defaults to `primary`.
+   * @default `'primary'`
+   */
   variant?: TButtonVariant | undefined
-  /** Button size. Defaults to `medium`. */
+  /**
+   * Button size. Defaults to `medium`.
+   * @default `'medium'`
+   */
   size?: TButtonSize | undefined
-  /** Disables the button and its interaction animations. Defaults to `false`. */
+  /**
+   * Disables the button and its interaction animations. Defaults to `false`.
+   * @default `false`
+   */
   disabled?: boolean | undefined
-  /** When true, renders the child element with button styles and interactions instead of a button element. */
+  /**
+   * When true, renders the child element with button styles and interactions instead of a button element.
+   * @default `false`
+   */
   asChild?: boolean | undefined
 }

@@ -7,7 +7,13 @@ export type TVideoPlayerRootProps = TMediaRootProps
 export type TVideoPlayerMediaProps = VideoHTMLAttributes<HTMLVideoElement>
 
 export interface TVideoPlayerControlsProps {
+  /**
+   * Content of `VideoPlayer.Controls`.
+   */
   children?: ReactNode | undefined
+  /**
+   * Additional class of the element.
+   */
   className?: string | undefined
 }
 
@@ -23,4 +29,9 @@ export type TVideoPlayerProps = Omit<TVideoPlayerRootProps, 'children'> &
      * `metadata` track labelled `thumbnails` for previews on the seek bar.
      */
     children?: ReactNode | undefined
+  } & {
+    /**
+     * Image shown before it plays.
+     */
+    poster?: TVideoPlayerMediaProps['poster'] | undefined
   }

@@ -9,17 +9,26 @@ export type TInputProps = InputHTMLAttributes<HTMLInputElement> & {
   description?: ReactNode | undefined
   /** Error message associated with the input; also marks it as invalid. */
   error?: ReactNode | undefined
-  /** Marks the input as invalid even when no error is displayed. */
+  /**
+   * Marks the input as invalid even when no error is displayed.
+   * @default `false`
+   */
   invalid?: boolean | undefined
   /** Visible label associated with the native input. */
   label?: ReactNode | undefined
   /** Decorative or interactive content displayed before the value. */
   leadingIcon?: ReactNode | undefined
-  /** Prevents assistive technologies from hiding the leading adornment. */
+  /**
+   * Prevents assistive technologies from hiding the leading adornment.
+   * @default `false`
+   */
   leadingIconInteractive?: boolean | undefined
   /** Decorative or interactive content displayed after the value. */
   trailingIcon?: ReactNode | undefined
-  /** Prevents assistive technologies from hiding the trailing adornment. */
+  /**
+   * Prevents assistive technologies from hiding the trailing adornment.
+   * @default `false`
+   */
   trailingIconInteractive?: boolean | undefined
 }
 

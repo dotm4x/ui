@@ -6,7 +6,10 @@ import type { TMenuAlign, TMenuSide } from '../../internal/primitives/menu/menu.
 export interface TDropdownMenuProps {
   /** Controlled open state. Omit to let the menu manage its own state. */
   open?: boolean | undefined
-  /** Initial open state when uncontrolled. Defaults to `false`. */
+  /**
+   * Initial open state when uncontrolled. Defaults to `false`.
+   * @default `false`
+   */
   defaultOpen?: boolean | undefined
   /** Called with the requested open state when the menu opens or closes. */
   onOpenChange?: ((open: boolean) => void) | undefined
@@ -25,11 +28,20 @@ export interface TDropdownMenuTriggerProps {
 
 /** Props for `DropdownMenu.Content`, which renders the menu popup. */
 export type TDropdownMenuContentProps = ComponentPropsWithoutRef<'div'> & {
-  /** Side of the trigger where the menu appears. Defaults to `bottom`, or the inline end for submenus. */
+  /**
+   * Side of the trigger where the menu appears. Defaults to `bottom`, or the inline end for submenus.
+   * @default `'bottom'`, or `'right'` in a submenu
+   */
   side?: TMenuSide | undefined
-  /** Alignment along the chosen side. Defaults to `start`. */
+  /**
+   * Alignment along the chosen side. Defaults to `start`.
+   * @default `'start'`
+   */
   align?: TMenuAlign | undefined
-  /** Distance in pixels between the trigger and the menu. Defaults to `4`. */
+  /**
+   * Distance in pixels between the trigger and the menu. Defaults to `4`.
+   * @default `4`
+   */
   sideOffset?: number | undefined
   /** Distance in pixels to shift the menu along the aligned edge. */
   alignOffset?: number | undefined
@@ -40,7 +52,10 @@ export type TDropdownMenuContentProps = ComponentPropsWithoutRef<'div'> & {
  * `disabled` to keep an item visible but unavailable.
  */
 export type TDropdownMenuItemProps = ComponentPropsWithoutRef<'div'> & {
-  /** Disables the item. Disabled items are skipped by keyboard navigation. */
+  /**
+   * Disables the item. Disabled items are skipped by keyboard navigation.
+   * @default `false`
+   */
   disabled?: boolean | undefined
 }
 
@@ -55,11 +70,17 @@ export type TDropdownMenuGroupProps = ComponentPropsWithoutRef<'div'>
 export type TDropdownMenuCheckboxItemProps = ComponentPropsWithoutRef<'div'> & {
   /** Controlled checked state. Omit to let the item manage its own state. */
   checked?: boolean | undefined
-  /** Initial checked state when uncontrolled. Defaults to `false`. */
+  /**
+   * Initial checked state when uncontrolled. Defaults to `false`.
+   * @default `false`
+   */
   defaultChecked?: boolean | undefined
   /** Called with the new checked state when the item is activated. */
   onCheckedChange?: ((checked: boolean) => void) | undefined
-  /** Disables the item. Disabled items are skipped by keyboard navigation. */
+  /**
+   * Disables the item. Disabled items are skipped by keyboard navigation.
+   * @default `false`
+   */
   disabled?: boolean | undefined
 }
 
@@ -83,7 +104,10 @@ export type TDropdownMenuRadioGroupProps = ComponentPropsWithoutRef<'div'> & {
 export type TDropdownMenuRadioItemProps = ComponentPropsWithoutRef<'div'> & {
   /** TValue this item represents within its `DropdownMenu.RadioGroup`. */
   value: string
-  /** Disables the item. Disabled items are skipped by keyboard navigation. */
+  /**
+   * Disables the item. Disabled items are skipped by keyboard navigation.
+   * @default `false`
+   */
   disabled?: boolean | undefined
 }
 
@@ -100,7 +124,10 @@ export type TDropdownMenuSeparatorProps = ComponentPropsWithoutRef<'div'>
 export interface TDropdownMenuSubmenuProps {
   /** Controlled open state of the submenu. */
   open?: boolean | undefined
-  /** Initial open state when uncontrolled. Defaults to `false`. */
+  /**
+   * Initial open state when uncontrolled. Defaults to `false`.
+   * @default `false`
+   */
   defaultOpen?: boolean | undefined
   /** Called with the requested open state when the submenu opens or closes. */
   onOpenChange?: ((open: boolean) => void) | undefined
@@ -113,6 +140,9 @@ export interface TDropdownMenuSubmenuProps {
  * a chevron. Hovering or pressing Right Arrow opens the submenu.
  */
 export type TDropdownMenuSubmenuTriggerProps = ComponentPropsWithoutRef<'div'> & {
-  /** Disables the trigger so its submenu cannot be opened. */
+  /**
+   * Disables the trigger so its submenu cannot be opened.
+   * @default `false`
+   */
   disabled?: boolean | undefined
 }

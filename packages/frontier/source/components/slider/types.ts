@@ -21,7 +21,10 @@ export type TSliderProps = Omit<
   description?: ReactNode | undefined
   /** TValue selected initially when the slider is uncontrolled. */
   defaultValue?: TSliderValue | undefined
-  /** Disables interaction with the slider. Defaults to `false`. */
+  /**
+   * Disables interaction with the slider. Defaults to `false`.
+   * @default `false`
+   */
   disabled?: boolean | undefined
   /** Message associated with an invalid slider. */
   error?: ReactNode | undefined
@@ -33,13 +36,25 @@ export type TSliderProps = Omit<
   formatValue?: ((value: number) => string) | undefined
   /** Visible label associated with the slider. */
   label?: ReactNode | undefined
-  /** Maximum allowed value. Defaults to `100`. */
+  /**
+   * Maximum allowed value. Defaults to `100`.
+   * @default `100`
+   */
   max?: number | undefined
-  /** Minimum allowed value. Defaults to `0`. */
+  /**
+   * Minimum allowed value. Defaults to `0`.
+   * @default `0`
+   */
   min?: number | undefined
-  /** Minimum distance between range thumbs, in steps. Defaults to `0`. */
+  /**
+   * Minimum distance between range thumbs, in steps. Defaults to `0`.
+   * @default `0`
+   */
   minStepsBetweenValues?: number | undefined
-  /** Visible marks. A numeric mark is displayed without a label. */
+  /**
+   * Visible marks. A numeric mark is displayed without a label.
+   * @default `[]`
+   */
   marks?: readonly TSliderMark[] | undefined
   /** Adds marks at this interval, including the minimum and maximum. */
   markInterval?: number | undefined
@@ -49,29 +64,56 @@ export type TSliderProps = Omit<
   onValueChange?: ((value: TSliderValue) => void) | undefined
   /** Called when the value is committed after an interaction. */
   onValueCommitted?: ((value: TSliderValue) => void) | undefined
-  /** Horizontal by default; vertical sliders are supported. */
+  /**
+   * Horizontal by default; vertical sliders are supported.
+   * @default `'horizontal'`
+   */
   orientation?: 'horizontal' | 'vertical' | undefined
-  /** Disables interaction without removing the current value from forms. */
+  /**
+   * Disables interaction without removing the current value from forms.
+   * @default `false`
+   */
   readOnly?: boolean | undefined
-  /** Marks the slider as required for assistive technology. */
+  /**
+   * Marks the slider as required for assistive technology.
+   * @default `false`
+   */
   required?: boolean | undefined
-  /** Distance between selectable values. Defaults to `1`. */
+  /**
+   * Distance between selectable values. Defaults to `1`.
+   * @default `1`
+   */
   step?: number | undefined
-  /** Displays the current value beside the label. Defaults to `false`. */
+  /**
+   * Displays the current value beside the label. Defaults to `false`.
+   * @default `false`
+   */
   showValue?: boolean | undefined
   /** Thumb labels, in value order, for range sliders. */
   thumbLabels?: readonly string[] | undefined
-  /** How thumbs align at the endpoints. Defaults to `center`. */
+  /**
+   * How thumbs align at the endpoints. Defaults to `center`.
+   * @default `'center'`
+   */
   thumbAlignment?: 'center' | 'edge' | 'edge-client-only' | undefined
-  /** How range thumbs behave when they collide. Defaults to `push`. */
+  /**
+   * How range thumbs behave when they collide. Defaults to `push`.
+   * @default `'push'`
+   */
   thumbCollisionBehavior?: 'push' | 'swap' | 'none' | undefined
   /** Locale passed to `Intl.NumberFormat`. */
   locale?: Intl.LocalesArgument | undefined
-  /** Larger keyboard increment. Defaults to `10`. */
+  /**
+   * Larger keyboard increment. Defaults to `10`.
+   * @default `10`
+   */
   largeStep?: number | undefined
   /** End of an already loaded range, such as buffered media, drawn from the start of the track. */
   buffered?: number | undefined
-  /** Marks the slider as invalid even when no error is displayed. */
+  /**
+   * Marks the slider as invalid even when no error is displayed.
+   * @default `false`
+   */
   invalid?: boolean | undefined
   /** Current value when the slider is controlled. */
   value?: TSliderValue | undefined

@@ -11,16 +11,33 @@ export type TStatPartProps = HTMLAttributes<HTMLDivElement>
 export type TStatValueProps = TStatPartProps & {
   /** A number, which rolls when it changes. Leave it out and pass children for anything else. */
   value?: number | undefined
+  /**
+   * How the number is written, as the options of `Intl.NumberFormat`.
+   * @default `percent`
+   */
   format?: Intl.NumberFormatOptions | undefined
+  /**
+   * Language the number is written in.
+   */
   locale?: string | undefined
 }
 
 export type TStatChangeProps = TStatPartProps & {
   /** How much it changed. With the default format `0.08` reads as `+8%`. */
   value: number
-  /** Which direction is good news. Defaults to `up`. */
+  /**
+   * Which direction is good news. Defaults to `up`.
+   * @default `'up'`
+   */
   goodWhen?: 'up' | 'down' | undefined
+  /**
+   * How the number is written, as the options of `Intl.NumberFormat`.
+   * @default `percent`
+   */
   format?: Intl.NumberFormatOptions | undefined
+  /**
+   * Language the number is written in.
+   */
   locale?: string | undefined
 }
 

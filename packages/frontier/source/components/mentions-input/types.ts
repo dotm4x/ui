@@ -22,16 +22,26 @@ export interface TMentionTrigger {
   char: string
   /** The choices. */
   items: readonly TMentionItem[]
-  /** Opens the list only when the trigger is the first thing in the field, as `/` does for commands. */
+  /**
+   * Opens the list only when the trigger is the first thing in the field, as `/` does for commands.
+   * @default `false`
+   */
   atStart?: boolean | undefined
   /**
    * Decides which items match what people typed. Defaults to a search of the label that ignores
    * case. Pass `false` to show the items as they are, when they come from a search of your own.
+   * @default Search of the label
    */
   filter?: false | ((item: TMentionItem, query: string) => boolean) | undefined
-  /** Adds a space after the chip. Defaults to `true`. */
+  /**
+   * Adds a space after the chip. Defaults to `true`.
+   * @default `true`
+   */
   insertSpace?: boolean | undefined
-  /** Name of the list for assistive technology, such as `People`. */
+  /**
+   * Name of the list for assistive technology, such as `People`.
+   * @default `'Suggestions'`
+   */
   label?: string | undefined
 }
 
@@ -61,11 +71,15 @@ export interface TMentionsInputProps {
   className?: string | undefined
   /**
    * Text at the start, in uncontrolled mode. The words that are the text of an item become chips.
+   * @default `''`
    */
   defaultValue?: string | undefined
   /** Helper text associated with the field for assistive technologies. */
   description?: ReactNode | undefined
-  /** Stops people from using the field. */
+  /**
+   * Stops people from using the field.
+   * @default `false`
+   */
   disabled?: boolean | undefined
   /** Error message associated with the field; also marks it as invalid. */
   error?: ReactNode | undefined
@@ -73,7 +87,10 @@ export interface TMentionsInputProps {
   footer?: ReactNode | undefined
   /** Id of the editable element. */
   id?: string | undefined
-  /** Marks the field as invalid even when no error is displayed. */
+  /**
+   * Marks the field as invalid even when no error is displayed.
+   * @default `false`
+   */
   invalid?: boolean | undefined
   /** Visible label of the field. */
   label?: ReactNode | undefined
@@ -94,11 +111,20 @@ export interface TMentionsInputProps {
   onValueChange?: ((value: string, details: TMentionDetails) => void) | undefined
   /** Text shown while the field is empty. */
   placeholder?: string | undefined
-  /** Lets people read the text but not change it. */
+  /**
+   * Lets people read the text but not change it.
+   * @default `false`
+   */
   readOnly?: boolean | undefined
-  /** Lines the field is tall before it grows. Defaults to `3`. */
+  /**
+   * Lines the field is tall before it grows. Defaults to `3`.
+   * @default `3`
+   */
   rows?: number | undefined
-  /** Keeps the text in one line, so Enter adds no line. */
+  /**
+   * Keeps the text in one line, so Enter adds no line.
+   * @default `false`
+   */
   singleLine?: boolean | undefined
   /** Text in controlled mode. */
   value?: string | undefined

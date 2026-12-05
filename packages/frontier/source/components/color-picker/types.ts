@@ -31,13 +31,22 @@ export interface TColorDetails {
 
 /** The props that every part takes to work on its own, without a `ColorPicker` around it. */
 export interface TColorValueProps {
-  /** Format of the value. Defaults to `hex`. */
+  /**
+   * Format of the value. Defaults to `hex`.
+   * @default `'hex'`
+   */
   format?: TColorFormat | undefined
-  /** Whether the color can be see-through. Defaults to `false`. */
+  /**
+   * Whether the color can be see-through. Defaults to `false`.
+   * @default `false`
+   */
   alpha?: boolean | undefined
   /** Controlled color, as any CSS color. Omit to let the part keep its own. */
   value?: string | undefined
-  /** Color at the start, in uncontrolled mode. Defaults to `#000000`. */
+  /**
+   * Color at the start, in uncontrolled mode. Defaults to `#000000`.
+   * @default `'#000000'`
+   */
   defaultValue?: string | undefined
   /** Called with the new color and its details every time it changes. */
   onValueChange?: ((value: string, details: TColorDetails) => void) | undefined
@@ -45,7 +54,10 @@ export interface TColorValueProps {
 
 /** Props for `ColorPicker`. */
 export type TColorPickerRootProps = TColorValueProps & {
-  /** Stops people from changing the color. */
+  /**
+   * Stops people from changing the color.
+   * @default `false`
+   */
   disabled?: boolean | undefined
   /** Parts, such as `ColorPicker.Area` and `ColorPicker.Slider`. */
   children?: ReactNode | undefined
@@ -54,11 +66,20 @@ export type TColorPickerRootProps = TColorValueProps & {
 /** Props for `ColorPicker.Area`. */
 export type TColorAreaProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'onChange'> &
   TColorValueProps & {
-    /** Stops people from changing the color. */
+    /**
+     * Stops people from changing the color.
+     * @default `false`
+     */
     disabled?: boolean | undefined
-    /** Name for the saturation control. Defaults to `Saturation`. */
+    /**
+     * Name for the saturation control. Defaults to `Saturation`.
+     * @default `'Saturation'`
+     */
     saturationLabel?: string | undefined
-    /** Name for the brightness control. Defaults to `Brightness`. */
+    /**
+     * Name for the brightness control. Defaults to `Brightness`.
+     * @default `'Brightness'`
+     */
     brightnessLabel?: string | undefined
   }
 
@@ -67,20 +88,35 @@ export type TColorSliderProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultVal
   TColorValueProps & {
     /** The part of the color the slider changes. */
     channel: TColorChannel
-    /** Stops people from changing the color. */
+    /**
+     * Stops people from changing the color.
+     * @default `false`
+     */
     disabled?: boolean | undefined
-    /** Name of the slider. Defaults to the channel, such as `Hue`. */
+    /**
+     * Name of the slider. Defaults to the channel, such as `Hue`.
+     * @default The channel's name
+     */
     label?: string | undefined
-    /** Direction of the track. Defaults to `horizontal`. */
+    /**
+     * Direction of the track. Defaults to `horizontal`.
+     * @default `'horizontal'`
+     */
     orientation?: 'horizontal' | 'vertical' | undefined
   }
 
 /** Props for `ColorPicker.Wheel`. */
 export type TColorWheelProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'onChange'> &
   TColorValueProps & {
-    /** Stops people from changing the color. */
+    /**
+     * Stops people from changing the color.
+     * @default `false`
+     */
     disabled?: boolean | undefined
-    /** Name of the wheel. Defaults to `Hue`. */
+    /**
+     * Name of the wheel. Defaults to `Hue`.
+     * @default `'Hue'`
+     */
     label?: string | undefined
   }
 
@@ -102,11 +138,20 @@ export type TColorSwatchesProps = Omit<
   TColorValueProps & {
     /** The colors people can choose, as any CSS color. */
     colors: readonly string[]
-    /** Stops people from changing the color. */
+    /**
+     * Stops people from changing the color.
+     * @default `false`
+     */
     disabled?: boolean | undefined
-    /** Name of the group. Defaults to `Colors`. */
+    /**
+     * Name of the group. Defaults to `Colors`.
+     * @default `'Colors'`
+     */
     label?: string | undefined
-    /** Name of each color for assistive technologies. Defaults to the color itself. */
+    /**
+     * Name of each color for assistive technologies. Defaults to the color itself.
+     * @default The color
+     */
     getColorLabel?: ((color: string) => string) | undefined
   }
 

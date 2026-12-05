@@ -25,19 +25,34 @@ export interface TCursorCardPosition {
 export interface TCursorCardProps {
   /** Cursor card parts: `CursorCard.Zone` and `CursorCard.Content`. */
   children?: ReactNode | undefined
-  /** Time to wait after the cursor leaves the zone before the card closes, in milliseconds. Defaults to `0`. */
+  /**
+   * Time to wait after the cursor leaves the zone before the card closes, in milliseconds. Defaults to `0`.
+   * @default `0`
+   */
   closeDelay?: number | undefined
-  /** Initial open state when uncontrolled. Defaults to `false`. */
+  /**
+   * Initial open state when uncontrolled. Defaults to `false`.
+   * @default `false`
+   */
   defaultOpen?: boolean | undefined
-  /** Prevents the card from opening. Defaults to `false`. */
+  /**
+   * Prevents the card from opening. Defaults to `false`.
+   * @default `false`
+   */
   disabled?: boolean | undefined
-  /** Axis along which the card follows the cursor. `x` and `y` keep the card level or in line with the zone. Defaults to `both`. */
+  /**
+   * Axis along which the card follows the cursor. `x` and `y` keep the card level or in line with the zone. Defaults to `both`.
+   * @default `'both'`
+   */
   followAxis?: TCursorCardAxis | undefined
   /** Called with the requested open state when the card opens or closes. */
   onOpenChange?: ((open: boolean) => void) | undefined
   /** Controlled open state. Omit to let the cursor card manage its own state. */
   open?: boolean | undefined
-  /** Time to wait after the cursor enters the zone before the card opens, in milliseconds. Defaults to `0`. */
+  /**
+   * Time to wait after the cursor enters the zone before the card opens, in milliseconds. Defaults to `0`.
+   * @default `0`
+   */
   openDelay?: number | undefined
 }
 
@@ -49,14 +64,26 @@ export interface TCursorCardZoneProps {
 
 /** Props for `CursorCard.Content`, which renders the card. */
 export type TCursorCardContentProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
-  /** Alignment along the chosen side. Defaults to `start`. */
+  /**
+   * Alignment along the chosen side. Defaults to `start`.
+   * @default `'start'`
+   */
   align?: TCursorCardAlign | undefined
-  /** Distance in pixels to shift the card along the aligned edge. Defaults to `0`. */
+  /**
+   * Distance in pixels to shift the card along the aligned edge. Defaults to `0`.
+   * @default `0`
+   */
   alignOffset?: number | undefined
   /** Content of the card, or a function that receives the cursor position inside the zone. */
   children?: ReactNode | ((position: TCursorCardPosition) => ReactNode) | undefined
-  /** Side of the cursor where the card appears. Defaults to `bottom`. */
+  /**
+   * Side of the cursor where the card appears. Defaults to `bottom`.
+   * @default `'bottom'`
+   */
   side?: TCursorCardSide | undefined
-  /** Distance in pixels between the cursor and the card. Defaults to `12`. */
+  /**
+   * Distance in pixels between the cursor and the card. Defaults to `12`.
+   * @default `12`
+   */
   sideOffset?: number | undefined
 }

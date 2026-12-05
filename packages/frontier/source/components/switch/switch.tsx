@@ -18,7 +18,10 @@ export type TSwitchProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> &
   description?: ReactNode | undefined
   /** Error message associated with the switch and announced politely. */
   error?: ReactNode | undefined
-  /** Marks the switch as invalid even when no error is displayed. */
+  /**
+   * Marks the switch as invalid even when no error is displayed.
+   * @default `false`
+   */
   invalid?: boolean | undefined
   /** Visible label associated with the switch. */
   label?: ReactNode | undefined

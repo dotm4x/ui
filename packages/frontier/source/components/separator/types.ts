@@ -14,10 +14,17 @@ export type TSeparatorProps = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 
    * Whether the separator is purely visual. Decorative separators are removed
    * from the accessibility tree; semantic separators expose `role="separator"`.
    * Defaults to `false`.
+   * @default `false`
    */
   decorative?: boolean | undefined
-  /** Orientation of the line. Defaults to `horizontal`. */
+  /**
+   * Orientation of the line. Defaults to `horizontal`.
+   * @default `'horizontal'`
+   */
   orientation?: TSeparatorOrientation | undefined
-  /** How visible the line is. Defaults to `default`. */
+  /**
+   * How visible the line is. Defaults to `default`.
+   * @default `'default'`
+   */
   variant?: TSeparatorVariant | undefined
 }

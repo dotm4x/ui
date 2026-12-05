@@ -12,10 +12,22 @@ export type TPasswordInputProps = Omit<
   TInputProps,
   'trailingIcon' | 'trailingIconInteractive' | 'type'
 > & {
-  /** Name of the button while the password is shown. Defaults to `Hide password`. */
+  /**
+   * Name of the button while the password is shown. Defaults to `Hide password`.
+   * @default `'Hide password'`
+   */
   hideLabel?: string | undefined
-  /** Name of the button while the password is hidden. Defaults to `Show password`. */
+  /**
+   * Name of the button while the password is hidden. Defaults to `Show password`.
+   * @default `'Show password'`
+   */
   showLabel?: string | undefined
+} & {
+  /**
+   * What the browser fills the field with.
+   * @default `'current-password'`
+   */
+  autoComplete?: TInputProps['autoComplete'] | undefined
 }
 
 /**

@@ -6,7 +6,10 @@ import type { TButtonProps } from '../button/button.js'
 export interface TImageZoomProps {
   /** Controlled open state. Omit to let the component manage its own state. */
   open?: boolean | undefined
-  /** Initial open state when uncontrolled. Defaults to `false`. */
+  /**
+   * Initial open state when uncontrolled. Defaults to `false`.
+   * @default `false`
+   */
   defaultOpen?: boolean | undefined
   /** Called with the requested open state when the image opens or closes. */
   onOpenChange?: ((open: boolean) => void) | undefined
@@ -16,7 +19,10 @@ export interface TImageZoomProps {
   defaultValue?: string | undefined
   /** Called with the `value` of the trigger whose image is shown, when it changes. */
   onValueChange?: ((value: string | undefined) => void) | undefined
-  /** The highest zoom, as a multiple of the size the image has when it opens. Defaults to `4`. */
+  /**
+   * The highest zoom, as a multiple of the size the image has when it opens. Defaults to `4`.
+   * @default `4`
+   */
   maxZoom?: number | undefined
   /** Parts, such as `ImageZoom.Trigger` and `ImageZoom.Content`. */
   children?: ReactNode | undefined
@@ -34,32 +40,54 @@ export interface TImageZoomTriggerProps {
 
 /** Props for `ImageZoom.Content`, which holds the enlarged image and its controls. */
 export type TImageZoomContentProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
-  /** Source of the enlarged image. Defaults to the source of the image in the trigger. */
+  /**
+   * Source of the enlarged image. Defaults to the source of the image in the trigger.
+   * @default The source of the trigger
+   */
   src?: string | undefined
   /** Source set of the enlarged image, so a sharper file can load when it is enlarged. */
   srcSet?: string | undefined
-  /** Text that describes the image. Defaults to the one of the image in the trigger. */
+  /**
+   * Text that describes the image. Defaults to the one of the image in the trigger.
+   * @default The `alt` of the trigger
+   */
   alt?: string | undefined
-  /** Name of the dialog. Defaults to the `alt` of the image. */
+  /**
+   * Name of the dialog. Defaults to the `alt` of the image.
+   * @default The `alt`
+   */
   label?: string | undefined
   /**
    * Which way people are going when another image replaces the one that is shown: the new one
    * comes from the end side when `forward`, and from the start side when `backward`. Defaults to
    * the order of the triggers in the page.
+   * @default The order of the triggers
    */
   direction?: 'forward' | 'backward' | undefined
-  /** Room kept under the image, in pixels, for controls that you put there. Defaults to `0`. */
+  /**
+   * Room kept under the image, in pixels, for controls that you put there. Defaults to `0`.
+   * @default `0`
+   */
   bottomSpace?: number | undefined
   /**
    * What goes over the image, such as `ImageZoom.Toolbar` and `ImageZoom.Caption`. Without it, the
    * image has a toolbar with the zoom buttons and a close button.
+   * @default A toolbar with the controls
    */
   children?: ReactNode | undefined
+} & {
+  /**
+   * Called after the image has handled the key. The keys it uses are already prevented, so check `defaultPrevented`.
+   */
+  onKeyDown?: HTMLAttributes<HTMLDivElement>['onKeyDown'] | undefined
 }
 
 /** Props for `ImageZoom.Toolbar`, the bar of actions. */
 export type TImageZoomToolbarProps = HTMLAttributes<HTMLDivElement> & {
-  /** Where the bar sits over the image. Defaults to `top`. */
+  /**
+   * Where the bar sits over the image. Defaults to `top`.
+   * @default `'top'`
+   */
   placement?: 'top' | 'bottom' | undefined
 }
 

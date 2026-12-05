@@ -12,7 +12,10 @@ export interface TTreeNode {
   icon?: ReactNode | undefined
   /** Nested destinations. Presence makes the node a disclosure branch. */
   children?: TTreeNode[] | undefined
-  /** Prevents interaction with the node. */
+  /**
+   * Prevents interaction with the node.
+   * @default `false`
+   */
   disabled?: boolean | undefined
   /** Plain text used for typeahead when the label is not a string. */
   textValue?: string | undefined
@@ -31,11 +34,13 @@ export type TTreeProps = Omit<HTMLAttributes<HTMLUListElement>, 'children'> & {
   onExpandedChange?: ((ids: string[]) => void) | undefined
   /**
    * Expands the ancestors of `activeId`. Defaults to `true`.
+   * @default `true`
    */
   autoExpandActive?: boolean | undefined
   /**
    * Enables tooltips for icon-only presentation. `Sidebar.Tree` sets it from
    * the sidebar's collapsed state.
+   * @default `false`
    */
   compact?: boolean | undefined
   /** Called when a link destination is activated. */

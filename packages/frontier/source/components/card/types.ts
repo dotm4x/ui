@@ -7,14 +7,21 @@ export type TCardPadding = 'default' | 'none'
 export type TCardProps = HTMLAttributes<HTMLElement> & {
   /** Content of the card. */
   children?: ReactNode | undefined
-  /** Semantic element to render. Defaults to `div`. */
+  /**
+   * Semantic element to render. Defaults to `div`.
+   * @default `'div'`
+   */
   as?: 'div' | 'section' | 'article' | undefined
   /**
    * Inner padding. Use `none` when content, such as a ScrollArea, should
    * sit flush with the card edges.
+   * @default `'default'`
    */
   padding?: TCardPadding | undefined
-  /** Animates the height when the content changes size. Defaults to `false`. */
+  /**
+   * Animates the height when the content changes size. Defaults to `false`.
+   * @default `false`
+   */
   autoSize?: boolean | undefined
 }
 
@@ -28,7 +35,10 @@ export type TCardHeaderProps = HTMLAttributes<HTMLDivElement> & {
 export type TCardTitleProps = HTMLAttributes<HTMLElement> & {
   /** Title text. */
   children?: ReactNode | undefined
-  /** Element to render. Defaults to `h3`. */
+  /**
+   * Element to render. Defaults to `h3`.
+   * @default `'h3'`
+   */
   as?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'div' | undefined
 }
 
@@ -36,7 +46,10 @@ export type TCardTitleProps = HTMLAttributes<HTMLElement> & {
 export type TCardDescriptionProps = HTMLAttributes<HTMLElement> & {
   /** Description text. */
   children?: ReactNode | undefined
-  /** Element to render. Defaults to `p`. */
+  /**
+   * Element to render. Defaults to `p`.
+   * @default `'p'`
+   */
   as?: 'p' | 'div' | undefined
 }
 

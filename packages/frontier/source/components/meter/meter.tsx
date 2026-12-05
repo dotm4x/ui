@@ -16,21 +16,39 @@ export type TMeterVariant = 'primary' | 'success' | 'danger'
 export type TMeterProps = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'color' | 'role'> & {
   /** The amount. It is kept between `min` and `max`. */
   value: number
-  /** What the amount means. Defaults to `primary`. */
+  /**
+   * What the amount means. Defaults to `primary`.
+   * @default `'primary'`
+   */
   variant?: TMeterVariant | undefined
-  /** How the number is written, as the options of `Intl.NumberFormat`. Defaults to a percent. */
+  /**
+   * How the number is written, as the options of `Intl.NumberFormat`. Defaults to a percent.
+   * @default Percent
+   */
   format?: Intl.NumberFormatOptions | undefined
   /** Visible label of the meter. Pass `aria-label` when there is none. */
   label?: ReactNode | undefined
   /** Language the number is written in. */
   locale?: Intl.LocalesArgument | undefined
-  /** TValue of a full bar. Defaults to `100`. */
+  /**
+   * TValue of a full bar. Defaults to `100`.
+   * @default `100`
+   */
   max?: number | undefined
-  /** TValue of an empty bar. Defaults to `0`. */
+  /**
+   * TValue of an empty bar. Defaults to `0`.
+   * @default `0`
+   */
   min?: number | undefined
-  /** Shows the number beside the label. */
+  /**
+   * Shows the number beside the label.
+   * @default `false`
+   */
   showValue?: boolean | undefined
-  /** Bar thickness preset. Defaults to `medium`. */
+  /**
+   * Bar thickness preset. Defaults to `medium`.
+   * @default `'medium'`
+   */
   size?: TMeterSize | undefined
 }
 

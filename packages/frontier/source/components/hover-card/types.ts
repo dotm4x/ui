@@ -10,15 +10,24 @@ export type THoverCardAlign = 'start' | 'center' | 'end'
 export interface THoverCardProps {
   /** Hover card parts: `HoverCard.Trigger` and `HoverCard.Content`. */
   children?: ReactNode | undefined
-  /** Time to wait after the pointer leaves the trigger and the card before it closes, in milliseconds. Defaults to `200`. */
+  /**
+   * Time to wait after the pointer leaves the trigger and the card before it closes, in milliseconds. Defaults to `200`.
+   * @default `200`
+   */
   closeDelay?: number | undefined
-  /** Initial open state when uncontrolled. Defaults to `false`. */
+  /**
+   * Initial open state when uncontrolled. Defaults to `false`.
+   * @default `false`
+   */
   defaultOpen?: boolean | undefined
   /** Called with the requested open state when the card opens or closes. */
   onOpenChange?: ((open: boolean) => void) | undefined
   /** Controlled open state. Omit to let the hover card manage its own state. */
   open?: boolean | undefined
-  /** Time to wait after the pointer enters or the trigger gets focus before the card opens, in milliseconds. Defaults to `400`. */
+  /**
+   * Time to wait after the pointer enters or the trigger gets focus before the card opens, in milliseconds. Defaults to `400`.
+   * @default `400`
+   */
   openDelay?: number | undefined
 }
 
@@ -30,12 +39,24 @@ export interface THoverCardTriggerProps {
 
 /** Props for `HoverCard.Content`, which renders the card. */
 export type THoverCardContentProps = HTMLAttributes<HTMLDivElement> & {
-  /** Alignment along the chosen side. Defaults to `center`. */
+  /**
+   * Alignment along the chosen side. Defaults to `center`.
+   * @default `'center'`
+   */
   align?: THoverCardAlign | undefined
-  /** Distance in pixels to shift the card along the aligned edge. Defaults to `0`. */
+  /**
+   * Distance in pixels to shift the card along the aligned edge. Defaults to `0`.
+   * @default `0`
+   */
   alignOffset?: number | undefined
-  /** Side of the trigger where the card appears. Defaults to `bottom`. */
+  /**
+   * Side of the trigger where the card appears. Defaults to `bottom`.
+   * @default `'bottom'`
+   */
   side?: THoverCardSide | undefined
-  /** Distance in pixels between the trigger and the card. Defaults to `8`. */
+  /**
+   * Distance in pixels between the trigger and the card. Defaults to `8`.
+   * @default `8`
+   */
   sideOffset?: number | undefined
 }

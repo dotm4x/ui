@@ -9,7 +9,10 @@ export interface TSegmentedControlOption<TValue extends string = string> {
   label: ReactNode
   /** Unique value for this option. */
   value: TValue
-  /** Whether this option is disabled. */
+  /**
+   * Whether this option is disabled.
+   * @default `false`
+   */
   disabled?: boolean | undefined
   /** Optional icon displayed alongside the label. */
   icon?: ReactNode | undefined
@@ -30,9 +33,15 @@ export type TSegmentedControlProps<TValue extends string = string> = Omit<
   defaultValue?: TValue | undefined
   /** Called with the selected value when the selection changes. */
   onValueChange?: ((value: TValue) => void) | undefined
-  /** Disables all options. */
+  /**
+   * Disables all options.
+   * @default `false`
+   */
   disabled?: boolean | undefined
-  /** Visual size. Defaults to `medium`. */
+  /**
+   * Visual size. Defaults to `medium`.
+   * @default `'medium'`
+   */
   size?: TSegmentedControlSize | undefined
   /** Name shared by native radio inputs for form submission. */
   name?: string | undefined

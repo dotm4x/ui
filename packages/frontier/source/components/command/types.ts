@@ -6,7 +6,13 @@ import type { TInputProps } from '../input/input.js'
 
 /** A runnable command. `value` identifies it; `label` is shown and matched against the query. */
 export interface TCommandItem {
+  /**
+   * Identifies the command.
+   */
   value: string
+  /**
+   * Text shown and matched against the query.
+   */
   label: string
   /** Secondary text shown below the label and matched against the query. */
   description?: string | undefined
@@ -16,6 +22,10 @@ export interface TCommandItem {
   icon?: ReactNode | undefined
   /** Key labels shown after the item, for example `['⌘', 'S']`. */
   shortcut?: readonly string[] | undefined
+  /**
+   * Keeps the command visible but unavailable.
+   * @default `false`
+   */
   disabled?: boolean | undefined
   /** Runs when the item is chosen. Chosen items close a `Command.Dialog` before this runs. */
   onSelect?: (() => void | Promise<void>) | undefined
@@ -32,9 +42,18 @@ export type TCommandFilter = (item: TCommandItem, query: string) => boolean
 
 /** Props for the inline `Command` root. `items` is either a flat list or a list of groups. */
 export interface TCommandProps {
+  /**
+   * The commands, as a flat list or as groups. See the fields below.
+   */
   items: readonly TCommandItem[] | readonly TCommandGroup[]
-  /** Replaces the default filter, which requires every whitespace-separated term to match. */
+  /**
+   * Replaces the default filter, which requires every whitespace-separated term to match.
+   * @default every term matches
+   */
   filter?: TCommandFilter | undefined
+  /**
+   * The parts, such as `Command.Input`, `Command.List`, and `Command.Empty`.
+   */
   children?: ReactNode | undefined
 }
 
@@ -42,18 +61,28 @@ export interface TCommandProps {
 export type TCommandDialogProps = TCommandProps & {
   /** Controlled open state. Omit to let the palette manage its own state. */
   open?: boolean | undefined
-  /** Initial open state when uncontrolled. Defaults to `false`. */
+  /**
+   * Initial open state when uncontrolled. Defaults to `false`.
+   * @default `false`
+   */
   defaultOpen?: boolean | undefined
   /** Called with the requested open state when the palette opens or closes. */
   onOpenChange?: ((open: boolean) => void) | undefined
   /**
    * Keyboard shortcut that toggles the palette, such as `'Mod+K'`. `Mod` is Command on
    * macOS and Control elsewhere. Pass `null` to disable it. Defaults to `'Mod+K'`.
+   * @default `'Mod+K'`
    */
   shortcut?: string | null | undefined
-  /** Accessible name of the palette. Defaults to `'Command palette'`. */
+  /**
+   * Accessible name of the palette. Defaults to `'Command palette'`.
+   * @default `'Command palette'`
+   */
   label?: string | undefined
-  /** Width of the palette. Defaults to `medium`. */
+  /**
+   * Width of the palette. Defaults to `medium`.
+   * @default `'medium'`
+   */
   size?: TDialogSize | undefined
 }
 
@@ -71,6 +100,9 @@ export type TCommandInputProps = Omit<
 
 /** Base UI props with `className` narrowed to a string, since One composes class names directly. */
 type TWithStringClassName<TProps extends { className?: unknown }> = Omit<TProps, 'className'> & {
+  /**
+   * Additional class of the element.
+   */
   className?: string | undefined
 }
 
@@ -78,11 +110,17 @@ export type TCommandListProps = Omit<
   TWithStringClassName<ComponentPropsWithoutRef<typeof BaseAutocomplete.List>>,
   'children'
 > & {
-  /** Renders each item. Defaults to a `Command.Item` per command. */
+  /**
+   * Renders each item. Defaults to a `Command.Item` per command.
+   * @default a `Command.Item` each
+   */
   children?: ((item: TCommandItem, index: number) => ReactNode) | undefined
 }
 
 export type TCommandItemProps = Omit<ComponentPropsWithoutRef<'div'>, 'children' | 'onClick'> & {
+  /**
+   * The command it shows.
+   */
   item: TCommandItem
 }
 
@@ -100,4 +138,9 @@ export type TCommandSeparatorProps = TWithStringClassName<
   ComponentPropsWithoutRef<typeof BaseAutocomplete.Separator>
 >
 
-export type TCommandRootProps = TCommandProps & { onItemSelect?: () => void }
+export type TCommandRootProps = TCommandProps & {
+  /**
+   * Called when the item is chosen.
+   */
+  onItemSelect?: () => void
+}

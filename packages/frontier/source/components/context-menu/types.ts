@@ -4,7 +4,10 @@ import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 export interface TContextMenuProps {
   /** Controlled open state. Omit to let the menu manage its own state. */
   open?: boolean | undefined
-  /** Initial open state when uncontrolled. Defaults to `false`. */
+  /**
+   * Initial open state when uncontrolled. Defaults to `false`.
+   * @default `false`
+   */
   defaultOpen?: boolean | undefined
   /** Called with the requested open state when the menu opens or closes. */
   onOpenChange?: ((open: boolean) => void) | undefined
@@ -26,7 +29,10 @@ export type TContextMenuContentProps = ComponentPropsWithoutRef<'div'>
  * `disabled` to keep an item visible but unavailable.
  */
 export type TContextMenuItemProps = ComponentPropsWithoutRef<'div'> & {
-  /** Disables the item. Disabled items are skipped by keyboard navigation. */
+  /**
+   * Disables the item. Disabled items are skipped by keyboard navigation.
+   * @default `false`
+   */
   disabled?: boolean | undefined
 }
 
@@ -40,11 +46,17 @@ export type TContextMenuGroupProps = ComponentPropsWithoutRef<'div'>
 export type TContextMenuCheckboxItemProps = ComponentPropsWithoutRef<'div'> & {
   /** Controlled checked state. Omit to let the item manage its own state. */
   checked?: boolean | undefined
-  /** Initial checked state when uncontrolled. Defaults to `false`. */
+  /**
+   * Initial checked state when uncontrolled. Defaults to `false`.
+   * @default `false`
+   */
   defaultChecked?: boolean | undefined
   /** Called with the new checked state when the item is activated. */
   onCheckedChange?: ((checked: boolean) => void) | undefined
-  /** Disables the item. Disabled items are skipped by keyboard navigation. */
+  /**
+   * Disables the item. Disabled items are skipped by keyboard navigation.
+   * @default `false`
+   */
   disabled?: boolean | undefined
 }
 
@@ -68,7 +80,10 @@ export type TContextMenuRadioGroupProps = ComponentPropsWithoutRef<'div'> & {
 export type TContextMenuRadioItemProps = ComponentPropsWithoutRef<'div'> & {
   /** TValue this item represents within its `ContextMenu.RadioGroup`. */
   value: string
-  /** Disables the item. Disabled items are skipped by keyboard navigation. */
+  /**
+   * Disables the item. Disabled items are skipped by keyboard navigation.
+   * @default `false`
+   */
   disabled?: boolean | undefined
 }
 
@@ -85,7 +100,10 @@ export type TContextMenuSeparatorProps = ComponentPropsWithoutRef<'div'>
 export interface TContextMenuSubmenuProps {
   /** Controlled open state of the submenu. */
   open?: boolean | undefined
-  /** Initial open state when uncontrolled. Defaults to `false`. */
+  /**
+   * Initial open state when uncontrolled. Defaults to `false`.
+   * @default `false`
+   */
   defaultOpen?: boolean | undefined
   /** Called with the requested open state when the submenu opens or closes. */
   onOpenChange?: ((open: boolean) => void) | undefined
@@ -98,6 +116,9 @@ export interface TContextMenuSubmenuProps {
  * a chevron. Hovering or pressing Right Arrow opens the submenu.
  */
 export type TContextMenuSubmenuTriggerProps = ComponentPropsWithoutRef<'div'> & {
-  /** Disables the trigger so its submenu cannot be opened. */
+  /**
+   * Disables the trigger so its submenu cannot be opened.
+   * @default `false`
+   */
   disabled?: boolean | undefined
 }

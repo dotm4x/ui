@@ -24,6 +24,9 @@ import { useMediaStore } from './player.js'
 
 /** Props of the controls that take no options of their own. */
 export interface TMediaControlProps {
+  /**
+   * Additional class of the element.
+   */
   className?: string | undefined
 }
 

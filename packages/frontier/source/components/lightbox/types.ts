@@ -26,19 +26,31 @@ export interface TLightboxProps {
   items: readonly TLightboxItem[]
   /** Controlled open state. Omit to let the lightbox manage its own state. */
   open?: boolean | undefined
-  /** Initial open state when uncontrolled. Defaults to `false`. */
+  /**
+   * Initial open state when uncontrolled. Defaults to `false`.
+   * @default `false`
+   */
   defaultOpen?: boolean | undefined
   /** Called with the requested open state when the lightbox opens or closes. */
   onOpenChange?: ((open: boolean) => void) | undefined
   /** The `id` of the picture that is shown, in controlled mode. */
   value?: string | undefined
-  /** The `id` of the picture that is shown at the start. Defaults to the first one. */
+  /**
+   * The `id` of the picture that is shown at the start. Defaults to the first one.
+   * @default The first one
+   */
   defaultValue?: string | undefined
   /** Called with the `id` of the picture that becomes the shown one. */
   onValueChange?: ((value: string) => void) | undefined
-  /** Goes from the last picture to the first, and from the first to the last. Defaults to `false`. */
+  /**
+   * Goes from the last picture to the first, and from the first to the last. Defaults to `false`.
+   * @default `false`
+   */
   loop?: boolean | undefined
-  /** The highest zoom, as a multiple of the size a picture has when it opens. Defaults to `4`. */
+  /**
+   * The highest zoom, as a multiple of the size a picture has when it opens. Defaults to `4`.
+   * @default `4`
+   */
   maxZoom?: number | undefined
   /** Parts, such as `Lightbox.Trigger` and `Lightbox.Content`. */
   children?: ReactNode | undefined
@@ -62,6 +74,7 @@ export type TLightboxContentProps = Omit<
   /**
    * Shows the strip of small pictures under the enlarged one, when the default controls are used.
    * Defaults to `true`.
+   * @default `true`
    */
   thumbnails?: boolean | undefined
 }

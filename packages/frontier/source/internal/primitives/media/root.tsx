@@ -20,12 +20,18 @@ export type TMediaRootProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
   artist?: string | undefined
   /** Cover image for the system's media controls. */
   artwork?: string | undefined
-  /** Seconds that the seek buttons, arrow keys, and double taps move. Defaults to `10`. */
+  /**
+   * Seconds that the seek buttons, arrow keys, and double taps move. Defaults to `10`.
+   * @default `10`
+   */
   seekSeconds?: number | undefined
   /** Speeds offered in the speed menu. */
   playbackRates?: readonly number[] | undefined
   /** Translations of the accessible names and messages. */
   labels?: Partial<TMediaPlayerLabels> | undefined
+  /**
+   * Content of `VideoPlayer.Root`.
+   */
   children?: ReactNode | undefined
 }
 

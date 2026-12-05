@@ -8,11 +8,18 @@ export type TDescriptionListRootProps = HTMLAttributes<HTMLDListElement> & {
   /**
    * `horizontal` puts each detail beside its term, and under it when there is
    * little room. `vertical` always puts it under. Defaults to `horizontal`.
+   * @default `'horizontal'`
    */
   orientation?: 'horizontal' | 'vertical' | undefined
-  /** Columns of a vertical list with room for them. Defaults to `1`. */
+  /**
+   * Columns of a vertical list with room for them. Defaults to `1`.
+   * @default `1`
+   */
   columns?: 1 | 2 | 3 | undefined
-  /** Draws a line between items. */
+  /**
+   * Draws a line between items.
+   * @default `false`
+   */
   divided?: boolean | undefined
 }
 

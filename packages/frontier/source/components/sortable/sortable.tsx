@@ -42,9 +42,15 @@ export type TSortableProps<TValue> = TNativeListProps & {
   onValueChange: (value: TValue[]) => void
   /** The items, in their order. Each one must be different from the others. */
   value: readonly TValue[]
-  /** Keeps the order as it is. */
+  /**
+   * Keeps the order as it is.
+   * @default `false`
+   */
   disabled?: boolean | undefined
-  /** Axis of the list. Defaults to `vertical`. */
+  /**
+   * Axis of the list. Defaults to `vertical`.
+   * @default `'vertical'`
+   */
   orientation?: TSortableOrientation | undefined
   /** Styles of the list. */
   style?: MotionStyle | undefined
@@ -56,7 +62,14 @@ export interface TSortableItemProps<TValue> {
   label: string
   /** The value in the list that this item stands for. */
   value: TValue
+  /**
+   * What the item shows beside its handle.
+   * @default `label`
+   */
   children?: ReactNode | undefined
+  /**
+   * Additional class of the element.
+   */
   className?: string | undefined
 }
 

@@ -5,7 +5,10 @@ interface TAccordionBaseProps {
   children: ReactNode
   /** Additional CSS class for the root element. */
   className?: string | undefined
-  /** Disables every item. Defaults to `false`. */
+  /**
+   * Disables every item. Defaults to `false`.
+   * @default `false`
+   */
   disabled?: boolean | undefined
 }
 
@@ -25,10 +28,16 @@ export type TAccordionSingleProps = TAccordionBaseProps & {
 
 /** Props for {@link Accordion} in multiple mode, where any number of items may be expanded. */
 export type TAccordionMultipleProps = TAccordionBaseProps & {
+  /**
+   * Whether one item or several can be open.
+   */
   type: 'multiple'
   /** Values of the expanded items. Omit the prop to let the accordion manage its own state. */
   value?: string[] | undefined
-  /** Expanded items in uncontrolled mode. Defaults to `[]`. */
+  /**
+   * Expanded items in uncontrolled mode. Defaults to `[]`.
+   * @default `null`, or `[]`
+   */
   defaultValue?: string[] | undefined
   /** Called with the values of all expanded items after each change. */
   onValueChange?: ((value: string[]) => void) | undefined
@@ -47,6 +56,9 @@ export interface TAccordionItemProps {
   value: string
   /** Additional CSS class for the item element. */
   className?: string | undefined
-  /** Prevents the item from being toggled. Defaults to `false`. */
+  /**
+   * Prevents the item from being toggled. Defaults to `false`.
+   * @default `false`
+   */
   disabled?: boolean | undefined
 }

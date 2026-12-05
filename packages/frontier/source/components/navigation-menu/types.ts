@@ -11,13 +11,17 @@ export type TNavigationMenuLayout = 'inline' | 'stacked'
 export type TNavigationMenuProps = Omit<HTMLAttributes<HTMLElement>, 'defaultValue'> & {
   /** Identifier of the open item when controlled. `null` closes every item. */
   value?: string | null | undefined
-  /** Initially open item when uncontrolled. Defaults to `null`. */
+  /**
+   * Initially open item when uncontrolled. Defaults to `null`.
+   * @default `null`
+   */
   defaultValue?: string | null | undefined
   /** Called with the identifier of the item that opened or closed. */
   onValueChange?: ((value: string | null) => void) | undefined
   /**
    * Layout of the navigation. Defaults to `inline`. The `stacked` layout
    * ignores `delay` and `closeDelay` because nothing opens on hover.
+   * @default `'inline'`
    */
   layout?: TNavigationMenuLayout | undefined
   /**
@@ -26,9 +30,15 @@ export type TNavigationMenuProps = Omit<HTMLAttributes<HTMLElement>, 'defaultVal
    * undefined when nothing hides the navigation.
    */
   revealed?: boolean | undefined
-  /** Milliseconds before an item opens on hover. Defaults to `50`. */
+  /**
+   * Milliseconds before an item opens on hover. Defaults to `50`.
+   * @default `50`
+   */
   delay?: number | undefined
-  /** Milliseconds before a hovered item closes. Defaults to `50`. */
+  /**
+   * Milliseconds before a hovered item closes. Defaults to `50`.
+   * @default `50`
+   */
   closeDelay?: number | undefined
   /** Navigation list, items, and links. */
   children?: ReactNode | undefined
@@ -39,7 +49,10 @@ export type TNavigationMenuListProps = HTMLAttributes<HTMLUListElement>
 
 /** Props for `NavigationMenu.Item`, a `<li>` that holds a trigger or a link. */
 export type TNavigationMenuItemProps = HTMLAttributes<HTMLLIElement> & {
-  /** Identifier used by `value` and `defaultValue`. Generated when omitted. */
+  /**
+   * Identifier used by `value` and `defaultValue`. Generated when omitted.
+   * @default generated
+   */
   value?: string | undefined
 }
 
@@ -57,8 +70,14 @@ export type TNavigationMenuGroupProps = HTMLAttributes<HTMLDivElement>
 
 /** Props for `NavigationMenu.Link`, a native anchor for navigation. */
 export type TNavigationMenuLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
-  /** Marks the link as the current page. Defaults to `false`. */
+  /**
+   * Marks the link as the current page. Defaults to `false`.
+   * @default `false`
+   */
   active?: boolean | undefined
-  /** Closes any open dropdown when the link is activated. Defaults to `false`. */
+  /**
+   * Closes any open dropdown when the link is activated. Defaults to `false`.
+   * @default `false`
+   */
   closeOnClick?: boolean | undefined
 }

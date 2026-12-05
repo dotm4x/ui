@@ -18,6 +18,10 @@ export type TVoiceRecorderProps = Omit<HTMLAttributes<HTMLDivElement>, 'children
   onDiscard?: (() => void) | undefined
   /** Seconds after which it finishes on its own. */
   maxDuration?: number | undefined
+  /**
+   * Keeps it from being used.
+   * @default `false`
+   */
   disabled?: boolean | undefined
   /** Translations of the names and messages. */
   labels?: Partial<TVoiceRecorderLabels> | undefined

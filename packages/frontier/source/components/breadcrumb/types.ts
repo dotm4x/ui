@@ -5,6 +5,7 @@ export type TBreadcrumbProps = ComponentPropsWithoutRef<'nav'> & {
   /**
    * Shown between items. It is rendered inside an element hidden from
    * assistive technology. Defaults to a chevron.
+   * @default chevron
    */
   separator?: ReactNode | undefined
   /**
@@ -23,7 +24,10 @@ export type TBreadcrumbProps = ComponentPropsWithoutRef<'nav'> & {
 export interface TBreadcrumbItemProps {
   /** Destination of the item. Items without a destination are shown as text. */
   href?: string | undefined
-  /** Marks the item as the current page. It is not rendered as a link. */
+  /**
+   * Marks the item as the current page. It is not rendered as a link.
+   * @default `false`
+   */
   current?: boolean | undefined
   /** Visible label of the item. */
   children?: ReactNode | undefined

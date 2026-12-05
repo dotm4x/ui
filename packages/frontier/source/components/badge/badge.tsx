@@ -13,9 +13,15 @@ export type TBadgeSize = 'small' | 'medium'
 export type TBadgeProps = HTMLAttributes<HTMLSpanElement> & {
   /** Text, icons, or other inline content. */
   children?: ReactNode | undefined
-  /** Visual appearance. Defaults to `default`. */
+  /**
+   * Visual appearance. Defaults to `default`.
+   * @default `'default'`
+   */
   variant?: TBadgeVariant | undefined
-  /** Size. Defaults to `medium`. */
+  /**
+   * Size. Defaults to `medium`.
+   * @default `'medium'`
+   */
   size?: TBadgeSize | undefined
 }
 

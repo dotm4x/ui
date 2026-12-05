@@ -28,25 +28,45 @@ export interface TEmojiGridLabels {
 
 /** Props for the panel where people find and choose an emoji. */
 export type TEmojiGridProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
-  /** Emoji in each row. Defaults to `9`. */
+  /**
+   * Emoji in each row. Defaults to `9`.
+   * @default `9`
+   */
   columns?: number | undefined
-  /** Skin tone at the start, in uncontrolled mode. Defaults to `none`. */
+  /**
+   * Skin tone at the start, in uncontrolled mode. Defaults to `none`.
+   * @default `'none'`
+   */
   defaultSkinTone?: TEmojiSkinTone | undefined
   /**
    * Where the Emojibase data is downloaded from, as `{url}/{locale}/data.json`. Defaults to the
    * jsDelivr CDN. Pass your own address to serve it yourself.
+   * @default jsDelivr CDN
    */
   emojiDataUrl?: string | undefined
-  /** Newest emoji version to show. Defaults to the newest one that the browser can draw. */
+  /**
+   * Newest emoji version to show. Defaults to the newest one that the browser can draw.
+   * @default The browser's
+   */
   emojiVersion?: number | undefined
+  /**
+   * The other texts.
+   * @default In English
+   */
   labels?: Partial<TEmojiGridLabels> | undefined
-  /** Language of the emoji names and of the search, such as `en` or `es`. Defaults to `en`. */
+  /**
+   * Language of the emoji names and of the search, such as `en` or `es`. Defaults to `en`.
+   * @default `'en'`
+   */
   locale?: string | undefined
   /** Called with the emoji that people choose. */
   onEmojiSelect?: ((emoji: TEmoji) => void) | undefined
   /** Called with the skin tone that people choose. */
   onSkinToneChange?: ((skinTone: TEmojiSkinTone) => void) | undefined
-  /** Emoji used lately, shown first. The app keeps them: the grid stores none. */
+  /**
+   * Emoji used lately, shown first. The app keeps them: the grid stores none.
+   * @default `[]`
+   */
   recentEmojis?: readonly string[] | undefined
   /** Loads the data in your own way. It wins over `emojiDataUrl`. */
   resolveEmojiData?: TEmojiDataResolver | undefined

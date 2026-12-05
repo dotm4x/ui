@@ -11,9 +11,15 @@ export type TSpinnerSize = 'small' | 'medium' | 'large'
 export type TSpinnerProps = HTMLAttributes<HTMLSpanElement> & {
   /** Additional CSS class for the status element. */
   className?: string | undefined
-  /** Accessible status name. Defaults to `Loading`; `aria-label` takes precedence. */
+  /**
+   * Accessible status name. Defaults to `Loading`; `aria-label` takes precedence.
+   * @default `'Loading'`
+   */
   label?: string | undefined
-  /** Indicator size. Defaults to `medium`. */
+  /**
+   * Indicator size. Defaults to `medium`.
+   * @default `'medium'`
+   */
   size?: TSpinnerSize | undefined
 }
 

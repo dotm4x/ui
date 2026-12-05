@@ -5,8 +5,14 @@ export type TTableOfContentsSide = 'left' | 'right'
 
 /** Props for the navigation landmark rendered by {@link TableOfContents}. */
 export type TTableOfContentsRootProps = HTMLAttributes<HTMLElement> & {
+  /**
+   * The header and the list.
+   */
   children?: ReactNode | undefined
-  /** Side on which the table of contents is placed. Defaults to `left`. */
+  /**
+   * Side on which the table of contents is placed. Defaults to `left`.
+   * @default `'left'`
+   */
   side?: TTableOfContentsSide | undefined
 }
 

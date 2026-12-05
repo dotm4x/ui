@@ -15,31 +15,55 @@ export type TTimePickerProps = Omit<
 > & {
   /** Selected time as `HH:mm` for controlled use. `null` or an invalid string shows the placeholder. Omit it to let the picker manage its own selection. */
   value?: string | null | undefined
-  /** Selected time as `HH:mm` when uncontrolled. Defaults to no selection. */
+  /**
+   * Selected time as `HH:mm` when uncontrolled. Defaults to no selection.
+   * @default `null`
+   */
   defaultValue?: string | null | undefined
   /** Called with the newly selected time as `HH:mm`. Not called when the selection is unchanged. */
   onValueChange?: ((time: string) => void) | undefined
   /** Controlled open state of the popup. Omit it to let the picker manage its own state. */
   open?: boolean | undefined
-  /** Initial open state when uncontrolled. Defaults to `false`. */
+  /**
+   * Initial open state when uncontrolled. Defaults to `false`.
+   * @default `false`
+   */
   defaultOpen?: boolean | undefined
   /** Called with the requested open state when the popup opens or closes. */
   onOpenChange?: ((open: boolean) => void) | undefined
-  /** Prevents interaction. The trigger is disabled and the popup cannot open. */
+  /**
+   * Prevents interaction. The trigger is disabled and the popup cannot open.
+   * @default `false`
+   */
   disabled?: boolean | undefined
-  /** Shows the selected time without allowing a change. The popup cannot open. */
+  /**
+   * Shows the selected time without allowing a change. The popup cannot open.
+   * @default `false`
+   */
   readOnly?: boolean | undefined
-  /** Text shown in the trigger when no time is selected. Defaults to `Select a time`. */
+  /**
+   * Text shown in the trigger when no time is selected. Defaults to `Select a time`.
+   * @default `'Select a time'`
+   */
   placeholder?: string | undefined
-  /** Hour display. `24h` shows 00 to 23 without a period column. `12h` shows 1 to 12 with an AM/PM column. Defaults to `24h`. */
+  /**
+   * Hour display. `24h` shows 00 to 23 without a period column. `12h` shows 1 to 12 with an AM/PM column. Defaults to `24h`.
+   * @default `'24h'`
+   */
   format?: TTimePickerFormat | undefined
-  /** Minute increment offered in the popup. Must be a whole number that divides 60. Defaults to `1`. */
+  /**
+   * Minute increment offered in the popup. Must be a whole number that divides 60. Defaults to `1`.
+   * @default `1`
+   */
   minuteStep?: number | undefined
   /** Earliest selectable time as `HH:mm`, inclusive. */
   minTime?: string | undefined
   /** Latest selectable time as `HH:mm`, inclusive. Must not be earlier than `minTime`. Ranges that cross midnight are not supported. */
   maxTime?: string | undefined
-  /** BCP 47 locale used for the AM and PM labels. Defaults to the runtime locale. */
+  /**
+   * BCP 47 locale used for the AM and PM labels. Defaults to the runtime locale.
+   * @default locale of the user
+   */
   locale?: string | undefined
 }
 

@@ -13,11 +13,17 @@ export type TFileUploadRootProps = Omit<
   ComponentProps<'div'>,
   'defaultValue' | 'onChange' | 'onDragEnter' | 'onDragLeave' | 'onDragOver' | 'onDrop'
 > & {
-  /** Presentation mode. Defaults to `dropzone`. */
+  /**
+   * Presentation mode. Defaults to `dropzone`.
+   * @default `'dropzone'`
+   */
   mode?: TFileUploadMode | undefined
   /** Accepted MIME types, wildcards (`image/*`), and extensions (`.pdf`). */
   accept?: string | undefined
-  /** Allows selecting more than one file. Defaults to `false`. */
+  /**
+   * Allows selecting more than one file. Defaults to `false`.
+   * @default `false`
+   */
   multiple?: boolean | undefined
   /** Maximum number of files when `multiple` is set. */
   maxFiles?: number | undefined
@@ -33,13 +39,25 @@ export type TFileUploadRootProps = Omit<
   onValueChange?: ((files: File[]) => void) | undefined
   /** Called with the rejected files and their reasons after a selection attempt. */
   onFilesRejected?: ((rejections: TFileUploadRejection[]) => void) | undefined
-  /** Prevents selection and removal. */
+  /**
+   * Prevents selection and removal.
+   * @default `false`
+   */
   disabled?: boolean | undefined
-  /** Prevents selection and removal while keeping the files visible. */
+  /**
+   * Prevents selection and removal while keeping the files visible.
+   * @default `false`
+   */
   readOnly?: boolean | undefined
-  /** Marks the native input as required. */
+  /**
+   * Marks the native input as required.
+   * @default `false`
+   */
   required?: boolean | undefined
-  /** Marks the component as invalid for styling. Pair with an error message. */
+  /**
+   * Marks the component as invalid for styling. Pair with an error message.
+   * @default `false`
+   */
   invalid?: boolean | undefined
   /** Name of the native file input, used in form submission. */
   name?: string | undefined

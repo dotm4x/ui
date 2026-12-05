@@ -20,6 +20,7 @@ export type TSkeletonProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> &
   /**
    * Placeholder animation. Defaults to `shimmer`. Both animations are disabled
    * when the user prefers reduced motion.
+   * @default `'shimmer'`
    */
   animation?: TSkeletonAnimation | undefined
   /** A step of the radius scale. */
@@ -33,6 +34,7 @@ export type TSkeletonProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> &
    * `circular` is a circle. Circular keeps its shape when only one dimension
    * is set. When both dimensions are set, they are honored as given, so the
    * result can be an ellipse.
+   * @default `'rectangular'`
    */
   variant?: TSkeletonVariant | undefined
 }

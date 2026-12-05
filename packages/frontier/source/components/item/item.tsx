@@ -9,9 +9,15 @@ import './item.css'
 export type TItemVariant = 'plain' | 'outline' | 'muted'
 
 export type TItemRootProps = HTMLAttributes<HTMLElement> & {
-  /** Defaults to `plain`. */
+  /**
+   * Defaults to `plain`.
+   * @default `'plain'`
+   */
   variant?: TItemVariant | undefined
-  /** Defaults to `medium`. */
+  /**
+   * Defaults to `medium`.
+   * @default `'medium'`
+   */
   size?: 'small' | 'medium' | undefined
   /** Element to render instead of a `div`, such as a link that makes the whole item go somewhere. */
   render?: ReactElement | undefined

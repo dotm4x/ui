@@ -24,27 +24,36 @@ export type TScrollAreaScrollbar = 'none' | 'vertical' | 'horizontal' | 'both' |
 export type TScrollAreaEdgeEffect = 'none' | 'fade' | 'blur'
 
 export type TScrollAreaProps = Omit<HTMLAttributes<HTMLDivElement>, 'className' | 'style'> & {
-  /** Axes that can scroll. Overflow on the other axis is clipped. Defaults to `vertical`. */
+  /**
+   * Axes that can scroll. Overflow on the other axis is clipped. Defaults to `vertical`.
+   * @default `'vertical'`
+   */
   orientation?: TScrollAreaOrientation | undefined
   /**
    * Which custom scrollbar orientations to show. Defaults to `none`.
    * Orientation options are limited to the axes enabled by `orientation`.
    * `auto` shows those bars on hover or while scrolling; legacy `visible` shows
    * both enabled axes and `hidden` is equivalent to `none`.
+   * @default `'none'`
    */
   scrollbar?: TScrollAreaScrollbar | undefined
   /**
    * Edge indicator for the sides that have hidden content in the scroll direction. Defaults to `none`.
+   * @default `'none'`
    */
   edgeEffect?: TScrollAreaEdgeEffect | undefined
   /**
    * Length of the edge effect, such as `"24px"`. Defaults to `24px`, or `40px` for `blur`.
+   * @default `'24px'`
    */
   edgeEffectSize?: string | undefined
   /** Applied to the root wrapper. */
   className?: string | undefined
   /** Applied to the root wrapper. */
   style?: CSSProperties | undefined
+  /**
+   * The scrolling content.
+   */
   children?: ReactNode | undefined
 }
 

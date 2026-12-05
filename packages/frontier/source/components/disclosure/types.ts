@@ -8,10 +8,16 @@ export type TDisclosureProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
   children?: ReactNode | undefined
   /** Expanded state for controlled use. Omit it to let the component manage its own state. */
   open?: boolean | undefined
-  /** Expanded state when uncontrolled. Defaults to `false`. */
+  /**
+   * Expanded state when uncontrolled. Defaults to `false`.
+   * @default `false`
+   */
   defaultOpen?: boolean | undefined
   /** Called with the new expanded state whenever the trigger toggles. */
   onOpenChange?: ((open: boolean) => void) | undefined
-  /** Prevents the trigger from opening or closing the content. Defaults to `false`. */
+  /**
+   * Prevents the trigger from opening or closing the content. Defaults to `false`.
+   * @default `false`
+   */
   disabled?: boolean | undefined
 }

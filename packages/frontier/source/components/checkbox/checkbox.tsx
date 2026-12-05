@@ -22,7 +22,10 @@ export type TCheckboxProps = Omit<
 > & {
   /** Helper text associated with the checkbox for assistive technologies. */
   description?: ReactNode | undefined
-  /** Enables the native indeterminate state. Defaults to `false`. */
+  /**
+   * Enables the native indeterminate state. Defaults to `false`.
+   * @default `false`
+   */
   indeterminate?: boolean | undefined
   /** Visible label associated with the checkbox. */
   label?: ReactNode | undefined

@@ -19,19 +19,37 @@ export type TModelViewerProps = Omit<HTMLAttributes<HTMLDivElement>, 'onError' |
   alt: string
   /** Image shown while the model loads. */
   poster?: string | undefined
-  /** Turns the model on its own until people move it. */
+  /**
+   * Turns the model on its own until people move it.
+   * @default `false`
+   */
   autoRotate?: boolean | undefined
-  /** Stops the wheel and pinching from zooming. A plain viewer allows it only in full view. */
+  /**
+   * Stops the wheel and pinching from zooming. A plain viewer allows it only in full view.
+   * @default `false`
+   */
   disableZoom?: boolean | undefined
-  /** Offers to place the model in the room with the camera, where the device can. */
+  /**
+   * Offers to place the model in the room with the camera, where the device can.
+   * @default `false`
+   */
   ar?: boolean | undefined
   /** A `.usdz` model for AR on iOS. One is made from the model without it. */
   iosSrc?: string | undefined
-  /** Starting view: angle around, angle from above, and distance. */
+  /**
+   * Starting view: angle around, angle from above, and distance.
+   * @default `'0deg 75deg 105%'`
+   */
   cameraOrbit?: string | undefined
-  /** Brightness. Defaults to `1`. */
+  /**
+   * Brightness. Defaults to `1`.
+   * @default `1`
+   */
   exposure?: number | undefined
-  /** Strength of the shadow under the model, from `0` to `1`. Defaults to `1`. */
+  /**
+   * Strength of the shadow under the model, from `0` to `1`. Defaults to `1`.
+   * @default `1`
+   */
   shadowIntensity?: number | undefined
   /** Selected material variant, in controlled mode. */
   materialVariant?: string | undefined
@@ -43,11 +61,18 @@ export type TModelViewerProps = Omit<HTMLAttributes<HTMLDivElement>, 'onError' |
    * `surface` frames the model with its buttons. `plain` shows only the model: no
    * box or buttons, no zooming in the page, and a click opens the full view.
    * Defaults to `surface`.
+   * @default `'surface'`
    */
   appearance?: 'surface' | 'plain' | undefined
-  /** Whether the buttons and variants show in the page. Defaults to `true` on a surface. */
+  /**
+   * Whether the buttons and variants show in the page. Defaults to `true` on a surface.
+   * @default `true` on a surface
+   */
   controls?: boolean | undefined
-  /** Whether a click on the model opens the full view. Defaults to `true` when plain. */
+  /**
+   * Whether a click on the model opens the full view. Defaults to `true` when plain.
+   * @default `true` when plain
+   */
   expandOnClick?: boolean | undefined
   /** Called once the model shows. */
   onLoad?: (() => void) | undefined

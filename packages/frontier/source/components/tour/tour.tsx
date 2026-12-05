@@ -23,11 +23,17 @@ export type { TTourTarget } from './hooks/use-step-target.js'
 export interface TTourStep {
   /** Heading of the card. */
   title: ReactNode
-  /** How the card lines up with the element. Defaults to `center`. */
+  /**
+   * How the card lines up with the element. Defaults to `center`.
+   * @default `'center'`
+   */
   align?: TFloatingAlign | undefined
   /** What the step explains. */
   description?: ReactNode | undefined
-  /** Side of the element where the card goes. Defaults to `bottom`. */
+  /**
+   * Side of the element where the card goes. Defaults to `bottom`.
+   * @default `'bottom'`
+   */
   side?: TFloatingSide | undefined
   /** The element to light up. Without one, the card goes in the middle of the screen. */
   target?: TTourTarget | undefined
@@ -48,10 +54,20 @@ export interface TTourProps {
   steps: readonly TTourStep[]
   /** Class of the card. */
   className?: string | undefined
-  /** Whether the tour starts open, in uncontrolled mode. */
+  /**
+   * Whether the tour starts open, in uncontrolled mode.
+   * @default `false`
+   */
   defaultOpen?: boolean | undefined
-  /** Step where the tour starts, from 0, in uncontrolled mode. */
+  /**
+   * Step where the tour starts, from 0, in uncontrolled mode.
+   * @default `0`
+   */
   defaultStep?: number | undefined
+  /**
+   * `back`, `next`, `finish`, `skip`, and `progress`.
+   * @default In English
+   */
   labels?: Partial<TTourLabels> | undefined
   /** Called when people leave the last step with its button. */
   onFinish?: (() => void) | undefined
@@ -61,7 +77,10 @@ export interface TTourProps {
   onStepChange?: ((step: number) => void) | undefined
   /** Whether the tour is open, in controlled mode. */
   open?: boolean | undefined
-  /** Room in pixels between the element and the edge of the light. Defaults to `8`. */
+  /**
+   * Room in pixels between the element and the edge of the light. Defaults to `8`.
+   * @default `8`
+   */
   spotlightPadding?: number | undefined
   /** Current step, from 0, in controlled mode. */
   step?: number | undefined

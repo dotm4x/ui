@@ -17,18 +17,27 @@ export type TTableBodyProps = HTMLAttributes<HTMLTableSectionElement>
 export type TTableFooterProps = HTMLAttributes<HTMLTableSectionElement>
 
 export type TTableRowProps = HTMLAttributes<HTMLTableRowElement> & {
-  /** Marks the row as selected. */
+  /**
+   * Marks the row as selected.
+   * @default `false`
+   */
   selected?: boolean | undefined
 }
 
 export type TTableHeadProps = Omit<ThHTMLAttributes<HTMLTableCellElement>, 'align'> & {
-  /** Horizontal alignment. Defaults to `start`. */
+  /**
+   * Horizontal alignment. Defaults to `start`.
+   * @default `'start'`
+   */
   align?: TTableAlign | undefined
   /** Current sort direction. Sets `aria-sort` on the header cell. */
   sort?: TTableSort | undefined
 }
 
 export type TTableCellProps = Omit<TdHTMLAttributes<HTMLTableCellElement>, 'align'> & {
-  /** Horizontal alignment. Defaults to `start`. */
+  /**
+   * Horizontal alignment. Defaults to `start`.
+   * @default `'start'`
+   */
   align?: TTableAlign | undefined
 }

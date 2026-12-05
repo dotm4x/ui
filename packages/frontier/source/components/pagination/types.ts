@@ -9,17 +9,32 @@ export type TPaginationProps = Omit<ComponentPropsWithoutRef<'nav'>, 'children'>
   pageCount: number
   /** The current page, counted from 1. Values outside the range are clamped for display only. */
   page?: number | undefined
-  /** The page at the start, in uncontrolled mode. Defaults to `1`. */
+  /**
+   * The page at the start, in uncontrolled mode. Defaults to `1`.
+   * @default `1`
+   */
   defaultPage?: number | undefined
   /** Called with the requested page. It is never called for the current page or an out-of-range page. */
   onPageChange?: ((page: number) => void) | undefined
-  /** Number of page numbers shown on each side of the current page. Defaults to 1. */
+  /**
+   * Number of page numbers shown on each side of the current page. Defaults to 1.
+   * @default `1`
+   */
   siblingCount?: number | undefined
-  /** Adds first and last page controls to the default layout. */
+  /**
+   * Adds first and last page controls to the default layout.
+   * @default `false`
+   */
   showFirstLast?: boolean | undefined
-  /** Prevents every page change. */
+  /**
+   * Prevents every page change.
+   * @default `false`
+   */
   disabled?: boolean | undefined
-  /** Size of the page controls. Defaults to `medium`. */
+  /**
+   * Size of the page controls. Defaults to `medium`.
+   * @default `'medium'`
+   */
   size?: TPaginationSize | undefined
   /** Replaces the default layout with composed parts. */
   children?: ReactNode | undefined

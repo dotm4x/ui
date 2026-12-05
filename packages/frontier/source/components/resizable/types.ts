@@ -16,29 +16,50 @@ export type TResizableLayout = Readonly<{ [key: string]: number }>
 export type TResizableRootProps = Omit<ComponentPropsWithoutRef<'div'>, 'defaultValue'> & {
   /** Sizes the panels start with, keyed by panel `id`. Use it to restore a saved layout. */
   defaultLayout?: TResizableLayout | undefined
-  /** Prevents every panel from being resized. */
+  /**
+   * Prevents every panel from being resized.
+   * @default `false`
+   */
   disabled?: boolean | undefined
   /** Called with the new layout once a resize has finished, not while the pointer moves. */
   onLayoutChange?: ((layout: TResizableLayout) => void) | undefined
-  /** Direction in which panels sit side by side. Defaults to `horizontal`. */
+  /**
+   * Direction in which panels sit side by side. Defaults to `horizontal`.
+   * @default `'horizontal'`
+   */
   orientation?: TResizableOrientation | undefined
 }
 
 /** Props for a region whose size can change. */
 export type TResizablePanelProps = Omit<ComponentPropsWithoutRef<'div'>, 'id'> & {
-  /** Size the panel collapses to. Defaults to `0`. */
+  /**
+   * Size the panel collapses to. Defaults to `0`.
+   * @default `0`
+   */
   collapsedSize?: TResizableSize | undefined
-  /** Lets the panel collapse when it is resized below `minSize`. */
+  /**
+   * Lets the panel collapse when it is resized below `minSize`.
+   * @default `false`
+   */
   collapsible?: boolean | undefined
   /** Size the panel starts with. Panels without one share the remaining space. */
   defaultSize?: TResizableSize | undefined
-  /** Prevents the panel from being resized, directly or by resizing its neighbors. */
+  /**
+   * Prevents the panel from being resized, directly or by resizing its neighbors.
+   * @default `false`
+   */
   disabled?: boolean | undefined
   /** Identifies the panel in a layout. Required to save and restore a layout. */
   id?: string | undefined
-  /** Largest size the panel can take. Defaults to the whole group. */
+  /**
+   * Largest size the panel can take. Defaults to the whole group.
+   * @default `100`
+   */
   maxSize?: TResizableSize | undefined
-  /** Smallest size the panel can take. */
+  /**
+   * Smallest size the panel can take.
+   * @default `0`
+   */
   minSize?: TResizableSize | undefined
   /** Called with the panel's size as a percentage of the group whenever it changes. */
   onResize?: ((size: number) => void) | undefined
@@ -46,9 +67,15 @@ export type TResizablePanelProps = Omit<ComponentPropsWithoutRef<'div'>, 'id'> &
 
 /** Props for the separator that resizes the panels on either side of it. */
 export type TResizableHandleProps = Omit<ComponentPropsWithoutRef<'div'>, 'id'> & {
-  /** Prevents this handle from resizing its neighbors. */
+  /**
+   * Prevents this handle from resizing its neighbors.
+   * @default `false`
+   */
   disabled?: boolean | undefined
-  /** Shows a grip so the handle is easy to spot and grab. */
+  /**
+   * Shows a grip so the handle is easy to spot and grab.
+   * @default `false`
+   */
   grip?: boolean | undefined
   /** Identifies the handle in the group. */
   id?: string | undefined

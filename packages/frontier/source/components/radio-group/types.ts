@@ -11,7 +11,10 @@ export type TRadioGroupProps = Omit<
   FieldsetHTMLAttributes<HTMLFieldSetElement>,
   'defaultValue' | 'name' | 'onChange' | 'value'
 > & {
-  /** Shared form name for every radio in the group. Generated when omitted. */
+  /**
+   * Shared form name for every radio in the group. Generated when omitted.
+   * @default generated
+   */
   name?: string | undefined
   /** Visible group label, rendered as the fieldset legend. */
   label?: ReactNode | undefined
@@ -23,13 +26,25 @@ export type TRadioGroupProps = Omit<
   value?: string | undefined
   /** Called with the newly selected value when the user changes the selection. */
   onValueChange?: ((value: string) => void) | undefined
-  /** Disables every option in the group. Defaults to `false`. */
+  /**
+   * Disables every option in the group. Defaults to `false`.
+   * @default `false`
+   */
   disabled?: boolean | undefined
-  /** Requires one option to be selected before form submission. Defaults to `false`. */
+  /**
+   * Requires one option to be selected before form submission. Defaults to `false`.
+   * @default `false`
+   */
   required?: boolean | undefined
-  /** TLayout direction of the options. Defaults to `vertical`. */
+  /**
+   * TLayout direction of the options. Defaults to `vertical`.
+   * @default `'vertical'`
+   */
   orientation?: TRadioGroupOrientation | undefined
-  /** Visual size of the options. Defaults to `medium`. */
+  /**
+   * Visual size of the options. Defaults to `medium`.
+   * @default `'medium'`
+   */
   size?: TRadioGroupSize | undefined
 }
 

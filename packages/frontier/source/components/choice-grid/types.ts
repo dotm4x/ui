@@ -8,7 +8,10 @@ export type TChoiceGridProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValu
   defaultValue?: string | undefined
   /** Called when an item is pressed, also if it was already chosen. */
   onValueChange?: ((value: string) => void) | undefined
-  /** Columns are added while each stays at least this wide. Defaults to `11rem`. */
+  /**
+   * Columns are added while each stays at least this wide. Defaults to `11rem`.
+   * @default `'11rem'`
+   */
   minItemWidth?: string | undefined
 }
 

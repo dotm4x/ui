@@ -29,7 +29,10 @@ export type TSignaturePadProps = Omit<
 > & {
   /** Strokes, in controlled mode. */
   value?: TSignature | undefined
-  /** Strokes to start with. */
+  /**
+   * Strokes to start with.
+   * @default `[]`
+   */
   defaultValue?: TSignature | undefined
   /** Called after each stroke, undo, and clear. */
   onValueChange?: ((value: TSignature) => void) | undefined
@@ -39,17 +42,34 @@ export type TSignaturePadProps = Omit<
   description?: ReactNode | undefined
   /** Message that also marks the field as invalid. */
   error?: ReactNode | undefined
-  /** Marks the field as invalid without a message. */
+  /**
+   * Marks the field as invalid without a message.
+   * @default `false`
+   */
   invalid?: boolean | undefined
+  /**
+   * Turns the pad off.
+   * @default `false`
+   */
   disabled?: boolean | undefined
+  /**
+   * Shows a signature without editing.
+   * @default `false`
+   */
   readOnly?: boolean | undefined
   /** Submits the signature with a form, as an SVG data URL, or empty when there is none. */
   name?: string | undefined
   /** Id of the form it belongs to, when it is not inside it. */
   form?: string | undefined
-  /** Text on the empty pad. Defaults to `Sign here`. */
+  /**
+   * Text on the empty pad. Defaults to `Sign here`.
+   * @default `'Sign here'`
+   */
   placeholder?: string | undefined
-  /** Thickness of the strokes, in pad units. Defaults to `8`. */
+  /**
+   * Thickness of the strokes, in pad units. Defaults to `8`.
+   * @default `8`
+   */
   strokeWidth?: number | undefined
   /** Translations of the accessible names. */
   labels?: Partial<TSignaturePadLabels> | undefined

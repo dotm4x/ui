@@ -5,6 +5,9 @@ import { classNames } from '../../internal/helpers/class-names.js'
 import './form.css'
 
 export type TFormProps = Omit<ComponentProps<'form'>, 'className'> & {
+  /**
+   * Additional class of the element.
+   */
   className?: string | undefined
 }
 

@@ -12,9 +12,15 @@ export type TEmptyMediaVariant = 'default' | 'icon'
 export type TEmptyRootProps = HTMLAttributes<HTMLDivElement> & {
   /** Content of the empty state, usually a header and content region. */
   children?: ReactNode | undefined
-  /** Visual presentation. Defaults to `default`, which is borderless. */
+  /**
+   * Visual presentation. Defaults to `default`, which is borderless.
+   * @default `'default'`
+   */
   variant?: TEmptyVariant | undefined
-  /** Density of the layout. Defaults to `default`. */
+  /**
+   * Density of the layout. Defaults to `default`.
+   * @default `'medium'`
+   */
   size?: TEmptySize | undefined
 }
 
@@ -26,21 +32,30 @@ export type TEmptyHeaderProps = HTMLAttributes<HTMLDivElement> & {
 export type TEmptyMediaProps = HTMLAttributes<HTMLDivElement> & {
   /** Icon or custom visual content, such as an illustration or avatar. */
   children?: ReactNode | undefined
-  /** Use `icon` for an icon inside a restrained container. */
+  /**
+   * Use `icon` for an icon inside a restrained container.
+   * @default `'default'`
+   */
   variant?: TEmptyMediaVariant | undefined
 }
 
 export type TEmptyTitleProps = HTMLAttributes<HTMLElement> & {
   /** Title text. */
   children?: ReactNode | undefined
-  /** Heading element to render. Defaults to `h3`. */
+  /**
+   * Heading element to render. Defaults to `h3`.
+   * @default `'h3'`
+   */
   as?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'div' | undefined
 }
 
 export type TEmptyDescriptionProps = HTMLAttributes<HTMLElement> & {
   /** Description content. Inline links are supported. */
   children?: ReactNode | undefined
-  /** Element to render. Defaults to `p`. Use `div` for block content. */
+  /**
+   * Element to render. Defaults to `p`. Use `div` for block content.
+   * @default `'p'`
+   */
   as?: 'p' | 'div' | undefined
 }
 

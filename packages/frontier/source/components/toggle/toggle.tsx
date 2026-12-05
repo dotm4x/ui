@@ -23,13 +23,22 @@ export type TToggleProps = Omit<
   value?: string | undefined
   /** Whether the toggle is pressed in controlled mode. */
   pressed?: boolean | undefined
-  /** Initial pressed state in uncontrolled mode. Defaults to `false`. */
+  /**
+   * Initial pressed state in uncontrolled mode. Defaults to `false`.
+   * @default `false`
+   */
   defaultPressed?: boolean | undefined
   /** Called when the pressed state changes. */
   onPressedChange?: ((pressed: boolean) => void) | undefined
-  /** Visual appearance. Defaults to `default`. */
+  /**
+   * Visual appearance. Defaults to `default`.
+   * @default `'default'`
+   */
   variant?: TToggleVariant | undefined
-  /** Visual size. Defaults to `medium`. */
+  /**
+   * Visual size. Defaults to `medium`.
+   * @default `'medium'`
+   */
   size?: TToggleSize | undefined
 }
 

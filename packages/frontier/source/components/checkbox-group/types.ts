@@ -11,13 +11,19 @@ export type TCheckboxGroupProps = Omit<
   label?: ReactNode | undefined
   /** Helper text associated with the group for assistive technologies. */
   description?: ReactNode | undefined
-  /** Values selected initially when the group is uncontrolled. Defaults to none. */
+  /**
+   * Values selected initially when the group is uncontrolled. Defaults to none.
+   * @default none
+   */
   defaultValue?: readonly string[] | undefined
   /** Selected values when the group is controlled. */
   value?: readonly string[] | undefined
   /** Called with the complete list of selected values after each user change. */
   onValueChange?: ((value: string[]) => void) | undefined
-  /** Disables every option in the group. Defaults to `false`. */
+  /**
+   * Disables every option in the group. Defaults to `false`.
+   * @default `false`
+   */
   disabled?: boolean | undefined
 }
 

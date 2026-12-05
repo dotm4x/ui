@@ -14,18 +14,27 @@ export type TTimelineVariant = 'neutral' | 'info' | 'success' | 'warning' | 'dan
 
 /** Props for the {@link Timeline} component. It is an ordered list, so it takes the props of an `ol`. */
 export type TTimelineProps = OlHTMLAttributes<HTMLOListElement> & {
-  /** Direction of the line. `vertical` stacks the events, `horizontal` puts them side by side. Defaults to `vertical`. */
+  /**
+   * Direction of the line. `vertical` stacks the events, `horizontal` puts them side by side. Defaults to `vertical`.
+   * @default `'vertical'`
+   */
   orientation?: TTimelineOrientation | undefined
 }
 
 /** Props for `Timeline.Item`, which is one event. */
 export type TTimelineItemProps = LiHTMLAttributes<HTMLLIElement> & {
-  /** Meaning of the event. Defaults to `neutral`. */
+  /**
+   * Meaning of the event. Defaults to `neutral`.
+   * @default `'neutral'`
+   */
   variant?: TTimelineVariant | undefined
 }
 
 /** Props for `Timeline.Indicator`. Without children it is a dot; with an icon it is a circle around it. */
 export type TTimelineIndicatorProps = HTMLAttributes<HTMLSpanElement> & {
+  /**
+   * Content of `Timeline.Indicator`.
+   */
   children?: ReactNode | undefined
 }
 
@@ -34,7 +43,10 @@ export type TTimelineContentProps = HTMLAttributes<HTMLDivElement>
 
 /** Props for `Timeline.Title`, which names the event. */
 export type TTimelineTitleProps = HTMLAttributes<HTMLElement> & {
-  /** Element to render. Defaults to `p`. */
+  /**
+   * Element to render. Defaults to `p`.
+   * @default `'p'`
+   */
   as?: 'p' | 'div' | 'h3' | 'h4' | 'h5' | undefined
 }
 

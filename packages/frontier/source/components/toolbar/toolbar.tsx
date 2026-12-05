@@ -12,18 +12,82 @@ import { Button } from '../button/button.js'
 
 import './toolbar.css'
 
-type TWithClassName<TProps> = Omit<TProps, 'className'> & { className?: string | undefined }
+type TWithClassName<TProps> = Omit<TProps, 'className'> & {
+  /**
+   * Additional class of the element.
+   */
+  className?: string | undefined
+}
 
 /** Props for the toolbar. Give it a name with `aria-label` or `aria-labelledby`. */
-export type TToolbarProps = TWithClassName<ComponentPropsWithoutRef<typeof BaseToolbar.Root>>
+type TToolbarPropsBase = TWithClassName<ComponentPropsWithoutRef<typeof BaseToolbar.Root>>
+
+/** Props of the part, with what the base gives it. */
+export type TToolbarProps = TToolbarPropsBase & {
+  /**
+   * Which way the controls run.
+   * @default `'horizontal'`
+   */
+  orientation?: TToolbarPropsBase['orientation'] | undefined
+  /**
+   * Keeps every control from being used.
+   * @default `false`
+   */
+  disabled?: TToolbarPropsBase['disabled'] | undefined
+  /**
+   * Whether the arrows go from the last control to the first.
+   * @default `true`
+   */
+  loopFocus?: TToolbarPropsBase['loopFocus'] | undefined
+}
 
 /** Props for a button of the toolbar. `render` puts another control in its place. */
-export type TToolbarButtonProps = TWithClassName<
-  ComponentPropsWithoutRef<typeof BaseToolbar.Button>
->
+type TToolbarButtonPropsBase = TWithClassName<ComponentPropsWithoutRef<typeof BaseToolbar.Button>>
+
+/** Props of the part, with what the base gives it. */
+export type TToolbarButtonProps = TToolbarButtonPropsBase & {
+  /**
+   * Another control in its place.
+   * @default a small ghost `Button`
+   */
+  render?: TToolbarButtonPropsBase['render'] | undefined
+  /**
+   * Keeps it from being used.
+   * @default `false`
+   */
+  disabled?: TToolbarButtonPropsBase['disabled'] | undefined
+  /**
+   * Whether it keeps the focus while disabled.
+   * @default `true`
+   */
+  focusableWhenDisabled?: TToolbarButtonPropsBase['focusableWhenDisabled'] | undefined
+  /**
+   * Whether what is rendered is a native button.
+   */
+  nativeButton?: TToolbarButtonPropsBase['nativeButton'] | undefined
+}
 
 /** Props for a field or a checkbox that takes part in the arrow key navigation. */
-export type TToolbarInputProps = TWithClassName<ComponentPropsWithoutRef<typeof BaseToolbar.Input>>
+type TToolbarInputPropsBase = TWithClassName<ComponentPropsWithoutRef<typeof BaseToolbar.Input>>
+
+/** Props of the part, with what the base gives it. */
+export type TToolbarInputProps = TToolbarInputPropsBase & {
+  /**
+   * Another control in its place.
+   * @default a small ghost `Button`
+   */
+  render?: TToolbarInputPropsBase['render'] | undefined
+  /**
+   * Keeps it from being used.
+   * @default `false`
+   */
+  disabled?: TToolbarInputPropsBase['disabled'] | undefined
+  /**
+   * Whether it keeps the focus while disabled.
+   * @default `true`
+   */
+  focusableWhenDisabled?: TToolbarInputPropsBase['focusableWhenDisabled'] | undefined
+}
 
 /** Props for a link of the toolbar. */
 export type TToolbarLinkProps = TWithClassName<ComponentPropsWithoutRef<typeof BaseToolbar.Link>>

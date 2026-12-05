@@ -12,23 +12,38 @@ import './banner.css'
 export type TBannerVariant = 'neutral' | 'info' | 'success' | 'warning' | 'danger'
 
 export type TBannerProps = HTMLAttributes<HTMLDivElement> & {
-  /** Defaults to `neutral`. */
+  /**
+   * Defaults to `neutral`.
+   * @default `'neutral'`
+   */
   variant?: TBannerVariant | undefined
   /** Icon before the message. */
   icon?: ReactNode | undefined
   /** A link or button that acts on the message. */
   actions?: ReactNode | undefined
-  /** Adds a button that closes the banner. */
+  /**
+   * Adds a button that closes the banner.
+   * @default `false`
+   */
   dismissible?: boolean | undefined
   /** Whether it shows, in controlled mode. */
   open?: boolean | undefined
-  /** Whether it shows at first. Defaults to `true`. */
+  /**
+   * Whether it shows at first. Defaults to `true`.
+   * @default `true`
+   */
   defaultOpen?: boolean | undefined
   /** Called when people close it. */
   onOpenChange?: ((open: boolean) => void) | undefined
-  /** Stays at the top while the page scrolls. */
+  /**
+   * Stays at the top while the page scrolls.
+   * @default `false`
+   */
   sticky?: boolean | undefined
-  /** Name of the close button. Defaults to `Dismiss`. */
+  /**
+   * Name of the close button. Defaults to `Dismiss`.
+   * @default `'Dismiss'`
+   */
   dismissLabel?: string | undefined
 }
 

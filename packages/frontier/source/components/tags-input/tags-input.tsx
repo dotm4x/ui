@@ -21,13 +21,19 @@ export type TTagsInputProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,
   'defaultValue' | 'onChange' | 'type' | 'value'
 > & {
-  /** Tags at the start, in uncontrolled mode. */
+  /**
+   * Tags at the start, in uncontrolled mode.
+   * @default `[]`
+   */
   defaultValue?: readonly string[] | undefined
   /** Helper text associated with the field for assistive technologies. */
   description?: ReactNode | undefined
   /** Error message associated with the field; also marks it as invalid. */
   error?: ReactNode | undefined
-  /** Marks the field as invalid even when no error is displayed. */
+  /**
+   * Marks the field as invalid even when no error is displayed.
+   * @default `false`
+   */
   invalid?: boolean | undefined
   /** Visible label of the field. */
   label?: ReactNode | undefined
@@ -35,10 +41,18 @@ export type TTagsInputProps = Omit<
   max?: number | undefined
   /** Called with the tags every time one is added or removed. */
   onValueChange?: ((value: readonly string[]) => void) | undefined
-  /** Names the button that removes a tag. Defaults to `Remove design`. */
+  /**
+   * Names the button that removes a tag. Defaults to `Remove design`.
+   * @default `` (tag) => `Remove ${tag}` ``
+   */
   getRemoveLabel?: ((tag: string) => string) | undefined
   /** Tags in controlled mode. */
   value?: readonly string[] | undefined
+} & {
+  /**
+   * Sends one form value for each tag under this name.
+   */
+  name?: InputHTMLAttributes<HTMLInputElement>['name'] | undefined
 }
 
 /** A comma or a line break ends a tag, also in pasted text. */

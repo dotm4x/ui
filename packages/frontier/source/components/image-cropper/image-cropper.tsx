@@ -37,29 +37,56 @@ export type TImageCropperProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'
   alt: string
   /** Address of the picture. */
   src: string
-  /** Width of the frame divided by its height. Defaults to `1`. */
+  /**
+   * Width of the frame divided by its height. Defaults to `1`.
+   * @default `1`
+   */
   aspect?: number | undefined
-  /** Zoom at the start, in uncontrolled mode. Defaults to `1`. */
+  /**
+   * Zoom at the start, in uncontrolled mode. Defaults to `1`.
+   * @default `1`
+   */
   defaultZoom?: number | undefined
-  /** Keeps the picture and the zoom as they are. */
+  /**
+   * Keeps the picture and the zoom as they are.
+   * @default `false`
+   */
   disabled?: boolean | undefined
-  /** Name of the frame for screen readers. */
+  /**
+   * Name of the frame for screen readers.
+   * @default `'Crop area'`
+   */
   frameLabel?: string | undefined
-  /** Tells screen reader users how to move the picture. */
+  /**
+   * Tells screen reader users how to move the picture.
+   * @default In English
+   */
   instructions?: string | undefined
-  /** Largest zoom. Defaults to `3`. */
+  /**
+   * Largest zoom. Defaults to `3`.
+   * @default `3`
+   */
   maxZoom?: number | undefined
   /** Called with the part in the frame, in pixels of the picture, each time it changes. */
   onCropChange?: ((area: TImageCropArea) => void) | undefined
   /** Called with the zoom each time people change it. */
   onZoomChange?: ((zoom: number) => void) | undefined
-  /** Shape of the part that is kept. Defaults to `rectangle`. */
+  /**
+   * Shape of the part that is kept. Defaults to `rectangle`.
+   * @default `'rectangle'`
+   */
   shape?: TImageCropperShape | undefined
-  /** Shows a slider for the zoom under the frame. Defaults to `true`. */
+  /**
+   * Shows a slider for the zoom under the frame. Defaults to `true`.
+   * @default `true`
+   */
   showZoom?: boolean | undefined
   /** Zoom in controlled mode, from 1 to `maxZoom`. */
   zoom?: number | undefined
-  /** Name of the zoom slider. */
+  /**
+   * Name of the zoom slider.
+   * @default `'Zoom'`
+   */
   zoomLabel?: string | undefined
 }
 

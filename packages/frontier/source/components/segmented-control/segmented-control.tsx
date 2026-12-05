@@ -37,7 +37,12 @@ export type {
 } from './types.js'
 
 type TSegmentedControlComponent = <TValue extends string = string>(
-  props: TSegmentedControlProps<TValue> & { ref?: Ref<HTMLDivElement> },
+  props: TSegmentedControlProps<TValue> & {
+    /**
+     * The element, once it is on the page.
+     */
+    ref?: Ref<HTMLDivElement>
+  },
 ) => ReactNode
 
 /**

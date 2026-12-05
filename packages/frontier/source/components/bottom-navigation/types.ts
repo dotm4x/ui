@@ -21,17 +21,29 @@ export type TBottomNavigationProps = Omit<HTMLAttributes<HTMLElement>, 'defaultV
   defaultValue?: string | undefined
   /** Called when an item is pressed. */
   onValueChange?: ((value: string) => void) | undefined
-  /** Defaults to `below`. */
+  /**
+   * Defaults to `below`.
+   * @default `'below'`
+   */
   labels?: TBottomNavigationLabels | undefined
-  /** Defaults to `none`. */
+  /**
+   * Defaults to `none`.
+   * @default `'none'`
+   */
   scrollBehavior?: TBottomNavigationScrollBehavior | undefined
   /** Whether the search field is open, when the application holds it. */
   searchOpen?: boolean | undefined
   /** Called when the search field opens or closes. */
   onSearchOpenChange?: ((open: boolean) => void) | undefined
-  /** The box whose scroll the bar follows. Defaults to the window. */
+  /**
+   * The box whose scroll the bar follows. Defaults to the window.
+   * @default The window
+   */
   scrollContainer?: RefObject<HTMLElement | null> | undefined
-  /** `fixed` floats over the window, `absolute` over its positioned parent. Defaults to `fixed`. */
+  /**
+   * `fixed` floats over the window, `absolute` over its positioned parent. Defaults to `fixed`.
+   * @default `'fixed'`
+   */
   placement?: 'absolute' | 'fixed' | 'static' | undefined
 }
 
@@ -40,7 +52,13 @@ export type TBottomNavigationItemProps = Omit<
   ButtonHTMLAttributes<HTMLButtonElement> & AnchorHTMLAttributes<HTMLAnchorElement>,
   'value'
 > & {
+  /**
+   * What choosing it reports.
+   */
   value: string
+  /**
+   * Picture of the destination.
+   */
   icon: ReactNode
   /** The label. It names the item even while it is not shown. */
   children: ReactNode
@@ -57,7 +75,10 @@ export type TBottomNavigationPanelProps = HTMLAttributes<HTMLDivElement>
 export type TBottomNavigationSearchProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & {
   /** Called with the words when the search is sent. */
   onSearch?: ((query: string) => void) | undefined
-  /** Names the button that closes the field. Defaults to `Close search`. */
+  /**
+   * Names the button that closes the field. Defaults to `Close search`.
+   * @default `'Close search'`
+   */
   closeLabel?: string | undefined
 }
 

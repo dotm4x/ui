@@ -25,7 +25,10 @@ export type TCreditCardProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> 
    * network. The component only displays it: it never stores or sends it.
    */
   number?: string | undefined
-  /** Card network. `auto` reads it from the number. Defaults to `auto`. */
+  /**
+   * Card network. `auto` reads it from the number. Defaults to `auto`.
+   * @default `'auto'`
+   */
   brand?: TCreditCardBrand | 'auto' | undefined
   /** Name of the card holder. */
   holder?: string | undefined
@@ -33,17 +36,32 @@ export type TCreditCardProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> 
   expiry?: string | undefined
   /** Name or mark of the issuer, shown at the top start of the card. */
   issuer?: ReactNode | undefined
-  /** Surface treatment. Defaults to `primary`. */
+  /**
+   * Surface treatment. Defaults to `primary`.
+   * @default `'primary'`
+   */
   variant?: TCreditCardVariant | undefined
-  /** Width of the card. Defaults to `medium`. */
+  /**
+   * Width of the card. Defaults to `medium`.
+   * @default `'medium'`
+   */
   size?: TCreditCardSize | undefined
   /** Any CSS color. Tints the `primary` variant with a gradient of it. */
   accent?: string | undefined
-  /** Hides every digit but the last four. Defaults to `true`. */
+  /**
+   * Hides every digit but the last four. Defaults to `true`.
+   * @default `true`
+   */
   masked?: boolean | undefined
-  /** Draws the network logo in the text color instead of its own colors. */
+  /**
+   * Draws the network logo in the text color instead of its own colors.
+   * @default `false`
+   */
   monochrome?: boolean | undefined
-  /** Shows the contactless symbol. Defaults to `true`. */
+  /**
+   * Shows the contactless symbol. Defaults to `true`.
+   * @default `true`
+   */
   contactless?: boolean | undefined
   /** Replaces the network logo, for a network the component has no logo for. */
   logo?: ReactNode | undefined

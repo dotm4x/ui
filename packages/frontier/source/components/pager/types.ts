@@ -13,10 +13,19 @@ export type TPagerProps = Omit<HTMLAttributes<HTMLElement>, 'children'> & {
   previous?: TPagerItem | undefined
   /** Next destination. Omit it on the last page. */
   next?: TPagerItem | undefined
-  /** Label for the previous direction. Defaults to `Previous`. */
+  /**
+   * Label for the previous direction. Defaults to `Previous`.
+   * @default `'Previous'`
+   */
   previousLabel?: string | undefined
-  /** Label for the next direction. Defaults to `Next`. */
+  /**
+   * Label for the next direction. Defaults to `Next`.
+   * @default `'Next'`
+   */
   nextLabel?: string | undefined
-  /** Accessible name of the navigation landmark. Defaults to `Pagination`. */
+  /**
+   * Accessible name of the navigation landmark. Defaults to `Pagination`.
+   * @default `'Pagination'`
+   */
   label?: string | undefined
 }

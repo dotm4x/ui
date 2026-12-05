@@ -55,7 +55,10 @@ export type TRichTextEditorProps = Omit<
   HTMLAttributes<HTMLDivElement>,
   'defaultValue' | 'onChange'
 > & {
-  /** The format of `value`, `defaultValue`, and `onValueChange`. Defaults to `markdown`. */
+  /**
+   * The format of `value`, `defaultValue`, and `onValueChange`. Defaults to `markdown`.
+   * @default `'markdown'`
+   */
   format?: TRichTextFormat | undefined
   /** The document, for controlled usage. */
   value?: string | undefined
@@ -65,12 +68,30 @@ export type TRichTextEditorProps = Omit<
   onValueChange?: ((value: string) => void) | undefined
   /** Text shown while the document is empty. */
   placeholder?: string | undefined
+  /**
+   * Visible name of the field.
+   */
   label?: ReactNode | undefined
+  /**
+   * Help shown with the field.
+   */
   description?: ReactNode | undefined
   /** Error message; also marks the editor as invalid. */
   error?: ReactNode | undefined
+  /**
+   * Marks the value as wrong.
+   * @default `false`
+   */
   invalid?: boolean | undefined
+  /**
+   * Keeps it from being used.
+   * @default `false`
+   */
   disabled?: boolean | undefined
+  /**
+   * Shows the value without letting it change.
+   * @default `false`
+   */
   readOnly?: boolean | undefined
   /** Field name used when the document is submitted with a form. */
   name?: string | undefined
@@ -79,6 +100,9 @@ export type TRichTextEditorProps = Omit<
    * without it, only addresses.
    */
   onImageUpload?: ((file: File) => Promise<string>) | undefined
+  /**
+   * Words of the controls, to translate them.
+   */
   labels?: Partial<TRichTextEditorLabels> | undefined
   /** The parts of the editor. The toolbar, content, footer, and menus by default. */
   children?: ReactNode | undefined
@@ -86,6 +110,9 @@ export type TRichTextEditorProps = Omit<
 
 /** Props of the parts that take only a class name. */
 export interface TRichTextPartProps {
+  /**
+   * Additional class of the element.
+   */
   className?: string | undefined
 }
 

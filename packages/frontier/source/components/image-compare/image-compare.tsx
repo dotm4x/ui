@@ -29,17 +29,32 @@ export type TImageCompareProps = Omit<
   after: ReactNode
   /** What shows before the divider, laid over `after` and cut to its size. */
   before: ReactNode
-  /** Where the divider starts, from 0 to 100, in uncontrolled mode. */
+  /**
+   * Where the divider starts, from 0 to 100, in uncontrolled mode.
+   * @default `50`
+   */
   defaultPosition?: number | undefined
-  /** Keeps the divider where it is. */
+  /**
+   * Keeps the divider where it is.
+   * @default `false`
+   */
   disabled?: boolean | undefined
-  /** Writes the position for screen readers. Defaults to `50% before`. */
+  /**
+   * Writes the position for screen readers. Defaults to `50% before`.
+   * @default `'50% before'`
+   */
   getValueText?: ((position: number) => string) | undefined
-  /** Name of the divider for screen readers. */
+  /**
+   * Name of the divider for screen readers.
+   * @default `'Comparison'`
+   */
   label?: string | undefined
   /** Called with the position every time people move the divider. */
   onPositionChange?: ((position: number) => void) | undefined
-  /** Axis along which the divider moves. Defaults to `horizontal`. */
+  /**
+   * Axis along which the divider moves. Defaults to `horizontal`.
+   * @default `'horizontal'`
+   */
   orientation?: TImageCompareOrientation | undefined
   /** Where the divider is, from 0 to 100, in controlled mode. */
   position?: number | undefined
