@@ -199,3 +199,19 @@ describe('Sidebar', () => {
     )
   })
 })
+
+describe('Sidebar current marker', () => {
+  it('shares the sliding marker of the tree', () => {
+    const { container } = render(
+      <Sidebar>
+        <Sidebar.Content>
+          <Sidebar.Item active>Home</Sidebar.Item>
+        </Sidebar.Content>
+      </Sidebar>,
+    )
+
+    const content = container.querySelector('.frontier-sidebar__content')
+    expect(content).toHaveAttribute('data-current-indicator')
+    expect(content?.querySelector(':scope > .frontier-current-rail')).toBeInTheDocument()
+  })
+})

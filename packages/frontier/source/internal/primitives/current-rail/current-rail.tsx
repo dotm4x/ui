@@ -1,11 +1,14 @@
 import { animate, motion, useMotionValue, useReducedMotion } from 'motion/react'
 import { type ReactElement, useEffect, useRef } from 'react'
 
-import { measureTarget } from '../../../internal/primitives/animated-highlight/use-animated-highlight.js'
 import { durationFast, springHighlight } from '../../../styles/motion.js'
+import { classNames } from '../../helpers/class-names.js'
+import { measureTarget } from '../animated-highlight/use-animated-highlight.js'
 
-const targetSelector = '[data-current]:not([data-disabled])'
-const railSelector = '.frontier-tree__group-content'
+import './current-rail.css'
+
+/** The groups that draw a guide line, which the marker rests on. */
+const railSelector = '.frontier-tree__group-content, .frontier-sidebar__submenu-content'
 
 /** Where the marker rests: on the guide line that leads to the row, at the height of the row. */
 interface RailPosition {
@@ -30,7 +33,7 @@ function measurePosition(
   const line = rail ? Number.parseFloat(getComputedStyle(rail).borderInlineStartWidth) || 1 : 0
 
   return {
-    left: railBounds ? railBounds.left + line / 2 - barWidth / 2 : 0,
+    left: railBounds ? railBounds.left + line / 2 - barWidth / 2 : bounds.left,
     top: bounds.top + inset,
     height: Math.max(bounds.height - inset * 2, 0),
   }
@@ -44,12 +47,21 @@ function samePosition(first: RailPosition | null, second: RailPosition | null): 
   return first.left === second.left && first.top === second.top && first.height === second.height
 }
 
+export interface CurrentRailProps {
+  /** Finds the current row among those of the container. */
+  selector: string
+  /** Gives the row to mark instead, such as the trigger of the closed group that hides it. */
+  resolve?: ((row: HTMLElement) => HTMLElement) | undefined
+  className?: string | undefined
+}
+
 /**
  * The marker of the current row. It sits on the guide line that leads to the row, and when the
  * current row changes it moves straight to the new one. Render it as a direct child of the
- * container that holds the rows, and mark the current row with `data-current`.
+ * positioned container that holds the rows. The container gets `data-current-indicator` once the
+ * marker works, so the rows can stop drawing their own.
  */
-export function TreeCurrentRail(): ReactElement {
+export function CurrentRail({ selector, resolve, className }: CurrentRailProps): ReactElement {
   const ref = useRef<HTMLDivElement>(null)
   const prefersReducedMotion = useReducedMotion() ?? false
   const x = useMotionValue(0)
@@ -70,7 +82,8 @@ export function TreeCurrentRail(): ReactElement {
 
     const update = () => {
       frame = null
-      const target = container.querySelector<HTMLElement>(targetSelector)
+      const found = container.querySelector<HTMLElement>(selector)
+      const target = found && resolve ? resolve(found) : found
       const position = target ? measurePosition(container, target, element.offsetWidth || 2) : null
 
       if (!target || !position) {
@@ -120,12 +133,26 @@ export function TreeCurrentRail(): ReactElement {
     const mutations = new MutationObserver(schedule)
     mutations.observe(container, {
       attributes: true,
-      attributeFilter: ['data-current', 'data-disabled'],
+      attributeFilter: [
+        'data-current',
+        'data-disabled',
+        'data-active',
+        'aria-current',
+        'aria-expanded',
+      ],
       childList: true,
       subtree: true,
     })
     const resizes = new ResizeObserver(schedule)
     resizes.observe(container)
+    // A group that opens or closes inside a scroller resizes its children, not the scroller.
+    for (const child of container.children) {
+      if (child !== element) {
+        resizes.observe(child)
+      }
+    }
+
+    container.setAttribute('data-current-indicator', '')
     schedule()
 
     return () => {
@@ -135,14 +162,15 @@ export function TreeCurrentRail(): ReactElement {
 
       mutations.disconnect()
       resizes.disconnect()
+      container.removeAttribute('data-current-indicator')
     }
-  }, [height, opacity, prefersReducedMotion, x, y])
+  }, [height, opacity, prefersReducedMotion, resolve, selector, x, y])
 
   return (
     <motion.div
       ref={ref}
       aria-hidden="true"
-      className="frontier-tree__rail"
+      className={classNames('frontier-current-rail', className)}
       style={{ height, opacity, x, y }}
     />
   )

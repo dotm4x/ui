@@ -1,5 +1,6 @@
 import { forwardRef } from 'react'
 
+import { CurrentRail } from '../../../internal/primitives/current-rail/current-rail.js'
 import { Button } from '../../button/button.js'
 import type {
   SidebarBrandProps,
@@ -11,6 +12,26 @@ import type {
   SidebarGroupProps,
   SidebarHeaderProps,
 } from '../types.js'
+
+const currentItemSelector =
+  '.frontier-sidebar__item[data-active="true"], .frontier-sidebar__item[aria-current="page"]'
+
+/** Inside a closed submenu, the marker stays on the outermost trigger that can be seen. */
+function visibleRow(row: HTMLElement): HTMLElement {
+  let visible = row
+  let submenu = row.closest('.frontier-sidebar__submenu')
+
+  while (submenu) {
+    const trigger = submenu.querySelector<HTMLElement>('.frontier-sidebar__submenu-trigger')
+    if (trigger?.getAttribute('aria-expanded') === 'false') {
+      visible = trigger
+    }
+
+    submenu = submenu.parentElement?.closest('.frontier-sidebar__submenu') ?? null
+  }
+
+  return visible
+}
 
 export const SidebarHeader = forwardRef<HTMLDivElement, SidebarHeaderProps>(function SidebarHeader(
   { className, ...props },
@@ -48,13 +69,16 @@ export const SidebarBrand = forwardRef<HTMLDivElement, SidebarBrandProps>(functi
 })
 
 export const SidebarContent = forwardRef<HTMLDivElement, SidebarContentProps>(
-  function SidebarContent({ className, ...props }, ref) {
+  function SidebarContent({ children, className, ...props }, ref) {
     return (
       <div
         {...props}
         ref={ref}
         className={['frontier-sidebar__content', className].filter(Boolean).join(' ')}
-      />
+      >
+        {children}
+        <CurrentRail resolve={visibleRow} selector={currentItemSelector} />
+      </div>
     )
   },
 )

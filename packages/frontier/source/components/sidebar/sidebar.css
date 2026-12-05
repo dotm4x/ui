@@ -115,6 +115,7 @@
   }
 
   .frontier-sidebar__content {
+    position: relative;
     box-sizing: border-box;
     display: flex;
     flex: 1 1 auto;
@@ -259,8 +260,6 @@
 
   .frontier-sidebar__item[aria-current='page'],
   .frontier-sidebar__item[data-active='true'] {
-    border-color: var(--frontier-color-border-subtle);
-    background: var(--frontier-color-surface-highlight);
     color: var(--frontier-color-text);
     font-weight: var(--frontier-font-weight-semibold);
   }
@@ -386,6 +385,11 @@
 
   .frontier-sidebar__submenu .frontier-collapsible__content {
     transition: grid-template-rows var(--_sidebar-duration) var(--_sidebar-easing);
+  }
+
+  /* The sliding marker takes over from the bar each item draws before the page runs. */
+  .frontier-sidebar__content[data-current-indicator] .frontier-sidebar__item::before {
+    content: none;
   }
 
   .frontier-sidebar__submenu-list {

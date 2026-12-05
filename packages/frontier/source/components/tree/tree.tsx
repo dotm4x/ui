@@ -15,10 +15,10 @@ import {
 import { classNames } from '../../internal/helpers/class-names.js'
 import { AnimatedHighlight } from '../../internal/primitives/animated-highlight/animated-highlight.js'
 import { useHighlightTarget } from '../../internal/primitives/animated-highlight/use-highlight-target.js'
+import { CurrentRail } from '../../internal/primitives/current-rail/current-rail.js'
 
 import { treeContext, type TreeContextValue, treeHighlightContext } from './context.js'
 import { findFirstId, getAncestorIds } from './helpers/tree.js'
-import { TreeCurrentRail } from './parts/current-rail.js'
 import { TreeItem } from './parts/item.js'
 import type { TreeProps } from './types.js'
 
@@ -93,11 +93,6 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(
 
     return ancestors.find((id) => !expandedSet.has(id)) ?? activeId
   }, [activeId, compact, expandedSet, items])
-  const [indicatorReady, setIndicatorReady] = useState(false)
-
-  useEffect(() => {
-    setIndicatorReady(true)
-  }, [])
 
   const [focusId, setFocusId] = useState<string | null>(activeId ?? findFirstId(items) ?? null)
   const firstId = findFirstId(items)
@@ -368,13 +363,15 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(
       <div
         ref={rootRef}
         className="frontier-tree-root"
-        data-current-indicator={indicatorReady ? '' : undefined}
         onPointerOver={handlePointerOver}
         onPointerLeave={handlePointerLeave}
         onFocusCapture={handleFocusCapture}
         onBlurCapture={handleBlurCapture}
       >
-        <TreeCurrentRail />
+        <CurrentRail
+          className="frontier-tree__rail"
+          selector="[data-current]:not([data-disabled])"
+        />
         {highlightEnabled ? (
           <AnimatedHighlight className="frontier-tree__highlight" followTargetShape />
         ) : null}
