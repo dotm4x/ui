@@ -9,6 +9,7 @@ The site for the Frontier design language. It is a Next.js app that exports plai
 - [What is in the site](#what-is-in-the-site)
 - [Development](#development)
 - [Structure](#structure)
+- [Deployment](#deployment)
 - [Development status](#development-status)
 
 ## What is in the site
@@ -50,6 +51,21 @@ apps/site/
 ├── app/                # the routes: layouts and pages
 └── next.config.ts
 ```
+
+## Deployment
+
+The `frontier` Worker serves the site at `rayscale.online/frontier`. It is connected to this
+repository with Workers Builds, so a push to `main` builds and deploys it, with no token kept in
+GitHub.
+
+| Setting        | Value                                                                         |
+| -------------- | ----------------------------------------------------------------------------- |
+| Branch         | `main`, with builds for other branches off                                    |
+| Root directory | `/apps/site`                                                                  |
+| Build command  | `pnpm --filter "@frontier/site^..." build && pnpm run build:worker`           |
+| Deploy command | `npx wrangler deploy --env production`                                        |
+| Watch paths    | `apps/site/*`, `packages/*`, `.changeset/*`, `package.json`, `pnpm-lock.yaml` |
+| Variables      | `NODE_VERSION=22`, `PNPM_VERSION=12.18.0`                                     |
 
 ## Development status
 

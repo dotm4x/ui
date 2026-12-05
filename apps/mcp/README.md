@@ -26,3 +26,18 @@ search that finds nothing is logged with its words only, to know what is missing
 `wrangler tail`. Questions that must keep working are in `tests/questions.test.ts`.
 
 The theme tools use `@frontier/themes`, as the editor of the site does, so they agree. Preview links point at `siteUrl`, set in `wrangler.jsonc`.
+
+## Deployment
+
+The `frontier-mcp` Worker answers at `rayscale.online/frontier/mcp`. It is connected to this
+repository with Workers Builds, so a push to `main` builds and deploys it, with no token kept in
+GitHub. Its content comes from the repository, so merge to `main` only what is being released.
+
+| Setting        | Value                                                                                     |
+| -------------- | ----------------------------------------------------------------------------------------- |
+| Branch         | `main`, with builds for other branches off                                                |
+| Root directory | `/apps/mcp`                                                                               |
+| Build command  | `pnpm run generate`                                                                       |
+| Deploy command | `npx wrangler deploy --env production`                                                    |
+| Watch paths    | `apps/mcp/*`, `apps/site/documentation/*`, `packages/*`, `.changeset/*`, `pnpm-lock.yaml` |
+| Variables      | `NODE_VERSION=22`, `PNPM_VERSION=12.18.0`                                                 |
