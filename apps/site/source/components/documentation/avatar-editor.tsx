@@ -5,7 +5,7 @@ import {
   type Accessory,
   Avatar,
   Button,
-  characterPalette,
+  ColorPicker,
   defineCast,
   Dice,
   type Expression,
@@ -51,7 +51,6 @@ const shapes = [
   'sun',
   'triangle',
 ]
-const others = ['Ada', 'Grace', 'Alan', 'Linus', 'Margaret', 'Dennis']
 
 const exported = (name: string): unknown => (library as { [key: string]: unknown })[name]
 
@@ -100,20 +99,18 @@ export default function AvatarEditor(): ReactElement {
   const [expression, setExpression] = useState('Idle')
   const [worn, setWorn] = useState<readonly string[]>([])
   const [shape, setShape] = useState('seed')
-  const [color, setColor] = useState('seed')
+  const [color, setColor] = useState('')
   const [follows, setFollows] = useState(true)
   const [animated, setAnimated] = useState(true)
 
   const cast = useMemo(() => {
-    if (shape === 'seed' && color === 'seed') {
+    if (shape === 'seed' && color === '') {
       return undefined
     }
 
-    const pair = characterPalette[Number(color)]
-
     return defineCast({
       ...(shape === 'seed' ? {} : { shapes: [exported(`${shape}Shape`) as Shape] }),
-      ...(pair ? { palette: [pair] } : {}),
+      ...(color === '' ? {} : { colors: () => ({ body: color }) }),
     })
   }, [color, shape])
 
@@ -127,13 +124,12 @@ export default function AvatarEditor(): ReactElement {
 
   const parts = [
     ...(shape === 'seed' ? [] : [`shapes: [${shape}Shape]`]),
-    ...(color === 'seed' ? [] : [`palette: [characterPalette[${color}]!]`]),
+    ...(color === '' ? [] : [`colors: () => ({ body: '${color}' })`]),
   ]
   const imports = [
     'Avatar',
     ...(expression === 'Idle' ? [] : [expression]),
     ...worn,
-    ...(color === 'seed' ? [] : ['characterPalette']),
     ...(parts.length > 0 ? ['defineCast'] : []),
     ...(shape === 'seed' ? [] : [`${shape}Shape`]),
   ]
@@ -160,13 +156,6 @@ export default function AvatarEditor(): ReactElement {
         <Avatar aria-label={`Character of ${seed}`} className="avatar-editor__preview" role="img">
           <Avatar.Character {...props} seed={seed} />
         </Avatar>
-        <div className="avatar-editor__others">
-          {others.map((name) => (
-            <Avatar key={name} size="large">
-              <Avatar.Character {...props} seed={name} />
-            </Avatar>
-          ))}
-        </div>
       </div>
 
       <div className="avatar-editor__controls">
@@ -204,15 +193,25 @@ export default function AvatarEditor(): ReactElement {
           value={shape}
           onChange={setShape}
         />
-        <Choice
-          label="Color"
-          options={[
-            ['seed', "The name's"],
-            ...characterPalette.map((pair, index) => [String(index), pair.body] as const),
-          ]}
-          value={color}
-          onChange={setColor}
-        />
+        <div className="avatar-editor__field">
+          <ColorPicker
+            label="Color"
+            placeholder="The name's"
+            value={color}
+            onValueChange={setColor}
+          />
+          {color !== '' && (
+            <Button
+              size="small"
+              variant="ghost"
+              onClick={() => {
+                setColor('')
+              }}
+            >
+              Use the name's color
+            </Button>
+          )}
+        </div>
         <div className="avatar-editor__field">
           <span aria-hidden="true">Accessories</span>
           <ToggleGroup

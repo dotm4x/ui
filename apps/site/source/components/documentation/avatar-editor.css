@@ -19,19 +19,11 @@
     display: grid;
     align-content: center;
     justify-items: center;
-    gap: var(--frontier-spacing-8);
   }
 
   .avatar-editor .avatar-editor__preview {
     inline-size: 10rem;
     block-size: 10rem;
-  }
-
-  .avatar-editor__others {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--frontier-spacing-3);
   }
 
   .avatar-editor__controls {

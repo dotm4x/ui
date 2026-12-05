@@ -5,7 +5,6 @@ import { contrast } from '../../../source/components/avatar/character/color.js'
 import { layoutCharacter } from '../../../source/components/avatar/character/layout.js'
 import {
   Avatar,
-  characterPalette,
   Crown,
   defineCast,
   Happy,
@@ -39,12 +38,12 @@ describe('characters', () => {
 
     expect(faces).toMatchInlineSnapshot(`
       [
-        "max #f9bdea - 3 738515634",
-        "ada #7a4a21 - 3 3638788123",
-        "grace #f2a93b Crown 6 145141487",
-        "alan #f2a93b Bow 1 762120229",
-        "linus #b4232f Cap 3 923402694",
-        "ken #b7c6ff Glasses 1 836134561",
+        "max #f9c28b - 3 738515634",
+        "ada #a58ced - 3 3638788123",
+        "grace #368efa Crown 6 145141487",
+        "alan #e27e9d Bow 1 762120229",
+        "linus #c7d8e8 Cap 3 923402694",
+        "ken #c86035 Glasses 1 836134561",
       ]
     `)
   })
@@ -59,10 +58,21 @@ describe('characters', () => {
     }
   })
 
-  it('keeps the eyes readable on every color of the palette', () => {
-    for (const { body, eyes } of characterPalette) {
+  it('makes a color of its own for each seed, with eyes that read on it', () => {
+    const bodies = new Set<string>()
+
+    for (const seed of seeds) {
+      const { body, eyes } = layoutCharacter(seed, cast).colors
+      bodies.add(body)
       expect(contrast(body, eyes), `${eyes} on ${body}`).toBeGreaterThanOrEqual(4.5)
     }
+
+    expect(bodies.size).toBeGreaterThan(seeds.length * 0.95)
+
+    const own = defineCast({ colors: () => ({ body: '#ff5a1f' }) })
+    const { body, eyes } = layoutCharacter('max', own).colors
+    expect(body).toBe('#ff5a1f')
+    expect(contrast(body, eyes)).toBeGreaterThanOrEqual(4.5)
   })
 
   it('takes a cast of its own', () => {

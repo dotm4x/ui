@@ -33,7 +33,7 @@ export {
   Unsure,
   Wink,
 } from './expressions.js'
-export { characterPalette, type Colors } from './palette.js'
+export type { Colors } from './palette.js'
 export type { Traits } from './seed.js'
 export * from './shapes.js'
 export type { LookAt } from './use-gaze.js'

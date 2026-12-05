@@ -1,7 +1,7 @@
 // The shape bands and the placement of the eyes are adapted from blobatar (MIT). See NOTICE.md.
 import type { Accessory, Anchors } from './accessories.js'
 import type { CharacterCast } from './cast.js'
-import type { Colors } from './palette.js'
+import { colorsFromSeed, type DrawnColors, eyesFor } from './palette.js'
 import { superellipse } from './paths.js'
 import { traits, type Traits } from './seed.js'
 import { type Area, roundShape, type Shape } from './shapes.js'
@@ -17,7 +17,7 @@ export interface Eye {
 
 export interface CharacterLayout {
   anchors: Anchors
-  colors: Colors
+  colors: DrawnColors
   eyes: readonly [Eye, Eye]
   paths: readonly string[]
   /** The one the seed brings, if any. */
@@ -78,6 +78,12 @@ function placeEyes(read: Traits, face: Area): { eyes: [Eye, Eye]; gap: number; s
   }
 }
 
+function colorsOf(read: Traits, cast: CharacterCast): DrawnColors {
+  const own = cast.colors?.(read)
+
+  return own ? { body: own.body, eyes: own.eyes ?? eyesFor(own.body) } : colorsFromSeed(read)
+}
+
 /** Everything a seed decides about a character of a cast. */
 export function layoutCharacter(seed: string, cast: CharacterCast): CharacterLayout {
   const read = traits(seed)
@@ -89,7 +95,7 @@ export function layoutCharacter(seed: string, cast: CharacterCast): CharacterLay
   return {
     paths: drawing.paths,
     eyes,
-    colors: read.pick('color', cast.palette) ?? { body: '#9fdcf5', eyes: '#06283a' },
+    colors: colorsOf(read, cast),
     accessory: read('accessory.some') < 0.5 ? read.pick('accessory', cast.accessories) : undefined,
     anchors: {
       top: { x: body.cx, y: body.cy - body.ry, width: body.rx * 2 },
