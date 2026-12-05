@@ -105,6 +105,25 @@ export const iconMetadata: TIconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "brands"
+    ],
+    "component": "Antigravity",
+    "contributors": [],
+    "description": "The Antigravity logo.",
+    "keywords": [
+      "antigravity",
+      "brand",
+      "logo"
+    ],
+    "name": "antigravity",
+    "tags": [],
+    "useCases": [
+      "link or action for Antigravity"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
       "files"
     ],
     "component": "Archive",
@@ -627,6 +646,25 @@ export const iconMetadata: TIconMetadata[] = [
     ]
   },
   {
+    "aliases": [],
+    "categories": [
+      "brands"
+    ],
+    "component": "Claude",
+    "contributors": [],
+    "description": "The Claude logo.",
+    "keywords": [
+      "claude",
+      "brand",
+      "logo"
+    ],
+    "name": "claude",
+    "tags": [],
+    "useCases": [
+      "link or action for Claude"
+    ]
+  },
+  {
     "aliases": [
       "orders"
     ],
@@ -690,6 +728,25 @@ export const iconMetadata: TIconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "brands"
+    ],
+    "component": "Codex",
+    "contributors": [],
+    "description": "The Codex logo.",
+    "keywords": [
+      "codex",
+      "brand",
+      "logo"
+    ],
+    "name": "codex",
+    "tags": [],
+    "useCases": [
+      "link or action for Codex"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
       "navigation"
     ],
     "component": "Compass",
@@ -710,6 +767,25 @@ export const iconMetadata: TIconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "brands"
+    ],
+    "component": "Copilot",
+    "contributors": [],
+    "description": "The GitHub Copilot logo.",
+    "keywords": [
+      "copilot",
+      "brand",
+      "logo"
+    ],
+    "name": "copilot",
+    "tags": [],
+    "useCases": [
+      "link or action for GitHub Copilot"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
       "actions"
     ],
     "component": "Copy",
@@ -724,6 +800,25 @@ export const iconMetadata: TIconMetadata[] = [
     "tags": [],
     "useCases": [
       "copy text"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "brands"
+    ],
+    "component": "Cursor",
+    "contributors": [],
+    "description": "The Cursor logo.",
+    "keywords": [
+      "cursor",
+      "brand",
+      "logo"
+    ],
+    "name": "cursor",
+    "tags": [],
+    "useCases": [
+      "link or action for Cursor"
     ]
   },
   {
@@ -1004,6 +1099,25 @@ export const iconMetadata: TIconMetadata[] = [
     "tags": [],
     "useCases": [
       "empty folder"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "brands"
+    ],
+    "component": "Github",
+    "contributors": [],
+    "description": "The GitHub logo.",
+    "keywords": [
+      "github",
+      "brand",
+      "logo"
+    ],
+    "name": "github",
+    "tags": [],
+    "useCases": [
+      "link or action for GitHub"
     ]
   },
   {
@@ -1487,6 +1601,25 @@ export const iconMetadata: TIconMetadata[] = [
     "tags": [],
     "useCases": [
       "dark theme"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "brands"
+    ],
+    "component": "Opencode",
+    "contributors": [],
+    "description": "The opencode logo.",
+    "keywords": [
+      "opencode",
+      "brand",
+      "logo"
+    ],
+    "name": "opencode",
+    "tags": [],
+    "useCases": [
+      "link or action for opencode"
     ]
   },
   {

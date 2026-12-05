@@ -105,3 +105,7 @@ Run the scripts from the repository root, as described in the [workspace README]
 ## License
 
 Frontier is licensed under the [MIT License](../../LICENSE).
+
+The brand icons use the shapes of [Simple Icons](https://simpleicons.org) (CC0) and, for
+`Antigravity` and `Codex`, of [LobeHub Icons](https://github.com/lobehub/lobe-icons) (MIT,
+Copyright LobeHub). Each logo is a trademark of its owner.
