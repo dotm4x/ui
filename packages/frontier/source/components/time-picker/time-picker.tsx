@@ -2,6 +2,7 @@ import { forwardRef, useId } from 'react'
 
 import { Clock as ClockIcon } from '../../icons/index.js'
 import { resolveLabelledBy } from '../../internal/helpers/resolve-labelled-by.js'
+import { Field } from '../field/field.js'
 import { Popover } from '../popover/popover.js'
 
 import { useTimePicker } from './hooks/use-time-picker.js'
@@ -70,26 +71,30 @@ export const TimePicker = forwardRef<HTMLButtonElement, TimePickerProps>(functio
       )}
       <Popover open={picker.openState} onOpenChange={picker.setOpen}>
         <Popover.Trigger>
-          <button
-            {...props}
+          <Field.Box
             ref={ref}
-            type="button"
-            disabled={disabled}
             className={classes}
-            aria-labelledby={labelledBy}
-            data-readonly={readOnly || undefined}
+            render={
+              <button
+                {...props}
+                disabled={disabled}
+                aria-labelledby={labelledBy}
+                data-readonly={readOnly || undefined}
+                type="button"
+              />
+            }
           >
-            <span className="frontier-time-picker__icon" aria-hidden="true">
+            <span className="frontier-field__icon frontier-time-picker__icon" aria-hidden="true">
               <ClockIcon />
             </span>
             <span
               id={picker.valueId}
-              className="frontier-time-picker__value"
+              className="frontier-field__value frontier-time-picker__value"
               data-placeholder={picker.selected === undefined ? '' : undefined}
             >
               {picker.displayText}
             </span>
-          </button>
+          </Field.Box>
         </Popover.Trigger>
         <TimePickerPopup picker={picker} />
       </Popover>

@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react'
+import { createRef } from 'react'
 import { describe, expect, it } from 'vitest'
 
 import { Field } from '../../../source/components/field/index.js'
@@ -63,5 +64,18 @@ describe('Field', () => {
     )
 
     expect(screen.getByRole('textbox', { name: 'Email' })).toBeDisabled()
+  })
+
+  it('draws the box as the element given to render, keeping its ref', () => {
+    const ref = createRef<HTMLElement>()
+    render(
+      <Field.Box ref={ref} className="own" render={<button type="button" />}>
+        Pick
+      </Field.Box>,
+    )
+
+    const button = screen.getByRole('button', { name: 'Pick' })
+    expect(button).toHaveClass('frontier-field__box', 'own')
+    expect(ref.current).toBe(button)
   })
 })

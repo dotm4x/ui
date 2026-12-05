@@ -3,6 +3,7 @@ import { forwardRef, useId, useMemo, useState } from 'react'
 import { CalendarRange, X } from '../../icons/index.js'
 import { resolveLabelledBy } from '../../internal/helpers/resolve-labelled-by.js'
 import { Calendar } from '../calendar/calendar.js'
+import { Field } from '../field/field.js'
 import { Popover } from '../popover/popover.js'
 
 import { compareDays, emptyRange, isSpanOpen } from './helpers/range.js'
@@ -129,21 +130,28 @@ export const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProp
         <div className="frontier-date-range-picker">
           <Popover open={openState} onOpenChange={setOpen}>
             <Popover.Trigger>
-              <button
-                {...props}
+              <Field.Box
                 ref={ref}
-                type="button"
-                disabled={disabled}
                 className={classes}
-                aria-labelledby={labelledBy}
-                data-readonly={readOnly || undefined}
+                render={
+                  <button
+                    {...props}
+                    disabled={disabled}
+                    aria-labelledby={labelledBy}
+                    data-readonly={readOnly || undefined}
+                    type="button"
+                  />
+                }
               >
-                <span className="frontier-date-range-picker__icon" aria-hidden="true">
+                <span
+                  className="frontier-field__icon frontier-date-range-picker__icon"
+                  aria-hidden="true"
+                >
                   <CalendarRange />
                 </span>
                 <span
                   id={valueId}
-                  className="frontier-date-range-picker__value"
+                  className="frontier-field__value frontier-date-range-picker__value"
                   data-placeholder={selection ? undefined : ''}
                 >
                   {displayStart && displayEnd ? (
@@ -156,7 +164,7 @@ export const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProp
                     displayText
                   )}
                 </span>
-              </button>
+              </Field.Box>
             </Popover.Trigger>
             <Popover.Content aria-label="Choose date range" align="start">
               <Calendar

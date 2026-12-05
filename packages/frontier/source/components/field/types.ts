@@ -1,5 +1,5 @@
 import { type Field as BaseField } from '@base-ui/react/field'
-import type { ComponentProps } from 'react'
+import type { ComponentProps, ReactElement } from 'react'
 
 type BaseFieldProps<TPart extends keyof typeof BaseField> = Omit<
   ComponentProps<(typeof BaseField)[TPart]>,
@@ -28,7 +28,12 @@ export type FieldRootProps = BaseFieldProps<'Root'> & {
   name?: BaseFieldProps<'Root'>['name'] | undefined
 }
 export type FieldLabelProps = BaseFieldProps<'Label'>
-export type FieldBoxProps = ComponentProps<'span'>
+export type FieldBoxProps = ComponentProps<'span'> & {
+  /**
+   * Element rendered instead of the span, such as a `button` that opens a popup.
+   */
+  render?: ReactElement<{ [key: string]: unknown }> | undefined
+}
 export type FieldControlProps = BaseFieldProps<'Control'> & {
   /**
    * Element rendered instead of the input.

@@ -36,6 +36,62 @@
     box-shadow: 0 0 0 var(--frontier-focus-ring-width) var(--frontier-color-focus-ring);
   }
 
+  /* A box that is a button: it opens a popup instead of holding an input. */
+  button.frontier-field__box {
+    box-sizing: border-box;
+    inline-size: 100%;
+    margin: 0;
+    color: var(--frontier-color-text);
+    font-family: var(--frontier-font-family);
+    font-size: var(--frontier-font-size-md);
+    line-height: var(--frontier-line-height-normal);
+    text-align: start;
+    cursor: pointer;
+  }
+
+  button.frontier-field__box:hover {
+    background: var(--frontier-color-surface-hover);
+  }
+
+  button.frontier-field__box:focus-visible {
+    outline: none;
+  }
+
+  /* The box lights up on any focus; a button only should for the keyboard. */
+  button.frontier-field__box:focus:not(:focus-visible) {
+    border-color: var(--frontier-color-border-strong);
+    box-shadow: var(--frontier-shadow-sm);
+  }
+
+  button.frontier-field__box[aria-expanded='true'] {
+    border-color: var(--frontier-color-focus);
+  }
+
+  button.frontier-field__box[data-readonly] {
+    background: var(--frontier-color-surface-sunken);
+    cursor: default;
+  }
+
+  button.frontier-field__box:disabled {
+    border-color: var(--frontier-color-border-disabled);
+    background: var(--frontier-color-disabled);
+    box-shadow: none;
+    color: var(--frontier-color-on-disabled);
+    cursor: not-allowed;
+  }
+
+  .frontier-field__value {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .frontier-field__value[data-placeholder] {
+    color: var(--frontier-color-text-subtle);
+  }
+
   .frontier-field__control {
     width: 100%;
     min-width: 0;
@@ -91,7 +147,8 @@
     color: var(--frontier-color-danger);
   }
 
-  .frontier-field[data-invalid] .frontier-field__box {
+  .frontier-field[data-invalid] .frontier-field__box,
+  .frontier-field[data-invalid] button.frontier-field__box {
     border-color: var(--frontier-color-danger);
   }
 

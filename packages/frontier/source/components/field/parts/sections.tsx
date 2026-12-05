@@ -1,5 +1,6 @@
 import { Field as BaseField } from '@base-ui/react/field'
-import type { ReactElement } from 'react'
+import { useRender } from '@base-ui/react/use-render'
+import { forwardRef, type ReactElement } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
 import type {
@@ -38,6 +39,14 @@ export function FieldError({ className, ...props }: FieldErrorProps): ReactEleme
   return <BaseField.Error {...props} className={classNames('frontier-field__error', className)} />
 }
 
-export function FieldBox({ className, ...props }: FieldBoxProps): ReactElement {
-  return <span {...props} className={classNames('frontier-field__box', className)} />
-}
+export const FieldBox = forwardRef<HTMLElement, FieldBoxProps>(function FieldBox(
+  { className, render, ...props },
+  ref,
+) {
+  return useRender({
+    defaultTagName: 'span',
+    render,
+    ref,
+    props: { ...props, className: classNames('frontier-field__box', className) },
+  })
+})
