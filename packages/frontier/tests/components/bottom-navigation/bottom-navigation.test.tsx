@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
@@ -93,5 +93,43 @@ describe('BottomNavigation', () => {
     expect(search).toHaveAttribute('aria-current', 'page')
     expect(change).toHaveBeenCalledWith('search')
     vi.useRealTimers()
+  })
+
+  // A render in the middle of a drag measures again, which must not take the mark from the pointer.
+  it('keeps the mark under the pointer when it renders during a drag', async () => {
+    const view = render(bar({ defaultValue: 'home' }))
+    const home = screen.getByRole('button', { name: 'Home' })
+    const search = screen.getByRole('link', { name: 'Search' })
+    const list = screen.getByRole('list')
+    const at = (element: HTMLElement, left: number) => {
+      element.getBoundingClientRect = () => new DOMRect(left, 0, 50, 40)
+      Object.defineProperties(element, {
+        offsetLeft: { configurable: true, value: left },
+        offsetWidth: { configurable: true, value: 50 },
+      })
+    }
+
+    at(list, 0)
+    at(home, 0)
+    at(search, 50)
+    Object.assign(list, { setPointerCapture: vi.fn(), hasPointerCapture: () => false })
+
+    fireEvent.pointerDown(home, { button: 0, pointerId: 1, clientX: 10 })
+    fireEvent.pointerMove(list, { pointerId: 1, clientX: 40 })
+    const mark = list.querySelector<HTMLElement>('.frontier-bottom-navigation__highlight')
+    await waitFor(() => {
+      expect(mark?.style.left).toBe('30px')
+    })
+
+    // The icon under the mark is the one cued.
+    expect(search).toHaveAttribute('data-icon-cue', 'play')
+    expect(home).toHaveAttribute('data-icon-cue', 'rest')
+
+    view.rerender(bar({ defaultValue: 'home' }))
+    await new Promise((resolve) => setTimeout(resolve, 100))
+
+    expect(mark?.style.left).toBe('30px')
+    fireEvent.pointerCancel(list, { pointerId: 1 })
+    expect(search).not.toHaveAttribute('data-icon-cue')
   })
 })

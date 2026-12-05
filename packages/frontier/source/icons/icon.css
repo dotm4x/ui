@@ -447,7 +447,8 @@
   }
 
   /* An icon with its own animation plays it from code. The control that holds it only cues it,
-     with an animation that does nothing but report that it started. */
+     with an animation that does nothing but report that it started. `data-icon-cue` cues it from
+     code (`play`), or holds back a press (`rest`) so that a later `play` starts over. */
   @media (prefers-reduced-motion: no-preference) {
     :is(
         button,
@@ -461,11 +462,11 @@
         [role='menuitemradio'],
         [role='option'],
         [data-icon-trigger]
-      ):is(:active, :is(:hover, :focus-visible, [data-highlighted]):not([data-icon-press])):not(
-        :disabled,
-        [aria-disabled='true'],
-        [data-disabled]
-      )
+      ):is(
+        :active,
+        [data-icon-cue='play'],
+        :is(:hover, :focus-visible, [data-highlighted]):not([data-icon-press])
+      ):not([data-icon-cue='rest'], :disabled, [aria-disabled='true'], [data-disabled])
       .frontier-icon[data-own] {
       animation: frontier-icon-cue 1ms;
     }
