@@ -125,7 +125,13 @@ export const columns: readonly (() => ReactElement)[] = [
         <Button>Sign in</Button>
       </Block>
       <Block title="Activity" description="How the team is doing.">
-        <SegmentedControl label="Period" options={periods} defaultValue="week" />
+        <SegmentedControl label="Period" defaultValue="week">
+          {periods.map(({ label, ...option }) => (
+            <SegmentedControl.Item key={option.value} {...option}>
+              {label}
+            </SegmentedControl.Item>
+          ))}
+        </SegmentedControl>
         <AvatarGroup>
           {['AM', 'JL', 'KR'].map((initials) => (
             <Avatar key={initials}>

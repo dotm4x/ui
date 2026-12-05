@@ -16,7 +16,15 @@ const sampleOptions = [
 describe('SegmentedControl', () => {
   describe('Rendering', () => {
     it('renders every option and exposes accessible radiogroup and radio roles', () => {
-      render(<SegmentedControl aria-label="Timeframe" options={sampleOptions} defaultValue="day" />)
+      render(
+        <SegmentedControl aria-label="Timeframe" defaultValue="day">
+          {sampleOptions.map(({ label, ...option }) => (
+            <SegmentedControl.Item key={option.value} {...option}>
+              {label}
+            </SegmentedControl.Item>
+          ))}
+        </SegmentedControl>,
+      )
 
       const group = screen.getByRole('radiogroup', { name: 'Timeframe' })
       expect(group).toBeInTheDocument()
@@ -30,7 +38,13 @@ describe('SegmentedControl', () => {
 
     it('applies the selected state correctly to the initial option', () => {
       render(
-        <SegmentedControl aria-label="Timeframe" options={sampleOptions} defaultValue="month" />,
+        <SegmentedControl aria-label="Timeframe" defaultValue="month">
+          {sampleOptions.map(({ label, ...option }) => (
+            <SegmentedControl.Item key={option.value} {...option}>
+              {label}
+            </SegmentedControl.Item>
+          ))}
+        </SegmentedControl>,
       )
 
       expect(screen.getByRole('radio', { name: 'Month' })).toBeChecked()
@@ -39,12 +53,13 @@ describe('SegmentedControl', () => {
 
     it.each(['small', 'medium', 'large'] as const)('supports the %s size', (size) => {
       render(
-        <SegmentedControl
-          size={size}
-          aria-label={`Timeframe ${size}`}
-          options={sampleOptions}
-          defaultValue="day"
-        />,
+        <SegmentedControl size={size} aria-label={`Timeframe ${size}`} defaultValue="day">
+          {sampleOptions.map(({ label, ...option }) => (
+            <SegmentedControl.Item key={option.value} {...option}>
+              {label}
+            </SegmentedControl.Item>
+          ))}
+        </SegmentedControl>,
       )
 
       const group = screen.getByRole('radiogroup', {
@@ -55,18 +70,20 @@ describe('SegmentedControl', () => {
 
     it('renders optional icons with aria-hidden', () => {
       render(
-        <SegmentedControl
-          aria-label="View format"
-          options={[
+        <SegmentedControl aria-label="View format" defaultValue="list">
+          {[
             {
               label: 'List',
               value: 'list',
               icon: <span data-testid="list-icon">Icon</span>,
             },
             { label: 'Grid', value: 'grid' },
-          ]}
-          defaultValue="list"
-        />,
+          ].map(({ label, ...option }) => (
+            <SegmentedControl.Item key={option.value} {...option}>
+              {label}
+            </SegmentedControl.Item>
+          ))}
+        </SegmentedControl>,
       )
 
       const icon = screen.getByTestId('list-icon').parentElement
@@ -75,7 +92,7 @@ describe('SegmentedControl', () => {
     })
 
     it('handles empty options list gracefully without crashing', () => {
-      render(<SegmentedControl aria-label="Empty control" options={[]} />)
+      render(<SegmentedControl aria-label="Empty control" />)
 
       const group = screen.getByRole('radiogroup', { name: 'Empty control' })
       expect(group).toBeInTheDocument()
@@ -84,11 +101,13 @@ describe('SegmentedControl', () => {
 
     it('handles a single option correctly', () => {
       render(
-        <SegmentedControl
-          aria-label="Single option control"
-          options={[{ label: 'Only', value: 'only' }]}
-          defaultValue="only"
-        />,
+        <SegmentedControl aria-label="Single option control" defaultValue="only">
+          {[{ label: 'Only', value: 'only' }].map(({ label, ...option }) => (
+            <SegmentedControl.Item key={option.value} {...option}>
+              {label}
+            </SegmentedControl.Item>
+          ))}
+        </SegmentedControl>,
       )
 
       const radio = screen.getByRole('radio', { name: 'Only' })
@@ -102,12 +121,13 @@ describe('SegmentedControl', () => {
       const onValueChange = vi.fn()
 
       render(
-        <SegmentedControl
-          aria-label="Timeframe"
-          options={sampleOptions}
-          defaultValue="day"
-          onValueChange={onValueChange}
-        />,
+        <SegmentedControl aria-label="Timeframe" defaultValue="day" onValueChange={onValueChange}>
+          {sampleOptions.map(({ label, ...option }) => (
+            <SegmentedControl.Item key={option.value} {...option}>
+              {label}
+            </SegmentedControl.Item>
+          ))}
+        </SegmentedControl>,
       )
 
       const weekRadio = screen.getByRole('radio', { name: 'Week' })
@@ -128,13 +148,18 @@ describe('SegmentedControl', () => {
         return (
           <SegmentedControl
             aria-label="Controlled timeframe"
-            options={sampleOptions}
             value={value}
             onValueChange={(val) => {
               setValue(val)
               onValueChange(val)
             }}
-          />
+          >
+            {sampleOptions.map(({ label, ...option }) => (
+              <SegmentedControl.Item key={option.value} {...option}>
+                {label}
+              </SegmentedControl.Item>
+            ))}
+          </SegmentedControl>
         )
       }
 
@@ -152,12 +177,13 @@ describe('SegmentedControl', () => {
       const onValueChange = vi.fn()
 
       render(
-        <SegmentedControl
-          aria-label="Timeframe"
-          options={sampleOptions}
-          defaultValue="day"
-          onValueChange={onValueChange}
-        />,
+        <SegmentedControl aria-label="Timeframe" defaultValue="day" onValueChange={onValueChange}>
+          {sampleOptions.map(({ label, ...option }) => (
+            <SegmentedControl.Item key={option.value} {...option}>
+              {label}
+            </SegmentedControl.Item>
+          ))}
+        </SegmentedControl>,
       )
 
       const dayRadio = screen.getByRole('radio', { name: 'Day' })
@@ -168,12 +194,26 @@ describe('SegmentedControl', () => {
 
     it('updates correctly when parent changes the controlled value', () => {
       const { rerender } = render(
-        <SegmentedControl aria-label="Timeframe" options={sampleOptions} value="day" />,
+        <SegmentedControl aria-label="Timeframe" value="day">
+          {sampleOptions.map(({ label, ...option }) => (
+            <SegmentedControl.Item key={option.value} {...option}>
+              {label}
+            </SegmentedControl.Item>
+          ))}
+        </SegmentedControl>,
       )
 
       expect(screen.getByRole('radio', { name: 'Day' })).toBeChecked()
 
-      rerender(<SegmentedControl aria-label="Timeframe" options={sampleOptions} value="month" />)
+      rerender(
+        <SegmentedControl aria-label="Timeframe" value="month">
+          {sampleOptions.map(({ label, ...option }) => (
+            <SegmentedControl.Item key={option.value} {...option}>
+              {label}
+            </SegmentedControl.Item>
+          ))}
+        </SegmentedControl>,
+      )
 
       expect(screen.getByRole('radio', { name: 'Month' })).toBeChecked()
       expect(screen.getByRole('radio', { name: 'Day' })).not.toBeChecked()
@@ -184,12 +224,13 @@ describe('SegmentedControl', () => {
 
       render(
         <form aria-label="Preferences form">
-          <SegmentedControl
-            name="period"
-            aria-label="Period"
-            options={sampleOptions}
-            defaultValue="day"
-          />
+          <SegmentedControl name="period" aria-label="Period" defaultValue="day">
+            {sampleOptions.map(({ label, ...option }) => (
+              <SegmentedControl.Item key={option.value} {...option}>
+                {label}
+              </SegmentedControl.Item>
+            ))}
+          </SegmentedControl>
         </form>,
       )
 
@@ -213,14 +254,19 @@ describe('SegmentedControl', () => {
       render(
         <SegmentedControl
           aria-label="Delivery tier"
-          options={[
+          defaultValue="standard"
+          onValueChange={onValueChange}
+        >
+          {[
             { label: 'Standard', value: 'standard' },
             { label: 'Express', value: 'express', disabled: true },
             { label: 'Overnight', value: 'overnight' },
-          ]}
-          defaultValue="standard"
-          onValueChange={onValueChange}
-        />,
+          ].map(({ label, ...option }) => (
+            <SegmentedControl.Item key={option.value} {...option}>
+              {label}
+            </SegmentedControl.Item>
+          ))}
+        </SegmentedControl>,
       )
 
       const expressRadio = screen.getByRole('radio', { name: 'Express' })
@@ -241,10 +287,15 @@ describe('SegmentedControl', () => {
         <SegmentedControl
           disabled
           aria-label="Disabled timeframe"
-          options={sampleOptions}
           defaultValue="day"
           onValueChange={onValueChange}
-        />,
+        >
+          {sampleOptions.map(({ label, ...option }) => (
+            <SegmentedControl.Item key={option.value} {...option}>
+              {label}
+            </SegmentedControl.Item>
+          ))}
+        </SegmentedControl>,
       )
 
       const group = screen.getByRole('radiogroup', {
@@ -265,14 +316,16 @@ describe('SegmentedControl', () => {
 
     it('handles all-disabled options correctly', () => {
       render(
-        <SegmentedControl
-          aria-label="All disabled"
-          options={[
+        <SegmentedControl aria-label="All disabled" defaultValue="a">
+          {[
             { label: 'A', value: 'a', disabled: true },
             { label: 'B', value: 'b', disabled: true },
-          ]}
-          defaultValue="a"
-        />,
+          ].map(({ label, ...option }) => (
+            <SegmentedControl.Item key={option.value} {...option}>
+              {label}
+            </SegmentedControl.Item>
+          ))}
+        </SegmentedControl>,
       )
 
       const radios = screen.getAllByRole('radio')
@@ -283,11 +336,13 @@ describe('SegmentedControl', () => {
 
     it('does not move selection to an unrelated option when the current selection is absent', () => {
       render(
-        <SegmentedControl
-          aria-label="Missing selection"
-          options={sampleOptions}
-          value={'nonexistent'}
-        />,
+        <SegmentedControl aria-label="Missing selection" value={'nonexistent'}>
+          {sampleOptions.map(({ label, ...option }) => (
+            <SegmentedControl.Item key={option.value} {...option}>
+              {label}
+            </SegmentedControl.Item>
+          ))}
+        </SegmentedControl>,
       )
 
       const radios = screen.getAllByRole('radio')
@@ -300,7 +355,13 @@ describe('SegmentedControl', () => {
   describe('Keyboard and accessibility', () => {
     it('supports visible group label via label prop and links via aria-labelledby', () => {
       render(
-        <SegmentedControl label="Reporting Interval" options={sampleOptions} defaultValue="day" />,
+        <SegmentedControl label="Reporting Interval" defaultValue="day">
+          {sampleOptions.map(({ label, ...option }) => (
+            <SegmentedControl.Item key={option.value} {...option}>
+              {label}
+            </SegmentedControl.Item>
+          ))}
+        </SegmentedControl>,
       )
 
       const group = screen.getByRole('radiogroup', {
@@ -314,11 +375,13 @@ describe('SegmentedControl', () => {
       render(
         <>
           <h2 id="external-heading">External Filter</h2>
-          <SegmentedControl
-            aria-labelledby="external-heading"
-            options={sampleOptions}
-            defaultValue="day"
-          />
+          <SegmentedControl aria-labelledby="external-heading" defaultValue="day">
+            {sampleOptions.map(({ label, ...option }) => (
+              <SegmentedControl.Item key={option.value} {...option}>
+                {label}
+              </SegmentedControl.Item>
+            ))}
+          </SegmentedControl>
         </>,
       )
 
@@ -331,12 +394,13 @@ describe('SegmentedControl', () => {
       const onValueChange = vi.fn()
 
       render(
-        <SegmentedControl
-          aria-label="Timeframe"
-          options={sampleOptions}
-          defaultValue="day"
-          onValueChange={onValueChange}
-        />,
+        <SegmentedControl aria-label="Timeframe" defaultValue="day" onValueChange={onValueChange}>
+          {sampleOptions.map(({ label, ...option }) => (
+            <SegmentedControl.Item key={option.value} {...option}>
+              {label}
+            </SegmentedControl.Item>
+          ))}
+        </SegmentedControl>,
       )
 
       const dayRadio = screen.getByRole('radio', { name: 'Day' })
@@ -365,17 +429,18 @@ describe('SegmentedControl', () => {
       const user = userEvent.setup()
       const onValueChange = vi.fn()
       render(
-        <SegmentedControl
-          aria-label="Timeframe"
-          defaultValue="week"
-          onValueChange={onValueChange}
-          options={[
+        <SegmentedControl aria-label="Timeframe" defaultValue="week" onValueChange={onValueChange}>
+          {[
             { label: 'Day', value: 'day', disabled: true },
             { label: 'Week', value: 'week' },
             { label: 'Month', value: 'month' },
             { label: 'Year', value: 'year', disabled: true },
-          ]}
-        />,
+          ].map(({ label, ...option }) => (
+            <SegmentedControl.Item key={option.value} {...option}>
+              {label}
+            </SegmentedControl.Item>
+          ))}
+        </SegmentedControl>,
       )
       screen.getByRole('radio', { name: 'Week' }).focus()
       await user.keyboard('{End}')
@@ -395,14 +460,19 @@ describe('SegmentedControl', () => {
       render(
         <SegmentedControl
           aria-label="Delivery tiers"
-          options={[
+          defaultValue="standard"
+          onValueChange={onValueChange}
+        >
+          {[
             { label: 'Standard', value: 'standard' },
             { label: 'Express', value: 'express', disabled: true },
             { label: 'Overnight', value: 'overnight' },
-          ]}
-          defaultValue="standard"
-          onValueChange={onValueChange}
-        />,
+          ].map(({ label, ...option }) => (
+            <SegmentedControl.Item key={option.value} {...option}>
+              {label}
+            </SegmentedControl.Item>
+          ))}
+        </SegmentedControl>,
       )
 
       const standardRadio = screen.getByRole('radio', { name: 'Standard' })
@@ -421,11 +491,13 @@ describe('SegmentedControl', () => {
       const onValueChange = vi.fn()
 
       render(
-        <SegmentedControl
-          aria-label="Unset timeframe"
-          options={sampleOptions}
-          onValueChange={onValueChange}
-        />,
+        <SegmentedControl aria-label="Unset timeframe" onValueChange={onValueChange}>
+          {sampleOptions.map(({ label, ...option }) => (
+            <SegmentedControl.Item key={option.value} {...option}>
+              {label}
+            </SegmentedControl.Item>
+          ))}
+        </SegmentedControl>,
       )
 
       const dayRadio = screen.getByRole('radio', { name: 'Day' })
@@ -444,7 +516,13 @@ describe('SegmentedControl', () => {
       render(
         <div>
           <button type="button">Before</button>
-          <SegmentedControl aria-label="Timeframe" options={sampleOptions} defaultValue="week" />
+          <SegmentedControl aria-label="Timeframe" defaultValue="week">
+            {sampleOptions.map(({ label, ...option }) => (
+              <SegmentedControl.Item key={option.value} {...option}>
+                {label}
+              </SegmentedControl.Item>
+            ))}
+          </SegmentedControl>
           <button type="button">After</button>
         </div>,
       )
@@ -467,7 +545,13 @@ describe('SegmentedControl', () => {
   describe('Motion and edge cases', () => {
     it('renders the animated selection indicator on the selected option', () => {
       const { container } = render(
-        <SegmentedControl aria-label="Timeframe" options={sampleOptions} defaultValue="week" />,
+        <SegmentedControl aria-label="Timeframe" defaultValue="week">
+          {sampleOptions.map(({ label, ...option }) => (
+            <SegmentedControl.Item key={option.value} {...option}>
+              {label}
+            </SegmentedControl.Item>
+          ))}
+        </SegmentedControl>,
       )
 
       const indicators = container.querySelectorAll('.frontier-segmented-control__indicator')
@@ -485,7 +569,13 @@ describe('SegmentedControl', () => {
 
     it('does not render an indicator when no option is selected', () => {
       const { container } = render(
-        <SegmentedControl aria-label="Unselected" options={sampleOptions} />,
+        <SegmentedControl aria-label="Unselected">
+          {sampleOptions.map(({ label, ...option }) => (
+            <SegmentedControl.Item key={option.value} {...option}>
+              {label}
+            </SegmentedControl.Item>
+          ))}
+        </SegmentedControl>,
       )
 
       const indicators = container.querySelectorAll('.frontier-segmented-control__indicator')
@@ -512,10 +602,15 @@ describe('SegmentedControl', () => {
         render(
           <SegmentedControl
             aria-label="Reduced motion timeframe"
-            options={sampleOptions}
             defaultValue="day"
             onValueChange={onValueChange}
-          />,
+          >
+            {sampleOptions.map(({ label, ...option }) => (
+              <SegmentedControl.Item key={option.value} {...option}>
+                {label}
+              </SegmentedControl.Item>
+            ))}
+          </SegmentedControl>,
         )
 
         const monthRadio = screen.getByRole('radio', { name: 'Month' })
@@ -532,12 +627,13 @@ describe('SegmentedControl', () => {
       const ref = createRef<HTMLDivElement>()
 
       render(
-        <SegmentedControl
-          ref={ref}
-          aria-label="Ref timeframe"
-          options={sampleOptions}
-          defaultValue="day"
-        />,
+        <SegmentedControl ref={ref} aria-label="Ref timeframe" defaultValue="day">
+          {sampleOptions.map(({ label, ...option }) => (
+            <SegmentedControl.Item key={option.value} {...option}>
+              {label}
+            </SegmentedControl.Item>
+          ))}
+        </SegmentedControl>,
       )
 
       expect(ref.current).toBeInstanceOf(HTMLDivElement)
@@ -576,11 +672,13 @@ describe('SegmentedControl', () => {
         return index === -1 ? rectAt(0, 0) : rectAt(3 + index * 100, 100)
       })
       const { container } = render(
-        <SegmentedControl
-          aria-label="Padded timeframe"
-          options={sampleOptions}
-          defaultValue="day"
-        />,
+        <SegmentedControl aria-label="Padded timeframe" defaultValue="day">
+          {sampleOptions.map(({ label, ...option }) => (
+            <SegmentedControl.Item key={option.value} {...option}>
+              {label}
+            </SegmentedControl.Item>
+          ))}
+        </SegmentedControl>,
       )
       const indicator = container.querySelector<HTMLElement>(
         '.frontier-segmented-control__indicator',
@@ -597,10 +695,15 @@ describe('SegmentedControl', () => {
       const { container } = render(
         <SegmentedControl
           aria-label="Draggable timeframe"
-          options={sampleOptions}
           defaultValue="day"
           onValueChange={onValueChange}
-        />,
+        >
+          {sampleOptions.map(({ label, ...option }) => (
+            <SegmentedControl.Item key={option.value} {...option}>
+              {label}
+            </SegmentedControl.Item>
+          ))}
+        </SegmentedControl>,
       )
 
       const group = screen.getByRole('radiogroup', {
@@ -692,14 +795,19 @@ describe('SegmentedControl', () => {
       render(
         <SegmentedControl
           aria-label="Draggable timeframe with disabled end"
-          options={[
+          defaultValue="day"
+          onValueChange={onValueChange}
+        >
+          {[
             { label: 'Day', value: 'day' },
             { label: 'Week', value: 'week' },
             { label: 'Month', value: 'month', disabled: true },
-          ]}
-          defaultValue="day"
-          onValueChange={onValueChange}
-        />,
+          ].map(({ label, ...option }) => (
+            <SegmentedControl.Item key={option.value} {...option}>
+              {label}
+            </SegmentedControl.Item>
+          ))}
+        </SegmentedControl>,
       )
 
       const group = screen.getByRole('radiogroup', {
@@ -748,15 +856,16 @@ describe('a hidden SegmentedControl', () => {
   it.each(['day', 'month'])('measures nothing for %s, whatever the padding', (value) => {
     // jsdom lays nothing out, as for a control in a hidden tab panel.
     const { container } = render(
-      <SegmentedControl
-        aria-label="Timeframe"
-        options={[
+      <SegmentedControl aria-label="Timeframe" defaultValue={value} style={{ padding: 3 }}>
+        {[
           { label: 'Day', value: 'day' },
           { label: 'Month', value: 'month' },
-        ]}
-        defaultValue={value}
-        style={{ padding: 3 }}
-      />,
+        ].map(({ label, ...option }) => (
+          <SegmentedControl.Item key={option.value} {...option}>
+            {label}
+          </SegmentedControl.Item>
+        ))}
+      </SegmentedControl>,
     )
 
     expect(
@@ -769,16 +878,17 @@ describe('dragging onto a disabled option', () => {
   it('follows the pointer all the way, and goes back on release', () => {
     const onValueChange = vi.fn()
     render(
-      <SegmentedControl
-        aria-label="Plan"
-        options={[
+      <SegmentedControl aria-label="Plan" defaultValue="pro" onValueChange={onValueChange}>
+        {[
           { label: 'Free', value: 'free' },
           { label: 'Pro', value: 'pro' },
           { label: 'Enterprise', value: 'enterprise', disabled: true },
-        ]}
-        defaultValue="pro"
-        onValueChange={onValueChange}
-      />,
+        ].map(({ label, ...option }) => (
+          <SegmentedControl.Item key={option.value} {...option}>
+            {label}
+          </SegmentedControl.Item>
+        ))}
+      </SegmentedControl>,
     )
     const group = screen.getByRole('radiogroup')
     const rect = (left: number, width: number): DOMRect =>
@@ -809,15 +919,17 @@ describe('dragging onto a disabled option', () => {
 describe('a SegmentedControl inside a scaled canvas', () => {
   it('places the indicator in its own pixels, not in those of the screen', () => {
     render(
-      <SegmentedControl
-        aria-label="Department"
-        options={[
+      <SegmentedControl aria-label="Department" defaultValue="men">
+        {[
           { label: 'All', value: 'all' },
           { label: 'Men', value: 'men' },
           { label: 'Women', value: 'women' },
-        ]}
-        defaultValue="men"
-      />,
+        ].map(({ label, ...option }) => (
+          <SegmentedControl.Item key={option.value} {...option}>
+            {label}
+          </SegmentedControl.Item>
+        ))}
+      </SegmentedControl>,
     )
     const group = screen.getByRole('radiogroup')
     const rect = (left: number, width: number): DOMRect => ({ left, width }) as DOMRect
@@ -845,14 +957,16 @@ describe('a SegmentedControl springing to a narrower option', () => {
     const user = userEvent.setup()
     const hold = vi.spyOn(holdInside, 'holdInside')
     render(
-      <SegmentedControl
-        aria-label="View"
-        options={[
+      <SegmentedControl aria-label="View" defaultValue="preview">
+        {[
           { label: 'Preview', value: 'preview' },
           { label: 'Code', value: 'code' },
-        ]}
-        defaultValue="preview"
-      />,
+        ].map(({ label, ...option }) => (
+          <SegmentedControl.Item key={option.value} {...option}>
+            {label}
+          </SegmentedControl.Item>
+        ))}
+      </SegmentedControl>,
     )
     const group = screen.getByRole('radiogroup')
     Object.defineProperty(group, 'clientWidth', { value: 150 })

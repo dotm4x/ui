@@ -23,7 +23,6 @@ export type {
   LightboxContentProps,
   LightboxCounterProps,
   LightboxFooterProps,
-  LightboxItem,
   LightboxProps,
   LightboxThumbnailsProps,
   LightboxToolbarProps,
@@ -31,7 +30,7 @@ export type {
 } from './types.js'
 
 export interface LightboxComponent extends FC<LightboxProps> {
-  /** The small image that opens a picture. It takes an `img` and the `id` of the picture. */
+  /** The small image that opens a picture. It declares the picture of the gallery. */
   Trigger: typeof LightboxTrigger
   /** The enlarged picture over a blurred background, and what goes over it. */
   Content: typeof LightboxContent

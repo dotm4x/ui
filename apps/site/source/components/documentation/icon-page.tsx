@@ -8,7 +8,6 @@ import {
   Disclosure,
   Play,
   SegmentedControl,
-  type SegmentedControlOption,
   useIconAnimation,
 } from '@rayscale/frontier'
 import Link from 'next/link'
@@ -43,11 +42,11 @@ const colorLabels: { [color in Color]: string } = {
 
 const sizeOptions = sizes.map(
   (size) => ({ label: size, value: size }) as const,
-) satisfies readonly SegmentedControlOption<Size>[]
+) satisfies readonly { value: Size; label: string }[]
 
 const colorOptions = colors.map(
   (color) => ({ label: colorLabels[color], value: color }) as const,
-) satisfies readonly SegmentedControlOption<Color>[]
+) satisfies readonly { value: Color; label: string }[]
 
 export interface IconPageProps {
   /** Kebab-case icon name from the route. */
@@ -98,20 +97,20 @@ export function IconPage({ name }: IconPageProps): ReactElement | null {
       </div>
 
       <div className="icon-page__controls">
-        <SegmentedControl
-          label="Size"
-          onValueChange={setSize}
-          options={sizeOptions}
-          size="small"
-          value={size}
-        />
-        <SegmentedControl
-          label="Color"
-          onValueChange={setColor}
-          options={colorOptions}
-          size="small"
-          value={color}
-        />
+        <SegmentedControl label="Size" onValueChange={setSize} size="small" value={size}>
+          {sizeOptions.map(({ label, ...option }) => (
+            <SegmentedControl.Item key={option.value} {...option}>
+              {label}
+            </SegmentedControl.Item>
+          ))}
+        </SegmentedControl>
+        <SegmentedControl label="Color" onValueChange={setColor} size="small" value={color}>
+          {colorOptions.map(({ label, ...option }) => (
+            <SegmentedControl.Item key={option.value} {...option}>
+              {label}
+            </SegmentedControl.Item>
+          ))}
+        </SegmentedControl>
       </div>
 
       <div className="icon-page__actions">

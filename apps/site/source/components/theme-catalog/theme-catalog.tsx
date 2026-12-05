@@ -131,16 +131,21 @@ export function ThemeCatalog(): ReactElement {
         <SegmentedControl
           aria-label="Preview mode"
           className="theme-catalog__mode"
-          options={[
-            { label: 'Light', value: 'light' },
-            { label: 'Dark', value: 'dark' },
-          ]}
           size="small"
           value={mode}
           onValueChange={(next) => {
             setMode(next)
           }}
-        />
+        >
+          {[
+            { label: 'Light', value: 'light' },
+            { label: 'Dark', value: 'dark' },
+          ].map(({ label, ...option }) => (
+            <SegmentedControl.Item key={option.value} {...option}>
+              {label}
+            </SegmentedControl.Item>
+          ))}
+        </SegmentedControl>
       </div>
 
       <Tabs

@@ -431,13 +431,20 @@ const Viewer = forwardRef<HTMLDivElement, ModelViewerProps>(function ModelViewer
               className="frontier-model-viewer__variants"
               aria-label={text.variants}
               size="small"
-              options={variants.map((name) => ({ value: name, label: name }))}
               value={selected ?? ''}
               onValueChange={(next) => {
                 setUncontrolledVariant(next)
                 onMaterialVariantChange?.(next)
               }}
-            />
+            >
+              {variants
+                .map((name) => ({ value: name, label: name }))
+                .map(({ label, ...option }) => (
+                  <SegmentedControl.Item key={option.value} {...option}>
+                    {label}
+                  </SegmentedControl.Item>
+                ))}
+            </SegmentedControl>
           )}
           {expandOnClick && !controls && !expanded && model.status === 'ready' && (
             // The way to the full view for the keyboard, shown while it has focus.

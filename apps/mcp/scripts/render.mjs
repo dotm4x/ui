@@ -55,7 +55,7 @@ export function propsTable(components, of) {
   ].join('\n')
 }
 
-/** The fields of `<ApiType name="TourStep" />` as a Markdown table. */
+/** The fields of `<ApiType name="CharacterCast" />` as a Markdown table. */
 export function typeTable(types, name) {
   const cell = (text) =>
     String(text || '—')

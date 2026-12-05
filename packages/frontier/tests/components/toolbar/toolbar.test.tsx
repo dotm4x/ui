@@ -115,15 +115,16 @@ describe('Toolbar', () => {
       <Toolbar aria-label="View">
         <Toolbar.Button>Undo</Toolbar.Button>
         <Toolbar.Widget>
-          <SegmentedControl
-            aria-label="Zoom"
-            options={[
+          <SegmentedControl aria-label="Zoom" defaultValue="fit" onValueChange={onChange}>
+            {[
               { label: 'Fit', value: 'fit' },
               { label: 'Full', value: 'full' },
-            ]}
-            defaultValue="fit"
-            onValueChange={onChange}
-          />
+            ].map(({ label, ...option }) => (
+              <SegmentedControl.Item key={option.value} {...option}>
+                {label}
+              </SegmentedControl.Item>
+            ))}
+          </SegmentedControl>
         </Toolbar.Widget>
       </Toolbar>,
     )

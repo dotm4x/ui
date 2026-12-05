@@ -1,10 +1,16 @@
-import { Button, Tour, type TourStep } from '@rayscale/frontier'
+import { Button, Tour } from '@rayscale/frontier'
 import { useState } from 'react'
 
-const steps: readonly TourStep[] = [
-  { target: '#demo-tour-save', title: 'Guardar', description: 'Guarda tu trabajo aquí.' },
-  { target: '#demo-tour-send', title: 'Enviar', description: 'Compártelo cuando esté listo.' },
-]
+const steps = (
+  <>
+    <Tour.Step target="#demo-tour-save" title="Guardar">
+      Guarda tu trabajo aquí.
+    </Tour.Step>
+    <Tour.Step target="#demo-tour-send" title="Enviar">
+      Compártelo cuando esté listo.
+    </Tour.Step>
+  </>
+)
 
 export default function Demo() {
   const [open, setOpen] = useState(false)
@@ -32,13 +38,14 @@ export default function Demo() {
         open={open}
         spotlightPadding={12}
         step={step}
-        steps={steps}
         onFinish={() => {
           setFinished(true)
         }}
         onOpenChange={setOpen}
         onStepChange={setStep}
-      />
+      >
+        {steps}
+      </Tour>
     </div>
   )
 }

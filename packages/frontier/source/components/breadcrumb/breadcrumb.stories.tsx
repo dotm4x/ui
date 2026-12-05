@@ -102,14 +102,11 @@ export const Dropdown: StoryCase = {
   render: () => (
     <Breadcrumb>
       <Breadcrumb.Item href="#">Home</Breadcrumb.Item>
-      <Breadcrumb.Dropdown
-        label="Projects"
-        items={[
-          { label: 'One', href: '#one' },
-          { label: 'Website', href: '#website' },
-          { label: 'Tooling', href: '#tooling' },
-        ]}
-      />
+      <Breadcrumb.Dropdown label="Projects">
+        <Breadcrumb.DropdownItem href="#one">One</Breadcrumb.DropdownItem>
+        <Breadcrumb.DropdownItem href="#website">Website</Breadcrumb.DropdownItem>
+        <Breadcrumb.DropdownItem href="#tooling">Tooling</Breadcrumb.DropdownItem>
+      </Breadcrumb.Dropdown>
       <Breadcrumb.Item current>One</Breadcrumb.Item>
     </Breadcrumb>
   ),
@@ -126,13 +123,10 @@ export const Combined: StoryCase = {
   render: () => (
     <Breadcrumb maxVisibleItems={4}>
       <Breadcrumb.Item href="#">Workspace</Breadcrumb.Item>
-      <Breadcrumb.Dropdown
-        label="Projects"
-        items={[
-          { label: 'One', href: '#one' },
-          { label: 'Website', href: '#website' },
-        ]}
-      />
+      <Breadcrumb.Dropdown label="Projects">
+        <Breadcrumb.DropdownItem href="#one">One</Breadcrumb.DropdownItem>
+        <Breadcrumb.DropdownItem href="#website">Website</Breadcrumb.DropdownItem>
+      </Breadcrumb.Dropdown>
       <Breadcrumb.Item href="#">Packages</Breadcrumb.Item>
       <Breadcrumb.Item href="#">Components</Breadcrumb.Item>
       <Breadcrumb.Item href="#">Button</Breadcrumb.Item>

@@ -2,14 +2,14 @@ import { Children, forwardRef, isValidElement } from 'react'
 
 import { defaultSeparator, getSlots } from './helpers/slots.js'
 import { BreadcrumbCollapsed } from './parts/collapsed.js'
-import { BreadcrumbDropdown } from './parts/dropdown.js'
+import { BreadcrumbDropdown, BreadcrumbDropdownItem } from './parts/dropdown.js'
 import { BreadcrumbItem } from './parts/item.js'
 import type { BreadcrumbProps } from './types.js'
 
 import './breadcrumb.css'
 
 export type {
-  BreadcrumbDropdownItem,
+  BreadcrumbDropdownItemProps,
   BreadcrumbDropdownProps,
   BreadcrumbItemProps,
   BreadcrumbProps,
@@ -51,6 +51,8 @@ export interface BreadcrumbComponent extends React.ForwardRefExoticComponent<
   Item: typeof BreadcrumbItem
   /** A dropdown menu entry that expands to list hidden or nested items. */
   Dropdown: typeof BreadcrumbDropdown
+  /** A destination of a `Dropdown`. */
+  DropdownItem: typeof BreadcrumbDropdownItem
 }
 
 /**
@@ -63,4 +65,5 @@ export interface BreadcrumbComponent extends React.ForwardRefExoticComponent<
 export const Breadcrumb: BreadcrumbComponent = Object.assign(BreadcrumbRoot, {
   Item: BreadcrumbItem,
   Dropdown: BreadcrumbDropdown,
+  DropdownItem: BreadcrumbDropdownItem,
 })

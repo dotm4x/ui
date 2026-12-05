@@ -296,7 +296,13 @@ export function ThemeEditor({ tokens }: { tokens: readonly Token[] }): ReactElem
         <div className="theme-editor__actions">
           <SegmentedControl
             aria-label="Mode"
-            options={[
+            size="small"
+            value={mode}
+            onValueChange={(next) => {
+              setMode(next)
+            }}
+          >
+            {[
               {
                 label: (
                   <>
@@ -315,13 +321,12 @@ export function ThemeEditor({ tokens }: { tokens: readonly Token[] }): ReactElem
                 ),
                 value: 'dark',
               },
-            ]}
-            size="small"
-            value={mode}
-            onValueChange={(next) => {
-              setMode(next)
-            }}
-          />
+            ].map(({ label, ...option }) => (
+              <SegmentedControl.Item key={option.value} {...option}>
+                {label}
+              </SegmentedControl.Item>
+            ))}
+          </SegmentedControl>
           <ContrastBadge computed={computed} />
           <ImportDialog onChange={change} />
           <ExportSheet theme={theme} onChange={change} />

@@ -27,7 +27,9 @@ Use a breadcrumb on pages that sit several levels deep, so people can see where 
 ```tsx
 <Breadcrumb>
   <Breadcrumb.Item />
-  <Breadcrumb.Dropdown />
+  <Breadcrumb.Dropdown>
+    <Breadcrumb.DropdownItem />
+  </Breadcrumb.Dropdown>
 </Breadcrumb>
 ```
 
@@ -77,9 +79,11 @@ Renders an item that opens a menu of destinations.
 
 <ApiProps of="Breadcrumb.Dropdown" />
 
-## Types
+### Breadcrumb.DropdownItem
 
-<ApiTypes />
+One destination of the menu.
+
+<ApiProps of="Breadcrumb.DropdownItem" />
 
 ## Accessibility
 

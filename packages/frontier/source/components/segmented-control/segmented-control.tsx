@@ -5,6 +5,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
   type Ref,
+  useMemo,
   useState,
 } from 'react'
 
@@ -25,33 +26,35 @@ function resolveIndicatorTransition(still: boolean, dragging: boolean) {
 }
 
 import { useSegmentedControl } from './hooks/use-segmented-control.js'
+import { readOptions, SegmentedControlItem } from './parts/item.js'
 import { SegmentedControlOptionItem } from './parts/option.js'
 import type { SegmentedControlProps } from './types.js'
 
 import './segmented-control.css'
 
 export type {
-  SegmentedControlOption,
+  SegmentedControlItemProps,
   SegmentedControlProps,
   SegmentedControlSize,
 } from './types.js'
 
-type SegmentedControlComponent = <TValue extends string = string>(
+type SegmentedControlComponent = (<TValue extends string = string>(
   props: SegmentedControlProps<TValue> & {
     /**
      * The element, once it is on the page.
      */
     ref?: Ref<HTMLDivElement>
   },
-) => ReactNode
+) => ReactNode) & {
+  /** One option of the control. */
+  Item: typeof SegmentedControlItem
+}
 
 /**
  * Renders a single-selection radio group with controlled and uncontrolled modes.
  * Supports dragging the selection indicator with a mouse or touch input.
  */
-export const SegmentedControl: SegmentedControlComponent = forwardRef(function SegmentedControl<
-  TValue extends string = string,
->(
+const SegmentedControlRoot = forwardRef(function SegmentedControl<TValue extends string = string>(
   {
     'aria-describedby': ariaDescribedBy,
     'aria-label': ariaLabel,
@@ -64,13 +67,15 @@ export const SegmentedControl: SegmentedControlComponent = forwardRef(function S
     name,
     onValueChange,
     onKeyDown,
-    options,
+    children,
     size = 'medium',
     value,
     ...props
   }: SegmentedControlProps<TValue>,
   ref: ForwardedRef<HTMLDivElement>,
 ) {
+  // Stable while the children are: the indicator measures again whenever the options change.
+  const options = useMemo(() => readOptions<TValue>(children), [children])
   const {
     controlId,
     groupName,
@@ -185,4 +190,9 @@ export const SegmentedControl: SegmentedControlComponent = forwardRef(function S
   }
 
   return controlContent
+})
+
+/** A single choice among a few options, shown side by side. */
+export const SegmentedControl = Object.assign(SegmentedControlRoot, {
+  Item: SegmentedControlItem,
 }) as unknown as SegmentedControlComponent

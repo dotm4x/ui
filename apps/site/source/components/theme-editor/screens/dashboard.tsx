@@ -64,16 +64,17 @@ export function Dashboard(): ReactElement {
         <Panel>
           <div className="screen-bar">
             <strong>Total visitors</strong>
-            <SegmentedControl
-              aria-label="Period"
-              defaultValue="quarter"
-              options={[
+            <SegmentedControl aria-label="Period" defaultValue="quarter" size="small">
+              {[
                 { label: '3 months', value: 'quarter' },
                 { label: '30 days', value: 'month' },
                 { label: '7 days', value: 'week' },
-              ]}
-              size="small"
-            />
+              ].map(({ label, ...option }) => (
+                <SegmentedControl.Item key={option.value} {...option}>
+                  {label}
+                </SegmentedControl.Item>
+              ))}
+            </SegmentedControl>
           </div>
           <Chart
             data={visitors}

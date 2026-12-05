@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { useState } from 'react'
+import { type ReactNode, useState } from 'react'
 
 import {
   CalendarDays,
@@ -11,7 +11,18 @@ import {
   Sun,
 } from '../../icons/index.js'
 
-import { SegmentedControl } from './segmented-control.js'
+import { SegmentedControl, type SegmentedControlItemProps } from './segmented-control.js'
+
+/** The items of a list of options, to write the stories as data. */
+function items(
+  options: readonly (Omit<SegmentedControlItemProps, 'children'> & { label: ReactNode })[],
+) {
+  return options.map(({ label, ...option }) => (
+    <SegmentedControl.Item key={option.value} {...option}>
+      {label}
+    </SegmentedControl.Item>
+  ))
+}
 
 const meta = {
   parameters: {
@@ -21,11 +32,11 @@ const meta = {
   component: SegmentedControl,
   tags: ['autodocs'],
   args: {
-    options: [
+    children: items([
       { label: 'Day', value: 'day' },
       { label: 'Week', value: 'week' },
       { label: 'Month', value: 'month' },
-    ],
+    ]),
     defaultValue: 'day',
     size: 'medium',
     disabled: false,
@@ -66,36 +77,39 @@ export const Sizes: StoryCase = {
   },
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-      <SegmentedControl
-        size="small"
-        defaultValue="day"
-        aria-label="Small period"
-        options={[
+      <SegmentedControl size="small" defaultValue="day" aria-label="Small period">
+        {[
           { label: 'Day', value: 'day' },
           { label: 'Week', value: 'week' },
           { label: 'Month', value: 'month' },
-        ]}
-      />
-      <SegmentedControl
-        size="medium"
-        defaultValue="day"
-        aria-label="Medium period"
-        options={[
+        ].map(({ label, ...option }) => (
+          <SegmentedControl.Item key={option.value} {...option}>
+            {label}
+          </SegmentedControl.Item>
+        ))}
+      </SegmentedControl>
+      <SegmentedControl size="medium" defaultValue="day" aria-label="Medium period">
+        {[
           { label: 'Day', value: 'day' },
           { label: 'Week', value: 'week' },
           { label: 'Month', value: 'month' },
-        ]}
-      />
-      <SegmentedControl
-        size="large"
-        defaultValue="day"
-        aria-label="Large period"
-        options={[
+        ].map(({ label, ...option }) => (
+          <SegmentedControl.Item key={option.value} {...option}>
+            {label}
+          </SegmentedControl.Item>
+        ))}
+      </SegmentedControl>
+      <SegmentedControl size="large" defaultValue="day" aria-label="Large period">
+        {[
           { label: 'Day', value: 'day' },
           { label: 'Week', value: 'week' },
           { label: 'Month', value: 'month' },
-        ]}
-      />
+        ].map(({ label, ...option }) => (
+          <SegmentedControl.Item key={option.value} {...option}>
+            {label}
+          </SegmentedControl.Item>
+        ))}
+      </SegmentedControl>
     </div>
   ),
 }
@@ -108,34 +122,40 @@ export const DifferentOptionCounts: StoryCase = {
   },
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-      <SegmentedControl
-        defaultValue="monthly"
-        aria-label="Billing cycle"
-        options={[
+      <SegmentedControl defaultValue="monthly" aria-label="Billing cycle">
+        {[
           { label: 'Monthly', value: 'monthly' },
           { label: 'Annually', value: 'annually' },
-        ]}
-      />
-      <SegmentedControl
-        defaultValue="overview"
-        aria-label="Page section"
-        options={[
+        ].map(({ label, ...option }) => (
+          <SegmentedControl.Item key={option.value} {...option}>
+            {label}
+          </SegmentedControl.Item>
+        ))}
+      </SegmentedControl>
+      <SegmentedControl defaultValue="overview" aria-label="Page section">
+        {[
           { label: 'Overview', value: 'overview' },
           { label: 'Features', value: 'features' },
           { label: 'Pricing', value: 'pricing' },
-        ]}
-      />
-      <SegmentedControl
-        defaultValue="m"
-        aria-label="Product size"
-        options={[
+        ].map(({ label, ...option }) => (
+          <SegmentedControl.Item key={option.value} {...option}>
+            {label}
+          </SegmentedControl.Item>
+        ))}
+      </SegmentedControl>
+      <SegmentedControl defaultValue="m" aria-label="Product size">
+        {[
           { label: 'XS', value: 'xs' },
           { label: 'S', value: 's' },
           { label: 'M', value: 'm' },
           { label: 'L', value: 'l' },
           { label: 'XL', value: 'xl' },
-        ]}
-      />
+        ].map(({ label, ...option }) => (
+          <SegmentedControl.Item key={option.value} {...option}>
+            {label}
+          </SegmentedControl.Item>
+        ))}
+      </SegmentedControl>
     </div>
   ),
 }
@@ -149,12 +169,17 @@ function ControlledDemo() {
         value={period}
         onValueChange={setPeriod}
         aria-label="Controlled period selector"
-        options={[
+      >
+        {[
           { label: 'Day', value: 'day' },
           { label: 'Week', value: 'week' },
           { label: 'Month', value: 'month' },
-        ]}
-      />
+        ].map(({ label, ...option }) => (
+          <SegmentedControl.Item key={option.value} {...option}>
+            {label}
+          </SegmentedControl.Item>
+        ))}
+      </SegmentedControl>
       <span
         style={{
           fontSize: '14px',
@@ -181,11 +206,11 @@ export const Uncontrolled: StoryCase = {
   args: {
     defaultValue: 'month',
     'aria-label': 'Uncontrolled timeframe',
-    options: [
+    children: items([
       { label: 'Day', value: 'day' },
       { label: 'Week', value: 'week' },
       { label: 'Month', value: 'month' },
-    ],
+    ]),
   },
 }
 
@@ -194,10 +219,8 @@ export const WithIcons: StoryCase = {
     docs: { description: { story: 'Shows the with icons example of the segmented control.' } },
   },
   render: () => (
-    <SegmentedControl
-      defaultValue="system"
-      aria-label="Theme mode"
-      options={[
+    <SegmentedControl defaultValue="system" aria-label="Theme mode">
+      {[
         { label: 'Light', value: 'light', icon: <Sun aria-hidden="true" /> },
         { label: 'Dark', value: 'dark', icon: <Moon aria-hidden="true" /> },
         {
@@ -205,8 +228,12 @@ export const WithIcons: StoryCase = {
           value: 'system',
           icon: <Laptop aria-hidden="true" />,
         },
-      ]}
-    />
+      ].map(({ label, ...option }) => (
+        <SegmentedControl.Item key={option.value} {...option}>
+          {label}
+        </SegmentedControl.Item>
+      ))}
+    </SegmentedControl>
   ),
 }
 
@@ -221,11 +248,11 @@ export const IndividualDisabledOptions: StoryCase = {
   args: {
     defaultValue: 'standard',
     'aria-label': 'Delivery tier',
-    options: [
+    children: items([
       { label: 'Standard', value: 'standard' },
       { label: 'Express', value: 'express', disabled: true },
       { label: 'Overnight', value: 'overnight' },
-    ],
+    ]),
   },
 }
 
@@ -239,11 +266,11 @@ export const EntireControlDisabled: StoryCase = {
     disabled: true,
     defaultValue: 'week',
     'aria-label': 'Disabled period selector',
-    options: [
+    children: items([
       { label: 'Day', value: 'day' },
       { label: 'Week', value: 'week' },
       { label: 'Month', value: 'month' },
-    ],
+    ]),
   },
 }
 
@@ -261,12 +288,17 @@ export const LongLabelsOrWiderLayout: StoryCase = {
         defaultValue="recommended"
         aria-label="Filter products"
         style={{ width: '100%' }}
-        options={[
+      >
+        {[
           { label: 'Recommended for you', value: 'recommended' },
           { label: 'Customer rating: High to low', value: 'rating' },
           { label: 'Brand new arrivals only', value: 'newest' },
-        ]}
-      />
+        ].map(({ label, ...option }) => (
+          <SegmentedControl.Item key={option.value} {...option}>
+            {label}
+          </SegmentedControl.Item>
+        ))}
+      </SegmentedControl>
     </div>
   ),
 }
@@ -276,11 +308,8 @@ function InteractivePeriodDemo() {
 
   return (
     <div style={{ display: 'grid', gap: '16px', maxWidth: '400px' }}>
-      <SegmentedControl
-        label="Analytics Timeframe"
-        value={period}
-        onValueChange={setPeriod}
-        options={[
+      <SegmentedControl label="Analytics Timeframe" value={period} onValueChange={setPeriod}>
+        {[
           {
             label: 'Day',
             value: 'day',
@@ -296,8 +325,12 @@ function InteractivePeriodDemo() {
             value: 'month',
             icon: <CalendarRange aria-hidden="true" />,
           },
-        ]}
-      />
+        ].map(({ label, ...option }) => (
+          <SegmentedControl.Item key={option.value} {...option}>
+            {label}
+          </SegmentedControl.Item>
+        ))}
+      </SegmentedControl>
       <div
         style={{
           padding: '16px',
@@ -329,17 +362,18 @@ function DraggableDemo() {
 
   return (
     <div style={{ display: 'grid', gap: '16px', maxWidth: '520px' }}>
-      <SegmentedControl
-        value={period}
-        onValueChange={setPeriod}
-        aria-label="Draggable timeframe"
-        options={[
+      <SegmentedControl value={period} onValueChange={setPeriod} aria-label="Draggable timeframe">
+        {[
           { label: 'Day', value: 'day' },
           { label: 'Week', value: 'week' },
           { label: 'Month', value: 'month' },
           { label: 'Year', value: 'year', disabled: true },
-        ]}
-      />
+        ].map(({ label, ...option }) => (
+          <SegmentedControl.Item key={option.value} {...option}>
+            {label}
+          </SegmentedControl.Item>
+        ))}
+      </SegmentedControl>
       <span
         style={{
           fontSize: '14px',
@@ -375,7 +409,7 @@ export const DifferentWidths: StoryCase = {
   },
   args: {
     defaultValue: 'week',
-    options: [
+    children: items([
       {
         value: 'day',
         label: 'Day',
@@ -401,6 +435,6 @@ export const DifferentWidths: StoryCase = {
         label: 'Full history',
         icon: <LayoutGrid size={16} />,
       },
-    ],
+    ]),
   },
 }

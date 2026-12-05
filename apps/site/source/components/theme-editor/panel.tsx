@@ -74,13 +74,20 @@ export function Panel({
     <Section title={choice.label}>
       <SegmentedControl
         aria-label={choice.label}
-        options={choice.options.map(({ label, value }) => ({ label, value }))}
         size="small"
         value={answerOf(theme, choice) ?? ''}
         onValueChange={(value) => {
           onChange(withAnswer(theme, choice, value))
         }}
-      />
+      >
+        {choice.options
+          .map(({ label, value }) => ({ label, value }))
+          .map(({ label, ...option }) => (
+            <SegmentedControl.Item key={option.value} {...option}>
+              {label}
+            </SegmentedControl.Item>
+          ))}
+      </SegmentedControl>
     </Section>
   )
 

@@ -80,15 +80,16 @@ export const SelectionControls: StoryCase = {
       <Toolbar.Input render={<Switch label="Preview" />} />
       <Toolbar.Separator />
       <Toolbar.Widget>
-        <SegmentedControl
-          aria-label="Zoom"
-          defaultValue="fit"
-          options={[
+        <SegmentedControl aria-label="Zoom" defaultValue="fit" size="small">
+          {[
             { label: 'Fit', value: 'fit' },
             { label: 'Full', value: 'full' },
-          ]}
-          size="small"
-        />
+          ].map(({ label, ...option }) => (
+            <SegmentedControl.Item key={option.value} {...option}>
+              {label}
+            </SegmentedControl.Item>
+          ))}
+        </SegmentedControl>
       </Toolbar.Widget>
       <Toolbar.Separator />
       <Toolbar.Widget style={{ inlineSize: '8rem' }}>

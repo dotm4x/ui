@@ -74,16 +74,21 @@ export function ThemeDetail({ name }: { name: string }): ReactElement | null {
           </Tabs.List>
           <SegmentedControl
             aria-label="Preview mode"
-            options={[
-              { label: 'Light', value: 'light' },
-              { label: 'Dark', value: 'dark' },
-            ]}
             size="small"
             value={mode}
             onValueChange={(next) => {
               setMode(next)
             }}
-          />
+          >
+            {[
+              { label: 'Light', value: 'light' },
+              { label: 'Dark', value: 'dark' },
+            ].map(({ label, ...option }) => (
+              <SegmentedControl.Item key={option.value} {...option}>
+                {label}
+              </SegmentedControl.Item>
+            ))}
+          </SegmentedControl>
         </div>
         {views.map((view) => (
           <Tabs.Content key={view.value} value={view.value}>

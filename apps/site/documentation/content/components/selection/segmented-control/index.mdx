@@ -9,18 +9,26 @@ tags: [switcher, single choice]
 ```tsx
 import { SegmentedControl } from '@rayscale/frontier'
 
-const options = [
-  { label: 'Day', value: 'day' },
-  { label: 'Week', value: 'week' },
-  { label: 'Month', value: 'month' },
-]
-
 export function Example() {
-  return <SegmentedControl label="Period" options={options} defaultValue="week" />
+  return (
+    <SegmentedControl label="Period" defaultValue="week">
+      <SegmentedControl.Item value="day">Day</SegmentedControl.Item>
+      <SegmentedControl.Item value="week">Week</SegmentedControl.Item>
+      <SegmentedControl.Item value="month">Month</SegmentedControl.Item>
+    </SegmentedControl>
+  )
 }
 ```
 
 Use a segmented control to switch between a few options that change how the same content is shown, such as a period or a view. It holds one value at a time and applies it at once. To move between separate areas of content, use [tabs](/documentation/components/tabs).
+
+## Anatomy
+
+```tsx
+<SegmentedControl>
+  <SegmentedControl.Item />
+</SegmentedControl>
+```
 
 ## Examples
 
@@ -62,9 +70,11 @@ Renders a group of native radio options. It forwards its ref and the attributes 
 
 <ApiProps of="SegmentedControl" />
 
-Each option has these fields.
+### SegmentedControl.Item
 
-<ApiType name="SegmentedControlOption" />
+One option. Place the items directly inside the control, or in a list: the control draws them.
+
+<ApiProps of="SegmentedControl.Item" />
 
 ## Types
 

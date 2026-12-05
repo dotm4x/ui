@@ -13,16 +13,11 @@ export default function Demo() {
         src="https://modelviewer.dev/shared-assets/models/glTF-Sample-Assets/Models/MaterialsVariantsShoe/glTF-Binary/MaterialsVariantsShoe.glb"
         onMaterialVariantChange={setVariant}
       />
-      <SegmentedControl
-        aria-label="Material"
-        options={[
-          { value: 'midnight', label: 'Midnight' },
-          { value: 'beach', label: 'Beach' },
-          { value: 'street', label: 'Street' },
-        ]}
-        value={variant}
-        onValueChange={setVariant}
-      />
+      <SegmentedControl aria-label="Material" value={variant} onValueChange={setVariant}>
+        <SegmentedControl.Item value="midnight">Midnight</SegmentedControl.Item>
+        <SegmentedControl.Item value="beach">Beach</SegmentedControl.Item>
+        <SegmentedControl.Item value="street">Street</SegmentedControl.Item>
+      </SegmentedControl>
     </div>
   )
 }

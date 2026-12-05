@@ -16,7 +16,13 @@ const keyframes = `
 
 export default function MotionPurpose({ side }: ExampleProps): ReactElement {
   return side === 'do' ? (
-    <SegmentedControl label="Period" options={options} defaultValue="week" />
+    <SegmentedControl label="Period" defaultValue="week">
+      {options.map(({ label, ...option }) => (
+        <SegmentedControl.Item key={option.value} {...option}>
+          {label}
+        </SegmentedControl.Item>
+      ))}
+    </SegmentedControl>
   ) : (
     <>
       <style>{keyframes}</style>

@@ -6,7 +6,7 @@ import type {
   ImageZoomToolbarProps,
 } from '../image-zoom/image-zoom.js'
 
-/** One picture of the gallery. */
+/** One picture of the gallery, as its trigger declares it. */
 export interface LightboxItem {
   /** Tells the picture apart from the others. It is the `value` of the trigger that opens it. */
   id: string
@@ -22,8 +22,6 @@ export interface LightboxItem {
 
 /** Props for the {@link Lightbox} root component. */
 export interface LightboxProps {
-  /** The pictures, in the order people go through them. */
-  items: readonly LightboxItem[]
   /** Controlled open state. Omit to let the lightbox manage its own state. */
   open?: boolean | undefined
   /**
@@ -58,10 +56,18 @@ export interface LightboxProps {
 
 /** Props for `Lightbox.Trigger`. */
 export interface LightboxTriggerProps {
-  /** The `id` of the picture that this image opens. */
+  /** Tells the picture apart from the others. */
   value: string
   /** The small image that people press, as one `img` element. */
   children: ReactElement
+  /** Source of the picture when it is enlarged. Defaults to the one of the small image. */
+  src?: string | undefined
+  /** Text that describes the picture. Defaults to the one of the small image. */
+  alt?: string | undefined
+  /** Text shown with the picture when it is enlarged. */
+  caption?: ReactNode | undefined
+  /** Source of the small picture in the strip under the enlarged one. Defaults to `src`. */
+  thumbnail?: string | undefined
   /** Class for the button that wraps the image. */
   className?: string | undefined
 }

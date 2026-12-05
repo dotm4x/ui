@@ -9,19 +9,27 @@ tags: [onboarding, walkthrough, guide]
 ```tsx
 import { Tour } from '@rayscale/frontier'
 
-const steps = [
-  { title: 'Welcome', description: 'A short walk through this page.' },
-  { target: '#search', title: 'Search', description: 'Find anything from here.' },
-]
-
 export function Example() {
-  return <Tour defaultOpen steps={steps} />
+  return (
+    <Tour defaultOpen>
+      <Tour.Step title="Welcome">A short walk through this page.</Tour.Step>
+      <Tour.Step target="#search" title="Search">
+        Find anything from here.
+      </Tour.Step>
+    </Tour>
+  )
 }
 ```
 
 A tour shows new people around: it dims the page except the element of the step, and explains it in a card. Keep it short, let people leave it, and give them a way to see it again.
 
 A step points at an element with a CSS selector or a ref. A step without a target, or whose element is not on the page, shows its card in the middle of the screen. The tour scrolls an element into view when it is out of it.
+
+## Anatomy
+
+```tsx
+<Tour />
+```
 
 ## Examples
 
@@ -43,9 +51,11 @@ Each step points at one element and explains it. People can go forward, go back,
 
 <ApiProps of="Tour" />
 
-### TourStep
+### Tour.Step
 
-<ApiType name="TourStep" />
+One stop. Place the steps directly inside the tour, or in a list.
+
+<ApiProps of="Tour.Step" />
 
 ## Types
 

@@ -2,7 +2,7 @@ import { type ComponentType, isValidElement, type ReactNode } from 'react'
 
 import { ChevronRight } from '../../../icons/index.js'
 import { DropdownMenu } from '../../dropdown-menu/dropdown-menu.js'
-import { BreadcrumbDropdown, BreadcrumbMenuLink } from '../parts/dropdown.js'
+import { BreadcrumbDropdown, BreadcrumbDropdownItem } from '../parts/dropdown.js'
 import { BreadcrumbItem } from '../parts/item.js'
 import type { BreadcrumbDropdownProps, BreadcrumbItemProps } from '../types.js'
 
@@ -24,23 +24,19 @@ export function renderHiddenEntry(entry: ReactNode): ReactNode {
     }
 
     return (
-      <BreadcrumbMenuLink key={entry.key} href={href}>
+      <BreadcrumbDropdownItem key={entry.key} href={href}>
         {children}
-      </BreadcrumbMenuLink>
+      </BreadcrumbDropdownItem>
     )
   }
 
   if (isValidElement<BreadcrumbDropdownProps>(entry) && entry.type === BreadcrumbDropdown) {
-    const { label, items } = entry.props
+    const { label, children } = entry.props
 
     return (
       <DropdownMenu.Group key={entry.key}>
         <DropdownMenu.GroupLabel>{label}</DropdownMenu.GroupLabel>
-        {items.map((item) => (
-          <BreadcrumbMenuLink key={item.href} href={item.href}>
-            {item.label}
-          </BreadcrumbMenuLink>
-        ))}
+        {children}
       </DropdownMenu.Group>
     )
   }

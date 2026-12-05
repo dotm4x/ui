@@ -1,6 +1,16 @@
 import { Popover as BasePopover } from '@base-ui/react/popover'
 import { useReducedMotion } from 'motion/react'
-import { type ReactElement, type ReactNode, useEffect, useRef, useState } from 'react'
+import {
+  Children,
+  Fragment,
+  isValidElement,
+  type ReactElement,
+  type ReactNode,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 
 import { classNames } from '../../internal/helpers/class-names.js'
 import type { CssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
@@ -19,8 +29,8 @@ import './tour.css'
 
 export type { TourTarget } from './hooks/use-step-target.js'
 
-/** One stop of a tour. */
-export interface TourStep {
+/** Props for `Tour.Step`, one stop of a tour. */
+export interface TourStepProps {
   /** Heading of the card. */
   title: ReactNode
   /**
@@ -29,7 +39,7 @@ export interface TourStep {
    */
   align?: FloatingAlign | undefined
   /** What the step explains. */
-  description?: ReactNode | undefined
+  children?: ReactNode | undefined
   /**
    * Side of the element where the card goes. Defaults to `bottom`.
    * @default `'bottom'`
@@ -50,8 +60,8 @@ export interface TourLabels {
 
 /** Props for a guided tour of the page. */
 export interface TourProps {
-  /** The stops, in order. */
-  steps: readonly TourStep[]
+  /** The stops in order, as `Tour.Step` elements, directly or in a list. */
+  children?: ReactNode | undefined
   /** Class of the card. */
   className?: string | undefined
   /**
@@ -86,6 +96,26 @@ export interface TourProps {
   step?: number | undefined
 }
 
+/** One stop of the tour. The tour reads its props and draws it. */
+function TourStep(_props: TourStepProps): null {
+  return null
+}
+
+/** The stops that the `Step` children declare, also inside lists and fragments. */
+function readSteps(children: ReactNode): TourStepProps[] {
+  return Children.toArray(children).flatMap((child) => {
+    if (!isValidElement<TourStepProps>(child)) {
+      return []
+    }
+
+    if (child.type === Fragment) {
+      return readSteps(child.props.children)
+    }
+
+    return child.type === TourStep ? [child.props] : []
+  })
+}
+
 const defaultLabels: TourLabels = {
   back: 'Back',
   finish: 'Done',
@@ -105,7 +135,7 @@ const cardExit = 240
  * step and shows a card beside it. They go on and back with its buttons, and leave with Skip or
  * Escape. While it is open, the rest of the page cannot be used.
  */
-export function Tour({
+function TourRoot({
   className,
   defaultOpen = false,
   defaultStep = 0,
@@ -116,8 +146,9 @@ export function Tour({
   open,
   spotlightPadding = 8,
   step,
-  steps,
+  children,
 }: TourProps): ReactElement | null {
+  const steps = useMemo(() => readSteps(children), [children])
   const [internalOpen, setInternalOpen] = useState(defaultOpen)
   const [internalStep, setInternalStep] = useState(defaultStep)
   const nextRef = useRef<HTMLButtonElement>(null)
@@ -250,9 +281,9 @@ export function Tour({
                   <BasePopover.Title className="frontier-tour__title">
                     {cardStep.title}
                   </BasePopover.Title>
-                  {cardStep.description && (
+                  {cardStep.children && (
                     <BasePopover.Description className="frontier-tour__description">
-                      {cardStep.description}
+                      {cardStep.children}
                     </BasePopover.Description>
                   )}
                 </div>
@@ -315,3 +346,9 @@ export function Tour({
     </BasePopover.Root>
   )
 }
+
+/** A guided walk through the page: it lights up one element at a time and explains it. */
+export const Tour = Object.assign(TourRoot, {
+  /** One stop of the tour. */
+  Step: TourStep,
+})

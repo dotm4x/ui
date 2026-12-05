@@ -33,18 +33,18 @@ export interface BreadcrumbItemProps {
   children?: ReactNode | undefined
 }
 
-/** A destination offered by `Breadcrumb.Dropdown`. */
-export interface BreadcrumbDropdownItem {
-  /** Visible label of the destination. */
-  label: ReactNode
+/** Props for `Breadcrumb.DropdownItem`, a destination inside a `Breadcrumb.Dropdown`. */
+export interface BreadcrumbDropdownItemProps {
   /** Destination the menu item navigates to. */
   href: string
+  /** Visible label of the destination. */
+  children: ReactNode
 }
 
 /** Props for `Breadcrumb.Dropdown`, an entry that opens a menu of destinations. */
 export interface BreadcrumbDropdownProps {
   /** Visible label of the trigger. */
   label: ReactNode
-  /** Destinations listed in the menu. */
-  items: readonly BreadcrumbDropdownItem[]
+  /** The destinations, as `Breadcrumb.DropdownItem` elements. */
+  children: ReactNode
 }
