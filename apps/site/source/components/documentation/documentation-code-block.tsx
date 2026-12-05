@@ -1,6 +1,6 @@
 import { Children, isValidElement, type ReactElement, type ReactNode } from 'react'
 
-import { HighlightedCode } from './highlighted-code.js'
+import { HighlightedCode } from './highlighted-code.tsx'
 
 interface TCodeProps {
   className?: string

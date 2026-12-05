@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
 
-import { appPath } from '#/site-path.js'
+import { appPath } from '#/site-path.ts'
 
 function isPlainLeftClick(event: MouseEvent): boolean {
   return (

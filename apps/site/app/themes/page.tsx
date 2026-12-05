@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import type { ReactElement } from 'react'
 
-import { ThemeCatalog } from '#/components/theme-catalog/index.js'
-import { LandingLayout } from '#/layout/landing-layout.js'
+import { ThemeCatalog } from '#/components/theme-catalog/index.ts'
+import { LandingLayout } from '#/layout/landing-layout.tsx'
 
 export const metadata: Metadata = {
   title: 'Themes',

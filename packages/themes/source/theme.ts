@@ -1,4 +1,4 @@
-import { googleFontUrls } from './google-fonts.js'
+import { googleFontUrls } from './google-fonts.ts'
 
 /**
  * A theme as the editor holds it: only the variables that differ from Frontier. Colors differ in

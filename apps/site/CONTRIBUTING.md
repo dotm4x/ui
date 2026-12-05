@@ -19,7 +19,7 @@ apps/site/
 │   ├── layout/              # layouts shared by routes
 │   └── pages/               # one folder per screen: home, covers, not found
 ├── app/                     # the routes: layouts, pages, and metadata
-└── next.config.ts           # static export and the `.js` extension alias
+└── next.config.ts           # static export
 ```
 
 Import across the source with the `#/` alias, for example `#/documentation/navigation.js`.

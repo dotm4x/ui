@@ -3,7 +3,7 @@
 import { Button, Calendar, Chart, Input, Switch } from '@rayscale/frontier'
 import { type ReactElement, useState } from 'react'
 
-import { money, Panel } from './parts.js'
+import { money, Panel } from './parts.tsx'
 
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug']
 const revenue = [8200, 9100, 8800, 8500, 8300, 8900, 9300, 15231]

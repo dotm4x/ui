@@ -1,8 +1,8 @@
 import { readdir, readFile } from 'node:fs/promises'
 import { join, relative, sep } from 'node:path'
 
-import { guidelineDescription, guidelineRoute, guidelineTitle, indexOrder } from '../guidelines.js'
-import type { TDocumentationFrontmatter, TDocumentationPage } from '../types.js'
+import { guidelineDescription, guidelineRoute, guidelineTitle, indexOrder } from '../guidelines.ts'
+import type { TDocumentationFrontmatter, TDocumentationPage } from '../types.ts'
 
 /** Files of the guidelines folder that are instructions for agents, not guidelines. */
 const ignoredFiles = new Set(['AGENTS.md', 'CLAUDE.md'])

@@ -4,11 +4,11 @@ import { Button, PanelLeft, Sheet, Tree, type TTreeNode } from '@rayscale/fronti
 import { usePathname } from 'next/navigation'
 import { type ReactElement, useMemo, useState } from 'react'
 
-import { renderSidebarIcon } from '#/documentation/icons.js'
-import type { TDocumentationNavigationNode } from '#/documentation/types.js'
-import { sitePath } from '#/site-path.js'
+import { renderSidebarIcon } from '#/documentation/icons.tsx'
+import type { TDocumentationNavigationNode } from '#/documentation/types.ts'
+import { sitePath } from '#/site-path.ts'
 
-import { useDocumentationNavigation } from './documentation-provider.js'
+import { useDocumentationNavigation } from './documentation-provider.tsx'
 
 function toTreeNode(node: TDocumentationNavigationNode): TTreeNode {
   return {

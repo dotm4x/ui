@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
 import type { ReactElement, ReactNode } from 'react'
 
-import { ClientLinks } from '#/components/client-links/index.js'
-import { ModeProvider, modeScript } from '#/components/mode/index.js'
-import { SiteBottomBar } from '#/components/site-header/index.js'
-import { siteUrl } from '#/documentation/site-url.js'
+import { ClientLinks } from '#/components/client-links/index.ts'
+import { ModeProvider, modeScript } from '#/components/mode/index.ts'
+import { SiteBottomBar } from '#/components/site-header/index.ts'
+import { siteUrl } from '#/documentation/site-url.ts'
 
 import '@rayscale/frontier/styles.css'
 import '#/site.css'

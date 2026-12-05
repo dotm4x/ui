@@ -2,7 +2,7 @@ import { ColorPicker } from '@rayscale/frontier'
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 
-import { LiveColorPicker } from '../../../source/components/theme-editor/live-color-picker.js'
+import { LiveColorPicker } from '../../../source/components/theme-editor/live-color-picker.tsx'
 
 afterEach(() => {
   vi.useRealTimers()

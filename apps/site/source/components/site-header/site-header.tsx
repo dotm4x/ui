@@ -4,13 +4,13 @@ import { Button, Github, Header, NavigationMenu } from '@rayscale/frontier'
 import { usePathname } from 'next/navigation'
 import type { ReactElement } from 'react'
 
-import { Logo } from '#/components/logo/index.js'
-import { ModeToggle } from '#/components/mode/index.js'
-import { SiteSearch } from '#/components/site-search/index.js'
-import type { TSearchGroup } from '#/documentation/search-entries.js'
-import { sitePath } from '#/site-path.js'
+import { Logo } from '#/components/logo/index.ts'
+import { ModeToggle } from '#/components/mode/index.ts'
+import { SiteSearch } from '#/components/site-search/index.ts'
+import type { TSearchGroup } from '#/documentation/search-entries.ts'
+import { sitePath } from '#/site-path.ts'
 
-import { useNarrow } from './use-narrow.js'
+import { useNarrow } from './use-narrow.ts'
 
 import './site-header.css'
 

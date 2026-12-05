@@ -4,9 +4,9 @@ import { encodeTheme, toCss, toThemeName, type TTheme } from '@frontier/themes/t
 import { Button, CopyButton, Input, Sheet, Upload } from '@rayscale/frontier'
 import { type ReactElement, useState } from 'react'
 
-import { HighlightedCode } from '#/components/documentation/highlighted-code.js'
+import { HighlightedCode } from '#/components/documentation/highlighted-code.tsx'
 
-import { downloadCss } from './download.js'
+import { downloadCss } from './download.ts'
 
 /** The stylesheet of the theme: copy, download, or share. */
 export function ExportSheet({

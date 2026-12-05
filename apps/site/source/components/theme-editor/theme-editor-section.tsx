@@ -3,9 +3,9 @@ import { join } from 'node:path'
 
 import type { ReactElement } from 'react'
 
-import { readTokens } from '#/components/token-reference/tokens.js'
+import { readTokens } from '#/components/token-reference/tokens.ts'
 
-import { ThemeEditor } from './theme-editor.js'
+import { ThemeEditor } from './theme-editor.tsx'
 
 const files = [
   'colors',

@@ -1,7 +1,7 @@
 import { ChevronDown } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import type { TExampleProps } from '../types.js'
+import type { TExampleProps } from '../types.ts'
 
 const rowStyle = {
   alignItems: 'center',

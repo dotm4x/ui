@@ -1,1 +1,1 @@
-export { ThemeDetail } from './theme-detail.js'
+export { ThemeDetail } from './theme-detail.tsx'

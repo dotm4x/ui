@@ -5,8 +5,8 @@ import { Button, Command, iconMetadata, Search, type TIconComponent } from '@ray
 import { useRouter } from 'next/navigation'
 import { type ReactElement, type ReactNode, useMemo, useState } from 'react'
 
-import { renderSidebarIcon } from '#/documentation/icons.js'
-import type { TSearchGroup } from '#/documentation/search-entries.js'
+import { renderSidebarIcon } from '#/documentation/icons.tsx'
+import type { TSearchGroup } from '#/documentation/search-entries.ts'
 
 import './site-search.css'
 

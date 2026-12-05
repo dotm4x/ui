@@ -2,7 +2,7 @@ import { catalog } from '@frontier/themes/options'
 import { render, screen } from '@testing-library/react'
 import { expect, it } from 'vitest'
 
-import { ThemeCard } from '../../../source/components/theme-catalog/theme-catalog.js'
+import { ThemeCard } from '../../../source/components/theme-catalog/theme-catalog.tsx'
 
 it('links Customize to the editor with the theme', () => {
   const item = catalog.find(({ theme }) => theme.name === 'ocean')

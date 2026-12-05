@@ -3,7 +3,7 @@
 import { Tabs } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import { HighlightedCode } from './highlighted-code.js'
+import { HighlightedCode } from './highlighted-code.tsx'
 
 interface TPackageManagerTabsProps {
   pnpm: string

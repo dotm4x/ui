@@ -3,9 +3,9 @@
 import { ChoiceGrid } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import { sitePath } from '#/site-path.js'
+import { sitePath } from '#/site-path.ts'
 
-import { ComponentPreview } from './component-preview.js'
+import { ComponentPreview } from './component-preview.tsx'
 
 export interface TComponentCard {
   path: string

@@ -4,9 +4,9 @@ import { Book, BottomNavigation, LayoutGrid, Palette, Shapes } from '@rayscale/f
 import { usePathname } from 'next/navigation'
 import type { ReactElement } from 'react'
 
-import { sitePath } from '#/site-path.js'
+import { sitePath } from '#/site-path.ts'
 
-import { useNarrow } from './use-narrow.js'
+import { useNarrow } from './use-narrow.ts'
 
 // Four, so each keeps its label on a phone. Home is the logo, and "Docs" is what fits.
 const destinations = [

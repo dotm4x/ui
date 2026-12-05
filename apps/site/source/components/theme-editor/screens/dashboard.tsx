@@ -3,7 +3,7 @@
 import { Badge, Button, Chart, Plus, SegmentedControl } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import { money, Panel } from './parts.js'
+import { money, Panel } from './parts.tsx'
 
 const figures = [
   ['Revenue', money(48250), '+12.5%', 'Up this month'],

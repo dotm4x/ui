@@ -3,11 +3,11 @@ import { join } from 'node:path'
 
 import type { ReactElement } from 'react'
 
-import { demoLocation } from '#/documentation/demos.js'
-import { contentDirectory } from '#/documentation/pages.js'
-import type { TDocumentationPage } from '#/documentation/types.js'
+import { demoLocation } from '#/documentation/demos.ts'
+import { contentDirectory } from '#/documentation/pages.ts'
+import type { TDocumentationPage } from '#/documentation/types.ts'
 
-import { DemoView } from './demo-view.js'
+import { DemoView } from './demo-view.tsx'
 
 /**
  * A live example with its source. `name` is the camelCase name of a file in the page's `demos`

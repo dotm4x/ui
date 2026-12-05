@@ -11,8 +11,8 @@ import {
   useState,
 } from 'react'
 
-import { modeStorageKey } from './mode-script.js'
-import { useSystemDark } from './system-mode.js'
+import { modeStorageKey } from './mode-script.ts'
+import { useSystemDark } from './system-mode.ts'
 
 /** What the visitor chose. `system` follows the operating system. */
 export type TModePreference = 'light' | 'dark' | 'system'

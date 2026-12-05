@@ -110,8 +110,9 @@ dependencies, or secrets.
 
 Workspace projects follow the same layout: TypeScript sources live under `source/`, tests under
 `tests/` in the same tree as the sources they cover, and each project owns its type-check and build configuration
-next to its `package.json`. Use `.js` extensions in relative imports so the emitted ESM resolves
-at runtime.
+next to its `package.json`. In a package that emits, use `.js` extensions in relative imports so
+the emitted ESM resolves at runtime. In one that runs its sources as they are, such as the site and
+the themes, import the file by its real name, `.ts` or `.tsx`.
 
 ## Commits
 

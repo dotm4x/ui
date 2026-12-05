@@ -1,7 +1,7 @@
 import { emptyTheme } from '@frontier/themes/theme'
 import { expect, it } from 'vitest'
 
-import { historyReducer, startHistory } from '../../../source/components/theme-editor/history.js'
+import { historyReducer, startHistory } from '../../../source/components/theme-editor/history.ts'
 
 it('takes a change back and makes it again, with a drag as one step', () => {
   const named = (name: string) => ({ ...emptyTheme, name })

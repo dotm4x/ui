@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
-import { pagePathFromFile } from '../../source/documentation/build/manifest.js'
-import { llmsIndex } from '../../source/documentation/llms.js'
-import { searchGroups } from '../../source/documentation/search-entries.js'
+import { pagePathFromFile } from '../../source/documentation/build/manifest.ts'
+import { llmsIndex } from '../../source/documentation/llms.ts'
+import { searchGroups } from '../../source/documentation/search-entries.ts'
 
 const pages = [
   {

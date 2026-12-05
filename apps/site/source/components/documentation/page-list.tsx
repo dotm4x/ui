@@ -3,11 +3,11 @@
 import { Card } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import { renderSidebarIcon } from '#/documentation/icons.js'
-import type { TDocumentationPage } from '#/documentation/types.js'
-import { sitePath } from '#/site-path.js'
+import { renderSidebarIcon } from '#/documentation/icons.tsx'
+import type { TDocumentationPage } from '#/documentation/types.ts'
+import { sitePath } from '#/site-path.ts'
 
-import { createHeading } from './documentation-heading.js'
+import { createHeading } from './documentation-heading.tsx'
 
 const GroupHeading = createHeading('h2')
 

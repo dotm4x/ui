@@ -1,7 +1,7 @@
 import { Button } from '@rayscale/frontier'
 import { type ReactElement, useEffect, useState } from 'react'
 
-import type { TExampleProps } from '../types.js'
+import type { TExampleProps } from '../types.ts'
 
 const keyframes = `
 @keyframes guideline-leave { to { opacity: 0; transform: translateY(8px); } }

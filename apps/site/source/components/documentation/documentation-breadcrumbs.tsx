@@ -4,10 +4,10 @@ import { Breadcrumb } from '@rayscale/frontier'
 import { usePathname } from 'next/navigation'
 import type { ReactElement } from 'react'
 
-import { getBreadcrumbs } from '#/documentation/navigation.js'
-import { sitePath } from '#/site-path.js'
+import { getBreadcrumbs } from '#/documentation/navigation.ts'
+import { sitePath } from '#/site-path.ts'
 
-import { useDocumentationPages } from './documentation-provider.js'
+import { useDocumentationPages } from './documentation-provider.tsx'
 
 /** Where the current page sits in the documentation. */
 export function DocumentationBreadcrumbs(): ReactElement {

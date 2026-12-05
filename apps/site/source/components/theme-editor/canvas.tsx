@@ -2,14 +2,14 @@
 
 import { memo, type ReactElement } from 'react'
 
-import { Settings, SignIn } from './screens/account.js'
-import { Cards } from './screens/cards.js'
-import { Dashboard } from './screens/dashboard.js'
-import { Pricing } from './screens/pricing.js'
-import { Projects } from './screens/projects.js'
-import { Colors, Typography } from './screens/reference.js'
-import { Store } from './screens/store.js'
-import type { TView } from './view-list.js'
+import { Settings, SignIn } from './screens/account.tsx'
+import { Cards } from './screens/cards.tsx'
+import { Dashboard } from './screens/dashboard.tsx'
+import { Pricing } from './screens/pricing.tsx'
+import { Projects } from './screens/projects.tsx'
+import { Colors, Typography } from './screens/reference.tsx'
+import { Store } from './screens/store.tsx'
+import type { TView } from './view-list.ts'
 
 import './screens/screens.css'
 

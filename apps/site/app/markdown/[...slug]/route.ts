@@ -1,5 +1,5 @@
-import { markdownPath, pageMarkdown } from '#/documentation/markdown.js'
-import { loadDocumentation } from '#/documentation/pages.js'
+import { markdownPath, pageMarkdown } from '#/documentation/markdown.ts'
+import { loadDocumentation } from '#/documentation/pages.ts'
 
 export const dynamic = 'force-static'
 export const dynamicParams = false

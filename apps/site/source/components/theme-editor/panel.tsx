@@ -26,12 +26,12 @@ import {
 } from '@rayscale/frontier'
 import { type ReactElement, type ReactNode, useState } from 'react'
 
-import type { TToken } from '#/components/token-reference/tokens.js'
+import type { TToken } from '#/components/token-reference/tokens.ts'
 
-import { FontPicker } from './font-picker.js'
-import { LiveColorPicker } from './live-color-picker.js'
-import { groupTokens, searchTokens } from './token-groups.js'
-import { Variables } from './variables.js'
+import { FontPicker } from './font-picker.tsx'
+import { LiveColorPicker } from './live-color-picker.tsx'
+import { groupTokens, searchTokens } from './token-groups.ts'
+import { Variables } from './variables.tsx'
 
 function Section({ title, children }: { title: string; children: ReactNode }): ReactElement {
   return (

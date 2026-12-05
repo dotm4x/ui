@@ -3,7 +3,7 @@ import { join } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
-import { toKebabCase } from '../../source/documentation/demos.js'
+import { toKebabCase } from '../../source/documentation/demos.ts'
 
 const root = join(process.cwd(), '../..')
 const componentsSource = join(root, 'packages/frontier/source/components')

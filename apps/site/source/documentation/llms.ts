@@ -1,4 +1,4 @@
-import type { TDocumentationPage } from './types.js'
+import type { TDocumentationPage } from './types.ts'
 
 /** The index of the documentation as plain text, for coding assistants (llms.txt). */
 export function llmsIndex(pages: readonly TDocumentationPage[], siteUrl: string): string {

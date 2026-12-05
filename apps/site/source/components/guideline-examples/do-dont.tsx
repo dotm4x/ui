@@ -3,8 +3,8 @@
 import { Check, X } from '@rayscale/frontier'
 import { type ReactElement, Suspense } from 'react'
 
-import { examples, interactiveExamples } from './registry.js'
-import type { TExampleSide } from './types.js'
+import { examples, interactiveExamples } from './registry.ts'
+import type { TExampleSide } from './types.ts'
 
 import './do-dont.css'
 

@@ -1,4 +1,4 @@
-import type { TDocumentationPage } from './types.js'
+import type { TDocumentationPage } from './types.ts'
 
 export interface TSearchEntry {
   label: string

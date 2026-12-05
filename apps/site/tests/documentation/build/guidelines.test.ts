@@ -4,7 +4,7 @@ import { join, relative } from 'node:path'
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
-import { scanGuidelines } from '../../../source/documentation/build/guidelines.js'
+import { scanGuidelines } from '../../../source/documentation/build/guidelines.ts'
 
 let directory = ''
 

@@ -1,9 +1,9 @@
 import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
-import type { TDocumentationFrontmatter, TDocumentationPage } from '#/documentation/types.js'
+import type { TDocumentationFrontmatter, TDocumentationPage } from '#/documentation/types.ts'
 
-import { PageList } from '../../../source/components/documentation/page-list.js'
+import { PageList } from '../../../source/components/documentation/page-list.tsx'
 
 function page(path: string, frontmatter: TDocumentationFrontmatter): TDocumentationPage {
   return { path, file: `${path.replace('/documentation/', '')}/index.mdx`, frontmatter }

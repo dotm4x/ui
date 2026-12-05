@@ -3,7 +3,7 @@ import type {
   TDocumentationNavigationNode,
   TDocumentationNeighbour,
   TDocumentationPage,
-} from './types.js'
+} from './types.ts'
 
 const rootPath = '/documentation'
 

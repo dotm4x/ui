@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
-import { markdownPath, pageMarkdown } from '../../source/documentation/markdown.js'
-import { findPage, loadDocumentation } from '../../source/documentation/pages.js'
+import { markdownPath, pageMarkdown } from '../../source/documentation/markdown.ts'
+import { findPage, loadDocumentation } from '../../source/documentation/pages.ts'
 
 describe('page Markdown', () => {
   it('has the title and the source of each demo in place of its tag', async () => {

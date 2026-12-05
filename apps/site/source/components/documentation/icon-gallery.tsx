@@ -8,9 +8,9 @@ import {
   iconCatalog,
   iconCategories,
   type TIconCatalogEntry,
-} from '#/documentation/icon-catalog.js'
+} from '#/documentation/icon-catalog.ts'
 
-import { HighlightedCode } from './highlighted-code.js'
+import { HighlightedCode } from './highlighted-code.tsx'
 
 import './icon-gallery.css'
 

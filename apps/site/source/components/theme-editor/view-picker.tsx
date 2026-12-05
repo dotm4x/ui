@@ -10,7 +10,7 @@ import {
 } from '@rayscale/frontier'
 import { type CSSProperties, type ReactElement, useState } from 'react'
 
-import { type TView, views } from './view-list.js'
+import { type TView, views } from './view-list.ts'
 
 function Thumb({
   view,

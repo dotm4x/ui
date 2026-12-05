@@ -1,7 +1,7 @@
 import { Tree } from '@rayscale/frontier'
 import { type ReactElement, useState } from 'react'
 
-import type { TExampleProps } from '../types.js'
+import type { TExampleProps } from '../types.ts'
 
 const items = [
   { id: 'overview', label: 'Overview', href: '#' },

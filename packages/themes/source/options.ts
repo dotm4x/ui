@@ -1,4 +1,4 @@
-import type { TTheme } from './theme.js'
+import type { TTheme } from './theme.ts'
 
 function accent(light: string, dark: string, onDark: string): Pick<TTheme, 'dark' | 'light'> {
   const set = (color: string, on: string, toward: string) => ({

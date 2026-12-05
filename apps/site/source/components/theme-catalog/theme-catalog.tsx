@@ -15,7 +15,7 @@ import {
 } from '@rayscale/frontier'
 import { type ReactElement, useState } from 'react'
 
-import { sitePath } from '#/site-path.js'
+import { sitePath } from '#/site-path.ts'
 
 import './theme-catalog.css'
 

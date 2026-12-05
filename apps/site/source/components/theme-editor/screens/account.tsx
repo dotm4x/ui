@@ -3,7 +3,7 @@
 import { Avatar, Button, Input, Select, Switch } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import { Panel } from './parts.js'
+import { Panel } from './parts.tsx'
 
 export function SignIn(): ReactElement {
   return (

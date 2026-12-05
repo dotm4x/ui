@@ -1,7 +1,7 @@
 import { SegmentedControl } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import type { TExampleProps } from '../types.js'
+import type { TExampleProps } from '../types.ts'
 
 const options = [
   { label: 'Day', value: 'day' },

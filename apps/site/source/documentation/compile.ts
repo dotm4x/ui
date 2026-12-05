@@ -9,9 +9,9 @@ import rehypeSlug from 'rehype-slug'
 import remarkFrontmatter from 'remark-frontmatter'
 import remarkGfm from 'remark-gfm'
 
-import { remarkGuideline } from './guidelines.js'
-import { contentDirectory, guidelinesDirectory } from './pages.js'
-import type { TDocumentationPage } from './types.js'
+import { remarkGuideline } from './guidelines.ts'
+import { contentDirectory, guidelinesDirectory } from './pages.ts'
+import type { TDocumentationPage } from './types.ts'
 
 type TContent = ComponentType<{ components?: MDXComponents }>
 

@@ -14,10 +14,10 @@ import {
 } from '@rayscale/frontier'
 import { type ReactElement, useState } from 'react'
 
-import { toHex } from './colors.js'
-import { LiveColorPicker } from './live-color-picker.js'
-import type { TTokenGroup } from './token-groups.js'
-import { rangeOf, tokenLabel } from './token-label.js'
+import { toHex } from './colors.ts'
+import { LiveColorPicker } from './live-color-picker.tsx'
+import type { TTokenGroup } from './token-groups.ts'
+import { rangeOf, tokenLabel } from './token-label.ts'
 
 /** A value typed by hand; the theme takes it on Enter or on leaving the field. */
 function TextValue({

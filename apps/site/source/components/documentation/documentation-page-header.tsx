@@ -3,7 +3,7 @@
 import { Badge } from '@rayscale/frontier'
 import type { ReactElement, ReactNode } from 'react'
 
-import type { TDocumentationPage } from '#/documentation/types.js'
+import type { TDocumentationPage } from '#/documentation/types.ts'
 
 const statusVariants = { draft: 'warning', beta: 'info', stable: 'success' } as const
 

@@ -3,7 +3,7 @@
 import { Bell, CopyButton } from '@rayscale/frontier'
 import type { CSSProperties, ReactElement } from 'react'
 
-import type { TToken } from './tokens.js'
+import type { TToken } from './tokens.ts'
 
 export type TTokenKind =
   | 'blur'

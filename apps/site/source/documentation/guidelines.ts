@@ -1,6 +1,6 @@
 import { posix } from 'node:path'
 
-import { guidelineExamples } from './guideline-examples.js'
+import { guidelineExamples } from './guideline-examples.ts'
 
 /** The URL path of the guidelines section of the documentation. */
 export const guidelinesPath = '/documentation/guidelines'

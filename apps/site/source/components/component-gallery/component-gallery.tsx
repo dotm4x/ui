@@ -3,11 +3,11 @@ import { join } from 'node:path'
 
 import type { ReactElement } from 'react'
 
-import { createHeading } from '#/components/documentation/documentation-heading.js'
-import { contentDirectory } from '#/documentation/pages.js'
-import type { TDocumentationPage } from '#/documentation/types.js'
+import { createHeading } from '#/components/documentation/documentation-heading.tsx'
+import { contentDirectory } from '#/documentation/pages.ts'
+import type { TDocumentationPage } from '#/documentation/types.ts'
 
-import { ComponentCards } from './component-cards.js'
+import { ComponentCards } from './component-cards.tsx'
 
 import './component-gallery.css'
 

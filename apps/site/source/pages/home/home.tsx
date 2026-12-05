@@ -1,9 +1,9 @@
 import type { ReactElement } from 'react'
 
-import { sitePath } from '#/site-path.js'
+import { sitePath } from '#/site-path.ts'
 
-import { Hero } from './hero.js'
-import { Wall } from './wall.js'
+import { Hero } from './hero.tsx'
+import { Wall } from './wall.tsx'
 
 import './home.css'
 

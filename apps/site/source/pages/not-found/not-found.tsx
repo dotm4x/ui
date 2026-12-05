@@ -3,7 +3,7 @@
 import { Button } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import { sitePath } from '#/site-path.js'
+import { sitePath } from '#/site-path.ts'
 
 import './not-found.css'
 

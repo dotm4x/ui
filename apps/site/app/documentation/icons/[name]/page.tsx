@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import type { ReactElement } from 'react'
 
-import { IconPage } from '#/components/documentation/icon-page.js'
+import { IconPage } from '#/components/documentation/icon-page.tsx'
 
 interface TProps {
   params: Promise<{ name: string }>

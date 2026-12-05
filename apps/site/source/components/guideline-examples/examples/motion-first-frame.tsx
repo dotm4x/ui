@@ -1,7 +1,7 @@
 import { Button } from '@rayscale/frontier'
 import { type ReactElement, useState } from 'react'
 
-import type { TExampleProps } from '../types.js'
+import type { TExampleProps } from '../types.ts'
 
 const keyframes = `
 @keyframes guideline-wrong-place { from { opacity: 0; transform: translateX(-56px); } }

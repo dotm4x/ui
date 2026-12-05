@@ -3,8 +3,8 @@
 import { Pager } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import { getNeighbours } from '#/documentation/navigation.js'
-import { sitePath } from '#/site-path.js'
+import { getNeighbours } from '#/documentation/navigation.ts'
+import { sitePath } from '#/site-path.ts'
 
 /** Links to the pages before and after the current one. */
 export function DocumentationPager({

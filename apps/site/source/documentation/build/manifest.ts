@@ -3,7 +3,7 @@ import { join } from 'node:path'
 
 import { parse } from 'yaml'
 
-import type { TDocumentationFrontmatter, TDocumentationPage } from '../types.js'
+import type { TDocumentationFrontmatter, TDocumentationPage } from '../types.ts'
 
 const pageFile = 'index.mdx'
 const ignoredFolders = new Set(['assets', 'demos', 'node_modules'])

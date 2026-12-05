@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react'
 
-import type { TExampleProps } from '../types.js'
+import type { TExampleProps } from '../types.ts'
 
 export default function TypefaceEmphasis({ side }: TExampleProps): ReactElement {
   return (

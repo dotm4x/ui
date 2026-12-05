@@ -1,9 +1,9 @@
 import { join } from 'node:path'
 
-import { scanGuidelines } from './build/guidelines.js'
-import { scanDocumentationContent } from './build/manifest.js'
-import { buildNavigationTree, listNavigationLeaves } from './navigation.js'
-import type { TDocumentationNavigationNode, TDocumentationPage } from './types.js'
+import { scanGuidelines } from './build/guidelines.ts'
+import { scanDocumentationContent } from './build/manifest.ts'
+import { buildNavigationTree, listNavigationLeaves } from './navigation.ts'
+import type { TDocumentationNavigationNode, TDocumentationPage } from './types.ts'
 
 /** The folder that holds the documentation pages. The build runs from the app's root. */
 export const contentDirectory = join(process.cwd(), 'documentation', 'content')

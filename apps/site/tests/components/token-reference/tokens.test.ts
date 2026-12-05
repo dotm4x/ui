@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { readTokens } from '../../../source/components/token-reference/tokens.js'
+import { readTokens } from '../../../source/components/token-reference/tokens.ts'
 
 describe('token reference', () => {
   it('reads each variable once, with its light value', () => {

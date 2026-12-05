@@ -3,7 +3,7 @@
 import { ScrollArea } from '@rayscale/frontier'
 import { type ReactElement, useEffect, useRef } from 'react'
 
-import { columns } from './blocks.js'
+import { columns } from './blocks.tsx'
 
 /** Where the loop starts, past the widest the edge effect gets. */
 const edge = 192

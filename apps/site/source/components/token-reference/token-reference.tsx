@@ -3,10 +3,10 @@ import { join } from 'node:path'
 
 import type { ReactElement } from 'react'
 
-import { createHeading } from '#/components/documentation/documentation-heading.js'
+import { createHeading } from '#/components/documentation/documentation-heading.tsx'
 
-import { TokenList, type TTokenKind } from './token-list.js'
-import { readTokens, type TToken } from './tokens.js'
+import { TokenList, type TTokenKind } from './token-list.tsx'
+import { readTokens, type TToken } from './tokens.ts'
 
 import './token-reference.css'
 

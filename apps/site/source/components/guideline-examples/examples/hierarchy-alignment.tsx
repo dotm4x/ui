@@ -1,7 +1,7 @@
 import { Folder, Inbox } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import type { TExampleProps } from '../types.js'
+import type { TExampleProps } from '../types.ts'
 
 export default function HierarchyAlignment({ side }: TExampleProps): ReactElement {
   const rows = [

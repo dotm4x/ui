@@ -34,17 +34,17 @@ import {
   useSyncExternalStore,
 } from 'react'
 
-import type { TToken } from '#/components/token-reference/tokens.js'
+import type { TToken } from '#/components/token-reference/tokens.ts'
 
-import { Canvas, type TView } from './canvas.js'
-import { ContrastBadge } from './contrast-badge.js'
-import { ExportSheet } from './export-sheet.js'
-import { historyReducer, startHistory } from './history.js'
-import { ImportDialog } from './import-dialog.js'
-import { Panel } from './panel.js'
-import { useGoogleFonts } from './use-google-fonts.js'
-import { useSmoothChange } from './use-smooth-change.js'
-import { ViewPicker } from './view-picker.js'
+import { Canvas, type TView } from './canvas.tsx'
+import { ContrastBadge } from './contrast-badge.tsx'
+import { ExportSheet } from './export-sheet.tsx'
+import { historyReducer, startHistory } from './history.ts'
+import { ImportDialog } from './import-dialog.tsx'
+import { Panel } from './panel.tsx'
+import { useGoogleFonts } from './use-google-fonts.ts'
+import { useSmoothChange } from './use-smooth-change.ts'
+import { ViewPicker } from './view-picker.tsx'
 
 import './theme-editor.css'
 

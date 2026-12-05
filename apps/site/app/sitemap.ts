@@ -1,8 +1,8 @@
 import { catalog } from '@frontier/themes/options'
 import type { MetadataRoute } from 'next'
 
-import { loadDocumentation } from '#/documentation/pages.js'
-import { siteUrl } from '#/documentation/site-url.js'
+import { loadDocumentation } from '#/documentation/pages.ts'
+import { siteUrl } from '#/documentation/site-url.ts'
 
 export const dynamic = 'force-static'
 

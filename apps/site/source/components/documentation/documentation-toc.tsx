@@ -3,7 +3,7 @@
 import { TableOfContents } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import type { THeadingBranch } from '#/documentation/headings.js'
+import type { THeadingBranch } from '#/documentation/headings.ts'
 
 /** The sections of the current page, with the active one tracked as the page scrolls. */
 export function DocumentationToc({

@@ -1,9 +1,9 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
-import { demoLocation } from './demos.js'
-import { contentDirectory } from './pages.js'
-import type { TDocumentationPage } from './types.js'
+import { demoLocation } from './demos.ts'
+import { contentDirectory } from './pages.ts'
+import type { TDocumentationPage } from './types.ts'
 
 /** The address of the Markdown of a page, without the address of the site. */
 export function markdownPath(page: TDocumentationPage): string {

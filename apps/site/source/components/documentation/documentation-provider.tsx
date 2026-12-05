@@ -2,8 +2,8 @@
 
 import { createContext, type ReactElement, type ReactNode, useContext, useMemo } from 'react'
 
-import { buildNavigationTree, listNavigationLeaves } from '#/documentation/navigation.js'
-import type { TDocumentationPage } from '#/documentation/types.js'
+import { buildNavigationTree, listNavigationLeaves } from '#/documentation/navigation.ts'
+import type { TDocumentationPage } from '#/documentation/types.ts'
 
 const documentationContext = createContext<readonly TDocumentationPage[] | null>(null)
 

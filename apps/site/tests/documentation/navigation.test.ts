@@ -5,8 +5,8 @@ import {
   getBreadcrumbs,
   getNeighbours,
   listNavigationLeaves,
-} from '../../source/documentation/navigation.js'
-import type { TDocumentationPage } from '../../source/documentation/types.js'
+} from '../../source/documentation/navigation.ts'
+import type { TDocumentationPage } from '../../source/documentation/types.ts'
 
 function page(path: string, title: string, order?: number, extra: object = {}): TDocumentationPage {
   const file =

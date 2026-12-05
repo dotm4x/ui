@@ -1,4 +1,4 @@
-import type { TDocumentationPage } from './types.js'
+import type { TDocumentationPage } from './types.ts'
 
 /** Turns a camelCase demo name, as written in a page, into its file name. */
 export function toKebabCase(name: string): string {

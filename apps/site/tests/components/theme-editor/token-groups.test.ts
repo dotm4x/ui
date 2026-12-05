@@ -4,7 +4,7 @@ import {
   groupTokens,
   searchTokens,
   type TTabId,
-} from '../../../source/components/theme-editor/token-groups.js'
+} from '../../../source/components/theme-editor/token-groups.ts'
 
 const names = [
   '--frontier-color-primary',

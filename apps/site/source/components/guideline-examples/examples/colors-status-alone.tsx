@@ -1,7 +1,7 @@
 import { CircleX, FileText } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import type { TExampleProps } from '../types.js'
+import type { TExampleProps } from '../types.ts'
 
 const danger = 'var(--frontier-color-danger)'
 const row = { alignItems: 'center', display: 'flex', gap: 8 } as const

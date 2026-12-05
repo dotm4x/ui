@@ -5,7 +5,7 @@ import {
   nestHeadings,
   type THeading,
   type THeadingBranch,
-} from '#/documentation/headings.js'
+} from '#/documentation/headings.ts'
 
 function sameHeadings(a: THeading[], b: THeading[]): boolean {
   return a.length === b.length && a.every((heading, index) => heading.id === b[index]?.id)

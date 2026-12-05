@@ -3,9 +3,9 @@
 import { Button, Footer, Github } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import { Logo } from '#/components/logo/index.js'
-import { ModeToggle } from '#/components/mode/index.js'
-import { sitePath } from '#/site-path.js'
+import { Logo } from '#/components/logo/index.ts'
+import { ModeToggle } from '#/components/mode/index.ts'
+import { sitePath } from '#/site-path.ts'
 
 import './site-footer.css'
 

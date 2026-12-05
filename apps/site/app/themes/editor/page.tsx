@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
 import type { ReactElement } from 'react'
 
-import { SiteHeader } from '#/components/site-header/index.js'
-import { ThemeEditorSection } from '#/components/theme-editor/index.js'
-import { loadDocumentation } from '#/documentation/pages.js'
-import { searchGroups } from '#/documentation/search-entries.js'
+import { SiteHeader } from '#/components/site-header/index.ts'
+import { ThemeEditorSection } from '#/components/theme-editor/index.ts'
+import { loadDocumentation } from '#/documentation/pages.ts'
+import { searchGroups } from '#/documentation/search-entries.ts'
 
 export const metadata: Metadata = {
   title: 'Theme editor',

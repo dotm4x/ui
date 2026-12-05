@@ -3,8 +3,8 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import type { ReactElement } from 'react'
 
-import { ThemeDetail } from '#/components/theme-detail/index.js'
-import { LandingLayout } from '#/layout/landing-layout.js'
+import { ThemeDetail } from '#/components/theme-detail/index.ts'
+import { LandingLayout } from '#/layout/landing-layout.tsx'
 
 interface TProps {
   params: Promise<{ name: string }>

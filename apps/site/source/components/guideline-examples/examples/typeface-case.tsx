@@ -1,7 +1,7 @@
 import { Button } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import type { TExampleProps } from '../types.js'
+import type { TExampleProps } from '../types.ts'
 
 export default function TypefaceCase({ side }: TExampleProps): ReactElement {
   return side === 'do' ? (

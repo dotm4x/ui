@@ -14,7 +14,7 @@ import {
 } from '@rayscale/frontier'
 import { type ReactElement, useState } from 'react'
 
-import { sitePath } from '#/site-path.js'
+import { sitePath } from '#/site-path.ts'
 
 export interface TPageActionsProps {
   /** The page as Markdown, which is what gets copied. */
