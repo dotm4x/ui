@@ -1,3 +1,5 @@
+import { readDuration } from '../../../internal/helpers/read-duration.js'
+
 /** Where the image starts, as seen from where it rests in the middle of the screen. */
 export interface TFlight {
   /** The part of the image that the trigger shows, as a `clip-path`, when it crops the image. */
@@ -127,7 +129,7 @@ export function readMotion(
   const style = getComputedStyle(element)
 
   return {
-    duration: Number.parseFloat(style.getPropertyValue(durationToken)) || 0,
+    duration: readDuration(style.getPropertyValue(durationToken)) ?? 0,
     easing: style.getPropertyValue(easingToken).trim() || 'ease',
   }
 }

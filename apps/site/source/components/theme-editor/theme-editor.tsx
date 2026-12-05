@@ -95,6 +95,13 @@ function restore(): readonly TTheme[] {
 }
 
 /** Builds a theme, shows it on real components, and writes its stylesheet. */
+/** A minified stylesheet writes `360ms` as `.36s`; the editor's sliders count in milliseconds. */
+function asWritten(name: string, value: string): string {
+  return name.includes('duration') && /\ds$/.test(value) && !value.endsWith('ms')
+    ? `${String(Number.parseFloat(value) * 1000)}ms`
+    : value
+}
+
 export function ThemeEditor({ tokens }: { tokens: readonly TToken[] }): ReactElement {
   const [history, dispatch] = useReducer(historyReducer, emptyTheme, startHistory)
   const theme = history.present
@@ -129,7 +136,9 @@ export function ThemeEditor({ tokens }: { tokens: readonly TToken[] }): ReactEle
       if (stage.current) {
         const style = getComputedStyle(stage.current)
         setComputed(
-          Object.fromEntries(tokens.map(({ name }) => [name, style.getPropertyValue(name).trim()])),
+          Object.fromEntries(
+            tokens.map(({ name }) => [name, asWritten(name, style.getPropertyValue(name).trim())]),
+          ),
         )
       }
 

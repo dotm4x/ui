@@ -1,3 +1,5 @@
+import { readDuration } from '../../../internal/helpers/read-duration.js'
+
 /**
  * The transform that puts something drawn in `to` over `from`. `aspect` is the
  * shape of the model: the viewer fits that shape inside its box, so it grows with
@@ -32,12 +34,12 @@ export async function fly(
   }
 
   const style = getComputedStyle(element)
-  const duration = Number.parseFloat(style.getPropertyValue(`--frontier-duration-${motion}`))
+  const duration = readDuration(style.getPropertyValue(`--frontier-duration-${motion}`))
   const easing = style.getPropertyValue('--frontier-easing-emphasized-decelerate').trim()
   const animation = element.animate(
     frames.map((transform) => ({ transform })),
     {
-      duration: Number.isFinite(duration) ? duration : 0,
+      duration: duration ?? 0,
       easing: easing || 'ease',
       fill: motion === 'exit' ? 'forwards' : 'none',
     },
