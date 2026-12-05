@@ -32,6 +32,24 @@ Flags are emoji, which Windows shows as two letters. Give `renderFlag` to draw y
 <PhoneInput renderFlag={(country) => <img alt="" src={`/flags/${country}.svg`} />} />
 ```
 
+### Controlled
+
+`value` holds the number in the international format. `onValueChange` also reports the details, such as whether the number is complete.
+
+<Demo name="controlled" />
+
+### Limit the countries
+
+`countries` is the list people can choose from, and `locale` names them in that language.
+
+<Demo name="countries" />
+
+### Error, read only, and disabled
+
+`error` says what is wrong and marks the field as invalid.
+
+<Demo name="states" />
+
 ## Parts
 
 <ApiProps of="PhoneInput" />

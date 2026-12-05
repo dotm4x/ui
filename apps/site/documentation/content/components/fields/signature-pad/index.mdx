@@ -35,6 +35,18 @@ const png = await signatureToImage(signature)
 With `name`, a form receives an SVG data URL in black, or an empty value. A hidden field is not
 checked by the browser, so check that it has a value before accepting it.
 
+### Controlled
+
+Keep the strokes in state to require a signature before going on.
+
+<Demo name="controlled" />
+
+### Stroke and states
+
+`strokeWidth` sets how thick the line is. `error` marks the pad as invalid.
+
+<Demo name="states" />
+
 ## Parts
 
 ### SignaturePad
