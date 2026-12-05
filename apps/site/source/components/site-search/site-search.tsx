@@ -16,7 +16,7 @@ export function SiteSearch({ groups }: { groups: readonly SearchGroup[] }): Reac
   const [open, setOpen] = useState(false)
 
   const items = useMemo(() => {
-    const icons = {
+    const icons: SearchGroup = {
       label: 'Icons',
       items: iconMetadata.map((icon) => ({
         // Each icon is shown as itself.
@@ -43,6 +43,7 @@ export function SiteSearch({ groups }: { groups: readonly SearchGroup[] }): Reac
         value: entry.href,
         label: entry.label,
         description: entry.description,
+        keywords: entry.keywords,
         icon: render(group.label, entry.icon),
         onSelect: () => {
           setOpen(false)

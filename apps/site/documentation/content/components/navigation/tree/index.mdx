@@ -1,6 +1,7 @@
 ---
 title: Tree
 description: A hierarchy of destinations or actions, where branches open and close to show their children.
+tags: [file tree, hierarchy, nested]
 ---
 
 ## Usage
@@ -71,6 +72,14 @@ A node has these fields.
 
 <ApiType name="TreeNode" />
 
+## Keyboard
+
+| Key      | Action                           |
+| -------- | -------------------------------- |
+| Up, Down | Move between the visible nodes   |
+| Right    | Open a branch, then move into it |
+| Left     | Close it, or move to its parent  |
+
 ## Accessibility
 
 <Callout title="Name the tree">
@@ -81,3 +90,8 @@ A node has these fields.
 - The current destination is marked as the current page, and its marker moves to the new destination when it changes. Under the reduced motion preference, the marker jumps to it. When the current destination is inside a closed branch, the marker stays on that branch.
 - Typing the start of a label moves the focus to a matching node.
 - Icons are decorative, so give every node a text label.
+
+## Related
+
+- [Sidebar](/documentation/components/sidebar)
+- [Accordion](/documentation/components/accordion)

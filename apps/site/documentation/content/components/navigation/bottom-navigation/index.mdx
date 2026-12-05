@@ -1,6 +1,7 @@
 ---
 title: Bottom navigation
 description: A floating bar of destinations at the bottom of the screen.
+tags: [tab bar, mobile, dock]
 ---
 
 ## Usage
@@ -25,6 +26,19 @@ export function Example() {
 ```
 
 A bottom navigation holds the few main places of an app where a thumb reaches them. Use it for three to five destinations. A round accessory beside it holds one action, such as creating something. Leave room under the page so the bar never covers the end of it.
+
+## Anatomy
+
+```tsx
+<BottomNavigation>
+  <BottomNavigation.List>
+    <BottomNavigation.Item />
+  </BottomNavigation.List>
+  <BottomNavigation.Accessory />
+  <BottomNavigation.Panel />
+  <BottomNavigation.Search />
+</BottomNavigation>
+```
 
 ## Examples
 
@@ -89,3 +103,8 @@ Takes the attributes of an `input`, and `onSearch`, called with the words when t
 ## Types
 
 <ApiTypes />
+
+## Related
+
+- [Tabs](/documentation/components/tabs)
+- [Sidebar](/documentation/components/sidebar)

@@ -1,6 +1,7 @@
 ---
 title: Number field
 description: An input of numbers with buttons that step the value.
+tags: [stepper, quantity, number input]
 ---
 
 ## Usage
@@ -57,6 +58,14 @@ It forwards its ref and the attributes of an `input` to the input, except those 
 
 <ApiProps of="NumberField" />
 
+## Keyboard
+
+| Key                | Action              |
+| ------------------ | ------------------- |
+| Arrow keys         | Step the value      |
+| Page Up, Page Down | Step by `largeStep` |
+| Home, End          | Go to the limits    |
+
 ## Accessibility
 
 <Callout title="Always give it a label">
@@ -68,3 +77,9 @@ It forwards its ref and the attributes of an `input` to the input, except those 
 - The step buttons have names, "Increase" and "Decrease". Change them for other languages.
 - The error is announced when it appears, and is linked to the input along with the description.
 - A numeric keyboard opens on touch screens.
+
+## Related
+
+- [Slider](/documentation/components/slider)
+- [Input](/documentation/components/input)
+- [Number flow](/documentation/components/number-flow)

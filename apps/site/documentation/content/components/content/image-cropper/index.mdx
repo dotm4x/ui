@@ -1,6 +1,7 @@
 ---
 title: Image cropper
 description: A frame where people move and zoom a picture to choose the part to keep.
+tags: [crop, photo, upload, avatar]
 ---
 
 ## Usage
@@ -62,6 +63,14 @@ It accepts the attributes of a `div`. `ref` is forwarded to the outer element.
 
 <ApiTypes />
 
+## Keyboard
+
+| Key            | Action           |
+| -------------- | ---------------- |
+| Arrow keys     | Move the picture |
+| Shift + arrows | Move it further  |
+| +, -           | Zoom in or out   |
+
 ## Accessibility
 
 <Callout title="Describe the picture">Write an `alt` that says what the picture shows.</Callout>
@@ -69,3 +78,8 @@ It accepts the attributes of a `div`. `ref` is forwarded to the outer element.
 - The frame takes the focus. The arrow keys move the picture, further with Shift, and plus and minus zoom.
 - The zoom slider has a name and says its value as a percent.
 - Change the texts for other languages with `frameLabel`, `instructions`, and `zoomLabel`.
+
+## Related
+
+- [File upload](/documentation/components/file-upload)
+- [Image zoom](/documentation/components/image-zoom)

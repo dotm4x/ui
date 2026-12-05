@@ -1,6 +1,7 @@
 ---
 title: Timeline
 description: A list of events in the order they happened, joined by a line.
+tags: [history, steps, activity]
 ---
 
 ## Usage
@@ -33,6 +34,21 @@ export function Example() {
 A timeline shows what happened and when, such as the history of an order, the activity on a project, or the steps of a deployment. Each event has an indicator on a line, and text beside it: a title, a time, and details.
 
 Put the newest event first or last, but keep one order for the whole list. A timeline only shows events. To show where someone is in a process they move through, use a [stepper](/documentation/components/stepper).
+
+## Anatomy
+
+```tsx
+<Timeline>
+  <Timeline.Item>
+    <Timeline.Indicator />
+    <Timeline.Content>
+      <Timeline.Title />
+      <Timeline.Time />
+      <Timeline.Description />
+    </Timeline.Content>
+  </Timeline.Item>
+</Timeline>
+```
 
 ## Examples
 
@@ -108,3 +124,7 @@ Gives the details of the event. It renders a `<p>`.
 - The timeline is an ordered list, so screen readers announce the number of events and the position of each one. Name the list with `aria-label`.
 - `Timeline.Time` is a `time` element. Write the time for people, and pass `dateTime` for machines.
 - Use a heading for the title with `as` when each event should appear in the outline of the page.
+
+## Related
+
+- [Stepper](/documentation/components/stepper)

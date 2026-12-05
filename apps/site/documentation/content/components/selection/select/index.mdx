@@ -1,6 +1,7 @@
 ---
 title: Select
 description: Lets people choose one option from a list that opens from a button.
+tags: [dropdown, picker, options]
 ---
 
 ## Usage
@@ -28,6 +29,28 @@ export function Example() {
 ```
 
 Use a select when exactly one option applies and the list is too long to show in full. For a short list, a [radio group](/documentation/components/radio-group) keeps every option in view. To search the options while typing, use a [combobox](/documentation/components/combobox).
+
+## Anatomy
+
+```tsx
+<Select>
+  <Select.Label />
+  <Select.Trigger>
+    <Select.Value />
+    <Select.Icon />
+  </Select.Trigger>
+  <Select.Content>
+    <Select.List>
+      <Select.Item />
+      <Select.Group>
+        <Select.GroupLabel />
+        <Select.Item />
+      </Select.Group>
+      <Select.Separator />
+    </Select.List>
+  </Select.Content>
+</Select>
+```
 
 ## Examples
 
@@ -119,6 +142,15 @@ Renders a line between groups. It accepts the attributes of a `<div>`.
 
 <ApiTypes />
 
+## Keyboard
+
+| Key        | Action                        |
+| ---------- | ----------------------------- |
+| Arrow keys | Open the list and move        |
+| Home, End  | First or last option          |
+| Enter      | Choose                        |
+| Escape     | Close and return to the field |
+
 ## Accessibility
 
 <Callout title="Name the select">
@@ -130,3 +162,9 @@ Renders a line between groups. It accepts the attributes of a `<div>`.
 - Options are exposed as options of a list, and a disabled option cannot be chosen.
 - The select takes part in a form through `name`, and `required` blocks submission without a value.
 - A read-only select shows its value and does not open.
+
+## Related
+
+- [Combobox](/documentation/components/combobox)
+- [Radio group](/documentation/components/radio-group)
+- [Dropdown menu](/documentation/components/dropdown-menu)

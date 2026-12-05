@@ -1,6 +1,7 @@
 ---
 title: Radio group
 description: Lets people choose exactly one option from a short list, with all the options in view.
+tags: [radio, single choice, options]
 ---
 
 ## Usage
@@ -19,6 +20,14 @@ export function Example() {
 ```
 
 Use a radio group when exactly one option applies and the list is short enough to show every option. For a longer list, use a [select](/documentation/components/select). The options are native radios that share one name, so the group works inside a form.
+
+## Anatomy
+
+```tsx
+<RadioGroup>
+  <RadioGroup.Item />
+</RadioGroup>
+```
 
 ## Examples
 
@@ -70,6 +79,13 @@ Renders one native radio with its label and description. It forwards its ref and
 
 <ApiTypes />
 
+## Keyboard
+
+| Key        | Action               |
+| ---------- | -------------------- |
+| Arrow keys | Move and select      |
+| Home, End  | First or last option |
+
 ## Accessibility
 
 <Callout title="Label the group">
@@ -82,3 +98,9 @@ Renders one native radio with its label and description. It forwards its ref and
 - Disabled options are skipped by the arrow keys and cannot be selected.
 - The description of the group and of each option is linked to it, and an option description is kept out of the option name.
 - With `required`, the form cannot be submitted until an option is selected.
+
+## Related
+
+- [Segmented control](/documentation/components/segmented-control)
+- [Select](/documentation/components/select)
+- [Checkbox group](/documentation/components/checkbox-group)

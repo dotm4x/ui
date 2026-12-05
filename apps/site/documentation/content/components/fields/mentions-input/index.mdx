@@ -1,6 +1,7 @@
 ---
 title: Mentions input
 description: A text field where typing @ or / opens a list, and the chosen item becomes a chip in the text.
+tags: [mention, at, tag people, chat]
 ---
 
 ## Usage
@@ -74,6 +75,14 @@ It forwards its ref to the editable element.
 
 <ApiTypes />
 
+## Keyboard
+
+| Key        | Action                |
+| ---------- | --------------------- |
+| Arrow keys | Move through the list |
+| Enter, Tab | Choose the item       |
+| Escape     | Close the list        |
+
 ## Accessibility
 
 <Callout title="The focus stays in the field">
@@ -86,3 +95,9 @@ It forwards its ref to the editable element.
 - The field is a text box named by its label. A status message says how many suggestions there are.
 - A chip is read as its text, and is deleted whole.
 - The list closes when the field loses focus, and when nothing matches.
+
+## Related
+
+- [Textarea](/documentation/components/textarea)
+- [Combobox](/documentation/components/combobox)
+- [Tags input](/documentation/components/tags-input)

@@ -1,6 +1,7 @@
 ---
 title: Emoji picker
 description: A button that opens a panel to choose one emoji.
+tags: [emoji, reaction]
 ---
 
 ## Usage
@@ -43,7 +44,19 @@ It also takes `columns`, `locale`, `labels`, `skinTone`, `defaultSkinTone`, `onS
 
 <ApiTypes />
 
+## Keyboard
+
+| Key          | Action                            |
+| ------------ | --------------------------------- |
+| Enter, Space | Open the panel                    |
+| Escape       | Close it and return to the button |
+
 ## Accessibility
 
 - The button is named by `placeholder` and the chosen emoji. Change the name for other languages.
 - Escape closes the panel and returns the focus to the button.
+
+## Related
+
+- [Emoji grid](/documentation/components/emoji-grid)
+- [Popover](/documentation/components/popover)

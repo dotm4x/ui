@@ -1,6 +1,7 @@
 ---
 title: Empty
 description: Explains that a place has no content yet, and what people can do about it.
+tags: [empty state, no results, placeholder]
 ---
 
 ## Usage
@@ -21,6 +22,19 @@ export function Example() {
 ```
 
 Use an empty state where a list, a table, or a page has nothing to show. Say why it is empty, and offer the next step when there is one. For a search with no matches, say so and suggest how to widen it.
+
+## Anatomy
+
+```tsx
+<Empty>
+  <Empty.Header>
+    <Empty.Media />
+    <Empty.Title />
+    <Empty.Description />
+  </Empty.Header>
+  <Empty.Content />
+</Empty>
+```
 
 ## Examples
 
@@ -96,3 +110,7 @@ Holds the actions or other content under the header. It renders a `<div>` and ac
 - Decorative icons are hidden from assistive technology.
 - The description is plain text, so its message does not depend on the icon.
 - Links and buttons in the description and the content are ordinary elements and keep their own names.
+
+## Related
+
+- [Skeleton](/documentation/components/skeleton)

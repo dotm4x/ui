@@ -1,6 +1,7 @@
 ---
 title: Audio player
 description: Plays audio with a waveform, speeds, a playlist, and the system's media controls.
+tags: [media, music, sound, playlist]
 ---
 
 ## Usage
@@ -70,6 +71,13 @@ const paused = useMediaPlayer((state) => state.paused)
 
 <ApiTypes />
 
+## Keyboard
+
+| Key               | Action               |
+| ----------------- | -------------------- |
+| Space, K          | Play or pause        |
+| Left, Right, J, L | Skip back or forward |
+
 ## Accessibility
 
 - With focus inside the player: Space or K plays and pauses, the left and right arrows or J and L
@@ -78,3 +86,9 @@ const paused = useMediaPlayer((state) => state.paused)
 - The waveform is a slider, with the arrow keys, Home, and End.
 - Names are in English by default. Change them with `labels`.
 - Give a transcript of speech next to the player.
+
+## Related
+
+- [Video player](/documentation/components/video-player)
+- [Media player](/documentation/components/media-player)
+- [Voice recorder](/documentation/components/voice-recorder)

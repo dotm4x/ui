@@ -1,6 +1,7 @@
 ---
 title: Popover
 description: A small floating panel next to its trigger, for extra content that people can open and ignore.
+tags: [popup, floating, dropdown]
 ---
 
 ## Usage
@@ -24,6 +25,21 @@ export function Example() {
 ```
 
 Use a popover for content that belongs to one control, such as a short form, a set of options, or more detail. It does not block the page. For a choice people must make, use a [dialog](/documentation/components/dialog). For a hint of a few words, use a [tooltip](/documentation/components/tooltip).
+
+## Anatomy
+
+```tsx
+<Popover>
+  <Popover.Trigger />
+  <Popover.Content>
+    <Popover.Header>
+      <Popover.Title />
+      <Popover.Description />
+    </Popover.Header>
+    <Popover.Close />
+  </Popover.Content>
+</Popover>
+```
 
 ## Examples
 
@@ -85,6 +101,12 @@ Renders a button that closes the popover. It accepts the props of a button, and 
 
 <ApiTypes />
 
+## Keyboard
+
+| Key    | Action |
+| ------ | ------ |
+| Escape | Close  |
+
 ## Accessibility
 
 <Callout title="Name the popover">
@@ -96,3 +118,9 @@ Renders a button that closes the popover. It accepts the props of a button, and 
 - The focus moves into the popover when it holds interactive content.
 - Escape closes the popover.
 - The popover does not block the page, so keep its content short.
+
+## Related
+
+- [Tooltip](/documentation/components/tooltip)
+- [Dialog](/documentation/components/dialog)
+- [Hover card](/documentation/components/hover-card)

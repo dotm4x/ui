@@ -1,6 +1,7 @@
 ---
 title: Sidebar
 description: A side navigation with groups of links that collapses to icons, and becomes a sheet on small screens.
+tags: [drawer, side nav, menu]
 ---
 
 ## Usage
@@ -32,6 +33,47 @@ export function Example() {
 ```
 
 Use a sidebar for an application with many destinations, where the navigation stays beside the content. It expands to show labels, collapses to icons, and on small screens it becomes a sheet. Put the page content in `Sidebar.Inset`, so it sits beside the sidebar. For navigation inside a page, use a [table of contents](/documentation/components/table-of-contents).
+
+## Anatomy
+
+```tsx
+<Sidebar>
+  <Sidebar.Header>
+    <Sidebar.Brand />
+  </Sidebar.Header>
+  <Sidebar.Content>
+    <Sidebar.Group>
+      <Sidebar.GroupLabel />
+      <Sidebar.GroupContent>
+        <Sidebar.Menu>
+          <Sidebar.MenuItem>
+            <Sidebar.Item />
+          </Sidebar.MenuItem>
+        </Sidebar.Menu>
+      </Sidebar.GroupContent>
+    </Sidebar.Group>
+    <Sidebar.Menu>
+      <Sidebar.MenuItem>
+        <Sidebar.Item />
+        <Sidebar.MenuBadge />
+        <Sidebar.Submenu>
+          <Sidebar.SubmenuItem />
+        </Sidebar.Submenu>
+      </Sidebar.MenuItem>
+    </Sidebar.Menu>
+    <Sidebar.Tree />
+  </Sidebar.Content>
+  <Sidebar.Footer>
+    <Sidebar.Menu>
+      <Sidebar.MenuItem>
+        <Sidebar.Item />
+      </Sidebar.MenuItem>
+    </Sidebar.Menu>
+    <Sidebar.Trigger />
+  </Sidebar.Footer>
+  <Sidebar.Inset />
+</Sidebar>
+```
 
 ## Examples
 
@@ -141,6 +183,12 @@ Renders a narrow strip at the edge of the sidebar that toggles it. It accepts th
 
 Holds the main content next to the sidebar. It renders a `<div>` and accepts its attributes.
 
+## Keyboard
+
+| Key            | Action                                                  |
+| -------------- | ------------------------------------------------------- |
+| Ctrl / Cmd + B | Open or collapse; `keyboardShortcut` changes the letter |
+
 ## Accessibility
 
 <Callout title="Name the sidebar">
@@ -153,3 +201,9 @@ Holds the main content next to the sidebar. It renders a `<div>` and accepts its
 - When the sidebar is collapsed, each item keeps its text name and shows it in a tooltip.
 - An icon-only item or action needs a `label` or an `aria-label`.
 - On small screens, the sidebar opens as a sheet.
+
+## Related
+
+- [Tree](/documentation/components/tree)
+- [Sheet](/documentation/components/sheet)
+- [Header](/documentation/components/header)

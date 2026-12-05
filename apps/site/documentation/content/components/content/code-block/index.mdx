@@ -1,6 +1,7 @@
 ---
 title: Code block
 description: Shows a piece of code with an optional title, a copy button, and line numbers.
+tags: [syntax, snippet, highlight]
 ---
 
 ## Usage
@@ -18,6 +19,23 @@ export function Example() {
 ```
 
 Use a code block for commands and examples that people read or copy. Add a header with a title and a copy button when the code is long enough to be reused.
+
+## Anatomy
+
+```tsx
+<CodeBlock>
+  <CodeBlock.Header>
+    <CodeBlock.Title />
+    <CodeBlock.Actions>
+      <CodeBlock.CopyButton />
+    </CodeBlock.Actions>
+  </CodeBlock.Header>
+  <CodeBlock.Content>
+    <CodeBlock.Line />
+  </CodeBlock.Content>
+  <CodeBlock.Footer />
+</CodeBlock>
+```
 
 ## Examples
 
@@ -107,3 +125,7 @@ Holds a note under the code. It renders a `<div>` and accepts its attributes.
 - The content can take the focus, so people can scroll long lines with the keyboard.
 - Code is always read from left to right, even in a right-to-left page.
 - Name the copy button for what it copies, as described for the [copy button](/documentation/components/copy-button).
+
+## Related
+
+- [Copy button](/documentation/components/copy-button)

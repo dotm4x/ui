@@ -1,6 +1,7 @@
 ---
 title: Emoji grid
 description: A panel where people find an emoji, by search or by category, in their skin tone.
+tags: [emoji, reaction]
 ---
 
 ## Usage
@@ -49,9 +50,20 @@ It accepts the attributes of a `div`. `ref` is forwarded to the outer element.
 
 <ApiTypes />
 
+## Keyboard
+
+| Key        | Action                             |
+| ---------- | ---------------------------------- |
+| Arrow keys | Move through the tabs or the emoji |
+| Enter      | Choose the emoji                   |
+
 ## Accessibility
 
 - The category tabs are one Tab stop: the arrow keys move between them.
 - The search takes the focus. The arrow keys move through the emoji, and Enter chooses one.
 - The skin tone button says the current tone, and each tone has a name.
 - The name of the emoji under the pointer or the keys shows at the bottom.
+
+## Related
+
+- [Emoji picker](/documentation/components/emoji-picker)

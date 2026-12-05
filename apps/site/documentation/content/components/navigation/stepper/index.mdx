@@ -1,6 +1,7 @@
 ---
 title: Stepper
 description: The steps of a process, and where someone is in them.
+tags: [wizard, steps, progress]
 ---
 
 ## Usage
@@ -29,6 +30,21 @@ export function Example() {
 A stepper shows the steps of a process that has an order, such as a checkout, a setup, or the status of an order. Steps before the current one are completed, the current one is marked, and the rest are upcoming. Number the steps from 1 with `value`, and set the current one on the root.
 
 By default a stepper only shows progress. The page decides when to move on, for example with a Next button. Pass `onValueChange` to let people select a step themselves.
+
+## Anatomy
+
+```tsx
+<Stepper>
+  <Stepper.List>
+    <Stepper.Item>
+      <Stepper.Indicator />
+      <Stepper.Title />
+      <Stepper.Description />
+    </Stepper.Item>
+  </Stepper.List>
+  <Stepper.Panel />
+</Stepper>
+```
 
 ## Examples
 
@@ -114,3 +130,8 @@ Renders the content that belongs to one step. It is hidden while that step is no
 - When `onValueChange` is set, each step is a native button in the tab order, and the focus ring comes from the focus tokens. A disabled step uses the native `disabled` attribute.
 - An icon in an indicator is decorative. The title names the step, so a step with an icon and no title needs an `aria-label` on its item.
 - Panels that are not current are hidden from everyone, not just from sight.
+
+## Related
+
+- [Timeline](/documentation/components/timeline)
+- [Tabs](/documentation/components/tabs)

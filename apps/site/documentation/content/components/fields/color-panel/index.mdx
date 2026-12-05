@@ -1,6 +1,7 @@
 ---
 title: Color panel
 description: Lets people pick a color with an area, sliders, a wheel, fields, swatches, or the eyedropper.
+tags: [color, hsl, hex, eyedropper]
 ---
 
 ## Usage
@@ -24,6 +25,20 @@ A color panel lets people choose a color, by dragging, with the keyboard, by typ
 `ColorPanel` holds the color and shares it with the parts inside, so they stay in step. It renders no element, so it can wrap a trigger and a popover at once. Each part also works on its own, with its own `value` and `onValueChange`.
 
 The value is a string. Colors are read and written with [culori](https://culorijs.org/), so the value can be written as hex, rgb, hsl, or oklch, and `defaultValue` and `value` accept any CSS color, such as `#2563eb`, `rgb(37 99 235)`, or `rebeccapurple`.
+
+## Anatomy
+
+```tsx
+<ColorPanel>
+  <ColorPanel.Area />
+  <ColorPanel.Slider />
+  <ColorPanel.Input />
+  <ColorPanel.Preview />
+  <ColorPanel.EyeDropper />
+  <ColorPanel.Swatches />
+  <ColorPanel.Wheel />
+</ColorPanel>
+```
 
 ## Examples
 
@@ -137,6 +152,14 @@ Shows the current color, with the checkerboard behind it. It is a [color swatch]
 
 <ApiTypes />
 
+## Keyboard
+
+| Key                | Action                             |
+| ------------------ | ---------------------------------- |
+| Arrow keys         | Move the focused control or swatch |
+| Page Up, Page Down | Move a control further             |
+| Home, End          | Go to the ends                     |
+
 ## Accessibility
 
 <Callout title="Every control is a native slider">
@@ -151,3 +174,8 @@ Shows the current color, with the checkerboard behind it. It is a [color swatch]
 - The swatches are radio buttons in a group: the arrow keys move between them, and Home and End jump to the first and the last.
 - A color is never the only way to tell something. Show the value as text, as the examples do, so people who cannot tell the colors apart can read it.
 - The thumbs show a focus ring when the keyboard moves them.
+
+## Related
+
+- [Color picker](/documentation/components/color-picker)
+- [Color swatch](/documentation/components/color-swatch)

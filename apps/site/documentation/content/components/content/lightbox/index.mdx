@@ -1,6 +1,7 @@
 ---
 title: Lightbox
 description: Shows a gallery one picture at a time over a blurred page, with zoom, next and previous, and a strip of small pictures.
+tags: [gallery, photos, fullscreen, modal]
 ---
 
 ## Usage
@@ -32,6 +33,23 @@ A lightbox shows a gallery of pictures one at a time, large, over the page. Pres
 It is built on [image zoom](/documentation/components/image-zoom), so a picture zooms, drags, and closes the same way, and it is a modal dialog: the focus stays inside, Escape closes it, and the page behind it cannot be used.
 
 You give it the `items`, in the order people go through them, and place a `Lightbox.Trigger` for each one wherever you want, such as in a grid or a row. The trigger and the item share an `id`. The small images can be any size or shape: only the enlarged picture needs to show the whole of it.
+
+## Anatomy
+
+```tsx
+<Lightbox>
+  <Lightbox.Content>
+    <Lightbox.Toolbar>
+      <Lightbox.Counter />
+      <Lightbox.ZoomOut />
+      <Lightbox.ZoomIn />
+      <Lightbox.Close />
+    </Lightbox.Toolbar>
+    <Lightbox.Previous />
+    <Lightbox.Next />
+  </Lightbox.Content>
+</Lightbox>
+```
 
 ## Examples
 
@@ -127,3 +145,9 @@ The strip of small pictures. The shown one is marked, and the strip scrolls to k
 - The strip is a group of buttons. The shown one has `aria-current`.
 - The pictures next to the shown one load before people ask for them.
 - With reduced motion on, the pictures change without sliding, and the strip scrolls without animation.
+
+## Related
+
+- [Image zoom](/documentation/components/image-zoom)
+- [Carousel](/documentation/components/carousel)
+- [Dialog](/documentation/components/dialog)

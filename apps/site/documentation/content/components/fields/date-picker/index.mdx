@@ -1,6 +1,7 @@
 ---
 title: Date picker
 description: A field that opens a calendar so people can choose a date.
+tags: [date, calendar, field]
 ---
 
 ## Usage
@@ -61,6 +62,13 @@ Renders a `<button>` that opens a calendar. It forwards its ref and the attribut
 
 <ApiProps of="DatePicker" />
 
+## Keyboard
+
+| Key          | Action         |
+| ------------ | -------------- |
+| Enter, Space | Open the popup |
+| Escape       | Close it       |
+
 ## Accessibility
 
 <Callout title="Name the picker">
@@ -72,3 +80,9 @@ Renders a `<button>` that opens a calendar. It forwards its ref and the attribut
 - The calendar opens in a popup that is named "Choose date", and it supports the keyboard navigation of the [calendar](/documentation/components/calendar).
 - Choosing a date closes the popup.
 - A disabled or read-only picker cannot open its calendar.
+
+## Related
+
+- [Date range picker](/documentation/components/date-range-picker)
+- [Calendar](/documentation/components/calendar)
+- [Time picker](/documentation/components/time-picker)

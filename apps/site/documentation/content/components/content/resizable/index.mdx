@@ -1,6 +1,7 @@
 ---
 title: Resizable
 description: Panels whose sizes people change by dragging the handle between them.
+tags: [split, panes, drag]
 ---
 
 ## Usage
@@ -20,6 +21,20 @@ export function Example() {
 ```
 
 Use resizable panels when people need to decide how much room each area gets, such as a sidebar beside its content or an editor above a terminal. The group fills its parent, so give the parent a height. Moving the handle with the pointer is one way to resize; focusing it and using the arrow keys is the other, so every size can be reached without dragging.
+
+## Anatomy
+
+```tsx
+<Resizable>
+  <Resizable.Panel>
+    <Resizable>
+      <Resizable.Panel />
+      <Resizable.Handle />
+    </Resizable>
+  </Resizable.Panel>
+  <Resizable.Handle />
+</Resizable>
+```
 
 ## Examples
 
@@ -91,6 +106,13 @@ Renders the separator between two panels. It sits directly inside `Resizable`, b
 
 <ApiTypes />
 
+## Keyboard
+
+| Key        | Action                   |
+| ---------- | ------------------------ |
+| Arrow keys | Move the focused handle  |
+| Home, End  | Smallest or largest size |
+
 ## Accessibility
 
 <Callout title="Name each handle">
@@ -103,3 +125,8 @@ Renders the separator between two panels. It sits directly inside `Resizable`, b
 - A disabled handle reports `aria-disabled` and does not move.
 - The focused handle shows the focus ring from the focus tokens, and the handle changes color on hover and while it is dragged, so its state is not shown by position alone.
 - The grip is decorative and hidden from assistive technology.
+
+## Related
+
+- [Sidebar](/documentation/components/sidebar)
+- [Scroll area](/documentation/components/scroll-area)

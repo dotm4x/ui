@@ -1,6 +1,7 @@
 ---
 title: Context menu
 description: A list of actions for an area of the page, opened with a right click or a long press.
+tags: [right click, menu]
 ---
 
 ## Usage
@@ -22,6 +23,32 @@ export function Example() {
 ```
 
 Use a context menu for shortcuts to actions on an area, such as a file or a canvas. It opens at the pointer. Never make it the only way to reach an action, because many people will not find it. Offer the same actions in a visible place too, such as a [dropdown menu](/documentation/components/dropdown-menu).
+
+## Anatomy
+
+```tsx
+<ContextMenu>
+  <ContextMenu.Trigger />
+  <ContextMenu.Content>
+    <ContextMenu.Item />
+    <ContextMenu.CheckboxItem />
+    <ContextMenu.Separator />
+    <ContextMenu.RadioGroup>
+      <ContextMenu.RadioItem />
+    </ContextMenu.RadioGroup>
+    <ContextMenu.Group>
+      <ContextMenu.GroupLabel />
+      <ContextMenu.Item />
+    </ContextMenu.Group>
+    <ContextMenu.Submenu>
+      <ContextMenu.SubmenuTrigger />
+      <ContextMenu.Content>
+        <ContextMenu.Item />
+      </ContextMenu.Content>
+    </ContextMenu.Submenu>
+  </ContextMenu.Content>
+</ContextMenu>
+```
 
 ## Examples
 
@@ -105,6 +132,12 @@ Renders an item that opens a submenu, with a chevron.
 
 <ApiProps of="ContextMenu.SubmenuTrigger" />
 
+## Keyboard
+
+| Key    | Action |
+| ------ | ------ |
+| Escape | Close  |
+
 ## Accessibility
 
 <Callout title="Do not hide actions here">
@@ -115,3 +148,7 @@ Renders an item that opens a submenu, with a chevron.
 - The menu opens with a right click, and Escape closes it.
 - Disabled items stay visible and cannot be chosen.
 - Groups and separators give the menu a structure that assistive technology can read.
+
+## Related
+
+- [Dropdown menu](/documentation/components/dropdown-menu)

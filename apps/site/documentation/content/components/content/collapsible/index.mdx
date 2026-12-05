@@ -1,6 +1,7 @@
 ---
 title: Collapsible
 description: A trigger that shows and hides a piece of content.
+tags: [expand, show, hide]
 ---
 
 ## Usage
@@ -19,6 +20,15 @@ export function Example() {
 ```
 
 Use a collapsible when you want to choose the content of the trigger and arrange the layout yourself. For a ready-made titled section, use a [disclosure](/documentation/components/disclosure). For several sections in a group, use an [accordion](/documentation/components/accordion).
+
+## Anatomy
+
+```tsx
+<Collapsible>
+  <Collapsible.Trigger />
+  <Collapsible.Content />
+</Collapsible>
+```
 
 ## Examples
 
@@ -62,6 +72,12 @@ Renders a `<button>` of type `button` that shows or hides the content. It accept
 
 Renders the content in a `<div>`. It accepts the attributes of a `<div>`. The content stays in the page when it is hidden, so its state survives closing and opening.
 
+## Keyboard
+
+| Key          | Action        |
+| ------------ | ------------- |
+| Enter, Space | Open or close |
+
 ## Accessibility
 
 <Callout title="Say what it shows">
@@ -73,3 +89,8 @@ Renders the content in a `<div>`. It accepts the attributes of a `<div>`. The co
 - Enter and Space change the state.
 - The focus stays on the trigger when the content closes.
 - A disabled trigger cannot change the content.
+
+## Related
+
+- [Accordion](/documentation/components/accordion)
+- [Disclosure](/documentation/components/disclosure)

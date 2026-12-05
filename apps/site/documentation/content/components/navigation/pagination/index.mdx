@@ -1,6 +1,7 @@
 ---
 title: Pagination
 description: Moves between the pages of a long list of results, with the current page always marked.
+tags: [pages, paging]
 ---
 
 ## Usage
@@ -17,6 +18,15 @@ export function Example() {
 ```
 
 Use pagination when the results are split into numbered pages. You own the current page: pass it with `page`, and update it from `onPageChange`. For moving between the pages of a guide in order, use a [pager](/documentation/components/pager).
+
+## Anatomy
+
+```tsx
+<Pagination>
+  <Pagination.Previous />
+  <Pagination.Next />
+</Pagination>
+```
 
 ## Examples
 
@@ -87,3 +97,8 @@ Renders the numbered pages and the ellipses. It accepts the attributes of a `<di
 - Every control is a native button, so Enter and Space activate it.
 - Selecting the current page does nothing and does not call `onPageChange`.
 - A disabled pagination prevents every change.
+
+## Related
+
+- [Pager](/documentation/components/pager)
+- [Data table](/documentation/components/data-table)

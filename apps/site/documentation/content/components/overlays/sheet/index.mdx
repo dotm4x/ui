@@ -1,6 +1,7 @@
 ---
 title: Sheet
 description: A panel that slides in from an edge of the screen, for a longer task or for more detail than a dialog holds.
+tags: [drawer, side panel, bottom sheet]
 ---
 
 ## Usage
@@ -27,6 +28,23 @@ export function Example() {
 ```
 
 Use a sheet for a task or a set of options that needs more room than a [dialog](/documentation/components/dialog), while the page stays in sight behind it. It has the same parts as a dialog. `side` on the root chooses the edge it comes from.
+
+## Anatomy
+
+```tsx
+<Sheet>
+  <Sheet.Trigger />
+  <Sheet.Content>
+    <Sheet.Header>
+      <Sheet.Title />
+      <Sheet.Description />
+    </Sheet.Header>
+    <Sheet.Footer>
+      <Sheet.Close />
+    </Sheet.Footer>
+  </Sheet.Content>
+</Sheet>
+```
 
 ## Examples
 
@@ -88,6 +106,13 @@ Renders a button that closes the sheet. It accepts the props of a button, and it
 
 <ApiTypes />
 
+## Keyboard
+
+| Key    | Action                 |
+| ------ | ---------------------- |
+| Escape | Close                  |
+| Tab    | Moves inside the sheet |
+
 ## Accessibility
 
 <Callout title="Always give it a title">
@@ -97,3 +122,8 @@ Renders a button that closes the sheet. It accepts the props of a button, and it
 - The focus moves into the sheet when it opens, and returns to the element that opened it when it closes.
 - The Tab key stays inside the open sheet.
 - Escape closes the sheet, even when presses on the backdrop do not.
+
+## Related
+
+- [Dialog](/documentation/components/dialog)
+- [Sidebar](/documentation/components/sidebar)

@@ -67,6 +67,14 @@ export function parseFrontmatter(source: string, file: string): DocumentationFro
     frontmatter.status = record.status as NonNullable<DocumentationFrontmatter['status']>
   }
 
+  if (record.tags !== undefined) {
+    if (!Array.isArray(record.tags) || !record.tags.every((tag) => typeof tag === 'string')) {
+      throw new Error(`${file}: the tags must be a list of words.`)
+    }
+
+    frontmatter.tags = record.tags
+  }
+
   if (typeof record.sidebar === 'boolean') {
     frontmatter.sidebar = record.sidebar
   }

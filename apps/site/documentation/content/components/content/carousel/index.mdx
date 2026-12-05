@@ -1,6 +1,7 @@
 ---
 title: Carousel
 description: A row or a column of slides that people drag, step through, or jump through.
+tags: [slider, gallery, slides]
 ---
 
 ## Usage
@@ -28,6 +29,19 @@ A carousel shows a set of slides in a limited space, such as photos, cards, or t
 Use a carousel when the slides are alike and people can skip any of them. Do not put content in it that people must read to finish a task, because a slide that is out of view is easy to miss.
 
 The carousel fills the width of its container. The previous and next buttons sit over the slides, so leave a little room around the carousel if you do not want them to cover content, or move them with a class.
+
+## Anatomy
+
+```tsx
+<Carousel>
+  <Carousel.Content>
+    <Carousel.Item />
+  </Carousel.Content>
+  <Carousel.Previous />
+  <Carousel.Next />
+  <Carousel.Dots />
+</Carousel>
+```
 
 ## Examples
 
@@ -97,6 +111,13 @@ Renders a row of buttons, one for each slide, that jump straight to it. The butt
 
 <ApiTypes />
 
+## Keyboard
+
+| Key         | Action                      |
+| ----------- | --------------------------- |
+| Left, Right | Move the carousel           |
+| Up, Down    | Move it when it is vertical |
+
 ## Accessibility
 
 <Callout title="Name the carousel and its slides">
@@ -111,3 +132,8 @@ Renders a row of buttons, one for each slide, that jump straight to it. The butt
 - When focus moves to something inside a slide that is out of view, the carousel scrolls to that slide.
 - With reduced motion on, the carousel jumps to a slide instead of scrolling to it.
 - The carousel never moves by itself, so people have time to read each slide.
+
+## Related
+
+- [Lightbox](/documentation/components/lightbox)
+- [Scroll area](/documentation/components/scroll-area)

@@ -1,6 +1,7 @@
 ---
 title: Footer
 description: The bottom of a page, with the brand, groups of links, and the closing line.
+tags: [site footer, links]
 ---
 
 ## Usage
@@ -27,6 +28,20 @@ export function Example() {
 ```
 
 Use a footer once per page, at the end. `Footer.Content` holds the brand and the sections of links, and `Footer.Bottom` holds the closing line, such as a license or legal links.
+
+## Anatomy
+
+```tsx
+<Footer>
+  <Footer.Content>
+    <Footer.Brand />
+    <Footer.Section>
+      <Footer.Heading />
+    </Footer.Section>
+  </Footer.Content>
+  <Footer.Bottom />
+</Footer>
+```
 
 ## Examples
 
@@ -83,3 +98,7 @@ Holds the closing line. It renders a `<div>` and accepts its attributes.
 - A footer at the top level of the page is the content information landmark. Use a single one.
 - Choose the heading level with `as`, so the headings of the footer fit the outline of the page.
 - Use a list for each group of links, so the number of links is announced.
+
+## Related
+
+- [Header](/documentation/components/header)

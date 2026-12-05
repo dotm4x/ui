@@ -1,6 +1,7 @@
 ---
 title: Checkbox group
 description: Groups related checkboxes under one label and keeps their selected values together.
+tags: [multiple choice, options]
 ---
 
 ## Usage
@@ -19,6 +20,14 @@ export function Example() {
 ```
 
 Use a checkbox group when several options belong to one question and more than one can apply. The group holds the list of selected values, so you do not track each checkbox on its own. For a single option, use a [checkbox](/documentation/components/checkbox).
+
+## Anatomy
+
+```tsx
+<CheckboxGroup>
+  <CheckboxGroup.Item />
+</CheckboxGroup>
+```
 
 ## Examples
 
@@ -60,6 +69,12 @@ Renders a [checkbox](/documentation/components/checkbox) that belongs to the gro
 
 <ApiProps of="CheckboxGroup.Item" />
 
+## Keyboard
+
+| Key   | Action                    |
+| ----- | ------------------------- |
+| Space | Change the focused option |
+
 ## Accessibility
 
 <Callout title="Label the group">
@@ -71,3 +86,9 @@ Renders a [checkbox](/documentation/components/checkbox) that belongs to the gro
 - The description is linked to the group, and the description of an option is linked to its checkbox.
 - Every option is a native checkbox, so Space changes it and each one is reachable with Tab.
 - A disabled group disables all its options, and a disabled option cannot change the selection.
+
+## Related
+
+- [Checkbox](/documentation/components/checkbox)
+- [Radio group](/documentation/components/radio-group)
+- [Toggle group](/documentation/components/toggle-group)

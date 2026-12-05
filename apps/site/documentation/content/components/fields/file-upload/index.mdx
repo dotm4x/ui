@@ -1,6 +1,7 @@
 ---
 title: File upload
 description: Lets people choose files from their device, by browsing or by dropping them, and shows what they chose.
+tags: [dropzone, attachment, drag and drop]
 ---
 
 ## Usage
@@ -31,6 +32,27 @@ export function Example() {
 ```
 
 Compose the parts you need. The root checks every selection against the limits, keeps the files that pass, and reports the ones that do not. The same checks apply to the files that people browse and to the ones they drop.
+
+## Anatomy
+
+```tsx
+<FileUpload>
+  <FileUpload.Dropzone>
+    <FileUpload.Trigger />
+  </FileUpload.Dropzone>
+  <FileUpload.Trigger />
+  <FileUpload.List>
+    <FileUpload.Item>
+      <FileUpload.Preview />
+      <FileUpload.Name />
+      <FileUpload.Size />
+      <FileUpload.Remove />
+    </FileUpload.Item>
+  </FileUpload.List>
+  <FileUpload.Rejections />
+  <FileUpload.Clear />
+</FileUpload>
+```
 
 ## Examples
 
@@ -127,3 +149,7 @@ Lists the files that were rejected and the reason for each one. It accepts the a
 - Rejected files are announced politely, with the reason for each one.
 - Name the upload with a visible label or an `aria-label`, and say the limits in text before people choose.
 - A disabled or read-only upload cannot add or remove files.
+
+## Related
+
+- [Image cropper](/documentation/components/image-cropper)

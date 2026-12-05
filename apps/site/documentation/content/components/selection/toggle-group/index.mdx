@@ -1,6 +1,7 @@
 ---
 title: Toggle group
 description: Gathers related toggles, with one pressed at a time or several at once.
+tags: [button group, formatting]
 ---
 
 ## Usage
@@ -20,6 +21,14 @@ export function Example() {
 ```
 
 Use a toggle group for related options that take effect at once, such as the formatting buttons of a toolbar. Set `type="single"` when only one can be pressed, and `type="multiple"` when any combination can. For one independent value, use a [toggle](/documentation/components/toggle).
+
+## Anatomy
+
+```tsx
+<ToggleGroup>
+  <ToggleGroup.Item />
+</ToggleGroup>
+```
 
 ## Examples
 
@@ -77,6 +86,12 @@ Renders a toggle that belongs to the group. It forwards its ref and the attribut
 
 <ApiTypes />
 
+## Keyboard
+
+| Key        | Action                 |
+| ---------- | ---------------------- |
+| Arrow keys | Move between the items |
+
 ## Accessibility
 
 <Callout title="Name the group">
@@ -87,3 +102,9 @@ Renders a toggle that belongs to the group. It forwards its ref and the attribut
 - Every item is a native button, and its pressed state is exposed to assistive technology.
 - The arrow keys move between items, following the orientation of the group.
 - A disabled group disables all its items, and a disabled item cannot be pressed.
+
+## Related
+
+- [Toggle](/documentation/components/toggle)
+- [Segmented control](/documentation/components/segmented-control)
+- [Toolbar](/documentation/components/toolbar)

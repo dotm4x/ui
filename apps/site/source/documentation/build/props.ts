@@ -56,7 +56,9 @@ export async function readProps(of: string): Promise<PropDoc[]> {
 
 /** The types a page names: in the tables it writes and in the ones generated for its parts. */
 export async function pageTypeNames(source: string): Promise<string[]> {
-  const rows = source.split('\n').filter((line) => line.startsWith('|'))
+  // The words of a keyboard table, such as Space or Close, are not types.
+  const written = source.replace(/\n## Keyboard\n[\s\S]*?(?=\n## |$)/, '')
+  const rows = written.split('\n').filter((line) => line.startsWith('|'))
   const parts = [...source.matchAll(/<ApiProps of="([^"]+)" \/>/g)].map(([, of = '']) => of)
   const generated = (await Promise.all(parts.map(readProps))).flat().map((prop) => prop.type)
 

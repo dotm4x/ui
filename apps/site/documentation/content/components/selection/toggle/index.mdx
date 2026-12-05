@@ -1,6 +1,7 @@
 ---
 title: Toggle
 description: A button that stays pressed or not, for one independent on or off value.
+tags: [pressed, button]
 ---
 
 ## Usage
@@ -65,6 +66,12 @@ Renders a `<button>` that keeps a pressed state. It forwards its ref and the att
 
 <ApiTypes />
 
+## Keyboard
+
+| Key          | Action           |
+| ------------ | ---------------- |
+| Enter, Space | Press or release |
+
 ## Accessibility
 
 <Callout title="Name icon-only toggles">
@@ -76,3 +83,9 @@ Renders a `<button>` that keeps a pressed state. It forwards its ref and the att
 - The pressed state is exposed to assistive technology, so the name should describe the value and not the state.
 - A disabled toggle uses the native `disabled` attribute and leaves the tab order.
 - The press animation is skipped when the reduced motion preference is on.
+
+## Related
+
+- [Toggle group](/documentation/components/toggle-group)
+- [Switch](/documentation/components/switch)
+- [Button](/documentation/components/button)

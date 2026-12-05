@@ -1,6 +1,7 @@
 ---
 title: Navigation menu
 description: The main navigation of a site, as a row of links and dropdown panels, or as a stacked list.
+tags: [menu, mega menu, navbar]
 ---
 
 ## Usage
@@ -27,6 +28,25 @@ export function Example() {
 ```
 
 Use a navigation menu for the main destinations of a site. An item is either a link or a trigger that opens a panel with more links. In a [header](/documentation/components/header) it collapses into a panel on narrow screens.
+
+## Anatomy
+
+```tsx
+<NavigationMenu>
+  <NavigationMenu.List>
+    <NavigationMenu.Item>
+      <NavigationMenu.Link />
+      <NavigationMenu.Trigger />
+      <NavigationMenu.Content>
+        <NavigationMenu.Link />
+        <NavigationMenu.Group>
+          <NavigationMenu.Link />
+        </NavigationMenu.Group>
+      </NavigationMenu.Content>
+    </NavigationMenu.Item>
+  </NavigationMenu.List>
+</NavigationMenu>
+```
 
 ## Examples
 
@@ -94,6 +114,13 @@ Renders a link. It accepts the attributes of an anchor.
 
 <ApiTypes />
 
+## Keyboard
+
+| Key        | Action                    |
+| ---------- | ------------------------- |
+| Arrow keys | Move between the triggers |
+| Escape     | Close the panel           |
+
 ## Accessibility
 
 <Callout title="Name the landmark">
@@ -105,3 +132,8 @@ Renders a link. It accepts the attributes of an anchor.
 - A trigger is linked to its panel and reports whether it is open.
 - The keyboard opens a panel and moves the focus into it, the arrow keys move between the triggers, and Escape closes a panel.
 - A hover is never the only way to open a panel.
+
+## Related
+
+- [Header](/documentation/components/header)
+- [Dropdown menu](/documentation/components/dropdown-menu)

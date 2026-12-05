@@ -1,6 +1,7 @@
 ---
 title: Callout
 description: A message inside the page that draws attention to something people should know.
+tags: [note, tip, warning, alert]
 ---
 
 ## Usage
@@ -24,6 +25,18 @@ export function Example() {
 ```
 
 Use a callout for a message that belongs to the content around it, such as a note, a warning, or the result of an action. It stays in the page until the content changes. For a message that appears and goes away on its own, use a [toast](/documentation/components/toast).
+
+## Anatomy
+
+```tsx
+<Callout>
+  <Callout.Icon />
+  <Callout.Content>
+    <Callout.Title />
+    <Callout.Actions />
+  </Callout.Content>
+</Callout>
+```
 
 ## Examples
 
@@ -98,3 +111,8 @@ Groups the actions of the callout. It renders a `<div>` and accepts its attribut
 - Do not use color as the only sign of the variant. Write a title that says it.
 - The dismiss button is a native button with a name, "Dismiss" by default. Change it for other languages with `dismissLabel`. When the message is dismissed, move the focus to something sensible, because the button that had it is gone.
 - Use a heading element for the title when it should appear in the outline of the page.
+
+## Related
+
+- [Banner](/documentation/components/banner)
+- [Toast](/documentation/components/toast)

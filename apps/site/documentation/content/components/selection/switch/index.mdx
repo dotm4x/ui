@@ -1,6 +1,7 @@
 ---
 title: Switch
 description: Turns one setting on or off, and the change applies at once.
+tags: [toggle, on off, boolean]
 ---
 
 ## Usage
@@ -61,6 +62,12 @@ Renders a native `<input type="checkbox" role="switch">` with an optional label,
 
 <ApiProps of="Switch" />
 
+## Keyboard
+
+| Key   | Action                    |
+| ----- | ------------------------- |
+| Space | Change the focused option |
+
 ## Accessibility
 
 <Callout title="Name every switch">
@@ -73,3 +80,8 @@ Renders a native `<input type="checkbox" role="switch">` with an optional label,
 - The description and the error are linked to the input, and the error is announced politely when it appears.
 - The state does not rely on color. The knob sits at one end of the track when the switch is off and at the other end when it is on.
 - A disabled switch uses the native `disabled` attribute and cannot be changed.
+
+## Related
+
+- [Checkbox](/documentation/components/checkbox)
+- [Toggle](/documentation/components/toggle)

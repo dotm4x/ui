@@ -1,6 +1,7 @@
 ---
 title: Item
 description: A row with media, a title, a description, and actions.
+tags: [row, list, entry]
 ---
 
 ## Usage
@@ -20,6 +21,19 @@ export function Example() {
     </Item.Group>
   )
 }
+```
+
+## Anatomy
+
+```tsx
+<Item>
+  <Item.Media />
+  <Item.Content>
+    <Item.Title />
+    <Item.Description />
+  </Item.Content>
+  <Item.Actions />
+</Item>
 ```
 
 ## Examples
@@ -75,3 +89,8 @@ Controls at the end.
 ## Accessibility
 
 An item that is a link or a button must not hold other controls in `Item.Actions`.
+
+## Related
+
+- [Card](/documentation/components/card)
+- [Description list](/documentation/components/description-list)

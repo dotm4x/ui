@@ -1,6 +1,7 @@
 ---
 title: Calendar
 description: Shows one month at a time so people can choose a date.
+tags: [date, month]
 ---
 
 ## Usage
@@ -77,6 +78,15 @@ Renders a `<div>` with the month and its days. It forwards its ref and the attri
 
 <ApiTypes />
 
+## Keyboard
+
+| Key                        | Action                   |
+| -------------------------- | ------------------------ |
+| Arrow keys                 | Move by day or week      |
+| Home, End                  | Start or end of the week |
+| Page Up, Page Down         | Move by month            |
+| Shift + Page Up, Page Down | Move by year             |
+
 ## Accessibility
 
 <Callout title="Dates carry no time">
@@ -89,3 +99,8 @@ Renders a `<div>` with the month and its days. It forwards its ref and the attri
 - Page Up and Page Down move by month, and with Shift they move by year.
 - A disabled date can receive focus, and it cannot be chosen.
 - The focus never leaves the allowed range of `minDate` and `maxDate`.
+
+## Related
+
+- [Date picker](/documentation/components/date-picker)
+- [Date range picker](/documentation/components/date-range-picker)

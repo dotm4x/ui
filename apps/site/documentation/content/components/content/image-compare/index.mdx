@@ -1,6 +1,7 @@
 ---
 title: Image compare
 description: Two pictures of the same thing, laid over each other, with a divider that people drag.
+tags: [before after, slider, diff]
 ---
 
 ## Usage
@@ -54,6 +55,14 @@ It accepts the attributes of a `div`. `ref` is forwarded to the outer element.
 
 <ApiTypes />
 
+## Keyboard
+
+| Key                | Action           |
+| ------------------ | ---------------- |
+| Arrow keys         | Move the divider |
+| Page Up, Page Down | Move it further  |
+| Home, End          | Go to the ends   |
+
 ## Accessibility
 
 <Callout title="Describe both pictures">
@@ -62,3 +71,8 @@ It accepts the attributes of a `div`. `ref` is forwarded to the outer element.
 
 - The divider is a slider: the arrow keys move it, Page Up and Page Down move it further, and Home and End go to the ends.
 - Its name and value are in English by default. Change them with `label` and `getValueText`.
+
+## Related
+
+- [Image zoom](/documentation/components/image-zoom)
+- [Slider](/documentation/components/slider)

@@ -1,6 +1,7 @@
 ---
 title: Inline edit
 description: Text that turns into a field where it is.
+tags: [editable, rename, edit in place]
 ---
 
 ## Usage
@@ -50,7 +51,20 @@ It accepts the attributes of a `span`.
 
 <ApiTypes />
 
+## Keyboard
+
+| Key                | Action              |
+| ------------------ | ------------------- |
+| Enter              | Save                |
+| Ctrl / Cmd + Enter | Save when multiline |
+| Escape             | Cancel              |
+
 ## Accessibility
 
 - Enter saves and Escape cancels. With `multiline`, Ctrl or Command with Enter saves.
 - Leaving the field saves too, unless the text is not valid.
+
+## Related
+
+- [Input](/documentation/components/input)
+- [Textarea](/documentation/components/textarea)

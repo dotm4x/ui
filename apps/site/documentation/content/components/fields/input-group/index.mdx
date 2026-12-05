@@ -1,6 +1,7 @@
 ---
 title: Input group
 description: A field and the controls around it, in one box.
+tags: [addon, prefix, suffix]
 ---
 
 ## Usage
@@ -23,6 +24,18 @@ export function Example() {
 An input group puts a field and the controls that belong to it inside one box, with one border and one focus ring. Use it for a message box with its actions, a search field with its button, or a value with a prefix or a unit. For a field with only an icon at either side, [input](/documentation/components/input) is enough. To join separate controls that keep their own boxes, use [control group](/documentation/components/control-group).
 
 The group is made of a field, `InputGroup.Input` or `InputGroup.Textarea`, and any number of `InputGroup.Addon`. An addon holds text, icons, buttons, or any other control, and `align` decides where it sits.
+
+## Anatomy
+
+```tsx
+<InputGroup>
+  <InputGroup.Textarea />
+  <InputGroup.Addon>
+    <InputGroup.Text />
+  </InputGroup.Addon>
+  <InputGroup.Input />
+</InputGroup>
+```
 
 ## Examples
 
@@ -115,3 +128,8 @@ Renders static text, such as a prefix, a unit, or a counter, inside an addon. It
 - Icons that only decorate are hidden from assistive technology with `aria-hidden`.
 - The focus ring shows around the whole group while the field or any control inside it has focus.
 - A disabled group disables the field and leaves the tab order; disable the buttons inside it too. A read-only field stays focusable and can be selected.
+
+## Related
+
+- [Input](/documentation/components/input)
+- [Control group](/documentation/components/control-group)

@@ -4,6 +4,8 @@ export interface SearchEntry {
   label: string
   href: string
   description?: string | undefined
+  /** Other words that find the entry. */
+  keywords?: string[] | undefined
   /** The name of a sidebar icon. */
   icon?: string | undefined
 }
@@ -44,10 +46,11 @@ export function searchGroups(pages: readonly DocumentationPage[]): SearchGroup[]
     label,
     items: pages
       .filter((page) => groupOf(page.path) === label)
-      .map((page) => ({
+      .map((page): SearchEntry => ({
         label: page.frontmatter.title,
         href: page.path,
         description: page.frontmatter.description,
+        keywords: page.frontmatter.tags,
         icon: iconOf(page, pages),
       })),
   }))

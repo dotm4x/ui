@@ -1,6 +1,7 @@
 ---
 title: Time picker
 description: A field that opens a list of hours and minutes so people can choose a time.
+tags: [time, hour, clock, field]
 ---
 
 ## Usage
@@ -65,6 +66,13 @@ Renders a `<button>` that opens the list of times. It forwards its ref and the a
 
 <ApiTypes />
 
+## Keyboard
+
+| Key          | Action         |
+| ------------ | -------------- |
+| Enter, Space | Open the popup |
+| Escape       | Close it       |
+
 ## Accessibility
 
 <Callout title="Name the picker">
@@ -76,3 +84,7 @@ Renders a `<button>` that opens the list of times. It forwards its ref and the a
 - Times outside `minTime` and `maxTime` cannot be chosen.
 - A disabled or read-only picker cannot open its popup.
 - Ranges that cross midnight are not supported. Use two pickers for them.
+
+## Related
+
+- [Date picker](/documentation/components/date-picker)

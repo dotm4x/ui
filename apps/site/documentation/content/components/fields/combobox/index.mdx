@@ -1,6 +1,7 @@
 ---
 title: Combobox
 description: A text field that filters a list of options as people type, so they can choose one.
+tags: [autocomplete, search, dropdown, typeahead]
 ---
 
 ## Usage
@@ -27,6 +28,22 @@ export function Example() {
 ```
 
 Use a combobox when the list is long, or when people know what they are looking for and can type it. For a short list, use a [select](/documentation/components/select) or a [radio group](/documentation/components/radio-group). The options come from the `items` prop, so the list filters itself.
+
+## Anatomy
+
+```tsx
+<Combobox>
+  <Combobox.Input>
+    <Combobox.Clear />
+    <Combobox.Trigger />
+  </Combobox.Input>
+  <Combobox.Content>
+    <Combobox.List />
+    <Combobox.Empty />
+  </Combobox.Content>
+  <Combobox.Trigger />
+</Combobox>
+```
 
 ## Examples
 
@@ -136,6 +153,14 @@ Renders a line between groups.
 
 <ApiTypes />
 
+## Keyboard
+
+| Key        | Action                   |
+| ---------- | ------------------------ |
+| Arrow keys | Move through the options |
+| Enter      | Choose the option        |
+| Escape     | Close the list           |
+
 ## Accessibility
 
 <Callout title="Label the field">
@@ -146,3 +171,9 @@ Renders a line between groups.
 - Disabled options never become the highlighted option, and they cannot be chosen.
 - `Combobox.Empty` says when nothing matches, so an empty list is not mistaken for a loading list.
 - The selected value stays known when the text changes, even if it no longer matches.
+
+## Related
+
+- [Select](/documentation/components/select)
+- [Command](/documentation/components/command)
+- [Mentions input](/documentation/components/mentions-input)

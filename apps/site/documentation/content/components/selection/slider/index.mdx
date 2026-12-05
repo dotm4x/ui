@@ -1,6 +1,7 @@
 ---
 title: Slider
 description: Chooses a number, or a range of numbers, by moving a handle along a track.
+tags: [range, volume]
 ---
 
 ## Usage
@@ -83,6 +84,14 @@ Renders a `<div>` with one handle for a single value or two for a range. It forw
 
 <ApiTypes />
 
+## Keyboard
+
+| Key                | Action                    |
+| ------------------ | ------------------------- |
+| Arrow keys         | Change by one step        |
+| Page Up, Page Down | Change by a larger step   |
+| Home, End          | Smallest or largest value |
+
 ## Accessibility
 
 <Callout title="Name the slider">
@@ -95,3 +104,8 @@ Renders a `<div>` with one handle for a single value or two for a range. It forw
 - The description and the error are linked to the slider.
 - A disabled slider does not respond to the keyboard, and a read-only slider keeps its value in the form.
 - The handles skip their animation when the reduced motion preference is on.
+
+## Related
+
+- [Number field](/documentation/components/number-field)
+- [Meter](/documentation/components/meter)

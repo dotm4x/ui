@@ -1,6 +1,7 @@
 ---
 title: Cursor card
 description: A card that opens when the cursor enters a zone and moves with the cursor.
+tags: [follow cursor, preview]
 ---
 
 ## Usage
@@ -25,6 +26,15 @@ export function Example() {
 A cursor card shows information about the spot under the cursor, such as the value of a chart at that point. It opens when the cursor enters the zone, follows the cursor while it stays inside, and closes when the cursor leaves. The card does not take the pointer, so it never gets in the way of what is under it.
 
 Give the content a function and it receives the position of the cursor inside the zone, so the card can show the value that belongs to that position. For a label anchored to a fixed element, use a [tooltip](/documentation/components/tooltip), and for richer content that people can move into, a [hover card](/documentation/components/hover-card).
+
+## Anatomy
+
+```tsx
+<CursorCard>
+  <CursorCard.Zone />
+  <CursorCard.Content />
+</CursorCard>
+```
 
 ## Examples
 
@@ -87,3 +97,8 @@ Renders the card. It accepts the attributes of a `<div>`, except `children`.
 - The card does not take the pointer, so people can click, select, and drag what is under it.
 - Opening from the keyboard works when the zone can take focus. The card then sits beside the focused element, because there is no cursor to follow.
 - The card enters and leaves with the same motion as the other overlays, and the motion is removed when reduced motion is on.
+
+## Related
+
+- [Hover card](/documentation/components/hover-card)
+- [Tooltip](/documentation/components/tooltip)

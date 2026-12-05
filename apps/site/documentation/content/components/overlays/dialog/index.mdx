@@ -1,6 +1,7 @@
 ---
 title: Dialog
 description: A window above the page that asks for a decision or a short piece of input, and blocks the rest of the page until it closes.
+tags: [modal, popup, window]
 ---
 
 ## Usage
@@ -27,6 +28,23 @@ export function Example() {
 ```
 
 Use a dialog when people must answer before they continue, such as confirming a destructive action or filling a short form. Keep the content short, and give it a clear title. For extra content that people can ignore, use a [popover](/documentation/components/popover). For a panel that holds a longer task, use a [sheet](/documentation/components/sheet).
+
+## Anatomy
+
+```tsx
+<Dialog>
+  <Dialog.Trigger />
+  <Dialog.Content>
+    <Dialog.Header>
+      <Dialog.Title />
+      <Dialog.Description />
+    </Dialog.Header>
+    <Dialog.Footer>
+      <Dialog.Close />
+    </Dialog.Footer>
+  </Dialog.Content>
+</Dialog>
+```
 
 ## Examples
 
@@ -88,6 +106,13 @@ Renders a button that closes the dialog. It accepts the props of a button, and i
 
 <ApiTypes />
 
+## Keyboard
+
+| Key    | Action                  |
+| ------ | ----------------------- |
+| Escape | Close                   |
+| Tab    | Moves inside the dialog |
+
 ## Accessibility
 
 <Callout title="Always give it a title">
@@ -99,3 +124,9 @@ Renders a button that closes the dialog. It accepts the props of a button, and i
 - The dialog is modal: it keeps people in it until they close it.
 - Escape closes the dialog, even when presses on the backdrop do not.
 - Keep a way to close the dialog that works with the keyboard.
+
+## Related
+
+- [Alert dialog](/documentation/components/alert-dialog)
+- [Sheet](/documentation/components/sheet)
+- [Popover](/documentation/components/popover)

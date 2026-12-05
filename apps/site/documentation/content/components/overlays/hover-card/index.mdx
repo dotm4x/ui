@@ -1,6 +1,7 @@
 ---
 title: Hover card
 description: A card with extra information that opens when the pointer enters an element.
+tags: [preview, popup]
 ---
 
 ## Usage
@@ -23,6 +24,15 @@ export function Example() {
 A hover card shows a little more about an element, such as the profile behind a mention or the preview of a link, without leaving the page. It opens when the pointer enters the trigger or the trigger gets keyboard focus, and it closes when the pointer leaves both the trigger and the card. People can move the pointer into the card, so it can hold links and other controls.
 
 Use a [tooltip](/documentation/components/tooltip) for a short label with no interaction, and a [popover](/documentation/components/popover) when the content should open on a click.
+
+## Anatomy
+
+```tsx
+<HoverCard>
+  <HoverCard.Trigger />
+  <HoverCard.Content />
+</HoverCard>
+```
 
 ## Examples
 
@@ -72,6 +82,12 @@ Renders the card. It accepts the attributes of a `<div>`.
 
 <ApiTypes />
 
+## Keyboard
+
+| Key    | Action |
+| ------ | ------ |
+| Escape | Close  |
+
 ## Accessibility
 
 <Callout title="Keep the card supplementary">
@@ -84,3 +100,9 @@ Renders the card. It accepts the attributes of a `<div>`.
 - The pointer can move from the trigger into the card without closing it, so links and controls inside work with a mouse.
 - The card and its content are not announced when they open. Anything essential must also be on the page.
 - The card enters and leaves with the same motion as the other overlays, and the motion is removed when reduced motion is on.
+
+## Related
+
+- [Tooltip](/documentation/components/tooltip)
+- [Popover](/documentation/components/popover)
+- [Cursor card](/documentation/components/cursor-card)

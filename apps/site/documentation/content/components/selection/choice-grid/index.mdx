@@ -1,6 +1,7 @@
 ---
 title: Choice grid
 description: Cards to choose one of, by looking.
+tags: [tiles, options, picker]
 ---
 
 ## Usage
@@ -24,6 +25,17 @@ export function Example() {
 ```
 
 A choice grid offers options that are easier to tell apart by their picture, such as templates, themes, or layouts. For options that are only words, use a [radio group](/documentation/components/radio-group).
+
+## Anatomy
+
+```tsx
+<ChoiceGrid>
+  <ChoiceGrid.Item>
+    <ChoiceGrid.Media />
+    <ChoiceGrid.Title />
+  </ChoiceGrid.Item>
+</ChoiceGrid>
+```
 
 ## Examples
 
@@ -62,3 +74,8 @@ With `asChild` the only child is the card itself, such as the link of a router, 
 ### ChoiceGrid.Media, ChoiceGrid.Title, ChoiceGrid.Description
 
 The picture, the name, and a line under it. Each renders a `<span>`.
+
+## Related
+
+- [Radio group](/documentation/components/radio-group)
+- [Segmented control](/documentation/components/segmented-control)

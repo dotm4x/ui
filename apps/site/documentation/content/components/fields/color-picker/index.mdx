@@ -1,6 +1,7 @@
 ---
 title: Color picker
 description: A field that shows a color and opens a panel to change it.
+tags: [color, field, hex]
 ---
 
 ## Usage
@@ -47,8 +48,20 @@ A `<button>` with its label and messages. It takes the attributes of a button.
 
 <ApiTypes />
 
+## Keyboard
+
+| Key          | Action                           |
+| ------------ | -------------------------------- |
+| Enter, Space | Open the panel                   |
+| Escape       | Close it and return to the field |
+
 ## Accessibility
 
 - The `label` names the button, and `description` and `error` are read with it.
 - The picker opens in a dialog: `Escape` closes it and returns the focus to the field.
 - The value is also written as text, so the color is never told by the swatch alone.
+
+## Related
+
+- [Color panel](/documentation/components/color-panel)
+- [Date picker](/documentation/components/date-picker)

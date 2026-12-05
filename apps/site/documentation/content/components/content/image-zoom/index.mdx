@@ -1,6 +1,7 @@
 ---
 title: Image zoom
 description: Shows an image larger, in the middle of the screen over a blurred page, where it can be zoomed.
+tags: [magnify, photo, fullscreen]
 ---
 
 ## Usage
@@ -25,6 +26,22 @@ An image zoom lets people look at a picture in more detail without leaving the p
 It is built on a modal dialog, so the focus stays inside it, Escape closes it, and the page behind it cannot be used until it is closed.
 
 The trigger takes one `img` as its child, and the enlarged image uses its source. To show a sharper file when it is enlarged, pass `src` to `ImageZoom.Content`. The move from the trigger to the middle of the screen looks best when the image in the trigger shows the whole picture, with the same proportions, and not a cropped part of it.
+
+## Anatomy
+
+```tsx
+<ImageZoom>
+  <ImageZoom.Trigger />
+  <ImageZoom.Content>
+    <ImageZoom.Toolbar>
+      <ImageZoom.ZoomOut />
+      <ImageZoom.ZoomIn />
+      <ImageZoom.Close />
+    </ImageZoom.Toolbar>
+    <ImageZoom.Caption />
+  </ImageZoom.Content>
+</ImageZoom>
+```
 
 ## Examples
 
@@ -104,6 +121,15 @@ One `ImageZoom` can have several triggers. Give each trigger a `value`, and cont
 - `+` and `-` zoom, `0` goes back to the size it had, and the arrow keys move a zoomed image.
 - A press on the blurred background, Escape, or the close button closes it.
 
+## Keyboard
+
+| Key        | Action                  |
+| ---------- | ----------------------- |
+| +, -       | Zoom in or out          |
+| 0          | Reset the zoom          |
+| Arrow keys | Move around the picture |
+| Escape     | Close                   |
+
 ## Accessibility
 
 <Callout title="Describe the image">
@@ -116,3 +142,8 @@ One `ImageZoom` can have several triggers. Give each trigger a `value`, and cont
 - Everything the pointer does has a key: `+`, `-`, `0`, and the arrow keys, and the toolbar buttons are native buttons.
 - With reduced motion on, the image appears in the middle of the screen and goes away without moving, and zooming does not animate. With reduced transparency on, the background is not blurred.
 - The blurred background and the toolbar are never the only way to close: Escape always works.
+
+## Related
+
+- [Lightbox](/documentation/components/lightbox)
+- [Magnifier](/documentation/components/magnifier)

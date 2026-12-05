@@ -1,6 +1,7 @@
 ---
 title: Data table
 description: A table with sorting, filtering, row selection, column visibility, and pages.
+tags: [grid, rows, sort, filter, pagination]
 ---
 
 ## Usage
@@ -25,6 +26,13 @@ export function Example({ people }: { people: Person[] }) {
 ```
 
 Use a data table for larger sets of data that people sort, filter, and page through. It is built on TanStack Table, so you describe the columns with its column definitions. For a small table that you lay out by hand, use a [table](/documentation/components/table).
+
+## Anatomy
+
+```tsx
+<DataTableColumnHeader />
+<DataTable />
+```
 
 ## Examples
 
@@ -99,3 +107,8 @@ The page controls. Use it in a custom layout.
 - The checkboxes for selection are named "Select all rows on this page" and "Select row".
 - Sorting works through the header of each column.
 - Mark actions in a row with a name that says which row they belong to.
+
+## Related
+
+- [Table](/documentation/components/table)
+- [Pagination](/documentation/components/pagination)

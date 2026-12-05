@@ -1,6 +1,7 @@
 ---
 title: Infinite canvas
 description: A surface with no edges, to pan and zoom what is on it.
+tags: [board, pan, zoom, whiteboard]
 ---
 
 ## Usage
@@ -22,6 +23,16 @@ export function Example() {
 ```
 
 An infinite canvas is the base of an editor: a board, a diagram, or a preview that people move around and look at closely. It fills the box it is in, so give it or its parent a height. What is on it stays interactive.
+
+## Anatomy
+
+```tsx
+<InfiniteCanvas>
+  <InfiniteCanvas.Background />
+  <InfiniteCanvas.Content />
+  <InfiniteCanvas.Controls />
+</InfiniteCanvas>
+```
 
 ## Examples
 
@@ -75,3 +86,8 @@ Returns `view`, `zoomTo`, `zoomIn`, `zoomOut`, `panBy`, and `fit`.
 ## Types
 
 <ApiTypes />
+
+## Related
+
+- [Resizable](/documentation/components/resizable)
+- [Scroll area](/documentation/components/scroll-area)

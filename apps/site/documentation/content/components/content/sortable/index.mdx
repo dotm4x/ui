@@ -1,6 +1,7 @@
 ---
 title: Sortable
 description: A list that people put in order, by dragging or with the keyboard.
+tags: [drag and drop, reorder, list]
 ---
 
 ## Usage
@@ -25,6 +26,14 @@ export function Example() {
 A sortable list lets people choose the order of a few things, such as tasks, columns, or steps. Each item has a handle to drag it by, so that the rest of it can be pressed and scrolled as usual.
 
 The list is controlled: keep the order in your state, and render one `Sortable.Item` for each value, in that order. Each value must be different from the others.
+
+## Anatomy
+
+```tsx
+<Sortable>
+  <Sortable.Item />
+</Sortable>
+```
 
 ## Examples
 
@@ -56,6 +65,15 @@ It accepts the attributes of a `ul`.
 
 <ApiTypes />
 
+## Keyboard
+
+| Key          | Action                   |
+| ------------ | ------------------------ |
+| Space, Enter | Pick up or drop the item |
+| Arrow keys   | Move the picked item     |
+| Home, End    | Take it to the ends      |
+| Escape       | Put it back              |
+
 ## Accessibility
 
 <Callout title="Name every item">
@@ -65,3 +83,8 @@ It accepts the attributes of a `ul`.
 - Space or Enter on a handle picks its item up. The arrow keys of the list move it, and Home and End take it to the ends.
 - Space or Enter drops it, and so does moving the focus away. Escape puts it back where it was.
 - Each move is announced, in English.
+
+## Related
+
+- [Tree](/documentation/components/tree)
+- [Item](/documentation/components/item)

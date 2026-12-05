@@ -1,6 +1,7 @@
 ---
 title: Accordion
 description: A stack of sections that people open and close one at a time or together.
+tags: [expand, faq, collapse]
 ---
 
 ## Usage
@@ -23,6 +24,14 @@ export function Example() {
 ```
 
 Use an accordion for a group of related sections, such as questions and answers, where people read a few and skip the rest. For one section on its own, use a [disclosure](/documentation/components/disclosure). To build your own trigger, use a [collapsible](/documentation/components/collapsible).
+
+## Anatomy
+
+```tsx
+<Accordion>
+  <Accordion.Item />
+</Accordion>
+```
 
 ## Examples
 
@@ -64,6 +73,14 @@ One section with a trigger and a panel.
 
 <ApiProps of="Accordion.Item" />
 
+## Keyboard
+
+| Key          | Action                        |
+| ------------ | ----------------------------- |
+| Enter, Space | Open or close the item        |
+| Arrow keys   | Move between the titles       |
+| Home, End    | Go to the first or last title |
+
 ## Accessibility
 
 <Callout title="Write clear titles">
@@ -75,3 +92,9 @@ One section with a trigger and a panel.
 - Enter and Space open and close an item.
 - The arrow keys move the focus between the titles, and Home and End go to the first and last. Disabled items are skipped.
 - Keep the headings of the page in order, since the titles are level 3 headings.
+
+## Related
+
+- [Collapsible](/documentation/components/collapsible)
+- [Disclosure](/documentation/components/disclosure)
+- [Tabs](/documentation/components/tabs)

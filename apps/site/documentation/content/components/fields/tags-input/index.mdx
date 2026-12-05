@@ -1,6 +1,7 @@
 ---
 title: Tags input
 description: A field where people write several tags, each shown as a chip they can remove.
+tags: [chips, tokens, multiple values]
 ---
 
 ## Usage
@@ -45,6 +46,15 @@ It accepts the attributes of a text `input`, and these props. `ref` is forwarded
 
 <ApiProps of="TagsInput" />
 
+## Keyboard
+
+| Key               | Action                                      |
+| ----------------- | ------------------------------------------- |
+| Enter             | Add the written tag                         |
+| Backspace         | Remove the last tag when the field is empty |
+| Ctrl / Cmd + A    | Select every tag                            |
+| Backspace, Delete | Remove the selected tags                    |
+
 ## Accessibility
 
 <Callout title="Always give it a label">
@@ -58,3 +68,8 @@ It accepts the attributes of a text `input`, and these props. `ref` is forwarded
 - Each tag has a button that removes it, reached with Tab, and named after the tag. Change the names for other languages with `getRemoveLabel`.
 - Added and removed tags are announced, in English.
 - The error is announced when it appears, and is linked to the input along with the description.
+
+## Related
+
+- [Combobox](/documentation/components/combobox)
+- [Mentions input](/documentation/components/mentions-input)

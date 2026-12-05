@@ -1,6 +1,7 @@
 ---
 title: Chart
 description: Bars, lines, and areas that show how values change across positions, with a tooltip that follows the cursor.
+tags: [graph, data, visualization]
 ---
 
 ## Usage
@@ -34,6 +35,23 @@ A chart shows how one or more values change across a row of positions, such as a
 The data is a list of rows. `xKey` names the field that labels each row along the bottom, and every other numeric field can be a series. `config` names each series for the legend and the tooltip, and gives it a color. Without a color, series take the `--frontier-color-chart-*` tokens in order, which hold up in the light and the dark mode.
 
 The chart fills the width of its container and keeps the height you give the plot, so set the width on the container. It draws categories along the x axis, with each row in an equal slot. Stacked series, scatter plots, and circular charts are not part of this component yet.
+
+## Anatomy
+
+```tsx
+<Chart>
+  <Chart.Legend />
+  <Chart.Plot>
+    <Chart.Grid />
+    <Chart.XAxis />
+    <Chart.YAxis />
+    <Chart.Bar />
+    <Chart.Tooltip />
+    <Chart.Area />
+    <Chart.Line />
+  </Chart.Plot>
+</Chart>
+```
 
 ## Examples
 
@@ -160,3 +178,8 @@ Renders a list that names each series with its color. It renders a `<ul>`, forwa
 - Color is not the only way to tell series apart: the legend and the tooltip name each series, and the table has a column for each one. When series must be told apart at a glance, mark the points with `dots` or give the series different shapes, such as a bar and a line.
 - Each color of the series palette keeps at least 3:1 contrast against a surface in both modes.
 - The grid, axes, and marks are hidden from assistive technology, because the table carries the data.
+
+## Related
+
+- [Stat](/documentation/components/stat)
+- [Table](/documentation/components/table)

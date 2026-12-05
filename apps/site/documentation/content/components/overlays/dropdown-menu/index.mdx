@@ -1,6 +1,7 @@
 ---
 title: Dropdown menu
 description: A list of actions that opens from a button.
+tags: [menu, actions, dropdown]
 ---
 
 ## Usage
@@ -22,6 +23,32 @@ export function Example() {
 ```
 
 Use a dropdown menu to offer several actions from one button, without taking space on the page. Choosing an item runs its action and closes the menu. To choose a value for a field, use a [select](/documentation/components/select). For actions on a specific area, use a [context menu](/documentation/components/context-menu).
+
+## Anatomy
+
+```tsx
+<DropdownMenu>
+  <DropdownMenu.Trigger />
+  <DropdownMenu.Content>
+    <DropdownMenu.Item />
+    <DropdownMenu.CheckboxItem />
+    <DropdownMenu.Group>
+      <DropdownMenu.GroupLabel />
+      <DropdownMenu.Item />
+    </DropdownMenu.Group>
+    <DropdownMenu.Separator />
+    <DropdownMenu.RadioGroup>
+      <DropdownMenu.RadioItem />
+    </DropdownMenu.RadioGroup>
+    <DropdownMenu.Submenu>
+      <DropdownMenu.SubmenuTrigger />
+      <DropdownMenu.Content>
+        <DropdownMenu.Item />
+      </DropdownMenu.Content>
+    </DropdownMenu.Submenu>
+  </DropdownMenu.Content>
+</DropdownMenu>
+```
 
 ## Examples
 
@@ -134,3 +161,9 @@ Renders an item that opens a submenu, with a chevron.
 - Groups and separators give the menu a structure that assistive technology can read.
 - Checkbox and radio items report their state.
 - Keep the labels short, so each item is easy to scan.
+
+## Related
+
+- [Context menu](/documentation/components/context-menu)
+- [Select](/documentation/components/select)
+- [Popover](/documentation/components/popover)

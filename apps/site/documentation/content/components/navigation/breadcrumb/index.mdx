@@ -1,6 +1,7 @@
 ---
 title: Breadcrumb
 description: Shows where the current page sits in a hierarchy, with a link to every level above it.
+tags: [trail, path, hierarchy]
 ---
 
 ## Usage
@@ -20,6 +21,15 @@ export function Example() {
 ```
 
 Use a breadcrumb on pages that sit several levels deep, so people can see where they are and go back up. List the items from the root to the current page, and mark the last one with `current`.
+
+## Anatomy
+
+```tsx
+<Breadcrumb>
+  <Breadcrumb.Item />
+  <Breadcrumb.Dropdown />
+</Breadcrumb>
+```
 
 ## Examples
 
@@ -82,3 +92,8 @@ Renders an item that opens a menu of destinations.
 - The current item is marked as the current page and is not a link.
 - Separators are hidden from assistive technology.
 - A collapsed trail keeps the hidden levels in a menu, so every level stays reachable.
+
+## Related
+
+- [Link](/documentation/components/link)
+- [Pager](/documentation/components/pager)

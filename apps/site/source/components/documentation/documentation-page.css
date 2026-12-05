@@ -60,6 +60,21 @@
     font-size: var(--frontier-font-size-lg);
   }
 
+  .documentation-page-header__tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--frontier-spacing-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .documentation-page-header__source {
+    margin-inline-start: auto;
+    font-size: var(--frontier-font-size-sm);
+  }
+
   .documentation-prose {
     min-inline-size: 0;
     line-height: var(--frontier-line-height-relaxed);

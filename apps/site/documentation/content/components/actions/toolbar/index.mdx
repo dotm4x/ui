@@ -1,6 +1,7 @@
 ---
 title: Toolbar
 description: A row of controls that work on the same thing, with one stop for Tab.
+tags: [actions, editor, controls]
 ---
 
 ## Usage
@@ -19,6 +20,17 @@ export function Example() {
 ```
 
 A toolbar groups the controls that work on the same thing, such as those of a text editor or a drawing. Keyboard users reach it with one press of Tab and move through it with the arrow keys.
+
+## Anatomy
+
+```tsx
+<Toolbar>
+  <Toolbar.Separator />
+  <Toolbar.Button />
+  <Toolbar.Input />
+  <Toolbar.Widget />
+</Toolbar>
+```
 
 ## Examples
 
@@ -97,6 +109,13 @@ A line that turns across the toolbar. It takes the attributes of a `div`.
 
 A link of the toolbar. It takes the attributes of an `a`.
 
+## Keyboard
+
+| Key        | Action                               |
+| ---------- | ------------------------------------ |
+| Tab        | Moves into the toolbar and out of it |
+| Arrow keys | Move between the items               |
+
 ## Accessibility
 
 <Callout title="Name the toolbar">
@@ -106,3 +125,8 @@ A link of the toolbar. It takes the attributes of an `a`.
 - Tab moves into the toolbar and out of it. The arrow keys move between its items.
 - In a text field inside the toolbar, the arrow keys move the cursor, and leave the field from its ends.
 - Controls in `Toolbar.Widget` are separate Tab stops. Keep them few, and at the end when you can.
+
+## Related
+
+- [Toggle group](/documentation/components/toggle-group)
+- [Button](/documentation/components/button)

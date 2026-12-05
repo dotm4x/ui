@@ -1,6 +1,7 @@
 ---
 title: Alert dialog
 description: Asks people to confirm something before it happens, and does not let them dismiss it by accident.
+tags: [confirm, modal, destructive]
 ---
 
 ## Usage
@@ -83,6 +84,13 @@ A button that closes the dialog without doing anything. It takes the props of a 
 
 A button that confirms. It takes the props of a button, with `variant` `primary` by default. It closes the dialog, unless its `onClick` calls `preventDefault`.
 
+## Keyboard
+
+| Key    | Action                  |
+| ------ | ----------------------- |
+| Escape | Cancel                  |
+| Tab    | Moves inside the dialog |
+
 ## Accessibility
 
 <Callout title="Always name the question">
@@ -95,3 +103,8 @@ A button that confirms. It takes the props of a button, with `variant` `primary`
 - The focus starts on the cancel, and stays inside the dialog until it closes. When it closes, the focus goes back to the trigger.
 - Escape cancels. Pressing the backdrop does not.
 - Name the buttons after what they do, so people who hear only the buttons know what each does.
+
+## Related
+
+- [Dialog](/documentation/components/dialog)
+- [Toast](/documentation/components/toast)

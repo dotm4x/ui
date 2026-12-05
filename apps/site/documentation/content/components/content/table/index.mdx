@@ -1,6 +1,7 @@
 ---
 title: Table
 description: Shows data in rows and columns, with real table semantics.
+tags: [grid, rows, columns]
 ---
 
 ## Usage
@@ -29,6 +30,29 @@ export function Example() {
 ```
 
 Use a table for data that people compare across rows and columns. It renders a native table, so you compose the parts yourself. For sorting, filtering, selection, and pages out of the box, use a [data table](/documentation/components/data-table).
+
+## Anatomy
+
+```tsx
+<Table>
+  <Table.Caption />
+  <Table.Header>
+    <Table.Row>
+      <Table.Head />
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell />
+    </Table.Row>
+  </Table.Body>
+  <Table.Footer>
+    <Table.Row>
+      <Table.Cell />
+    </Table.Row>
+  </Table.Footer>
+</Table>
+```
 
 ## Examples
 
@@ -100,3 +124,8 @@ Renders a `<td>`. It accepts the attributes of a `<td>`, except `align`.
 - The table uses native elements, so rows, columns, and headers are exposed as they are.
 - `sort` sets `aria-sort`, so the sort direction is announced.
 - Align numbers to the end so they are easy to compare.
+
+## Related
+
+- [Data table](/documentation/components/data-table)
+- [Description list](/documentation/components/description-list)

@@ -1,6 +1,7 @@
 ---
 title: Segmented control
 description: Shows a few related options side by side so people choose one of them.
+tags: [switcher, single choice]
 ---
 
 ## Usage
@@ -69,6 +70,13 @@ Each option has these fields.
 
 <ApiTypes />
 
+## Keyboard
+
+| Key        | Action               |
+| ---------- | -------------------- |
+| Arrow keys | Move the selection   |
+| Home, End  | First or last option |
+
 ## Accessibility
 
 <Callout title="Name the group">
@@ -80,3 +88,9 @@ Each option has these fields.
 - The selected option is the only stop for Tab. The arrow keys move the selection, and Home and End go to the first and last option.
 - Disabled options are skipped by the arrow keys and cannot be chosen.
 - The selection indicator follows the choice, and it does not move when the reduced motion preference is on.
+
+## Related
+
+- [Tabs](/documentation/components/tabs)
+- [Toggle group](/documentation/components/toggle-group)
+- [Radio group](/documentation/components/radio-group)

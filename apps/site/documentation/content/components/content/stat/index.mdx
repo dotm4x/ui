@@ -1,6 +1,7 @@
 ---
 title: Stat
 description: A metric with its label, figure, and change.
+tags: [metric, kpi, number]
 ---
 
 ## Usage
@@ -19,6 +20,16 @@ export function Example() {
     </Stat.Group>
   )
 }
+```
+
+## Anatomy
+
+```tsx
+<Stat>
+  <Stat.Label />
+  <Stat.Value />
+  <Stat.Change />
+</Stat>
 ```
 
 ## Examples
@@ -68,3 +79,8 @@ Any other detail, such as a chart.
 ## Accessibility
 
 The arrow is decorative: the sign of the number says which way it moved, so keep one in `format`.
+
+## Related
+
+- [Chart](/documentation/components/chart)
+- [Number flow](/documentation/components/number-flow)

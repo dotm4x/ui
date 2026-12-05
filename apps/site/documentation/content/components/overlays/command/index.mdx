@@ -1,6 +1,7 @@
 ---
 title: Command
 description: A searchable list of commands, in a palette that opens with a shortcut or inline in a page.
+tags: [command palette, search, spotlight, cmd k]
 ---
 
 ## Usage
@@ -19,6 +20,16 @@ export function Example() {
 ```
 
 Use the command palette to give quick access to many actions, by typing instead of looking for a button. `Command.Dialog` opens with a keyboard shortcut, `Mod+K` by default, where `Mod` is Command on macOS and Control elsewhere. Use the inline `Command` for a searchable list in the page itself. To search among the values of a field, use a [combobox](/documentation/components/combobox).
+
+## Anatomy
+
+```tsx
+<Command>
+  <Command.Input />
+  <Command.List />
+  <Command.Empty />
+</Command>
+```
 
 ## Examples
 
@@ -100,6 +111,15 @@ Group related commands, label the group, and draw a line between sets.
 
 <ApiTypes />
 
+## Keyboard
+
+| Key              | Action                                |
+| ---------------- | ------------------------------------- |
+| Ctrl / Cmd + key | Open or close, when a shortcut is set |
+| Arrow keys       | Move through the commands             |
+| Enter            | Run the command                       |
+| Escape           | Close                                 |
+
 ## Accessibility
 
 <Callout title="Offer another way in">
@@ -111,3 +131,9 @@ Group related commands, label the group, and draw a line between sets.
 - The same shortcut that opens the palette closes it, and Escape closes it too.
 - Disabled commands stay visible and cannot be chosen.
 - `Command.Empty` says when nothing matches, so an empty list is not mistaken for a loading one.
+
+## Related
+
+- [Combobox](/documentation/components/combobox)
+- [Dropdown menu](/documentation/components/dropdown-menu)
+- [Shortcut](/documentation/components/shortcut)

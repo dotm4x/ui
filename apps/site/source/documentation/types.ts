@@ -10,6 +10,8 @@ export interface DocumentationFrontmatter {
   icon?: string | undefined
   /** Maturity of what the page documents. */
   status?: 'draft' | 'beta' | 'stable' | undefined
+  /** Words people may search for, shown under the title. */
+  tags?: string[] | undefined
   /** Whether the page appears in the sidebar. Defaults to `true`. */
   sidebar?: boolean | undefined
 }
