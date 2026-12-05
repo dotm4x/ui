@@ -33,7 +33,9 @@
 
   /* Glass: what scrolls under the bar shows through it, softened. */
   .frontier-bottom-navigation__list,
-  .frontier-bottom-navigation__accessory {
+  .frontier-bottom-navigation__accessory,
+  .frontier-bottom-navigation__panel,
+  .frontier-bottom-navigation__search {
     border: var(--frontier-border-width-subtle) solid var(--frontier-color-border-subtle);
     border-radius: var(--frontier-radius-full);
     background: color-mix(in srgb, var(--frontier-color-surface-floating) 72%, transparent);
@@ -94,8 +96,8 @@
     cursor: pointer;
     transition:
       color var(--frontier-duration-fast) var(--frontier-easing-standard),
-      min-block-size var(--frontier-duration-medium) var(--frontier-easing-standard),
-      padding var(--frontier-duration-medium) var(--frontier-easing-standard);
+      min-block-size var(--frontier-duration-enter) var(--frontier-easing-emphasized-decelerate),
+      padding var(--frontier-duration-enter) var(--frontier-easing-emphasized-decelerate);
   }
 
   /* Labels below make wide items of one size, which can then ease to the minimized one. */
@@ -106,7 +108,8 @@
   }
 
   .frontier-bottom-navigation__item {
-    transition-property: color, inline-size, min-inline-size, min-block-size, padding;
+    transition-property:
+      color, inline-size, min-inline-size, min-block-size, padding, opacity, visibility;
     transition-duration: var(--frontier-duration-enter);
     transition-timing-function: var(--frontier-easing-emphasized-decelerate);
   }
@@ -198,7 +201,239 @@
     block-size: 3rem;
   }
 
+  /* One timing for every change of shape, so that the parts move as one. */
+  .frontier-bottom-navigation {
+    --_morph: var(--frontier-duration-enter) var(--frontier-easing-emphasized-decelerate);
+    --_small: calc(3rem + 2 * var(--frontier-spacing-1) + 2 * var(--frontier-border-width-subtle));
+    --_panel: min(14rem, 100% - 2 * var(--_small) - 2rem);
+  }
+
+  .frontier-bottom-navigation--static {
+    position: relative;
+  }
+
+  .frontier-bottom-navigation--static:has(> .frontier-bottom-navigation__panel) {
+    padding-block-start: calc(3.5rem + var(--frontier-spacing-2));
+    transition: padding var(--_morph);
+  }
+
+  .frontier-bottom-navigation--static[data-minimized]:has(> .frontier-bottom-navigation__panel) {
+    padding-block-start: 0;
+  }
+
+  /* The panel floats over the bar. Minimized, it comes down into a room that opens for it. */
+  .frontier-bottom-navigation:has(> .frontier-bottom-navigation__panel)::after {
+    content: '';
+    order: 1;
+    inline-size: 0;
+    margin-inline-start: calc(-1 * var(--frontier-spacing-2));
+    transition:
+      inline-size var(--_morph),
+      margin var(--_morph);
+  }
+
+  .frontier-bottom-navigation[data-minimized]:has(> .frontier-bottom-navigation__panel)::after {
+    inline-size: var(--_panel);
+    margin-inline-start: 0;
+  }
+
+  .frontier-bottom-navigation:has(> .frontier-bottom-navigation__panel)
+    > :is(.frontier-bottom-navigation__accessory, .frontier-bottom-navigation__search) {
+    order: 2;
+  }
+
+  .frontier-bottom-navigation__panel {
+    position: absolute;
+    inset-block-end: calc(100% + var(--frontier-spacing-2));
+    inset-inline-start: 50%;
+    inline-size: min(24rem, 100% - 2rem);
+    translate: -50%;
+    transition:
+      inset var(--_morph),
+      inline-size var(--_morph),
+      translate var(--_morph),
+      min-block-size var(--_morph);
+    display: flex;
+    align-items: center;
+    gap: var(--frontier-spacing-2);
+    box-sizing: border-box;
+    min-block-size: 3.5rem;
+    overflow: clip;
+    padding-inline: var(--frontier-spacing-4);
+    color: var(--frontier-color-text);
+  }
+
+  .frontier-bottom-navigation[data-minimized] .frontier-bottom-navigation__panel {
+    inset-block-end: calc(50% - var(--_small) / 2);
+    inline-size: var(--_panel);
+    min-block-size: var(--_small);
+  }
+
+  /* With a button after it, both ends are as wide, and the room is in the middle. */
+  .frontier-bottom-navigation[data-minimized]:has(> .frontier-bottom-navigation__panel)
+    > :is(.frontier-bottom-navigation__accessory, .frontier-bottom-navigation__search):not(
+      [data-open]
+    ) {
+    inline-size: var(--_small);
+    block-size: var(--_small);
+  }
+
+  .frontier-bottom-navigation[data-minimized]:not(
+      :has(> .frontier-bottom-navigation__accessory, > .frontier-bottom-navigation__search)
+    )
+    > .frontier-bottom-navigation__panel {
+    translate: calc(-50% + (var(--_small) + var(--frontier-spacing-2)) / 2);
+  }
+
+  /* Only the current destination stays, to make room for a search or for the panel. */
+  .frontier-bottom-navigation__list {
+    transition: gap var(--_morph);
+  }
+
+  .frontier-bottom-navigation[data-searching] .frontier-bottom-navigation__list,
+  .frontier-bottom-navigation[data-minimized]:has(> .frontier-bottom-navigation__panel)
+    .frontier-bottom-navigation__list {
+    gap: 0;
+  }
+
+  .frontier-bottom-navigation[data-searching]
+    li:not(.frontier-bottom-navigation__highlight, :has(> [aria-current]))
+    > .frontier-bottom-navigation__item,
+  .frontier-bottom-navigation[data-minimized]:has(> .frontier-bottom-navigation__panel)
+    li:not(.frontier-bottom-navigation__highlight, :has(> [aria-current]))
+    > .frontier-bottom-navigation__item {
+    visibility: hidden;
+    overflow: clip;
+    inline-size: 0;
+    min-inline-size: 0;
+    min-block-size: 3rem;
+    padding: 0;
+    opacity: 0;
+  }
+
+  /* The one that stays is as small as on the minimized bar, to stand level with the field. */
+  .frontier-bottom-navigation[data-searching] .frontier-bottom-navigation__item[aria-current] {
+    inline-size: 3rem;
+    min-inline-size: 3rem;
+    min-block-size: 3rem;
+    padding: 0;
+  }
+
+  .frontier-bottom-navigation[data-searching] .frontier-bottom-navigation__label {
+    max-block-size: 0;
+    max-inline-size: 0;
+    margin: 0;
+    opacity: 0;
+  }
+
+  .frontier-bottom-navigation__search {
+    display: flex;
+    flex: 0 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: var(--frontier-spacing-2);
+    box-sizing: border-box;
+    inline-size: 3.5rem;
+    min-inline-size: 3rem;
+    block-size: 3.5rem;
+    overflow: clip;
+    color: var(--frontier-color-text);
+    transition:
+      inline-size var(--_morph),
+      block-size var(--_morph),
+      padding var(--_morph);
+  }
+
+  .frontier-bottom-navigation__search[data-open] {
+    justify-content: start;
+    inline-size: 18rem;
+    padding-inline: var(--frontier-spacing-4) var(--frontier-spacing-2);
+  }
+
+  .frontier-bottom-navigation[data-minimized] .frontier-bottom-navigation__search:not([data-open]) {
+    inline-size: 3rem;
+    block-size: 3rem;
+  }
+
+  .frontier-bottom-navigation__search-trigger,
+  .frontier-bottom-navigation__search-close {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: var(--frontier-radius-full);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .frontier-bottom-navigation__search-trigger {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .frontier-bottom-navigation__search-close {
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+  }
+
+  .frontier-bottom-navigation__search-trigger:focus-visible,
+  .frontier-bottom-navigation__search-close:focus-visible {
+    outline: var(--frontier-focus-width) solid var(--frontier-color-focus);
+    outline-offset: calc(-1 * var(--frontier-focus-width));
+  }
+
+  .frontier-bottom-navigation__search[data-open] > :not(button:last-child) {
+    animation: frontier-bottom-navigation-in var(--frontier-duration-enter)
+      var(--frontier-easing-standard);
+  }
+
+  @keyframes frontier-bottom-navigation-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .frontier-bottom-navigation__search:has(input:focus-visible) {
+    outline: var(--frontier-focus-width) solid var(--frontier-color-focus);
+    outline-offset: var(--frontier-focus-offset);
+  }
+
+  .frontier-bottom-navigation__search-input {
+    flex: 1;
+    min-inline-size: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--frontier-color-text);
+    font: inherit;
+  }
+
+  .frontier-bottom-navigation__icon {
+    position: relative;
+  }
+
+  .frontier-bottom-navigation__badge {
+    position: absolute;
+    inset-block-start: -0.35rem;
+    inset-inline-start: 65%;
+    box-sizing: border-box;
+    min-inline-size: 1rem;
+    padding-inline: var(--frontier-spacing-1);
+    border-radius: var(--frontier-radius-full);
+    background: var(--frontier-color-text);
+    color: var(--frontier-color-surface);
+    font-size: 0.625rem;
+    line-height: 1rem;
+    text-align: center;
+    white-space: nowrap;
+  }
+
   @media (prefers-reduced-transparency: reduce) {
+    .frontier-bottom-navigation__panel,
+    .frontier-bottom-navigation__search,
     .frontier-bottom-navigation__list,
     .frontier-bottom-navigation__accessory {
       background: var(--frontier-color-surface-floating);
@@ -212,6 +447,17 @@
     .frontier-bottom-navigation__label,
     .frontier-bottom-navigation__accessory {
       transition: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .frontier-bottom-navigation::after,
+    .frontier-bottom-navigation__list,
+    .frontier-bottom-navigation__panel,
+    .frontier-bottom-navigation__search,
+    .frontier-bottom-navigation__search > * {
+      transition: none !important;
+      animation: none !important;
     }
   }
 }

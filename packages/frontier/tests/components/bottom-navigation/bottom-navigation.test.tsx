@@ -132,4 +132,39 @@ describe('BottomNavigation', () => {
     fireEvent.pointerCancel(list, { pointerId: 1 })
     expect(search).not.toHaveAttribute('data-icon-cue')
   })
+
+  it('reads the badge, and opens and closes the search', async () => {
+    const user = userEvent.setup()
+    const change = vi.fn()
+    render(
+      <BottomNavigation aria-label="Main" onSearchOpenChange={change}>
+        <BottomNavigation.List>
+          <BottomNavigation.Item badge={3} badgeLabel="3 unread" icon="i" value="inbox">
+            Inbox
+          </BottomNavigation.Item>
+        </BottomNavigation.List>
+        <BottomNavigation.Search aria-label="Find" />
+      </BottomNavigation>,
+    )
+    expect(screen.getByRole('button', { name: /Inbox\s*, 3 unread/ })).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Find' }))
+    expect(screen.getByRole('searchbox', { name: 'Find' })).toHaveFocus()
+
+    await user.keyboard('{Escape}')
+    expect(screen.getByRole('button', { name: 'Find' })).toHaveFocus()
+
+    await user.click(screen.getByRole('button', { name: 'Find' }))
+    await user.click(screen.getByRole('button', { name: /Inbox/ }))
+    expect(screen.queryByRole('searchbox')).not.toBeInTheDocument()
+    // The drag takes the press of the current one, so the click only reaches the list.
+    await user.click(screen.getByRole('button', { name: 'Find' }))
+    fireEvent.click(screen.getByRole('list'))
+    expect(screen.queryByRole('searchbox')).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Find' }))
+    await user.click(screen.getByRole('button', { name: 'Close search' }))
+    expect(screen.queryByRole('searchbox')).not.toBeInTheDocument()
+    expect(change).toHaveBeenCalledTimes(8)
+  })
 })

@@ -2,6 +2,7 @@ import type {
   AnchorHTMLAttributes,
   ButtonHTMLAttributes,
   HTMLAttributes,
+  InputHTMLAttributes,
   ReactNode,
   RefObject,
 } from 'react'
@@ -24,6 +25,10 @@ export type TBottomNavigationProps = Omit<HTMLAttributes<HTMLElement>, 'defaultV
   labels?: TBottomNavigationLabels | undefined
   /** Defaults to `none`. */
   scrollBehavior?: TBottomNavigationScrollBehavior | undefined
+  /** Whether the search field is open, when the application holds it. */
+  searchOpen?: boolean | undefined
+  /** Called when the search field opens or closes. */
+  onSearchOpenChange?: ((open: boolean) => void) | undefined
   /** The box whose scroll the bar follows. Defaults to the window. */
   scrollContainer?: RefObject<HTMLElement | null> | undefined
   /** `fixed` floats over the window, `absolute` over its positioned parent. Defaults to `fixed`. */
@@ -39,6 +44,21 @@ export type TBottomNavigationItemProps = Omit<
   icon: ReactNode
   /** The label. It names the item even while it is not shown. */
   children: ReactNode
+  /** A count or short word on the icon. `0` and an empty word show nothing. */
+  badge?: number | string | undefined
+  /** What a screen reader says for the badge, such as `3 unread`. Defaults to the badge. */
+  badgeLabel?: string | undefined
+}
+
+/** Props of `BottomNavigation.Panel`. */
+export type TBottomNavigationPanelProps = HTMLAttributes<HTMLDivElement>
+
+/** Props of `BottomNavigation.Search`, in addition to native `input` ones. Name it with `aria-label`. */
+export type TBottomNavigationSearchProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & {
+  /** Called with the words when the search is sent. */
+  onSearch?: ((query: string) => void) | undefined
+  /** Names the button that closes the field. Defaults to `Close search`. */
+  closeLabel?: string | undefined
 }
 
 /** Props of `BottomNavigation.Accessory`. Name it with `aria-label`. */
