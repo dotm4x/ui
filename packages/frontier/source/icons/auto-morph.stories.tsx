@@ -25,11 +25,11 @@ import {
 } from './generated.js'
 import { planMorph, readStrokes } from './helpers/auto-morph.js'
 import { MorphIcon } from './morph-icon.js'
-import type { TAnimatedIconComponent } from './types.js'
+import type { AnimatedIconComponent } from './types.js'
 
-type TShape = TAnimatedIconComponent
+type Shape = AnimatedIconComponent
 
-const pairs: [string, TShape, TShape][] = [
+const pairs: [string, Shape, Shape][] = [
   ['Chevron down, right', ChevronDown, ChevronRight],
   ['Arrow right, down', ArrowRight, ArrowDown],
   ['Menu, close', Menu, X],
@@ -44,7 +44,7 @@ const pairs: [string, TShape, TShape][] = [
   ['Bell, check', Bell, Check],
 ]
 
-function Pair({ name, from, to }: { name: string; from: TShape; to: TShape }): ReactElement {
+function Pair({ name, from, to }: { name: string; from: Shape; to: Shape }): ReactElement {
   const [changed, setChanged] = useState(false)
   const kind =
     from.morph && to.morph

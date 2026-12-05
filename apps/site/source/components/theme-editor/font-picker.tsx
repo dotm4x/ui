@@ -4,7 +4,7 @@ import { googleFamily, googleFontValue } from '@frontier/themes/google-fonts'
 import { Combobox } from '@rayscale/frontier'
 import { type ReactElement, useEffect, useState } from 'react'
 
-type TFont = readonly [family: string, category: string, variable: number]
+type Font = readonly [family: string, category: string, variable: number]
 
 const popular = [
   'Inter',
@@ -48,14 +48,14 @@ export function FontPicker({
   category?: string
 }): ReactElement {
   const [query, setQuery] = useState('')
-  const [fonts, setFonts] = useState<readonly TFont[]>([])
+  const [fonts, setFonts] = useState<readonly Font[]>([])
   const current = googleFamily(value)
 
   // The list is long: it stays out of the first load of the editor.
   useEffect(() => {
     import('@frontier/themes/google-fonts.json')
       .then((list) => {
-        setFonts(list.default as unknown as readonly TFont[])
+        setFonts(list.default as unknown as readonly Font[])
       })
       .catch(() => {
         // Without the list the field still offers the default.

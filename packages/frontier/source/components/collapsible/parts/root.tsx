@@ -1,9 +1,9 @@
 import { Collapsible as BaseCollapsible } from '@base-ui/react/collapsible'
 import { forwardRef } from 'react'
 
-import type { TCollapsibleProps } from '../types.js'
+import type { CollapsibleProps } from '../types.js'
 
-export const CollapsibleRoot = forwardRef<HTMLDivElement, TCollapsibleProps>(
+export const CollapsibleRoot = forwardRef<HTMLDivElement, CollapsibleProps>(
   function CollapsibleRoot(
     { className, open, defaultOpen, onOpenChange, disabled = false, ...props },
     ref,

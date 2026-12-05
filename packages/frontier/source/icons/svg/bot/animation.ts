@@ -1,6 +1,6 @@
-import type { TIconOwnMotion } from '../../types.js'
+import type { IconOwnMotion } from '../../types.js'
 
-export const ownMotion: TIconOwnMotion = {
+export const ownMotion: IconOwnMotion = {
   // The robot tilts its head one way and the other.
   animation: [
     {

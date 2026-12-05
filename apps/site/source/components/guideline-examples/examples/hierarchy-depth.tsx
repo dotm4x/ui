@@ -1,8 +1,8 @@
 import type { ReactElement } from 'react'
 
-import type { TExampleProps } from '../types.ts'
+import type { ExampleProps } from '../types.ts'
 
-export default function HierarchyDepth({ side }: TExampleProps): ReactElement {
+export default function HierarchyDepth({ side }: ExampleProps): ReactElement {
   const items =
     side === 'do'
       ? ['Overview', 'Button', 'Input', 'Select', 'Tabs'].map((label) => ({ label, level: 0 }))

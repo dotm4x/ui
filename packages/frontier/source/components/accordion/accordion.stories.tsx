@@ -22,9 +22,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -47,7 +47,7 @@ export const Default: TStory = {
   ),
 }
 
-export const Single: TStory = {
+export const Single: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -70,7 +70,7 @@ export const Single: TStory = {
   ),
 }
 
-export const Multiple: TStory = {
+export const Multiple: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -93,7 +93,7 @@ export const Multiple: TStory = {
   ),
 }
 
-export const Expanded: TStory = {
+export const Expanded: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -123,7 +123,7 @@ export const Expanded: TStory = {
   ),
 }
 
-export const DisabledItem: TStory = {
+export const DisabledItem: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -146,7 +146,7 @@ export const DisabledItem: TStory = {
   ),
 }
 
-export const Disabled: TStory = {
+export const Disabled: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -166,7 +166,7 @@ export const Disabled: TStory = {
   ),
 }
 
-export const LongText: TStory = {
+export const LongText: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -203,7 +203,7 @@ export const LongText: TStory = {
   ),
 }
 
-export const Faq: TStory = {
+export const Faq: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -214,7 +214,7 @@ export const Faq: TStory = {
   render: () => <FaqAccordion />,
 }
 
-export const Settings: TStory = {
+export const Settings: StoryCase = {
   parameters: {
     docs: {
       description: {

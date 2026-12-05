@@ -18,8 +18,8 @@ import { Table } from '../table/table.js'
 
 import { DataTablePagination } from './data-table-pagination.js'
 import { DataTableViewOptions } from './data-table-view-options.js'
-import { dataTableFeatures, type TDataTableFeatures } from './features.js'
-import type { TDataTableProps } from './types.js'
+import { dataTableFeatures, type DataTableFeatures } from './features.js'
+import type { DataTableProps } from './types.js'
 
 import './data-table.css'
 
@@ -62,13 +62,13 @@ export function DataTable<TData extends RowData>({
   pageSizeLabel,
   pageSizeOptions = defaultPageSizes,
   toolbar,
-}: TDataTableProps<TData>): ReactElement {
+}: DataTableProps<TData>): ReactElement {
   const [sorting, setSorting] = useState<SortingState>([])
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
   const [columnVisibility, setColumnVisibility] = useState<ColumnVisibilityState>({})
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({})
 
-  const selectionColumn: ColumnDef<TDataTableFeatures, TData> = {
+  const selectionColumn: ColumnDef<DataTableFeatures, TData> = {
     id: 'select',
     enableHiding: false,
     enableSorting: false,
@@ -198,5 +198,5 @@ export function DataTable<TData extends RowData>({
   )
 }
 
-export type { TDataTableFeatures } from './features.js'
-export type { TDataTableProps } from './types.js'
+export type { DataTableFeatures } from './features.js'
+export type { DataTableProps } from './types.js'

@@ -25,11 +25,11 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {}
+export const Default: StoryCase = {}
 
-export const NewPassword: TStory = {
+export const NewPassword: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -44,10 +44,10 @@ export const NewPassword: TStory = {
   },
 }
 
-export const Invalid: TStory = {
+export const Invalid: StoryCase = {
   args: { defaultValue: 'short', error: 'Use at least 12 characters.' },
 }
 
-export const Disabled: TStory = {
+export const Disabled: StoryCase = {
   args: { defaultValue: 'secret', disabled: true },
 }

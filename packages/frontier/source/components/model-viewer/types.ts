@@ -1,6 +1,6 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 
-export interface TModelViewerLabels {
+export interface ModelViewerLabels {
   ar: string
   collapse: string
   error: string
@@ -12,7 +12,7 @@ export interface TModelViewerLabels {
   zoomOut: string
 }
 
-export type TModelViewerProps = Omit<HTMLAttributes<HTMLDivElement>, 'onError' | 'onLoad'> & {
+export type ModelViewerProps = Omit<HTMLAttributes<HTMLDivElement>, 'onError' | 'onLoad'> & {
   /** Address of a `.glb` or `.gltf` model. */
   src: string
   /** Describes the model to people who cannot see it. */
@@ -79,12 +79,12 @@ export type TModelViewerProps = Omit<HTMLAttributes<HTMLDivElement>, 'onError' |
   /** Called when the model cannot be shown. */
   onError?: (() => void) | undefined
   /** Translations of the names and messages. */
-  labels?: Partial<TModelViewerLabels> | undefined
+  labels?: Partial<ModelViewerLabels> | undefined
   /** `ModelViewer.Hotspot` elements. */
   children?: ReactNode | undefined
 }
 
-export interface TModelViewerHotspotProps {
+export interface ModelViewerHotspotProps {
   /** Name of the point. It titles what opens. */
   label: string
   /** Point on the model, in meters, such as `0 1.2 0.3`. */

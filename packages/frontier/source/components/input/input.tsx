@@ -4,7 +4,7 @@ import { omitUndefined } from '../../internal/helpers/omit-undefined.js'
 import { Field } from '../field/field.js'
 
 /** Props for an input with an optional label, description, error, and adornments. */
-export type TInputProps = InputHTMLAttributes<HTMLInputElement> & {
+export type InputProps = InputHTMLAttributes<HTMLInputElement> & {
   /** Helper text associated with the input for assistive technologies. */
   description?: ReactNode | undefined
   /** Error message associated with the input; also marks it as invalid. */
@@ -36,7 +36,7 @@ export type TInputProps = InputHTMLAttributes<HTMLInputElement> & {
  * Renders a native input with optional label, description, error, and leading
  * or trailing content. Forwards its ref to the native input.
  */
-export const Input = forwardRef<HTMLInputElement, TInputProps>(function Input(
+export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   {
     className,
     description,

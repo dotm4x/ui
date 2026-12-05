@@ -1,7 +1,7 @@
 import { type ReactElement, useId } from 'react'
 
 import { Popover } from '../../popover/index.js'
-import type { TModelViewerHotspotProps } from '../types.js'
+import type { ModelViewerHotspotProps } from '../types.js'
 
 /** A point on the model that people press to learn about it. */
 export function Hotspot({
@@ -9,7 +9,7 @@ export function Hotspot({
   label,
   normal,
   position,
-}: TModelViewerHotspotProps): ReactElement {
+}: ModelViewerHotspotProps): ReactElement {
   const id = useId()
 
   return (

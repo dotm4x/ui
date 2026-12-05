@@ -3,30 +3,30 @@ import { forwardRef, type HTMLAttributes, type ReactNode } from 'react'
 import './badge.css'
 
 /** Visual appearance of the badge. */
-export type TBadgeVariant =
+export type BadgeVariant =
   'default' | 'secondary' | 'outline' | 'success' | 'warning' | 'danger' | 'info'
 
 /** Available badge sizes. */
-export type TBadgeSize = 'small' | 'medium'
+export type BadgeSize = 'small' | 'medium'
 
 /** Props for {@link Badge}, in addition to native `span` attributes. */
-export type TBadgeProps = HTMLAttributes<HTMLSpanElement> & {
+export type BadgeProps = HTMLAttributes<HTMLSpanElement> & {
   /** Text, icons, or other inline content. */
   children?: ReactNode | undefined
   /**
    * Visual appearance. Defaults to `default`.
    * @default `'default'`
    */
-  variant?: TBadgeVariant | undefined
+  variant?: BadgeVariant | undefined
   /**
    * Size. Defaults to `medium`.
    * @default `'medium'`
    */
-  size?: TBadgeSize | undefined
+  size?: BadgeSize | undefined
 }
 
 /** Renders a non-interactive inline label. */
-export const Badge = forwardRef<HTMLSpanElement, TBadgeProps>(function Badge(
+export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
   { children, className, size = 'medium', variant = 'default', ...props },
   ref,
 ) {

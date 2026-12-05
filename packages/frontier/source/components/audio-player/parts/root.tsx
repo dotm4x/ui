@@ -3,7 +3,7 @@ import { type ReactElement, useRef, useState } from 'react'
 import { omitUndefined } from '../../../internal/helpers/omit-undefined.js'
 import { MediaRoot } from '../../../internal/primitives/media/root.js'
 import { playlistContext } from '../context.js'
-import type { TAudioPlayerRootProps } from '../types.js'
+import type { AudioPlayerRootProps } from '../types.js'
 
 export function Root({
   artist,
@@ -15,7 +15,7 @@ export function Root({
   trackIndex,
   tracks = [],
   ...props
-}: TAudioPlayerRootProps): ReactElement {
+}: AudioPlayerRootProps): ReactElement {
   const [uncontrolledIndex, setUncontrolledIndex] = useState(defaultTrackIndex)
   const index = Math.min(
     Math.max(trackIndex ?? uncontrolledIndex, 0),

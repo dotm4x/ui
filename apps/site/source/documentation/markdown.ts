@@ -5,15 +5,15 @@ import { readProps } from './build/props.ts'
 import { readTypes } from './build/types.ts'
 import { demoLocation } from './demos.ts'
 import { contentDirectory } from './pages.ts'
-import type { TDocumentationPage } from './types.ts'
+import type { DocumentationPage } from './types.ts'
 
 /** The address of the Markdown of a page, without the address of the site. */
-export function markdownPath(page: TDocumentationPage): string {
+export function markdownPath(page: DocumentationPage): string {
   return `/markdown${page.path.slice('/documentation'.length) || '/index'}.md`
 }
 
 /** A page as Markdown a person or an assistant can read: each demo is replaced by its source. */
-export async function pageMarkdown(page: TDocumentationPage): Promise<string> {
+export async function pageMarkdown(page: DocumentationPage): Promise<string> {
   const source = await readFile(join(contentDirectory, page.file), 'utf8')
   let body = source.replace(/^---\n[\s\S]*?\n---\n/, '').trim()
 

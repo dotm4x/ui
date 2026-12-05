@@ -3,44 +3,44 @@ import { useReducedMotion } from 'motion/react'
 import { type ReactElement, type ReactNode, useEffect, useRef, useState } from 'react'
 
 import { classNames } from '../../internal/helpers/class-names.js'
-import type { TCssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
+import type { CssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
 import {
+  type FloatingAlign,
   FloatingPopup,
-  type TFloatingAlign,
-  type TFloatingSide,
+  type FloatingSide,
 } from '../../internal/primitives/floating-popup/floating-popup.js'
 import { Button } from '../button/button.js'
 
-import { type TTourTarget, useStepTarget } from './hooks/use-step-target.js'
+import { type TourTarget, useStepTarget } from './hooks/use-step-target.js'
 
 import '../../internal/styles/floating-surface.css'
 import '../../internal/styles/visually-hidden.css'
 import './tour.css'
 
-export type { TTourTarget } from './hooks/use-step-target.js'
+export type { TourTarget } from './hooks/use-step-target.js'
 
 /** One stop of a tour. */
-export interface TTourStep {
+export interface TourStep {
   /** Heading of the card. */
   title: ReactNode
   /**
    * How the card lines up with the element. Defaults to `center`.
    * @default `'center'`
    */
-  align?: TFloatingAlign | undefined
+  align?: FloatingAlign | undefined
   /** What the step explains. */
   description?: ReactNode | undefined
   /**
    * Side of the element where the card goes. Defaults to `bottom`.
    * @default `'bottom'`
    */
-  side?: TFloatingSide | undefined
+  side?: FloatingSide | undefined
   /** The element to light up. Without one, the card goes in the middle of the screen. */
-  target?: TTourTarget | undefined
+  target?: TourTarget | undefined
 }
 
 /** Texts of the card, to write it in another language. */
-export interface TTourLabels {
+export interface TourLabels {
   back: string
   finish: string
   next: string
@@ -49,9 +49,9 @@ export interface TTourLabels {
 }
 
 /** Props for a guided tour of the page. */
-export interface TTourProps {
+export interface TourProps {
   /** The stops, in order. */
-  steps: readonly TTourStep[]
+  steps: readonly TourStep[]
   /** Class of the card. */
   className?: string | undefined
   /**
@@ -68,7 +68,7 @@ export interface TTourProps {
    * `back`, `next`, `finish`, `skip`, and `progress`.
    * @default In English
    */
-  labels?: Partial<TTourLabels> | undefined
+  labels?: Partial<TourLabels> | undefined
   /** Called when people leave the last step with its button. */
   onFinish?: (() => void) | undefined
   /** Called when the tour asks to open or to close. */
@@ -86,7 +86,7 @@ export interface TTourProps {
   step?: number | undefined
 }
 
-const defaultLabels: TTourLabels = {
+const defaultLabels: TourLabels = {
   back: 'Back',
   finish: 'Done',
   next: 'Next',
@@ -117,7 +117,7 @@ export function Tour({
   spotlightPadding = 8,
   step,
   steps,
-}: TTourProps): ReactElement | null {
+}: TourProps): ReactElement | null {
   const [internalOpen, setInternalOpen] = useState(defaultOpen)
   const [internalStep, setInternalStep] = useState(defaultStep)
   const nextRef = useRef<HTMLButtonElement>(null)
@@ -187,7 +187,7 @@ export function Tour({
     onStepChange?.(next)
   }
 
-  const light: TCssCustomProperties = box
+  const light: CssCustomProperties = box
     ? {
         '--_tour-x': `${String(box.x - spotlightPadding)}px`,
         '--_tour-y': `${String(box.y - spotlightPadding)}px`,

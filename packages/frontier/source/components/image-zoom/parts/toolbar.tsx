@@ -5,14 +5,14 @@ import { classNames } from '../../../internal/helpers/class-names.js'
 import { Button } from '../../button/button.js'
 import { useImageZoomContext } from '../context.js'
 import type {
-  TImageZoomButtonProps,
-  TImageZoomCaptionProps,
-  TImageZoomToolbarProps,
+  ImageZoomButtonProps,
+  ImageZoomCaptionProps,
+  ImageZoomToolbarProps,
 } from '../types.js'
 
 const zoomStep = 1.5
 
-export const ImageZoomToolbar = forwardRef<HTMLDivElement, TImageZoomToolbarProps>(
+export const ImageZoomToolbar = forwardRef<HTMLDivElement, ImageZoomToolbarProps>(
   function ImageZoomToolbar({ className, placement = 'top', ...props }, ref) {
     return (
       <div
@@ -35,7 +35,7 @@ export function ImageZoomZoomIn({
   disabled = false,
   onClick,
   ...props
-}: TImageZoomButtonProps): ReactElement {
+}: ImageZoomButtonProps): ReactElement {
   const { imageRef, maxZoom, zoom, zoomBy } = useImageZoomContext('ImageZoom.ZoomIn')
 
   return (
@@ -66,7 +66,7 @@ export function ImageZoomZoomOut({
   disabled = false,
   onClick,
   ...props
-}: TImageZoomButtonProps): ReactElement {
+}: ImageZoomButtonProps): ReactElement {
   const { imageRef, zoom, zoomBy } = useImageZoomContext('ImageZoom.ZoomOut')
 
   return (
@@ -93,7 +93,7 @@ export function ImageZoomZoomOut({
   )
 }
 
-export function ImageZoomClose({ onClick, ...props }: TImageZoomButtonProps): ReactElement {
+export function ImageZoomClose({ onClick, ...props }: ImageZoomButtonProps): ReactElement {
   const { requestOpenChange } = useImageZoomContext('ImageZoom.Close')
 
   return (
@@ -116,7 +116,7 @@ export function ImageZoomClose({ onClick, ...props }: TImageZoomButtonProps): Re
   )
 }
 
-export const ImageZoomCaption = forwardRef<HTMLParagraphElement, TImageZoomCaptionProps>(
+export const ImageZoomCaption = forwardRef<HTMLParagraphElement, ImageZoomCaptionProps>(
   function ImageZoomCaption({ className, ...props }, ref) {
     return (
       <p

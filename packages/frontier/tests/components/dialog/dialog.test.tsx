@@ -4,13 +4,13 @@ import { createRef, type MouseEvent, type SyntheticEvent, useState } from 'react
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { Button } from '../../../source/components/button/button.js'
-import { Dialog, type TDialogProps } from '../../../source/components/dialog/index.js'
+import { Dialog, type DialogProps } from '../../../source/components/dialog/index.js'
 
 afterEach(() => {
   cleanup()
 })
 
-function renderDialog(props: Partial<TDialogProps> = {}) {
+function renderDialog(props: Partial<DialogProps> = {}) {
   return render(
     <Dialog {...props}>
       <Dialog.Trigger>

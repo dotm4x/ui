@@ -15,5 +15,5 @@ it('can show every type the Avatar page names, and those they use', async () => 
   const named = await pageTypeNames(page)
   const shown = (await readTypes(named)).map((type) => type.name)
 
-  expect(shown).toEqual(expect.arrayContaining([...named, 'TPose', 'TAnchors', 'TTraits']))
+  expect(shown).toEqual(expect.arrayContaining([...named, 'Pose', 'Anchors', 'Traits']))
 }, 60_000)

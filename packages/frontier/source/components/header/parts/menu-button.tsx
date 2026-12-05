@@ -1,9 +1,9 @@
 import { forwardRef } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
-import type { TButtonHTMLProps } from '../types.js'
+import type { ButtonHTMLProps } from '../types.js'
 
-export const HeaderMenuButton = forwardRef<HTMLButtonElement, TButtonHTMLProps>(
+export const HeaderMenuButton = forwardRef<HTMLButtonElement, ButtonHTMLProps>(
   function HeaderMenuButton({ className, ...props }, ref) {
     return (
       <button

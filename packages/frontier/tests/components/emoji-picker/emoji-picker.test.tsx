@@ -3,10 +3,10 @@ import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 
-import type { TEmojiDataResolver } from '../../../source/components/emoji-grid/index.js'
+import type { EmojiResolver } from '../../../source/components/emoji-grid/index.js'
 import { EmojiPicker } from '../../../source/components/emoji-picker/index.js'
 
-const resolveEmojiData: TEmojiDataResolver = () => ({
+const resolveEmojiData: EmojiResolver = () => ({
   categories: [],
   emojis: [],
   locale: 'en',

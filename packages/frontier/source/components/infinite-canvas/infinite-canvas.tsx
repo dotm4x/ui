@@ -3,9 +3,9 @@ import { InfiniteCanvasRoot } from './root.js'
 
 import './infinite-canvas.css'
 
-type TInfiniteCanvasRootComponent = typeof InfiniteCanvasRoot
+type InfiniteCanvasRootComponent = typeof InfiniteCanvasRoot
 
-export interface TInfiniteCanvasComponent extends TInfiniteCanvasRootComponent {
+export interface InfiniteCanvasComponent extends InfiniteCanvasRootComponent {
   /** What is moved and scaled. */
   Content: typeof InfiniteCanvasContent
   /** Dots or a grid that follow the view. */
@@ -15,7 +15,7 @@ export interface TInfiniteCanvasComponent extends TInfiniteCanvasRootComponent {
 }
 
 /** A surface with no edges, to pan and zoom what is on it. */
-export const InfiniteCanvas: TInfiniteCanvasComponent = Object.assign(InfiniteCanvasRoot, {
+export const InfiniteCanvas: InfiniteCanvasComponent = Object.assign(InfiniteCanvasRoot, {
   Content: InfiniteCanvasContent,
   Background: InfiniteCanvasBackground,
   Controls: InfiniteCanvasControls,

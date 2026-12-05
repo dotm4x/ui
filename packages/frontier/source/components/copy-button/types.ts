@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 
-import type { TButtonProps, TButtonSize, TButtonVariant } from '../button/button.js'
+import type { ButtonProps, ButtonSize, ButtonVariant } from '../button/button.js'
 
-export type TCopyButtonProps = Omit<
-  TButtonProps,
+export type CopyButtonProps = Omit<
+  ButtonProps,
   'children' | 'onClick' | 'onCopy' | 'onError' | 'size' | 'type' | 'variant'
 > & {
   /** Text copied to the clipboard. */
@@ -46,12 +46,12 @@ export type TCopyButtonProps = Omit<
    * Button size. Defaults to `small`.
    * @default `'small'`
    */
-  size?: TButtonSize | undefined
+  size?: ButtonSize | undefined
   /**
    * Button variant. Defaults to `ghost`.
    * @default `'ghost'`
    */
-  variant?: TButtonVariant | undefined
+  variant?: ButtonVariant | undefined
   /**
    * Native button type. Defaults to `button`.
    * @default `'button'`

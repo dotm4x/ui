@@ -1,9 +1,9 @@
 import type { HTMLAttributes, ReactElement, ReactNode } from 'react'
 
-import type { TButtonProps } from '../button/button.js'
+import type { ButtonProps } from '../button/button.js'
 
 /** Props for the {@link ImageZoom} root component. */
-export interface TImageZoomProps {
+export interface ImageZoomProps {
   /** Controlled open state. Omit to let the component manage its own state. */
   open?: boolean | undefined
   /**
@@ -29,7 +29,7 @@ export interface TImageZoomProps {
 }
 
 /** Props for `ImageZoom.Trigger`. */
-export interface TImageZoomTriggerProps {
+export interface ImageZoomTriggerProps {
   /** The image that people press, as one `img` element. */
   children: ReactElement
   /** Names this image when there are several triggers, so the right one is enlarged and the image flies back to it. */
@@ -39,7 +39,7 @@ export interface TImageZoomTriggerProps {
 }
 
 /** Props for `ImageZoom.Content`, which holds the enlarged image and its controls. */
-export type TImageZoomContentProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
+export type ImageZoomContentProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
   /**
    * Source of the enlarged image. Defaults to the source of the image in the trigger.
    * @default The source of the trigger
@@ -83,7 +83,7 @@ export type TImageZoomContentProps = Omit<HTMLAttributes<HTMLDivElement>, 'child
 }
 
 /** Props for `ImageZoom.Toolbar`, the bar of actions. */
-export type TImageZoomToolbarProps = HTMLAttributes<HTMLDivElement> & {
+export type ImageZoomToolbarProps = HTMLAttributes<HTMLDivElement> & {
   /**
    * Where the bar sits over the image. Defaults to `top`.
    * @default `'top'`
@@ -92,7 +92,7 @@ export type TImageZoomToolbarProps = HTMLAttributes<HTMLDivElement> & {
 }
 
 /** Props for `ImageZoom.ZoomIn`, `ImageZoom.ZoomOut`, and `ImageZoom.Close`. They are buttons. */
-export type TImageZoomButtonProps = TButtonProps
+export type ImageZoomButtonProps = ButtonProps
 
 /** Props for `ImageZoom.Caption`, the text under the image. */
-export type TImageZoomCaptionProps = HTMLAttributes<HTMLParagraphElement>
+export type ImageZoomCaptionProps = HTMLAttributes<HTMLParagraphElement>

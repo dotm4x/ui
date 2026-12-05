@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { ColorPicker, type TColorDetails } from '../../../source/components/color-picker/index.js'
+import { type ColorDetails, ColorPicker } from '../../../source/components/color-picker/index.js'
 
 afterEach(() => {
   vi.unstubAllGlobals()
@@ -58,7 +58,7 @@ describe('ColorPicker', () => {
   })
 
   it('reports the new color and its details', () => {
-    const onValueChange = vi.fn<(value: string, details: TColorDetails) => void>()
+    const onValueChange = vi.fn<(value: string, details: ColorDetails) => void>()
     render(
       <ColorPicker defaultValue="#ff0000" onValueChange={onValueChange}>
         <ColorPicker.Slider channel="hue" />
@@ -116,7 +116,7 @@ describe('ColorPicker', () => {
   })
 
   it('works without a root', () => {
-    const onValueChange = vi.fn<(value: string, details: TColorDetails) => void>()
+    const onValueChange = vi.fn<(value: string, details: ColorDetails) => void>()
     render(
       <ColorPicker.Slider channel="hue" defaultValue="#ff0000" onValueChange={onValueChange} />,
     )
@@ -135,7 +135,7 @@ describe('ColorPicker', () => {
     })
 
     it('changes one axis at a time through its control', () => {
-      const onValueChange = vi.fn<(value: string, details: TColorDetails) => void>()
+      const onValueChange = vi.fn<(value: string, details: ColorDetails) => void>()
       render(<ColorPicker.Area defaultValue="#ff0000" onValueChange={onValueChange} />)
 
       fireEvent.change(screen.getByRole('slider', { name: 'Brightness' }), {
@@ -152,7 +152,7 @@ describe('ColorPicker', () => {
     })
 
     it('picks the point where the pointer goes down', () => {
-      const onValueChange = vi.fn<(value: string, details: TColorDetails) => void>()
+      const onValueChange = vi.fn<(value: string, details: ColorDetails) => void>()
       render(<ColorPicker.Area defaultValue="#ff0000" onValueChange={onValueChange} />)
       const area = screen.getByRole('group', { name: 'Color' })
       area.getBoundingClientRect = () => new DOMRect(0, 0, 200, 100)
@@ -168,7 +168,7 @@ describe('ColorPicker', () => {
     })
 
     it('ignores the pointer when disabled', () => {
-      const onValueChange = vi.fn<(value: string, details: TColorDetails) => void>()
+      const onValueChange = vi.fn<(value: string, details: ColorDetails) => void>()
       render(<ColorPicker.Area disabled defaultValue="#ff0000" onValueChange={onValueChange} />)
       const area = screen.getByRole('group', { name: 'Color' })
       area.getBoundingClientRect = () => new DOMRect(0, 0, 200, 100)
@@ -206,7 +206,7 @@ describe('ColorPicker', () => {
     })
 
     it('changes the red, green, and blue channels', () => {
-      const onValueChange = vi.fn<(value: string, details: TColorDetails) => void>()
+      const onValueChange = vi.fn<(value: string, details: ColorDetails) => void>()
       render(
         <ColorPicker defaultValue="#000000" onValueChange={onValueChange}>
           <ColorPicker.Slider channel="green" />
@@ -228,7 +228,7 @@ describe('ColorPicker', () => {
 
     it('moves with the arrow keys and jumps with End', async () => {
       const user = userEvent.setup()
-      const onValueChange = vi.fn<(value: string, details: TColorDetails) => void>()
+      const onValueChange = vi.fn<(value: string, details: ColorDetails) => void>()
       render(
         <ColorPicker.Slider channel="hue" defaultValue="#ff0000" onValueChange={onValueChange} />,
       )
@@ -256,7 +256,7 @@ describe('ColorPicker', () => {
     })
 
     it('picks the hue at the point where the pointer goes down on the ring', () => {
-      const onValueChange = vi.fn<(value: string, details: TColorDetails) => void>()
+      const onValueChange = vi.fn<(value: string, details: ColorDetails) => void>()
       const { container } = render(
         <ColorPicker.Wheel defaultValue="#ff0000" onValueChange={onValueChange} />,
       )
@@ -288,7 +288,7 @@ describe('ColorPicker', () => {
     })
 
     it('ignores the pointer in the hole', () => {
-      const onValueChange = vi.fn<(value: string, details: TColorDetails) => void>()
+      const onValueChange = vi.fn<(value: string, details: ColorDetails) => void>()
       const { container } = render(
         <ColorPicker.Wheel defaultValue="#ff0000" onValueChange={onValueChange} />,
       )
@@ -308,7 +308,7 @@ describe('ColorPicker', () => {
   describe('Input', () => {
     it('commits the text when it is a color', async () => {
       const user = userEvent.setup()
-      const onValueChange = vi.fn<(value: string, details: TColorDetails) => void>()
+      const onValueChange = vi.fn<(value: string, details: ColorDetails) => void>()
       render(<ColorPicker.Input label="Color" onValueChange={onValueChange} />)
 
       const input = screen.getByLabelText('Color')
@@ -321,7 +321,7 @@ describe('ColorPicker', () => {
 
     it('goes back to the color when the text is not one', async () => {
       const user = userEvent.setup()
-      const onValueChange = vi.fn<(value: string, details: TColorDetails) => void>()
+      const onValueChange = vi.fn<(value: string, details: ColorDetails) => void>()
       render(
         <ColorPicker.Input defaultValue="#2563eb" label="Color" onValueChange={onValueChange} />,
       )
@@ -347,7 +347,7 @@ describe('ColorPicker', () => {
     })
 
     it('edits one channel as a number', () => {
-      const onValueChange = vi.fn<(value: string, details: TColorDetails) => void>()
+      const onValueChange = vi.fn<(value: string, details: ColorDetails) => void>()
       render(
         <ColorPicker defaultValue="#000000" onValueChange={onValueChange}>
           <ColorPicker.Input channel="red" />
@@ -391,7 +391,7 @@ describe('ColorPicker', () => {
 
     it('chooses a color', async () => {
       const user = userEvent.setup()
-      const onValueChange = vi.fn<(value: string, details: TColorDetails) => void>()
+      const onValueChange = vi.fn<(value: string, details: ColorDetails) => void>()
       render(<ColorPicker.Swatches colors={colors} onValueChange={onValueChange} />)
 
       await user.click(screen.getByRole('radio', { name: '#2563eb' }))
@@ -401,7 +401,7 @@ describe('ColorPicker', () => {
 
     it('moves with the arrow keys and jumps with Home and End', async () => {
       const user = userEvent.setup()
-      const onValueChange = vi.fn<(value: string, details: TColorDetails) => void>()
+      const onValueChange = vi.fn<(value: string, details: ColorDetails) => void>()
       render(
         <ColorPicker.Swatches
           colors={colors}
@@ -436,7 +436,7 @@ describe('ColorPicker', () => {
           }
         },
       )
-      const onValueChange = vi.fn<(value: string, details: TColorDetails) => void>()
+      const onValueChange = vi.fn<(value: string, details: ColorDetails) => void>()
       render(
         <ColorPicker onValueChange={onValueChange}>
           <ColorPicker.EyeDropper />
@@ -460,7 +460,7 @@ describe('ColorPicker', () => {
           }
         },
       )
-      const onValueChange = vi.fn<(value: string, details: TColorDetails) => void>()
+      const onValueChange = vi.fn<(value: string, details: ColorDetails) => void>()
       render(
         <ColorPicker onValueChange={onValueChange}>
           <ColorPicker.EyeDropper />

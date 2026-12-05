@@ -1,25 +1,25 @@
 import { createContext, useContext } from 'react'
 
-import type { TStepperOrientation, TStepperStatus } from './types.js'
+import type { StepperOrientation, StepperStatus } from './types.js'
 
-export interface TStepperContextValue {
+export interface StepperContextValue {
   readonly completedLabel: string
   readonly current: number
   readonly interactive: boolean
-  readonly orientation: TStepperOrientation
+  readonly orientation: StepperOrientation
   readonly select: (value: number) => void
 }
 
-export interface TStepperItemContextValue {
-  readonly status: TStepperStatus
+export interface StepperItemContextValue {
+  readonly status: StepperStatus
   readonly value: number
 }
 
-export const stepperContext = createContext<TStepperContextValue | null>(null)
+export const stepperContext = createContext<StepperContextValue | null>(null)
 
-export const stepperItemContext = createContext<TStepperItemContextValue | null>(null)
+export const stepperItemContext = createContext<StepperItemContextValue | null>(null)
 
-export function useStepperContext(): TStepperContextValue {
+export function useStepperContext(): StepperContextValue {
   const context = useContext(stepperContext)
 
   if (!context) {
@@ -29,7 +29,7 @@ export function useStepperContext(): TStepperContextValue {
   return context
 }
 
-export function useStepperItem(): TStepperItemContextValue {
+export function useStepperItem(): StepperItemContextValue {
   const context = useContext(stepperItemContext)
 
   if (!context) {

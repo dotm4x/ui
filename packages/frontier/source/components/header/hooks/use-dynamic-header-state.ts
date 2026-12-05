@@ -1,7 +1,7 @@
 import { type RefObject, useEffect, useRef, useState } from 'react'
 
 import { reduceDynamicHeaderState, scrollThreshold } from '../helpers/dynamic-state.js'
-import type { TDynamicHeaderState, TScrollTracker } from '../types.js'
+import type { DynamicHeaderState, ScrollTracker } from '../types.js'
 
 /** The element the header sticks to: the closest one that scrolls, or else the window. */
 function scrollerOf(element: HTMLElement | null): HTMLElement | undefined {
@@ -27,8 +27,8 @@ export function useDynamicHeaderState(
   elementRef: RefObject<HTMLElement | null>,
   enabled: boolean,
   locked = false,
-): TDynamicHeaderState {
-  const [state, setState] = useState<TDynamicHeaderState>('attached')
+): DynamicHeaderState {
+  const [state, setState] = useState<DynamicHeaderState>('attached')
   const lockedRef = useRef(locked)
 
   useEffect(() => {
@@ -44,12 +44,12 @@ export function useDynamicHeaderState(
     const scroller = scrollerOf(elementRef.current)
     const target: HTMLElement | Window = scroller ?? window
     const position = (): number => scroller?.scrollTop ?? window.scrollY
-    const tracker: TScrollTracker = {
+    const tracker: ScrollTracker = {
       lastY: position(),
       direction: 0,
       distance: 0,
     }
-    let current: TDynamicHeaderState = position() > scrollThreshold ? 'scrolled' : 'attached'
+    let current: DynamicHeaderState = position() > scrollThreshold ? 'scrolled' : 'attached'
     setState(current)
 
     const handleScroll = () => {

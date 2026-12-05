@@ -1,22 +1,22 @@
 import type { HTMLAttributes, TdHTMLAttributes, ThHTMLAttributes } from 'react'
 
 /** Horizontal alignment of a table cell. */
-export type TTableAlign = 'start' | 'center' | 'end'
+export type TableAlign = 'start' | 'center' | 'end'
 
 /** Sort state exposed to assistive technology through `aria-sort`. */
-export type TTableSort = 'ascending' | 'descending' | 'none'
+export type TableSort = 'ascending' | 'descending' | 'none'
 
-export type TTableProps = HTMLAttributes<HTMLTableElement> & {
+export type TableProps = HTMLAttributes<HTMLTableElement> & {
   /** Additional class for the horizontal scroll container. */
   containerClassName?: string | undefined
 }
 
-export type TTableCaptionProps = HTMLAttributes<HTMLTableCaptionElement>
-export type TTableHeaderProps = HTMLAttributes<HTMLTableSectionElement>
-export type TTableBodyProps = HTMLAttributes<HTMLTableSectionElement>
-export type TTableFooterProps = HTMLAttributes<HTMLTableSectionElement>
+export type TableCaptionProps = HTMLAttributes<HTMLTableCaptionElement>
+export type TableHeaderProps = HTMLAttributes<HTMLTableSectionElement>
+export type TableBodyProps = HTMLAttributes<HTMLTableSectionElement>
+export type TableFooterProps = HTMLAttributes<HTMLTableSectionElement>
 
-export type TTableRowProps = HTMLAttributes<HTMLTableRowElement> & {
+export type TableRowProps = HTMLAttributes<HTMLTableRowElement> & {
   /**
    * Marks the row as selected.
    * @default `false`
@@ -24,20 +24,20 @@ export type TTableRowProps = HTMLAttributes<HTMLTableRowElement> & {
   selected?: boolean | undefined
 }
 
-export type TTableHeadProps = Omit<ThHTMLAttributes<HTMLTableCellElement>, 'align'> & {
+export type TableHeadProps = Omit<ThHTMLAttributes<HTMLTableCellElement>, 'align'> & {
   /**
    * Horizontal alignment. Defaults to `start`.
    * @default `'start'`
    */
-  align?: TTableAlign | undefined
+  align?: TableAlign | undefined
   /** Current sort direction. Sets `aria-sort` on the header cell. */
-  sort?: TTableSort | undefined
+  sort?: TableSort | undefined
 }
 
-export type TTableCellProps = Omit<TdHTMLAttributes<HTMLTableCellElement>, 'align'> & {
+export type TableCellProps = Omit<TdHTMLAttributes<HTMLTableCellElement>, 'align'> & {
   /**
    * Horizontal alignment. Defaults to `start`.
    * @default `'start'`
    */
-  align?: TTableAlign | undefined
+  align?: TableAlign | undefined
 }

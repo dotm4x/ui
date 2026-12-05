@@ -1,11 +1,11 @@
 import * as frontier from '@rayscale/frontier'
-import type { TIconComponent, TIconMetadata } from '@rayscale/frontier'
+import type { IconComponent, IconMetadata } from '@rayscale/frontier'
 
 /** A catalog entry combining public icon metadata with its component. */
-export interface TIconCatalogEntry {
+export interface IconCatalogEntry {
   name: string
   component: string
-  iconComponent: TIconComponent
+  iconComponent: IconComponent
   description: string
   keywords: string[]
   categories: string[]
@@ -17,17 +17,17 @@ export interface TIconCatalogEntry {
 
 const library: { [name: string]: unknown } = frontier
 
-function isIconComponent(value: unknown): value is TIconComponent {
+function isIconComponent(value: unknown): value is IconComponent {
   return typeof value === 'object' && value !== null && 'iconNode' in value
 }
 
-function getIconComponent(metadata: TIconMetadata): TIconComponent | undefined {
+function getIconComponent(metadata: IconMetadata): IconComponent | undefined {
   const value = library[metadata.component]
 
   return isIconComponent(value) ? value : undefined
 }
 
-function toCatalogEntry(metadata: TIconMetadata, iconComponent: TIconComponent): TIconCatalogEntry {
+function toCatalogEntry(metadata: IconMetadata, iconComponent: IconComponent): IconCatalogEntry {
   return {
     name: metadata.name,
     component: metadata.component,
@@ -53,7 +53,7 @@ function toCatalogEntry(metadata: TIconMetadata, iconComponent: TIconComponent):
 }
 
 /** Every icon the package exports, sorted by its kebab-case name. */
-export const iconCatalog: TIconCatalogEntry[] = frontier.iconMetadata.flatMap((metadata) => {
+export const iconCatalog: IconCatalogEntry[] = frontier.iconMetadata.flatMap((metadata) => {
   const iconComponent = getIconComponent(metadata)
 
   return iconComponent ? [toCatalogEntry(metadata, iconComponent)] : []
@@ -84,7 +84,7 @@ function escapeAttribute(value: string): string {
 }
 
 /** Serializes an icon into a standalone SVG document on the 24-unit grid. */
-export function toSvgMarkup(entry: TIconCatalogEntry): string {
+export function toSvgMarkup(entry: IconCatalogEntry): string {
   const shapes = entry.iconComponent.iconNode.map(([tag, attributes]) => {
     const rendered = Object.entries(attributes)
       .map(([key, value]) => ` ${toAttributeName(key)}="${escapeAttribute(String(value))}"`)
@@ -101,17 +101,17 @@ export function toSvgMarkup(entry: TIconCatalogEntry): string {
 }
 
 /** The import statement that brings one icon into a project. */
-export function toImportStatement(entry: TIconCatalogEntry): string {
+export function toImportStatement(entry: IconCatalogEntry): string {
   return `import { ${entry.component} } from '@rayscale/frontier'`
 }
 
 /** The JSX element for one icon. */
-export function toJsxUsage(entry: TIconCatalogEntry): string {
+export function toJsxUsage(entry: IconCatalogEntry): string {
   return `<${entry.component} aria-hidden="true" />`
 }
 
 /** A copyable snippet showing the import and the element together. */
-export function toJsxSnippet(entry: TIconCatalogEntry): string {
+export function toJsxSnippet(entry: IconCatalogEntry): string {
   return `${toImportStatement(entry)}\n\n${toJsxUsage(entry)}`
 }
 
@@ -133,7 +133,7 @@ function isDiscriminating(category: string): boolean {
  * Ranks icons sharing specific categories, keywords, tags, or aliases with the
  * given icon. Category matches weigh more because they describe broader intent.
  */
-export function getRelatedIcons(entry: TIconCatalogEntry, limit = 8): TIconCatalogEntry[] {
+export function getRelatedIcons(entry: IconCatalogEntry, limit = 8): IconCatalogEntry[] {
   const categories = new Set(entry.categories.filter(isDiscriminating))
   const terms = new Set(
     [...entry.keywords, ...entry.tags, ...entry.aliases].map((term) => term.toLowerCase()),

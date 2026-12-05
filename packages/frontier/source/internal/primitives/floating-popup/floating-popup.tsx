@@ -6,22 +6,22 @@ import { usePortalContainer } from '../../helpers/portal-container.js'
 
 import '../../styles/floating-surface.css'
 
-export type TFloatingSide = 'top' | 'right' | 'bottom' | 'left'
+export type FloatingSide = 'top' | 'right' | 'bottom' | 'left'
 
-export type TFloatingAlign = 'start' | 'center' | 'end'
+export type FloatingAlign = 'start' | 'center' | 'end'
 
 /** Where a floating popup sits relative to its trigger. */
-export interface TFloatingPlacement {
+export interface FloatingPlacement {
   /**
    * Side of the trigger the popup prefers. It flips when there is no room.
    * @default `'bottom'`
    */
-  side?: TFloatingSide | undefined
+  side?: FloatingSide | undefined
   /**
    * Alignment along the chosen side.
    * @default `'start'`
    */
-  align?: TFloatingAlign | undefined
+  align?: FloatingAlign | undefined
   /**
    * Distance from the trigger, in pixels.
    * @default `4`
@@ -34,21 +34,21 @@ export interface TFloatingPlacement {
   alignOffset?: number | undefined
 }
 
-interface TPositionerBaseProps {
-  side?: TFloatingSide
-  align?: TFloatingAlign
+interface PositionerBaseProps {
+  side?: FloatingSide
+  align?: FloatingAlign
   sideOffset?: number
   alignOffset?: number
   className?: string
   children?: ReactNode
 }
 
-interface TFloatingPopupProps<TPopupProps extends object, TPositionerProps extends object> {
+interface FloatingPopupProps<TPopupProps extends object, TPositionerProps extends object> {
   Portal: ComponentType<{ children?: ReactNode; container?: HTMLElement }>
-  Positioner: ComponentType<TPositionerBaseProps & TPositionerProps>
+  Positioner: ComponentType<PositionerBaseProps & TPositionerProps>
   Popup: ComponentType<TPopupProps>
   /** Placement with defaults already applied. */
-  placement: TFloatingPlacement
+  placement: FloatingPlacement
   popupProps: TPopupProps
   positionerClassName?: string | undefined
   positionerProps?: TPositionerProps | undefined
@@ -56,13 +56,13 @@ interface TFloatingPopupProps<TPopupProps extends object, TPositionerProps exten
 
 /** Renders a Base UI popup in a portal, positioned beside its trigger. */
 export function FloatingPopup<TPopupProps extends object, TPositionerProps extends object = object>(
-  props: TFloatingPopupProps<TPopupProps, TPositionerProps>,
+  props: FloatingPopupProps<TPopupProps, TPositionerProps>,
 ): ReactElement {
   const { Portal, Popup, Positioner, placement, popupProps, positionerClassName, positionerProps } =
     props
   const portal = usePortalContainer()
 
-  const positioner: TPositionerBaseProps & TPositionerProps = Object.assign(
+  const positioner: PositionerBaseProps & TPositionerProps = Object.assign(
     {},
     positionerProps,
     omitUndefined(placement),

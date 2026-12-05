@@ -16,10 +16,7 @@ import './checkbox.css'
  * native checkbox because the browser already exposes the checked and mixed
  * states.
  */
-export type TCheckboxProps = Omit<
-  InputHTMLAttributes<HTMLInputElement>,
-  'type' | 'aria-checked'
-> & {
+export type CheckboxProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'aria-checked'> & {
   /** Helper text associated with the checkbox for assistive technologies. */
   description?: ReactNode | undefined
   /**
@@ -35,7 +32,7 @@ export type TCheckboxProps = Omit<
  * Renders a native checkbox with an optional label and description.
  * Forwards its ref to the native input.
  */
-export const Checkbox = forwardRef<HTMLInputElement, TCheckboxProps>(function Checkbox(
+export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox(
   {
     className,
     description,

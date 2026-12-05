@@ -1,7 +1,7 @@
 import type { BaseUIEvent } from '@base-ui/react/types'
 import type { MouseEvent, MouseEventHandler } from 'react'
 
-type TConsumerClickEvent = MouseEvent<HTMLElement> &
+type ConsumerClickEvent = MouseEvent<HTMLElement> &
   Partial<Pick<BaseUIEvent<MouseEvent<HTMLElement>>, 'preventBaseUIHandler'>>
 
 /**
@@ -11,7 +11,7 @@ type TConsumerClickEvent = MouseEvent<HTMLElement> &
 export function withConsumerClick(
   onClick: MouseEventHandler<HTMLElement> | undefined,
 ): MouseEventHandler<HTMLElement> {
-  return (event: TConsumerClickEvent) => {
+  return (event: ConsumerClickEvent) => {
     onClick?.(event)
 
     if (event.defaultPrevented) {

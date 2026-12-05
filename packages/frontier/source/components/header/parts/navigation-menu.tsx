@@ -4,13 +4,13 @@ import { classNames } from '../../../internal/helpers/class-names.js'
 import { useMediaQuery } from '../../../internal/helpers/use-media-query.js'
 import { NavigationMenu } from '../../navigation-menu/index.js'
 import { useHeaderContext } from '../context.js'
-import type { THeaderNavigationMenuProps } from '../types.js'
+import type { HeaderNavigationMenuProps } from '../types.js'
 
 import { HeaderMenuButton } from './menu-button.js'
 
 const compactQuery = '(max-width: 48rem)'
 
-export const HeaderNavigationMenu = forwardRef<HTMLElement, THeaderNavigationMenuProps>(
+export const HeaderNavigationMenu = forwardRef<HTMLElement, HeaderNavigationMenuProps>(
   function HeaderNavigationMenu(
     { label, toggleLabel = 'Menu', compact: compactProp, className, children, onClick, ...props },
     ref,

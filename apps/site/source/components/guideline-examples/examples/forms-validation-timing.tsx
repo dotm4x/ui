@@ -1,9 +1,9 @@
 import { Field } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import type { TExampleProps } from '../types.ts'
+import type { ExampleProps } from '../types.ts'
 
-export default function FormsValidationTiming({ side }: TExampleProps): ReactElement {
+export default function FormsValidationTiming({ side }: ExampleProps): ReactElement {
   return (
     <Field invalid={side === 'dont'}>
       <Field.Label>Email address</Field.Label>

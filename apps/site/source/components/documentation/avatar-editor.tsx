@@ -2,18 +2,18 @@
 
 import * as library from '@rayscale/frontier'
 import {
+  type Accessory,
   Avatar,
   Button,
   characterPalette,
   defineCast,
   Dice,
+  type Expression,
   Input,
   Select,
+  type Shape,
   Switch,
-  type TAccessory,
-  type TExpression,
   ToggleGroup,
-  type TShape,
 } from '@rayscale/frontier'
 import { type ReactElement, useId, useMemo, useState } from 'react'
 
@@ -112,14 +112,14 @@ export default function AvatarEditor(): ReactElement {
     const pair = characterPalette[Number(color)]
 
     return defineCast({
-      ...(shape === 'seed' ? {} : { shapes: [exported(`${shape}Shape`) as TShape] }),
+      ...(shape === 'seed' ? {} : { shapes: [exported(`${shape}Shape`) as Shape] }),
       ...(pair ? { palette: [pair] } : {}),
     })
   }, [color, shape])
 
   const props = {
-    expression: expression === 'Idle' ? undefined : (exported(expression) as TExpression),
-    accessories: worn.length === 0 ? undefined : worn.map((name) => exported(name) as TAccessory),
+    expression: expression === 'Idle' ? undefined : (exported(expression) as Expression),
+    accessories: worn.length === 0 ? undefined : worn.map((name) => exported(name) as Accessory),
     animated,
     cast,
     lookAt: follows ? ('pointer' as const) : undefined,

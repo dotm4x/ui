@@ -1,8 +1,8 @@
 import { type ReactElement, useMemo, useState } from 'react'
 
 import { ImageZoom } from '../../image-zoom/image-zoom.js'
-import { lightboxContext, type TLightboxContextValue } from '../context.js'
-import type { TLightboxProps, TLightboxTriggerProps } from '../types.js'
+import { lightboxContext, type LightboxContextValue } from '../context.js'
+import type { LightboxProps, LightboxTriggerProps } from '../types.js'
 
 export function LightboxRoot({
   children,
@@ -12,7 +12,7 @@ export function LightboxRoot({
   onValueChange,
   value,
   ...props
-}: TLightboxProps): ReactElement {
+}: LightboxProps): ReactElement {
   const [internalValue, setInternalValue] = useState(defaultValue ?? items[0]?.id)
   const currentId = value ?? internalValue
   const count = items.length
@@ -24,14 +24,14 @@ export function LightboxRoot({
   // Which way people went to the shown picture. The buttons say it themselves, because going
   // round from the last picture to the first is still going forward. Otherwise the order says it.
   const [travel, setTravel] = useState<{
-    direction: TLightboxContextValue['direction']
+    direction: LightboxContextValue['direction']
     index: number
   }>({ direction: 'forward', index })
   if (travel.index !== index) {
     setTravel({ direction: index > travel.index ? 'forward' : 'backward', index })
   }
 
-  const contextValue = useMemo<TLightboxContextValue>(() => {
+  const contextValue = useMemo<LightboxContextValue>(() => {
     const select = (id: string): void => {
       if (value === undefined) {
         setInternalValue(id)
@@ -96,7 +96,7 @@ export function LightboxTrigger({
   children,
   className,
   value,
-}: TLightboxTriggerProps): ReactElement {
+}: LightboxTriggerProps): ReactElement {
   return (
     <ImageZoom.Trigger {...(className === undefined ? {} : { className })} value={value}>
       {children}

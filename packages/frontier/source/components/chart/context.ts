@@ -1,28 +1,28 @@
 import type { ScaleBand, ScaleLinear } from 'd3-scale'
 import { createContext, useContext } from 'react'
 
-import type { TChartDatum, TChartMargin } from './types.js'
+import type { ChartDatum, ChartMargin } from './types.js'
 
-export interface TChartSeries {
+export interface ChartSeries {
   readonly color: string
   readonly key: string
   readonly label: string
 }
 
-export interface TChartContextValue {
-  readonly data: readonly TChartDatum[]
+export interface ChartContextValue {
+  readonly data: readonly ChartDatum[]
   readonly labels: readonly string[]
-  readonly series: readonly TChartSeries[]
+  readonly series: readonly ChartSeries[]
   readonly xKey: string
 }
 
-export interface TChartPlotContextValue {
+export interface ChartPlotContextValue {
   readonly activeIndex: number | null
   readonly barKeys: readonly string[]
   readonly height: number
   readonly innerHeight: number
   readonly innerWidth: number
-  readonly margin: TChartMargin
+  readonly margin: ChartMargin
   readonly registerBar: (key: string) => () => void
   readonly setActiveIndex: (index: number | null) => void
   readonly width: number
@@ -30,11 +30,11 @@ export interface TChartPlotContextValue {
   readonly yScale: ScaleLinear<number, number>
 }
 
-export const chartContext = createContext<TChartContextValue | null>(null)
+export const chartContext = createContext<ChartContextValue | null>(null)
 
-export const chartPlotContext = createContext<TChartPlotContextValue | null>(null)
+export const chartPlotContext = createContext<ChartPlotContextValue | null>(null)
 
-export function useChart(): TChartContextValue {
+export function useChart(): ChartContextValue {
   const context = useContext(chartContext)
 
   if (!context) {
@@ -44,7 +44,7 @@ export function useChart(): TChartContextValue {
   return context
 }
 
-export function useChartPlot(): TChartPlotContextValue {
+export function useChartPlot(): ChartPlotContextValue {
   const context = useContext(chartPlotContext)
 
   if (!context) {
@@ -55,7 +55,7 @@ export function useChartPlot(): TChartPlotContextValue {
 }
 
 /** The series of a key, or a neutral one for a key the chart was not configured with. */
-export function useChartSeries(key: string): TChartSeries {
+export function useChartSeries(key: string): ChartSeries {
   const { series } = useChart()
 
   return (

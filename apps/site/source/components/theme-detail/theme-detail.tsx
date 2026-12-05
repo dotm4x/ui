@@ -1,7 +1,7 @@
 'use client'
 
 import { catalog, relatedThemes } from '@frontier/themes/options'
-import { encodeTheme, type TMode, toCss } from '@frontier/themes/theme'
+import { encodeTheme, type Mode, toCss } from '@frontier/themes/theme'
 import { Badge, Button, CopyButton, SegmentedControl, SquarePen, Tabs } from '@rayscale/frontier'
 import { type ReactElement, useState } from 'react'
 
@@ -21,7 +21,7 @@ const views = [
 
 /** One theme of the catalogue: what it looks like, and its stylesheet. */
 export function ThemeDetail({ name }: { name: string }): ReactElement | null {
-  const [mode, setMode] = useState<TMode>('light')
+  const [mode, setMode] = useState<Mode>('light')
   const item = catalog.find(({ theme }) => theme.name === name)
 
   if (!item) {

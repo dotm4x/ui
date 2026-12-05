@@ -1,27 +1,27 @@
 import type { ButtonHTMLAttributes } from 'react'
 
-import type { TCalendarDayOfWeek } from '../calendar/calendar.js'
+import type { CalendarDayOfWeek } from '../calendar/calendar.js'
 
 /** A selected date range. Either bound is `null` while it is not chosen. */
-export interface TDateRange {
+export interface DateRange {
   start: Date | null
   end: Date | null
 }
 
 /** Props for {@link DateRangePicker}, in addition to native `button` attributes. */
-export type TDateRangePickerProps = Omit<
+export type DateRangePickerProps = Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
   'defaultValue' | 'type' | 'value'
 > & {
   /** Selected range for controlled use. Omit it to let the picker manage its own selection. */
-  value?: TDateRange | undefined
+  value?: DateRange | undefined
   /**
    * Selected range when uncontrolled. Defaults to no selection.
    * @default no selection
    */
-  defaultValue?: TDateRange | undefined
+  defaultValue?: DateRange | undefined
   /** Called with the new range each time a range is completed or cleared. */
-  onValueChange?: ((range: TDateRange) => void) | undefined
+  onValueChange?: ((range: DateRange) => void) | undefined
   /** Controlled open state of the calendar popup. Omit it to let the picker manage its own state. */
   open?: boolean | undefined
   /**
@@ -66,7 +66,7 @@ export type TDateRangePickerProps = Omit<
    * First day of the week in the calendar, from `0` (Sunday) to `6` (Saturday).
    * @default `0`
    */
-  weekStartsOn?: TCalendarDayOfWeek | undefined
+  weekStartsOn?: CalendarDayOfWeek | undefined
   /**
    * Formats each date in the trigger. Replaces the default locale-aware format.
    * @default locale format

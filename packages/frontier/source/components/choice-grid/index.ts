@@ -1,2 +1,2 @@
 export * from './choice-grid.js'
-export type { TChoiceGridItemProps, TChoiceGridPartProps, TChoiceGridProps } from './types.js'
+export type { ChoiceGridItemProps, ChoiceGridPartProps, ChoiceGridProps } from './types.js'

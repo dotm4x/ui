@@ -5,7 +5,7 @@ import type { ReactElement } from 'react'
 
 import { demoLocation } from '#/documentation/demos.ts'
 import { contentDirectory } from '#/documentation/pages.ts'
-import type { TDocumentationPage } from '#/documentation/types.ts'
+import type { DocumentationPage } from '#/documentation/types.ts'
 
 import { DemoView } from './demo-view.tsx'
 
@@ -17,7 +17,7 @@ export async function Demo({
   page,
   name,
 }: {
-  page: TDocumentationPage
+  page: DocumentationPage
   name: string
 }): Promise<ReactElement> {
   const { directory, file } = demoLocation(page, name)

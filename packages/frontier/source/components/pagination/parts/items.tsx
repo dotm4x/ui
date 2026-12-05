@@ -4,11 +4,11 @@ import { classNames } from '../../../internal/helpers/class-names.js'
 import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
 import { usePaginationContext } from '../context.js'
 import { getPaginationRange } from '../helpers/range.js'
-import type { TPaginationItemsProps } from '../types.js'
+import type { PaginationItemsProps } from '../types.js'
 
 import { PaginationControl } from './controls.js'
 
-export function PaginationItems({ className, ...props }: TPaginationItemsProps): ReactElement {
+export function PaginationItems({ className, ...props }: PaginationItemsProps): ReactElement {
   const { currentPage, pageCount, siblingCount, goToPage } = usePaginationContext('Items')
   const range = getPaginationRange(currentPage, pageCount, siblingCount)
 

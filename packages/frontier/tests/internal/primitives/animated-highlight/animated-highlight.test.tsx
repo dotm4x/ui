@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { AnimatedHighlight } from '../../../../source/internal/primitives/animated-highlight/animated-highlight.js'
 
-interface TLayout {
+interface Layout {
   top: number
   left: number
   width: number
@@ -12,7 +12,7 @@ interface TLayout {
 }
 
 /** jsdom performs no layout, so offset metrics are stubbed per element. */
-function setLayout(element: HTMLElement, layout: TLayout): void {
+function setLayout(element: HTMLElement, layout: Layout): void {
   Object.defineProperties(element, {
     offsetTop: { configurable: true, value: layout.top },
     offsetLeft: { configurable: true, value: layout.left },

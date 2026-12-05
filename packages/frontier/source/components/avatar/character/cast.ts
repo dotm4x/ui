@@ -1,19 +1,19 @@
-import { characterAccessories, type TAccessory } from './accessories.js'
-import { characterPalette, type TColors } from './palette.js'
-import { characterShapes, type TShape } from './shapes.js'
+import { type Accessory, characterAccessories } from './accessories.js'
+import { characterPalette, type Colors } from './palette.js'
+import { characterShapes, type Shape } from './shapes.js'
 
 /** The world a seed draws a character from. */
-export interface TCast {
+export interface CharacterCast {
   /** The silhouettes a seed chooses among. */
-  shapes: readonly TShape[]
+  shapes: readonly Shape[]
   /** The pairs of colors a seed chooses among. */
-  palette: readonly TColors[]
+  palette: readonly Colors[]
   /** One of these may come with a seed. */
-  accessories: readonly TAccessory[]
+  accessories: readonly Accessory[]
 }
 
 /** Your own world of characters: what is left out comes from the one of Frontier. */
-export function defineCast(cast: Partial<TCast> = {}): TCast {
+export function defineCast(cast: Partial<CharacterCast> = {}): CharacterCast {
   return {
     shapes: characterShapes,
     palette: characterPalette,

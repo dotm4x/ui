@@ -12,9 +12,9 @@ const meta = {
     layout: 'centered',
   },
   decorators: [
-    (TStory) => (
+    (StoryCase) => (
       <div style={{ width: 520 }}>
-        <TStory />
+        <StoryCase />
       </div>
     ),
   ],
@@ -26,13 +26,13 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: { docs: { description: { story: 'Shows the default example of the disclosure.' } } },
 }
 
-export const OpenByDefault: TStory = {
+export const OpenByDefault: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the open by default example of the disclosure.' } },
   },
@@ -41,14 +41,14 @@ export const OpenByDefault: TStory = {
   },
 }
 
-export const Disabled: TStory = {
+export const Disabled: StoryCase = {
   parameters: { docs: { description: { story: 'Shows the disabled example of the disclosure.' } } },
   args: {
     disabled: true,
   },
 }
 
-export const WithCode: TStory = {
+export const WithCode: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the with code example of the disclosure.' } },
   },

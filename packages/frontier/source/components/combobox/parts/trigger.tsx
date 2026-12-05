@@ -3,9 +3,9 @@ import { forwardRef } from 'react'
 
 import { ChevronDown, X } from '../../../icons/index.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
-import type { TComboboxClearProps, TComboboxTriggerProps } from '../types.js'
+import type { ComboboxClearProps, ComboboxTriggerProps } from '../types.js'
 
-export const ComboboxTrigger = forwardRef<HTMLButtonElement, TComboboxTriggerProps>(
+export const ComboboxTrigger = forwardRef<HTMLButtonElement, ComboboxTriggerProps>(
   function ComboboxTrigger({ children, className, ...props }, ref) {
     return (
       <BaseCombobox.Trigger
@@ -20,7 +20,7 @@ export const ComboboxTrigger = forwardRef<HTMLButtonElement, TComboboxTriggerPro
   },
 )
 
-export const ComboboxClear = forwardRef<HTMLButtonElement, TComboboxClearProps>(
+export const ComboboxClear = forwardRef<HTMLButtonElement, ComboboxClearProps>(
   function ComboboxClear({ children, className, ...props }, ref) {
     return (
       <BaseCombobox.Clear

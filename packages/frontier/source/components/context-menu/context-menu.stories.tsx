@@ -16,9 +16,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -41,7 +41,7 @@ export const Default: TStory = {
   ),
 }
 
-export const Groups: TStory = {
+export const Groups: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -78,7 +78,7 @@ export const Groups: TStory = {
   ),
 }
 
-export const CheckboxAndRadio: TStory = {
+export const CheckboxAndRadio: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -89,7 +89,7 @@ export const CheckboxAndRadio: TStory = {
   render: () => <CheckboxAndRadioExample />,
 }
 
-export const Submenu: TStory = {
+export const Submenu: StoryCase = {
   parameters: {
     docs: {
       description: {

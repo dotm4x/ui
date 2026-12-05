@@ -1,15 +1,15 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 
-import type { TButtonProps } from '../button/button.js'
+import type { ButtonProps } from '../button/button.js'
 
 /** Side of the trigger where the popover is placed. */
-export type TPopoverSide = 'top' | 'right' | 'bottom' | 'left'
+export type PopoverSide = 'top' | 'right' | 'bottom' | 'left'
 
 /** Alignment of the popover along the chosen side. */
-export type TPopoverAlign = 'start' | 'center' | 'end'
+export type PopoverAlign = 'start' | 'center' | 'end'
 
 /** Props for the {@link Popover} root component. */
-export interface TPopoverProps {
+export interface PopoverProps {
   /** Controlled open state. Omit to let the popover manage its own state. */
   open?: boolean | undefined
   /**
@@ -24,23 +24,23 @@ export interface TPopoverProps {
 }
 
 /** Props for `Popover.Trigger`. */
-export interface TPopoverTriggerProps {
+export interface PopoverTriggerProps {
   /** A single element that toggles the popover. Other content is wrapped in a `Button`. */
   children: ReactNode
 }
 
 /** Props for `Popover.Content`, which renders the non-modal popup. */
-export type TPopoverContentProps = HTMLAttributes<HTMLDivElement> & {
+export type PopoverContentProps = HTMLAttributes<HTMLDivElement> & {
   /**
    * Side of the trigger where the popup appears. Defaults to `bottom`.
    * @default `'bottom'`
    */
-  side?: TPopoverSide | undefined
+  side?: PopoverSide | undefined
   /**
    * Alignment along the chosen side. Defaults to `center`.
    * @default `'center'`
    */
-  align?: TPopoverAlign | undefined
+  align?: PopoverAlign | undefined
   /**
    * Distance in pixels between the trigger and the popup. Defaults to `8`.
    * @default `8`
@@ -54,13 +54,13 @@ export type TPopoverContentProps = HTMLAttributes<HTMLDivElement> & {
 }
 
 /** Props for `Popover.Header`. */
-export type TPopoverHeaderProps = HTMLAttributes<HTMLDivElement>
+export type PopoverHeaderProps = HTMLAttributes<HTMLDivElement>
 
 /** Props for `Popover.Title`. */
-export type TPopoverTitleProps = HTMLAttributes<HTMLHeadingElement>
+export type PopoverTitleProps = HTMLAttributes<HTMLHeadingElement>
 
 /** Props for `Popover.Description`. */
-export type TPopoverDescriptionProps = HTMLAttributes<HTMLParagraphElement>
+export type PopoverDescriptionProps = HTMLAttributes<HTMLParagraphElement>
 
 /** Props for `Popover.Close`. Always renders with `type="button"`. */
-export type TPopoverCloseProps = TButtonProps
+export type PopoverCloseProps = ButtonProps

@@ -6,18 +6,18 @@ import { Calendar } from '../calendar/calendar.js'
 import { Popover } from '../popover/popover.js'
 
 import { compareDays, emptyRange, isSpanOpen } from './helpers/range.js'
-import type { TDateRange, TDateRangePickerProps } from './types.js'
+import type { DateRange, DateRangePickerProps } from './types.js'
 
 import './date-range-picker.css'
 
-export type { TDateRange, TDateRangePickerProps } from './types.js'
+export type { DateRange, DateRangePickerProps } from './types.js'
 
 /**
  * A date range field that opens a range {@link Calendar} in a {@link Popover}.
  * The first click picks the start date and the second picks the end date. The
  * range is reported and the calendar closes once both dates are chosen.
  */
-export const DateRangePicker = forwardRef<HTMLButtonElement, TDateRangePickerProps>(
+export const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProps>(
   function DateRangePicker(
     {
       value: valueProp,
@@ -93,7 +93,7 @@ export const DateRangePicker = forwardRef<HTMLButtonElement, TDateRangePickerPro
       onOpenChange?.(nextOpen)
     }
 
-    const commit = (range: TDateRange) => {
+    const commit = (range: DateRange) => {
       if (!valueControlled) {
         setInternalValue(range)
       }

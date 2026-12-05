@@ -6,16 +6,13 @@ import { Button } from '../button/index.js'
 
 import './inline-edit.css'
 
-export interface TInlineEditLabels {
+export interface InlineEditLabels {
   cancel: string
   edit: string
   save: string
 }
 
-export type TInlineEditProps = Omit<
-  HTMLAttributes<HTMLSpanElement>,
-  'defaultValue' | 'onChange'
-> & {
+export type InlineEditProps = Omit<HTMLAttributes<HTMLSpanElement>, 'defaultValue' | 'onChange'> & {
   /** What is edited, such as `Project name`. It names the button and the field. */
   label: string
   /** Text, in controlled mode. */
@@ -52,17 +49,17 @@ export type TInlineEditProps = Omit<
    */
   readOnly?: boolean | undefined
   /** Translations of the button names. */
-  labels?: Partial<TInlineEditLabels> | undefined
+  labels?: Partial<InlineEditLabels> | undefined
 }
 
-const defaultLabels: TInlineEditLabels = { cancel: 'Cancel', edit: 'Edit', save: 'Save' }
+const defaultLabels: InlineEditLabels = { cancel: 'Cancel', edit: 'Edit', save: 'Save' }
 
 /**
  * Text that turns into a field where it is, to rename or correct it. Enter or
  * leaving the field saves, and Escape cancels. It takes the typography around it,
  * so it can sit inside a heading. It forwards its ref to the outer element.
  */
-export const InlineEdit = forwardRef<HTMLSpanElement, TInlineEditProps>(function InlineEdit(
+export const InlineEdit = forwardRef<HTMLSpanElement, InlineEditProps>(function InlineEdit(
   {
     className,
     defaultValue = '',

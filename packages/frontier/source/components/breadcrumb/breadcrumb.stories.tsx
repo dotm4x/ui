@@ -13,9 +13,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -32,7 +32,7 @@ export const Default: TStory = {
   ),
 }
 
-export const Hierarchy: TStory = {
+export const Hierarchy: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -53,7 +53,7 @@ export const Hierarchy: TStory = {
   ),
 }
 
-export const Separator: TStory = {
+export const Separator: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -70,7 +70,7 @@ export const Separator: TStory = {
   ),
 }
 
-export const Collapsible: TStory = {
+export const Collapsible: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -91,7 +91,7 @@ export const Collapsible: TStory = {
   ),
 }
 
-export const Dropdown: TStory = {
+export const Dropdown: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -115,7 +115,7 @@ export const Dropdown: TStory = {
   ),
 }
 
-export const Combined: TStory = {
+export const Combined: StoryCase = {
   parameters: {
     docs: {
       description: {

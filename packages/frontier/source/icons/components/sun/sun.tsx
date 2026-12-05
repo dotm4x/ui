@@ -1,8 +1,8 @@
 import { createAnimatedIcon } from '../../create-animated-icon.js'
 import { ownMotion } from '../../svg/sun/animation.js'
-import type { TIconNode } from '../../types.js'
+import type { IconNode } from '../../types.js'
 
-const iconNode: TIconNode = [
+const iconNode: IconNode = [
   ['circle', { cx: 12, cy: 12, r: 4 }],
   ['path', { d: 'M12 3v2' }],
   ['path', { d: 'M12 19v2' }],

@@ -1,9 +1,9 @@
 import { createContext, useContext } from 'react'
 
-import { type TColorState, useColorState } from './hooks/use-color-state.js'
-import type { TColorValueProps } from './types.js'
+import { type ColorState, useColorState } from './hooks/use-color-state.js'
+import type { ColorValueProps } from './types.js'
 
-export interface TcolorPickerContextValue extends TColorState {
+export interface TcolorPickerContextValue extends ColorState {
   readonly disabled: boolean
 }
 
@@ -14,7 +14,7 @@ export const colorPickerContext = createContext<TcolorPickerContextValue | null>
  * the part keeps from its own props.
  */
 export function useColorControl(
-  props: TColorValueProps & { disabled?: boolean | undefined },
+  props: ColorValueProps & { disabled?: boolean | undefined },
 ): TcolorPickerContextValue {
   const context = useContext(colorPickerContext)
   const own = useColorState(props)

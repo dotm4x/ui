@@ -1,7 +1,7 @@
-import type { TDocumentationPage } from './types.ts'
+import type { DocumentationPage } from './types.ts'
 
 /** The index of the documentation as plain text, for coding assistants (llms.txt). */
-export function llmsIndex(pages: readonly TDocumentationPage[], siteUrl: string): string {
+export function llmsIndex(pages: readonly DocumentationPage[], siteUrl: string): string {
   const lines = pages.map(({ path, frontmatter }) => {
     const about = frontmatter.description ? `: ${frontmatter.description}` : ''
 

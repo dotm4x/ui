@@ -1,9 +1,9 @@
 // Adapted from blobatar (MIT). See NOTICE.md.
 import { blob, circle, polygon, superellipse } from './paths.js'
-import type { TTraits } from './seed.js'
+import type { Traits } from './seed.js'
 
 /** An area of the body: its center and its two radii, on a canvas of 100 by 100. */
-export interface TArea {
+export interface Area {
   /** Horizontal center. */
   cx: number
   /** Vertical center. */
@@ -15,24 +15,24 @@ export interface TArea {
 }
 
 /** The outline of a character. */
-export interface TDrawing {
+export interface Drawing {
   /** Paths filled with the color of the body. */
   paths: string[]
   /** Where the eyes have room. */
-  face: TArea
+  face: Area
   /** The box of the body, which accessories hold on to. */
-  body: TArea
+  body: Area
 }
 
 /** A silhouette. Write your own to give your characters its outline. */
-export interface TShape {
+export interface Shape {
   /** How often it comes up beside the others. */
   weight: number
   /** Draws it from the choices of a seed. */
-  draw: (traits: TTraits) => TDrawing
+  draw: (traits: Traits) => Drawing
 }
 
-function base(traits: TTraits, core: number): TArea {
+function base(traits: Traits, core: number): Area {
   const r = traits.between('body.r', 31, 38) * core
 
   return {
@@ -43,22 +43,22 @@ function base(traits: TTraits, core: number): TArea {
   }
 }
 
-const scaled = (area: TArea, by: number): TArea => ({
+const scaled = (area: Area, by: number): Area => ({
   ...area,
   rx: area.rx * by,
   ry: area.ry * by,
 })
 
-const radiiOf = (traits: TTraits): number[] =>
+const radiiOf = (traits: Traits): number[] =>
   Array.from(
     { length: traits.whole('body.points', 6, 8) },
     (_, index) => 1 + traits.between(`body.r${String(index)}`, -0.16, 0.16),
   )
 
-const superBody = (area: TArea, n: number, rotation = 0): string =>
+const superBody = (area: Area, n: number, rotation = 0): string =>
   superellipse(area.cx, area.cy, area.rx, area.ry, n, rotation)
 
-export const roundShape: TShape = {
+export const roundShape: Shape = {
   weight: 22,
   draw: (traits) => {
     const body = base(traits, 1)
@@ -67,7 +67,7 @@ export const roundShape: TShape = {
   },
 }
 
-export const organicShape: TShape = {
+export const organicShape: Shape = {
   weight: 26,
   draw: (traits) => {
     const body = base(traits, 0.98)
@@ -81,7 +81,7 @@ export const organicShape: TShape = {
   },
 }
 
-export const boxyShape: TShape = {
+export const boxyShape: Shape = {
   weight: 12,
   draw: (traits) => {
     const body = base(traits, 0.86)
@@ -95,7 +95,7 @@ export const boxyShape: TShape = {
   },
 }
 
-export const capsuleShape: TShape = {
+export const capsuleShape: Shape = {
   weight: 10,
   draw: (traits) => {
     const wide = base(traits, 1.02)
@@ -117,7 +117,7 @@ export const capsuleShape: TShape = {
   },
 }
 
-export const nubShape: TShape = {
+export const nubShape: Shape = {
   weight: 9,
   draw: (traits) => {
     const body = base(traits, 0.88)
@@ -135,7 +135,7 @@ export const nubShape: TShape = {
   },
 }
 
-export const cloudShape: TShape = {
+export const cloudShape: Shape = {
   weight: 7,
   draw: (traits) => {
     const body = base(traits, 0.78)
@@ -159,7 +159,7 @@ export const cloudShape: TShape = {
   },
 }
 
-export const dropletShape: TShape = {
+export const dropletShape: Shape = {
   weight: 5.5,
   draw: (traits) => {
     const area = base(traits, 0.78)
@@ -178,7 +178,7 @@ export const dropletShape: TShape = {
   },
 }
 
-const cornered = (weight: number, core: number, sides: number, turn: number): TShape => ({
+const cornered = (weight: number, core: number, sides: number, turn: number): Shape => ({
   weight,
   draw: (traits) => {
     const body = base(traits, core)
@@ -204,7 +204,7 @@ const cornered = (weight: number, core: number, sides: number, turn: number): TS
 export const hexagonShape = cornered(3.5, 1.05, 6, 12)
 export const triangleShape = cornered(2, 1.15, 3, 5)
 
-export const sunShape: TShape = {
+export const sunShape: Shape = {
   weight: 3,
   draw: (traits) => {
     const body = base(traits, 0.7)
@@ -226,7 +226,7 @@ export const sunShape: TShape = {
   },
 }
 
-export const characterShapes: readonly TShape[] = [
+export const characterShapes: readonly Shape[] = [
   roundShape,
   organicShape,
   boxyShape,

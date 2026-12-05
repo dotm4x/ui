@@ -3,13 +3,13 @@ import { forwardRef, useId, useState } from 'react'
 import { Eye, EyeOff, MorphIcon } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import { Button } from '../button/button.js'
-import { Input, type TInputProps } from '../input/input.js'
+import { Input, type InputProps } from '../input/input.js'
 
 import './password-input.css'
 
 /** Props for a field where people write a password, which they can show. */
-export type TPasswordInputProps = Omit<
-  TInputProps,
+export type PasswordInputProps = Omit<
+  InputProps,
   'trailingIcon' | 'trailingIconInteractive' | 'type'
 > & {
   /**
@@ -27,7 +27,7 @@ export type TPasswordInputProps = Omit<
    * What the browser fills the field with.
    * @default `'current-password'`
    */
-  autoComplete?: TInputProps['autoComplete'] | undefined
+  autoComplete?: InputProps['autoComplete'] | undefined
 }
 
 /**
@@ -35,7 +35,7 @@ export type TPasswordInputProps = Omit<
  * `autoComplete="new-password"` when people choose a new one, so that password managers offer one.
  * It forwards its ref to the native input.
  */
-export const PasswordInput = forwardRef<HTMLInputElement, TPasswordInputProps>(
+export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
   function PasswordInput(
     {
       autoComplete = 'current-password',

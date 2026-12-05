@@ -14,13 +14,13 @@ import {
 import { holdInside } from '../../../internal/helpers/hold-inside.js'
 import { readScale } from '../../../internal/helpers/read-scale.js'
 import {
-  type TSelectorBounds,
-  type TSelectorDragItem,
+  type SelectorBounds,
+  type SelectorDragItem,
   useSelectorDrag,
 } from '../../../internal/helpers/use-selector-drag.js'
 import { springSelector } from '../../../styles/motion.js'
 import { tabsPanelContext } from '../context.js'
-import type { TTabsListProps } from '../types.js'
+import type { TabsListProps } from '../types.js'
 
 function resolveIndicatorTransition(still: boolean, dragging: boolean) {
   if (still) {
@@ -39,7 +39,7 @@ function resolveIndicatorTransition(still: boolean, dragging: boolean) {
   return springSelector
 }
 
-export const TabsList = forwardRef<HTMLDivElement, TTabsListProps>(function TabsList(
+export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(function TabsList(
   {
     children,
     className,
@@ -53,7 +53,7 @@ export const TabsList = forwardRef<HTMLDivElement, TTabsListProps>(function Tabs
   ref,
 ) {
   const listRef = useRef<HTMLDivElement | null>(null)
-  const [indicatorBounds, setIndicatorBounds] = useState<TSelectorBounds | null>(null)
+  const [indicatorBounds, setIndicatorBounds] = useState<SelectorBounds | null>(null)
   const [verticalState, setIsVertical] = useState(false)
   const reduceMotion = useReducedMotion()
   // The indicator travels only for the person. What moves it before they touch the control, such
@@ -67,7 +67,7 @@ export const TabsList = forwardRef<HTMLDivElement, TTabsListProps>(function Tabs
     }
 
     return Array.from(list.querySelectorAll<HTMLElement>('[role="tab"][data-selector-value]')).map<
-      TSelectorDragItem<string>
+      SelectorDragItem<string>
     >((tab) => ({
       value: tab.dataset.selectorValue ?? '',
       disabled: tab.getAttribute('aria-disabled') === 'true',
@@ -86,7 +86,7 @@ export const TabsList = forwardRef<HTMLDivElement, TTabsListProps>(function Tabs
   }, [])
 
   const getItemBounds = useCallback(
-    (value: string): TSelectorBounds | null => {
+    (value: string): SelectorBounds | null => {
       const list = listRef.current
       const tab = getItemElement(value)
       if (!list || !tab) {

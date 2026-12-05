@@ -26,7 +26,7 @@ People draw with whatever they have, and can clear the pad and try again.
 The value is the list of strokes. Keep it to draw the signature again, or turn it into a picture.
 
 ```tsx
-const [signature, setSignature] = useState<TSignature>([])
+const [signature, setSignature] = useState<Signature>([])
 
 const svg = signatureToSvg(signature, { color: '#000000' })
 const png = await signatureToImage(signature)

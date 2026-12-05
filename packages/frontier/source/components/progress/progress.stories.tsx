@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useEffect, useState } from 'react'
 
-import { Progress, type TProgressProps } from './progress.js'
+import { Progress, type ProgressProps } from './progress.js'
 
 const meta = {
   parameters: {
@@ -15,19 +15,19 @@ const meta = {
     value: 40,
   },
   decorators: [
-    (TStory) => (
+    (StoryCase) => (
       <div style={{ width: 320 }}>
-        <TStory />
+        <StoryCase />
       </div>
     ),
   ],
-} satisfies Meta<TProgressProps>
+} satisfies Meta<ProgressProps>
 
 export default meta
 
-type TStory = StoryObj<TProgressProps>
+type StoryCase = StoryObj<ProgressProps>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -37,7 +37,7 @@ export const Default: TStory = {
   },
 }
 
-export const Indeterminate: TStory = {
+export const Indeterminate: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -51,7 +51,7 @@ export const Indeterminate: TStory = {
   },
 }
 
-export const Values: TStory = {
+export const Values: StoryCase = {
   parameters: { docs: { description: { story: 'Shows the values example of the progress.' } } },
   render: () => (
     <div style={{ display: 'grid', gap: 16 }}>
@@ -63,7 +63,7 @@ export const Values: TStory = {
   ),
 }
 
-export const ZeroAndComplete: TStory = {
+export const ZeroAndComplete: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the zero and complete example of the progress.' } },
   },
@@ -75,7 +75,7 @@ export const ZeroAndComplete: TStory = {
   ),
 }
 
-export const CustomMaximum: TStory = {
+export const CustomMaximum: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the custom maximum example of the progress.' } },
   },
@@ -87,7 +87,7 @@ export const CustomMaximum: TStory = {
   ),
 }
 
-export const Sizes: TStory = {
+export const Sizes: StoryCase = {
   parameters: { docs: { description: { story: 'Shows the sizes example of the progress.' } } },
   render: () => (
     <div style={{ display: 'grid', gap: 16 }}>
@@ -98,7 +98,7 @@ export const Sizes: TStory = {
   ),
 }
 
-export const AnimationDisabled: TStory = {
+export const AnimationDisabled: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the animation disabled example of the progress.' } },
   },
@@ -110,7 +110,7 @@ export const AnimationDisabled: TStory = {
   ),
 }
 
-export const Circular: TStory = {
+export const Circular: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -125,7 +125,7 @@ export const Circular: TStory = {
   },
 }
 
-export const CircularIndeterminate: TStory = {
+export const CircularIndeterminate: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -140,7 +140,7 @@ export const CircularIndeterminate: TStory = {
   },
 }
 
-export const Variants: TStory = {
+export const Variants: StoryCase = {
   parameters: { docs: { description: { story: 'Shows the variants example of the progress.' } } },
   render: () => (
     <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
@@ -150,7 +150,7 @@ export const Variants: TStory = {
   ),
 }
 
-export const CircularValues: TStory = {
+export const CircularValues: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the circular values example of the progress.' } },
   },
@@ -172,7 +172,7 @@ export const CircularValues: TStory = {
   ),
 }
 
-export const CircularAnimationDisabled: TStory = {
+export const CircularAnimationDisabled: StoryCase = {
   parameters: {
     docs: {
       description: { story: 'Shows the circular animation disabled example of the progress.' },
@@ -196,12 +196,12 @@ export const CircularAnimationDisabled: TStory = {
   ),
 }
 
-interface TUploadExampleProps {
+interface UploadExampleProps {
   readonly fileName: string
   readonly totalBytes: number
 }
 
-function UploadExample({ fileName, totalBytes }: TUploadExampleProps) {
+function UploadExample({ fileName, totalBytes }: UploadExampleProps) {
   const [uploadedBytes, setUploadedBytes] = useState(0)
   const completeState = uploadedBytes >= totalBytes
 
@@ -246,7 +246,7 @@ function UploadExample({ fileName, totalBytes }: TUploadExampleProps) {
   )
 }
 
-export const Upload: TStory = {
+export const Upload: StoryCase = {
   parameters: {
     docs: {
       description: {

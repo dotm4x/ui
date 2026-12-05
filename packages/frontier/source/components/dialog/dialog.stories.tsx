@@ -9,7 +9,7 @@ import { Popover } from '../popover/index.js'
 import { Select } from '../select/index.js'
 import { Tooltip } from '../tooltip/index.js'
 
-import { Dialog, type TDialogSize } from './dialog.js'
+import { Dialog, type DialogSize } from './dialog.js'
 
 const meta = {
   parameters: {
@@ -22,7 +22,7 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
 function ControlledDialog() {
   const [open, setOpen] = useState(false)
@@ -135,9 +135,9 @@ function FormDialog() {
   )
 }
 
-const sizes: TDialogSize[] = ['small', 'medium', 'large']
+const sizes: DialogSize[] = ['small', 'medium', 'large']
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -165,7 +165,7 @@ export const Default: TStory = {
   ),
 }
 
-export const Confirmation: TStory = {
+export const Confirmation: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -176,7 +176,7 @@ export const Confirmation: TStory = {
   render: () => <ConfirmationDialog />,
 }
 
-export const Form: TStory = {
+export const Form: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -187,7 +187,7 @@ export const Form: TStory = {
   render: () => <FormDialog />,
 }
 
-export const Scrollable: TStory = {
+export const Scrollable: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -221,7 +221,7 @@ export const Scrollable: TStory = {
   ),
 }
 
-export const Sizes: TStory = {
+export const Sizes: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -251,7 +251,7 @@ export const Sizes: TStory = {
   ),
 }
 
-export const CustomStyling: TStory = {
+export const CustomStyling: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -287,7 +287,7 @@ export const CustomStyling: TStory = {
   ),
 }
 
-export const Controlled: TStory = {
+export const Controlled: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -353,7 +353,7 @@ function PopupsDialog() {
   )
 }
 
-export const WithPopups: TStory = {
+export const WithPopups: StoryCase = {
   parameters: {
     docs: {
       description: {

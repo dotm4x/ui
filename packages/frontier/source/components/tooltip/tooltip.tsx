@@ -6,10 +6,10 @@ import { usePortalContainer } from '../../internal/helpers/portal-container.js'
 import './tooltip.css'
 
 /** Preferred side of the trigger where the tooltip is displayed. */
-export type TTooltipSide = 'top' | 'right' | 'bottom' | 'left'
+export type TooltipSide = 'top' | 'right' | 'bottom' | 'left'
 
 /** Props for {@link Tooltip}. */
-export interface TTooltipProps {
+export interface TooltipProps {
   /** Single trigger element. Receives the tooltip's `aria-describedby` automatically. */
   children: ReactElement<{ 'aria-describedby'?: string }>
   /** Text displayed in the tooltip. */
@@ -30,7 +30,7 @@ export interface TTooltipProps {
    * Preferred position; Base UI flips and shifts it to fit within the viewport.
    * @default `'top'`
    */
-  side?: TTooltipSide | undefined
+  side?: TooltipSide | undefined
 }
 
 /**
@@ -44,7 +44,7 @@ export function Tooltip({
   openDelay = 350,
   disabled = false,
   side = 'top',
-}: TTooltipProps): ReactElement {
+}: TooltipProps): ReactElement {
   const tooltipId = useId()
   const portal = usePortalContainer()
   const existingDescribedBy = children.props['aria-describedby']

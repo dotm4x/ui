@@ -1,6 +1,6 @@
-import type { TRichTextEditorLabels } from '../types.js'
+import type { RichTextEditorLabels } from '../types.js'
 
-export const defaultLabels: TRichTextEditorLabels = {
+export const defaultLabels: RichTextEditorLabels = {
   align: { left: 'Align left', center: 'Align center', right: 'Align right' },
   apply: 'Apply',
   blocks: {

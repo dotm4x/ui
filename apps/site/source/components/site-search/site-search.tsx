@@ -1,17 +1,17 @@
 'use client'
 
 import * as library from '@rayscale/frontier'
-import { Button, Command, iconMetadata, Search, type TIconComponent } from '@rayscale/frontier'
+import { Button, Command, type IconComponent, iconMetadata, Search } from '@rayscale/frontier'
 import { useRouter } from 'next/navigation'
 import { type ReactElement, type ReactNode, useMemo, useState } from 'react'
 
 import { renderSidebarIcon } from '#/documentation/icons.tsx'
-import type { TSearchGroup } from '#/documentation/search-entries.ts'
+import type { SearchGroup } from '#/documentation/search-entries.ts'
 
 import './site-search.css'
 
 /** Finds any page or icon: a button in the header, and `⌘K` or `Ctrl K` from anywhere. */
-export function SiteSearch({ groups }: { groups: readonly TSearchGroup[] }): ReactElement {
+export function SiteSearch({ groups }: { groups: readonly SearchGroup[] }): ReactElement {
   const router = useRouter()
   const [open, setOpen] = useState(false)
 
@@ -32,7 +32,7 @@ export function SiteSearch({ groups }: { groups: readonly TSearchGroup[] }): Rea
         return renderSidebarIcon(name)
       }
 
-      const Icon = (library as unknown as { [key: string]: TIconComponent | undefined })[name ?? '']
+      const Icon = (library as unknown as { [key: string]: IconComponent | undefined })[name ?? '']
 
       return Icon ? <Icon aria-hidden="true" /> : undefined
     }

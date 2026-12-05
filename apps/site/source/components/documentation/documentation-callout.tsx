@@ -10,7 +10,7 @@ const icons = {
   danger: CircleX,
 }
 
-interface TDocumentationCalloutProps {
+interface DocumentationCalloutProps {
   title?: string | undefined
   variant?: keyof typeof icons | undefined
   children?: ReactNode
@@ -21,7 +21,7 @@ export function DocumentationCallout({
   title,
   variant = 'info',
   children,
-}: TDocumentationCalloutProps): ReactElement {
+}: DocumentationCalloutProps): ReactElement {
   const Current = icons[variant]
 
   return (

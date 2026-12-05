@@ -1,11 +1,11 @@
 import type { Autocomplete as BaseAutocomplete } from '@base-ui/react/autocomplete'
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 
-import type { TDialogSize } from '../dialog/dialog.js'
-import type { TInputProps } from '../input/input.js'
+import type { DialogSize } from '../dialog/dialog.js'
+import type { InputProps } from '../input/input.js'
 
 /** A runnable command. `value` identifies it; `label` is shown and matched against the query. */
-export interface TCommandItem {
+export interface CommandItem {
   /**
    * Identifies the command.
    */
@@ -32,25 +32,25 @@ export interface TCommandItem {
 }
 
 /** A labeled set of commands rendered under a group heading. */
-export interface TCommandGroup {
+export interface CommandGroup {
   label: string
-  items: readonly TCommandItem[]
+  items: readonly CommandItem[]
 }
 
 /** Decides whether an item matches the current query. Return `true` to show the item. */
-export type TCommandFilter = (item: TCommandItem, query: string) => boolean
+export type CommandFilter = (item: CommandItem, query: string) => boolean
 
 /** Props for the inline `Command` root. `items` is either a flat list or a list of groups. */
-export interface TCommandProps {
+export interface CommandProps {
   /**
    * The commands, as a flat list or as groups. See the fields below.
    */
-  items: readonly TCommandItem[] | readonly TCommandGroup[]
+  items: readonly CommandItem[] | readonly CommandGroup[]
   /**
    * Replaces the default filter, which requires every whitespace-separated term to match.
    * @default every term matches
    */
-  filter?: TCommandFilter | undefined
+  filter?: CommandFilter | undefined
   /**
    * The parts, such as `Command.Input`, `Command.List`, and `Command.Empty`.
    */
@@ -58,7 +58,7 @@ export interface TCommandProps {
 }
 
 /** Props for `Command.Dialog`, a modal command palette. */
-export type TCommandDialogProps = TCommandProps & {
+export type CommandDialogProps = CommandProps & {
   /** Controlled open state. Omit to let the palette manage its own state. */
   open?: boolean | undefined
   /**
@@ -83,11 +83,11 @@ export type TCommandDialogProps = TCommandProps & {
    * Width of the palette. Defaults to `medium`.
    * @default `'medium'`
    */
-  size?: TDialogSize | undefined
+  size?: DialogSize | undefined
 }
 
-export type TCommandInputProps = Omit<
-  TInputProps,
+export type CommandInputProps = Omit<
+  InputProps,
   | 'children'
   | 'label'
   | 'description'
@@ -99,46 +99,46 @@ export type TCommandInputProps = Omit<
 >
 
 /** Base UI props with `className` narrowed to a string, since One composes class names directly. */
-type TWithStringClassName<TProps extends { className?: unknown }> = Omit<TProps, 'className'> & {
+type WithStringClassName<TProps extends { className?: unknown }> = Omit<TProps, 'className'> & {
   /**
    * Additional class of the element.
    */
   className?: string | undefined
 }
 
-export type TCommandListProps = Omit<
-  TWithStringClassName<ComponentPropsWithoutRef<typeof BaseAutocomplete.List>>,
+export type CommandListProps = Omit<
+  WithStringClassName<ComponentPropsWithoutRef<typeof BaseAutocomplete.List>>,
   'children'
 > & {
   /**
    * Renders each item. Defaults to a `Command.Item` per command.
    * @default a `Command.Item` each
    */
-  children?: ((item: TCommandItem, index: number) => ReactNode) | undefined
+  children?: ((item: CommandItem, index: number) => ReactNode) | undefined
 }
 
-export type TCommandItemProps = Omit<ComponentPropsWithoutRef<'div'>, 'children' | 'onClick'> & {
+export type CommandItemProps = Omit<ComponentPropsWithoutRef<'div'>, 'children' | 'onClick'> & {
   /**
    * The command it shows.
    */
-  item: TCommandItem
+  item: CommandItem
 }
 
-export type TCommandEmptyProps = ComponentPropsWithoutRef<'div'>
+export type CommandEmptyProps = ComponentPropsWithoutRef<'div'>
 
-export type TCommandGroupProps = TWithStringClassName<
+export type CommandGroupProps = WithStringClassName<
   ComponentPropsWithoutRef<typeof BaseAutocomplete.Group>
 >
 
-export type TCommandGroupLabelProps = TWithStringClassName<
+export type CommandGroupLabelProps = WithStringClassName<
   ComponentPropsWithoutRef<typeof BaseAutocomplete.GroupLabel>
 >
 
-export type TCommandSeparatorProps = TWithStringClassName<
+export type CommandSeparatorProps = WithStringClassName<
   ComponentPropsWithoutRef<typeof BaseAutocomplete.Separator>
 >
 
-export type TCommandRootProps = TCommandProps & {
+export type CommandRootProps = CommandProps & {
   /**
    * Called when the item is chosen.
    */

@@ -5,10 +5,10 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-li
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { Command, type TCommandItem } from '../../../source/components/command/index.js'
+import { Command, type CommandItem } from '../../../source/components/command/index.js'
 import { assertDefined } from '../../../source/internal/helpers/assert-defined.js'
 
-function createItems(onSelect: () => void = () => undefined): TCommandItem[] {
+function createItems(onSelect: () => void = () => undefined): CommandItem[] {
   return [
     {
       value: 'new-note',
@@ -105,7 +105,7 @@ describe('Command.Dialog', () => {
 
   it('closes the dialog before running the selected item and invokes it exactly once', async () => {
     const order: string[] = []
-    const items: TCommandItem[] = [
+    const items: CommandItem[] = [
       {
         value: 'a',
         label: 'Alpha',
@@ -142,7 +142,7 @@ describe('Command filtering and navigation', () => {
   })
 
   it('uses a custom filter when provided', async () => {
-    const filter = vi.fn((item: TCommandItem, query: string) => item.value === query)
+    const filter = vi.fn((item: CommandItem, query: string) => item.value === query)
     render(<Command items={createItems()} filter={filter} />)
     await userEvent.type(screen.getByRole('combobox'), 'archive')
     expect(filter).toHaveBeenCalled()

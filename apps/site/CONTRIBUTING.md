@@ -91,7 +91,7 @@ when its props name any, and `## Accessibility`.
   `### Table.Row`. Say what it renders and which native attributes it takes.
 - Do not write the props by hand: `<ApiProps of="Table.Row" />` reads them from the library, and
   `<ApiTypes />` under `## Types` shows the types they name.
-- Show the fields of a data type where the page talks about it with `<ApiType name="TTourStep" />`.
+- Show the fields of a data type where the page talks about it with `<ApiType name="TourStep" />`.
 - A prop is documented where it is declared, with a JSDoc comment and, when it has one, `@default`.
 
 ## Styles

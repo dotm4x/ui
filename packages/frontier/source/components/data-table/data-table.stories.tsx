@@ -8,24 +8,24 @@ import { DropdownMenu } from '../dropdown-menu/dropdown-menu.js'
 
 import { DataTableColumnHeader } from './data-table-column-header.js'
 import { DataTable } from './data-table.js'
-import type { TDataTableFeatures } from './features.js'
-import type { TDataTableProps } from './types.js'
+import type { DataTableFeatures } from './features.js'
+import type { DataTableProps } from './types.js'
 
-interface TPayment {
+interface Payment {
   id: string
   email: string
   amount: number
   status: 'pending' | 'processing' | 'success' | 'failed'
 }
 
-const payments: TPayment[] = Array.from({ length: 24 }, (_, index) => ({
+const payments: Payment[] = Array.from({ length: 24 }, (_, index) => ({
   id: `728ed52f-${String(index)}`,
   email: `user${String(index + 1).padStart(2, '0')}@example.com`,
   amount: 100 + index * 17,
   status: (['pending', 'processing', 'success', 'failed'] as const)[index % 4] ?? 'pending',
 }))
 
-const columns: ColumnDef<TDataTableFeatures, TPayment>[] = [
+const columns: ColumnDef<DataTableFeatures, Payment>[] = [
   {
     accessorKey: 'email',
     filterFn: 'includesString',
@@ -49,7 +49,7 @@ const columns: ColumnDef<TDataTableFeatures, TPayment>[] = [
   },
 ]
 
-const columnsWithActions: ColumnDef<TDataTableFeatures, TPayment>[] = [
+const columnsWithActions: ColumnDef<DataTableFeatures, Payment>[] = [
   ...columns,
   {
     id: 'actions',
@@ -77,8 +77,8 @@ const columnsWithActions: ColumnDef<TDataTableFeatures, TPayment>[] = [
   },
 ]
 
-function PaymentDataTable(props: TDataTableProps<TPayment>): ReactElement {
-  return <DataTable<TPayment> {...props} />
+function PaymentDataTable(props: DataTableProps<Payment>): ReactElement {
+  return <DataTable<Payment> {...props} />
 }
 
 const meta = {
@@ -89,19 +89,19 @@ const meta = {
     layout: 'centered',
   },
   decorators: [
-    (TStory) => (
+    (StoryCase) => (
       <div style={{ width: '100%', maxWidth: 860, margin: '0 auto' }}>
-        <TStory />
+        <StoryCase />
       </div>
     ),
   ],
-} satisfies Meta<typeof DataTable<TPayment>>
+} satisfies Meta<typeof DataTable<Payment>>
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: { docs: { description: { story: 'Shows the default example of the data table.' } } },
   args: {
     columns,
@@ -111,7 +111,7 @@ export const Default: TStory = {
   },
 }
 
-export const WithRowSelection: TStory = {
+export const WithRowSelection: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the with row selection example of the data table.' } },
   },
@@ -124,7 +124,7 @@ export const WithRowSelection: TStory = {
   },
 }
 
-export const WithRowActions: TStory = {
+export const WithRowActions: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -141,7 +141,7 @@ export const WithRowActions: TStory = {
   },
 }
 
-export const Empty: TStory = {
+export const Empty: StoryCase = {
   parameters: { docs: { description: { story: 'Shows the empty example of the data table.' } } },
   args: {
     columns,

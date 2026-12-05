@@ -3,7 +3,7 @@ import { forwardRef } from 'react'
 import { PanelLeft } from '../../../icons/index.js'
 import { Button } from '../../button/button.js'
 import { useSidebarContext } from '../context.js'
-import type { TSidebarRailProps, TSidebarTriggerProps } from '../types.js'
+import type { SidebarRailProps, SidebarTriggerProps } from '../types.js'
 
 function resolveTriggerName(mobile: boolean, mobileOpen: boolean, open: boolean): string {
   if (mobile) {
@@ -13,7 +13,7 @@ function resolveTriggerName(mobile: boolean, mobileOpen: boolean, open: boolean)
   return open ? 'Collapse sidebar' : 'Expand sidebar'
 }
 
-export const SidebarTrigger = forwardRef<HTMLButtonElement, TSidebarTriggerProps>(
+export const SidebarTrigger = forwardRef<HTMLButtonElement, SidebarTriggerProps>(
   function SidebarTrigger(
     { 'aria-label': accessibleName, onClick, className, children, ...props },
     ref,
@@ -47,7 +47,7 @@ export const SidebarTrigger = forwardRef<HTMLButtonElement, TSidebarTriggerProps
   },
 )
 
-export const SidebarRail = forwardRef<HTMLButtonElement, TSidebarRailProps>(function SidebarRail(
+export const SidebarRail = forwardRef<HTMLButtonElement, SidebarRailProps>(function SidebarRail(
   { 'aria-label': accessibleName = 'Toggle sidebar', onClick, className, ...props },
   ref,
 ) {

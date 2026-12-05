@@ -31,9 +31,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -43,7 +43,7 @@ export const Default: TStory = {
   },
 }
 
-export const Interactive: TStory = {
+export const Interactive: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -82,7 +82,7 @@ export const Interactive: TStory = {
   },
 }
 
-export const Transitions: TStory = {
+export const Transitions: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -142,7 +142,7 @@ export const Transitions: TStory = {
   },
 }
 
-export const Negative: TStory = {
+export const Negative: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -155,7 +155,7 @@ export const Negative: TStory = {
   },
 }
 
-export const Decimal: TStory = {
+export const Decimal: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -169,7 +169,7 @@ export const Decimal: TStory = {
   },
 }
 
-export const Decimals: TStory = {
+export const Decimals: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -183,7 +183,7 @@ export const Decimals: TStory = {
   },
 }
 
-export const Currency: TStory = {
+export const Currency: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -198,7 +198,7 @@ export const Currency: TStory = {
   },
 }
 
-export const Percentage: TStory = {
+export const Percentage: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -212,7 +212,7 @@ export const Percentage: TStory = {
   },
 }
 
-export const Compact: TStory = {
+export const Compact: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -226,7 +226,7 @@ export const Compact: TStory = {
   },
 }
 
-export const Locales: TStory = {
+export const Locales: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -245,7 +245,7 @@ export const Locales: TStory = {
   ),
 }
 
-export const CurrencyLocale: TStory = {
+export const CurrencyLocale: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -261,7 +261,7 @@ export const CurrencyLocale: TStory = {
   ),
 }
 
-export const Live: TStory = {
+export const Live: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -286,7 +286,7 @@ export const Live: TStory = {
   },
 }
 
-export const Large: TStory = {
+export const Large: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -299,7 +299,7 @@ export const Large: TStory = {
   },
 }
 
-export const Duration: TStory = {
+export const Duration: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -313,7 +313,7 @@ export const Duration: TStory = {
   },
 }
 
-export const ReducedMotion: TStory = {
+export const ReducedMotion: StoryCase = {
   parameters: {
     docs: {
       description: {

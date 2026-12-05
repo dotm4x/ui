@@ -2,9 +2,9 @@ import { forwardRef } from 'react'
 
 import { Toggle } from '../../toggle/toggle.js'
 import { useToggleGroupStyleContext } from '../context.js'
-import type { TToggleGroupItemProps } from '../types.js'
+import type { ToggleGroupItemProps } from '../types.js'
 
-export const ToggleGroupItem = forwardRef<HTMLButtonElement, TToggleGroupItemProps>(
+export const ToggleGroupItem = forwardRef<HTMLButtonElement, ToggleGroupItemProps>(
   function ToggleGroupItem({ className, value, ...props }, ref) {
     const styles = useToggleGroupStyleContext('ToggleGroup.Item')
 

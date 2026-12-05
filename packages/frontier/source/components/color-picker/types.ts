@@ -1,20 +1,20 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 
-import type { TButtonProps } from '../button/button.js'
-import type { TColorSwatchProps } from '../color-swatch/types.js'
-import type { TInputProps } from '../input/input.js'
+import type { ButtonProps } from '../button/button.js'
+import type { ColorSwatchProps } from '../color-swatch/types.js'
+import type { InputProps } from '../input/input.js'
 
 /** How a color is written in the value: `#2563eb`, `rgb(...)`, `hsl(...)`, or `oklch(...)`. */
-export type TColorFormat = 'hex' | 'rgb' | 'hsl' | 'oklch'
+export type ColorFormat = 'hex' | 'rgb' | 'hsl' | 'oklch'
 
 /** A part of a color that a slider or a field can change. */
-export type TColorChannel = 'hue' | 'saturation' | 'brightness' | 'alpha' | 'red' | 'green' | 'blue'
+export type ColorChannel = 'hue' | 'saturation' | 'brightness' | 'alpha' | 'red' | 'green' | 'blue'
 
 /**
  * A color as hue, saturation, brightness, and alpha. The hue is 0 to 360, saturation and
  * brightness are 0 to 100, and alpha is 0 to 1.
  */
-export interface TColorHsba {
+export interface ColorHsba {
   readonly alpha: number
   readonly brightness: number
   readonly hue: number
@@ -22,20 +22,20 @@ export interface TColorHsba {
 }
 
 /** What `onValueChange` receives next to the value text. */
-export interface TColorDetails {
+export interface ColorDetails {
   /** The color as hue, saturation, brightness, and alpha. */
-  color: TColorHsba
+  color: ColorHsba
   /** The color as a hex string, whatever the format of the value is. */
   hex: string
 }
 
 /** The props that every part takes to work on its own, without a `ColorPicker` around it. */
-export interface TColorValueProps {
+export interface ColorValueProps {
   /**
    * Format of the value. Defaults to `hex`.
    * @default `'hex'`
    */
-  format?: TColorFormat | undefined
+  format?: ColorFormat | undefined
   /**
    * Whether the color can be see-through. Defaults to `false`.
    * @default `false`
@@ -49,11 +49,11 @@ export interface TColorValueProps {
    */
   defaultValue?: string | undefined
   /** Called with the new color and its details every time it changes. */
-  onValueChange?: ((value: string, details: TColorDetails) => void) | undefined
+  onValueChange?: ((value: string, details: ColorDetails) => void) | undefined
 }
 
 /** Props for `ColorPicker`. */
-export type TColorPickerRootProps = TColorValueProps & {
+export type ColorPickerRootProps = ColorValueProps & {
   /**
    * Stops people from changing the color.
    * @default `false`
@@ -64,8 +64,8 @@ export type TColorPickerRootProps = TColorValueProps & {
 }
 
 /** Props for `ColorPicker.Area`. */
-export type TColorAreaProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'onChange'> &
-  TColorValueProps & {
+export type ColorAreaProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'onChange'> &
+  ColorValueProps & {
     /**
      * Stops people from changing the color.
      * @default `false`
@@ -84,10 +84,10 @@ export type TColorAreaProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue
   }
 
 /** Props for `ColorPicker.Slider`. */
-export type TColorSliderProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'onChange'> &
-  TColorValueProps & {
+export type ColorSliderProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'onChange'> &
+  ColorValueProps & {
     /** The part of the color the slider changes. */
-    channel: TColorChannel
+    channel: ColorChannel
     /**
      * Stops people from changing the color.
      * @default `false`
@@ -106,8 +106,8 @@ export type TColorSliderProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultVal
   }
 
 /** Props for `ColorPicker.Wheel`. */
-export type TColorWheelProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'onChange'> &
-  TColorValueProps & {
+export type ColorWheelProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'onChange'> &
+  ColorValueProps & {
     /**
      * Stops people from changing the color.
      * @default `false`
@@ -121,21 +121,21 @@ export type TColorWheelProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValu
   }
 
 /** Props for `ColorPicker.Input`. It takes the props of an input, except those that hold the value. */
-export type TColorInputProps = Omit<
-  TInputProps,
+export type ColorInputProps = Omit<
+  InputProps,
   'defaultValue' | 'max' | 'min' | 'onChange' | 'step' | 'type' | 'value'
 > &
-  TColorValueProps & {
+  ColorValueProps & {
     /** Edit one channel as a number instead of the whole color as text. */
-    channel?: TColorChannel | undefined
+    channel?: ColorChannel | undefined
   }
 
 /** Props for `ColorPicker.Swatches`. */
-export type TColorSwatchesProps = Omit<
+export type ColorSwatchesProps = Omit<
   HTMLAttributes<HTMLDivElement>,
   'defaultValue' | 'onChange' | 'children'
 > &
-  TColorValueProps & {
+  ColorValueProps & {
     /** The colors people can choose, as any CSS color. */
     colors: readonly string[]
     /**
@@ -156,7 +156,7 @@ export type TColorSwatchesProps = Omit<
   }
 
 /** Props for `ColorPicker.EyeDropper`. It is a button, so it takes the props of a button. */
-export type TColorEyeDropperProps = TButtonProps
+export type ColorEyeDropperProps = ButtonProps
 
 /** Props for `ColorPicker.Preview`. It takes the props of a color swatch, except the color. */
-export type TColorPickerPreviewProps = Omit<TColorSwatchProps, 'color'>
+export type ColorPickerPreviewProps = Omit<ColorSwatchProps, 'color'>

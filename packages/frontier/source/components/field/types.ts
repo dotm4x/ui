@@ -1,7 +1,7 @@
 import { type Field as BaseField } from '@base-ui/react/field'
 import type { ComponentProps } from 'react'
 
-type TBaseFieldProps<TPart extends keyof typeof BaseField> = Omit<
+type BaseFieldProps<TPart extends keyof typeof BaseField> = Omit<
   ComponentProps<(typeof BaseField)[TPart]>,
   'className'
 > & {
@@ -11,34 +11,34 @@ type TBaseFieldProps<TPart extends keyof typeof BaseField> = Omit<
   className?: string | undefined
 }
 
-export type TFieldRootProps = TBaseFieldProps<'Root'> & {
+export type FieldRootProps = BaseFieldProps<'Root'> & {
   /**
    * Disables the control.
    * @default `false`
    */
-  disabled?: TBaseFieldProps<'Root'>['disabled'] | undefined
+  disabled?: BaseFieldProps<'Root'>['disabled'] | undefined
   /**
    * Marks the field as invalid.
    * @default `false`
    */
-  invalid?: TBaseFieldProps<'Root'>['invalid'] | undefined
+  invalid?: BaseFieldProps<'Root'>['invalid'] | undefined
   /**
    * Name of the control when the form is submitted.
    */
-  name?: TBaseFieldProps<'Root'>['name'] | undefined
+  name?: BaseFieldProps<'Root'>['name'] | undefined
 }
-export type TFieldLabelProps = TBaseFieldProps<'Label'>
-export type TFieldBoxProps = ComponentProps<'span'>
-export type TFieldControlProps = TBaseFieldProps<'Control'> & {
+export type FieldLabelProps = BaseFieldProps<'Label'>
+export type FieldBoxProps = ComponentProps<'span'>
+export type FieldControlProps = BaseFieldProps<'Control'> & {
   /**
    * Element rendered instead of the input.
    */
-  render?: TBaseFieldProps<'Control'>['render'] | undefined
+  render?: BaseFieldProps<'Control'>['render'] | undefined
 }
-export type TFieldDescriptionProps = TBaseFieldProps<'Description'>
-export type TFieldErrorProps = TBaseFieldProps<'Error'> & {
+export type FieldDescriptionProps = BaseFieldProps<'Description'>
+export type FieldErrorProps = BaseFieldProps<'Error'> & {
   /**
    * Shows the message. Without it, the message follows the validity of the control.
    */
-  match?: TBaseFieldProps<'Error'>['match'] | undefined
+  match?: BaseFieldProps<'Error'>['match'] | undefined
 }

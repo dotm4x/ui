@@ -1,9 +1,9 @@
 import type { AudioHTMLAttributes, ReactNode } from 'react'
 
-import type { TMediaRootProps } from '../../internal/primitives/media/root.js'
+import type { MediaRootProps } from '../../internal/primitives/media/root.js'
 
 /** One entry of a playlist. */
-export interface TAudioTrack {
+export interface AudioTrack {
   /** Address of the audio file. It identifies the track. */
   src: string
   title: string
@@ -15,9 +15,9 @@ export interface TAudioTrack {
   peaks?: number[][] | undefined
 }
 
-export type TAudioPlayerRootProps = TMediaRootProps & {
+export type AudioPlayerRootProps = MediaRootProps & {
   /** The playlist. The current track names the player and gives `Media` its source. */
-  tracks?: readonly TAudioTrack[] | undefined
+  tracks?: readonly AudioTrack[] | undefined
   /** Current track when controlled. */
   trackIndex?: number | undefined
   /**
@@ -29,9 +29,9 @@ export type TAudioPlayerRootProps = TMediaRootProps & {
   onTrackIndexChange?: ((index: number) => void) | undefined
 }
 
-export type TAudioPlayerMediaProps = AudioHTMLAttributes<HTMLAudioElement>
+export type AudioPlayerMediaProps = AudioHTMLAttributes<HTMLAudioElement>
 
-export interface TAudioPlayerControlsProps {
+export interface AudioPlayerControlsProps {
   /**
    * Content of `AudioPlayer.Controls`.
    */
@@ -42,7 +42,7 @@ export interface TAudioPlayerControlsProps {
   className?: string | undefined
 }
 
-export interface TAudioPlayerWaveformProps {
+export interface AudioPlayerWaveformProps {
   /** Precomputed waveform. Without it the whole file is downloaded and decoded. */
   peaks?: number[][] | undefined
   /**
@@ -56,9 +56,9 @@ export interface TAudioPlayerWaveformProps {
   className?: string | undefined
 }
 
-export type TAudioPlayerProps = Omit<TAudioPlayerRootProps, 'children'> &
-  Pick<TAudioPlayerMediaProps, 'autoPlay' | 'crossOrigin' | 'loop' | 'preload'> &
-  Pick<TAudioPlayerWaveformProps, 'peaks'> & {
+export type AudioPlayerProps = Omit<AudioPlayerRootProps, 'children'> &
+  Pick<AudioPlayerMediaProps, 'autoPlay' | 'crossOrigin' | 'loop' | 'preload'> &
+  Pick<AudioPlayerWaveformProps, 'peaks'> & {
     /** Address of the audio file. Leave it out when `tracks` is given. */
     src?: string | undefined
     /**

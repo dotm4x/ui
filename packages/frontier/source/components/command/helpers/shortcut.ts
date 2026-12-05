@@ -1,4 +1,4 @@
-interface TParsedShortcut {
+interface ParsedShortcut {
   key: string
   mod: boolean
   ctrl: boolean
@@ -7,7 +7,7 @@ interface TParsedShortcut {
   shift: boolean
 }
 
-export interface TShortcutRegistration {
+export interface ShortcutRegistration {
   shortcut: string
 }
 
@@ -15,7 +15,7 @@ function isApplePlatform(): boolean {
   return /Mac|iPhone|iPad|iPod/.test(navigator.userAgent)
 }
 
-function parseShortcut(shortcut: string): TParsedShortcut {
+function parseShortcut(shortcut: string): ParsedShortcut {
   const parts = shortcut.split('+').map((part) => part.trim().toLowerCase())
   const key = parts.pop() ?? ''
 
@@ -48,4 +48,4 @@ export function matchesShortcut(event: KeyboardEvent, shortcut: string): boolean
  * Palettes that are mounted at the same time register here in mount order. Only
  * the most recently mounted palette for a shortcut responds to it.
  */
-export const shortcutRegistrations: TShortcutRegistration[] = []
+export const shortcutRegistrations: ShortcutRegistration[] = []

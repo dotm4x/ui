@@ -16,11 +16,11 @@ import { classNames } from '../../internal/helpers/class-names.js'
 import { AnimatedHighlight } from '../../internal/primitives/animated-highlight/animated-highlight.js'
 import { useHighlightTarget } from '../../internal/primitives/animated-highlight/use-highlight-target.js'
 
-import { treeContext, treeHighlightContext, type TTreeContextValue } from './context.js'
+import { treeContext, type TreeContextValue, treeHighlightContext } from './context.js'
 import { findFirstId, getAncestorIds } from './helpers/tree.js'
 import { TreeCurrentRail } from './parts/current-rail.js'
 import { TreeItem } from './parts/item.js'
-import type { TTreeProps } from './types.js'
+import type { TreeProps } from './types.js'
 
 import './tree.css'
 
@@ -37,7 +37,7 @@ function scheduleFocus(callback: () => void) {
  * keyboard navigation, and typeahead. It uses the same visual language as
  * `Sidebar`, but can be used anywhere.
  */
-export const Tree = forwardRef<HTMLUListElement, TTreeProps>(function Tree(
+export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(
   {
     items,
     activeId,
@@ -335,7 +335,7 @@ export const Tree = forwardRef<HTMLUListElement, TTreeProps>(function Tree(
     [focusRow, getVisibleRows, onKeyDown],
   )
 
-  const context = useMemo<TTreeContextValue>(
+  const context = useMemo<TreeContextValue>(
     () => ({
       activeId,
       currentId,
@@ -394,4 +394,4 @@ export const Tree = forwardRef<HTMLUListElement, TTreeProps>(function Tree(
   )
 })
 
-export type { TTreeNode, TTreeProps } from './types.js'
+export type { TreeNode, TreeProps } from './types.js'

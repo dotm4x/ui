@@ -17,14 +17,14 @@ export function findCue<TCue extends { endTime: number; startTime: number }>(
   return cues.find((cue) => time >= cue.startTime && time < cue.endTime)
 }
 
-export interface TThumbnail {
+export interface Thumbnail {
   url: string
   /** The tile inside a sprite; a cue without it shows the whole image. */
   tile?: { height: number; width: number; x: number; y: number }
 }
 
 /** Reads a thumbnail cue such as `sprite.jpg#xywh=0,0,160,90`, relative to its track. */
-export function parseThumbnail(text: string, trackSource: string | null): TThumbnail | undefined {
+export function parseThumbnail(text: string, trackSource: string | null): Thumbnail | undefined {
   const [path = '', fragment] = text.trim().split('#xywh=')
 
   if (!path) {

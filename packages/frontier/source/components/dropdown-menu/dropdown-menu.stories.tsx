@@ -15,9 +15,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -38,7 +38,7 @@ export const Default: TStory = {
   ),
 }
 
-export const Groups: TStory = {
+export const Groups: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -73,7 +73,7 @@ export const Groups: TStory = {
   ),
 }
 
-export const Placements: TStory = {
+export const Placements: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the placements example of the dropdown menu.' } },
   },
@@ -97,7 +97,7 @@ export const Placements: TStory = {
   ),
 }
 
-export const CustomTrigger: TStory = {
+export const CustomTrigger: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the custom trigger example of the dropdown menu.' } },
   },
@@ -113,7 +113,7 @@ export const CustomTrigger: TStory = {
   ),
 }
 
-export const Submenu: TStory = {
+export const Submenu: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -160,7 +160,7 @@ export const Submenu: TStory = {
   ),
 }
 
-export const Nested: TStory = {
+export const Nested: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -191,7 +191,7 @@ export const Nested: TStory = {
   ),
 }
 
-export const LeftSubmenu: TStory = {
+export const LeftSubmenu: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -215,7 +215,7 @@ export const LeftSubmenu: TStory = {
   ),
 }
 
-export const Checkbox: TStory = {
+export const Checkbox: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -242,7 +242,7 @@ export const Checkbox: TStory = {
   ),
 }
 
-export const Radio: TStory = {
+export const Radio: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -275,7 +275,7 @@ export const Radio: TStory = {
   ),
 }
 
-export const Mixed: TStory = {
+export const Mixed: StoryCase = {
   parameters: {
     docs: {
       description: {

@@ -1,7 +1,7 @@
-import type { TComboboxOption, TComboboxOptionGroup } from '../types.js'
+import type { ComboboxOption, ComboboxOptionGroup } from '../types.js'
 
 export function isOptionGroup(
-  entry: TComboboxOption | TComboboxOptionGroup,
-): entry is TComboboxOptionGroup {
+  entry: ComboboxOption | ComboboxOptionGroup,
+): entry is ComboboxOptionGroup {
   return 'items' in entry
 }

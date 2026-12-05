@@ -3,10 +3,10 @@ import { type ReactElement, useEffect, useState } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { useRichTextContext } from '../context.js'
-import type { TRichTextPartProps } from '../types.js'
+import type { RichTextPartProps } from '../types.js'
 
 /** How many words and characters the document has. */
-export function Footer({ className }: TRichTextPartProps): ReactElement {
+export function Footer({ className }: RichTextPartProps): ReactElement {
   const { editor, labels } = useRichTextContext()
   const [content, setContent] = useState('')
 

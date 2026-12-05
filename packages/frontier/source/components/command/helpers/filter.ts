@@ -1,12 +1,12 @@
-import type { TCommandGroup, TCommandItem, TCommandProps } from '../types.js'
+import type { CommandGroup, CommandItem, CommandProps } from '../types.js'
 
-export function isCommandGroup(entry: TCommandItem | TCommandGroup): entry is TCommandGroup {
+export function isCommandGroup(entry: CommandItem | CommandGroup): entry is CommandGroup {
   return 'items' in entry
 }
 
 export function isGroupedCommandList(
-  items: TCommandProps['items'],
-): items is readonly TCommandGroup[] {
+  items: CommandProps['items'],
+): items is readonly CommandGroup[] {
   const [first] = items
 
   return first !== undefined && isCommandGroup(first)
@@ -16,7 +16,7 @@ export function isGroupedCommandList(
  * Default filter. Every whitespace-separated term of the query must appear in the
  * label, description, or keywords, ignoring case.
  */
-export function matchesCommandQuery(item: TCommandItem, query: string): boolean {
+export function matchesCommandQuery(item: CommandItem, query: string): boolean {
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
 
   if (terms.length === 0) {

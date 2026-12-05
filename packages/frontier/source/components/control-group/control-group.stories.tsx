@@ -26,9 +26,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the default example of the control group.' } },
   },
@@ -41,7 +41,7 @@ export const Default: TStory = {
   ),
 }
 
-export const Vertical: TStory = {
+export const Vertical: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the vertical example of the control group.' } },
   },
@@ -68,7 +68,7 @@ export const Vertical: TStory = {
   },
 }
 
-export const Nested: TStory = {
+export const Nested: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the nested example of the control group.' } },
   },
@@ -84,7 +84,7 @@ export const Nested: TStory = {
   ),
 }
 
-export const InputComposition: TStory = {
+export const InputComposition: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the input composition example of the control group.' } },
   },
@@ -111,7 +111,7 @@ export const InputComposition: TStory = {
   },
 }
 
-export const SelectComposition: TStory = {
+export const SelectComposition: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the select composition example of the control group.' } },
   },
@@ -144,7 +144,7 @@ export const SelectComposition: TStory = {
   },
 }
 
-export const FieldAndSelectComposition: TStory = {
+export const FieldAndSelectComposition: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -186,7 +186,7 @@ export const FieldAndSelectComposition: TStory = {
   },
 }
 
-export const SplitButton: TStory = {
+export const SplitButton: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the split button example of the control group.' } },
   },
@@ -205,7 +205,7 @@ export const SplitButton: TStory = {
   ),
 }
 
-export const PopoverComposition: TStory = {
+export const PopoverComposition: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the popover composition example of the control group.' } },
   },
@@ -225,7 +225,7 @@ export const PopoverComposition: TStory = {
   ),
 }
 
-export const DisabledControls: TStory = {
+export const DisabledControls: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the disabled controls example of the control group.' } },
   },

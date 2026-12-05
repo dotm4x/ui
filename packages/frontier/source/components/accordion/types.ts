@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-interface TAccordionBaseProps {
+interface AccordionBaseProps {
   /** Accordion items, rendered with `Accordion.Item`. */
   children: ReactNode
   /** Additional CSS class for the root element. */
@@ -13,7 +13,7 @@ interface TAccordionBaseProps {
 }
 
 /** Props for {@link Accordion} in single mode, where at most one item is expanded. */
-export type TAccordionSingleProps = TAccordionBaseProps & {
+export type AccordionSingleProps = AccordionBaseProps & {
   type: 'single'
   /**
    * TValue of the expanded item, or `null` when none is expanded. Omit the
@@ -27,7 +27,7 @@ export type TAccordionSingleProps = TAccordionBaseProps & {
 }
 
 /** Props for {@link Accordion} in multiple mode, where any number of items may be expanded. */
-export type TAccordionMultipleProps = TAccordionBaseProps & {
+export type AccordionMultipleProps = AccordionBaseProps & {
   /**
    * Whether one item or several can be open.
    */
@@ -44,10 +44,10 @@ export type TAccordionMultipleProps = TAccordionBaseProps & {
 }
 
 /** Props for {@link Accordion}. */
-export type TAccordionProps = TAccordionSingleProps | TAccordionMultipleProps
+export type AccordionProps = AccordionSingleProps | AccordionMultipleProps
 
 /** Props for `Accordion.Item`. */
-export interface TAccordionItemProps {
+export interface AccordionItemProps {
   /** Content shown when the item is expanded. */
   children: ReactNode
   /** Trigger label. */

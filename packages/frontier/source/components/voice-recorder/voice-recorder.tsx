@@ -9,11 +9,11 @@ import { AudioPlayer } from '../audio-player/index.js'
 import { Button } from '../button/index.js'
 import { Tooltip } from '../tooltip/index.js'
 
-import type { TVoiceRecorderLabels, TVoiceRecorderProps } from './types.js'
+import type { VoiceRecorderLabels, VoiceRecorderProps } from './types.js'
 
 import './voice-recorder.css'
 
-const defaultLabels: TVoiceRecorderLabels = {
+const defaultLabels: VoiceRecorderLabels = {
   cancel: 'Cancel recording',
   discard: 'Delete recording',
   error: 'The microphone could not be used. Check its permission.',
@@ -24,7 +24,7 @@ const defaultLabels: TVoiceRecorderLabels = {
   resume: 'Resume recording',
 }
 
-interface TSession {
+interface Session {
   record: ReturnType<typeof RecordPlugin.create>
   wave: WaveSurfer
   /** A cancelled recording is thrown away when the recorder hands it over. */
@@ -52,7 +52,7 @@ function measureDuration(event: SyntheticEvent<HTMLAudioElement>) {
  * Records a voice note with a live waveform, which can be paused, and plays it
  * back before it is used. It forwards its ref to the outer element.
  */
-export const VoiceRecorder = forwardRef<HTMLDivElement, TVoiceRecorderProps>(function VoiceRecorder(
+export const VoiceRecorder = forwardRef<HTMLDivElement, VoiceRecorderProps>(function VoiceRecorder(
   { className, disabled = false, labels, maxDuration, onDiscard, onRecordingComplete, ...props },
   ref,
 ) {
@@ -61,7 +61,7 @@ export const VoiceRecorder = forwardRef<HTMLDivElement, TVoiceRecorderProps>(fun
   const [elapsed, setElapsed] = useState(0)
   const [recording, setRecording] = useState<string | null>(null)
   const container = useRef<HTMLDivElement>(null)
-  const session = useRef<TSession | null>(null)
+  const session = useRef<Session | null>(null)
   const seconds = useRef(0)
   const active = status === 'recording' || status === 'paused'
 
@@ -114,7 +114,7 @@ export const VoiceRecorder = forwardRef<HTMLDivElement, TVoiceRecorderProps>(fun
     const record = wave.registerPlugin(
       RecordPlugin.create({ scrollingWaveform: true, renderRecordedAudio: false }),
     )
-    const current: TSession = { record, wave, cancelled: false }
+    const current: Session = { record, wave, cancelled: false }
     session.current = current
     seconds.current = 0
     setElapsed(0)

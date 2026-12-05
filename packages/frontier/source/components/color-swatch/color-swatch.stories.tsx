@@ -26,15 +26,15 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: { description: { story: 'A swatch of a color. It is always a circle.' } },
   },
 }
 
-export const Sizes: TStory = {
+export const Sizes: StoryCase = {
   parameters: {
     docs: { description: { story: 'Three sizes: `sm`, `md`, and `lg`.' } },
   },
@@ -47,7 +47,7 @@ export const Sizes: TStory = {
   ),
 }
 
-export const Palette: TStory = {
+export const Palette: StoryCase = {
   parameters: {
     docs: {
       description: { story: 'Several swatches side by side, such as the colors of a tag set.' },
@@ -62,7 +62,7 @@ export const Palette: TStory = {
   ),
 }
 
-export const Transparent: TStory = {
+export const Transparent: StoryCase = {
   parameters: {
     docs: {
       description: {

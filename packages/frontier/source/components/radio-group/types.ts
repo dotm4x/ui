@@ -1,13 +1,13 @@
 import type { FieldsetHTMLAttributes, InputHTMLAttributes, ReactNode } from 'react'
 
 /** Available sizes for a radio group. */
-export type TRadioGroupSize = 'small' | 'medium' | 'large'
+export type RadioGroupSize = 'small' | 'medium' | 'large'
 
 /** Direction in which the radio options are laid out. */
-export type TRadioGroupOrientation = 'horizontal' | 'vertical'
+export type RadioGroupOrientation = 'horizontal' | 'vertical'
 
 /** Props for a radio group. Use `value` with `onValueChange` for controlled state or `defaultValue` for uncontrolled state. */
-export type TRadioGroupProps = Omit<
+export type RadioGroupProps = Omit<
   FieldsetHTMLAttributes<HTMLFieldSetElement>,
   'defaultValue' | 'name' | 'onChange' | 'value'
 > & {
@@ -37,19 +37,19 @@ export type TRadioGroupProps = Omit<
    */
   required?: boolean | undefined
   /**
-   * TLayout direction of the options. Defaults to `vertical`.
+   * Layout direction of the options. Defaults to `vertical`.
    * @default `'vertical'`
    */
-  orientation?: TRadioGroupOrientation | undefined
+  orientation?: RadioGroupOrientation | undefined
   /**
    * Visual size of the options. Defaults to `medium`.
    * @default `'medium'`
    */
-  size?: TRadioGroupSize | undefined
+  size?: RadioGroupSize | undefined
 }
 
 /** Props for a single radio option within a `RadioGroup`. */
-export type TRadioGroupItemProps = Omit<
+export type RadioGroupItemProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,
   'checked' | 'defaultChecked' | 'name' | 'size' | 'type'
 > & {

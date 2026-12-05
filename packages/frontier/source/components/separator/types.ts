@@ -1,13 +1,13 @@
 import type { HTMLAttributes } from 'react'
 
 /** Direction of the dividing line. */
-export type TSeparatorOrientation = 'horizontal' | 'vertical'
+export type SeparatorOrientation = 'horizontal' | 'vertical'
 
 /** How visible the line is. */
-export type TSeparatorVariant = 'subtle' | 'default' | 'strong'
+export type SeparatorVariant = 'subtle' | 'default' | 'strong'
 
 /** Props for {@link Separator}, in addition to native `div` attributes. */
-export type TSeparatorProps = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'role'> & {
+export type SeparatorProps = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'role'> & {
   /** Additional CSS class for the separator element. */
   className?: string | undefined
   /**
@@ -21,10 +21,10 @@ export type TSeparatorProps = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 
    * Orientation of the line. Defaults to `horizontal`.
    * @default `'horizontal'`
    */
-  orientation?: TSeparatorOrientation | undefined
+  orientation?: SeparatorOrientation | undefined
   /**
    * How visible the line is. Defaults to `default`.
    * @default `'default'`
    */
-  variant?: TSeparatorVariant | undefined
+  variant?: SeparatorVariant | undefined
 }

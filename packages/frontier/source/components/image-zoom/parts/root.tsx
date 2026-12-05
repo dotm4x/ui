@@ -1,11 +1,11 @@
 import { Dialog as BaseDialog } from '@base-ui/react/dialog'
 import { type ReactElement, useCallback, useMemo, useRef, useState } from 'react'
 
-import { imageZoomContext, type TImageZoomContextValue, type TImageZoomSource } from '../context.js'
-import { clampZoom, restingZoom, type TSize, zoomAround } from '../helpers/zoom.js'
-import type { TImageZoomProps } from '../types.js'
+import { imageZoomContext, type ImageZoomContextValue, type ImageZoomSource } from '../context.js'
+import { clampZoom, restingZoom, type Size, zoomAround } from '../helpers/zoom.js'
+import type { ImageZoomProps } from '../types.js'
 
-function isSameSource(first: TImageZoomSource | undefined, second: TImageZoomSource): boolean {
+function isSameSource(first: ImageZoomSource | undefined, second: ImageZoomSource): boolean {
   return (
     first?.alt === second.alt &&
     first.height === second.height &&
@@ -23,11 +23,11 @@ export function ImageZoomRoot({
   onValueChange,
   open,
   value,
-}: TImageZoomProps): ReactElement {
+}: ImageZoomProps): ReactElement {
   const [internalOpen, setInternalOpen] = useState(defaultOpen)
   const [internalValue, setInternalValue] = useState(defaultValue)
   const [zoom, setZoom] = useState(restingZoom)
-  const [sources, setSources] = useState<ReadonlyMap<string, TImageZoomSource>>(new Map())
+  const [sources, setSources] = useState<ReadonlyMap<string, ImageZoomSource>>(new Map())
   const [mounted, setMounted] = useState(false)
   const triggers = useRef(new Map<string, HTMLButtonElement>())
   const imageRef = useRef<HTMLImageElement | null>(null)
@@ -74,13 +74,13 @@ export function ImageZoomRoot({
 
   // Triggers set their source from an effect, so this keeps one identity, and data that did not
   // change keeps the same map. Without both, setting it would run the effect again without end.
-  const setSource = useCallback((key: string, source: TImageZoomSource) => {
+  const setSource = useCallback((key: string, source: ImageZoomSource) => {
     setSources((previous) =>
       isSameSource(previous.get(key), source) ? previous : new Map(previous).set(key, source),
     )
   }, [])
 
-  const contextValue = useMemo<TImageZoomContextValue>(
+  const contextValue = useMemo<ImageZoomContextValue>(
     () => ({
       getDirection: (from, to) => {
         const first = triggers.current.get(from ?? '')
@@ -98,7 +98,7 @@ export function ImageZoomRoot({
       maxZoom,
       mounted,
       open: current,
-      pan: (deltaX: number, deltaY: number, size: TSize) => {
+      pan: (deltaX: number, deltaY: number, size: Size) => {
         setZoom((previous) =>
           previous.scale === 1
             ? previous

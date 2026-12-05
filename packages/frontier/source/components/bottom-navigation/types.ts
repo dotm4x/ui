@@ -8,13 +8,13 @@ import type {
 } from 'react'
 
 /** Where the label of an item goes. `beside` shows only the one of the current item. */
-export type TBottomNavigationLabels = 'below' | 'beside' | 'none'
+export type BottomNavigationLabels = 'below' | 'beside' | 'none'
 
 /** What the bar does while the page scrolls down. */
-export type TBottomNavigationScrollBehavior = 'hide' | 'minimize' | 'none'
+export type BottomNavigationScrollBehavior = 'hide' | 'minimize' | 'none'
 
 /** Props of `BottomNavigation`. Name it with `aria-label`. */
-export type TBottomNavigationProps = Omit<HTMLAttributes<HTMLElement>, 'defaultValue'> & {
+export type BottomNavigationProps = Omit<HTMLAttributes<HTMLElement>, 'defaultValue'> & {
   /** The current item, when the application holds it. */
   value?: string | undefined
   /** The current item at first. */
@@ -25,12 +25,12 @@ export type TBottomNavigationProps = Omit<HTMLAttributes<HTMLElement>, 'defaultV
    * Defaults to `below`.
    * @default `'below'`
    */
-  labels?: TBottomNavigationLabels | undefined
+  labels?: BottomNavigationLabels | undefined
   /**
    * Defaults to `none`.
    * @default `'none'`
    */
-  scrollBehavior?: TBottomNavigationScrollBehavior | undefined
+  scrollBehavior?: BottomNavigationScrollBehavior | undefined
   /** Whether the search field is open, when the application holds it. */
   searchOpen?: boolean | undefined
   /** Called when the search field opens or closes. */
@@ -48,7 +48,7 @@ export type TBottomNavigationProps = Omit<HTMLAttributes<HTMLElement>, 'defaultV
 }
 
 /** Props of `BottomNavigation.Item`. With `href` it is a link. */
-export type TBottomNavigationItemProps = Omit<
+export type BottomNavigationItemProps = Omit<
   ButtonHTMLAttributes<HTMLButtonElement> & AnchorHTMLAttributes<HTMLAnchorElement>,
   'value'
 > & {
@@ -69,10 +69,10 @@ export type TBottomNavigationItemProps = Omit<
 }
 
 /** Props of `BottomNavigation.Panel`. */
-export type TBottomNavigationPanelProps = HTMLAttributes<HTMLDivElement>
+export type BottomNavigationPanelProps = HTMLAttributes<HTMLDivElement>
 
 /** Props of `BottomNavigation.Search`, in addition to native `input` ones. Name it with `aria-label`. */
-export type TBottomNavigationSearchProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & {
+export type BottomNavigationSearchProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & {
   /** Called with the words when the search is sent. */
   onSearch?: ((query: string) => void) | undefined
   /**
@@ -83,4 +83,4 @@ export type TBottomNavigationSearchProps = Omit<InputHTMLAttributes<HTMLInputEle
 }
 
 /** Props of `BottomNavigation.Accessory`. Name it with `aria-label`. */
-export type TBottomNavigationAccessoryProps = ButtonHTMLAttributes<HTMLButtonElement>
+export type BottomNavigationAccessoryProps = ButtonHTMLAttributes<HTMLButtonElement>

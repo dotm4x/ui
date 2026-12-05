@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import {
   InfiniteCanvas,
-  type TInfiniteCanvasProps,
+  type InfiniteCanvasProps,
   useInfiniteCanvas,
 } from '../../../source/components/infinite-canvas/index.js'
 
@@ -14,7 +14,7 @@ function Position() {
   return <output>{`${String(view.x)},${String(view.y)},${view.zoom.toFixed(2)}`}</output>
 }
 
-const setup = (props: TInfiniteCanvasProps = {}) => {
+const setup = (props: InfiniteCanvasProps = {}) => {
   render(
     <InfiniteCanvas {...props}>
       <InfiniteCanvas.Content>

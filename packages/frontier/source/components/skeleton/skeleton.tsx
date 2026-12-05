@@ -1,20 +1,20 @@
 import { type CSSProperties, forwardRef, type HTMLAttributes, type PointerEvent } from 'react'
 
-import { resolveRadius, type TRadiusToken } from '../../internal/helpers/resolve-radius.js'
+import { type RadiusToken, resolveRadius } from '../../internal/helpers/resolve-radius.js'
 
 import './skeleton.css'
 
 /** Basic placeholder shapes. Dimensions can always be overridden. */
-export type TSkeletonVariant = 'text' | 'circular' | 'rectangular'
+export type SkeletonVariant = 'text' | 'circular' | 'rectangular'
 
 /** Placeholder animations. */
-export type TSkeletonAnimation = 'shimmer' | 'pulse' | 'none'
+export type SkeletonAnimation = 'shimmer' | 'pulse' | 'none'
 
 /** One radius token names. */
-export type TSkeletonRadiusToken = TRadiusToken
+export type SkeletonRadiusToken = RadiusToken
 
 /** Props for {@link Skeleton}, in addition to native `span` attributes. */
-export type TSkeletonProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> & {
+export type SkeletonProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> & {
   /** Additional CSS class for the placeholder element. */
   className?: string | undefined
   /**
@@ -22,9 +22,9 @@ export type TSkeletonProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> &
    * when the user prefers reduced motion.
    * @default `'shimmer'`
    */
-  animation?: TSkeletonAnimation | undefined
+  animation?: SkeletonAnimation | undefined
   /** A step of the radius scale. */
-  radius?: TSkeletonRadiusToken | undefined
+  radius?: SkeletonRadiusToken | undefined
   /** Placeholder height. A number is treated as pixels. */
   height?: number | (string & NonNullable<unknown>) | undefined
   /** Placeholder width. A number is treated as pixels. */
@@ -36,7 +36,7 @@ export type TSkeletonProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> &
    * result can be an ellipse.
    * @default `'rectangular'`
    */
-  variant?: TSkeletonVariant | undefined
+  variant?: SkeletonVariant | undefined
 }
 
 /**
@@ -44,7 +44,7 @@ export type TSkeletonProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> &
  * any loading layout. The element is hidden from assistive technology and is
  * not focusable, so announce the loading state on a surrounding container.
  */
-export const Skeleton = forwardRef<HTMLSpanElement, TSkeletonProps>(function Skeleton(
+export const Skeleton = forwardRef<HTMLSpanElement, SkeletonProps>(function Skeleton(
   {
     className,
     animation = 'shimmer',

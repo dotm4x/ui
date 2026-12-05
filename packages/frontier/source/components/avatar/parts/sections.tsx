@@ -10,21 +10,21 @@ import {
 import { Character } from '../character/character.js'
 import { avatarContext, useAvatarContext } from '../context.js'
 import type {
-  TAvatarCharacterProps,
-  TAvatarFallbackProps,
-  TAvatarImageProps,
-  TAvatarProps,
+  AvatarCharacterProps,
+  AvatarFallbackProps,
+  AvatarImageProps,
+  AvatarProps,
 } from '../types.js'
 
-export const AvatarRoot = forwardRef<HTMLElement, TAvatarProps>(function AvatarRoot(
+export const AvatarRoot = forwardRef<HTMLElement, AvatarProps>(function AvatarRoot(
   { children, className, size = 'medium', ...props },
   ref,
 ) {
   const [loadedSource, setLoadedSource] = useState<string | null>(null)
   const childItems = Children.toArray(children)
   const imageChild = childItems.find(
-    (child): child is ReactElement<TAvatarImageProps> =>
-      isValidElement<TAvatarImageProps>(child) && child.type === AvatarImage,
+    (child): child is ReactElement<AvatarImageProps> =>
+      isValidElement<AvatarImageProps>(child) && child.type === AvatarImage,
   )
   const activeSource =
     imageChild && (imageChild.props.src || imageChild.props.srcSet)
@@ -79,7 +79,7 @@ export const AvatarRoot = forwardRef<HTMLElement, TAvatarProps>(function AvatarR
   )
 })
 
-export const AvatarImage = forwardRef<HTMLImageElement, TAvatarImageProps>(function AvatarImage(
+export const AvatarImage = forwardRef<HTMLImageElement, AvatarImageProps>(function AvatarImage(
   { alt, className, onError, onLoad, sizes, src, srcSet, ...props },
   ref,
 ) {
@@ -117,7 +117,7 @@ export const AvatarImage = forwardRef<HTMLImageElement, TAvatarImageProps>(funct
   )
 })
 
-export const AvatarFallback = forwardRef<HTMLSpanElement, TAvatarFallbackProps>(
+export const AvatarFallback = forwardRef<HTMLSpanElement, AvatarFallbackProps>(
   function AvatarFallback({ children, className, ...props }, ref) {
     const { activeSource, loadedSource } = useAvatarContext()
 
@@ -134,7 +134,7 @@ export const AvatarFallback = forwardRef<HTMLSpanElement, TAvatarFallbackProps>(
   },
 )
 
-export const AvatarCharacter = forwardRef<HTMLSpanElement, TAvatarCharacterProps>(
+export const AvatarCharacter = forwardRef<HTMLSpanElement, AvatarCharacterProps>(
   function AvatarCharacter(
     { accessories, animated, cast, className, expression, lookAt, on, seed, ...props },
     ref,

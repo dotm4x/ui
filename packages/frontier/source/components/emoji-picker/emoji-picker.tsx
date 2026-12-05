@@ -5,14 +5,14 @@ import { Smile } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import { omitUndefined } from '../../internal/helpers/omit-undefined.js'
 import { Button } from '../button/button.js'
-import { EmojiGrid, type TEmojiGridProps } from '../emoji-grid/emoji-grid.js'
+import { EmojiGrid, type EmojiGridProps } from '../emoji-grid/emoji-grid.js'
 import { Popover } from '../popover/popover.js'
 
 import './emoji-picker.css'
 
 /** What the picker passes on to its {@link EmojiGrid}. */
-type TEmojiPickerGridProps = Pick<
-  TEmojiGridProps,
+type EmojiPickerGridProps = Pick<
+  EmojiGridProps,
   | 'columns'
   | 'defaultSkinTone'
   | 'emojiDataUrl'
@@ -27,7 +27,7 @@ type TEmojiPickerGridProps = Pick<
 >
 
 /** Props for a button that opens the emoji panel, in addition to native `button` attributes. */
-export type TEmojiPickerProps = Omit<
+export type EmojiPickerProps = Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
   // The native handlers of drags and animations mean something else to the `Button` inside.
   | 'defaultValue'
@@ -39,7 +39,7 @@ export type TEmojiPickerProps = Omit<
   | 'type'
   | 'value'
 > &
-  TEmojiPickerGridProps & {
+  EmojiPickerGridProps & {
     /**
      * Open state at the start, in uncontrolled mode.
      * @default `false`
@@ -74,7 +74,7 @@ export type TEmojiPickerProps = Omit<
  * A button that shows the chosen emoji and opens an {@link EmojiGrid} to choose another. The panel
  * closes once people choose. It forwards its ref to the button.
  */
-export const EmojiPicker = forwardRef<HTMLButtonElement, TEmojiPickerProps>(function EmojiPicker(
+export const EmojiPicker = forwardRef<HTMLButtonElement, EmojiPickerProps>(function EmojiPicker(
   {
     'aria-label': ariaLabel,
     children,

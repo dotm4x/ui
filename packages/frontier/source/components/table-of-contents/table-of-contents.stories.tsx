@@ -13,9 +13,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const RightSide: TStory = {
+export const RightSide: StoryCase = {
   render: () => (
     <div
       style={{
@@ -78,7 +78,7 @@ export const RightSide: TStory = {
   },
 }
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {

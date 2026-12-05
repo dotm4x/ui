@@ -3,9 +3,9 @@ import userEvent from '@testing-library/user-event'
 import { createRef, useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
-import { TimePicker, type TTimePickerProps } from '../../../source/components/time-picker/index.js'
+import { TimePicker, type TimePickerProps } from '../../../source/components/time-picker/index.js'
 
-function renderPicker(props: Partial<TTimePickerProps> = {}) {
+function renderPicker(props: Partial<TimePickerProps> = {}) {
   return render(<TimePicker locale="en-US" aria-label="Start time" {...props} />)
 }
 

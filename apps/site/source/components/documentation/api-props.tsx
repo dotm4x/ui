@@ -1,7 +1,6 @@
 import type { ReactElement } from 'react'
 
 import { readProps } from '#/documentation/build/props.ts'
-import { typeNames } from '#/documentation/build/types.ts'
 
 import {
   DocumentationTable,
@@ -34,7 +33,7 @@ export async function ApiProps({ of }: { of: string }): Promise<ReactElement> {
               <code>{prop.name}</code>
             </DocumentationTableCell>
             <DocumentationTableCell>
-              <code data-types={typeNames(prop.type).join(' ') || undefined}>{prop.type}</code>
+              <code>{prop.type}</code>
             </DocumentationTableCell>
             <DocumentationTableCell>
               {prop.fallback ? prose(prop.fallback) : (prop.required && 'Required') || '—'}

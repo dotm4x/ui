@@ -8,7 +8,7 @@ import { Button } from '../button/index.js'
 import { Toolbar } from '../toolbar/index.js'
 
 import { useCanvasContext } from './context.js'
-import type { TInfiniteCanvasBackgroundProps, TInfiniteCanvasControlsProps } from './types.js'
+import type { InfiniteCanvasBackgroundProps, InfiniteCanvasControlsProps } from './types.js'
 
 export const InfiniteCanvasContent = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
   function InfiniteCanvasContent({ className, style, ...props }, ref) {
@@ -36,7 +36,7 @@ export const InfiniteCanvasContent = forwardRef<HTMLDivElement, HTMLAttributes<H
   },
 )
 
-export const InfiniteCanvasBackground = forwardRef<HTMLDivElement, TInfiniteCanvasBackgroundProps>(
+export const InfiniteCanvasBackground = forwardRef<HTMLDivElement, InfiniteCanvasBackgroundProps>(
   function InfiniteCanvasBackground(
     { variant = 'dots', gap = 20, className, style, ...props },
     ref,
@@ -69,7 +69,7 @@ export const InfiniteCanvasBackground = forwardRef<HTMLDivElement, TInfiniteCanv
   },
 )
 
-export const InfiniteCanvasControls = forwardRef<HTMLDivElement, TInfiniteCanvasControlsProps>(
+export const InfiniteCanvasControls = forwardRef<HTMLDivElement, InfiniteCanvasControlsProps>(
   function InfiniteCanvasControls(
     { position = 'bottom-right', className, children, ...props },
     ref,

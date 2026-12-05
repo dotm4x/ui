@@ -76,9 +76,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Bars: TStory = {
+export const Bars: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -100,7 +100,7 @@ export const Bars: TStory = {
   ),
 }
 
-export const GroupedBars: TStory = {
+export const GroupedBars: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -124,7 +124,7 @@ export const GroupedBars: TStory = {
   ),
 }
 
-export const Lines: TStory = {
+export const Lines: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -152,7 +152,7 @@ export const Lines: TStory = {
   ),
 }
 
-export const Areas: TStory = {
+export const Areas: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -173,7 +173,7 @@ export const Areas: TStory = {
   ),
 }
 
-export const Mixed: TStory = {
+export const Mixed: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -196,7 +196,7 @@ export const Mixed: TStory = {
   ),
 }
 
-export const Negative: TStory = {
+export const Negative: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -217,7 +217,7 @@ export const Negative: TStory = {
   ),
 }
 
-export const Curves: TStory = {
+export const Curves: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -242,7 +242,7 @@ export const Curves: TStory = {
   ),
 }
 
-export const CustomTooltip: TStory = {
+export const CustomTooltip: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -273,7 +273,7 @@ export const CustomTooltip: TStory = {
   ),
 }
 
-export const Sparkline: TStory = {
+export const Sparkline: StoryCase = {
   parameters: {
     docs: {
       description: {

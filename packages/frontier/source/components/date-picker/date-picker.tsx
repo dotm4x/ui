@@ -8,7 +8,7 @@ import { Popover } from '../popover/popover.js'
 import './date-picker.css'
 
 /** Props for {@link DatePicker}, in addition to native `button` attributes. */
-export type TDatePickerProps = Omit<
+export type DatePickerProps = Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
   'defaultValue' | 'type' | 'value'
 > & {
@@ -67,7 +67,7 @@ export type TDatePickerProps = Omit<
  * A date field that opens a {@link Calendar} in a {@link Popover}. Selecting an
  * enabled date updates the value, reports it, and closes the calendar.
  */
-export const DatePicker = forwardRef<HTMLButtonElement, TDatePickerProps>(function DatePicker(
+export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(function DatePicker(
   {
     value: valueProp,
     defaultValue = null,

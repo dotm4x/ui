@@ -31,12 +31,12 @@ import {
 import { daysPerWeek, getFocusDate, getWeekdays, getWeekOffset } from './helpers/grid.js'
 import { getCalendarRange } from './helpers/range.js'
 import { CalendarMonth } from './parts/month.js'
-import type { TCalendarProps } from './types.js'
+import type { CalendarProps } from './types.js'
 
 import './calendar.css'
 import '../../internal/styles/visually-hidden.css'
 
-export type { TCalendarDayOfWeek, TCalendarProps } from './types.js'
+export type { CalendarDayOfWeek, CalendarProps } from './types.js'
 
 /**
  * Month grid for choosing one date. Supports controlled and uncontrolled
@@ -44,7 +44,7 @@ export type { TCalendarDayOfWeek, TCalendarProps } from './types.js'
  * disabled dates. Use the arrow keys, Home, End, and Page Up/Down to move
  * focus between dates.
  */
-export const Calendar = forwardRef<HTMLDivElement, TCalendarProps>(function Calendar(
+export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
   {
     className,
     value,

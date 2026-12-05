@@ -1,10 +1,10 @@
 export * from './bottom-navigation.js'
 export type {
-  TBottomNavigationAccessoryProps,
-  TBottomNavigationItemProps,
-  TBottomNavigationLabels,
-  TBottomNavigationPanelProps,
-  TBottomNavigationProps,
-  TBottomNavigationScrollBehavior,
-  TBottomNavigationSearchProps,
+  BottomNavigationAccessoryProps,
+  BottomNavigationItemProps,
+  BottomNavigationLabels,
+  BottomNavigationPanelProps,
+  BottomNavigationProps,
+  BottomNavigationScrollBehavior,
+  BottomNavigationSearchProps,
 } from './types.js'

@@ -5,13 +5,13 @@ import { classNames } from '../../../internal/helpers/class-names.js'
 import { Button } from '../../button/button.js'
 import { useCarousel } from '../context.js'
 import type {
-  TCarouselButtonProps,
-  TCarouselContentProps,
-  TCarouselDotsProps,
-  TCarouselItemProps,
+  CarouselButtonProps,
+  CarouselContentProps,
+  CarouselDotsProps,
+  CarouselItemProps,
 } from '../types.js'
 
-export const CarouselContent = forwardRef<HTMLDivElement, TCarouselContentProps>(
+export const CarouselContent = forwardRef<HTMLDivElement, CarouselContentProps>(
   function CarouselContent({ className, ...props }, ref) {
     const { viewportRef } = useCarousel()
 
@@ -23,7 +23,7 @@ export const CarouselContent = forwardRef<HTMLDivElement, TCarouselContentProps>
   },
 )
 
-export const CarouselItem = forwardRef<HTMLDivElement, TCarouselItemProps>(function CarouselItem(
+export const CarouselItem = forwardRef<HTMLDivElement, CarouselItemProps>(function CarouselItem(
   { className, ...props },
   ref,
 ) {
@@ -45,7 +45,7 @@ export function CarouselPrevious({
   size = 'icon',
   variant = 'outline',
   ...props
-}: TCarouselButtonProps): ReactElement {
+}: CarouselButtonProps): ReactElement {
   const { previousAvailable, scrollPrev } = useCarousel()
 
   return (
@@ -80,7 +80,7 @@ export function CarouselNext({
   size = 'icon',
   variant = 'outline',
   ...props
-}: TCarouselButtonProps): ReactElement {
+}: CarouselButtonProps): ReactElement {
   const { nextAvailable, scrollNext } = useCarousel()
 
   return (
@@ -108,7 +108,7 @@ export function CarouselNext({
   )
 }
 
-export const CarouselDots = forwardRef<HTMLDivElement, TCarouselDotsProps>(function CarouselDots(
+export const CarouselDots = forwardRef<HTMLDivElement, CarouselDotsProps>(function CarouselDots(
   { className, getLabel, ...props },
   ref,
 ) {

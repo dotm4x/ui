@@ -1,16 +1,16 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 
-import type { TAvatarSize } from '../avatar/types.js'
+import type { AvatarSize } from '../avatar/types.js'
 
 /** Props for the {@link AvatarGroup} component. */
-export type TAvatarGroupProps = HTMLAttributes<HTMLDivElement> & {
+export type AvatarGroupProps = HTMLAttributes<HTMLDivElement> & {
   /** Avatars or other content arranged in an overlapping group. */
   children?: ReactNode | undefined
   /**
    * Size inherited by child avatars. Defaults to `medium`.
    * @default `'medium'`
    */
-  size?: TAvatarSize | undefined
+  size?: AvatarSize | undefined
   /** Maximum number of visible avatars. Non-positive values hide all avatars. */
   max?: number | undefined
   /**

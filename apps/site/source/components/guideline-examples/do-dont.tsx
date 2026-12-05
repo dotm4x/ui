@@ -4,11 +4,11 @@ import { Check, X } from '@rayscale/frontier'
 import { type ReactElement, Suspense } from 'react'
 
 import { examples, interactiveExamples } from './registry.ts'
-import type { TExampleSide } from './types.ts'
+import type { ExampleSide } from './types.ts'
 
 import './do-dont.css'
 
-const sides: { [side in TExampleSide]: { label: string } } = {
+const sides: { [side in ExampleSide]: { label: string } } = {
   do: { label: 'Do' },
   dont: { label: "Don't" },
 }
@@ -20,7 +20,7 @@ function Card({
 }: {
   caption: string
   id: string
-  side: TExampleSide
+  side: ExampleSide
 }): ReactElement {
   const Example = examples.get(id)
   const Icon = side === 'do' ? Check : X

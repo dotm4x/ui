@@ -1,11 +1,11 @@
 import { createContext } from 'react'
 
-import type { TTabsOrientation } from './types.js'
+import type { TabsOrientation } from './types.js'
 
-export interface TTabsPanelContextValue {
-  orientation: TTabsOrientation
+export interface TabsPanelContextValue {
+  orientation: TabsOrientation
   previousValue: { current: string | null }
   value: string | null
 }
 
-export const tabsPanelContext = createContext<TTabsPanelContextValue | null>(null)
+export const tabsPanelContext = createContext<TabsPanelContextValue | null>(null)

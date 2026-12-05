@@ -1,12 +1,12 @@
-export type TMediaAvailability = 'available' | 'unavailable' | 'unsupported'
+export type MediaAvailability = 'available' | 'unavailable' | 'unsupported'
 
-export interface TMediaCue {
+export interface MediaCue {
   endTime: number
   startTime: number
   text: string
 }
 
-export interface TMediaTextTrack {
+export interface MediaTextTrack {
   id: string
   kind: string
   label: string
@@ -14,14 +14,14 @@ export interface TMediaTextTrack {
   mode: string
 }
 
-export interface TMediaRendition {
+export interface MediaRendition {
   id: string
   selected: boolean
   bitrate?: number | undefined
   height?: number | undefined
 }
 
-export interface TMediaAudioTrack {
+export interface MediaAudioTrack {
   enabled: boolean
   id: string
   label: string
@@ -29,13 +29,13 @@ export interface TMediaAudioTrack {
 }
 
 /** What a player knows about its media, and the actions that change it. */
-export interface TMediaPlayerState {
+export interface MediaPlayerState {
   /** The audio tracks. */
-  audioTrackList: readonly TMediaAudioTrack[]
+  audioTrackList: readonly MediaAudioTrack[]
   /** Loaded time ranges, in seconds. */
   buffered: readonly (readonly [number, number])[]
   /** Chapters from a `<track kind="chapters">`. */
-  chaptersCues: readonly TMediaCue[]
+  chaptersCues: readonly MediaCue[]
   /** Whether the controls show. */
   controlsVisible: boolean
   /** Where it is, in seconds. */
@@ -48,20 +48,20 @@ export interface TMediaPlayerState {
   error: { message: string } | null
   /** Whether it fills the screen. */
   fullscreen: boolean
-  fullscreenAvailability: TMediaAvailability
+  fullscreenAvailability: MediaAvailability
   /** Whether the sound is off. */
   muted: boolean
   /** Whether it is paused. */
   paused: boolean
   /** Whether it floats in its own window. */
   pictureInPicture: boolean
-  pictureInPictureAvailability: TMediaAvailability
+  pictureInPictureAvailability: MediaAvailability
   /** The speed it plays at. */
   playbackRate: number
   /** The speeds offered. */
   playbackRates: readonly number[]
   /** Whether it can play on another device. */
-  remotePlaybackAvailability: TMediaAvailability
+  remotePlaybackAvailability: MediaAvailability
   /** Ranges that can be sought to, in seconds. A live stream ends at its live edge. */
   seekable: readonly (readonly [number, number])[]
   /** Whether it has played at all. */
@@ -69,14 +69,14 @@ export interface TMediaPlayerState {
   /** The track shown, if any. */
   subtitlesShowing: boolean
   /** The subtitle and caption tracks. */
-  textTrackList: readonly TMediaTextTrack[]
+  textTrackList: readonly MediaTextTrack[]
   /** The `<track kind="metadata" label="thumbnails">` of a video. */
-  thumbnailsTrack: { cues: readonly TMediaCue[]; src: string | null } | null
+  thumbnailsTrack: { cues: readonly MediaCue[]; src: string | null } | null
   /** The qualities of the stream. */
-  videoRenditionList: readonly TMediaRendition[]
+  videoRenditionList: readonly MediaRendition[]
   /** From 0 to 1. */
   volume: number
-  volumeAvailability: TMediaAvailability
+  volumeAvailability: MediaAvailability
   /** Playback is stalled while more media loads. */
   waiting: boolean
   /** Takes the error away. */
@@ -112,7 +112,7 @@ export interface TMediaPlayerState {
 }
 
 /** Accessible names and messages of the players. Pass some of them to translate them. */
-export interface TMediaPlayerLabels {
+export interface MediaPlayerLabels {
   audioPlayer: string
   audioTrack: string
   auto: string

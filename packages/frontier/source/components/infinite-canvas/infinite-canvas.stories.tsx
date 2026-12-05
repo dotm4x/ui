@@ -21,11 +21,11 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
 const size = { width: '40rem', height: '24rem' }
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -56,7 +56,7 @@ function Center() {
   )
 }
 
-export const OwnControls: TStory = {
+export const OwnControls: StoryCase = {
   parameters: {
     docs: {
       description: { story: 'A grid, and a button of your own that uses the hook.' },

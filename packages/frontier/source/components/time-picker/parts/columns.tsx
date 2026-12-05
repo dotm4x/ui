@@ -4,12 +4,12 @@ import { revealSelection } from '../helpers/reveal-selection.js'
 
 import '../../../internal/styles/visually-hidden.css'
 
-interface TTimeColumnProps {
+interface TimeColumnProps {
   legend: string
   children: ReactNode
 }
 
-export function TimeColumn({ legend, children }: TTimeColumnProps): ReactElement {
+export function TimeColumn({ legend, children }: TimeColumnProps): ReactElement {
   return (
     <fieldset className="frontier-time-picker__column">
       <legend className="frontier-time-picker__legend">{legend}</legend>
@@ -20,7 +20,7 @@ export function TimeColumn({ legend, children }: TTimeColumnProps): ReactElement
   )
 }
 
-interface TTimeOptionProps {
+interface TimeOptionProps {
   name: string
   value: string
   label: string
@@ -40,7 +40,7 @@ export function TimeOption({
   highlighted,
   onHover,
   onSelect,
-}: TTimeOptionProps): ReactElement {
+}: TimeOptionProps): ReactElement {
   return (
     <label
       className="frontier-time-picker__option"

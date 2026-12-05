@@ -3,10 +3,10 @@ import { type ReactElement, useCallback, useMemo, useState } from 'react'
 
 import { AutoSize } from '../../../internal/primitives/auto-size/auto-size.js'
 import { Dialog } from '../../dialog/dialog.js'
-import { commandContext, type TCommandContextValue } from '../context.js'
+import { commandContext, type CommandContextValue } from '../context.js'
 import { isGroupedCommandList, matchesCommandQuery } from '../helpers/filter.js'
 import { useCommandShortcut } from '../hooks/use-command-shortcut.js'
-import type { TCommandDialogProps, TCommandRootProps } from '../types.js'
+import type { CommandDialogProps, CommandRootProps } from '../types.js'
 
 import { CommandEmpty } from './group.js'
 import { CommandInput } from './input.js'
@@ -17,8 +17,8 @@ export function CommandRoot({
   filter = matchesCommandQuery,
   onItemSelect,
   children,
-}: TCommandRootProps): ReactElement {
-  const contextValue = useMemo<TCommandContextValue>(
+}: CommandRootProps): ReactElement {
+  const contextValue = useMemo<CommandContextValue>(
     () => ({
       selectItem: (item) => {
         onItemSelect?.()
@@ -70,7 +70,7 @@ export function CommandDialog({
   items,
   filter,
   children,
-}: TCommandDialogProps): ReactElement {
+}: CommandDialogProps): ReactElement {
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen)
   const controlled = open !== undefined
   const openState = open ?? uncontrolledOpen

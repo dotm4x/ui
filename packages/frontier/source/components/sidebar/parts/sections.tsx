@@ -2,17 +2,17 @@ import { forwardRef } from 'react'
 
 import { Button } from '../../button/button.js'
 import type {
-  TSidebarBrandProps,
-  TSidebarContentProps,
-  TSidebarFooterProps,
-  TSidebarGroupActionProps,
-  TSidebarGroupContentProps,
-  TSidebarGroupLabelProps,
-  TSidebarGroupProps,
-  TSidebarHeaderProps,
+  SidebarBrandProps,
+  SidebarContentProps,
+  SidebarFooterProps,
+  SidebarGroupActionProps,
+  SidebarGroupContentProps,
+  SidebarGroupLabelProps,
+  SidebarGroupProps,
+  SidebarHeaderProps,
 } from '../types.js'
 
-export const SidebarHeader = forwardRef<HTMLDivElement, TSidebarHeaderProps>(function SidebarHeader(
+export const SidebarHeader = forwardRef<HTMLDivElement, SidebarHeaderProps>(function SidebarHeader(
   { className, ...props },
   ref,
 ) {
@@ -25,7 +25,7 @@ export const SidebarHeader = forwardRef<HTMLDivElement, TSidebarHeaderProps>(fun
   )
 })
 
-export const SidebarBrand = forwardRef<HTMLDivElement, TSidebarBrandProps>(function SidebarBrand(
+export const SidebarBrand = forwardRef<HTMLDivElement, SidebarBrandProps>(function SidebarBrand(
   { icon, children, className, ...props },
   ref,
 ) {
@@ -47,7 +47,7 @@ export const SidebarBrand = forwardRef<HTMLDivElement, TSidebarBrandProps>(funct
   )
 })
 
-export const SidebarContent = forwardRef<HTMLDivElement, TSidebarContentProps>(
+export const SidebarContent = forwardRef<HTMLDivElement, SidebarContentProps>(
   function SidebarContent({ className, ...props }, ref) {
     return (
       <div
@@ -59,7 +59,7 @@ export const SidebarContent = forwardRef<HTMLDivElement, TSidebarContentProps>(
   },
 )
 
-export const SidebarGroup = forwardRef<HTMLElement, TSidebarGroupProps>(function SidebarGroup(
+export const SidebarGroup = forwardRef<HTMLElement, SidebarGroupProps>(function SidebarGroup(
   { className, ...props },
   ref,
 ) {
@@ -72,7 +72,7 @@ export const SidebarGroup = forwardRef<HTMLElement, TSidebarGroupProps>(function
   )
 })
 
-export const SidebarGroupLabel = forwardRef<HTMLHeadingElement, TSidebarGroupLabelProps>(
+export const SidebarGroupLabel = forwardRef<HTMLHeadingElement, SidebarGroupLabelProps>(
   function SidebarGroupLabel({ className, ...props }, ref) {
     return (
       <h2
@@ -85,7 +85,7 @@ export const SidebarGroupLabel = forwardRef<HTMLHeadingElement, TSidebarGroupLab
   },
 )
 
-export const SidebarGroupAction = forwardRef<HTMLButtonElement, TSidebarGroupActionProps>(
+export const SidebarGroupAction = forwardRef<HTMLButtonElement, SidebarGroupActionProps>(
   function SidebarGroupAction({ className, ...props }, ref) {
     return (
       <Button
@@ -100,7 +100,7 @@ export const SidebarGroupAction = forwardRef<HTMLButtonElement, TSidebarGroupAct
   },
 )
 
-export const SidebarGroupContent = forwardRef<HTMLDivElement, TSidebarGroupContentProps>(
+export const SidebarGroupContent = forwardRef<HTMLDivElement, SidebarGroupContentProps>(
   function SidebarGroupContent({ className, ...props }, ref) {
     return (
       <div
@@ -112,7 +112,7 @@ export const SidebarGroupContent = forwardRef<HTMLDivElement, TSidebarGroupConte
   },
 )
 
-export const SidebarFooter = forwardRef<HTMLDivElement, TSidebarFooterProps>(function SidebarFooter(
+export const SidebarFooter = forwardRef<HTMLDivElement, SidebarFooterProps>(function SidebarFooter(
   { className, ...props },
   ref,
 ) {

@@ -9,27 +9,27 @@ import {
 import { CommandInput } from './parts/input.js'
 import { CommandItemPart, CommandList } from './parts/list.js'
 import { CommandDialog, CommandRoot } from './parts/root.js'
-import type { TCommandRootProps } from './types.js'
+import type { CommandRootProps } from './types.js'
 
 import './command.css'
 
 export type {
-  TCommandDialogProps,
-  TCommandEmptyProps,
-  TCommandFilter,
-  TCommandGroup,
-  TCommandGroupLabelProps,
-  TCommandGroupProps,
-  TCommandInputProps,
-  TCommandItem,
-  TCommandItemProps,
-  TCommandListProps,
-  TCommandProps,
-  TCommandRootProps,
-  TCommandSeparatorProps,
+  CommandDialogProps,
+  CommandEmptyProps,
+  CommandFilter,
+  CommandGroup,
+  CommandGroupLabelProps,
+  CommandGroupProps,
+  CommandInputProps,
+  CommandItem,
+  CommandItemProps,
+  CommandListProps,
+  CommandProps,
+  CommandRootProps,
+  CommandSeparatorProps,
 } from './types.js'
 
-export interface TCommandComponent extends FC<TCommandRootProps> {
+export interface CommandComponent extends FC<CommandRootProps> {
   /** Renders a modal command palette. */
   Dialog: typeof CommandDialog
   /** Renders the input field for the command query. */
@@ -52,7 +52,7 @@ export interface TCommandComponent extends FC<TCommandRootProps> {
  * Searchable list of commands. Use `Command.Dialog` for a modal palette, or compose
  * `Command` inline with `Command.Input` and `Command.List`.
  */
-export const Command: TCommandComponent = Object.assign(CommandRoot, {
+export const Command: CommandComponent = Object.assign(CommandRoot, {
   Dialog: CommandDialog,
   Input: CommandInput,
   List: CommandList,

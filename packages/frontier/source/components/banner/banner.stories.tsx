@@ -37,7 +37,7 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
 function Reopen(props: React.ComponentProps<typeof Banner>) {
   const [open, setOpen] = useState(true)
@@ -56,7 +56,7 @@ function Reopen(props: React.ComponentProps<typeof Banner>) {
   )
 }
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: { docs: { description: { story: 'An announcement that can be closed.' } } },
   render: (args) => (
     <Reopen {...args} icon={<Sparkles />} actions={<a href="#top">See what is new</a>}>
@@ -65,7 +65,7 @@ export const Default: TStory = {
   ),
 }
 
-export const Tones: TStory = {
+export const Tones: StoryCase = {
   args: { dismissible: false },
   parameters: { docs: { description: { story: 'Tones that say how much it matters.' } } },
   render: () => (

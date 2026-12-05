@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes } from 'react'
 
 /** Display format for the trigger and the popup. */
-export type TTimePickerFormat = '12h' | '24h'
+export type TimePickerFormat = '12h' | '24h'
 
 /**
  * Props for {@link TimePicker}, in addition to native `button` attributes.
@@ -9,7 +9,7 @@ export type TTimePickerFormat = '12h' | '24h'
  * Values use the normalized `HH:mm` 24-hour string format, for example
  * `"09:30"` or `"23:05"`, regardless of `format`.
  */
-export type TTimePickerProps = Omit<
+export type TimePickerProps = Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
   'defaultValue' | 'type' | 'value'
 > & {
@@ -50,7 +50,7 @@ export type TTimePickerProps = Omit<
    * Hour display. `24h` shows 00 to 23 without a period column. `12h` shows 1 to 12 with an AM/PM column. Defaults to `24h`.
    * @default `'24h'`
    */
-  format?: TTimePickerFormat | undefined
+  format?: TimePickerFormat | undefined
   /**
    * Minute increment offered in the popup. Must be a whole number that divides 60. Defaults to `1`.
    * @default `1`
@@ -67,12 +67,12 @@ export type TTimePickerProps = Omit<
   locale?: string | undefined
 }
 
-export type TPeriod = 'am' | 'pm'
+export type Period = 'am' | 'pm'
 
-export interface TTimeConstraints {
+export interface TimeConstraints {
   step: number
   min?: number | undefined
   max?: number | undefined
 }
 
-export type TDayPeriodLabels = { [TKey in TPeriod]: string }
+export type DayPeriodLabels = { [TKey in Period]: string }

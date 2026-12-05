@@ -4,10 +4,10 @@ import { forwardRef, useContext, useEffect, useLayoutEffect, useRef, useState } 
 
 import { durationBase, easingStandard } from '../../../styles/motion.js'
 import { tabsPanelContext } from '../context.js'
-import type { TTabsContentProps } from '../types.js'
+import type { TabsContentProps } from '../types.js'
 const panelTravel = 24
 
-export const TabsContent = forwardRef<HTMLDivElement, TTabsContentProps>(function TabsContent(
+export const TabsContent = forwardRef<HTMLDivElement, TabsContentProps>(function TabsContent(
   { className, value, ...props },
   ref,
 ) {

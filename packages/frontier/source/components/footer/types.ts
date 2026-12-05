@@ -1,7 +1,7 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 
 /** Props for {@link Footer}, in addition to native `footer` attributes. */
-export type TFooterProps = HTMLAttributes<HTMLElement> & {
+export type FooterProps = HTMLAttributes<HTMLElement> & {
   /**
    * Renders the footer without a background. Defaults to `false`.
    * @default `false`
@@ -12,25 +12,25 @@ export type TFooterProps = HTMLAttributes<HTMLElement> & {
 }
 
 /** Props for {@link FooterContent}, in addition to native `div` attributes. */
-export type TFooterContentProps = HTMLAttributes<HTMLDivElement> & {
+export type FooterContentProps = HTMLAttributes<HTMLDivElement> & {
   /** Brand and navigation regions. */
   children?: ReactNode | undefined
 }
 
 /** Props for {@link FooterBrand}, in addition to native `div` attributes. */
-export type TFooterBrandProps = HTMLAttributes<HTMLDivElement> & {
+export type FooterBrandProps = HTMLAttributes<HTMLDivElement> & {
   /** Logo, name, description, or any other brand content. */
   children?: ReactNode | undefined
 }
 
 /** Props for {@link FooterSection}, in addition to native `div` attributes. */
-export type TFooterSectionProps = HTMLAttributes<HTMLDivElement> & {
+export type FooterSectionProps = HTMLAttributes<HTMLDivElement> & {
   /** Heading and links of a navigation group. */
   children?: ReactNode | undefined
 }
 
 /** Props for {@link FooterHeading}, in addition to native heading attributes. */
-export type TFooterHeadingProps = HTMLAttributes<HTMLElement> & {
+export type FooterHeadingProps = HTMLAttributes<HTMLElement> & {
   /** Heading text. */
   children?: ReactNode | undefined
   /**
@@ -42,7 +42,7 @@ export type TFooterHeadingProps = HTMLAttributes<HTMLElement> & {
 }
 
 /** Props for {@link FooterBottom}, in addition to native `div` attributes. */
-export type TFooterBottomProps = HTMLAttributes<HTMLDivElement> & {
+export type FooterBottomProps = HTMLAttributes<HTMLDivElement> & {
   /** Copyright text, legal links, or other closing content. */
   children?: ReactNode | undefined
 }

@@ -12,7 +12,7 @@ import { markdownPath, pageMarkdown } from '#/documentation/markdown.ts'
 import { findPage, loadDocumentation } from '#/documentation/pages.ts'
 import { siteUrl } from '#/documentation/site-url.ts'
 
-interface TProps {
+interface Props {
   params: Promise<{ slug?: string[] }>
 }
 
@@ -26,7 +26,7 @@ export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
   return pages.map((page) => ({ slug: page.path.split('/').slice(2) }))
 }
 
-async function resolvePage(params: TProps['params']) {
+async function resolvePage(params: Props['params']) {
   const { slug = [] } = await params
   const documentation = await loadDocumentation()
   const page = findPage(documentation.pages, ['/documentation', ...slug].join('/'))
@@ -38,7 +38,7 @@ async function resolvePage(params: TProps['params']) {
   return { documentation, page }
 }
 
-export async function generateMetadata({ params }: TProps): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { page } = await resolvePage(params)
 
   // A guideline shares its name with the component it is about, so its title says which it is.
@@ -50,7 +50,7 @@ export async function generateMetadata({ params }: TProps): Promise<Metadata> {
   }
 }
 
-export default async function Page({ params }: TProps): Promise<ReactElement> {
+export default async function Page({ params }: Props): Promise<ReactElement> {
   const { documentation, page } = await resolvePage(params)
   const Content = await compilePage(page)
   const path = markdownPath(page)

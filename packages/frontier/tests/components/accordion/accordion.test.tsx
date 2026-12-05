@@ -5,15 +5,15 @@ import { describe, expect, it, vi } from 'vitest'
 
 import {
   Accordion,
-  type TAccordionMultipleProps,
-  type TAccordionSingleProps,
+  type AccordionMultipleProps,
+  type AccordionSingleProps,
 } from '../../../source/components/accordion/index.js'
 import { assertDefined } from '../../../source/internal/helpers/assert-defined.js'
 
-type TSingleOptions = Omit<TAccordionSingleProps, 'type' | 'children'>
-type TMultipleOptions = Omit<TAccordionMultipleProps, 'type' | 'children'>
+type SingleOptions = Omit<AccordionSingleProps, 'type' | 'children'>
+type MultipleOptions = Omit<AccordionMultipleProps, 'type' | 'children'>
 
-function renderSingle(options: TSingleOptions = {}) {
+function renderSingle(options: SingleOptions = {}) {
   return render(
     <Accordion type="single" {...options}>
       <Accordion.Item value="shipping" title="Shipping">
@@ -29,7 +29,7 @@ function renderSingle(options: TSingleOptions = {}) {
   )
 }
 
-function renderMultiple(options: TMultipleOptions = {}) {
+function renderMultiple(options: MultipleOptions = {}) {
   return render(
     <Accordion type="multiple" {...options}>
       <Accordion.Item value="shipping" title="Shipping">

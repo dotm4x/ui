@@ -7,7 +7,7 @@ import type { ReactElement } from 'react'
 import { Logo } from '#/components/logo/index.ts'
 import { ModeToggle } from '#/components/mode/index.ts'
 import { SiteSearch } from '#/components/site-search/index.ts'
-import type { TSearchGroup } from '#/documentation/search-entries.ts'
+import type { SearchGroup } from '#/documentation/search-entries.ts'
 import { sitePath } from '#/site-path.ts'
 
 import { useNarrow } from './use-narrow.ts'
@@ -29,12 +29,12 @@ function currentLink(pathname: string): string | undefined {
     .sort((a, b) => b.href.length - a.href.length)[0]?.href
 }
 
-export interface TSiteHeaderProps {
-  search: readonly TSearchGroup[]
+export interface SiteHeaderProps {
+  search: readonly SearchGroup[]
 }
 
 /** The header of every page. It collapses its links into a panel on narrow screens. */
-export function SiteHeader({ search }: TSiteHeaderProps): ReactElement {
+export function SiteHeader({ search }: SiteHeaderProps): ReactElement {
   const pathname = usePathname()
   const current = currentLink(pathname)
   const narrow = useNarrow()

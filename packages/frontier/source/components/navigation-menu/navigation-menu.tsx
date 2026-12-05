@@ -6,24 +6,24 @@ import {
 import { NavigationMenuLink } from './parts/link.js'
 import { NavigationMenuItem, NavigationMenuList } from './parts/list.js'
 import { NavigationMenuRoot } from './parts/root.js'
-import type { TNavigationMenuProps } from './types.js'
+import type { NavigationMenuProps } from './types.js'
 
 import '../../internal/styles/floating-surface.css'
 import './navigation-menu.css'
 
 export type {
-  TNavigationMenuContentProps,
-  TNavigationMenuGroupProps,
-  TNavigationMenuItemProps,
-  TNavigationMenuLayout,
-  TNavigationMenuLinkProps,
-  TNavigationMenuListProps,
-  TNavigationMenuProps,
-  TNavigationMenuTriggerProps,
+  NavigationMenuContentProps,
+  NavigationMenuGroupProps,
+  NavigationMenuItemProps,
+  NavigationMenuLayout,
+  NavigationMenuLinkProps,
+  NavigationMenuListProps,
+  NavigationMenuProps,
+  NavigationMenuTriggerProps,
 } from './types.js'
 
-export interface TNavigationMenuComponent extends React.ForwardRefExoticComponent<
-  TNavigationMenuProps & React.RefAttributes<HTMLElement>
+export interface NavigationMenuComponent extends React.ForwardRefExoticComponent<
+  NavigationMenuProps & React.RefAttributes<HTMLElement>
 > {
   /** Renders the list container for navigation items. */
   List: typeof NavigationMenuList
@@ -46,7 +46,7 @@ export interface TNavigationMenuComponent extends React.ForwardRefExoticComponen
  * dropdown panel. The root renders the shared panel popup, so consumers only
  * supply item content.
  */
-export const NavigationMenu: TNavigationMenuComponent = Object.assign(NavigationMenuRoot, {
+export const NavigationMenu: NavigationMenuComponent = Object.assign(NavigationMenuRoot, {
   List: NavigationMenuList,
   Item: NavigationMenuItem,
   Trigger: NavigationMenuTrigger,

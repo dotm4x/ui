@@ -1,17 +1,17 @@
 import { createContext, type RefObject, useContext } from 'react'
 
-import type { TFileUploadRejection } from './helpers/validation.js'
-import type { TFileUploadMode } from './types.js'
+import type { FileUploadRejection } from './helpers/validation.js'
+import type { FileUploadMode } from './types.js'
 
-export interface TFileUploadContextValue {
-  mode: TFileUploadMode
+export interface FileUploadContextValue {
+  mode: FileUploadMode
   multiple: boolean
   select: boolean
   disabled: boolean
   readOnly: boolean
   invalid: boolean
   files: File[]
-  rejections: TFileUploadRejection[]
+  rejections: FileUploadRejection[]
   dragging: boolean
   dragRejected: boolean
   full: boolean
@@ -23,11 +23,11 @@ export interface TFileUploadContextValue {
   accept?: string | undefined
 }
 
-export const fileUploadContext = createContext<TFileUploadContextValue | null>(null)
+export const fileUploadContext = createContext<FileUploadContextValue | null>(null)
 
 export const fileItemContext = createContext<File | null>(null)
 
-export function useFileUploadContext(): TFileUploadContextValue {
+export function useFileUploadContext(): FileUploadContextValue {
   const context = useContext(fileUploadContext)
   if (!context) {
     throw new Error('FileUpload parts must be rendered inside FileUpload.Root.')

@@ -1,10 +1,10 @@
 import type { Select as BaseSelect } from '@base-ui/react/select'
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 
-import type { TFloatingPlacement } from '../../internal/primitives/floating-popup/floating-popup.js'
+import type { FloatingPlacement } from '../../internal/primitives/floating-popup/floating-popup.js'
 
 /** Props for the select root. Options are declared as `Select.Item` children. */
-export interface TSelectProps {
+export interface SelectProps {
   /** Selected option value. Pass `null` for no selection. */
   value?: string | null | undefined
   /**
@@ -52,22 +52,22 @@ export interface TSelectProps {
 }
 
 /** Base UI props with `className` narrowed to a string, since One composes class names directly. */
-type TWithStringClassName<TProps extends { className?: unknown }> = Omit<TProps, 'className'> & {
+type WithStringClassName<TProps extends { className?: unknown }> = Omit<TProps, 'className'> & {
   /**
    * Additional class of the element.
    */
   className?: string | undefined
 }
 
-export type TSelectLabelProps = TWithStringClassName<
+export type SelectLabelProps = WithStringClassName<
   ComponentPropsWithoutRef<typeof BaseSelect.Label>
 >
 
-export type TSelectTriggerProps = TWithStringClassName<
+export type SelectTriggerProps = WithStringClassName<
   ComponentPropsWithoutRef<typeof BaseSelect.Trigger>
 >
 
-export type TSelectValueProps = TWithStringClassName<
+export type SelectValueProps = WithStringClassName<
   ComponentPropsWithoutRef<typeof BaseSelect.Value>
 > & {
   /**
@@ -76,17 +76,13 @@ export type TSelectValueProps = TWithStringClassName<
   placeholder?: ComponentPropsWithoutRef<typeof BaseSelect.Value>['placeholder'] | undefined
 }
 
-export type TSelectIconProps = TWithStringClassName<
-  ComponentPropsWithoutRef<typeof BaseSelect.Icon>
->
+export type SelectIconProps = WithStringClassName<ComponentPropsWithoutRef<typeof BaseSelect.Icon>>
 
-export type TSelectContentProps = ComponentPropsWithoutRef<'div'> & TFloatingPlacement
+export type SelectContentProps = ComponentPropsWithoutRef<'div'> & FloatingPlacement
 
-export type TSelectListProps = TWithStringClassName<
-  ComponentPropsWithoutRef<typeof BaseSelect.List>
->
+export type SelectListProps = WithStringClassName<ComponentPropsWithoutRef<typeof BaseSelect.List>>
 
-export type TSelectItemProps = TWithStringClassName<
+export type SelectItemProps = WithStringClassName<
   ComponentPropsWithoutRef<typeof BaseSelect.Item>
 > & {
   /**
@@ -100,14 +96,14 @@ export type TSelectItemProps = TWithStringClassName<
   disabled?: ComponentPropsWithoutRef<typeof BaseSelect.Item>['disabled'] | undefined
 }
 
-export type TSelectGroupProps = TWithStringClassName<
+export type SelectGroupProps = WithStringClassName<
   ComponentPropsWithoutRef<typeof BaseSelect.Group>
 >
 
-export type TSelectGroupLabelProps = TWithStringClassName<
+export type SelectGroupLabelProps = WithStringClassName<
   ComponentPropsWithoutRef<typeof BaseSelect.GroupLabel>
 >
 
-export type TSelectSeparatorProps = TWithStringClassName<
+export type SelectSeparatorProps = WithStringClassName<
   ComponentPropsWithoutRef<typeof BaseSelect.Separator>
 >

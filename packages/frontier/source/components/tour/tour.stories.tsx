@@ -4,9 +4,9 @@ import { type ReactElement, useState } from 'react'
 import { Button } from '../button/button.js'
 import { Input } from '../input/input.js'
 
-import { Tour, type TTourStep } from './tour.js'
+import { Tour, type TourStep } from './tour.js'
 
-const steps: readonly TTourStep[] = [
+const steps: readonly TourStep[] = [
   { title: 'Welcome', description: 'A short walk through this page. It takes a minute.' },
   {
     target: '#tour-search',
@@ -69,6 +69,6 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = { render: () => <Example /> }
+export const Default: StoryCase = { render: () => <Example /> }

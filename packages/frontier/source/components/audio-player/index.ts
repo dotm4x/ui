@@ -1,15 +1,15 @@
 export type {
-  TMediaControlProps,
-  TMediaPlayButtonProps,
-  TMediaSeekButtonProps,
+  MediaControlProps,
+  MediaPlayButtonProps,
+  MediaSeekButtonProps,
 } from '../../internal/primitives/media/controls.js'
 export { AudioPlayer } from './audio-player.js'
-export type { TAudioPlayerComponent } from './audio-player.js'
+export type { AudioPlayerComponent } from './audio-player.js'
 export type {
-  TAudioPlayerControlsProps,
-  TAudioPlayerMediaProps,
-  TAudioPlayerProps,
-  TAudioPlayerRootProps,
-  TAudioPlayerWaveformProps,
-  TAudioTrack,
+  AudioPlayerControlsProps,
+  AudioPlayerMediaProps,
+  AudioPlayerProps,
+  AudioPlayerRootProps,
+  AudioPlayerWaveformProps,
+  AudioTrack,
 } from './types.js'

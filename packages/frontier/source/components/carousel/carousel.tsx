@@ -8,22 +8,22 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from './parts/sections.js'
-import type { TCarouselRootProps } from './types.js'
+import type { CarouselRootProps } from './types.js'
 
 import './carousel.css'
 
 export type {
-  TCarouselAlign,
-  TCarouselButtonProps,
-  TCarouselContentProps,
-  TCarouselDotsProps,
-  TCarouselItemProps,
-  TCarouselOrientation,
-  TCarouselRootProps,
+  CarouselAlign,
+  CarouselButtonProps,
+  CarouselContentProps,
+  CarouselDotsProps,
+  CarouselItemProps,
+  CarouselOrientation,
+  CarouselRootProps,
 } from './types.js'
 
-export interface TCarouselComponent extends ForwardRefExoticComponent<
-  TCarouselRootProps & RefAttributes<HTMLDivElement>
+export interface CarouselComponent extends ForwardRefExoticComponent<
+  CarouselRootProps & RefAttributes<HTMLDivElement>
 > {
   /** The strip that holds the slides and moves as people drag it or use the controls. */
   Content: typeof CarouselContent
@@ -43,7 +43,7 @@ export interface TCarouselComponent extends ForwardRefExoticComponent<
  * `Carousel.Content`, and `Carousel.Item`, and add `Carousel.Previous`, `Carousel.Next`, and
  * `Carousel.Dots` as needed.
  */
-export const Carousel: TCarouselComponent = Object.assign(CarouselRoot, {
+export const Carousel: CarouselComponent = Object.assign(CarouselRoot, {
   Content: CarouselContent,
   Item: CarouselItem,
   Previous: CarouselPrevious,

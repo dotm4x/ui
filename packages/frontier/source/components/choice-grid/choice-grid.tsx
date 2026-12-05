@@ -23,18 +23,18 @@ import {
 import { classNames } from '../../internal/helpers/class-names.js'
 import { AnimatedHighlight } from '../../internal/primitives/animated-highlight/animated-highlight.js'
 
-import type { TChoiceGridItemProps, TChoiceGridPartProps, TChoiceGridProps } from './types.js'
+import type { ChoiceGridItemProps, ChoiceGridPartProps, ChoiceGridProps } from './types.js'
 
 import './choice-grid.css'
 
-interface TChoiceGridContext {
+interface ChoiceGridContext {
   value: string | undefined
   highlighted: string | undefined
   choose: (value: string) => void
   highlight: (value: string) => void
 }
 
-const choiceGridContext = createContext<TChoiceGridContext | null>(null)
+const choiceGridContext = createContext<ChoiceGridContext | null>(null)
 
 /** Where an arrow, Home, or End leads from one item, on a grid of that many columns. */
 function target(key: string, index: number, count: number, columns: number): number | undefined {
@@ -50,7 +50,7 @@ function target(key: string, index: number, count: number, columns: number): num
   return moves[key]
 }
 
-const ChoiceGridRoot = forwardRef<HTMLDivElement, TChoiceGridProps>(function ChoiceGrid(
+const ChoiceGridRoot = forwardRef<HTMLDivElement, ChoiceGridProps>(function ChoiceGrid(
   {
     value: controlled,
     defaultValue,
@@ -135,7 +135,7 @@ const ChoiceGridRoot = forwardRef<HTMLDivElement, TChoiceGridProps>(function Cho
   )
 })
 
-const Item = forwardRef<HTMLButtonElement, TChoiceGridItemProps>(function ChoiceGridItem(
+const Item = forwardRef<HTMLButtonElement, ChoiceGridItemProps>(function ChoiceGridItem(
   { value = '', href, asChild, className, children, onClick, onFocus, onPointerEnter, ...props },
   ref,
 ) {
@@ -231,7 +231,7 @@ const Item = forwardRef<HTMLButtonElement, TChoiceGridItemProps>(function Choice
 
 // Spans, because a button only holds phrasing content.
 const part = (name: string, displayName: string) => {
-  const Part = forwardRef<HTMLSpanElement, TChoiceGridPartProps>(function Part(
+  const Part = forwardRef<HTMLSpanElement, ChoiceGridPartProps>(function Part(
     { className, ...props },
     ref,
   ) {
@@ -248,8 +248,8 @@ const part = (name: string, displayName: string) => {
   return Part
 }
 
-export interface TChoiceGridComponent extends ForwardRefExoticComponent<
-  TChoiceGridProps & RefAttributes<HTMLDivElement>
+export interface ChoiceGridComponent extends ForwardRefExoticComponent<
+  ChoiceGridProps & RefAttributes<HTMLDivElement>
 > {
   /** One option: a button that holds its picture and its words, or a link when it has `href`. */
   Item: typeof Item
@@ -262,7 +262,7 @@ export interface TChoiceGridComponent extends ForwardRefExoticComponent<
 }
 
 /** Cards to choose one of, by looking: a highlight glides to the one under the pointer or focus. */
-export const ChoiceGrid: TChoiceGridComponent = Object.assign(ChoiceGridRoot, {
+export const ChoiceGrid: ChoiceGridComponent = Object.assign(ChoiceGridRoot, {
   Item,
   Media: part('media', 'ChoiceGrid.Media'),
   Title: part('title', 'ChoiceGrid.Title'),

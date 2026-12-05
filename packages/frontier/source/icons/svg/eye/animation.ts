@@ -1,6 +1,6 @@
-import type { TIconOwnMotion } from '../../types.js'
+import type { IconOwnMotion } from '../../types.js'
 
-export const ownMotion: TIconOwnMotion = {
+export const ownMotion: IconOwnMotion = {
   // The eye blinks.
   animation: [
     { keyframes: { transform: ['scaleY(1)', 'scaleY(0.1)', 'scaleY(1)'] }, duration: 0.5 },

@@ -1,7 +1,7 @@
-import { Button, Tour, type TTourStep } from '@rayscale/frontier'
+import { Button, Tour, type TourStep } from '@rayscale/frontier'
 import { useState } from 'react'
 
-const steps: readonly TTourStep[] = [
+const steps: readonly TourStep[] = [
   { title: 'Welcome', description: 'A short walk through these buttons.' },
   { target: '#demo-tour-create', title: 'Start something', description: 'Make a project here.' },
   { target: '#demo-tour-share', title: 'Share it', description: 'Invite your team.' },

@@ -26,18 +26,18 @@ function resolveIndicatorTransition(still: boolean, dragging: boolean) {
 
 import { useSegmentedControl } from './hooks/use-segmented-control.js'
 import { SegmentedControlOptionItem } from './parts/option.js'
-import type { TSegmentedControlProps } from './types.js'
+import type { SegmentedControlProps } from './types.js'
 
 import './segmented-control.css'
 
 export type {
-  TSegmentedControlOption,
-  TSegmentedControlProps,
-  TSegmentedControlSize,
+  SegmentedControlOption,
+  SegmentedControlProps,
+  SegmentedControlSize,
 } from './types.js'
 
-type TSegmentedControlComponent = <TValue extends string = string>(
-  props: TSegmentedControlProps<TValue> & {
+type SegmentedControlComponent = <TValue extends string = string>(
+  props: SegmentedControlProps<TValue> & {
     /**
      * The element, once it is on the page.
      */
@@ -49,7 +49,7 @@ type TSegmentedControlComponent = <TValue extends string = string>(
  * Renders a single-selection radio group with controlled and uncontrolled modes.
  * Supports dragging the selection indicator with a mouse or touch input.
  */
-export const SegmentedControl: TSegmentedControlComponent = forwardRef(function SegmentedControl<
+export const SegmentedControl: SegmentedControlComponent = forwardRef(function SegmentedControl<
   TValue extends string = string,
 >(
   {
@@ -68,7 +68,7 @@ export const SegmentedControl: TSegmentedControlComponent = forwardRef(function 
     size = 'medium',
     value,
     ...props
-  }: TSegmentedControlProps<TValue>,
+  }: SegmentedControlProps<TValue>,
   ref: ForwardedRef<HTMLDivElement>,
 ) {
   const {
@@ -185,4 +185,4 @@ export const SegmentedControl: TSegmentedControlComponent = forwardRef(function 
   }
 
   return controlContent
-}) as unknown as TSegmentedControlComponent
+}) as unknown as SegmentedControlComponent

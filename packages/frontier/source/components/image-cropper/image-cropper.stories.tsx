@@ -4,7 +4,7 @@ import { type ReactElement, useEffect, useState } from 'react'
 import { Button } from '../button/button.js'
 
 import { ImageCropper } from './image-cropper.js'
-import { cropImage, type TImageCropArea } from './index.js'
+import { cropImage, type ImageCropArea } from './index.js'
 
 /** Draws a landscape of three shapes, so that moving and zooming are easy to see. */
 function makePicture(): string {
@@ -16,7 +16,7 @@ function makePicture(): string {
 const picture = makePicture()
 
 function ResultExample(): ReactElement {
-  const [area, setArea] = useState<TImageCropArea | null>(null)
+  const [area, setArea] = useState<ImageCropArea | null>(null)
   const [result, setResult] = useState<string | null>(null)
 
   // The address of the old result is let go when a new one takes its place.
@@ -78,14 +78,14 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {}
+export const Default: StoryCase = {}
 
-export const Wide: TStory = { args: { aspect: 16 / 9 } }
+export const Wide: StoryCase = { args: { aspect: 16 / 9 } }
 
-export const Circle: TStory = { args: { shape: 'circle' } }
+export const Circle: StoryCase = { args: { shape: 'circle' } }
 
-export const Result: TStory = { render: () => <ResultExample /> }
+export const Result: StoryCase = { render: () => <ResultExample /> }
 
-export const Disabled: TStory = { args: { disabled: true } }
+export const Disabled: StoryCase = { args: { disabled: true } }

@@ -6,9 +6,9 @@ import { NumberFlow } from '../number-flow/index.js'
 
 import './stat.css'
 
-export type TStatPartProps = HTMLAttributes<HTMLDivElement>
+export type StatPartProps = HTMLAttributes<HTMLDivElement>
 
-export type TStatValueProps = TStatPartProps & {
+export type StatValueProps = StatPartProps & {
   /** A number, which rolls when it changes. Leave it out and pass children for anything else. */
   value?: number | undefined
   /**
@@ -22,7 +22,7 @@ export type TStatValueProps = TStatPartProps & {
   locale?: string | undefined
 }
 
-export type TStatChangeProps = TStatPartProps & {
+export type StatChangeProps = StatPartProps & {
   /** How much it changed. With the default format `0.08` reads as `+8%`. */
   value: number
   /**
@@ -48,10 +48,7 @@ const percent: Intl.NumberFormatOptions = {
 }
 
 function part(name: string) {
-  return forwardRef<HTMLDivElement, TStatPartProps>(function StatPart(
-    { className, ...props },
-    ref,
-  ) {
+  return forwardRef<HTMLDivElement, StatPartProps>(function StatPart({ className, ...props }, ref) {
     return <div {...props} ref={ref} className={classNames(name, className)} />
   })
 }
@@ -69,7 +66,7 @@ const Root = part('frontier-stat')
 const Label = part('frontier-stat__label')
 const Description = part('frontier-stat__description')
 
-const Value = forwardRef<HTMLDivElement, TStatValueProps>(function StatValue(
+const Value = forwardRef<HTMLDivElement, StatValueProps>(function StatValue(
   { children, className, format, locale, value, ...props },
   ref,
 ) {
@@ -84,7 +81,7 @@ const Value = forwardRef<HTMLDivElement, TStatValueProps>(function StatValue(
   )
 })
 
-const Change = forwardRef<HTMLDivElement, TStatChangeProps>(function StatChange(
+const Change = forwardRef<HTMLDivElement, StatChangeProps>(function StatChange(
   { children, className, format = percent, goodWhen = 'up', locale, value, ...props },
   ref,
 ) {
@@ -112,9 +109,9 @@ const Change = forwardRef<HTMLDivElement, TStatChangeProps>(function StatChange(
   )
 })
 
-type TStatRootComponent = typeof Root
+type StatRootComponent = typeof Root
 
-export interface TStatComponent extends TStatRootComponent {
+export interface StatComponent extends StatRootComponent {
   /** Several metrics in as many columns as fit. */
   Group: typeof Group
   /** What is measured. */
@@ -128,7 +125,7 @@ export interface TStatComponent extends TStatRootComponent {
 }
 
 /** A metric with its label, figure, and change, for dashboards. */
-export const Stat: TStatComponent = Object.assign(Root, {
+export const Stat: StatComponent = Object.assign(Root, {
   Group,
   Label,
   Value,

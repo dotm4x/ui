@@ -60,9 +60,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -85,7 +85,7 @@ export const Default: TStory = {
   ),
 }
 
-export const Grip: TStory = {
+export const Grip: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -108,7 +108,7 @@ export const Grip: TStory = {
   ),
 }
 
-export const Vertical: TStory = {
+export const Vertical: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -134,7 +134,7 @@ export const Vertical: TStory = {
   ),
 }
 
-export const Nested: TStory = {
+export const Nested: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -165,7 +165,7 @@ export const Nested: TStory = {
   ),
 }
 
-export const Collapsible: TStory = {
+export const Collapsible: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -189,7 +189,7 @@ export const Collapsible: TStory = {
   ),
 }
 
-export const Pixels: TStory = {
+export const Pixels: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -213,7 +213,7 @@ export const Pixels: TStory = {
   ),
 }
 
-export const Disabled: TStory = {
+export const Disabled: StoryCase = {
   parameters: {
     docs: {
       description: {

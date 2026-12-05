@@ -1,9 +1,9 @@
 import { createContext, useContext } from 'react'
 
-import type { TControlGroupOrientation } from './types.js'
+import type { ControlGroupOrientation } from './types.js'
 
-export const controlGroupOrientationContext = createContext<TControlGroupOrientation | null>(null)
+export const controlGroupOrientationContext = createContext<ControlGroupOrientation | null>(null)
 
-export function useControlGroupOrientation(): TControlGroupOrientation | null {
+export function useControlGroupOrientation(): ControlGroupOrientation | null {
   return useContext(controlGroupOrientationContext)
 }

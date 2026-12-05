@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import { Card } from '../card/card.js'
 
-import type { TPagerItem, TPagerProps } from './types.js'
+import type { PagerItem, PagerProps } from './types.js'
 
 import './pager.css'
 
@@ -15,7 +15,7 @@ function PagerLink({
 }: {
   direction: 'previous' | 'next'
   directionLabel: string
-  item: TPagerItem
+  item: PagerItem
 }) {
   const nextState = direction === 'next'
 
@@ -41,7 +41,7 @@ function PagerLink({
  * Links to the previous and next destinations. It is designed for sequential
  * navigation such as documentation, not for numeric pagination.
  */
-export const Pager = forwardRef<HTMLElement, TPagerProps>(function Pager(
+export const Pager = forwardRef<HTMLElement, PagerProps>(function Pager(
   {
     previous,
     next,
@@ -72,4 +72,4 @@ export const Pager = forwardRef<HTMLElement, TPagerProps>(function Pager(
   )
 })
 
-export type { TPagerItem, TPagerProps } from './types.js'
+export type { PagerItem, PagerProps } from './types.js'

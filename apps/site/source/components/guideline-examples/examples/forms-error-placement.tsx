@@ -1,9 +1,9 @@
 import { Callout, CircleX, Field } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import type { TExampleProps } from '../types.ts'
+import type { ExampleProps } from '../types.ts'
 
-export default function FormsErrorPlacement({ side }: TExampleProps): ReactElement {
+export default function FormsErrorPlacement({ side }: ExampleProps): ReactElement {
   return (
     <div style={{ display: 'grid', gap: 12, width: '100%' }}>
       <Callout variant="danger">

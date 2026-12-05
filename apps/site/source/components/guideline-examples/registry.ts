@@ -1,11 +1,11 @@
 import { type ComponentType, lazy, type LazyExoticComponent } from 'react'
 
-import type { TExampleProps } from './types.ts'
+import type { ExampleProps } from './types.ts'
 
 /** The live example of each pair, by the name that a guideline gives it. */
 export const examples: ReadonlyMap<
   string,
-  LazyExoticComponent<ComponentType<TExampleProps>>
+  LazyExoticComponent<ComponentType<ExampleProps>>
 > = new Map([
   ['colors-primary-role', lazy(() => import('./examples/colors-primary-role.tsx'))],
   ['colors-status-alone', lazy(() => import('./examples/colors-status-alone.tsx'))],

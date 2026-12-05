@@ -3,13 +3,13 @@ import { forwardRef } from 'react'
 
 import { useDialogContext } from '../context.js'
 import type {
-  TDialogDescriptionProps,
-  TDialogFooterProps,
-  TDialogHeaderProps,
-  TDialogTitleProps,
+  DialogDescriptionProps,
+  DialogFooterProps,
+  DialogHeaderProps,
+  DialogTitleProps,
 } from '../types.js'
 
-export const DialogHeader = forwardRef<HTMLDivElement, TDialogHeaderProps>(function DialogHeader(
+export const DialogHeader = forwardRef<HTMLDivElement, DialogHeaderProps>(function DialogHeader(
   { className, ...props },
   ref,
 ) {
@@ -22,7 +22,7 @@ export const DialogHeader = forwardRef<HTMLDivElement, TDialogHeaderProps>(funct
   )
 })
 
-export const DialogTitle = forwardRef<HTMLHeadingElement, TDialogTitleProps>(function DialogTitle(
+export const DialogTitle = forwardRef<HTMLHeadingElement, DialogTitleProps>(function DialogTitle(
   { className, ...props },
   ref,
 ) {
@@ -37,7 +37,7 @@ export const DialogTitle = forwardRef<HTMLHeadingElement, TDialogTitleProps>(fun
   )
 })
 
-export const DialogDescription = forwardRef<HTMLParagraphElement, TDialogDescriptionProps>(
+export const DialogDescription = forwardRef<HTMLParagraphElement, DialogDescriptionProps>(
   function DialogDescription({ className, ...props }, ref) {
     useDialogContext('Dialog.Description')
 
@@ -51,7 +51,7 @@ export const DialogDescription = forwardRef<HTMLParagraphElement, TDialogDescrip
   },
 )
 
-export const DialogFooter = forwardRef<HTMLDivElement, TDialogFooterProps>(function DialogFooter(
+export const DialogFooter = forwardRef<HTMLDivElement, DialogFooterProps>(function DialogFooter(
   { className, ...props },
   ref,
 ) {

@@ -5,10 +5,10 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes, HTMLAttributes, ReactN
  * floating dropdown panels. `stacked` shows a column where each trigger opens
  * its content in place.
  */
-export type TNavigationMenuLayout = 'inline' | 'stacked'
+export type NavigationMenuLayout = 'inline' | 'stacked'
 
 /** Props for the {@link NavigationMenu} root, rendered as a `<nav>` landmark. */
-export type TNavigationMenuProps = Omit<HTMLAttributes<HTMLElement>, 'defaultValue'> & {
+export type NavigationMenuProps = Omit<HTMLAttributes<HTMLElement>, 'defaultValue'> & {
   /** Identifier of the open item when controlled. `null` closes every item. */
   value?: string | null | undefined
   /**
@@ -23,7 +23,7 @@ export type TNavigationMenuProps = Omit<HTMLAttributes<HTMLElement>, 'defaultVal
    * ignores `delay` and `closeDelay` because nothing opens on hover.
    * @default `'inline'`
    */
-  layout?: TNavigationMenuLayout | undefined
+  layout?: NavigationMenuLayout | undefined
   /**
    * Tells a `stacked` navigation whether its container is showing it, so the
    * items can enter one after another when it becomes `true`. Leave it
@@ -45,10 +45,10 @@ export type TNavigationMenuProps = Omit<HTMLAttributes<HTMLElement>, 'defaultVal
 }
 
 /** Props for `NavigationMenu.List`, a `<ul>` of items. */
-export type TNavigationMenuListProps = HTMLAttributes<HTMLUListElement>
+export type NavigationMenuListProps = HTMLAttributes<HTMLUListElement>
 
 /** Props for `NavigationMenu.Item`, a `<li>` that holds a trigger or a link. */
-export type TNavigationMenuItemProps = HTMLAttributes<HTMLLIElement> & {
+export type NavigationMenuItemProps = HTMLAttributes<HTMLLIElement> & {
   /**
    * Identifier used by `value` and `defaultValue`. Generated when omitted.
    * @default generated
@@ -57,19 +57,19 @@ export type TNavigationMenuItemProps = HTMLAttributes<HTMLLIElement> & {
 }
 
 /** Props for `NavigationMenu.Trigger`, a button that opens its item's content. */
-export type TNavigationMenuTriggerProps = ButtonHTMLAttributes<HTMLButtonElement>
+export type NavigationMenuTriggerProps = ButtonHTMLAttributes<HTMLButtonElement>
 
 /** Props for `NavigationMenu.Content`, the panel shown when its item is open. */
-export type TNavigationMenuContentProps = HTMLAttributes<HTMLDivElement>
+export type NavigationMenuContentProps = HTMLAttributes<HTMLDivElement>
 
 /**
  * Props for `NavigationMenu.Group`, a column or section of links inside a
  * panel.
  */
-export type TNavigationMenuGroupProps = HTMLAttributes<HTMLDivElement>
+export type NavigationMenuGroupProps = HTMLAttributes<HTMLDivElement>
 
 /** Props for `NavigationMenu.Link`, a native anchor for navigation. */
-export type TNavigationMenuLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
+export type NavigationMenuLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   /**
    * Marks the link as the current page. Defaults to `false`.
    * @default `false`

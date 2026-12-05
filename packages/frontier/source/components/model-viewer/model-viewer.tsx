@@ -17,13 +17,13 @@ import { Progress } from '../progress/index.js'
 import { SegmentedControl } from '../segmented-control/index.js'
 import { Tooltip } from '../tooltip/index.js'
 
-import { afterFrames, fly, getFlight, takePicture, type TPictureOptions } from './helpers/flight.js'
+import { afterFrames, fly, getFlight, type PictureOptions, takePicture } from './helpers/flight.js'
 import { Hotspot } from './parts/hotspot.js'
-import type { TModelViewerLabels, TModelViewerProps } from './types.js'
+import type { ModelViewerLabels, ModelViewerProps } from './types.js'
 
 import './model-viewer.css'
 
-const defaultLabels: TModelViewerLabels = {
+const defaultLabels: ModelViewerLabels = {
   ar: 'View in your space',
   collapse: 'Close full view',
   error: 'This model could not be shown.',
@@ -38,25 +38,25 @@ const defaultLabels: TModelViewerLabels = {
 const startOrbit = '0deg 75deg 105%'
 
 /** The parts of the `<model-viewer>` element that are used here. */
-interface TViewerElement extends HTMLElement {
+interface ViewerElement extends HTMLElement {
   cameraOrbit: string
   cameraTarget: string
   fieldOfView: string
   availableVariants?: string[]
   positionAndNormalFromPoint?: (x: number, y: number) => object | null
-  toBlob?: (options: TPictureOptions) => Promise<Blob>
+  toBlob?: (options: PictureOptions) => Promise<Blob>
   requestUpdate?: (name: string, previous: string) => void
   resetTurntableRotation?: () => void
   zoom?: (steps: number) => void
 }
 
-interface TControlProps {
+interface ControlProps {
   children: React.ReactNode
   label: string
   onClick: () => void
 }
 
-function Control({ children, label, onClick }: TControlProps): React.ReactElement {
+function Control({ children, label, onClick }: ControlProps): React.ReactElement {
   return (
     <Tooltip content={label}>
       <Button
@@ -72,7 +72,7 @@ function Control({ children, label, onClick }: TControlProps): React.ReactElemen
   )
 }
 
-const Viewer = forwardRef<HTMLDivElement, TModelViewerProps>(function ModelViewer(
+const Viewer = forwardRef<HTMLDivElement, ModelViewerProps>(function ModelViewer(
   {
     alt,
     appearance = 'surface',
@@ -103,7 +103,7 @@ const Viewer = forwardRef<HTMLDivElement, TModelViewerProps>(function ModelViewe
   const plain = appearance === 'plain'
   const controls = controlsProp ?? !plain
   const expandOnClick = expandOnClickProp ?? plain
-  const [element, setElement] = useState<TViewerElement | null>(null)
+  const [element, setElement] = useState<ViewerElement | null>(null)
   const [dialog, setDialog] = useState<HTMLDialogElement | null>(null)
   const [state, setState] = useState({ src, progress: 0, status: 'loading' })
   const [variants, setVariants] = useState<readonly string[]>([])
@@ -168,7 +168,7 @@ const Viewer = forwardRef<HTMLDivElement, TModelViewerProps>(function ModelViewe
   }, [element, src])
 
   /** A picture of the model over it, which hides the viewer while it changes size. */
-  const cover = async (viewer: TViewerElement, stage: HTMLDialogElement) => {
+  const cover = async (viewer: ViewerElement, stage: HTMLDialogElement) => {
     const picture = await takePicture(viewer).catch(() => undefined)
 
     if (!picture) {
@@ -486,8 +486,8 @@ const Viewer = forwardRef<HTMLDivElement, TModelViewerProps>(function ModelViewe
   )
 })
 
-export interface TModelViewerComponent extends ForwardRefExoticComponent<
-  TModelViewerProps & RefAttributes<HTMLDivElement>
+export interface ModelViewerComponent extends ForwardRefExoticComponent<
+  ModelViewerProps & RefAttributes<HTMLDivElement>
 > {
   /** A point on the model that people press to learn about it. */
   Hotspot: typeof Hotspot
@@ -498,4 +498,4 @@ export interface TModelViewerComponent extends ForwardRefExoticComponent<
  * variants, and AR. It loads `<model-viewer>` when first shown. It forwards its
  * ref to the outer element.
  */
-export const ModelViewer: TModelViewerComponent = Object.assign(Viewer, { Hotspot })
+export const ModelViewer: ModelViewerComponent = Object.assign(Viewer, { Hotspot })

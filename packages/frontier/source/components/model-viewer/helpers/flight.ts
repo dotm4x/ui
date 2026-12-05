@@ -69,7 +69,7 @@ export function afterFrames(count: number): Promise<void> {
   })
 }
 
-export interface TPictureOptions {
+export interface PictureOptions {
   idealAspect: boolean
   mimeType: string
   qualityArgument: number
@@ -80,7 +80,7 @@ export interface TPictureOptions {
  * be drawn, or nothing if the viewer cannot make one.
  */
 export async function takePicture(viewer: {
-  toBlob?: ((options: TPictureOptions) => Promise<Blob>) | undefined
+  toBlob?: ((options: PictureOptions) => Promise<Blob>) | undefined
 }): Promise<HTMLImageElement | undefined> {
   const blob = await viewer.toBlob?.({
     idealAspect: true,

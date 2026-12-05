@@ -1,13 +1,13 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 
 /** A numeric value or multiple values for a multi-thumb slider. */
-export type TSliderValue = number | readonly number[]
+export type SliderValue = number | readonly number[]
 
 /** A decorative tick on the slider track. Marks do not change step behavior. */
-export type TSliderMark = number | { value: number; label?: ReactNode }
+export type SliderMark = number | { value: number; label?: ReactNode }
 
 /** Props for a single-value or range slider. */
-export type TSliderProps = Omit<
+export type SliderProps = Omit<
   ComponentPropsWithoutRef<'div'>,
   | 'aria-orientation'
   | 'aria-valuemax'
@@ -20,7 +20,7 @@ export type TSliderProps = Omit<
   /** Helper text associated with the slider for assistive technologies. */
   description?: ReactNode | undefined
   /** TValue selected initially when the slider is uncontrolled. */
-  defaultValue?: TSliderValue | undefined
+  defaultValue?: SliderValue | undefined
   /**
    * Disables interaction with the slider. Defaults to `false`.
    * @default `false`
@@ -55,15 +55,15 @@ export type TSliderProps = Omit<
    * Visible marks. A numeric mark is displayed without a label.
    * @default `[]`
    */
-  marks?: readonly TSliderMark[] | undefined
+  marks?: readonly SliderMark[] | undefined
   /** Adds marks at this interval, including the minimum and maximum. */
   markInterval?: number | undefined
   /** Form name used when the slider is submitted. */
   name?: string | undefined
   /** Called with the new numeric value or range when the slider changes. */
-  onValueChange?: ((value: TSliderValue) => void) | undefined
+  onValueChange?: ((value: SliderValue) => void) | undefined
   /** Called when the value is committed after an interaction. */
-  onValueCommitted?: ((value: TSliderValue) => void) | undefined
+  onValueCommitted?: ((value: SliderValue) => void) | undefined
   /**
    * Horizontal by default; vertical sliders are supported.
    * @default `'horizontal'`
@@ -116,5 +116,5 @@ export type TSliderProps = Omit<
    */
   invalid?: boolean | undefined
   /** Current value when the slider is controlled. */
-  value?: TSliderValue | undefined
+  value?: SliderValue | undefined
 }

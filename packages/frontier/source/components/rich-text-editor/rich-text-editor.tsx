@@ -33,7 +33,7 @@ import { BlockType, Insert } from './parts/menus.js'
 import { Provider } from './parts/provider.js'
 import { SlashMenu } from './parts/slash-menu.js'
 import { Toolbar } from './parts/toolbar.js'
-import type { TRichTextEditorProps } from './types.js'
+import type { RichTextEditorProps } from './types.js'
 
 import '../../internal/styles/floating-surface.css'
 import '../../internal/styles/option-list.css'
@@ -54,7 +54,7 @@ const theme = {
   },
 }
 
-const Editor = forwardRef<HTMLDivElement, TRichTextEditorProps>(function RichTextEditor(
+const Editor = forwardRef<HTMLDivElement, RichTextEditorProps>(function RichTextEditor(
   {
     'aria-label': ariaLabel,
     children,
@@ -179,8 +179,8 @@ const Editor = forwardRef<HTMLDivElement, TRichTextEditorProps>(function RichTex
   )
 })
 
-export interface TRichTextEditorComponent extends ForwardRefExoticComponent<
-  TRichTextEditorProps & RefAttributes<HTMLDivElement>
+export interface RichTextEditorComponent extends ForwardRefExoticComponent<
+  RichTextEditorProps & RefAttributes<HTMLDivElement>
 > {
   /** The row of controls. Without children, every control the format supports. */
   Toolbar: typeof Toolbar
@@ -215,7 +215,7 @@ export interface TRichTextEditorComponent extends ForwardRefExoticComponent<
  * Markdown shortcuts as people type. It forwards its ref to the outer element. It is built on
  * Lexical.
  */
-export const RichTextEditor: TRichTextEditorComponent = Object.assign(Editor, {
+export const RichTextEditor: RichTextEditorComponent = Object.assign(Editor, {
   Toolbar,
   Content,
   Footer,

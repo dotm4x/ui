@@ -5,7 +5,7 @@ import type { ReactElement } from 'react'
 
 import { createHeading } from '#/components/documentation/documentation-heading.tsx'
 import { contentDirectory } from '#/documentation/pages.ts'
-import type { TDocumentationPage } from '#/documentation/types.ts'
+import type { DocumentationPage } from '#/documentation/types.ts'
 
 import { ComponentCards } from './component-cards.tsx'
 
@@ -27,11 +27,7 @@ function previewOf(directory: string): string | undefined {
 }
 
 /** Every component with a live miniature of itself, under the group it belongs to. */
-export function ComponentGallery({
-  pages,
-}: {
-  pages: readonly TDocumentationPage[]
-}): ReactElement {
+export function ComponentGallery({ pages }: { pages: readonly DocumentationPage[] }): ReactElement {
   const groups = pages
     .filter((page) => page.file.startsWith('components/') && page.file.split('/').length === 3)
     .sort((a, b) => (a.frontmatter.order ?? 999) - (b.frontmatter.order ?? 999))

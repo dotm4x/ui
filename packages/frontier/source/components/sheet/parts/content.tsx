@@ -5,7 +5,7 @@ import { X } from '../../../icons/index.js'
 import { Button } from '../../button/button.js'
 import { useSheetContext } from '../context.js'
 import { useSheetPopupRegistration } from '../hooks/use-sheet-stack.js'
-import type { TSheetContentProps } from '../types.js'
+import type { SheetContentProps } from '../types.js'
 
 import { SheetFooter, SheetHeader } from './sections.js'
 
@@ -31,7 +31,7 @@ function partitionSheetChildren(children: ReactNode) {
   return { headers, body, footers }
 }
 
-export const SheetContent = forwardRef<HTMLDivElement, TSheetContentProps>(function SheetContent(
+export const SheetContent = forwardRef<HTMLDivElement, SheetContentProps>(function SheetContent(
   {
     size = 'medium',
     showCloseButton = true,

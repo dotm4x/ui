@@ -9,9 +9,9 @@ import {
   parseColor,
   setChannelValue,
 } from '../helpers/color.js'
-import type { TColorInputProps } from '../types.js'
+import type { ColorInputProps } from '../types.js'
 
-export const ColorPickerInput = forwardRef<HTMLInputElement, TColorInputProps>(
+export const ColorPickerInput = forwardRef<HTMLInputElement, ColorInputProps>(
   function ColorPickerInput(
     {
       alpha,

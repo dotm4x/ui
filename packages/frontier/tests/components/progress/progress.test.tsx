@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
-import { Progress, type TProgressSize } from '../../../source/components/progress/index.js'
+import { Progress, type ProgressSize } from '../../../source/components/progress/index.js'
 import { Progress as PublicProgress } from '../../../source/components/progress/index.js'
 
 function renderProgress(props: Parameters<typeof Progress>[0] = {}): HTMLElement {
@@ -139,7 +139,7 @@ describe('Progress', () => {
     },
   )
 
-  it.each<TProgressSize>(['small', 'medium', 'large'])('applies the %s size class', (size) => {
+  it.each<ProgressSize>(['small', 'medium', 'large'])('applies the %s size class', (size) => {
     const progress = renderProgress({ size })
 
     expect(progress).toHaveClass(`frontier-progress--${size}`)
@@ -284,7 +284,7 @@ describe('Progress circular variant', () => {
     },
   )
 
-  it.each<TProgressSize>(['small', 'medium', 'large'])(
+  it.each<ProgressSize>(['small', 'medium', 'large'])(
     'applies the %s size class to the ring',
     (size) => {
       const progress = renderProgress({ shape: 'circular', size })

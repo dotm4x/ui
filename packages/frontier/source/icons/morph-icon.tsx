@@ -4,16 +4,16 @@ import { animate, useReducedMotion } from 'motion/react'
 import { forwardRef, useEffect, useRef, useState } from 'react'
 
 import { AnimatedIcon } from './animated-icon.js'
-import { drawMorph, planMorph, readStrokes, type TStroke } from './helpers/auto-morph.js'
+import { drawMorph, planMorph, readStrokes, type Stroke } from './helpers/auto-morph.js'
 import { mergeRefs } from './helpers/merge-refs.js'
 import { readSeconds } from './helpers/read-seconds.js'
-import type { TIconAnimation, TIconMorph, TIconNode, TMorphIconProps } from './types.js'
+import type { IconAnimation, IconMorph, IconNode, MorphIconProps } from './types.js'
 
 /** Nothing plays while a shape is between two icons. */
-const still: TIconAnimation = []
+const still: IconAnimation = []
 
 /** The form between two forms: `0` is the first and `1` is the second. */
-function mix(from: TIconMorph, to: TIconMorph, progress: number): TIconMorph {
+function mix(from: IconMorph, to: IconMorph, progress: number): IconMorph {
   return from.map((stroke, line) =>
     stroke.map((value, index) => {
       const end = to[line]?.[index] ?? value
@@ -23,7 +23,7 @@ function mix(from: TIconMorph, to: TIconMorph, progress: number): TIconMorph {
   )
 }
 
-function toNodes(form: TIconMorph): TIconNode {
+function toNodes(form: IconMorph): IconNode {
   return form.map((stroke) => {
     const points = stroke.map(String)
     const pairs = Array.from(
@@ -36,22 +36,22 @@ function toNodes(form: TIconMorph): TIconNode {
 }
 
 /** What is on screen while one icon becomes another: a form written by hand, or measured lines. */
-type TBetween = { form: TIconMorph } | { strokes: TStroke[] }
+type Between = { form: IconMorph } | { strokes: Stroke[] }
 
 /**
  * An icon that turns into the next one when `icon` changes, such as play into pause. Two icons with
  * a morph form use it. Any other pair is compared: the same drawing rotated turns, close drawings
  * change shape, and the rest swap, the new icon coming in and playing its own animation.
  */
-export const MorphIcon = forwardRef<SVGSVGElement, TMorphIconProps>(function MorphIcon(
+export const MorphIcon = forwardRef<SVGSVGElement, MorphIconProps>(function MorphIcon(
   { animate: playing, icon, ...props },
   ref,
 ) {
   const node = useRef<SVGSVGElement>(null)
   // The icon at rest, and how many came in without changing shape.
   const [rest, setRest] = useState({ icon, swaps: 0, swapped: false })
-  const [frame, setFrame] = useState<TIconNode>()
-  const current = useRef<TBetween>(undefined)
+  const [frame, setFrame] = useState<IconNode>()
+  const current = useRef<Between>(undefined)
   const reduceMotion = useReducedMotion()
 
   useEffect(() => {

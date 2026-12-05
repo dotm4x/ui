@@ -6,13 +6,13 @@ import type {
 } from 'react'
 
 /** Side of the group an addon is attached to. */
-export type TInputGroupAlign = 'start' | 'end' | 'top' | 'bottom'
+export type InputGroupAlign = 'start' | 'end' | 'top' | 'bottom'
 
 /**
  * Props for the group: one bordered box that holds a field and the controls around it, with an
  * optional label, description, and error. Native attributes and the ref apply to the box.
  */
-export type TInputGroupRootProps = Omit<ComponentPropsWithoutRef<'div'>, 'children'> & {
+export type InputGroupRootProps = Omit<ComponentPropsWithoutRef<'div'>, 'children'> & {
   /**
    * Content of `InputGroup`.
    */
@@ -41,13 +41,13 @@ export type TInputGroupRootProps = Omit<ComponentPropsWithoutRef<'div'>, 'childr
 }
 
 /** Props for the single-line field inside a group. */
-export type TInputGroupInputProps = Omit<
+export type InputGroupInputProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,
   'disabled' | 'id' | 'readOnly'
 >
 
 /** Props for the multi-line field inside a group. */
-export type TInputGroupTextareaProps = Omit<
+export type InputGroupTextareaProps = Omit<
   TextareaHTMLAttributes<HTMLTextAreaElement>,
   'disabled' | 'id' | 'readOnly'
 > & {
@@ -66,14 +66,14 @@ export type TInputGroupTextareaProps = Omit<
 }
 
 /** Props for a strip of content attached to one side of the field. */
-export type TInputGroupAddonProps = ComponentPropsWithoutRef<'div'> & {
+export type InputGroupAddonProps = ComponentPropsWithoutRef<'div'> & {
   /**
    * Side the addon is attached to. `start` and `end` sit beside the field and `top` and `bottom`
    * take a full row above or below it. Defaults to `start`.
    * @default `'start'`
    */
-  align?: TInputGroupAlign | undefined
+  align?: InputGroupAlign | undefined
 }
 
 /** Props for static text inside an addon. */
-export type TInputGroupTextProps = ComponentPropsWithoutRef<'span'>
+export type InputGroupTextProps = ComponentPropsWithoutRef<'span'>

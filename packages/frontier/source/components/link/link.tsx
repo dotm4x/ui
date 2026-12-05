@@ -5,7 +5,7 @@ import { ArrowRight } from '../../icons/index.js'
 import './link.css'
 
 /** Props for {@link Link}. Accepts all native anchor attributes. */
-export type TLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
+export type LinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   /**
    * Shows a trailing arrow after the label. Defaults to `false`.
    * @default `false`
@@ -17,7 +17,7 @@ export type TLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
  * Renders a native anchor with an animated underline and optional arrow. It
  * performs no routing; pass `href` and any other anchor attributes directly.
  */
-export const Link = forwardRef<HTMLAnchorElement, TLinkProps>(function Link(
+export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
   { arrow = false, className, children, ...props },
   ref,
 ) {

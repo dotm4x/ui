@@ -5,12 +5,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import {
   Lightbox,
-  type TLightboxItem,
-  type TLightboxProps,
+  type LightboxItem,
+  type LightboxProps,
 } from '../../../source/components/lightbox/index.js'
 
 const gif = (colors: string): string => `data:image/gif;base64,${colors}`
-const items: readonly TLightboxItem[] = [
+const items: readonly LightboxItem[] = [
   {
     id: 'one',
     src: gif('R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='),
@@ -79,7 +79,7 @@ function installBrowserApis(): void {
   })
 }
 
-function renderLightbox(props: Partial<TLightboxProps> = {}, content = <Lightbox.Content />) {
+function renderLightbox(props: Partial<LightboxProps> = {}, content = <Lightbox.Content />) {
   return render(
     <Lightbox items={items} {...props}>
       {items.map((item) => (

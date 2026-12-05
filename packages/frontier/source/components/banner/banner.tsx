@@ -9,14 +9,14 @@ import { Button } from '../button/index.js'
 import './banner.css'
 
 /** What the message means. `neutral` is a solid bar for announcements. */
-export type TBannerVariant = 'neutral' | 'info' | 'success' | 'warning' | 'danger'
+export type BannerVariant = 'neutral' | 'info' | 'success' | 'warning' | 'danger'
 
-export type TBannerProps = HTMLAttributes<HTMLDivElement> & {
+export type BannerProps = HTMLAttributes<HTMLDivElement> & {
   /**
    * Defaults to `neutral`.
    * @default `'neutral'`
    */
-  variant?: TBannerVariant | undefined
+  variant?: BannerVariant | undefined
   /** Icon before the message. */
   icon?: ReactNode | undefined
   /** A link or button that acts on the message. */
@@ -52,7 +52,7 @@ export type TBannerProps = HTMLAttributes<HTMLDivElement> & {
  * an offer. It is a region named `Announcement` unless given another name. It
  * forwards its ref to the bar.
  */
-export const Banner = forwardRef<HTMLDivElement, TBannerProps>(function Banner(
+export const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
   {
     actions,
     children,

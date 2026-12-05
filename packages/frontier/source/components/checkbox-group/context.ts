@@ -1,14 +1,14 @@
 import { createContext, useContext } from 'react'
 
-export interface TCheckboxGroupContextValue {
+export interface CheckboxGroupContextValue {
   selectedValues: readonly string[]
   disabled: boolean
   onToggle: (value: string, checked: boolean) => void
 }
 
-export const checkboxGroupContext = createContext<TCheckboxGroupContextValue | null>(null)
+export const checkboxGroupContext = createContext<CheckboxGroupContextValue | null>(null)
 
-export function useCheckboxGroupContext(): TCheckboxGroupContextValue {
+export function useCheckboxGroupContext(): CheckboxGroupContextValue {
   const context = useContext(checkboxGroupContext)
 
   if (!context) {

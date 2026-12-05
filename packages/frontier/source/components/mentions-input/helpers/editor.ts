@@ -6,13 +6,13 @@ import {
   $isElementNode,
 } from 'lexical'
 
-import type { TMentionTrigger, TMentionValue } from '../types.js'
+import type { MentionTrigger, MentionValue } from '../types.js'
 
 import { createMentionNode, MentionNode } from './mention-node.js'
 import { parseLine } from './parse.js'
 
 /** Replaces the content of the editor with a text. Call it inside an update of the editor. */
-export function writeText(text: string, triggers: readonly TMentionTrigger[]): void {
+export function writeText(text: string, triggers: readonly MentionTrigger[]): void {
   const paragraph = $createParagraphNode()
 
   for (const [index, line] of text.split('\n').entries()) {
@@ -33,7 +33,7 @@ export function writeText(text: string, triggers: readonly TMentionTrigger[]): v
 }
 
 /** The chips of the editor, in order. Call it inside a read of the editor. */
-export function readMentions(): readonly TMentionValue[] {
+export function readMentions(): readonly MentionValue[] {
   return $getRoot()
     .getChildren()
     .flatMap((block) => ($isElementNode(block) ? block.getChildren() : []))

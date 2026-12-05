@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes, HTMLAttributes } from 'react'
 
 /** Props of `ChoiceGrid`. Give it a name with `aria-label` or `aria-labelledby`. */
-export type TChoiceGridProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue'> & {
+export type ChoiceGridProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue'> & {
   /** The chosen item, when the application holds it. */
   value?: string | undefined
   /** The item chosen at first. */
@@ -16,7 +16,7 @@ export type TChoiceGridProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValu
 }
 
 /** Props of `ChoiceGrid.Item`. */
-export type TChoiceGridItemProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'value'> & {
+export type ChoiceGridItemProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'value'> & {
   /** What choosing it reports. Needed unless the item is a link. */
   value?: string | undefined
   /** Makes the item a link to somewhere, with no chosen state. Name it with `aria-label`. */
@@ -29,4 +29,4 @@ export type TChoiceGridItemProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>,
 }
 
 /** Props of the parts inside an item. */
-export type TChoiceGridPartProps = HTMLAttributes<HTMLSpanElement>
+export type ChoiceGridPartProps = HTMLAttributes<HTMLSpanElement>

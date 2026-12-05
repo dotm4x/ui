@@ -6,11 +6,11 @@ import { useMediaQuery } from '../../../internal/helpers/use-media-query.js'
 import { Button } from '../../button/button.js'
 import { useLightboxContext } from '../context.js'
 import type {
-  TLightboxButtonProps,
-  TLightboxCaptionProps,
-  TLightboxCounterProps,
-  TLightboxFooterProps,
-  TLightboxThumbnailsProps,
+  LightboxButtonProps,
+  LightboxCaptionProps,
+  LightboxCounterProps,
+  LightboxFooterProps,
+  LightboxThumbnailsProps,
 } from '../types.js'
 
 export function LightboxPrevious({
@@ -18,7 +18,7 @@ export function LightboxPrevious({
   disabled = false,
   onClick,
   ...props
-}: TLightboxButtonProps): ReactElement {
+}: LightboxButtonProps): ReactElement {
   const { previous, previousAvailable } = useLightboxContext('Lightbox.Previous')
 
   return (
@@ -53,7 +53,7 @@ export function LightboxNext({
   disabled = false,
   onClick,
   ...props
-}: TLightboxButtonProps): ReactElement {
+}: LightboxButtonProps): ReactElement {
   const { next, nextAvailable } = useLightboxContext('Lightbox.Next')
 
   return (
@@ -83,7 +83,7 @@ export function LightboxNext({
   )
 }
 
-export const LightboxCounter = forwardRef<HTMLSpanElement, TLightboxCounterProps>(
+export const LightboxCounter = forwardRef<HTMLSpanElement, LightboxCounterProps>(
   function LightboxCounter({ className, ...props }, ref) {
     const { count, index } = useLightboxContext('Lightbox.Counter')
 
@@ -100,7 +100,7 @@ export const LightboxCounter = forwardRef<HTMLSpanElement, TLightboxCounterProps
   },
 )
 
-export const LightboxFooter = forwardRef<HTMLDivElement, TLightboxFooterProps>(
+export const LightboxFooter = forwardRef<HTMLDivElement, LightboxFooterProps>(
   function LightboxFooter({ className, ...props }, ref) {
     return (
       <div {...props} ref={ref} className={classNames('frontier-lightbox__footer', className)} />
@@ -108,7 +108,7 @@ export const LightboxFooter = forwardRef<HTMLDivElement, TLightboxFooterProps>(
   },
 )
 
-export const LightboxCaption = forwardRef<HTMLParagraphElement, TLightboxCaptionProps>(
+export const LightboxCaption = forwardRef<HTMLParagraphElement, LightboxCaptionProps>(
   function LightboxCaption({ className, ...props }, ref) {
     const { item } = useLightboxContext('Lightbox.Caption')
 
@@ -128,7 +128,7 @@ export const LightboxCaption = forwardRef<HTMLParagraphElement, TLightboxCaption
   },
 )
 
-export const LightboxThumbnails = forwardRef<HTMLDivElement, TLightboxThumbnailsProps>(
+export const LightboxThumbnails = forwardRef<HTMLDivElement, LightboxThumbnailsProps>(
   function LightboxThumbnails({ className, ...props }, ref) {
     const { goTo, index, items } = useLightboxContext('Lightbox.Thumbnails')
     const currentRef = useRef<HTMLButtonElement | null>(null)

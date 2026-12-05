@@ -5,9 +5,9 @@ import { classNames } from '../../../internal/helpers/class-names.js'
 import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
 import { FloatingPopup } from '../../../internal/primitives/floating-popup/floating-popup.js'
 import { focusLastEnabledOptionOnEnd } from '../helpers/keyboard.js'
-import type { TSelectContentProps, TSelectListProps } from '../types.js'
+import type { SelectContentProps, SelectListProps } from '../types.js'
 
-export const SelectContent = forwardRef<HTMLDivElement, TSelectContentProps>(function SelectContent(
+export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(function SelectContent(
   {
     side = 'bottom',
     align = 'start',
@@ -50,7 +50,7 @@ export const SelectContent = forwardRef<HTMLDivElement, TSelectContentProps>(fun
   )
 })
 
-export const SelectList = forwardRef<HTMLDivElement, TSelectListProps>(function SelectList(
+export const SelectList = forwardRef<HTMLDivElement, SelectListProps>(function SelectList(
   { className, ...props },
   ref,
 ) {

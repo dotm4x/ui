@@ -1,23 +1,23 @@
 import type { HTMLAttributes } from 'react'
 
 /** Where the content is: its offset from the top left corner, in pixels, and its scale. */
-export interface TCanvasView {
+export interface CanvasView {
   x: number
   y: number
   zoom: number
 }
 
 /** Props of `InfiniteCanvas`. */
-export type TInfiniteCanvasProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue'> & {
+export type InfiniteCanvasProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue'> & {
   /** The view, when the application holds it. */
-  view?: TCanvasView | undefined
+  view?: CanvasView | undefined
   /**
    * The first view. Defaults to the content at its size, in the corner.
    * @default `{ x: 0, y: 0, zoom: 1 }`
    */
-  defaultView?: TCanvasView | undefined
+  defaultView?: CanvasView | undefined
   /** Called with every new view. */
-  onViewChange?: ((view: TCanvasView) => void) | undefined
+  onViewChange?: ((view: CanvasView) => void) | undefined
   /**
    * Smallest scale. Defaults to `0.1`.
    * @default `0.1`
@@ -36,7 +36,7 @@ export type TInfiniteCanvasProps = Omit<HTMLAttributes<HTMLDivElement>, 'default
 }
 
 /** Props of `InfiniteCanvas.Background`. */
-export type TInfiniteCanvasBackgroundProps = HTMLAttributes<HTMLDivElement> & {
+export type InfiniteCanvasBackgroundProps = HTMLAttributes<HTMLDivElement> & {
   /**
    * Pattern behind the content. Defaults to `dots`.
    * @default `'dots'`
@@ -50,7 +50,7 @@ export type TInfiniteCanvasBackgroundProps = HTMLAttributes<HTMLDivElement> & {
 }
 
 /** Props of `InfiniteCanvas.Controls`. */
-export type TInfiniteCanvasControlsProps = HTMLAttributes<HTMLDivElement> & {
+export type InfiniteCanvasControlsProps = HTMLAttributes<HTMLDivElement> & {
   /**
    * Corner of the canvas. Defaults to `bottom-right`.
    * @default `'bottom-right'`
@@ -59,8 +59,8 @@ export type TInfiniteCanvasControlsProps = HTMLAttributes<HTMLDivElement> & {
 }
 
 /** What `useInfiniteCanvas` offers, to build controls of your own. */
-export interface TInfiniteCanvasApi {
-  view: TCanvasView
+export interface InfiniteCanvasApi {
+  view: CanvasView
   /** Scales around the middle of the canvas. */
   zoomTo: (zoom: number) => void
   zoomIn: () => void

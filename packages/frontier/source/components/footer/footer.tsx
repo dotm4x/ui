@@ -8,21 +8,21 @@ import {
   FooterRoot,
   FooterSection,
 } from './parts/sections.js'
-import type { TFooterProps } from './types.js'
+import type { FooterProps } from './types.js'
 
 import './footer.css'
 
 export type {
-  TFooterBottomProps,
-  TFooterBrandProps,
-  TFooterContentProps,
-  TFooterHeadingProps,
-  TFooterProps,
-  TFooterSectionProps,
+  FooterBottomProps,
+  FooterBrandProps,
+  FooterContentProps,
+  FooterHeadingProps,
+  FooterProps,
+  FooterSectionProps,
 } from './types.js'
 
-export interface TFooterComponent extends ForwardRefExoticComponent<
-  TFooterProps & RefAttributes<HTMLElement>
+export interface FooterComponent extends ForwardRefExoticComponent<
+  FooterProps & RefAttributes<HTMLElement>
 > {
   /** Renders the grid holding brand and navigation sections. */
   Content: typeof FooterContent
@@ -37,11 +37,11 @@ export interface TFooterComponent extends ForwardRefExoticComponent<
 }
 
 /**
- * Renders a page footer. TLayout and content come entirely from children, so
+ * Renders a page footer. Layout and content come entirely from children, so
  * no brand, links, or column count are assumed. Use `Link` for links inside
  * the footer.
  */
-export const Footer: TFooterComponent = Object.assign(FooterRoot, {
+export const Footer: FooterComponent = Object.assign(FooterRoot, {
   Content: FooterContent,
   Brand: FooterBrand,
   Section: FooterSection,

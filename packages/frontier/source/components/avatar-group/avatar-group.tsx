@@ -1,13 +1,13 @@
 import { Children, type CSSProperties, forwardRef } from 'react'
 
 import { itemKey } from './helpers/item-key.js'
-import type { TAvatarGroupProps } from './types.js'
+import type { AvatarGroupProps } from './types.js'
 
 import './avatar-group.css'
 
-export type { TAvatarGroupProps } from './types.js'
+export type { AvatarGroupProps } from './types.js'
 
-type TAvatarGroupStyle = CSSProperties & {
+type AvatarGroupStyle = CSSProperties & {
   '--_avatar-group-overlap': string
 }
 
@@ -15,7 +15,7 @@ type TAvatarGroupStyle = CSSProperties & {
  * Arranges items with overlap and optionally limits how many are shown.
  * The hidden-items indicator is not included in the `max` limit.
  */
-export const AvatarGroup = forwardRef<HTMLDivElement, TAvatarGroupProps>(function AvatarGroup(
+export const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(function AvatarGroup(
   { children, className, max, size = 'medium', orientation = 'horizontal', overflow, ...props },
   ref,
 ) {
@@ -25,7 +25,7 @@ export const AvatarGroup = forwardRef<HTMLDivElement, TAvatarGroupProps>(functio
   const visibleItems = items.slice(0, limit)
   const hiddenCount = items.length - visibleItems.length
   const overlap = 8
-  const style: TAvatarGroupStyle = {
+  const style: AvatarGroupStyle = {
     ...props.style,
     '--_avatar-group-overlap': `${String(overlap)}px`,
   }

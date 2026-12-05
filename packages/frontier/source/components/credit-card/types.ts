@@ -1,7 +1,7 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 
 /** Card networks that have their own logo. `generic` is a neutral card. */
-export type TCreditCardBrand =
+export type CreditCardBrand =
   | 'visa'
   | 'mastercard'
   | 'amex'
@@ -13,13 +13,13 @@ export type TCreditCardBrand =
   | 'generic'
 
 /** Surface treatment of the card. */
-export type TCreditCardVariant = 'primary' | 'inverse' | 'subtle'
+export type CreditCardVariant = 'primary' | 'inverse' | 'subtle'
 
 /** Width of the card. The proportions and the type scale with it. */
-export type TCreditCardSize = 'small' | 'medium' | 'large'
+export type CreditCardSize = 'small' | 'medium' | 'large'
 
 /** Props for {@link CreditCard}, in addition to native `div` attributes. */
-export type TCreditCardProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
+export type CreditCardProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
   /**
    * Card number. Spaces are ignored and the digits are grouped for the
    * network. The component only displays it: it never stores or sends it.
@@ -29,7 +29,7 @@ export type TCreditCardProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> 
    * Card network. `auto` reads it from the number. Defaults to `auto`.
    * @default `'auto'`
    */
-  brand?: TCreditCardBrand | 'auto' | undefined
+  brand?: CreditCardBrand | 'auto' | undefined
   /** Name of the card holder. */
   holder?: string | undefined
   /** Expiry date as it is printed, for example `06/28`. */
@@ -40,12 +40,12 @@ export type TCreditCardProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> 
    * Surface treatment. Defaults to `primary`.
    * @default `'primary'`
    */
-  variant?: TCreditCardVariant | undefined
+  variant?: CreditCardVariant | undefined
   /**
    * Width of the card. Defaults to `medium`.
    * @default `'medium'`
    */
-  size?: TCreditCardSize | undefined
+  size?: CreditCardSize | undefined
   /** Any CSS color. Tints the `primary` variant with a gradient of it. */
   accent?: string | undefined
   /**

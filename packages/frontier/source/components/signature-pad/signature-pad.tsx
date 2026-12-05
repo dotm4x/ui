@@ -8,23 +8,23 @@ import { Tooltip } from '../tooltip/index.js'
 
 import { getStrokePath, padSize, signatureToSvg } from './helpers/signature.js'
 import type {
-  TSignature,
-  TSignaturePadLabels,
-  TSignaturePadProps,
-  TSignaturePoint,
-  TSignatureStroke,
+  Signature,
+  SignaturePadLabels,
+  SignaturePadProps,
+  SignaturePoint,
+  SignatureStroke,
 } from './types.js'
 
 import './signature-pad.css'
 
-const defaultLabels: TSignaturePadLabels = {
+const defaultLabels: SignaturePadLabels = {
   clear: 'Clear signature',
   empty: 'No signature yet',
   signed: 'Signature drawn',
   undo: 'Undo last stroke',
 }
 
-function toPoint(event: PointerEvent, bounds: DOMRect): TSignaturePoint {
+function toPoint(event: PointerEvent, bounds: DOMRect): SignaturePoint {
   const scaleX = bounds.width > 0 ? padSize.width / bounds.width : 1
   const scaleY = bounds.height > 0 ? padSize.height / bounds.height : 1
 
@@ -40,7 +40,7 @@ function toPoint(event: PointerEvent, bounds: DOMRect): TSignaturePoint {
  * value is the list of strokes; `signatureToSvg` and `signatureToImage` turn it
  * into a picture. It forwards its ref to the outer element.
  */
-export const SignaturePad = forwardRef<HTMLDivElement, TSignaturePadProps>(function SignaturePad(
+export const SignaturePad = forwardRef<HTMLDivElement, SignaturePadProps>(function SignaturePad(
   {
     className,
     defaultValue = [],
@@ -62,10 +62,10 @@ export const SignaturePad = forwardRef<HTMLDivElement, TSignaturePadProps>(funct
   ref,
 ) {
   const id = useId()
-  const [uncontrolledValue, setUncontrolledValue] = useState<TSignature>(defaultValue)
-  const [draft, setDraft] = useState<TSignatureStroke | null>(null)
+  const [uncontrolledValue, setUncontrolledValue] = useState<Signature>(defaultValue)
+  const [draft, setDraft] = useState<SignatureStroke | null>(null)
   // The stroke in progress, read by events that can come faster than renders.
-  const drawing = useRef<{ pointer: number; points: TSignaturePoint[] } | null>(null)
+  const drawing = useRef<{ pointer: number; points: SignaturePoint[] } | null>(null)
   const strokes = value ?? uncontrolledValue
   const text = { ...defaultLabels, ...labels }
   const locked = disabled || readOnly
@@ -74,7 +74,7 @@ export const SignaturePad = forwardRef<HTMLDivElement, TSignaturePadProps>(funct
   const descriptionId = description ? `${id}-description` : undefined
   const errorId = error ? `${id}-error` : undefined
 
-  const change = (next: TSignature) => {
+  const change = (next: Signature) => {
     setUncontrolledValue(next)
     onValueChange?.(next)
   }

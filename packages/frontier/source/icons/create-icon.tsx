@@ -1,12 +1,12 @@
 import { forwardRef } from 'react'
 
 import { Icon } from './icon.js'
-import type { TCreateIconOptions, TIconComponent, TIconProps } from './types.js'
+import type { CreateIconOptions, IconComponent, IconProps } from './types.js'
 
 /** Creates an icon component from a named set of shapes on the 24-unit grid. */
-export function createIcon({ name, iconNode, motion }: TCreateIconOptions): TIconComponent {
+export function createIcon({ name, iconNode, motion }: CreateIconOptions): IconComponent {
   const Component = Object.assign(
-    forwardRef<SVGSVGElement, Omit<TIconProps, 'iconNode'>>(function IconComponent(props, ref) {
+    forwardRef<SVGSVGElement, Omit<IconProps, 'iconNode'>>(function DrawnIcon(props, ref) {
       return <Icon motion={motion} {...props} ref={ref} iconNode={iconNode} />
     }),
     { iconNode },

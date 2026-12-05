@@ -4,18 +4,18 @@ import { defaultSeparator, getSlots } from './helpers/slots.js'
 import { BreadcrumbCollapsed } from './parts/collapsed.js'
 import { BreadcrumbDropdown } from './parts/dropdown.js'
 import { BreadcrumbItem } from './parts/item.js'
-import type { TBreadcrumbProps } from './types.js'
+import type { BreadcrumbProps } from './types.js'
 
 import './breadcrumb.css'
 
 export type {
-  TBreadcrumbDropdownItem,
-  TBreadcrumbDropdownProps,
-  TBreadcrumbItemProps,
-  TBreadcrumbProps,
+  BreadcrumbDropdownItem,
+  BreadcrumbDropdownProps,
+  BreadcrumbItemProps,
+  BreadcrumbProps,
 } from './types.js'
 
-const BreadcrumbRoot = forwardRef<HTMLElement, TBreadcrumbProps>(function BreadcrumbRoot(
+const BreadcrumbRoot = forwardRef<HTMLElement, BreadcrumbProps>(function BreadcrumbRoot(
   { separator = defaultSeparator, maxVisibleItems, className, children, ...props },
   ref,
 ) {
@@ -44,8 +44,8 @@ const BreadcrumbRoot = forwardRef<HTMLElement, TBreadcrumbProps>(function Breadc
   )
 })
 
-export interface TBreadcrumbComponent extends React.ForwardRefExoticComponent<
-  TBreadcrumbProps & React.RefAttributes<HTMLElement>
+export interface BreadcrumbComponent extends React.ForwardRefExoticComponent<
+  BreadcrumbProps & React.RefAttributes<HTMLElement>
 > {
   /** A single entry in the breadcrumb trail. Renders as a link or text. */
   Item: typeof BreadcrumbItem
@@ -60,7 +60,7 @@ export interface TBreadcrumbComponent extends React.ForwardRefExoticComponent<
  * destinations for a level. Both features are optional and independent.
  * Forwards refs to the navigation element.
  */
-export const Breadcrumb: TBreadcrumbComponent = Object.assign(BreadcrumbRoot, {
+export const Breadcrumb: BreadcrumbComponent = Object.assign(BreadcrumbRoot, {
   Item: BreadcrumbItem,
   Dropdown: BreadcrumbDropdown,
 })

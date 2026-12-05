@@ -1,13 +1,13 @@
 import { useCallback, useState } from 'react'
 
 import { defaultColor, formatColor, parseColor } from '../helpers/color.js'
-import type { TColorFormat, TColorHsba, TColorValueProps } from '../types.js'
+import type { ColorFormat, ColorHsba, ColorValueProps } from '../types.js'
 
-export interface TColorState {
+export interface ColorState {
   readonly alpha: boolean
-  readonly color: TColorHsba
-  readonly format: TColorFormat
-  readonly setColor: (color: TColorHsba) => void
+  readonly color: ColorHsba
+  readonly format: ColorFormat
+  readonly setColor: (color: ColorHsba) => void
   readonly value: string
 }
 
@@ -21,15 +21,15 @@ export function useColorState({
   format = 'hex',
   onValueChange,
   value,
-}: TColorValueProps): TColorState {
-  const [internal, setInternal] = useState<TColorHsba>(
+}: ColorValueProps): ColorState {
+  const [internal, setInternal] = useState<ColorHsba>(
     () => parseColor(value ?? defaultValue) ?? defaultColor,
   )
 
   const color = resolveColor(internal, value, format, alpha)
 
   const setColor = useCallback(
-    (next: TColorHsba) => {
+    (next: ColorHsba) => {
       setInternal(next)
       onValueChange?.(formatColor(next, format, alpha), {
         color: next,
@@ -47,11 +47,11 @@ export function useColorState({
  * was sent to it, because the one kept inside still has the hue.
  */
 function resolveColor(
-  internal: TColorHsba,
+  internal: ColorHsba,
   value: string | undefined,
-  format: TColorFormat,
+  format: ColorFormat,
   alpha: boolean,
-): TColorHsba {
+): ColorHsba {
   if (value === undefined || formatColor(internal, format, alpha) === value) {
     return internal
   }

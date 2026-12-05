@@ -1,7 +1,7 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 
 /** A node in a navigation tree. */
-export interface TTreeNode {
+export interface TreeNode {
   /** Unique, stable identifier used for state and keyboard focus. */
   id: string
   /** Visible label. */
@@ -11,7 +11,7 @@ export interface TTreeNode {
   /** Optional icon displayed before the label. */
   icon?: ReactNode | undefined
   /** Nested destinations. Presence makes the node a disclosure branch. */
-  children?: TTreeNode[] | undefined
+  children?: TreeNode[] | undefined
   /**
    * Prevents interaction with the node.
    * @default `false`
@@ -21,10 +21,10 @@ export interface TTreeNode {
   textValue?: string | undefined
 }
 
-export type TTreeProps = Omit<HTMLAttributes<HTMLUListElement>, 'children'> & {
+export type TreeProps = Omit<HTMLAttributes<HTMLUListElement>, 'children'> & {
   /** Top-level nodes. */
-  items: TTreeNode[]
-  /** Current destination, matched against `TTreeNode.id`. */
+  items: TreeNode[]
+  /** Current destination, matched against `TreeNode.id`. */
   activeId?: string | undefined
   /** Expanded node ids in controlled mode. */
   expandedIds?: string[] | undefined
@@ -44,9 +44,9 @@ export type TTreeProps = Omit<HTMLAttributes<HTMLUListElement>, 'children'> & {
    */
   compact?: boolean | undefined
   /** Called when a link destination is activated. */
-  onNavigate?: ((node: TTreeNode) => void) | undefined
+  onNavigate?: ((node: TreeNode) => void) | undefined
   /** Called when a branch is clicked in compact mode. */
   onCompactBranchClick?: (() => void) | undefined
   /** Called when an action leaf without an href is activated. */
-  onAction?: ((node: TTreeNode) => void) | undefined
+  onAction?: ((node: TreeNode) => void) | undefined
 }

@@ -1,21 +1,21 @@
 import { type CSSProperties, forwardRef } from 'react'
 
-import type { TCssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
+import type { CssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
 
 import { resolveMax, resolveValue } from './helpers/resolve.js'
 import { CircularIndicator } from './parts/circular-indicator.js'
-import type { TProgressProps } from './types.js'
+import type { ProgressProps } from './types.js'
 
 import './progress.css'
 
 export type {
-  TProgressAnimation,
-  TProgressCircularProps,
-  TProgressLinearProps,
-  TProgressProps,
-  TProgressShape,
-  TProgressSize,
-  TProgressVariant,
+  ProgressAnimation,
+  ProgressCircularProps,
+  ProgressLinearProps,
+  ProgressProps,
+  ProgressShape,
+  ProgressSize,
+  ProgressVariant,
 } from './types.js'
 
 /**
@@ -24,7 +24,7 @@ export type {
  * without exposing a completion value to assistive technology. Both shapes
  * share the same progress semantics and ARIA attributes.
  */
-export const Progress = forwardRef<HTMLDivElement, TProgressProps>(function Progress(
+export const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(
   {
     animation = 'smooth',
     className,
@@ -45,7 +45,7 @@ export const Progress = forwardRef<HTMLDivElement, TProgressProps>(function Prog
   const percentage =
     effectiveValue === undefined ? undefined : (effectiveValue / effectiveMax) * 100
 
-  const inlineStyle: CSSProperties & TCssCustomProperties = { ...style }
+  const inlineStyle: CSSProperties & CssCustomProperties = { ...style }
   if (percentage !== undefined) {
     inlineStyle['--_progress-value'] = `${String(percentage)}%`
   }

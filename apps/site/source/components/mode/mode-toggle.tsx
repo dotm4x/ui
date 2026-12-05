@@ -3,9 +3,9 @@
 import { Button, Laptop, Moon, Sun } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import { type TModePreference, useMode } from './mode-provider.tsx'
+import { type ModePreference, useMode } from './mode-provider.tsx'
 
-const order: TModePreference[] = ['light', 'dark', 'system']
+const order: ModePreference[] = ['light', 'dark', 'system']
 
 const icons = {
   light: Sun,

@@ -1,5 +1,5 @@
 /** What the platform's rate limiter binding offers. */
-export interface TRateLimiter {
+export interface RateLimiter {
   limit: (options: { key: string }) => Promise<{ success: boolean }>
 }
 
@@ -9,7 +9,7 @@ const maximumBytes = 64 * 1024
 /** The answer to a request that has to be turned away, or nothing when it may go on. */
 export async function refusal(
   request: Request,
-  limiter: TRateLimiter | undefined,
+  limiter: RateLimiter | undefined,
 ): Promise<Response | undefined> {
   if (Number(request.headers.get('content-length') ?? 0) > maximumBytes) {
     return new Response('The request is too large.', { status: 413 })

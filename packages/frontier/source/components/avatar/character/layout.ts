@@ -1,12 +1,12 @@
 // The shape bands and the placement of the eyes are adapted from blobatar (MIT). See NOTICE.md.
-import type { TAccessory, TAnchors } from './accessories.js'
-import type { TCast } from './cast.js'
-import type { TColors } from './palette.js'
+import type { Accessory, Anchors } from './accessories.js'
+import type { CharacterCast } from './cast.js'
+import type { Colors } from './palette.js'
 import { superellipse } from './paths.js'
-import { traits, type TTraits } from './seed.js'
-import { roundShape, type TArea, type TShape } from './shapes.js'
+import { traits, type Traits } from './seed.js'
+import { type Area, roundShape, type Shape } from './shapes.js'
 
-export interface TEye {
+export interface Eye {
   cx: number
   cy: number
   /** Drawn upright: the lean is a turn applied after any squash, which would skew it before. */
@@ -15,22 +15,22 @@ export interface TEye {
   lean: number
 }
 
-export interface TCharacterLayout {
-  anchors: TAnchors
-  colors: TColors
-  eyes: readonly [TEye, TEye]
+export interface CharacterLayout {
+  anchors: Anchors
+  colors: Colors
+  eyes: readonly [Eye, Eye]
   paths: readonly string[]
   /** The one the seed brings, if any. */
-  accessory: TAccessory | undefined
+  accessory: Accessory | undefined
 }
 
-function pickShape(read: TTraits, shapes: readonly TShape[]): TShape {
+function pickShape(read: Traits, shapes: readonly Shape[]): Shape {
   let left = read('shape') * shapes.reduce((sum, shape) => sum + shape.weight, 0)
 
   return shapes.find((shape) => (left -= shape.weight) < 0) ?? roundShape
 }
 
-function placeEyes(read: TTraits, face: TArea): { eyes: [TEye, TEye]; gap: number; size: number } {
+function placeEyes(read: Traits, face: Area): { eyes: [Eye, Eye]; gap: number; size: number } {
   const wanted = read.between('eye.rx', 0.075, 0.105) * face.rx
   const ratio = read.between('eye.ratio', 1.9, 3.2)
   const scale = read.between('eye.scale', 0.78, 1.24)
@@ -54,14 +54,7 @@ function placeEyes(read: TTraits, face: TArea): { eyes: [TEye, TEye]; gap: numbe
   const cx = face.cx + x * fit
   const cy = face.cy + y * fit
   const lean = read.between('eye.lean', -6, 6)
-  const eye = (
-    ex: number,
-    ey: number,
-    rx: number,
-    ry: number,
-    turn: number,
-    key: string,
-  ): TEye => ({
+  const eye = (ex: number, ey: number, rx: number, ry: number, turn: number, key: string): Eye => ({
     cx: ex,
     cy: ey,
     lean: turn,
@@ -86,7 +79,7 @@ function placeEyes(read: TTraits, face: TArea): { eyes: [TEye, TEye]; gap: numbe
 }
 
 /** Everything a seed decides about a character of a cast. */
-export function layoutCharacter(seed: string, cast: TCast): TCharacterLayout {
+export function layoutCharacter(seed: string, cast: CharacterCast): CharacterLayout {
   const read = traits(seed)
   const drawing = pickShape(read, cast.shapes).draw(read)
   const { body, face } = drawing

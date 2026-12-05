@@ -7,20 +7,20 @@ import { omitUndefined } from '../../internal/helpers/omit-undefined.js'
 import './meter.css'
 
 /** Bar thickness preset. */
-export type TMeterSize = 'small' | 'medium' | 'large'
+export type MeterSize = 'small' | 'medium' | 'large'
 
 /** What the amount means, which sets its color. */
-export type TMeterVariant = 'primary' | 'success' | 'danger'
+export type MeterVariant = 'primary' | 'success' | 'danger'
 
 /** Props for a bar that shows an amount within a known range. */
-export type TMeterProps = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'color' | 'role'> & {
+export type MeterProps = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'color' | 'role'> & {
   /** The amount. It is kept between `min` and `max`. */
   value: number
   /**
    * What the amount means. Defaults to `primary`.
    * @default `'primary'`
    */
-  variant?: TMeterVariant | undefined
+  variant?: MeterVariant | undefined
   /**
    * How the number is written, as the options of `Intl.NumberFormat`. Defaults to a percent.
    * @default Percent
@@ -49,7 +49,7 @@ export type TMeterProps = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'col
    * Bar thickness preset. Defaults to `medium`.
    * @default `'medium'`
    */
-  size?: TMeterSize | undefined
+  size?: MeterSize | undefined
 }
 
 /**
@@ -57,7 +57,7 @@ export type TMeterProps = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'col
  * It looks like a linear `Progress`, which is for a task that moves towards its end instead. It
  * forwards its ref to the element with the `meter` role. It is built on Base UI.
  */
-export const Meter = forwardRef<HTMLDivElement, TMeterProps>(function Meter(
+export const Meter = forwardRef<HTMLDivElement, MeterProps>(function Meter(
   {
     className,
     format,

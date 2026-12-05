@@ -4,14 +4,14 @@ import { Card } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
 import { renderSidebarIcon } from '#/documentation/icons.tsx'
-import type { TDocumentationPage } from '#/documentation/types.ts'
+import type { DocumentationPage } from '#/documentation/types.ts'
 import { sitePath } from '#/site-path.ts'
 
 import { createHeading } from './documentation-heading.tsx'
 
 const GroupHeading = createHeading('h2')
 
-function byOrder(a: TDocumentationPage, b: TDocumentationPage): number {
+function byOrder(a: DocumentationPage, b: DocumentationPage): number {
   return (
     (a.frontmatter.order ?? Number.POSITIVE_INFINITY) -
       (b.frontmatter.order ?? Number.POSITIVE_INFINITY) ||
@@ -20,12 +20,12 @@ function byOrder(a: TDocumentationPage, b: TDocumentationPage): number {
 }
 
 /** Where a page sits among the others, which for a component is inside its group. */
-function placeOf(page: TDocumentationPage): string {
+function placeOf(page: DocumentationPage): string {
   return page.treePath ?? page.path
 }
 
 /** The pages directly under a place that appear in the documentation, in reading order. */
-function childrenOf(place: string, pages: readonly TDocumentationPage[]): TDocumentationPage[] {
+function childrenOf(place: string, pages: readonly DocumentationPage[]): DocumentationPage[] {
   const depth = place.split('/').length + 1
 
   return pages
@@ -38,7 +38,7 @@ function childrenOf(place: string, pages: readonly TDocumentationPage[]): TDocum
     .sort(byOrder)
 }
 
-function PageCards({ pages }: { pages: readonly TDocumentationPage[] }): ReactElement {
+function PageCards({ pages }: { pages: readonly DocumentationPage[] }): ReactElement {
   return (
     <ul className="documentation-page-list">
       {pages.map((page) => (
@@ -68,8 +68,8 @@ export function PageList({
   current,
   pages,
 }: {
-  current: TDocumentationPage
-  pages: readonly TDocumentationPage[]
+  current: DocumentationPage
+  pages: readonly DocumentationPage[]
 }): ReactElement {
   const children = childrenOf(placeOf(current), pages)
   const groups = children

@@ -23,17 +23,17 @@ import { FloatingPopup } from '../../../internal/primitives/floating-popup/float
 import { useRichTextContext } from '../context.js'
 import { insertRule, insertTable, setBlock } from '../helpers/commands.js'
 import { findCommand } from '../helpers/find-command.js'
-import type { TRichTextPartProps } from '../types.js'
+import type { RichTextPartProps } from '../types.js'
 
 import { blocks } from './menus.js'
 
-interface TCommand {
+interface Command {
   readonly label: string
   readonly run: () => void
 }
 
 /** The command being typed, and where the caret is on the screen. */
-interface TTyped {
+interface Typed {
   readonly area: DOMRect | undefined
   readonly end: number
   readonly key: string
@@ -56,7 +56,7 @@ function getCaretArea(): DOMRect | undefined {
     : undefined
 }
 
-function $findTyped(): Omit<TTyped, 'area'> | undefined {
+function $findTyped(): Omit<Typed, 'area'> | undefined {
   const selection = $getSelection()
 
   if (!$isRangeSelection(selection) || !selection.isCollapsed()) {
@@ -77,15 +77,15 @@ function $findTyped(): Omit<TTyped, 'area'> | undefined {
 }
 
 /** A list of blocks that opens at the caret when people type `/`. */
-export function SlashMenu({ className }: TRichTextPartProps): ReactElement {
+export function SlashMenu({ className }: RichTextPartProps): ReactElement {
   const { editable, editor, labels, source } = useRichTextContext()
   const listId = useId()
-  const [typed, setTyped] = useState<TTyped | undefined>(undefined)
+  const [typed, setTyped] = useState<Typed | undefined>(undefined)
   const [index, setIndex] = useState(0)
   // The slash that was closed with Escape stays closed.
   const [dismissed, setDismissed] = useState('')
 
-  const commands = useMemo<readonly TCommand[]>(
+  const commands = useMemo<readonly Command[]>(
     () => [
       ...blocks.map((block) => ({
         label: labels.blocks[block],
@@ -124,7 +124,7 @@ export function SlashMenu({ className }: TRichTextPartProps): ReactElement {
   const shown = last.current
   const active = Math.min(index, Math.max(shown.matches.length - 1, 0))
 
-  const choose = (command: TCommand | undefined) => {
+  const choose = (command: Command | undefined) => {
     if (!command || !typed) {
       return
     }

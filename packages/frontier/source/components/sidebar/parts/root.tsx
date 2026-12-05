@@ -6,9 +6,9 @@ import { Sheet } from '../../sheet/sheet.js'
 import { sidebarContext } from '../context.js'
 import { sidebarHighlightSelector } from '../helpers/highlight.js'
 import { useSidebarRoot } from '../hooks/use-sidebar-root.js'
-import type { TSidebarInsetProps, TSidebarRootProps } from '../types.js'
+import type { SidebarInsetProps, SidebarRootProps } from '../types.js'
 
-export const SidebarInsetElement = forwardRef<HTMLDivElement, TSidebarInsetProps>(
+export const SidebarInsetElement = forwardRef<HTMLDivElement, SidebarInsetProps>(
   function SidebarInsetElement({ className, ...props }, ref) {
     return (
       <div
@@ -20,7 +20,7 @@ export const SidebarInsetElement = forwardRef<HTMLDivElement, TSidebarInsetProps
   },
 )
 
-export const SidebarRoot = forwardRef<HTMLDivElement, TSidebarRootProps>(function SidebarRoot(
+export const SidebarRoot = forwardRef<HTMLDivElement, SidebarRootProps>(function SidebarRoot(
   {
     open,
     defaultOpen = true,

@@ -1,15 +1,15 @@
 import { type CSSProperties, type ReactElement, useMemo } from 'react'
 
-import type { TCssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
+import type { CssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
 
 import { createPieces, resolveDigitGlyphs } from './helpers/digits.js'
 import { NumberFlowDigit } from './parts/digit.js'
-import type { TNumberFlowProps } from './types.js'
+import type { NumberFlowProps } from './types.js'
 
 import './number-flow.css'
 import '../../internal/styles/visually-hidden.css'
 
-export type { TNumberFlowProps } from './types.js'
+export type { NumberFlowProps } from './types.js'
 
 /**
  * Displays a number that rolls digit by digit when its value changes. The
@@ -28,7 +28,7 @@ export function NumberFlow({
   className,
   style,
   ...props
-}: TNumberFlowProps): ReactElement {
+}: NumberFlowProps): ReactElement {
   const { formatter, glyphs } = useMemo(
     () => ({
       formatter: new Intl.NumberFormat(locale, format),
@@ -42,7 +42,7 @@ export function NumberFlow({
 
   const classes = ['frontier-number-flow', className].filter(Boolean).join(' ')
 
-  const inlineStyle: CSSProperties & TCssCustomProperties = { ...style }
+  const inlineStyle: CSSProperties & CssCustomProperties = { ...style }
   if (duration !== undefined) {
     inlineStyle['--_number-flow-duration'] = `${String(duration)}ms`
   }

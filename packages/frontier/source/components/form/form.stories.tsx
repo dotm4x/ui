@@ -45,9 +45,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -57,7 +57,7 @@ export const Default: TStory = {
   },
 }
 
-export const Submit: TStory = {
+export const Submit: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -74,7 +74,7 @@ export const Submit: TStory = {
   ),
 }
 
-export const Groups: TStory = {
+export const Groups: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -101,7 +101,7 @@ export const Groups: TStory = {
   ),
 }
 
-export const Reset: TStory = {
+export const Reset: StoryCase = {
   parameters: {
     docs: {
       description: {

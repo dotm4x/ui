@@ -1,7 +1,7 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 
 /** Props for the {@link ContextMenu} root component. */
-export interface TContextMenuProps {
+export interface ContextMenuProps {
   /** Controlled open state. Omit to let the menu manage its own state. */
   open?: boolean | undefined
   /**
@@ -19,16 +19,16 @@ export interface TContextMenuProps {
  * Props for `ContextMenu.Trigger`, the region that opens the menu on right
  * click or long press. It renders a `div` around its children.
  */
-export type TContextMenuTriggerProps = ComponentPropsWithoutRef<'div'>
+export type ContextMenuTriggerProps = ComponentPropsWithoutRef<'div'>
 
 /** Props for `ContextMenu.Content`, which renders the menu popup at the pointer. */
-export type TContextMenuContentProps = ComponentPropsWithoutRef<'div'>
+export type ContextMenuContentProps = ComponentPropsWithoutRef<'div'>
 
 /**
  * Props for `ContextMenu.Item`. Activating an item closes the menu. Use
  * `disabled` to keep an item visible but unavailable.
  */
-export type TContextMenuItemProps = ComponentPropsWithoutRef<'div'> & {
+export type ContextMenuItemProps = ComponentPropsWithoutRef<'div'> & {
   /**
    * Disables the item. Disabled items are skipped by keyboard navigation.
    * @default `false`
@@ -37,13 +37,13 @@ export type TContextMenuItemProps = ComponentPropsWithoutRef<'div'> & {
 }
 
 /** Props for `ContextMenu.Group`. */
-export type TContextMenuGroupProps = ComponentPropsWithoutRef<'div'>
+export type ContextMenuGroupProps = ComponentPropsWithoutRef<'div'>
 
 /**
  * Props for `ContextMenu.CheckboxItem`, a menu item that toggles a checked
  * state. Activating it keeps the menu open so several options can be toggled.
  */
-export type TContextMenuCheckboxItemProps = ComponentPropsWithoutRef<'div'> & {
+export type ContextMenuCheckboxItemProps = ComponentPropsWithoutRef<'div'> & {
   /** Controlled checked state. Omit to let the item manage its own state. */
   checked?: boolean | undefined
   /**
@@ -64,7 +64,7 @@ export type TContextMenuCheckboxItemProps = ComponentPropsWithoutRef<'div'> & {
  * Props for `ContextMenu.RadioGroup`, which groups `ContextMenu.RadioItem`
  * parts so that exactly one of them is selected.
  */
-export type TContextMenuRadioGroupProps = ComponentPropsWithoutRef<'div'> & {
+export type ContextMenuRadioGroupProps = ComponentPropsWithoutRef<'div'> & {
   /** Controlled value of the selected radio item. */
   value?: string | undefined
   /** Initial value when uncontrolled. */
@@ -77,7 +77,7 @@ export type TContextMenuRadioGroupProps = ComponentPropsWithoutRef<'div'> & {
  * Props for `ContextMenu.RadioItem`. Selecting it keeps the menu open and
  * shows a dot. Its `value` identifies it within the enclosing radio group.
  */
-export type TContextMenuRadioItemProps = ComponentPropsWithoutRef<'div'> & {
+export type ContextMenuRadioItemProps = ComponentPropsWithoutRef<'div'> & {
   /** TValue this item represents within its `ContextMenu.RadioGroup`. */
   value: string
   /**
@@ -88,16 +88,16 @@ export type TContextMenuRadioItemProps = ComponentPropsWithoutRef<'div'> & {
 }
 
 /** Props for `ContextMenu.GroupLabel`. */
-export type TContextMenuGroupLabelProps = ComponentPropsWithoutRef<'div'>
+export type ContextMenuGroupLabelProps = ComponentPropsWithoutRef<'div'>
 
 /** Props for `ContextMenu.Separator`. */
-export type TContextMenuSeparatorProps = ComponentPropsWithoutRef<'div'>
+export type ContextMenuSeparatorProps = ComponentPropsWithoutRef<'div'>
 
 /**
  * Props for `ContextMenu.Submenu`, a nested menu opened from a
  * `ContextMenu.SubmenuTrigger` inside the context menu.
  */
-export interface TContextMenuSubmenuProps {
+export interface ContextMenuSubmenuProps {
   /** Controlled open state of the submenu. */
   open?: boolean | undefined
   /**
@@ -115,7 +115,7 @@ export interface TContextMenuSubmenuProps {
  * Props for `ContextMenu.SubmenuTrigger`. It is styled as an item and shows
  * a chevron. Hovering or pressing Right Arrow opens the submenu.
  */
-export type TContextMenuSubmenuTriggerProps = ComponentPropsWithoutRef<'div'> & {
+export type ContextMenuSubmenuTriggerProps = ComponentPropsWithoutRef<'div'> & {
   /**
    * Disables the trigger so its submenu cannot be opened.
    * @default `false`

@@ -9,21 +9,21 @@ import {
   parse,
 } from 'culori'
 
-import type { TColorChannel, TColorFormat, TColorHsba } from '../types.js'
+import type { ColorChannel, ColorFormat, ColorHsba } from '../types.js'
 
 const toHsv = converter('hsv')
 const toRgb = converter('rgb')
 const toOklch = converter('oklch')
 
-export const defaultColor: TColorHsba = { hue: 0, saturation: 0, brightness: 0, alpha: 1 }
+export const defaultColor: ColorHsba = { hue: 0, saturation: 0, brightness: 0, alpha: 1 }
 
-interface TChannelRange {
+interface ChannelRange {
   readonly max: number
   readonly min: number
   readonly step: number
 }
 
-const channelRanges: { readonly [channel in TColorChannel]: TChannelRange } = {
+const channelRanges: { readonly [channel in ColorChannel]: ChannelRange } = {
   hue: { min: 0, max: 360, step: 1 },
   saturation: { min: 0, max: 100, step: 1 },
   brightness: { min: 0, max: 100, step: 1 },
@@ -33,7 +33,7 @@ const channelRanges: { readonly [channel in TColorChannel]: TChannelRange } = {
   blue: { min: 0, max: 255, step: 1 },
 }
 
-const channelLabels: { readonly [channel in TColorChannel]: string } = {
+const channelLabels: { readonly [channel in ColorChannel]: string } = {
   hue: 'Hue',
   saturation: 'Saturation',
   brightness: 'Brightness',
@@ -43,11 +43,11 @@ const channelLabels: { readonly [channel in TColorChannel]: string } = {
   blue: 'Blue',
 }
 
-export function getChannelLabel(channel: TColorChannel): string {
+export function getChannelLabel(channel: ColorChannel): string {
   return channelLabels[channel]
 }
 
-export function getChannelRange(channel: TColorChannel): TChannelRange {
+export function getChannelRange(channel: ColorChannel): ChannelRange {
   return channelRanges[channel]
 }
 
@@ -55,7 +55,7 @@ function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value))
 }
 
-function toColor(color: TColorHsba): Hsv {
+function toColor(color: ColorHsba): Hsv {
   return {
     mode: 'hsv',
     h: color.hue,
@@ -66,7 +66,7 @@ function toColor(color: TColorHsba): Hsv {
 }
 
 /** Reads any CSS color string. Returns `null` when the text is not a color. */
-export function parseColor(value: string): TColorHsba | null {
+export function parseColor(value: string): ColorHsba | null {
   const parsed = parse(value.trim())
   if (!parsed) {
     return null
@@ -83,10 +83,10 @@ export function parseColor(value: string): TColorHsba | null {
 }
 
 /** Writes a color in the chosen format, leaving out the alpha when it is opaque or not in use. */
-export function formatColor(color: TColorHsba, format: TColorFormat, alpha: boolean): string {
+export function formatColor(color: ColorHsba, format: ColorFormat, alpha: boolean): string {
   const source = toColor(alpha ? color : { ...color, alpha: 1 })
   const opaque = source.alpha === undefined || source.alpha >= 1
-  const formatters: { readonly [name in TColorFormat]: () => string } = {
+  const formatters: { readonly [name in ColorFormat]: () => string } = {
     hex: () => (opaque ? formatHex(source) : formatHex8(source)),
     rgb: () => formatRgb(source),
     hsl: () => formatHsl(source),
@@ -108,13 +108,13 @@ export function isSameColor(first: string, second: string): boolean {
 }
 
 /** The color as a CSS string that every browser reads, for backgrounds. */
-export function toCssColor(color: TColorHsba): string {
+export function toCssColor(color: ColorHsba): string {
   return formatHex8(toColor(color))
 }
 
-export function getChannelValue(color: TColorHsba, channel: TColorChannel): number {
+export function getChannelValue(color: ColorHsba, channel: ColorChannel): number {
   const rgb = toRgb(toColor(color))
-  const values: { readonly [name in TColorChannel]: number } = {
+  const values: { readonly [name in ColorChannel]: number } = {
     hue: color.hue,
     saturation: color.saturation,
     brightness: color.brightness,
@@ -128,11 +128,7 @@ export function getChannelValue(color: TColorHsba, channel: TColorChannel): numb
 }
 
 /** Returns the color with one channel changed, keeping the hue when the color has none. */
-export function setChannelValue(
-  color: TColorHsba,
-  channel: TColorChannel,
-  input: number,
-): TColorHsba {
+export function setChannelValue(color: ColorHsba, channel: ColorChannel, input: number): ColorHsba {
   const { min, max } = channelRanges[channel]
   const value = clamp(input, min, max)
 
@@ -160,7 +156,7 @@ export function setChannelValue(
   return { ...color, [channel]: value }
 }
 
-function rainbowStops(color: TColorHsba): string {
+function rainbowStops(color: ColorHsba): string {
   return [0, 60, 120, 180, 240, 300, 360]
     .map((hue) => `${toCssColor({ ...color, hue, alpha: 1 })} ${String((hue / 360) * 100)}%`)
     .join(', ')
@@ -173,8 +169,8 @@ export function getWheelGradient(): string {
 
 /** The track gradient of a channel slider: the channel running from its lowest to its highest value. */
 export function getChannelGradient(
-  color: TColorHsba,
-  channel: TColorChannel,
+  color: ColorHsba,
+  channel: ColorChannel,
   direction: 'right' | 'top',
 ): string {
   if (channel === 'hue') {

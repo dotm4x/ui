@@ -1,13 +1,13 @@
-import type { TComponent, TContent, TRelease } from './content.js'
+import type { Component, Content, Release } from './content.js'
 
-export interface TMatch {
+export interface Match {
   kind: 'component' | 'guideline' | 'page'
   id: string
   title: string
   excerpt: string
 }
 
-export interface TIconMatch {
+export interface IconMatch {
   component: string
   description: string
   import: string
@@ -62,7 +62,7 @@ function excerpt(body: string, words: string[]): string {
     .trim()
 }
 
-export function searchDocs(content: TContent, query: string, limit = 8): TMatch[] {
+export function searchDocs(content: Content, query: string, limit = 8): Match[] {
   const words = wordsOf(query)
 
   if (words.length === 0) {
@@ -113,14 +113,14 @@ export function searchDocs(content: TContent, query: string, limit = 8): TMatch[
     }))
 }
 
-export const listGuidelines = (content: TContent): { id: string; title: string }[] =>
+export const listGuidelines = (content: Content): { id: string; title: string }[] =>
   content.guidelines.map(({ id, title }) => ({ id, title }))
 
-export const getGuideline = (content: TContent, id: string): string | undefined =>
+export const getGuideline = (content: Content, id: string): string | undefined =>
   content.guidelines.find((item) => item.id === id)?.body
 
 export const listComponents = (
-  content: TContent,
+  content: Content,
   group?: string,
 ): { name: string; group: string; description: string }[] =>
   content.components
@@ -128,7 +128,7 @@ export const listComponents = (
     .map(({ name, group: of, description }) => ({ name, group: of, description }))
 
 /** A component by its folder name, its title, or the name it is imported with. */
-export function findComponent(content: TContent, name: string): TComponent | undefined {
+export function findComponent(content: Content, name: string): Component | undefined {
   const plain = (text: string) => text.toLowerCase().replaceAll(/[^a-z0-9]/g, '')
 
   return content.components.find(
@@ -136,7 +136,7 @@ export function findComponent(content: TContent, name: string): TComponent | und
   )
 }
 
-export function findIcons(content: TContent, query: string, limit = 12): TIconMatch[] {
+export function findIcons(content: Content, query: string, limit = 12): IconMatch[] {
   // Every result is an icon, so the word says nothing here.
   const words = wordsOf(query).filter((word) => !/^(icons?|icono)$/.test(word))
 
@@ -161,7 +161,7 @@ export function findIcons(content: TContent, query: string, limit = 12): TIconMa
 }
 
 export function searchDemos(
-  content: TContent,
+  content: Content,
   query: string,
   limit = 8,
 ): { component: string; demo: string }[] {
@@ -182,7 +182,7 @@ export function searchDemos(
 }
 
 /** The props a component and its parts declare. */
-export function getProps(content: TContent, name: string): object | undefined {
+export function getProps(content: Content, name: string): object | undefined {
   const plain = (text: string) => text.toLowerCase().replaceAll(/[^a-z0-9]/g, '')
   const found = Object.entries(content.api.components).find(([key]) => plain(key) === plain(name))
 
@@ -204,7 +204,7 @@ export function getProps(content: TContent, name: string): object | undefined {
 }
 
 /** What changed after a version, newest first. Without one, what is unreleased and the last release. */
-export function getChanges(content: TContent, since?: string): TRelease[] | undefined {
+export function getChanges(content: Content, since?: string): Release[] | undefined {
   if (since === undefined) {
     return content.changes.slice(0, 2)
   }

@@ -22,9 +22,9 @@ const meta = {
     mode: 'dropzone',
   },
   decorators: [
-    (TStory) => (
+    (StoryCase) => (
       <div style={{ width: 480, maxWidth: '100%' }}>
-        <TStory />
+        <StoryCase />
       </div>
     ),
   ],
@@ -32,7 +32,7 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
 function DefaultFileUpload({
   mode,
@@ -88,7 +88,7 @@ function DefaultFileUpload({
   )
 }
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -99,7 +99,7 @@ export const Default: TStory = {
   render: () => <DefaultFileUpload mode="dropzone" multiple accept="image/*,.pdf" maxFiles={5} />,
 }
 
-export const Variants: TStory = {
+export const Variants: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -117,7 +117,7 @@ export const Variants: TStory = {
   ),
 }
 
-export const Single: TStory = {
+export const Single: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -128,7 +128,7 @@ export const Single: TStory = {
   render: () => <DefaultFileUpload mode="dropzone" accept=".pdf" />,
 }
 
-export const SizeLimit: TStory = {
+export const SizeLimit: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -139,7 +139,7 @@ export const SizeLimit: TStory = {
   render: () => <DefaultFileUpload mode="dropzone" multiple maxFileSize={1024 * 1024} />,
 }
 
-export const Disabled: TStory = {
+export const Disabled: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -150,7 +150,7 @@ export const Disabled: TStory = {
   render: () => <DefaultFileUpload mode="dropzone" disabled />,
 }
 
-export const ReadOnly: TStory = {
+export const ReadOnly: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -162,7 +162,7 @@ export const ReadOnly: TStory = {
   render: () => <DefaultFileUpload mode="dropzone" readOnly />,
 }
 
-export const Invalid: TStory = {
+export const Invalid: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -194,7 +194,7 @@ function CustomContentFileUpload() {
   )
 }
 
-export const CustomContent: TStory = {
+export const CustomContent: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -234,7 +234,7 @@ function ClearActionFileUpload() {
   )
 }
 
-export const ClearAction: TStory = {
+export const ClearAction: StoryCase = {
   parameters: {
     docs: {
       description: {

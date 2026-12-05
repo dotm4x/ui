@@ -21,35 +21,35 @@ import {
 } from './parts/sections.js'
 import { SidebarSubmenu, SidebarSubmenuItem } from './parts/submenu.js'
 import { SidebarTree } from './parts/tree.js'
-import type { TSidebarRootProps } from './types.js'
+import type { SidebarRootProps } from './types.js'
 
 import './sidebar.css'
 
 export type {
-  TSidebarBrandProps,
-  TSidebarContentProps,
-  TSidebarFooterProps,
-  TSidebarGroupActionProps,
-  TSidebarGroupContentProps,
-  TSidebarGroupLabelProps,
-  TSidebarGroupProps,
-  TSidebarHeaderProps,
-  TSidebarInsetProps,
-  TSidebarItemProps,
-  TSidebarMenuActionProps,
-  TSidebarMenuBadgeProps,
-  TSidebarMenuItemProps,
-  TSidebarMenuProps,
-  TSidebarRailProps,
-  TSidebarRootProps,
-  TSidebarSubmenuItemProps,
-  TSidebarSubmenuProps,
-  TSidebarTreeProps,
-  TSidebarTriggerProps,
+  SidebarBrandProps,
+  SidebarContentProps,
+  SidebarFooterProps,
+  SidebarGroupActionProps,
+  SidebarGroupContentProps,
+  SidebarGroupLabelProps,
+  SidebarGroupProps,
+  SidebarHeaderProps,
+  SidebarInsetProps,
+  SidebarItemProps,
+  SidebarMenuActionProps,
+  SidebarMenuBadgeProps,
+  SidebarMenuItemProps,
+  SidebarMenuProps,
+  SidebarRailProps,
+  SidebarRootProps,
+  SidebarSubmenuItemProps,
+  SidebarSubmenuProps,
+  SidebarTreeProps,
+  SidebarTriggerProps,
 } from './types.js'
 
-export interface TSidebarComponent extends ForwardRefExoticComponent<
-  TSidebarRootProps & RefAttributes<HTMLDivElement>
+export interface SidebarComponent extends ForwardRefExoticComponent<
+  SidebarRootProps & RefAttributes<HTMLDivElement>
 > {
   /** Pins brand or utility content above the scrollable navigation. */
   Header: typeof SidebarHeader
@@ -95,7 +95,7 @@ export interface TSidebarComponent extends ForwardRefExoticComponent<
  * Composable navigation layout. Use `Sidebar` around sidebar sections and
  * place an optional `Sidebar.Inset` directly inside it as a sibling section.
  */
-export const Sidebar: TSidebarComponent = Object.assign(SidebarRoot, {
+export const Sidebar: SidebarComponent = Object.assign(SidebarRoot, {
   Header: SidebarHeader,
   Brand: SidebarBrand,
   Content: SidebarContent,

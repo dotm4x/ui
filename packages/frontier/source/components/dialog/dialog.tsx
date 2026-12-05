@@ -1,23 +1,23 @@
 import { DialogClose, DialogContent } from './parts/content.js'
 import { DialogRoot, DialogTrigger } from './parts/root.js'
 import { DialogDescription, DialogFooter, DialogHeader, DialogTitle } from './parts/sections.js'
-import type { TDialogProps } from './types.js'
+import type { DialogProps } from './types.js'
 
 import './dialog.css'
 
 export type {
-  TDialogCloseProps,
-  TDialogContentProps,
-  TDialogDescriptionProps,
-  TDialogFooterProps,
-  TDialogHeaderProps,
-  TDialogProps,
-  TDialogSize,
-  TDialogTitleProps,
-  TDialogTriggerProps,
+  DialogCloseProps,
+  DialogContentProps,
+  DialogDescriptionProps,
+  DialogFooterProps,
+  DialogHeaderProps,
+  DialogProps,
+  DialogSize,
+  DialogTitleProps,
+  DialogTriggerProps,
 } from './types.js'
 
-export interface TDialogComponent extends React.FC<TDialogProps> {
+export interface DialogComponent extends React.FC<DialogProps> {
   /** Renders the trigger element that opens the dialog. */
   Trigger: typeof DialogTrigger
   /** Renders the modal dialog popup container and backdrop. */
@@ -39,7 +39,7 @@ export interface TDialogComponent extends React.FC<TDialogProps> {
  * `Dialog.Content`, `Dialog.Header`, `Dialog.Title`, `Dialog.Description`,
  * `Dialog.Footer`, and `Dialog.Close` inside the root.
  */
-export const Dialog: TDialogComponent = Object.assign(DialogRoot, {
+export const Dialog: DialogComponent = Object.assign(DialogRoot, {
   Trigger: DialogTrigger,
   Content: DialogContent,
   Header: DialogHeader,

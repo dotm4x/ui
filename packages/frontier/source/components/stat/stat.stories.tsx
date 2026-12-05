@@ -16,9 +16,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: { docs: { description: { story: 'One metric compared with the month before.' } } },
   render: () => (
     <div style={{ inlineSize: 'min(16rem, 90vw)' }}>
@@ -33,7 +33,7 @@ export const Default: TStory = {
   ),
 }
 
-export const Group: TStory = {
+export const Group: StoryCase = {
   parameters: {
     docs: {
       description: { story: 'Several metrics; for cancellations, going down is good news.' },

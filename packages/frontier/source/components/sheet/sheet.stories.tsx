@@ -5,7 +5,7 @@ import { useId, useState } from 'react'
 import { Button } from '../button/button.js'
 import { Input } from '../input/input.js'
 
-import { Sheet, type TSheetSide, type TSheetSize } from './sheet.js'
+import { Sheet, type SheetSide, type SheetSize } from './sheet.js'
 
 const meta = {
   parameters: {
@@ -18,12 +18,12 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-const sides: readonly TSheetSide[] = ['right', 'left', 'top', 'bottom']
-const sizes: readonly TSheetSize[] = ['small', 'medium', 'large']
+const sides: readonly SheetSide[] = ['right', 'left', 'top', 'bottom']
+const sizes: readonly SheetSize[] = ['small', 'medium', 'large']
 
-const sideLabels: { [TKey in TSheetSide]: string } = {
+const sideLabels: { [TKey in SheetSide]: string } = {
   right: 'Right',
   left: 'Left',
   top: 'Top',
@@ -55,7 +55,7 @@ const demoPanelStyle: CSSProperties = {
   gap: '0.75rem',
 }
 
-function SideSheet({ side }: { side: TSheetSide }) {
+function SideSheet({ side }: { side: SheetSide }) {
   return (
     <Sheet side={side}>
       <Sheet.Trigger>
@@ -76,7 +76,7 @@ function SideSheet({ side }: { side: TSheetSide }) {
   )
 }
 
-function SizeSheet({ size }: { size: TSheetSize }) {
+function SizeSheet({ size }: { size: SheetSize }) {
   return (
     <Sheet>
       <Sheet.Trigger>
@@ -249,7 +249,7 @@ function NestedSheets() {
   )
 }
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -277,7 +277,7 @@ export const Default: TStory = {
   ),
 }
 
-export const Sides: TStory = {
+export const Sides: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -294,7 +294,7 @@ export const Sides: TStory = {
   ),
 }
 
-export const Sizes: TStory = {
+export const Sizes: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -311,7 +311,7 @@ export const Sizes: TStory = {
   ),
 }
 
-export const Scrollable: TStory = {
+export const Scrollable: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -347,7 +347,7 @@ export const Scrollable: TStory = {
   ),
 }
 
-export const Form: TStory = {
+export const Form: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -358,7 +358,7 @@ export const Form: TStory = {
   render: () => <FormSheet />,
 }
 
-export const Nested: TStory = {
+export const Nested: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -369,7 +369,7 @@ export const Nested: TStory = {
   render: () => <NestedSheets />,
 }
 
-export const Controlled: TStory = {
+export const Controlled: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -380,7 +380,7 @@ export const Controlled: TStory = {
   render: () => <ControlledSheet />,
 }
 
-export const Custom: TStory = {
+export const Custom: StoryCase = {
   parameters: {
     docs: {
       description: {

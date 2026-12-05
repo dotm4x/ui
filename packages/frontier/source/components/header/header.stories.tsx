@@ -33,7 +33,7 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
 /** Scrollable content so sticky and dynamic behavior can be observed. */
 function LongPage({ children }: { children: ReactNode }) {
@@ -52,7 +52,7 @@ function LongPage({ children }: { children: ReactNode }) {
   )
 }
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -65,7 +65,7 @@ export const Default: TStory = {
   },
 }
 
-export const Fixed: TStory = {
+export const Fixed: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -86,7 +86,7 @@ export const Fixed: TStory = {
   ),
 }
 
-export const Dynamic: TStory = {
+export const Dynamic: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -151,7 +151,7 @@ function SiteMenuItems() {
   )
 }
 
-export const Custom: TStory = {
+export const Custom: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -180,7 +180,7 @@ export const Custom: TStory = {
   ),
 }
 
-export const Responsive: TStory = {
+export const Responsive: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -204,7 +204,7 @@ export const Responsive: TStory = {
   ),
 }
 
-export const Expanded: TStory = {
+export const Expanded: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -235,7 +235,7 @@ export const Expanded: TStory = {
   },
 }
 
-export const Adaptive: TStory = {
+export const Adaptive: StoryCase = {
   parameters: {
     docs: {
       description: {

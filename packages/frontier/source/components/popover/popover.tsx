@@ -1,24 +1,24 @@
 import { PopoverClose, PopoverContent } from './parts/content.js'
 import { PopoverRoot, PopoverTrigger } from './parts/root.js'
 import { PopoverDescription, PopoverHeader, PopoverTitle } from './parts/sections.js'
-import type { TPopoverProps } from './types.js'
+import type { PopoverProps } from './types.js'
 
 import '../../internal/styles/floating-surface.css'
 import './popover.css'
 
 export type {
-  TPopoverAlign,
-  TPopoverCloseProps,
-  TPopoverContentProps,
-  TPopoverDescriptionProps,
-  TPopoverHeaderProps,
-  TPopoverProps,
-  TPopoverSide,
-  TPopoverTitleProps,
-  TPopoverTriggerProps,
+  PopoverAlign,
+  PopoverCloseProps,
+  PopoverContentProps,
+  PopoverDescriptionProps,
+  PopoverHeaderProps,
+  PopoverProps,
+  PopoverSide,
+  PopoverTitleProps,
+  PopoverTriggerProps,
 } from './types.js'
 
-export interface TPopoverComponent extends React.FC<TPopoverProps> {
+export interface PopoverComponent extends React.FC<PopoverProps> {
   /** Renders the trigger element that opens the popover. */
   Trigger: typeof PopoverTrigger
   /** Renders the popover popup container and backdrop/positioner. */
@@ -38,7 +38,7 @@ export interface TPopoverComponent extends React.FC<TPopoverProps> {
  * `Popover.Content`, `Popover.Header`, `Popover.Title`, `Popover.Description`,
  * and `Popover.Close` inside the root.
  */
-export const Popover: TPopoverComponent = Object.assign(PopoverRoot, {
+export const Popover: PopoverComponent = Object.assign(PopoverRoot, {
   Trigger: PopoverTrigger,
   Content: PopoverContent,
   Header: PopoverHeader,

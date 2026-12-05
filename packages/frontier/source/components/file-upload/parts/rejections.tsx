@@ -3,15 +3,15 @@ import type { ReactElement } from 'react'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { useFileUploadContext } from '../context.js'
 import {
+  type FileUploadRejection,
   fileUploadRejectionMessages,
   getStableFileKey,
-  type TFileUploadRejection,
 } from '../helpers/validation.js'
-import type { TFileUploadRejectionsProps } from '../types.js'
+import type { FileUploadRejectionsProps } from '../types.js'
 
 import '../../../internal/styles/visually-hidden.css'
 
-function describeRejections(rejections: TFileUploadRejection[]): string {
+function describeRejections(rejections: FileUploadRejection[]): string {
   const names = rejections.map((rejection) => rejection.file.name).join(', ')
   return `${String(rejections.length)} ${rejections.length === 1 ? 'file was' : 'files were'} rejected: ${names}`
 }
@@ -19,7 +19,7 @@ function describeRejections(rejections: TFileUploadRejection[]): string {
 export function FileUploadRejections({
   className,
   ...props
-}: TFileUploadRejectionsProps): ReactElement {
+}: FileUploadRejectionsProps): ReactElement {
   const { rejections } = useFileUploadContext()
 
   return (

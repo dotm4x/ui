@@ -5,14 +5,14 @@ import { ChevronDown } from '../../../icons/index.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { useNavigationMenuContext } from '../context.js'
 import type {
-  TNavigationMenuContentProps,
-  TNavigationMenuGroupProps,
-  TNavigationMenuTriggerProps,
+  NavigationMenuContentProps,
+  NavigationMenuGroupProps,
+  NavigationMenuTriggerProps,
 } from '../types.js'
 
 import { StackedContent, StackedTrigger } from './stacked.js'
 
-export const NavigationMenuTrigger = forwardRef<HTMLButtonElement, TNavigationMenuTriggerProps>(
+export const NavigationMenuTrigger = forwardRef<HTMLButtonElement, NavigationMenuTriggerProps>(
   function NavigationMenuTrigger({ className, children, ...props }, ref) {
     const { layout } = useNavigationMenuContext()
 
@@ -41,7 +41,7 @@ export const NavigationMenuTrigger = forwardRef<HTMLButtonElement, TNavigationMe
   },
 )
 
-export const NavigationMenuContent = forwardRef<HTMLDivElement, TNavigationMenuContentProps>(
+export const NavigationMenuContent = forwardRef<HTMLDivElement, NavigationMenuContentProps>(
   function NavigationMenuContent({ className, children, ...props }, ref) {
     const { layout } = useNavigationMenuContext()
 
@@ -65,7 +65,7 @@ export const NavigationMenuContent = forwardRef<HTMLDivElement, TNavigationMenuC
   },
 )
 
-export const NavigationMenuGroup = forwardRef<HTMLDivElement, TNavigationMenuGroupProps>(
+export const NavigationMenuGroup = forwardRef<HTMLDivElement, NavigationMenuGroupProps>(
   function NavigationMenuGroup({ className, children, ...props }, ref) {
     return (
       <div

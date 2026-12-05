@@ -2,11 +2,11 @@ import { createElement, forwardRef } from 'react'
 
 import { classNames } from '../internal/helpers/class-names.js'
 
-import type { TIconProps } from './types.js'
+import type { IconProps } from './types.js'
 
 import './icon.css'
 
-export const Icon = forwardRef<SVGSVGElement, TIconProps>(function Icon(props, ref) {
+export const Icon = forwardRef<SVGSVGElement, IconProps>(function Icon(props, ref) {
   const { animate, className, iconNode, motion, size, ...rest } = props
 
   return (

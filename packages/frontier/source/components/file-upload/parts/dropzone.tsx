@@ -5,16 +5,16 @@ import { classNames } from '../../../internal/helpers/class-names.js'
 import { Button } from '../../button/button.js'
 import { fileUploadContext, useFileUploadContext } from '../context.js'
 import type {
-  TFileUploadDropzoneProps,
-  TFileUploadIconProps,
-  TFileUploadTriggerProps,
+  FileUploadDropzoneProps,
+  FileUploadIconProps,
+  FileUploadTriggerProps,
 } from '../types.js'
 
 export function FileUploadDropzone({
   children,
   className,
   ...props
-}: TFileUploadDropzoneProps): ReactElement {
+}: FileUploadDropzoneProps): ReactElement {
   const { select, constraintSummary, openPicker } = useFileUploadContext()
 
   const handleClick = (event: MouseEvent<HTMLDivElement>) => {
@@ -49,7 +49,7 @@ export function FileUploadIcon({
   children,
   className,
   ...props
-}: TFileUploadIconProps): ReactElement {
+}: FileUploadIconProps): ReactElement {
   // The arrow also plays as files are dragged over the zone.
   const dragging = useContext(fileUploadContext)?.dragging
 
@@ -85,7 +85,7 @@ export function FileUploadTrigger({
   size,
   variant,
   ...props
-}: TFileUploadTriggerProps): ReactElement {
+}: FileUploadTriggerProps): ReactElement {
   const { select, mode, openPicker } = useFileUploadContext()
   const inlineState = mode === 'inline'
 

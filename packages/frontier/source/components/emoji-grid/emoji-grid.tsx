@@ -3,7 +3,7 @@ import { forwardRef, useRef, useState } from 'react'
 
 import { Search } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
-import type { TCssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
+import type { CssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
 import { omitUndefined } from '../../internal/helpers/omit-undefined.js'
 import { AnimatedHighlight } from '../../internal/primitives/animated-highlight/animated-highlight.js'
 import { useHighlightTarget } from '../../internal/primitives/animated-highlight/use-highlight-target.js'
@@ -12,20 +12,20 @@ import { Skeleton } from '../skeleton/skeleton.js'
 import { Categories } from './categories.js'
 import { listComponents } from './parts.js'
 import { SkinTone } from './skin-tone.js'
-import type { TEmojiGridLabels, TEmojiGridProps, TEmojiSkinTone } from './types.js'
+import type { EmojiGridLabels, EmojiGridProps, EmojiSkinTone } from './types.js'
 
 import '../../internal/styles/visually-hidden.css'
 import './emoji-grid.css'
 
 export type {
-  TEmoji,
-  TEmojiDataResolver,
-  TEmojiGridLabels,
-  TEmojiGridProps,
-  TEmojiSkinTone,
+  Emoji,
+  EmojiGridLabels,
+  EmojiGridProps,
+  EmojiResolver,
+  EmojiSkinTone,
 } from './types.js'
 
-const defaultLabels: TEmojiGridLabels = {
+const defaultLabels: EmojiGridLabels = {
   categories: 'Categories',
   empty: 'No emoji found',
   loading: 'Loading emoji',
@@ -52,7 +52,7 @@ const placeholderSize = 'var(--frontier-spacing-6)'
  * pointer or the arrow keys, and the skin tone. The emoji data is downloaded when it first shows.
  * It forwards its ref to the outer element. It is built on Frimousse.
  */
-export const EmojiGrid = forwardRef<HTMLDivElement, TEmojiGridProps>(function EmojiGrid(
+export const EmojiGrid = forwardRef<HTMLDivElement, EmojiGridProps>(function EmojiGrid(
   {
     className,
     columns = 9,
@@ -83,12 +83,12 @@ export const EmojiGrid = forwardRef<HTMLDivElement, TEmojiGridProps>(function Em
   })
   const tone = skinTone ?? internalTone
   const texts = { ...defaultLabels, ...labels }
-  const inlineStyle: TCssCustomProperties = {
+  const inlineStyle: CssCustomProperties = {
     '--_emoji-grid-columns': String(columns),
   }
   const recent = query === '' ? [...new Set(recentEmojis)].slice(0, columns) : []
 
-  function changeTone(next: TEmojiSkinTone): void {
+  function changeTone(next: EmojiSkinTone): void {
     if (skinTone === undefined) {
       setInternalTone(next)
     }

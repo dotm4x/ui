@@ -6,18 +6,18 @@ import { Popover } from '../popover/popover.js'
 
 import { useTimePicker } from './hooks/use-time-picker.js'
 import { TimePickerPopup } from './parts/popup.js'
-import type { TTimePickerProps } from './types.js'
+import type { TimePickerProps } from './types.js'
 
 import './time-picker.css'
 
-export type { TTimePickerFormat, TTimePickerProps } from './types.js'
+export type { TimePickerFormat, TimePickerProps } from './types.js'
 
 /**
  * A time-of-day field that opens a popup with hour, minute, and optional
  * AM/PM choices. Each choice updates the value immediately, so the popup
  * stays open until the user closes it with Escape or an outside press.
  */
-export const TimePicker = forwardRef<HTMLButtonElement, TTimePickerProps>(function TimePicker(
+export const TimePicker = forwardRef<HTMLButtonElement, TimePickerProps>(function TimePicker(
   {
     value,
     defaultValue = null,

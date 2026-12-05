@@ -31,8 +31,8 @@ submitting them. To check specific files, pass paths to `pnpm format:files <path
 ## Code style
 
 - Write clear, descriptive names. Use PascalCase for types, camelCase for variables, functions,
-  methods, and properties, and descriptive `T`-prefixed PascalCase names such as `TValue` for
-  generic parameters. Do not prefix interface names with `I`.
+  methods, and properties. Name a type for what it is, such as `ButtonProps`, with no prefix; only
+  generic parameters take a `T`, such as `TValue`. Do not prefix interface names with `I`.
 - Prefer natural boolean names such as `active`, `visible`, and `enabled` over redundant
   prefixes such as `is`, `has`, `can`, or `should`.
 - Prefer immutable values and `readonly` properties where practical. Declare class member

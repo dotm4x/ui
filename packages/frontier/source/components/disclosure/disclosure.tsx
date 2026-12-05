@@ -4,11 +4,11 @@ import { ChevronDown } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import { Collapsible } from '../collapsible/collapsible.js'
 
-import type { TDisclosureProps } from './types.js'
+import type { DisclosureProps } from './types.js'
 
 import './disclosure.css'
 
-export type { TDisclosureProps } from './types.js'
+export type { DisclosureProps } from './types.js'
 
 /**
  * Renders a labeled section that expands to reveal secondary content, such as
@@ -18,7 +18,7 @@ export type { TDisclosureProps } from './types.js'
  * Reach for `Disclosure` for one independent section, `Accordion` for a set of
  * related sections, and `Collapsible` when the trigger needs a custom design.
  */
-export const Disclosure = forwardRef<HTMLDivElement, TDisclosureProps>(function Disclosure(
+export const Disclosure = forwardRef<HTMLDivElement, DisclosureProps>(function Disclosure(
   { children, className, title, ...props },
   ref,
 ) {

@@ -1,11 +1,11 @@
 import { forwardRef } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
-import type { TCssCustomProperties } from '../../../internal/helpers/css-custom-properties.js'
+import type { CssCustomProperties } from '../../../internal/helpers/css-custom-properties.js'
 import { useColorControl } from '../context.js'
 import { toCssColor } from '../helpers/color.js'
 import { usePointerDrag } from '../hooks/use-pointer-drag.js'
-import type { TColorAreaProps } from '../types.js'
+import type { ColorAreaProps } from '../types.js'
 
 import '../../../internal/styles/visually-hidden.css'
 
@@ -13,7 +13,7 @@ function clamp(value: number): number {
   return Math.min(1, Math.max(0, value))
 }
 
-export const ColorPickerArea = forwardRef<HTMLDivElement, TColorAreaProps>(function ColorPickerArea(
+export const ColorPickerArea = forwardRef<HTMLDivElement, ColorAreaProps>(function ColorPickerArea(
   {
     alpha,
     brightnessLabel = 'Brightness',
@@ -48,7 +48,7 @@ export const ColorPickerArea = forwardRef<HTMLDivElement, TColorAreaProps>(funct
       brightness: (1 - clamp((y - rect.top) / rect.height)) * 100,
     })
   }, disabledState)
-  const customProperties: TCssCustomProperties = {
+  const customProperties: CssCustomProperties = {
     '--_hue': toCssColor({ hue: color.hue, saturation: 100, brightness: 100, alpha: 1 }),
     '--_thumb-color': toCssColor({ ...color, alpha: 1 }),
     '--_x': `${String(color.saturation)}%`,

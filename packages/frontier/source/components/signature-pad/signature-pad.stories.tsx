@@ -3,7 +3,7 @@ import { useState } from 'react'
 
 import { Button } from '../button/index.js'
 
-import { SignaturePad, signatureToImage, type TSignature } from './index.js'
+import { type Signature, SignaturePad, signatureToImage } from './index.js'
 
 const meta = {
   title: 'Components/SignaturePad',
@@ -38,26 +38,26 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: { description: { story: 'An empty pad. Ctrl or Command with Z undoes a stroke.' } },
   },
 }
 
-export const Invalid: TStory = {
+export const Invalid: StoryCase = {
   args: { error: 'Sign to continue.' },
   parameters: { docs: { description: { story: 'A signature that is still required.' } } },
 }
 
-export const Disabled: TStory = {
+export const Disabled: StoryCase = {
   args: { disabled: true },
   parameters: { docs: { description: { story: 'A pad that cannot be used yet.' } } },
 }
 
 function Download() {
-  const [signature, setSignature] = useState<TSignature>([])
+  const [signature, setSignature] = useState<Signature>([])
 
   return (
     <div style={{ display: 'grid', gap: 'var(--frontier-spacing-3)', justifyItems: 'start' }}>
@@ -82,7 +82,7 @@ function Download() {
   )
 }
 
-export const Export: TStory = {
+export const Export: StoryCase = {
   parameters: {
     docs: { description: { story: 'Turns the strokes into a PNG with `signatureToImage`.' } },
   },

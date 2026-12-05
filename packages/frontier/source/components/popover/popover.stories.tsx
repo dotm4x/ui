@@ -8,9 +8,9 @@ import { ScrollArea } from '../scroll-area/scroll-area.js'
 
 import {
   Popover,
-  type TPopoverAlign,
-  type TPopoverContentProps,
-  type TPopoverSide,
+  type PopoverAlign,
+  type PopoverContentProps,
+  type PopoverSide,
 } from './popover.js'
 
 const meta = {
@@ -24,10 +24,10 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-const sides: TPopoverSide[] = ['top', 'right', 'bottom', 'left']
-const alignments: TPopoverAlign[] = ['start', 'center', 'end']
+const sides: PopoverSide[] = ['top', 'right', 'bottom', 'left']
+const alignments: PopoverAlign[] = ['start', 'center', 'end']
 
 function ControlledPopover() {
   const [open, setOpen] = useState(false)
@@ -61,7 +61,7 @@ function ControlledPopover() {
   )
 }
 
-export const Default: StoryObj<TPopoverContentProps> = {
+export const Default: StoryObj<PopoverContentProps> = {
   parameters: {
     docs: {
       description: {
@@ -106,7 +106,7 @@ export const Default: StoryObj<TPopoverContentProps> = {
   ),
 }
 
-export const Sides: TStory = {
+export const Sides: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -137,7 +137,7 @@ export const Sides: TStory = {
   ),
 }
 
-export const Alignments: TStory = {
+export const Alignments: StoryCase = {
   parameters: { docs: { description: { story: 'Shows the alignments example of the popover.' } } },
   render: () => (
     <div style={{ display: 'flex', gap: '1rem', padding: '4rem 1rem' }}>
@@ -155,7 +155,7 @@ export const Alignments: TStory = {
   ),
 }
 
-export const Offsets: TStory = {
+export const Offsets: StoryCase = {
   parameters: { docs: { description: { story: 'Shows the offsets example of the popover.' } } },
   render: () => (
     <div style={{ display: 'flex', gap: '2rem', padding: '4rem' }}>
@@ -179,7 +179,7 @@ export const Offsets: TStory = {
   ),
 }
 
-export const Uncontrolled: TStory = {
+export const Uncontrolled: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the uncontrolled example of the popover.' } },
   },
@@ -196,7 +196,7 @@ export const Uncontrolled: TStory = {
   ),
 }
 
-export const DefaultOpen: TStory = {
+export const DefaultOpen: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the default open example of the popover.' } },
   },
@@ -215,12 +215,12 @@ export const DefaultOpen: TStory = {
   ),
 }
 
-export const Controlled: TStory = {
+export const Controlled: StoryCase = {
   parameters: { docs: { description: { story: 'Shows the controlled example of the popover.' } } },
   render: () => <ControlledPopover />,
 }
 
-export const WithCloseButton: TStory = {
+export const WithCloseButton: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the with close button example of the popover.' } },
   },
@@ -242,7 +242,7 @@ export const WithCloseButton: TStory = {
   ),
 }
 
-export const WithoutDescription: TStory = {
+export const WithoutDescription: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the without description example of the popover.' } },
   },
@@ -258,7 +258,7 @@ export const WithoutDescription: TStory = {
   ),
 }
 
-export const FormContent: TStory = {
+export const FormContent: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the form content example of the popover.' } },
   },
@@ -279,7 +279,7 @@ export const FormContent: TStory = {
   ),
 }
 
-export const LongContent: TStory = {
+export const LongContent: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the long content example of the popover.' } },
   },
@@ -304,7 +304,7 @@ export const LongContent: TStory = {
   ),
 }
 
-export const DisabledTrigger: TStory = {
+export const DisabledTrigger: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the disabled trigger example of the popover.' } },
   },
@@ -320,7 +320,7 @@ export const DisabledTrigger: TStory = {
   ),
 }
 
-export const IconTrigger: TStory = {
+export const IconTrigger: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the icon trigger example of the popover.' } },
   },
@@ -338,7 +338,7 @@ export const IconTrigger: TStory = {
   ),
 }
 
-export const NonModalInteraction: TStory = {
+export const NonModalInteraction: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the non modal interaction example of the popover.' } },
   },

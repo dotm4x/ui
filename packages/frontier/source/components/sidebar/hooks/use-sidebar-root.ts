@@ -1,11 +1,11 @@
 import { type CSSProperties, useCallback, useEffect, useId, useState } from 'react'
 
-import type { TCssCustomProperties } from '../../../internal/helpers/css-custom-properties.js'
+import type { CssCustomProperties } from '../../../internal/helpers/css-custom-properties.js'
 import { useMediaQuery } from '../../../internal/helpers/use-media-query.js'
 
 const mobileQuery = '(max-width: 48rem)'
 
-interface TUseSidebarRootOptions {
+interface UseSidebarRootOptions {
   open: boolean | undefined
   defaultOpen: boolean
   onOpenChange: ((open: boolean) => void) | undefined
@@ -17,7 +17,7 @@ export function useSidebarRoot({
   defaultOpen,
   onOpenChange,
   keyboardShortcut,
-}: TUseSidebarRootOptions): {
+}: UseSidebarRootOptions): {
   sidebarId: string
   mobileState: boolean
   openState: boolean
@@ -25,7 +25,7 @@ export function useSidebarRoot({
   setMobileOpen: React.Dispatch<React.SetStateAction<boolean>>
   setOpen: (nextOpen: boolean) => void
   toggleSidebar: () => void
-  mobileSheetStyle: CSSProperties & TCssCustomProperties
+  mobileSheetStyle: CSSProperties & CssCustomProperties
 } {
   const sidebarId = useId()
   const mobileState = useMediaQuery(mobileQuery)
@@ -84,7 +84,7 @@ export function useSidebarRoot({
   }, [keyboardShortcut, toggleSidebar])
 
   // The width of the sheet on small screens.
-  const mobileSheetStyle: CSSProperties & TCssCustomProperties = {
+  const mobileSheetStyle: CSSProperties & CssCustomProperties = {
     '--_sheet-horizontal-size': '18rem',
   }
 

@@ -1,8 +1,8 @@
 import { createContext, useContext } from 'react'
 
-import type { TMediaPlayerLabels } from '../../../components/media-player/index.js'
+import type { MediaPlayerLabels } from '../../../components/media-player/index.js'
 
-export const defaultMediaLabels: TMediaPlayerLabels = {
+export const defaultMediaLabels: MediaPlayerLabels = {
   audioPlayer: 'Audio player',
   audioTrack: 'Audio track',
   auto: 'Auto',
@@ -36,16 +36,16 @@ export const defaultMediaLabels: TMediaPlayerLabels = {
   volume: 'Volume',
 }
 
-export interface TMediaContext {
-  labels: TMediaPlayerLabels
+export interface MediaContext {
+  labels: MediaPlayerLabels
   mediaElement: HTMLMediaElement | null
   seekSeconds: number
   setMediaElement: (element: HTMLMediaElement | null) => void
 }
 
-export const mediaContext = createContext<TMediaContext | null>(null)
+export const mediaContext = createContext<MediaContext | null>(null)
 
-export function useMediaContext(): TMediaContext {
+export function useMediaContext(): MediaContext {
   const context = useContext(mediaContext)
 
   if (!context) {

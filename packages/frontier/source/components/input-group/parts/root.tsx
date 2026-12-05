@@ -3,9 +3,9 @@ import { forwardRef, useId } from 'react'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { Field } from '../../field/field.js'
 import { inputGroupContext } from '../context.js'
-import type { TInputGroupRootProps } from '../types.js'
+import type { InputGroupRootProps } from '../types.js'
 
-export const InputGroupRoot = forwardRef<HTMLDivElement, TInputGroupRootProps>(
+export const InputGroupRoot = forwardRef<HTMLDivElement, InputGroupRootProps>(
   function InputGroupRoot(
     {
       children,

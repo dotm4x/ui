@@ -1,34 +1,34 @@
 import { motion, type TargetAndTransition, type Transition, useReducedMotion } from 'motion/react'
 import { type ReactElement, useEffect, useMemo, useRef, useState } from 'react'
 
-import type { TAccessory } from './accessories.js'
-import { defineCast, type TCast } from './cast.js'
+import type { Accessory } from './accessories.js'
+import { type CharacterCast, defineCast } from './cast.js'
 import { mix, readable } from './color.js'
-import { Idle, type TExpression, type TEyePose, type TTrack } from './expressions.js'
+import { type Expression, type EyePose, Idle, type Track } from './expressions.js'
 import { layoutCharacter } from './layout.js'
-import { type TLookAt, useGaze } from './use-gaze.js'
+import { type LookAt, useGaze } from './use-gaze.js'
 
 /** What a character does when the person does something to it: an expression for each. */
-export interface TReactions {
+export interface Reactions {
   /** Worn while the pointer is over it. */
-  hover?: TExpression | undefined
+  hover?: Expression | undefined
   /** Worn for a moment after a press, also one made with the keyboard on what holds it. */
-  press?: TExpression | undefined
+  press?: Expression | undefined
 }
 
-export interface TCharacterProps {
+export interface CharacterProps {
   /** The text the character is drawn from. */
   seed: string
   /**
    * How it looks and moves, such as `Happy` or one of your own.
    * @default `Idle`
    */
-  expression?: TExpression | undefined
+  expression?: Expression | undefined
   /**
    * In place of the one the seed brings. An empty list wears none.
    * @default The seed's
    */
-  accessories?: readonly TAccessory[] | undefined
+  accessories?: readonly Accessory[] | undefined
   /**
    * Moves always, only under the pointer, or never.
    * @default `false`
@@ -38,11 +38,11 @@ export interface TCharacterProps {
    * Your own shapes, colors and accessories, from `defineCast`.
    * @default Frontier's
    */
-  cast?: TCast | undefined
+  cast?: CharacterCast | undefined
   /** What the eyes follow. */
-  lookAt?: TLookAt | undefined
+  lookAt?: LookAt | undefined
   /** How it answers the pointer and presses. */
-  on?: TReactions | undefined
+  on?: Reactions | undefined
 }
 
 const frontierCast = defineCast()
@@ -53,8 +53,8 @@ const morph: Transition = { duration: 0.3, ease: [0.45, 0.05, 0.5, 1] }
 
 /** The movement of one part: each property keeps its own timing, and goes home without one. */
 function movement(
-  tracks: readonly TTrack[],
-  once: readonly TTrack[] = [],
+  tracks: readonly Track[],
+  once: readonly Track[] = [],
 ): {
   animate: TargetAndTransition
   transition: Transition
@@ -80,7 +80,7 @@ function movement(
 }
 
 /** Where one eye goes for a pose; the left one mirrors the tilt and the spread. */
-function eyeTarget(both: TEyePose, own: TEyePose, side: -1 | 1) {
+function eyeTarget(both: EyePose, own: EyePose, side: -1 | 1) {
   return {
     scaleX: (both.width ?? 1) + (own.width ?? 0),
     scaleY: (both.height ?? 1) + (own.height ?? 0),
@@ -99,7 +99,7 @@ export function Character({
   cast = frontierCast,
   lookAt,
   on,
-}: TCharacterProps): ReactElement {
+}: CharacterProps): ReactElement {
   const reduced = useReducedMotion() === true
   const [hovered, setHovered] = useState(false)
   const layout = useMemo(() => layoutCharacter(seed, cast), [seed, cast])
@@ -160,25 +160,25 @@ export function Character({
   const tint = pose.tint
   const body = tint ? mix(layout.colors.body, tint.color, tint.amount) : layout.colors.body
   const eyes = readable(body, layout.colors.eyes)
-  const tracks = (part: TTrack['part']): TTrack[] =>
+  const tracks = (part: Track['part']): Track[] =>
     running ? (pose.motion ?? []).filter((track) => track.part === part) : []
   // Life at rest, under whatever the expression moves: breathing, floating, blinking and a glance
   // aside now and then. The timings are those of blobatar (MIT).
-  const breathe: TTrack = {
+  const breathe: Track = {
     part: 'body',
     keyframes: { scaleX: [1, 1.022, 1], scaleY: [1, 0.982, 1] },
     duration: 5.6,
   }
-  const float: TTrack = { part: 'body', keyframes: { y: [0, -1.1, 0] }, duration: 6.8 }
+  const float: Track = { part: 'body', keyframes: { y: [0, -1.1, 0] }, duration: 6.8 }
   // Each blinks in its own time, so a row of them does not blink as one.
   const own = (seed.length % 7) * 0.2
-  const blink: TTrack = {
+  const blink: Track = {
     part: 'eyes',
     keyframes: { scaleY: [1, 0.1, 1] },
     duration: 0.18,
     pause: 4 + own,
   }
-  const glance: TTrack = {
+  const glance: Track = {
     part: 'eyes',
     keyframes: { x: [0, 0, 0, -1.8, -1.8, -1.8, 1.6, 1.6, 0, 0] },
     duration: 5.6 + own,
@@ -247,8 +247,8 @@ export function Character({
               </motion.g>
             </motion.g>
             <motion.g {...movement(tracks('accessories'))}>
-              {[...slots.values()].map((Accessory) => (
-                <Accessory key={Accessory.name} anchors={layout.anchors} />
+              {[...slots.values()].map((Worn) => (
+                <Worn key={Worn.name} anchors={layout.anchors} />
               ))}
             </motion.g>
           </motion.g>

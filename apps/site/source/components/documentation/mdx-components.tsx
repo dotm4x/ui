@@ -4,7 +4,7 @@ import { Changelog } from '#/components/changelog/index.ts'
 import { ComponentGallery } from '#/components/component-gallery/index.ts'
 import { DoDont } from '#/components/guideline-examples/index.ts'
 import { TokenReference } from '#/components/token-reference/index.ts'
-import type { TDocumentationPage } from '#/documentation/types.ts'
+import type { DocumentationPage } from '#/documentation/types.ts'
 
 import { ApiProps } from './api-props.tsx'
 import { ApiType, ApiTypes } from './api-types.tsx'
@@ -30,8 +30,8 @@ import { PageList } from './page-list.tsx'
 
 /** The elements and components that a page can use without importing them. */
 export function createMdxComponents(
-  page: TDocumentationPage,
-  pages: readonly TDocumentationPage[],
+  page: DocumentationPage,
+  pages: readonly DocumentationPage[],
 ): MDXComponents {
   const elements: MDXComponents = {
     table: DocumentationTable,

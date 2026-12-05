@@ -2,13 +2,13 @@ import { type PointerEvent as ReactPointerEvent, useRef, useState } from 'react'
 
 import { endPress, followPress, startPress } from '../../../internal/helpers/press-move.js'
 
-export interface TDragPoint {
+export interface DragPoint {
   readonly rect: DOMRect
   readonly x: number
   readonly y: number
 }
 
-interface TPointerDragHandlers {
+interface PointerDragHandlers {
   readonly dragging: boolean
   readonly onPointerCancel: (event: ReactPointerEvent<HTMLElement>) => void
   readonly onPointerDown: (event: ReactPointerEvent<HTMLElement>) => void
@@ -22,14 +22,14 @@ interface TPointerDragHandlers {
  * carry on from where the pointer stopped.
  */
 export function usePointerDrag(
-  onDrag: (point: TDragPoint) => void,
+  onDrag: (point: DragPoint) => void,
   disabled: boolean,
-  startsInside: (point: TDragPoint) => boolean = () => true,
-): TPointerDragHandlers {
+  startsInside: (point: DragPoint) => boolean = () => true,
+): PointerDragHandlers {
   const active = useRef(false)
   const [dragging, setDragging] = useState(false)
 
-  function report(event: ReactPointerEvent<HTMLElement>): TDragPoint {
+  function report(event: ReactPointerEvent<HTMLElement>): DragPoint {
     return {
       rect: event.currentTarget.getBoundingClientRect(),
       x: event.clientX,

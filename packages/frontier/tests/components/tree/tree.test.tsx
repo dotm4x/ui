@@ -4,10 +4,10 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { Sidebar } from '../../../source/components/sidebar/sidebar.js'
 import { Tree as PublicTree, Tree } from '../../../source/components/tree/index.js'
-import type { TTreeNode } from '../../../source/components/tree/types.js'
+import type { TreeNode } from '../../../source/components/tree/types.js'
 import { Box, FileText, Home } from '../../../source/icons/index.js'
 
-const items: TTreeNode[] = [
+const items: TreeNode[] = [
   {
     id: 'intro',
     label: 'Introduction',

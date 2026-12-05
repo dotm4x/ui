@@ -1,7 +1,7 @@
 import { Tree } from '@rayscale/frontier'
 import { type ReactElement, useState } from 'react'
 
-import type { TExampleProps } from '../types.ts'
+import type { ExampleProps } from '../types.ts'
 
 const items = [
   { id: 'overview', label: 'Overview', href: '#' },
@@ -23,7 +23,7 @@ const flat = [
   { id: 'tokens', label: 'Tokens', level: 0 },
 ]
 
-export default function HierarchyCurrent({ side }: TExampleProps): ReactElement {
+export default function HierarchyCurrent({ side }: ExampleProps): ReactElement {
   const [activeId, setActiveId] = useState('button')
 
   return (

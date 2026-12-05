@@ -1,7 +1,7 @@
 'use client'
 
-import { catalog, findThemes, type TCatalogTheme } from '@frontier/themes/options'
-import { encodeTheme, type TMode, toCss } from '@frontier/themes/theme'
+import { catalog, type CatalogTheme, findThemes } from '@frontier/themes/options'
+import { encodeTheme, type Mode, toCss } from '@frontier/themes/theme'
 import {
   Badge,
   Button,
@@ -22,7 +22,7 @@ import './theme-catalog.css'
 const tags = [...new Set(catalog.flatMap((item) => item.tags))].sort()
 
 /** A few real components wearing the theme. A picture: nothing in it can be reached. */
-function Preview({ item, mode }: { item: TCatalogTheme; mode: TMode }): ReactElement {
+function Preview({ item, mode }: { item: CatalogTheme; mode: Mode }): ReactElement {
   const { theme } = item
 
   return (
@@ -52,7 +52,7 @@ function Preview({ item, mode }: { item: TCatalogTheme; mode: TMode }): ReactEle
 }
 
 /** One theme in a list: its picture, what it is, and what to do with it. */
-export function ThemeCard({ item, mode }: { item: TCatalogTheme; mode: TMode }): ReactElement {
+export function ThemeCard({ item, mode }: { item: CatalogTheme; mode: Mode }): ReactElement {
   return (
     <li className="theme-catalog__item">
       <a
@@ -99,7 +99,7 @@ export function ThemeCard({ item, mode }: { item: TCatalogTheme; mode: TMode }):
 export function ThemeCatalog(): ReactElement {
   const [query, setQuery] = useState('')
   const [tag, setTag] = useState<string | null>(null)
-  const [mode, setMode] = useState<TMode>('light')
+  const [mode, setMode] = useState<Mode>('light')
   const found = findThemes(query, tag)
 
   return (

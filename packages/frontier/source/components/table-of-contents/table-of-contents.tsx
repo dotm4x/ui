@@ -4,20 +4,20 @@ import {
   TableOfContentsItem,
   TableOfContentsList,
 } from './parts/sections.js'
-import type { TTableOfContentsRootProps } from './types.js'
+import type { TableOfContentsRootProps } from './types.js'
 
 import './table-of-contents.css'
 
 export type {
-  TTableOfContentsHeaderProps,
-  TTableOfContentsItemProps,
-  TTableOfContentsListProps,
-  TTableOfContentsRootProps,
-  TTableOfContentsSide,
+  TableOfContentsHeaderProps,
+  TableOfContentsItemProps,
+  TableOfContentsListProps,
+  TableOfContentsRootProps,
+  TableOfContentsSide,
 } from './types.js'
 
-export interface TTableOfContentsComponent extends React.ForwardRefExoticComponent<
-  TTableOfContentsRootProps & React.RefAttributes<HTMLElement>
+export interface TableOfContentsComponent extends React.ForwardRefExoticComponent<
+  TableOfContentsRootProps & React.RefAttributes<HTMLElement>
 > {
   /** Visible heading for the navigation landmark. */
   Header: typeof TableOfContentsHeader
@@ -28,7 +28,7 @@ export interface TTableOfContentsComponent extends React.ForwardRefExoticCompone
 }
 
 /** Composable section navigation with automatic active-section tracking. */
-export const TableOfContents: TTableOfContentsComponent = Object.assign(TableOfContentsRoot, {
+export const TableOfContents: TableOfContentsComponent = Object.assign(TableOfContentsRoot, {
   Header: TableOfContentsHeader,
   List: TableOfContentsList,
   Item: TableOfContentsItem,

@@ -1,9 +1,9 @@
 import { Field } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import type { TExampleProps } from '../types.ts'
+import type { ExampleProps } from '../types.ts'
 
-export default function FormsLabel({ side }: TExampleProps): ReactElement {
+export default function FormsLabel({ side }: ExampleProps): ReactElement {
   return (
     <Field>
       {side === 'do' ? <Field.Label>Email address</Field.Label> : null}

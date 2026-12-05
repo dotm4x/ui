@@ -5,13 +5,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import {
   FileUpload,
-  type TFileUploadMode,
-  type TFileUploadRejection,
+  type FileUploadMode,
+  type FileUploadRejection,
 } from '../../../source/components/file-upload/index.js'
 import { FileUpload as PublicFileUpload } from '../../../source/components/file-upload/index.js'
 import { assertDefined } from '../../../source/internal/helpers/assert-defined.js'
 
-const MODES: TFileUploadMode[] = ['dropzone', 'compact', 'inline', 'media']
+const MODES: FileUploadMode[] = ['dropzone', 'compact', 'inline', 'media']
 
 function createFile(name: string, type = 'text/plain') {
   return new File(['content'], name, { type, lastModified: 1 })
@@ -130,7 +130,7 @@ describe('FileUpload', () => {
     await user.upload(getInput(container), [createFile('dup.txt')])
 
     expect(onFilesRejected).toHaveBeenCalledTimes(1)
-    const [rejections] = onFilesRejected.mock.calls[0] as [TFileUploadRejection[]]
+    const [rejections] = onFilesRejected.mock.calls[0] as [FileUploadRejection[]]
     expect(rejections.map((rejection) => rejection.code)).toEqual(['duplicate-file'])
     expect(screen.getByRole('status')).toHaveTextContent('1 file was rejected: dup.txt')
   })
@@ -174,7 +174,7 @@ describe('FileUpload', () => {
     expect(click).toHaveBeenCalledTimes(1)
   })
 
-  it.each(['dropzone', 'compact', 'media'] as TFileUploadMode[])(
+  it.each(['dropzone', 'compact', 'media'] as FileUploadMode[])(
     'accepts a dropped file in %s mode',
     (mode) => {
       const onValueChange = vi.fn()

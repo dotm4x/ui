@@ -3,7 +3,7 @@ import { type RefObject, useEffect, useState } from 'react'
 import { getFragmentId } from './fragment.js'
 
 /** The next section the indicator also covers, and how far down it reaches to do it, in pixels. */
-export interface TReach {
+export interface Reach {
   id: string
   length: number
 }
@@ -18,8 +18,8 @@ const near = 0.6
 export function useReach(
   root: RefObject<HTMLElement | null>,
   activeId: string | null,
-): TReach | undefined {
-  const [reach, setReach] = useState<TReach>()
+): Reach | undefined {
+  const [reach, setReach] = useState<Reach>()
 
   useEffect(() => {
     const idOf = (link: Element | undefined): string | null =>

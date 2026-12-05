@@ -3,15 +3,15 @@
 import { Table } from '@rayscale/frontier'
 import type { ComponentPropsWithoutRef, ReactElement } from 'react'
 
-type TCellAlign = 'start' | 'center' | 'end'
+type CellAlign = 'start' | 'center' | 'end'
 
-const cellAlignments: { [align: string]: TCellAlign | undefined } = {
+const cellAlignments: { [align: string]: CellAlign | undefined } = {
   left: 'start',
   center: 'center',
   right: 'end',
 }
 
-function cellAlign(align: string | undefined): TCellAlign | undefined {
+function cellAlign(align: string | undefined): CellAlign | undefined {
   return align === undefined ? undefined : cellAlignments[align]
 }
 

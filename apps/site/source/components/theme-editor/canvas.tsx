@@ -9,13 +9,13 @@ import { Pricing } from './screens/pricing.tsx'
 import { Projects } from './screens/projects.tsx'
 import { Colors, Typography } from './screens/reference.tsx'
 import { Store } from './screens/store.tsx'
-import type { TView } from './view-list.ts'
+import type { View } from './view-list.ts'
 
 import './screens/screens.css'
 
-export type { TView }
+export type { View }
 
-const views: { [view in TView]: () => ReactElement } = {
+const views: { [view in View]: () => ReactElement } = {
   cards: Cards,
   dashboard: Dashboard,
   pricing: Pricing,
@@ -29,12 +29,12 @@ const views: { [view in TView]: () => ReactElement } = {
 
 export const Canvas = memo(CanvasView)
 
-function CanvasView({ view }: { view: TView }): ReactElement {
-  const View = views[view]
+function CanvasView({ view }: { view: View }): ReactElement {
+  const Screen = views[view]
 
   return (
     <div className="screen-frame">
-      <View />
+      <Screen />
     </div>
   )
 }

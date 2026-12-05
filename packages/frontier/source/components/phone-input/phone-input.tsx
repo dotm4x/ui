@@ -4,17 +4,17 @@ import { forwardRef, type ReactElement, useMemo, useRef, useState } from 'react'
 import { ChevronDown } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import { Button } from '../button/index.js'
-import { Command, type TCommandGroup, type TCommandItem } from '../command/index.js'
+import { Command, type CommandGroup, type CommandItem } from '../command/index.js'
 import { Field } from '../field/index.js'
 import { InputGroup } from '../input-group/index.js'
 import { Popover } from '../popover/index.js'
 
-import { findCaret, getFlag, readPhone, showPhone, type TPhoneState } from './helpers/phone.js'
-import type { TPhoneCountry, TPhoneInputLabels, TPhoneInputProps } from './types.js'
+import { findCaret, getFlag, type PhoneState, readPhone, showPhone } from './helpers/phone.js'
+import type { PhoneCountry, PhoneInputLabels, PhoneInputProps } from './types.js'
 
 import './phone-input.css'
 
-const defaultLabels: TPhoneInputLabels = {
+const defaultLabels: PhoneInputLabels = {
   all: 'All countries',
   country: 'Country',
   empty: 'No country found',
@@ -27,7 +27,7 @@ const defaultLabels: TPhoneInputLabels = {
  * pasted international number, and gives the value in E.164 form. It forwards its
  * ref to the input.
  */
-export const PhoneInput = forwardRef<HTMLInputElement, TPhoneInputProps>(function PhoneInput(
+export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneInput(
   {
     className,
     countries,
@@ -55,7 +55,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, TPhoneInputProps>(functio
   ref,
 ): ReactElement {
   const text = { ...defaultLabels, ...labels }
-  const [state, setState] = useState<TPhoneState>(() =>
+  const [state, setState] = useState<PhoneState>(() =>
     showPhone(value ?? defaultValue, country ?? defaultCountry),
   )
   const [open, setOpen] = useState(false)
@@ -70,7 +70,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, TPhoneInputProps>(functio
     return new Map(getCountries().map((code) => [code, display.of(code) ?? code]))
   }, [locale])
 
-  const change = (next: TPhoneState) => {
+  const change = (next: PhoneState) => {
     setState(next)
 
     if (next.country !== selected) {
@@ -85,7 +85,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, TPhoneInputProps>(functio
     }
   }
 
-  const choose = (next: TPhoneCountry) => {
+  const choose = (next: PhoneCountry) => {
     // The digits stay and take the calling code of the new country.
     const national = shown.text.startsWith('+')
       ? shown.value.slice(getCountryCallingCode(selected).length + 1)
@@ -96,7 +96,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, TPhoneInputProps>(functio
     requestAnimationFrame(() => input.current?.focus())
   }
 
-  const toItem = (code: TPhoneCountry): TCommandItem => ({
+  const toItem = (code: PhoneCountry): CommandItem => ({
     value: code,
     label: names.get(code) ?? code,
     keywords: [code, `+${getCountryCallingCode(code)}`, getCountryCallingCode(code)],
@@ -111,7 +111,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, TPhoneInputProps>(functio
     (names.get(first) ?? first).localeCompare(names.get(second) ?? second, locale),
   )
   const preferred = (preferredCountries ?? []).filter((code) => offered.includes(code))
-  const groups = (): TCommandItem[] | TCommandGroup[] => {
+  const groups = (): CommandItem[] | CommandGroup[] => {
     const rest = offered.filter((code) => !preferred.includes(code)).map(toItem)
 
     return preferred.length > 0

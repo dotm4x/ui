@@ -1,10 +1,10 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 
 /** Size of the page controls. */
-export type TPaginationSize = 'small' | 'medium'
+export type PaginationSize = 'small' | 'medium'
 
 /** Props for the {@link Pagination} root, rendered as a navigation landmark. */
-export type TPaginationProps = Omit<ComponentPropsWithoutRef<'nav'>, 'children'> & {
+export type PaginationProps = Omit<ComponentPropsWithoutRef<'nav'>, 'children'> & {
   /** Total number of pages. Zero hides the page numbers. */
   pageCount: number
   /** The current page, counted from 1. Values outside the range are clamped for display only. */
@@ -35,13 +35,13 @@ export type TPaginationProps = Omit<ComponentPropsWithoutRef<'nav'>, 'children'>
    * Size of the page controls. Defaults to `medium`.
    * @default `'medium'`
    */
-  size?: TPaginationSize | undefined
+  size?: PaginationSize | undefined
   /** Replaces the default layout with composed parts. */
   children?: ReactNode | undefined
 }
 
 /** Props for the navigation and page controls, which render native buttons. */
-export type TPaginationControlProps = ComponentPropsWithoutRef<'button'>
+export type PaginationControlProps = ComponentPropsWithoutRef<'button'>
 
 /** Props for `Pagination.Items`, the numbered pages and ellipses. */
-export type TPaginationItemsProps = ComponentPropsWithoutRef<'div'>
+export type PaginationItemsProps = ComponentPropsWithoutRef<'div'>

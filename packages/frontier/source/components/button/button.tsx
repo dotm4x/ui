@@ -15,17 +15,17 @@ import { springInteractive } from '../../styles/motion.js'
 
 import { getMotionComponent } from './helpers/motion.js'
 import { useGrowMotion } from './helpers/use-grow-motion.js'
-import type { TButtonProps } from './types.js'
+import type { ButtonProps } from './types.js'
 
 import './button.css'
 
-export type { TButtonProps, TButtonSize, TButtonVariant } from './types.js'
+export type { ButtonProps, ButtonSize, ButtonVariant } from './types.js'
 
 /**
  * Renders a native button with optional hover and press animations. Respects
  * reduced-motion preferences and defaults `type` to `button`.
  */
-export const Button = forwardRef<HTMLButtonElement, TButtonProps>(function Button(
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   {
     variant = 'primary',
     size = 'medium',

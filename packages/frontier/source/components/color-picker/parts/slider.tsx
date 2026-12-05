@@ -2,7 +2,7 @@ import { Slider as BaseSlider } from '@base-ui/react/slider'
 import { forwardRef } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
-import type { TCssCustomProperties } from '../../../internal/helpers/css-custom-properties.js'
+import type { CssCustomProperties } from '../../../internal/helpers/css-custom-properties.js'
 import { getPressMoveProps } from '../../../internal/helpers/press-move.js'
 import { useColorControl } from '../context.js'
 import {
@@ -12,9 +12,9 @@ import {
   getChannelValue,
   setChannelValue,
 } from '../helpers/color.js'
-import type { TColorChannel, TColorSliderProps } from '../types.js'
+import type { ColorChannel, ColorSliderProps } from '../types.js'
 
-function getValueText(channel: TColorChannel, value: number): string {
+function getValueText(channel: ColorChannel, value: number): string {
   const rounded = String(Math.round(value))
 
   if (channel === 'alpha' || channel === 'saturation' || channel === 'brightness') {
@@ -28,7 +28,7 @@ function getValueText(channel: TColorChannel, value: number): string {
  * A slider for one channel of the color. Base UI handles the dragging and the keyboard, as it does
  * for `Slider`; this part adds the track that shows the channel from its lowest to its highest value.
  */
-export const ColorPickerSlider = forwardRef<HTMLDivElement, TColorSliderProps>(
+export const ColorPickerSlider = forwardRef<HTMLDivElement, ColorSliderProps>(
   function ColorPickerSlider(
     {
       alpha,
@@ -59,7 +59,7 @@ export const ColorPickerSlider = forwardRef<HTMLDivElement, TColorSliderProps>(
       value,
     })
     const { max, min, step } = getChannelRange(channel)
-    const customProperties: TCssCustomProperties = {
+    const customProperties: CssCustomProperties = {
       '--_gradient': getChannelGradient(
         color,
         channel,

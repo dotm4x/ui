@@ -1,8 +1,8 @@
 import type { ReactElement } from 'react'
 
-import type { TBreadcrumbItemProps } from '../types.js'
+import type { BreadcrumbItemProps } from '../types.js'
 
-export function BreadcrumbItem({ href, current, children }: TBreadcrumbItemProps): ReactElement {
+export function BreadcrumbItem({ href, current, children }: BreadcrumbItemProps): ReactElement {
   if (current) {
     return (
       <span className="frontier-breadcrumb__current" aria-current="page">

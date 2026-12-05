@@ -27,9 +27,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -39,7 +39,7 @@ export const Default: TStory = {
   },
 }
 
-export const Image: TStory = {
+export const Image: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -55,7 +55,7 @@ export const Image: TStory = {
   ),
 }
 
-export const Initials: TStory = {
+export const Initials: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -70,7 +70,7 @@ export const Initials: TStory = {
   ),
 }
 
-export const Icon: TStory = {
+export const Icon: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -87,7 +87,7 @@ export const Icon: TStory = {
   ),
 }
 
-export const CustomFallback: TStory = {
+export const CustomFallback: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -105,7 +105,7 @@ export const CustomFallback: TStory = {
   ),
 }
 
-export const Sizes: TStory = {
+export const Sizes: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -126,7 +126,7 @@ export const Sizes: TStory = {
   ),
 }
 
-export const BrokenLink: TStory = {
+export const BrokenLink: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -142,7 +142,7 @@ export const BrokenLink: TStory = {
   ),
 }
 
-export const Error: TStory = {
+export const Error: StoryCase = {
   parameters: {
     docs: {
       description: {

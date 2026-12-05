@@ -2,7 +2,7 @@ import { Tooltip as BaseTooltip } from '@base-ui/react/tooltip'
 import { type PointerEvent, type ReactElement, useContext, useMemo, useState } from 'react'
 
 import { cursorCardPositionContext, cursorCardSettingsContext } from '../context.js'
-import type { TCursorCardPosition, TCursorCardProps, TCursorCardZoneProps } from '../types.js'
+import type { CursorCardPosition, CursorCardProps, CursorCardZoneProps } from '../types.js'
 
 export function CursorCardRoot({
   children,
@@ -13,8 +13,8 @@ export function CursorCardRoot({
   onOpenChange,
   open,
   openDelay = 0,
-}: TCursorCardProps): ReactElement {
-  const [position, setPosition] = useState<TCursorCardPosition>({
+}: CursorCardProps): ReactElement {
+  const [position, setPosition] = useState<CursorCardPosition>({
     height: 0,
     width: 0,
     x: 0,
@@ -45,7 +45,7 @@ export function CursorCardRoot({
   )
 }
 
-export function CursorCardZone({ children }: TCursorCardZoneProps): ReactElement {
+export function CursorCardZone({ children }: CursorCardZoneProps): ReactElement {
   const { closeDelay, openDelay, track } = useContext(cursorCardSettingsContext)
 
   function follow(event: PointerEvent<HTMLElement>) {

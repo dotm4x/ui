@@ -3,7 +3,7 @@ import type { ReactElement, ReactNode } from 'react'
 import { ChevronDown } from '../../../icons/index.js'
 import { MenuItem } from '../../../internal/primitives/menu/menu.js'
 import { DropdownMenu } from '../../dropdown-menu/dropdown-menu.js'
-import type { TBreadcrumbDropdownProps } from '../types.js'
+import type { BreadcrumbDropdownProps } from '../types.js'
 
 export function BreadcrumbMenuLink({
   href,
@@ -19,7 +19,7 @@ export function BreadcrumbMenuLink({
   )
 }
 
-export function BreadcrumbDropdown({ label, items }: TBreadcrumbDropdownProps): ReactElement {
+export function BreadcrumbDropdown({ label, items }: BreadcrumbDropdownProps): ReactElement {
   return (
     <DropdownMenu>
       <DropdownMenu.Trigger>

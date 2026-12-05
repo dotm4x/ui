@@ -44,7 +44,7 @@ export const springInteractive = {
 } as const
 
 /**
- * TLayout transition spring for sliding indicators (SegmentedControl and Tabs).
+ * Layout transition spring for sliding indicators (SegmentedControl and Tabs).
  * stiffness: 450, damping: 35.
  */
 export const springLayout = {

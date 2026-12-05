@@ -4,7 +4,7 @@ import { classNames } from '../../internal/helpers/class-names.js'
 
 import './description-list.css'
 
-export type TDescriptionListRootProps = HTMLAttributes<HTMLDListElement> & {
+export type DescriptionListRootProps = HTMLAttributes<HTMLDListElement> & {
   /**
    * `horizontal` puts each detail beside its term, and under it when there is
    * little room. `vertical` always puts it under. Defaults to `horizontal`.
@@ -23,11 +23,11 @@ export type TDescriptionListRootProps = HTMLAttributes<HTMLDListElement> & {
   divided?: boolean | undefined
 }
 
-export type TDescriptionListItemProps = HTMLAttributes<HTMLDivElement>
+export type DescriptionListItemProps = HTMLAttributes<HTMLDivElement>
 
-export type TDescriptionListPartProps = HTMLAttributes<HTMLElement>
+export type DescriptionListPartProps = HTMLAttributes<HTMLElement>
 
-const Root = forwardRef<HTMLDListElement, TDescriptionListRootProps>(function DescriptionListRoot(
+const Root = forwardRef<HTMLDListElement, DescriptionListRootProps>(function DescriptionListRoot(
   { className, columns = 1, divided = false, orientation = 'horizontal', ...props },
   ref,
 ) {
@@ -46,7 +46,7 @@ const Root = forwardRef<HTMLDListElement, TDescriptionListRootProps>(function De
   )
 })
 
-const Item = forwardRef<HTMLDivElement, TDescriptionListItemProps>(function DescriptionListItem(
+const Item = forwardRef<HTMLDivElement, DescriptionListItemProps>(function DescriptionListItem(
   { className, ...props },
   ref,
 ) {
@@ -59,7 +59,7 @@ const Item = forwardRef<HTMLDivElement, TDescriptionListItemProps>(function Desc
   )
 })
 
-const Term = forwardRef<HTMLElement, TDescriptionListPartProps>(function DescriptionListTerm(
+const Term = forwardRef<HTMLElement, DescriptionListPartProps>(function DescriptionListTerm(
   { className, ...props },
   ref,
 ) {
@@ -68,7 +68,7 @@ const Term = forwardRef<HTMLElement, TDescriptionListPartProps>(function Descrip
   )
 })
 
-const Details = forwardRef<HTMLElement, TDescriptionListPartProps>(function DescriptionListDetails(
+const Details = forwardRef<HTMLElement, DescriptionListPartProps>(function DescriptionListDetails(
   { className, ...props },
   ref,
 ) {
@@ -81,9 +81,9 @@ const Details = forwardRef<HTMLElement, TDescriptionListPartProps>(function Desc
   )
 })
 
-type TDescriptionListRootComponent = typeof Root
+type DescriptionListRootComponent = typeof Root
 
-export interface TDescriptionListComponent extends TDescriptionListRootComponent {
+export interface DescriptionListComponent extends DescriptionListRootComponent {
   /** Groups a term with its details. */
   Item: typeof Item
   /** The name of a piece of data. */
@@ -93,7 +93,7 @@ export interface TDescriptionListComponent extends TDescriptionListRootComponent
 }
 
 /** Names and values of one thing, such as an order, a profile, or an invoice. */
-export const DescriptionList: TDescriptionListComponent = Object.assign(Root, {
+export const DescriptionList: DescriptionListComponent = Object.assign(Root, {
   Item,
   Term,
   Details,

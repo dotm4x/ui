@@ -1,14 +1,14 @@
 import { createContext, useContext } from 'react'
 
-export interface TAvatarContextValue {
+export interface AvatarContextValue {
   activeSource: string | null
   loadedSource: string | null
   setLoadedSource: (source: string | null) => void
 }
 
-export const avatarContext = createContext<TAvatarContextValue | null>(null)
+export const avatarContext = createContext<AvatarContextValue | null>(null)
 
-export function useAvatarContext(): TAvatarContextValue {
+export function useAvatarContext(): AvatarContextValue {
   const context = useContext(avatarContext)
 
   if (!context) {

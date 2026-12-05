@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 
-import { DateRangePicker, type TDateRange } from './date-range-picker.js'
+import { type DateRange, DateRangePicker } from './date-range-picker.js'
 
 const meta = {
   parameters: {
@@ -18,9 +18,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -30,7 +30,7 @@ export const Default: TStory = {
   },
 }
 
-export const Selection: TStory = {
+export const Selection: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -43,7 +43,7 @@ export const Selection: TStory = {
   },
 }
 
-export const Partial: TStory = {
+export const Partial: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -56,7 +56,7 @@ export const Partial: TStory = {
   },
 }
 
-export const Placeholder: TStory = {
+export const Placeholder: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -70,7 +70,7 @@ export const Placeholder: TStory = {
   },
 }
 
-export const Constraints: TStory = {
+export const Constraints: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -86,7 +86,7 @@ export const Constraints: TStory = {
   },
 }
 
-export const DisabledDates: TStory = {
+export const DisabledDates: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -100,7 +100,7 @@ export const DisabledDates: TStory = {
   },
 }
 
-export const Clearable: TStory = {
+export const Clearable: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -114,7 +114,7 @@ export const Clearable: TStory = {
   },
 }
 
-export const Spanish: TStory = {
+export const Spanish: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -130,7 +130,7 @@ export const Spanish: TStory = {
   },
 }
 
-export const Disabled: TStory = {
+export const Disabled: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -144,7 +144,7 @@ export const Disabled: TStory = {
   },
 }
 
-export const ReadOnly: TStory = {
+export const ReadOnly: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -158,7 +158,7 @@ export const ReadOnly: TStory = {
   },
 }
 
-export const Controlled: TStory = {
+export const Controlled: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -167,7 +167,7 @@ export const Controlled: TStory = {
     },
   },
   render: function ControlledDateRangePicker() {
-    const [value, setValue] = useState<TDateRange>({
+    const [value, setValue] = useState<DateRange>({
       start: new Date(2025, 2, 10),
       end: new Date(2025, 2, 14),
     })

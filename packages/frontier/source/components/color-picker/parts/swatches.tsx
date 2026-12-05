@@ -6,11 +6,11 @@ import { AnimatedHighlight } from '../../../internal/primitives/animated-highlig
 import { ColorSwatch } from '../../color-swatch/color-swatch.js'
 import { useColorControl } from '../context.js'
 import { isSameColor, parseColor } from '../helpers/color.js'
-import type { TColorSwatchesProps } from '../types.js'
+import type { ColorSwatchesProps } from '../types.js'
 
 import '../../../internal/styles/visually-hidden.css'
 
-export const ColorPickerSwatches = forwardRef<HTMLDivElement, TColorSwatchesProps>(
+export const ColorPickerSwatches = forwardRef<HTMLDivElement, ColorSwatchesProps>(
   function ColorPickerSwatches(
     {
       alpha,

@@ -17,11 +17,11 @@ import { classNames } from '../../internal/helpers/class-names.js'
 import { bottomNavigationContext } from './context.js'
 import { BottomNavigationList } from './list.js'
 import type {
-  TBottomNavigationAccessoryProps,
-  TBottomNavigationItemProps,
-  TBottomNavigationPanelProps,
-  TBottomNavigationProps,
-  TBottomNavigationSearchProps,
+  BottomNavigationAccessoryProps,
+  BottomNavigationItemProps,
+  BottomNavigationPanelProps,
+  BottomNavigationProps,
+  BottomNavigationSearchProps,
 } from './types.js'
 
 import '../../internal/styles/visually-hidden.css'
@@ -36,7 +36,7 @@ const inAccessory = (target: EventTarget) =>
 /** Whether the person is going down the page. Going up, or being near the top, says no. */
 function useScrollingDown(
   enabled: boolean,
-  container: TBottomNavigationProps['scrollContainer'],
+  container: BottomNavigationProps['scrollContainer'],
 ): [boolean, (down: boolean) => void] {
   const [down, setDown] = useState(false)
 
@@ -73,7 +73,7 @@ function useScrollingDown(
   return [enabled && down, setDown]
 }
 
-const Root = forwardRef<HTMLElement, TBottomNavigationProps>(function BottomNavigation(
+const Root = forwardRef<HTMLElement, BottomNavigationProps>(function BottomNavigation(
   {
     value: controlled,
     defaultValue,
@@ -154,7 +154,7 @@ const Root = forwardRef<HTMLElement, TBottomNavigationProps>(function BottomNavi
   )
 })
 
-const Item = forwardRef<HTMLElement, TBottomNavigationItemProps>(function BottomNavigationItem(
+const Item = forwardRef<HTMLElement, BottomNavigationItemProps>(function BottomNavigationItem(
   { value, icon, badge, badgeLabel, children, href, className, onClick, ...props },
   ref,
 ) {
@@ -198,7 +198,7 @@ const Item = forwardRef<HTMLElement, TBottomNavigationItemProps>(function Bottom
   )
 })
 
-const Accessory = forwardRef<HTMLButtonElement, TBottomNavigationAccessoryProps>(
+const Accessory = forwardRef<HTMLButtonElement, BottomNavigationAccessoryProps>(
   function BottomNavigationAccessory({ className, type = 'button', ...props }, ref) {
     return (
       <button
@@ -212,19 +212,20 @@ const Accessory = forwardRef<HTMLButtonElement, TBottomNavigationAccessoryProps>
   },
 )
 
-const Panel = forwardRef<HTMLDivElement, TBottomNavigationPanelProps>(
-  function BottomNavigationPanel({ className, ...props }, ref) {
-    return (
-      <div
-        {...props}
-        ref={ref}
-        className={classNames('frontier-bottom-navigation__panel', className)}
-      />
-    )
-  },
-)
+const Panel = forwardRef<HTMLDivElement, BottomNavigationPanelProps>(function BottomNavigationPanel(
+  { className, ...props },
+  ref,
+) {
+  return (
+    <div
+      {...props}
+      ref={ref}
+      className={classNames('frontier-bottom-navigation__panel', className)}
+    />
+  )
+})
 
-const Search = forwardRef<HTMLInputElement, TBottomNavigationSearchProps>(
+const Search = forwardRef<HTMLInputElement, BottomNavigationSearchProps>(
   function BottomNavigationSearch(
     { 'aria-label': label, className, closeLabel = 'Close search', onKeyDown, onSearch, ...props },
     ref,
@@ -315,8 +316,8 @@ const Search = forwardRef<HTMLInputElement, TBottomNavigationSearchProps>(
   },
 )
 
-export interface TBottomNavigationComponent extends ForwardRefExoticComponent<
-  TBottomNavigationProps & RefAttributes<HTMLElement>
+export interface BottomNavigationComponent extends ForwardRefExoticComponent<
+  BottomNavigationProps & RefAttributes<HTMLElement>
 > {
   /** The floating group of destinations. */
   List: typeof BottomNavigationList
@@ -331,7 +332,7 @@ export interface TBottomNavigationComponent extends ForwardRefExoticComponent<
 }
 
 /** A floating bar of destinations at the bottom of the screen. */
-export const BottomNavigation: TBottomNavigationComponent = Object.assign(Root, {
+export const BottomNavigation: BottomNavigationComponent = Object.assign(Root, {
   List: BottomNavigationList,
   Item,
   Accessory,

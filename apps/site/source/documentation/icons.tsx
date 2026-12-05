@@ -11,17 +11,17 @@ import {
   Download,
   FileText,
   Home,
+  type IconComponent,
   Layers,
   LayoutGrid,
   Palette,
   Pointer,
   Shapes,
   SquarePen,
-  type TIconComponent,
 } from '@rayscale/frontier'
 import type { ReactNode } from 'react'
 
-const sidebarIcons: { [name: string]: TIconComponent | undefined } = {
+const sidebarIcons: { [name: string]: IconComponent | undefined } = {
   accessibility: Accessibility,
   bell: Bell,
   book: Book,

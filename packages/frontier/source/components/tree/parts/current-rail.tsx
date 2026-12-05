@@ -8,7 +8,7 @@ const targetSelector = '[data-current]:not([data-disabled])'
 const railSelector = '.frontier-tree__group-content'
 
 /** Where the marker rests: on the guide line that leads to the row, at the height of the row. */
-interface TRailPosition {
+interface RailPosition {
   left: number
   top: number
   height: number
@@ -18,7 +18,7 @@ function measurePosition(
   container: HTMLElement,
   row: HTMLElement,
   barWidth: number,
-): TRailPosition | null {
+): RailPosition | null {
   const bounds = measureTarget(container, row)
   if (!bounds) {
     return null
@@ -36,7 +36,7 @@ function measurePosition(
   }
 }
 
-function samePosition(first: TRailPosition | null, second: TRailPosition | null): boolean {
+function samePosition(first: RailPosition | null, second: RailPosition | null): boolean {
   if (first === null || second === null) {
     return first === second
   }
@@ -66,7 +66,7 @@ export function TreeCurrentRail(): ReactElement {
 
     let frame: number | null = null
     let lastTarget: HTMLElement | null = null
-    let lastPosition: TRailPosition | null = null
+    let lastPosition: RailPosition | null = null
 
     const update = () => {
       frame = null

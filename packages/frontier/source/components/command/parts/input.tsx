@@ -4,9 +4,9 @@ import { forwardRef } from 'react'
 import { Search } from '../../../icons/index.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { Input } from '../../input/input.js'
-import type { TCommandInputProps } from '../types.js'
+import type { CommandInputProps } from '../types.js'
 
-export const CommandInput = forwardRef<HTMLInputElement, TCommandInputProps>(function CommandInput(
+export const CommandInput = forwardRef<HTMLInputElement, CommandInputProps>(function CommandInput(
   { className, ...props },
   ref,
 ) {

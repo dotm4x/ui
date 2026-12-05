@@ -1,22 +1,22 @@
 import type { HTMLAttributes } from 'react'
 
 /** Track thickness preset. */
-export type TProgressSize = 'small' | 'medium' | 'large'
+export type ProgressSize = 'small' | 'medium' | 'large'
 
 /** What the progress means, which sets its color. */
-export type TProgressVariant = 'primary' | 'success' | 'danger'
+export type ProgressVariant = 'primary' | 'success' | 'danger'
 
 /**
  * `smooth` animates determinate changes and indeterminate movement. `none`
  * disables both.
  */
-export type TProgressAnimation = 'smooth' | 'none'
+export type ProgressAnimation = 'smooth' | 'none'
 
 /** Visual shape of the progress indicator. */
-export type TProgressShape = 'linear' | 'circular'
+export type ProgressShape = 'linear' | 'circular'
 
-/** Props shared by every {@link TProgressShape}, in addition to native `div` attributes. */
-type TProgressBaseProps = Omit<
+/** Props shared by every {@link ProgressShape}, in addition to native `div` attributes. */
+type ProgressBaseProps = Omit<
   HTMLAttributes<HTMLDivElement>,
   'children' | 'role' | 'aria-valuemin' | 'aria-valuemax' | 'aria-valuenow' | 'aria-valuetext'
 > & {
@@ -37,27 +37,27 @@ type TProgressBaseProps = Omit<
    * What the progress means. Defaults to `primary`.
    * @default `'primary'`
    */
-  variant?: TProgressVariant | undefined
+  variant?: ProgressVariant | undefined
   /**
    * Animation for changes and indeterminate movement. Defaults to `smooth`.
    * @default `'smooth'`
    */
-  animation?: TProgressAnimation | undefined
+  animation?: ProgressAnimation | undefined
 }
 
 /** Props for a linear {@link Progress}, the default shape. */
-export type TProgressLinearProps = TProgressBaseProps & {
+export type ProgressLinearProps = ProgressBaseProps & {
   /**
    * Visual shape. Defaults to `linear`.
    * @default `'linear'`
    */
   shape?: 'linear' | undefined
   /** Track thickness preset. Defaults to `medium`. */
-  size?: TProgressSize | undefined
+  size?: ProgressSize | undefined
 }
 
 /** Props for a circular {@link Progress}. */
-export type TProgressCircularProps = TProgressBaseProps & {
+export type ProgressCircularProps = ProgressBaseProps & {
   /**
    * Visual shape.
    * @default `'linear'`
@@ -67,8 +67,8 @@ export type TProgressCircularProps = TProgressBaseProps & {
    * Diameter preset. Defaults to `medium`.
    * @default `'medium'`
    */
-  size?: TProgressSize | undefined
+  size?: ProgressSize | undefined
 }
 
 /** Props for {@link Progress}, in addition to native `div` attributes. */
-export type TProgressProps = TProgressLinearProps | TProgressCircularProps
+export type ProgressProps = ProgressLinearProps | ProgressCircularProps

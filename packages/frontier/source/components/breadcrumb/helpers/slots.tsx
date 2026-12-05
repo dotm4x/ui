@@ -4,7 +4,7 @@ import { ChevronRight } from '../../../icons/index.js'
 import { DropdownMenu } from '../../dropdown-menu/dropdown-menu.js'
 import { BreadcrumbDropdown, BreadcrumbMenuLink } from '../parts/dropdown.js'
 import { BreadcrumbItem } from '../parts/item.js'
-import type { TBreadcrumbDropdownProps, TBreadcrumbItemProps } from '../types.js'
+import type { BreadcrumbDropdownProps, BreadcrumbItemProps } from '../types.js'
 
 export const minVisibleItems = 3
 
@@ -12,7 +12,7 @@ export const defaultSeparator = <ChevronRight aria-hidden="true" />
 
 /** Renders one hidden entry as a menu row. Unknown children are skipped. */
 export function renderHiddenEntry(entry: ReactNode): ReactNode {
-  if (isValidElement<TBreadcrumbItemProps>(entry) && entry.type === BreadcrumbItem) {
+  if (isValidElement<BreadcrumbItemProps>(entry) && entry.type === BreadcrumbItem) {
     const { href, current, children } = entry.props
 
     if (href === undefined || current) {
@@ -30,7 +30,7 @@ export function renderHiddenEntry(entry: ReactNode): ReactNode {
     )
   }
 
-  if (isValidElement<TBreadcrumbDropdownProps>(entry) && entry.type === BreadcrumbDropdown) {
+  if (isValidElement<BreadcrumbDropdownProps>(entry) && entry.type === BreadcrumbDropdown) {
     const { label, items } = entry.props
 
     return (

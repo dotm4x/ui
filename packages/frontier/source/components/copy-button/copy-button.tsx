@@ -6,7 +6,7 @@ import { Check, Copy, MorphIcon } from '../../icons/index.js'
 import { copyToClipboard } from '../../internal/helpers/clipboard.js'
 import { Button } from '../button/button.js'
 
-import type { TCopyButtonProps } from './types.js'
+import type { CopyButtonProps } from './types.js'
 
 import './copy-button.css'
 import '../../internal/styles/visually-hidden.css'
@@ -26,7 +26,7 @@ export function CopyButton({
   variant = 'ghost',
   size = 'small',
   ...props
-}: TCopyButtonProps): ReactElement {
+}: CopyButtonProps): ReactElement {
   const [copied, setCopied] = useState(false)
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
 
@@ -92,4 +92,4 @@ export function CopyButton({
   )
 }
 
-export type { TCopyButtonProps } from './types.js'
+export type { CopyButtonProps } from './types.js'

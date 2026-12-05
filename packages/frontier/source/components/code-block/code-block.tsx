@@ -12,26 +12,26 @@ import {
   CodeBlockRoot,
   CodeBlockTitle,
 } from './parts/sections.js'
-import type { TCodeBlockProps } from './types.js'
+import type { CodeBlockProps } from './types.js'
 
 import './code-block.css'
 
 export type {
-  TCodeBlockActionsProps,
-  TCodeBlockContentProps,
-  TCodeBlockCopyButtonProps,
-  TCodeBlockFooterProps,
-  TCodeBlockHeaderProps,
-  TCodeBlockLineProps,
-  TCodeBlockLineVariant,
-  TCodeBlockProps,
-  TCodeBlockSize,
-  TCodeBlockTitleProps,
-  TCodeBlockVariant,
+  CodeBlockActionsProps,
+  CodeBlockContentProps,
+  CodeBlockCopyButtonProps,
+  CodeBlockFooterProps,
+  CodeBlockHeaderProps,
+  CodeBlockLineProps,
+  CodeBlockLineVariant,
+  CodeBlockProps,
+  CodeBlockSize,
+  CodeBlockTitleProps,
+  CodeBlockVariant,
 } from './types.js'
 
-export interface TCodeBlockComponent extends ForwardRefExoticComponent<
-  TCodeBlockProps & RefAttributes<HTMLDivElement>
+export interface CodeBlockComponent extends ForwardRefExoticComponent<
+  CodeBlockProps & RefAttributes<HTMLDivElement>
 > {
   /** Renders a row above the content for a title and actions. */
   Header: typeof CodeBlockHeader
@@ -54,7 +54,7 @@ export interface TCodeBlockComponent extends ForwardRefExoticComponent<
  * numbers, copy action, and line states. Syntax highlighting is available
  * through `useHighlightedCode` from the same entry point.
  */
-export const CodeBlock: TCodeBlockComponent = Object.assign(CodeBlockRoot, {
+export const CodeBlock: CodeBlockComponent = Object.assign(CodeBlockRoot, {
   Actions: CodeBlockActions,
   Content: CodeBlockContent,
   CopyButton: CodeBlockCopyButton,

@@ -8,28 +8,28 @@ import { ColorPickerRoot } from './parts/root.js'
 import { ColorPickerSlider } from './parts/slider.js'
 import { ColorPickerSwatches } from './parts/swatches.js'
 import { ColorPickerWheel } from './parts/wheel.js'
-import type { TColorPickerRootProps } from './types.js'
+import type { ColorPickerRootProps } from './types.js'
 
 import './color-picker.css'
 
 export type {
-  TColorAreaProps,
-  TColorChannel,
-  TColorDetails,
-  TColorEyeDropperProps,
-  TColorFormat,
-  TColorHsba,
-  TColorInputProps,
-  TColorPickerPreviewProps,
-  TColorPickerRootProps,
-  TColorSliderProps,
-  TColorSwatchesProps,
-  TColorValueProps,
-  TColorWheelProps,
+  ColorAreaProps,
+  ColorChannel,
+  ColorDetails,
+  ColorEyeDropperProps,
+  ColorFormat,
+  ColorHsba,
+  ColorInputProps,
+  ColorPickerPreviewProps,
+  ColorPickerRootProps,
+  ColorSliderProps,
+  ColorSwatchesProps,
+  ColorValueProps,
+  ColorWheelProps,
 } from './types.js'
 
-export interface TColorPickerComponent {
-  (props: TColorPickerRootProps): ReactElement
+export interface ColorPickerComponent {
+  (props: ColorPickerRootProps): ReactElement
   /** A square where people pick how vivid and how bright the color is. */
   Area: typeof ColorPickerArea
   /** A slider for one channel of the color, such as the hue or the alpha. */
@@ -51,7 +51,7 @@ export interface TColorPickerComponent {
  * `Area`, `Slider`, `Wheel`, `Input`, `Swatches`, `EyeDropper`, and `Preview`. Every part also works
  * on its own, with its own `value` and `onValueChange`. Colors are read and written with culori.
  */
-export const ColorPicker: TColorPickerComponent = Object.assign(ColorPickerRoot, {
+export const ColorPicker: ColorPickerComponent = Object.assign(ColorPickerRoot, {
   Area: ColorPickerArea,
   Slider: ColorPickerSlider,
   Wheel: ColorPickerWheel,

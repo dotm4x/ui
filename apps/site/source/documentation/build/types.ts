@@ -3,33 +3,33 @@ import { join } from 'node:path'
 
 import ts from 'typescript'
 
-export interface TTypeField {
+export interface TypeField {
   name: string
   type: string
   required: boolean
   description: string
 }
 
-export interface TTypeDoc {
+export interface TypeDoc {
   name: string
   description: string
   /** What the type is, when it is not only a set of fields. */
   definition: string | undefined
-  fields: readonly TTypeField[]
+  fields: readonly TypeField[]
 }
 
-type TDeclaration = ts.InterfaceDeclaration | ts.TypeAliasDeclaration
+type Declaration = ts.InterfaceDeclaration | ts.TypeAliasDeclaration
 
 const librarySource = join(process.cwd(), '..', '..', 'packages', 'frontier', 'source')
 
 // Only parsed, not type-checked: what a page shows is the type as its author wrote it.
-let declarations: Promise<ReadonlyMap<string, TDeclaration>> | undefined
+let declarations: Promise<ReadonlyMap<string, Declaration>> | undefined
 
-async function readDeclarations(): Promise<ReadonlyMap<string, TDeclaration>> {
+async function readDeclarations(): Promise<ReadonlyMap<string, Declaration>> {
   const files = (await readdir(librarySource, { recursive: true })).filter(
     (file) => /\.tsx?$/.test(file) && !file.includes('.stories.'),
   )
-  const found = new Map<string, TDeclaration>()
+  const found = new Map<string, Declaration>()
 
   await Promise.all(
     files.map(async (file) => {
@@ -66,7 +66,7 @@ const comment = (node: ts.Node): string =>
     .replaceAll(/\{@link ([^}]+)\}/g, '$1')
     .replaceAll(/\s+/g, ' ')
 
-function describe(name: string, node: TDeclaration): TTypeDoc {
+function describe(name: string, node: Declaration): TypeDoc {
   let members: ts.NodeArray<ts.TypeElement> | undefined
 
   if (ts.isInterfaceDeclaration(node)) {
@@ -75,7 +75,7 @@ function describe(name: string, node: TDeclaration): TTypeDoc {
     ;({ members } = node.type)
   }
 
-  const fields: TTypeField[] = []
+  const fields: TypeField[] = []
   const others: string[] = []
 
   for (const member of members ?? []) {
@@ -107,19 +107,19 @@ function describe(name: string, node: TDeclaration): TTypeDoc {
   return { name, description: comment(node), definition, fields }
 }
 
-/** The names of types written in a piece of text. */
+/** The words of a piece of text that may name a type; `readTypes` ignores those that do not. */
 export const typeNames = (text: string): string[] => [
-  ...new Set(text.match(/\bT[A-Z][A-Za-z]+\b/g) ?? []),
+  ...new Set(text.match(/\b[A-Z][A-Za-z]+\b/g) ?? []),
 ]
 
 /** The types asked for, and every type of the library that they use in turn. */
-export async function readTypes(names: readonly string[]): Promise<TTypeDoc[]> {
-  // Read once for a build; read again each time while developing, as the comments change.
-  const kept = process.env.NODE_ENV === 'production' ? declarations : undefined
+export async function readTypes(names: readonly string[]): Promise<TypeDoc[]> {
+  // Read once for a build or a test run; read again while developing, as the comments change.
+  const kept = process.env.NODE_ENV === 'development' ? undefined : declarations
   declarations = kept ?? readDeclarations()
   const all = await declarations
   const queue = [...names]
-  const docs = new Map<string, TTypeDoc>()
+  const docs = new Map<string, TypeDoc>()
 
   for (const name of queue) {
     const node = all.get(name)

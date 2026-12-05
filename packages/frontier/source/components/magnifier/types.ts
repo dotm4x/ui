@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react'
 
 /** Props for the {@link Magnifier} component. */
-export interface TMagnifierProps {
+export interface MagnifierProps {
   /** The image to look at closely, as one `img` element. */
   children: ReactElement
   /**

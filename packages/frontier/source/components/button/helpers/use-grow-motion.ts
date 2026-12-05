@@ -6,15 +6,15 @@ import { type SyntheticEvent, useState } from 'react'
  */
 const pixels = 1
 
-interface TScale {
+interface Scale {
   scaleX: number
   scaleY: number
 }
 
 /** The default hover and press scales, worked out from the size of the button as it is reached. */
 export function useGrowMotion(): {
-  hover: TScale
-  tap: TScale
+  hover: Scale
+  tap: Scale
   measure: (event: SyntheticEvent<HTMLElement>) => void
 } {
   const [size, setSize] = useState({ width: 0, height: 0 })
@@ -27,7 +27,7 @@ export function useGrowMotion(): {
     }
   }
 
-  const grow = (direction: 1 | -1): TScale => {
+  const grow = (direction: 1 | -1): Scale => {
     const scale = (length: number) => (length > 0 ? 1 + (direction * 2 * pixels) / length : 1)
 
     return { scaleX: scale(size.width), scaleY: scale(size.height) }

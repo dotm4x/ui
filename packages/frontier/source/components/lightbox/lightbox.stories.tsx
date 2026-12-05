@@ -5,7 +5,7 @@ import { Download } from '../../icons/index.js'
 import { Button } from '../button/button.js'
 
 import { Lightbox } from './lightbox.js'
-import type { TLightboxItem } from './types.js'
+import type { LightboxItem } from './types.js'
 
 /** Draws a picture with a gradient and a grid of squares, so zooming in shows detail. */
 function makePicture(
@@ -35,7 +35,7 @@ const palette: readonly (readonly [string, string, string])[] = [
   ['#9333ea', '#db2777', 'Dusk'],
 ]
 
-const photos: readonly TLightboxItem[] = palette.map(([from, to, name], index) => ({
+const photos: readonly LightboxItem[] = palette.map(([from, to, name], index) => ({
   id: name.toLowerCase(),
   src: makePicture(from, to, index % 3 === 2 ? 1000 : 1600, index % 3 === 2 ? 1400 : 1000, name),
   thumbnail: makePicture(from, to, 320, 200, name),
@@ -104,9 +104,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -123,7 +123,7 @@ export const Default: TStory = {
   ),
 }
 
-export const Loop: TStory = {
+export const Loop: StoryCase = {
   parameters: {
     docs: {
       description: { story: 'With `loop`, the last picture goes on to the first.' },
@@ -138,7 +138,7 @@ export const Loop: TStory = {
   ),
 }
 
-export const CustomControls: TStory = {
+export const CustomControls: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -167,7 +167,7 @@ export const CustomControls: TStory = {
   ),
 }
 
-export const Controlled: TStory = {
+export const Controlled: StoryCase = {
   parameters: {
     docs: {
       description: {

@@ -9,7 +9,7 @@ import {
 
 import { ChevronLeft, ChevronRight } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
-import type { TCssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
+import type { CssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
 import { getPressMoveProps } from '../../internal/helpers/press-move.js'
 
 import './image-compare.css'
@@ -18,10 +18,10 @@ import './image-compare.css'
  * Axis along which the divider moves: `horizontal` has `before` on the left of an upright line, and
  * `vertical` has it above a flat one.
  */
-export type TImageCompareOrientation = 'horizontal' | 'vertical'
+export type ImageCompareOrientation = 'horizontal' | 'vertical'
 
 /** Props for two pictures laid over each other, with a divider that people drag. */
-export type TImageCompareProps = Omit<
+export type ImageCompareProps = Omit<
   HTMLAttributes<HTMLDivElement>,
   'children' | 'defaultValue' | 'onChange'
 > & {
@@ -55,7 +55,7 @@ export type TImageCompareProps = Omit<
    * Axis along which the divider moves. Defaults to `horizontal`.
    * @default `'horizontal'`
    */
-  orientation?: TImageCompareOrientation | undefined
+  orientation?: ImageCompareOrientation | undefined
   /** Where the divider is, from 0 to 100, in controlled mode. */
   position?: number | undefined
 }
@@ -73,7 +73,7 @@ function clamp(position: number): number {
  * it, press anywhere on the picture, or move it with the arrow keys. It forwards its ref to the
  * outer element. It is built on the Base UI slider.
  */
-export const ImageCompare = forwardRef<HTMLDivElement, TImageCompareProps>(function ImageCompare(
+export const ImageCompare = forwardRef<HTMLDivElement, ImageCompareProps>(function ImageCompare(
   {
     after,
     before,
@@ -95,7 +95,7 @@ export const ImageCompare = forwardRef<HTMLDivElement, TImageCompareProps>(funct
   const vertical = orientation === 'vertical'
   // The vertical slider counts from the bottom, and the position counts from the top.
   const flip = (value: number): number => (vertical ? 100 - value : value)
-  const inlineStyle: CSSProperties & TCssCustomProperties = {
+  const inlineStyle: CSSProperties & CssCustomProperties = {
     ...style,
     '--_image-compare-position': `${String(current)}%`,
   }

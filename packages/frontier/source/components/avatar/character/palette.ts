@@ -2,7 +2,7 @@
  * The colors of a character. They are its identity, so they are fixed on purpose: no theme and no
  * mode changes them, and they use no token.
  */
-export interface TColors {
+export interface Colors {
   /** `#rrggbb` of the body. */
   body: string
   /** `#rrggbb` of the eyes, readable on the body. */
@@ -10,7 +10,7 @@ export interface TColors {
 }
 
 // Every pair keeps the eyes at 4.5:1 or more on the body, which a test checks.
-export const characterPalette: readonly TColors[] = [
+export const characterPalette: readonly Colors[] = [
   { body: '#ffb3ba', eyes: '#3b0d14' },
   { body: '#ffd3a8', eyes: '#3d1f05' },
   { body: '#ffe58a', eyes: '#3a2e00' },

@@ -51,9 +51,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -72,7 +72,7 @@ export const Default: TStory = {
   ),
 }
 
-export const WithAlpha: TStory = {
+export const WithAlpha: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -93,7 +93,7 @@ export const WithAlpha: TStory = {
   ),
 }
 
-export const Wheel: TStory = {
+export const Wheel: StoryCase = {
   parameters: {
     docs: { description: { story: 'A wheel for the hue, with a slider for the brightness.' } },
   },
@@ -108,7 +108,7 @@ export const Wheel: TStory = {
   ),
 }
 
-export const Swatches: TStory = {
+export const Swatches: StoryCase = {
   parameters: {
     docs: { description: { story: 'A group of ready-made colors to choose from.' } },
   },
@@ -122,7 +122,7 @@ export const Swatches: TStory = {
   ),
 }
 
-export const Channels: TStory = {
+export const Channels: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -148,7 +148,7 @@ export const Channels: TStory = {
   ),
 }
 
-export const Vertical: TStory = {
+export const Vertical: StoryCase = {
   parameters: {
     docs: { description: { story: 'A slider can be vertical, next to the area.' } },
   },
@@ -162,7 +162,7 @@ export const Vertical: TStory = {
   ),
 }
 
-export const Formats: TStory = {
+export const Formats: StoryCase = {
   parameters: {
     docs: { description: { story: 'The same color written as hex, rgb, hsl, and oklch.' } },
   },
@@ -180,7 +180,7 @@ export const Formats: TStory = {
   ),
 }
 
-export const InAPopover: TStory = {
+export const InAPopover: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -238,7 +238,7 @@ function ControlledExample() {
   )
 }
 
-export const Controlled: TStory = {
+export const Controlled: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -249,7 +249,7 @@ export const Controlled: TStory = {
   render: () => <ControlledExample />,
 }
 
-export const Disabled: TStory = {
+export const Disabled: StoryCase = {
   parameters: {
     docs: { description: { story: 'A disabled picker shows the color but cannot change it.' } },
   },

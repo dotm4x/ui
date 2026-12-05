@@ -20,9 +20,9 @@ import '../../internal/styles/visually-hidden.css'
 import './sortable.css'
 
 /** Axis along which the items are ordered. */
-export type TSortableOrientation = 'horizontal' | 'vertical'
+export type SortableOrientation = 'horizontal' | 'vertical'
 
-type TNativeListProps = Omit<
+type NativeListProps = Omit<
   HTMLAttributes<HTMLUListElement>,
   | 'children'
   | 'onAnimationStart'
@@ -35,7 +35,7 @@ type TNativeListProps = Omit<
 >
 
 /** Props for a list that people put in order. */
-export type TSortableProps<TValue> = TNativeListProps & {
+export type SortableProps<TValue> = NativeListProps & {
   /** One `Sortable.Item` for each value, in the same order. */
   children: ReactNode
   /** Called with the new order every time an item moves. */
@@ -51,13 +51,13 @@ export type TSortableProps<TValue> = TNativeListProps & {
    * Axis of the list. Defaults to `vertical`.
    * @default `'vertical'`
    */
-  orientation?: TSortableOrientation | undefined
+  orientation?: SortableOrientation | undefined
   /** Styles of the list. */
   style?: MotionStyle | undefined
 }
 
 /** Props for one item of a {@link Sortable} list. */
-export interface TSortableItemProps<TValue> {
+export interface SortableItemProps<TValue> {
   /** Name of the item, for the name of its handle and for screen readers. */
   label: string
   /** The value in the list that this item stands for. */
@@ -73,17 +73,17 @@ export interface TSortableItemProps<TValue> {
   className?: string | undefined
 }
 
-interface TSortableContext {
+interface SortableState {
   disabled: boolean
   grabbed: unknown
-  orientation: TSortableOrientation
+  orientation: SortableOrientation
   drop: () => void
   grab: (value: unknown, label: string) => void
   keyDown: (key: string, value: unknown, label: string) => boolean
   moving: { current: boolean }
 }
 
-const SortableContext = createContext<TSortableContext | null>(null)
+const SortableContext = createContext<SortableState | null>(null)
 
 const nothing = Symbol('nothing')
 
@@ -95,7 +95,7 @@ function SortableRoot<TValue>({
   orientation = 'vertical',
   value,
   ...props
-}: TSortableProps<TValue>): ReactElement {
+}: SortableProps<TValue>): ReactElement {
   const [grabbed, setGrabbed] = useState<unknown>(nothing)
   const [announcement, setAnnouncement] = useState('')
   const before = useRef<readonly TValue[]>(value)
@@ -111,7 +111,7 @@ function SortableRoot<TValue>({
   }
 
   // shortcut: the announcements are English only, add a prop for them when someone translates.
-  const context: TSortableContext = {
+  const context: SortableState = {
     disabled,
     grabbed: disabled ? nothing : grabbed,
     orientation,
@@ -189,7 +189,7 @@ function SortableItem<TValue>({
   className,
   label,
   value,
-}: TSortableItemProps<TValue>): ReactElement {
+}: SortableItemProps<TValue>): ReactElement {
   const context = assertDefined(
     useContext(SortableContext),
     'Sortable.Item must be used within Sortable',
@@ -272,10 +272,10 @@ function SortableItem<TValue>({
   )
 }
 
-type TSortableRootComponent = typeof SortableRoot
+type SortableRootComponent = typeof SortableRoot
 
 /** The list and its item. */
-export interface TSortableComponent extends TSortableRootComponent {
+export interface SortableComponent extends SortableRootComponent {
   Item: typeof SortableItem
 }
 
@@ -284,4 +284,4 @@ export interface TSortableComponent extends TSortableRootComponent {
  * the item with the arrow keys, and press Space again. Escape puts it back. It is built on the
  * `Reorder` components of Motion.
  */
-export const Sortable: TSortableComponent = Object.assign(SortableRoot, { Item: SortableItem })
+export const Sortable: SortableComponent = Object.assign(SortableRoot, { Item: SortableItem })

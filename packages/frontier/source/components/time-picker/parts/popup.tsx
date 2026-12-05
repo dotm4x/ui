@@ -3,15 +3,15 @@ import type { ReactElement } from 'react'
 import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
 import { Popover } from '../../popover/popover.js'
 import { firstEnabledHour, hours12, hours24, pad, periodHours, to12 } from '../helpers/time.js'
-import type { TTimePickerState } from '../hooks/use-time-picker.js'
+import type { TimePickerState } from '../hooks/use-time-picker.js'
 
 import { TimeColumn, TimeOption } from './columns.js'
 
-interface TTimePickerPopupProps {
-  picker: TTimePickerState
+interface TimePickerPopupProps {
+  picker: TimePickerState
 }
 
-export function TimePickerPopup({ picker }: TTimePickerPopupProps): ReactElement {
+export function TimePickerPopup({ picker }: TimePickerPopupProps): ReactElement {
   const {
     format,
     constraints,

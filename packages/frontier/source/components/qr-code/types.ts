@@ -1,25 +1,25 @@
 import type { SVGAttributes } from 'react'
 
 /** Shape of the modules: joined with round corners, separate soft tiles, or plain squares. */
-export type TQRCodeVariant = 'rounded' | 'tiles' | 'square'
+export type QRCodeVariant = 'rounded' | 'tiles' | 'square'
 
 /** Shape of the three corner markers. */
-export type TQRCodeEyeVariant = 'rounded' | 'circle' | 'square'
+export type QRCodeEyeVariant = 'rounded' | 'circle' | 'square'
 
 /** How much of a damaged or covered code can still be read, from 7% to 30%. */
-export type TQRCodeErrorCorrection = 'L' | 'M' | 'Q' | 'H'
+export type QRCodeErrorCorrection = 'L' | 'M' | 'Q' | 'H'
 
-export interface TQRCodeOptions {
+export interface QRCodeOptions {
   /**
    * Defaults to `rounded`.
    * @default `'rounded'`
    */
-  variant?: TQRCodeVariant | undefined
+  variant?: QRCodeVariant | undefined
   /**
    * Defaults to the shape that goes with the variant.
    * @default follows `variant`
    */
-  eyeVariant?: TQRCodeEyeVariant | undefined
+  eyeVariant?: QRCodeEyeVariant | undefined
   /**
    * Color of the modules. Keep it much darker than the background.
    * @default near black
@@ -39,7 +39,7 @@ export interface TQRCodeOptions {
    * Defaults to `M`, or `H` with a logo, which covers part of the code.
    * @default `'M'`, `'H'` with a logo
    */
-  errorCorrection?: TQRCodeErrorCorrection | undefined
+  errorCorrection?: QRCodeErrorCorrection | undefined
   /**
    * Quiet zone around the code, in modules. Scanners expect `4`, the default.
    * @default `4`
@@ -54,11 +54,11 @@ export interface TQRCodeOptions {
   logoSize?: number | undefined
 }
 
-export type TQRCodeProps = Omit<
+export type QRCodeProps = Omit<
   SVGAttributes<SVGSVGElement>,
   'children' | 'color' | 'height' | 'width'
 > &
-  TQRCodeOptions & {
+  QRCodeOptions & {
     /** What the code says, such as a link. */
     value: string
     /**

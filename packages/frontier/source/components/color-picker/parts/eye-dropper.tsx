@@ -5,19 +5,19 @@ import { classNames } from '../../../internal/helpers/class-names.js'
 import { Button } from '../../button/button.js'
 import { useColorControl } from '../context.js'
 import { parseColor } from '../helpers/color.js'
-import type { TColorEyeDropperProps } from '../types.js'
+import type { ColorEyeDropperProps } from '../types.js'
 
 /** The browser's eyedropper, which TypeScript's DOM types do not describe yet. */
-type TEyeDropperConstructor = new () => { open: () => Promise<{ sRGBHex: string }> }
+type EyeDropperConstructor = new () => { open: () => Promise<{ sRGBHex: string }> }
 
-function getEyeDropper(): TEyeDropperConstructor | undefined {
+function getEyeDropper(): EyeDropperConstructor | undefined {
   if (typeof window === 'undefined') {
     return undefined
   }
 
   const candidate: unknown = Reflect.get(window, 'EyeDropper')
 
-  return typeof candidate === 'function' ? (candidate as TEyeDropperConstructor) : undefined
+  return typeof candidate === 'function' ? (candidate as EyeDropperConstructor) : undefined
 }
 
 function subscribe(): () => void {
@@ -29,7 +29,7 @@ export function ColorPickerEyeDropper({
   disabled = false,
   onClick,
   ...props
-}: TColorEyeDropperProps): ReactElement | null {
+}: ColorEyeDropperProps): ReactElement | null {
   const supported = useSyncExternalStore(
     subscribe,
     () => getEyeDropper() !== undefined,

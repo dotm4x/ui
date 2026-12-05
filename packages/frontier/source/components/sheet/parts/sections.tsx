@@ -5,14 +5,14 @@ import { withConsumerClick } from '../../../internal/helpers/with-consumer-click
 import { Button } from '../../button/button.js'
 import { useSheetContext } from '../context.js'
 import type {
-  TSheetCloseProps,
-  TSheetDescriptionProps,
-  TSheetFooterProps,
-  TSheetHeaderProps,
-  TSheetTitleProps,
+  SheetCloseProps,
+  SheetDescriptionProps,
+  SheetFooterProps,
+  SheetHeaderProps,
+  SheetTitleProps,
 } from '../types.js'
 
-export const SheetHeader = forwardRef<HTMLDivElement, TSheetHeaderProps>(function SheetHeader(
+export const SheetHeader = forwardRef<HTMLDivElement, SheetHeaderProps>(function SheetHeader(
   { className, ...props },
   ref,
 ) {
@@ -25,7 +25,7 @@ export const SheetHeader = forwardRef<HTMLDivElement, TSheetHeaderProps>(functio
   )
 })
 
-export const SheetTitle = forwardRef<HTMLHeadingElement, TSheetTitleProps>(function SheetTitle(
+export const SheetTitle = forwardRef<HTMLHeadingElement, SheetTitleProps>(function SheetTitle(
   { className, ...props },
   ref,
 ) {
@@ -40,7 +40,7 @@ export const SheetTitle = forwardRef<HTMLHeadingElement, TSheetTitleProps>(funct
   )
 })
 
-export const SheetDescription = forwardRef<HTMLParagraphElement, TSheetDescriptionProps>(
+export const SheetDescription = forwardRef<HTMLParagraphElement, SheetDescriptionProps>(
   function SheetDescription({ className, ...props }, ref) {
     useSheetContext('Sheet.Description')
 
@@ -54,7 +54,7 @@ export const SheetDescription = forwardRef<HTMLParagraphElement, TSheetDescripti
   },
 )
 
-export const SheetFooter = forwardRef<HTMLDivElement, TSheetFooterProps>(function SheetFooter(
+export const SheetFooter = forwardRef<HTMLDivElement, SheetFooterProps>(function SheetFooter(
   { className, ...props },
   ref,
 ) {
@@ -67,7 +67,7 @@ export const SheetFooter = forwardRef<HTMLDivElement, TSheetFooterProps>(functio
   )
 })
 
-export const SheetClose = forwardRef<HTMLButtonElement, TSheetCloseProps>(function SheetClose(
+export const SheetClose = forwardRef<HTMLButtonElement, SheetCloseProps>(function SheetClose(
   { onClick, ...props },
   ref,
 ) {

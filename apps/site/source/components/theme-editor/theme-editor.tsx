@@ -6,8 +6,8 @@ import {
   emptyTheme,
   encodeTheme,
   isColorToken,
-  type TMode,
-  type TTheme,
+  type Mode,
+  type Theme,
 } from '@frontier/themes/theme'
 import {
   Button,
@@ -34,9 +34,9 @@ import {
   useSyncExternalStore,
 } from 'react'
 
-import type { TToken } from '#/components/token-reference/tokens.ts'
+import type { Token } from '#/components/token-reference/tokens.ts'
 
-import { Canvas, type TView } from './canvas.tsx'
+import { Canvas, type View } from './canvas.tsx'
 import { ContrastBadge } from './contrast-badge.tsx'
 import { ExportSheet } from './export-sheet.tsx'
 import { historyReducer, startHistory } from './history.ts'
@@ -74,7 +74,7 @@ function useNarrow(): boolean {
  * The themes to open with, oldest first: the saved one, then the one the address holds. So a shared
  * or catalogue theme leaves the visitor's own one step back.
  */
-function restore(): readonly TTheme[] {
+function restore(): readonly Theme[] {
   const shared = /#theme=(.+)$/.exec(window.location.hash)?.[1]
   let saved: string | null = null
 
@@ -91,7 +91,7 @@ function restore(): readonly TTheme[] {
 
   return [saved, shared]
     .map((text) => (text ? decodeTheme(text) : undefined))
-    .filter(Boolean) as TTheme[]
+    .filter(Boolean) as Theme[]
 }
 
 /** Builds a theme, shows it on real components, and writes its stylesheet. */
@@ -102,11 +102,11 @@ function asWritten(name: string, value: string): string {
     : value
 }
 
-export function ThemeEditor({ tokens }: { tokens: readonly TToken[] }): ReactElement {
+export function ThemeEditor({ tokens }: { tokens: readonly Token[] }): ReactElement {
   const [history, dispatch] = useReducer(historyReducer, emptyTheme, startHistory)
   const theme = history.present
-  const [mode, setMode] = useState<TMode>('light')
-  const [view, setView] = useState<TView>('cards')
+  const [mode, setMode] = useState<Mode>('light')
+  const [view, setView] = useState<View>('cards')
   const [computed, setComputed] = useState<{ [token: string]: string }>({})
   const stage = useRef<HTMLDivElement>(null)
   const restored = useRef(false)
@@ -115,7 +115,7 @@ export function ThemeEditor({ tokens }: { tokens: readonly TToken[] }): ReactEle
   const smooth = useSmoothChange(stage)
   useGoogleFonts(theme.shared)
 
-  const change = (next: TTheme) => {
+  const change = (next: Theme) => {
     smooth()
     dispatch({ type: 'change', theme: next, at: Date.now() })
   }

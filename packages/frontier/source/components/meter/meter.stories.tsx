@@ -29,11 +29,11 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {}
+export const Default: StoryCase = {}
 
-export const Sizes: TStory = {
+export const Sizes: StoryCase = {
   parameters: { docs: { description: { story: 'The three sizes, those of `Progress`.' } } },
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--frontier-spacing-4)' }}>
@@ -44,7 +44,7 @@ export const Sizes: TStory = {
   ),
 }
 
-export const Levels: TStory = {
+export const Levels: StoryCase = {
   parameters: {
     docs: { description: { story: 'Choose the color by what the amount means.' } },
   },
@@ -56,7 +56,7 @@ export const Levels: TStory = {
   ),
 }
 
-export const Format: TStory = {
+export const Format: StoryCase = {
   parameters: {
     docs: { description: { story: '`format` takes the options of `Intl.NumberFormat`.' } },
   },

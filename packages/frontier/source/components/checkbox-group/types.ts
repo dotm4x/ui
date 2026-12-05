@@ -1,9 +1,9 @@
 import type { FieldsetHTMLAttributes, ReactNode } from 'react'
 
-import type { TCheckboxProps } from '../checkbox/checkbox.js'
+import type { CheckboxProps } from '../checkbox/checkbox.js'
 
 /** Props for a checkbox group. Use `value` with `onValueChange` for controlled state or `defaultValue` for uncontrolled state. */
-export type TCheckboxGroupProps = Omit<
+export type CheckboxGroupProps = Omit<
   FieldsetHTMLAttributes<HTMLFieldSetElement>,
   'defaultValue' | 'onChange' | 'value'
 > & {
@@ -28,8 +28,8 @@ export type TCheckboxGroupProps = Omit<
 }
 
 /** Props for a single option within a `CheckboxGroup`. */
-export type TCheckboxGroupItemProps = Omit<
-  TCheckboxProps,
+export type CheckboxGroupItemProps = Omit<
+  CheckboxProps,
   'checked' | 'defaultChecked' | 'indeterminate' | 'onChange'
 > & {
   /** TValue included in the group's selection when this option is checked. */

@@ -16,7 +16,7 @@ import { type ReactElement, useState } from 'react'
 
 import { sitePath } from '#/site-path.ts'
 
-export interface TPageActionsProps {
+export interface PageActionsProps {
   /** The page as Markdown, which is what gets copied. */
   markdown: string
   /** Where the Markdown is served, inside the site. */
@@ -26,7 +26,7 @@ export interface TPageActionsProps {
 }
 
 /** Takes the page elsewhere: to the clipboard, to plain Markdown, or to an assistant. */
-export function PageActions({ markdown, path, url }: TPageActionsProps): ReactElement {
+export function PageActions({ markdown, path, url }: PageActionsProps): ReactElement {
   const [copied, setCopied] = useState(false)
   const prompt = encodeURIComponent(`Read ${url} so I can ask you questions about it.`)
   const open = (address: string): void => {

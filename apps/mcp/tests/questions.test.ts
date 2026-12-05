@@ -3,10 +3,10 @@ import { describe, expect, it } from 'vitest'
 
 import { checkCode } from '../source/check-code.js'
 import generated from '../source/content.generated.json'
-import type { TContent } from '../source/content.js'
+import type { Content } from '../source/content.js'
 import { findIcons, getChanges, getProps, searchDocs } from '../source/queries.js'
 
-const content = generated as unknown as TContent
+const content = generated as unknown as Content
 const check = (code: string) => checkCode(content, code).map((problem) => problem.message)
 
 describe('questions', () => {

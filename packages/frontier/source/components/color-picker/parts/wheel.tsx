@@ -1,18 +1,18 @@
 import { forwardRef, useState } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
-import type { TCssCustomProperties } from '../../../internal/helpers/css-custom-properties.js'
+import type { CssCustomProperties } from '../../../internal/helpers/css-custom-properties.js'
 import { useColorControl } from '../context.js'
 import { getHueFromPoint, getShortestTurn, getWheelGradient, toCssColor } from '../helpers/color.js'
 import { usePointerDrag } from '../hooks/use-pointer-drag.js'
-import type { TColorWheelProps } from '../types.js'
+import type { ColorWheelProps } from '../types.js'
 
 import '../../../internal/styles/visually-hidden.css'
 
 /** Width of the hue ring, in pixels. */
 const thickness = 20
 
-export const ColorPickerWheel = forwardRef<HTMLDivElement, TColorWheelProps>(
+export const ColorPickerWheel = forwardRef<HTMLDivElement, ColorWheelProps>(
   function ColorPickerWheel(
     {
       alpha,
@@ -64,7 +64,7 @@ export const ColorPickerWheel = forwardRef<HTMLDivElement, TColorWheelProps>(
         return distance >= rect.width / 2 - thickness
       },
     )
-    const customProperties: TCssCustomProperties = {
+    const customProperties: CssCustomProperties = {
       '--_gradient': getWheelGradient(),
       '--_hue': `${String(nextTurn)}deg`,
       '--_thickness': `${String(thickness)}px`,

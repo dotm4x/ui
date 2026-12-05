@@ -3,13 +3,13 @@ import type { ReactElement, ReactNode } from 'react'
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from '../../../icons/index.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { usePaginationContext } from '../context.js'
-import type { TPaginationControlProps } from '../types.js'
+import type { PaginationControlProps } from '../types.js'
 
 export function PaginationControl({
   className,
   disabled,
   ...props
-}: TPaginationControlProps): ReactElement {
+}: PaginationControlProps): ReactElement {
   const context = usePaginationContext('Control')
   return (
     <button
@@ -21,7 +21,7 @@ export function PaginationControl({
   )
 }
 
-type TPaginationEdgeControlProps = TPaginationControlProps & {
+type PaginationEdgeControlProps = PaginationControlProps & {
   defaultLabel: string
   icon: ReactNode
   boundaryDisabled: boolean
@@ -38,7 +38,7 @@ function PaginationEdgeControl({
   children,
   disabled,
   ...props
-}: TPaginationEdgeControlProps) {
+}: PaginationEdgeControlProps) {
   return (
     <PaginationControl
       aria-label={children ? undefined : defaultLabel}
@@ -55,7 +55,7 @@ function PaginationEdgeControl({
   )
 }
 
-export function PaginationFirst(props: TPaginationControlProps): ReactElement {
+export function PaginationFirst(props: PaginationControlProps): ReactElement {
   const { currentPage, goToPage } = usePaginationContext('First')
   return (
     <PaginationEdgeControl
@@ -70,7 +70,7 @@ export function PaginationFirst(props: TPaginationControlProps): ReactElement {
   )
 }
 
-export function PaginationPrevious(props: TPaginationControlProps): ReactElement {
+export function PaginationPrevious(props: PaginationControlProps): ReactElement {
   const { currentPage, goToPage } = usePaginationContext('Previous')
   return (
     <PaginationEdgeControl
@@ -85,7 +85,7 @@ export function PaginationPrevious(props: TPaginationControlProps): ReactElement
   )
 }
 
-export function PaginationNext(props: TPaginationControlProps): ReactElement {
+export function PaginationNext(props: PaginationControlProps): ReactElement {
   const { currentPage, pageCount, goToPage } = usePaginationContext('Next')
   return (
     <PaginationEdgeControl
@@ -100,7 +100,7 @@ export function PaginationNext(props: TPaginationControlProps): ReactElement {
   )
 }
 
-export function PaginationLast(props: TPaginationControlProps): ReactElement {
+export function PaginationLast(props: PaginationControlProps): ReactElement {
   const { currentPage, pageCount, goToPage } = usePaginationContext('Last')
   return (
     <PaginationEdgeControl

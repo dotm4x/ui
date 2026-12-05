@@ -24,9 +24,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -36,7 +36,7 @@ export const Default: TStory = {
   },
 }
 
-export const Arrow: TStory = {
+export const Arrow: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -49,7 +49,7 @@ export const Arrow: TStory = {
   },
 }
 
-export const Inline: TStory = {
+export const Inline: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -65,7 +65,7 @@ export const Inline: TStory = {
   ),
 }
 
-export const External: TStory = {
+export const External: StoryCase = {
   parameters: {
     docs: {
       description: {

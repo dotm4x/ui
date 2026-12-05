@@ -27,9 +27,9 @@ const meta = {
     size: 'medium',
   },
   decorators: [
-    (TStory) => (
+    (StoryCase) => (
       <div style={{ width: 640 }}>
-        <TStory />
+        <StoryCase />
       </div>
     ),
   ],
@@ -52,13 +52,13 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: { docs: { description: { story: 'Shows the default example of the code block.' } } },
 }
 
-export const FloatingActions: TStory = {
+export const FloatingActions: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -79,7 +79,7 @@ export const FloatingActions: TStory = {
   ),
 }
 
-export const LineNumbers: TStory = {
+export const LineNumbers: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the line numbers example of the code block.' } },
   },
@@ -95,7 +95,7 @@ export const LineNumbers: TStory = {
   ),
 }
 
-export const Diff: TStory = {
+export const Diff: StoryCase = {
   parameters: { docs: { description: { story: 'Shows the diff example of the code block.' } } },
   render: (args) => (
     <CodeBlock {...args}>
@@ -112,7 +112,7 @@ export const Diff: TStory = {
   ),
 }
 
-export const Wrap: TStory = {
+export const Wrap: StoryCase = {
   parameters: { docs: { description: { story: 'Shows the wrap example of the code block.' } } },
   args: {
     size: 'small',
@@ -151,7 +151,7 @@ function HighlightedExample() {
   )
 }
 
-export const Highlighted: TStory = {
+export const Highlighted: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -162,7 +162,7 @@ export const Highlighted: TStory = {
   render: () => <HighlightedExample />,
 }
 
-export const WithTabs: TStory = {
+export const WithTabs: StoryCase = {
   parameters: {
     docs: {
       description: {

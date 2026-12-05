@@ -1,10 +1,10 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 
 /** Available segmented control sizes. */
-export type TSegmentedControlSize = 'small' | 'medium' | 'large'
+export type SegmentedControlSize = 'small' | 'medium' | 'large'
 
 /** A selectable option in a {@link SegmentedControl}. */
-export interface TSegmentedControlOption<TValue extends string = string> {
+export interface SegmentedControlOption<TValue extends string = string> {
   /** Visible label content. */
   label: ReactNode
   /** Unique value for this option. */
@@ -21,12 +21,12 @@ export interface TSegmentedControlOption<TValue extends string = string> {
 }
 
 /** Props for a single-selection options group. */
-export type TSegmentedControlProps<TValue extends string = string> = Omit<
+export type SegmentedControlProps<TValue extends string = string> = Omit<
   HTMLAttributes<HTMLDivElement>,
   'onChange' | 'defaultValue'
 > & {
   /** Options displayed in the group. */
-  options: readonly TSegmentedControlOption<TValue>[]
+  options: readonly SegmentedControlOption<TValue>[]
   /** Selected value in controlled mode. */
   value?: TValue | undefined
   /** Initial value in uncontrolled mode. */
@@ -42,7 +42,7 @@ export type TSegmentedControlProps<TValue extends string = string> = Omit<
    * Visual size. Defaults to `medium`.
    * @default `'medium'`
    */
-  size?: TSegmentedControlSize | undefined
+  size?: SegmentedControlSize | undefined
   /** Name shared by native radio inputs for form submission. */
   name?: string | undefined
   /** Optional visible group label rendered above the control. */

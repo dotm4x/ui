@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   Bell,
   createAnimatedIcon,
-  type TIconControls,
+  type IconControls,
   useIconAnimation,
 } from '../../source/icons/index.js'
 
@@ -37,7 +37,7 @@ const Dot = createAnimatedIcon({
 })
 
 function renderWithControls() {
-  const captured: { controls?: TIconControls } = {}
+  const captured: { controls?: IconControls } = {}
 
   function Example() {
     const controls = useIconAnimation()

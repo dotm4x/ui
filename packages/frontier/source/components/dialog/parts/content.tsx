@@ -6,9 +6,9 @@ import { omitUndefined } from '../../../internal/helpers/omit-undefined.js'
 import { withConsumerClick } from '../../../internal/helpers/with-consumer-click.js'
 import { Button } from '../../button/button.js'
 import { useDialogContext } from '../context.js'
-import type { TDialogCloseProps, TDialogContentProps } from '../types.js'
+import type { DialogCloseProps, DialogContentProps } from '../types.js'
 
-export const DialogContent = forwardRef<HTMLDivElement, TDialogContentProps>(function DialogContent(
+export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(function DialogContent(
   {
     size = 'medium',
     showCloseButton = true,
@@ -61,7 +61,7 @@ export const DialogContent = forwardRef<HTMLDivElement, TDialogContentProps>(fun
   )
 })
 
-export const DialogClose = forwardRef<HTMLButtonElement, TDialogCloseProps>(function DialogClose(
+export const DialogClose = forwardRef<HTMLButtonElement, DialogCloseProps>(function DialogClose(
   { onClick, ...props },
   ref,
 ) {

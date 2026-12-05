@@ -1,6 +1,6 @@
-import type { TDocumentationPage } from './types.ts'
+import type { DocumentationPage } from './types.ts'
 
-export interface TSearchEntry {
+export interface SearchEntry {
   label: string
   href: string
   description?: string | undefined
@@ -8,9 +8,9 @@ export interface TSearchEntry {
   icon?: string | undefined
 }
 
-export interface TSearchGroup {
+export interface SearchGroup {
   label: string
-  items: TSearchEntry[]
+  items: SearchEntry[]
 }
 
 function groupOf(path: string): string {
@@ -22,7 +22,7 @@ function groupOf(path: string): string {
 }
 
 /** The icon of a page, or else of the closest section above it that has one. */
-function iconOf(page: TDocumentationPage, pages: readonly TDocumentationPage[]): string {
+function iconOf(page: DocumentationPage, pages: readonly DocumentationPage[]): string {
   let path = page.treePath ?? page.path
 
   while (path.length > '/documentation'.length) {
@@ -39,7 +39,7 @@ function iconOf(page: TDocumentationPage, pages: readonly TDocumentationPage[]):
 }
 
 /** The pages of the documentation as the search offers them, components first. */
-export function searchGroups(pages: readonly TDocumentationPage[]): TSearchGroup[] {
+export function searchGroups(pages: readonly DocumentationPage[]): SearchGroup[] {
   return ['Components', 'Documentation', 'Guidelines'].map((label) => ({
     label,
     items: pages

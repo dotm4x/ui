@@ -13,7 +13,7 @@ import {
 import './switch.css'
 
 /** Props for a checkbox exposed with switch semantics. */
-export type TSwitchProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & {
+export type SwitchProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & {
   /** Helper text associated with the switch for assistive technologies. */
   description?: ReactNode | undefined
   /** Error message associated with the switch and announced politely. */
@@ -27,7 +27,7 @@ export type TSwitchProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> &
   label?: ReactNode | undefined
 }
 
-interface TDragState {
+interface DragState {
   pointerId: number
   startX: number
   startOffset: number
@@ -42,7 +42,7 @@ const dragThreshold = 3
  * Renders a native checkbox with `role="switch"` and optional label,
  * description, and error. Forwards its ref to the native input.
  */
-export const Switch = forwardRef<HTMLInputElement, TSwitchProps>(function Switch(
+export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
   {
     'aria-describedby': ariaDescribedBy,
     'aria-errormessage': ariaErrorMessage,
@@ -59,7 +59,7 @@ export const Switch = forwardRef<HTMLInputElement, TSwitchProps>(function Switch
 ) {
   const inputRef = useRef<HTMLInputElement | null>(null)
   const controlRef = useRef<HTMLSpanElement>(null)
-  const dragRef = useRef<TDragState | null>(null)
+  const dragRef = useRef<DragState | null>(null)
   const suppressClickRef = useRef(false)
   const [dragging, setIsDragging] = useState(false)
   const setInputRef = useCallback(

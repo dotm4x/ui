@@ -47,9 +47,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -59,7 +59,7 @@ export const Default: TStory = {
   },
 }
 
-export const Action: TStory = {
+export const Action: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -86,7 +86,7 @@ export const Action: TStory = {
   ),
 }
 
-export const Actions: TStory = {
+export const Actions: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -116,7 +116,7 @@ export const Actions: TStory = {
   ),
 }
 
-export const Search: TStory = {
+export const Search: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -141,7 +141,7 @@ export const Search: TStory = {
   ),
 }
 
-export const Illustration: TStory = {
+export const Illustration: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -172,7 +172,7 @@ export const Illustration: TStory = {
   ),
 }
 
-export const Team: TStory = {
+export const Team: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -214,7 +214,7 @@ export const Team: TStory = {
   ),
 }
 
-export const Outline: TStory = {
+export const Outline: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -241,7 +241,7 @@ export const Outline: TStory = {
   ),
 }
 
-export const Surface: TStory = {
+export const Surface: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -265,7 +265,7 @@ export const Surface: TStory = {
   ),
 }
 
-export const Compact: TStory = {
+export const Compact: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -295,7 +295,7 @@ export const Compact: TStory = {
   ),
 }
 
-export const Spacious: TStory = {
+export const Spacious: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -326,7 +326,7 @@ export const Spacious: TStory = {
   ),
 }
 
-export const InsideCard: TStory = {
+export const InsideCard: StoryCase = {
   parameters: { docs: { description: { story: 'Shows the inside card example of the empty.' } } },
   decorators: [
     (story: () => ReactNode): ReactElement => (

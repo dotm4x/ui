@@ -2,15 +2,15 @@ import type { CountryCode } from 'libphonenumber-js'
 import type { ReactNode } from 'react'
 
 /** An ISO 3166 country code that has phone numbers, such as `US` or `ES`. */
-export type TPhoneCountry = CountryCode
+export type PhoneCountry = CountryCode
 
-export interface TPhoneDetails {
-  country: TPhoneCountry
+export interface PhoneDetails {
+  country: PhoneCountry
   /** Whether the number has a valid length and pattern for its country. */
   valid: boolean
 }
 
-export interface TPhoneInputLabels {
+export interface PhoneInputLabels {
   all: string
   country: string
   empty: string
@@ -18,7 +18,7 @@ export interface TPhoneInputLabels {
   search: string
 }
 
-export interface TPhoneInputProps {
+export interface PhoneInputProps {
   /** The number in E.164 form, such as `+34612345678`, or empty. Controlled mode. */
   value?: string | undefined
   /**
@@ -27,23 +27,23 @@ export interface TPhoneInputProps {
    */
   defaultValue?: string | undefined
   /** Called as people type or change the country. */
-  onValueChange?: ((value: string, details: TPhoneDetails) => void) | undefined
+  onValueChange?: ((value: string, details: PhoneDetails) => void) | undefined
   /** Selected country, in controlled mode. */
-  country?: TPhoneCountry | undefined
+  country?: PhoneCountry | undefined
   /**
    * Country to start with when the value does not say. Defaults to `US`.
    * @default `'US'`
    */
-  defaultCountry?: TPhoneCountry | undefined
+  defaultCountry?: PhoneCountry | undefined
   /** Called when the country changes, by choosing it or by writing its calling code. */
-  onCountryChange?: ((country: TPhoneCountry) => void) | undefined
+  onCountryChange?: ((country: PhoneCountry) => void) | undefined
   /**
    * The countries offered. All of them by default.
    * @default all
    */
-  countries?: readonly TPhoneCountry[] | undefined
+  countries?: readonly PhoneCountry[] | undefined
   /** Countries listed first. */
-  preferredCountries?: readonly TPhoneCountry[] | undefined
+  preferredCountries?: readonly PhoneCountry[] | undefined
   /**
    * Language of the country names, such as `es`. Defaults to the browser's.
    * @default browser
@@ -53,7 +53,7 @@ export interface TPhoneInputProps {
    * Draws a flag. Defaults to the flag emoji, which Windows shows as two letters.
    * @default emoji
    */
-  renderFlag?: ((country: TPhoneCountry) => ReactNode) | undefined
+  renderFlag?: ((country: PhoneCountry) => ReactNode) | undefined
   /**
    * Visible name of the field.
    */
@@ -99,5 +99,5 @@ export interface TPhoneInputProps {
    */
   className?: string | undefined
   /** Translations of the names in the country list. */
-  labels?: Partial<TPhoneInputLabels> | undefined
+  labels?: Partial<PhoneInputLabels> | undefined
 }

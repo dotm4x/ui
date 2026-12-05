@@ -10,25 +10,25 @@ import {
   TableRoot,
   TableRow,
 } from './parts/sections.js'
-import type { TTableProps } from './types.js'
+import type { TableProps } from './types.js'
 
 import './table.css'
 
 export type {
-  TTableAlign,
-  TTableBodyProps,
-  TTableCaptionProps,
-  TTableCellProps,
-  TTableFooterProps,
-  TTableHeaderProps,
-  TTableHeadProps,
-  TTableProps,
-  TTableRowProps,
-  TTableSort,
+  TableAlign,
+  TableBodyProps,
+  TableCaptionProps,
+  TableCellProps,
+  TableFooterProps,
+  TableHeaderProps,
+  TableHeadProps,
+  TableProps,
+  TableRowProps,
+  TableSort,
 } from './types.js'
 
-export interface TTableComponent extends ForwardRefExoticComponent<
-  TTableProps & RefAttributes<HTMLTableElement>
+export interface TableComponent extends ForwardRefExoticComponent<
+  TableProps & RefAttributes<HTMLTableElement>
 > {
   /** Renders the table caption, announced as the table's description. */
   Caption: typeof TableCaption
@@ -51,7 +51,7 @@ export interface TTableComponent extends ForwardRefExoticComponent<
  * with `Table.Caption`, `Table.Header`, `Table.Body`, `Table.Row`,
  * `Table.Head`, and `Table.Cell`.
  */
-export const Table: TTableComponent = Object.assign(TableRoot, {
+export const Table: TableComponent = Object.assign(TableRoot, {
   Body: TableBody,
   Caption: TableCaption,
   Cell: TableCell,

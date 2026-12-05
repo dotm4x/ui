@@ -10,7 +10,7 @@ import { Field } from '../field/field.js'
 import './number-field.css'
 
 /** Props for an input of numbers with buttons that step the value, and an optional label and help. */
-export type TNumberFieldProps = Omit<
+export type NumberFieldProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,
   'defaultValue' | 'max' | 'min' | 'onChange' | 'size' | 'step' | 'type' | 'value'
 > & {
@@ -86,7 +86,7 @@ export type TNumberFieldProps = Omit<
  * `format` and the `locale` given, kept between `min` and `max`, and changed with the arrow keys.
  * It forwards its ref to the native input. It is built on Base UI.
  */
-export const NumberField = forwardRef<HTMLInputElement, TNumberFieldProps>(function NumberField(
+export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(function NumberField(
   {
     allowWheelScrub,
     className,

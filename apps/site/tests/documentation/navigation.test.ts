@@ -6,16 +6,16 @@ import {
   getNeighbours,
   listNavigationLeaves,
 } from '../../source/documentation/navigation.ts'
-import type { TDocumentationPage } from '../../source/documentation/types.ts'
+import type { DocumentationPage } from '../../source/documentation/types.ts'
 
-function page(path: string, title: string, order?: number, extra: object = {}): TDocumentationPage {
+function page(path: string, title: string, order?: number, extra: object = {}): DocumentationPage {
   const file =
     path === '/documentation' ? 'index.mdx' : `${path.replace('/documentation/', '')}/index.mdx`
 
   return { path, file, frontmatter: { title, order, ...extra } }
 }
 
-const pages: TDocumentationPage[] = [
+const pages: DocumentationPage[] = [
   page('/documentation', 'Introduction', 0),
   page('/documentation/installation', 'Installation', 10),
   page('/documentation/components', 'Components', 20),

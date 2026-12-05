@@ -12,25 +12,25 @@ import {
   LightboxPrevious,
   LightboxThumbnails,
 } from './parts/sections.js'
-import type { TLightboxProps } from './types.js'
+import type { LightboxProps } from './types.js'
 
 import '../../internal/styles/floating-surface.css'
 import './lightbox.css'
 
 export type {
-  TLightboxButtonProps,
-  TLightboxCaptionProps,
-  TLightboxContentProps,
-  TLightboxCounterProps,
-  TLightboxFooterProps,
-  TLightboxItem,
-  TLightboxProps,
-  TLightboxThumbnailsProps,
-  TLightboxToolbarProps,
-  TLightboxTriggerProps,
+  LightboxButtonProps,
+  LightboxCaptionProps,
+  LightboxContentProps,
+  LightboxCounterProps,
+  LightboxFooterProps,
+  LightboxItem,
+  LightboxProps,
+  LightboxThumbnailsProps,
+  LightboxToolbarProps,
+  LightboxTriggerProps,
 } from './types.js'
 
-export interface TLightboxComponent extends FC<TLightboxProps> {
+export interface LightboxComponent extends FC<LightboxProps> {
   /** The small image that opens a picture. It takes an `img` and the `id` of the picture. */
   Trigger: typeof LightboxTrigger
   /** The enlarged picture over a blurred background, and what goes over it. */
@@ -65,7 +65,7 @@ export interface TLightboxComponent extends FC<TLightboxProps> {
  * is shown when it closes. Compose it with `Lightbox.Trigger` for each picture and one
  * `Lightbox.Content`, and choose the controls inside the content.
  */
-export const Lightbox: TLightboxComponent = Object.assign(LightboxRoot, {
+export const Lightbox: LightboxComponent = Object.assign(LightboxRoot, {
   Trigger: LightboxTrigger,
   Content: LightboxContent,
   Toolbar: ImageZoom.Toolbar,

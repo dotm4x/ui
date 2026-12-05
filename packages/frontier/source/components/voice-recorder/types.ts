@@ -1,6 +1,6 @@
 import type { HTMLAttributes } from 'react'
 
-export interface TVoiceRecorderLabels {
+export interface VoiceRecorderLabels {
   cancel: string
   discard: string
   error: string
@@ -11,7 +11,7 @@ export interface TVoiceRecorderLabels {
   resume: string
 }
 
-export type TVoiceRecorderProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
+export type VoiceRecorderProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
   /** Called with the audio when a recording is finished. `duration` is in seconds. */
   onRecordingComplete?: ((recording: Blob, details: { duration: number }) => void) | undefined
   /** Called when a finished recording is deleted. */
@@ -24,5 +24,5 @@ export type TVoiceRecorderProps = Omit<HTMLAttributes<HTMLDivElement>, 'children
    */
   disabled?: boolean | undefined
   /** Translations of the names and messages. */
-  labels?: Partial<TVoiceRecorderLabels> | undefined
+  labels?: Partial<VoiceRecorderLabels> | undefined
 }

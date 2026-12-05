@@ -1,11 +1,11 @@
 import { createContext } from 'react'
 
-export interface THoverCardContextValue {
+export interface HoverCardContextValue {
   readonly closeDelay: number
   readonly openDelay: number
 }
 
-export const hoverCardContext = createContext<THoverCardContextValue>({
+export const hoverCardContext = createContext<HoverCardContextValue>({
   closeDelay: 200,
   openDelay: 400,
 })

@@ -3,11 +3,11 @@ import { forwardRef } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { useNavigationMenuContext } from '../context.js'
-import type { TNavigationMenuLinkProps } from '../types.js'
+import type { NavigationMenuLinkProps } from '../types.js'
 
 import { StackedLink } from './stacked.js'
 
-export const NavigationMenuLink = forwardRef<HTMLAnchorElement, TNavigationMenuLinkProps>(
+export const NavigationMenuLink = forwardRef<HTMLAnchorElement, NavigationMenuLinkProps>(
   function NavigationMenuLink({ active, closeOnClick, className, ...props }, ref) {
     const { layout } = useNavigationMenuContext()
 

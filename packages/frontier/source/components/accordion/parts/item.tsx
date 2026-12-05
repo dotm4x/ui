@@ -2,7 +2,7 @@ import { Accordion as BaseAccordion } from '@base-ui/react/accordion'
 import type { ReactElement } from 'react'
 
 import { ChevronDown } from '../../../icons/index.js'
-import type { TAccordionItemProps } from '../types.js'
+import type { AccordionItemProps } from '../types.js'
 
 export function AccordionItem({
   children,
@@ -10,7 +10,7 @@ export function AccordionItem({
   disabled = false,
   title,
   value,
-}: TAccordionItemProps): ReactElement {
+}: AccordionItemProps): ReactElement {
   const classes = ['frontier-accordion__item', className].filter(Boolean).join(' ')
 
   return (

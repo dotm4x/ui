@@ -5,22 +5,22 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import {
   Combobox,
-  type TComboboxOption,
-  type TComboboxOptionGroup,
+  type ComboboxOption,
+  type ComboboxOptionGroup,
 } from '../../../source/components/combobox/index.js'
 
 afterEach(() => {
   cleanup()
 })
 
-const fruits: readonly TComboboxOption[] = [
+const fruits: readonly ComboboxOption[] = [
   { value: 'apple', label: 'Apple' },
   { value: 'banana', label: 'Banana' },
   { value: 'blueberry', label: 'Blueberry' },
   { value: 'cherry', label: 'Cherry' },
 ]
 
-const groups: readonly TComboboxOptionGroup[] = [
+const groups: readonly ComboboxOptionGroup[] = [
   {
     label: 'Frontend',
     items: [
@@ -37,7 +37,7 @@ const groups: readonly TComboboxOptionGroup[] = [
 function renderCombobox(
   props: Partial<React.ComponentProps<typeof Combobox>> = {},
   options: {
-    readonly items?: readonly TComboboxOption[] | readonly TComboboxOptionGroup[]
+    readonly items?: readonly ComboboxOption[] | readonly ComboboxOptionGroup[]
   } = {},
 ) {
   return render(
@@ -198,7 +198,7 @@ describe('Combobox disabled and readOnly states', () => {
   it('highlights but does not select a disabled option', async () => {
     const user = userEvent.setup()
     const onValueChange = vi.fn()
-    const options: readonly TComboboxOption[] = [
+    const options: readonly ComboboxOption[] = [
       { value: 'apple', label: 'Apple', disabled: true },
       { value: 'banana', label: 'Banana' },
     ]

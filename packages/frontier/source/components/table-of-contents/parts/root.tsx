@@ -3,17 +3,17 @@ import { forwardRef, useCallback, useEffect, useId, useRef, useState } from 'rea
 import type { MouseEvent as ReactMouseEvent } from 'react'
 
 import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
-import { tableOfContentsContext, type TTableOfContentsContextValue } from '../context.js'
+import { tableOfContentsContext, type TableOfContentsContextValue } from '../context.js'
 import { getFragmentId } from '../helpers/fragment.js'
 import { useReach } from '../helpers/use-reach.js'
-import type { TTableOfContentsRootProps } from '../types.js'
+import type { TableOfContentsRootProps } from '../types.js'
 
 /** How far down the screen a section counts as reached. */
 const readingLine = 0.25
 /** How long a clicked entry stays marked while the page travels to it, in milliseconds. */
 const clickHold = 1200
 
-export const TableOfContentsRoot = forwardRef<HTMLElement, TTableOfContentsRootProps>(
+export const TableOfContentsRoot = forwardRef<HTMLElement, TableOfContentsRootProps>(
   function TableOfContentsRoot(
     {
       'aria-label': ariaLabel,
@@ -123,7 +123,7 @@ export const TableOfContentsRoot = forwardRef<HTMLElement, TTableOfContentsRootP
       [prefersReducedMotion],
     )
 
-    const context: TTableOfContentsContextValue = {
+    const context: TableOfContentsContextValue = {
       activeId,
       handleLinkClick,
       prefersReducedMotion,

@@ -1,23 +1,23 @@
 import type { ComponentPropsWithoutRef } from 'react'
 
-import type { TButtonProps } from '../button/button.js'
+import type { ButtonProps } from '../button/button.js'
 
 /** Direction in which the slides sit side by side. */
-export type TCarouselOrientation = 'horizontal' | 'vertical'
+export type CarouselOrientation = 'horizontal' | 'vertical'
 
 /** Where the current slide rests inside the viewport. */
-export type TCarouselAlign = 'start' | 'center' | 'end'
+export type CarouselAlign = 'start' | 'center' | 'end'
 
 /**
  * Props for the element that holds the slides and the controls of a carousel. It is a region, so
  * give it an accessible name with `aria-label`. Set `dir="rtl"` for right-to-left languages.
  */
-export type TCarouselRootProps = Omit<ComponentPropsWithoutRef<'div'>, 'defaultValue'> & {
+export type CarouselRootProps = Omit<ComponentPropsWithoutRef<'div'>, 'defaultValue'> & {
   /**
    * Where the current slide rests inside the viewport. Defaults to `start`.
    * @default `'start'`
    */
-  align?: TCarouselAlign | undefined
+  align?: CarouselAlign | undefined
   /**
    * Position of the slide that is current at the start, in uncontrolled mode. Defaults to `0`.
    * @default `0`
@@ -41,7 +41,7 @@ export type TCarouselRootProps = Omit<ComponentPropsWithoutRef<'div'>, 'defaultV
    * Direction in which the slides sit side by side. Defaults to `horizontal`.
    * @default `'horizontal'`
    */
-  orientation?: TCarouselOrientation | undefined
+  orientation?: CarouselOrientation | undefined
   /**
    * How many slides share the width, or the height when vertical. It can be fractional. Defaults to `1`.
    * @default `1`
@@ -55,16 +55,16 @@ export type TCarouselRootProps = Omit<ComponentPropsWithoutRef<'div'>, 'defaultV
 }
 
 /** Props for the strip that holds the slides. The slides go inside it. */
-export type TCarouselContentProps = ComponentPropsWithoutRef<'div'>
+export type CarouselContentProps = ComponentPropsWithoutRef<'div'>
 
 /** Props for one slide. Give it an `aria-label` such as "1 of 5" so its position is announced. */
-export type TCarouselItemProps = ComponentPropsWithoutRef<'div'>
+export type CarouselItemProps = ComponentPropsWithoutRef<'div'>
 
 /** Props for the buttons that move to the previous or the next slide. They are buttons, so they take the props of a button. */
-export type TCarouselButtonProps = TButtonProps
+export type CarouselButtonProps = ButtonProps
 
 /** Props for the row of buttons that jump to a slide. */
-export type TCarouselDotsProps = Omit<ComponentPropsWithoutRef<'div'>, 'children'> & {
+export type CarouselDotsProps = Omit<ComponentPropsWithoutRef<'div'>, 'children'> & {
   /**
    * Names the button of each slide. Defaults to `Go to slide 1`, `Go to slide 2`, and so on.
    * @default `Go to slide 1`, and so on

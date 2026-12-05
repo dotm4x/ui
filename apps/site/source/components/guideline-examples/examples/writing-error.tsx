@@ -1,9 +1,9 @@
 import { Field } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import type { TExampleProps } from '../types.ts'
+import type { ExampleProps } from '../types.ts'
 
-export default function WritingError({ side }: TExampleProps): ReactElement {
+export default function WritingError({ side }: ExampleProps): ReactElement {
   return (
     <Field invalid>
       <Field.Label>Attachment</Field.Label>

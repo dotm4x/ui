@@ -1,23 +1,23 @@
 // Compares code with the API of the version this content describes. Nothing here names a
 // particular change: what exists comes from the types, and the hints from the changelog.
-import type { TApiComponent, TApiPart, TContent } from './content.js'
+import type { ApiComponent, ApiPart, Content } from './content.js'
 
-export interface TProblem {
+export interface Problem {
   line: number
   message: string
   /** Release notes that mention what was not found. */
   notes?: string[]
 }
 
-interface TAttribute {
+interface Attribute {
   name: string
   /** The text of a plain string value. */
   value: string | undefined
 }
 
 /** The attributes of the tag that starts at `from`, which is just past its name. */
-function readAttributes(code: string, from: number): TAttribute[] {
-  const attributes: TAttribute[] = []
+function readAttributes(code: string, from: number): Attribute[] {
+  const attributes: Attribute[] = []
   let at = from
   let depth = 0
   let quote = ''
@@ -54,7 +54,7 @@ function readAttributes(code: string, from: number): TAttribute[] {
 }
 
 /** Release notes that name something, newest first. */
-export function notesAbout(content: TContent, ...names: string[]): string[] {
+export function notesAbout(content: Content, ...names: string[]): string[] {
   const mentioned = (note: string, name: string) =>
     new RegExp(`\`[^\`]*(?<![\\w])${name.replaceAll('.', '\\.')}(?![\\w])[^\`]*\``).test(note)
 
@@ -67,7 +67,7 @@ export function notesAbout(content: TContent, ...names: string[]): string[] {
     .slice(0, 2)
 }
 
-function hint(content: TContent, ...tries: string[][]): { notes?: string[] } {
+function hint(content: Content, ...tries: string[][]): { notes?: string[] } {
   for (const names of tries) {
     const notes = notesAbout(content, ...names)
 
@@ -80,12 +80,12 @@ function hint(content: TContent, ...tries: string[][]): { notes?: string[] } {
 }
 
 function checkTag(
-  content: TContent,
+  content: Content,
   tag: string,
-  part: TApiPart | TApiComponent,
-  attributes: TAttribute[],
+  part: ApiPart | ApiComponent,
+  attributes: Attribute[],
   line: number,
-): TProblem[] {
+): Problem[] {
   if (part.props === undefined || part.native === undefined) {
     return []
   }
@@ -93,7 +93,7 @@ function checkTag(
   const native = new Set(content.api.nativeSets[part.native])
   const component = tag.split('.')[0] ?? tag
 
-  return attributes.flatMap(({ name, value }): TProblem[] => {
+  return attributes.flatMap(({ name, value }): Problem[] => {
     if (/^(data-|aria-)/.test(name) || name === 'key' || name === 'ref') {
       return []
     }
@@ -126,12 +126,12 @@ function checkTag(
   })
 }
 
-export function checkCode(content: TContent, code: string): TProblem[] {
+export function checkCode(content: Content, code: string): Problem[] {
   const { api } = content
   const known = new Set(api.exports)
   const lineOf = (at: number) => code.slice(0, at).split('\n').length
   const imported = new Map<string, string>()
-  const problems: TProblem[] = []
+  const problems: Problem[] = []
   const imports = /import\s+(?:type\s+)?\{([^}]*)\}\s*from\s*['"]@rayscale\/frontier['"]/g
 
   for (const match of code.matchAll(imports)) {

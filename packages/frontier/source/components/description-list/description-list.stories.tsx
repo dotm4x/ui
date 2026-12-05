@@ -58,15 +58,15 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: { description: { story: 'Each value beside its name, under it when narrow.' } },
   },
 }
 
-export const Columns: TStory = {
+export const Columns: StoryCase = {
   args: { orientation: 'vertical', columns: 2, divided: false },
   parameters: { docs: { description: { story: 'Values under their names, in columns.' } } },
 }

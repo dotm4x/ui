@@ -4,9 +4,9 @@ import { forwardRef, useCallback } from 'react'
 import { omitUndefined } from '../../../internal/helpers/omit-undefined.js'
 import { useMediaContext } from '../../../internal/primitives/media/context.js'
 import { usePlaylist } from '../context.js'
-import type { TAudioPlayerMediaProps } from '../types.js'
+import type { AudioPlayerMediaProps } from '../types.js'
 
-export const Media = forwardRef<HTMLAudioElement, TAudioPlayerMediaProps>(function Media(
+export const Media = forwardRef<HTMLAudioElement, AudioPlayerMediaProps>(function Media(
   { onEnded, src, ...props },
   ref,
 ) {

@@ -2,19 +2,19 @@ import { type MotionValue, useSpring, useTransform } from 'motion/react'
 import { type RefObject, useEffect } from 'react'
 
 /** What the eyes follow: the pointer anywhere, the pointer once near, or an element. */
-export type TLookAt = 'pointer' | 'hover' | RefObject<Element | null>
+export type LookAt = 'pointer' | 'hover' | RefObject<Element | null>
 
 /** How far the eyes travel, in the units of the 100 by 100 canvas. */
 const travel = 5
 
-interface TPoint {
+interface Point {
   x: number
   y: number
 }
-type TListener = (pointer: TPoint | undefined) => void
+type Listener = (pointer: Point | undefined) => void
 
-const listeners = new Set<TListener>()
-let last: TPoint | undefined
+const listeners = new Set<Listener>()
+let last: Point | undefined
 
 // One listener for every character on the page, however many there are.
 const tell = (event: Event): void => {
@@ -28,7 +28,7 @@ const tell = (event: Event): void => {
   })
 }
 
-function subscribe(listener: TListener): () => void {
+function subscribe(listener: Listener): () => void {
   if (listeners.size === 0) {
     window.addEventListener('pointermove', tell, { passive: true })
     window.addEventListener('scroll', tell, { capture: true, passive: true })
@@ -49,7 +49,7 @@ function subscribe(listener: TListener): () => void {
 /** Moves the eyes toward what they look at, with motion values, so React does not render again. */
 export function useGaze(
   character: RefObject<SVGSVGElement | null>,
-  lookAt: TLookAt | undefined,
+  lookAt: LookAt | undefined,
   still: boolean,
 ): { x: MotionValue<number>; y: MotionValue<number>; squeeze: MotionValue<number> } {
   const x = useSpring(0, { stiffness: 260, damping: 26 })
@@ -72,7 +72,7 @@ export function useGaze(
       return undefined
     }
 
-    const look: TListener = (pointer) => {
+    const look: Listener = (pointer) => {
       const box = character.current?.getBoundingClientRect()
 
       if (!box || box.bottom < 0 || box.top > window.innerHeight) {

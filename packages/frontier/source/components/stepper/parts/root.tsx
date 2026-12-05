@@ -2,9 +2,9 @@ import { forwardRef, useState } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { stepperContext } from '../context.js'
-import type { TStepperRootProps } from '../types.js'
+import type { StepperRootProps } from '../types.js'
 
-export const StepperRoot = forwardRef<HTMLDivElement, TStepperRootProps>(function StepperRoot(
+export const StepperRoot = forwardRef<HTMLDivElement, StepperRootProps>(function StepperRoot(
   {
     className,
     completedLabel = 'Completed',

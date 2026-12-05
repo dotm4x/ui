@@ -16,7 +16,7 @@ import { classNames } from '../../internal/helpers/class-names.js'
 
 import { infiniteCanvasContext } from './context.js'
 import { clamp, fitWidth, zoomAround } from './helpers/view.js'
-import type { TCanvasView, TInfiniteCanvasProps } from './types.js'
+import type { CanvasView, InfiniteCanvasProps } from './types.js'
 
 const step = 1.25
 const arrowStep = 40
@@ -52,7 +52,7 @@ function scrolls(target: EventTarget | null, canvas: Element, x: number, y: numb
   return false
 }
 
-export const InfiniteCanvasRoot = forwardRef<HTMLDivElement, TInfiniteCanvasProps>(
+export const InfiniteCanvasRoot = forwardRef<HTMLDivElement, InfiniteCanvasProps>(
   function InfiniteCanvasRoot(
     {
       view: controlled,
@@ -96,7 +96,7 @@ export const InfiniteCanvasRoot = forwardRef<HTMLDivElement, TInfiniteCanvasProp
     }
 
     const change = useCallback(
-      (next: TCanvasView) => {
+      (next: CanvasView) => {
         latest.current = next
         setOwn(next)
         onViewChange?.(next)

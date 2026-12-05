@@ -1,14 +1,14 @@
 'use client'
 
 import {
+  type AnimatedIconComponent,
   Badge,
   Button,
   CopyButton,
   Disclosure,
   Play,
   SegmentedControl,
-  type TAnimatedIconComponent,
-  type TSegmentedControlOption,
+  type SegmentedControlOption,
   useIconAnimation,
 } from '@rayscale/frontier'
 import Link from 'next/link'
@@ -31,10 +31,10 @@ import './icon-page.css'
 const colors = ['default', 'muted', 'success', 'danger'] as const
 const sizes = ['16', '24', '32', '48'] as const
 
-type TColor = (typeof colors)[number]
-type TSize = (typeof sizes)[number]
+type Color = (typeof colors)[number]
+type Size = (typeof sizes)[number]
 
-const colorLabels: { [color in TColor]: string } = {
+const colorLabels: { [color in Color]: string } = {
   default: 'Default',
   muted: 'Muted',
   success: 'Success',
@@ -43,11 +43,11 @@ const colorLabels: { [color in TColor]: string } = {
 
 const sizeOptions = sizes.map(
   (size) => ({ label: size, value: size }) as const,
-) satisfies readonly TSegmentedControlOption<TSize>[]
+) satisfies readonly SegmentedControlOption<Size>[]
 
 const colorOptions = colors.map(
   (color) => ({ label: colorLabels[color], value: color }) as const,
-) satisfies readonly TSegmentedControlOption<TColor>[]
+) satisfies readonly SegmentedControlOption<Color>[]
 
 export interface IconPageProps {
   /** Kebab-case icon name from the route. */
@@ -57,8 +57,8 @@ export interface IconPageProps {
 /** Interactive preview, copy actions, and metadata for one icon. */
 export function IconPage({ name }: IconPageProps): ReactElement | null {
   const entry = iconCatalogByName.get(name)
-  const [size, setSize] = useState<TSize>('24')
-  const [color, setColor] = useState<TColor>('default')
+  const [size, setSize] = useState<Size>('24')
+  const [color, setColor] = useState<Color>('default')
 
   const terms = useMemo(() => {
     if (!entry) {
@@ -83,7 +83,7 @@ export function IconPage({ name }: IconPageProps): ReactElement | null {
   }
 
   const animation = useIconAnimation()
-  const Current = entry.iconComponent as TAnimatedIconComponent
+  const Current = entry.iconComponent as AnimatedIconComponent
 
   return (
     <div className="icon-page">

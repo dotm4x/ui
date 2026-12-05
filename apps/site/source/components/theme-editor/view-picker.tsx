@@ -10,7 +10,7 @@ import {
 } from '@rayscale/frontier'
 import { type CSSProperties, type ReactElement, useState } from 'react'
 
-import { type TView, views } from './view-list.ts'
+import { type View, views } from './view-list.ts'
 
 function Thumb({
   view,
@@ -53,8 +53,8 @@ export function ViewPicker({
   mode,
   style,
 }: {
-  value: TView
-  onChange: (view: TView) => void
+  value: View
+  onChange: (view: View) => void
   mode: 'dark' | 'light'
   /** The variables of the theme, for the thumbnails. */
   style: CSSProperties

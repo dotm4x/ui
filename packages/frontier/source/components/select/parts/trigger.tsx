@@ -5,13 +5,13 @@ import { ChevronDown } from '../../../icons/index.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { AutoSize } from '../../../internal/primitives/auto-size/auto-size.js'
 import type {
-  TSelectIconProps,
-  TSelectLabelProps,
-  TSelectTriggerProps,
-  TSelectValueProps,
+  SelectIconProps,
+  SelectLabelProps,
+  SelectTriggerProps,
+  SelectValueProps,
 } from '../types.js'
 
-export const SelectLabel = forwardRef<HTMLDivElement, TSelectLabelProps>(function SelectLabel(
+export const SelectLabel = forwardRef<HTMLDivElement, SelectLabelProps>(function SelectLabel(
   { className, ...props },
   ref,
 ) {
@@ -24,7 +24,7 @@ export const SelectLabel = forwardRef<HTMLDivElement, TSelectLabelProps>(functio
   )
 })
 
-export const SelectTrigger = forwardRef<HTMLButtonElement, TSelectTriggerProps>(
+export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
   function SelectTrigger({ className, ...props }, ref) {
     return (
       <BaseSelect.Trigger
@@ -36,7 +36,7 @@ export const SelectTrigger = forwardRef<HTMLButtonElement, TSelectTriggerProps>(
   },
 )
 
-export const SelectValue = forwardRef<HTMLSpanElement, TSelectValueProps>(function SelectValue(
+export const SelectValue = forwardRef<HTMLSpanElement, SelectValueProps>(function SelectValue(
   { className, ...props },
   ref,
 ) {
@@ -51,7 +51,7 @@ export const SelectValue = forwardRef<HTMLSpanElement, TSelectValueProps>(functi
   )
 })
 
-export const SelectIcon = forwardRef<HTMLSpanElement, TSelectIconProps>(function SelectIcon(
+export const SelectIcon = forwardRef<HTMLSpanElement, SelectIconProps>(function SelectIcon(
   { className, children, ...props },
   ref,
 ) {

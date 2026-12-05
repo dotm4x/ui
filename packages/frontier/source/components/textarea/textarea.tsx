@@ -7,7 +7,7 @@ import { Field } from '../field/field.js'
 import './textarea.css'
 
 /** Props for a multi-line text input with an optional label, description, and error. */
-export type TTextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
+export type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
   /**
    * Grows and shrinks the field with its content instead of scrolling. Needs `field-sizing` support.
    * @default `false`
@@ -41,7 +41,7 @@ export type TTextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
  * Renders a native textarea with an optional label, description, and error.
  * Forwards its ref to the native textarea.
  */
-export const Textarea = forwardRef<HTMLTextAreaElement, TTextareaProps>(function Textarea(
+export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(
   {
     autoSize = false,
     className,

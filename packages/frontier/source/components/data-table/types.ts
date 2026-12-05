@@ -1,18 +1,18 @@
 import type { Column, ColumnDef, ReactTable, RowData } from '@tanstack/react-table'
 import type { ReactNode } from 'react'
 
-import type { TDataTableFeatures } from './features.js'
+import type { DataTableFeatures } from './features.js'
 
-export interface TDataTableColumnHeaderProps<TData extends RowData, TValue = unknown> {
+export interface DataTableColumnHeaderProps<TData extends RowData, TValue = unknown> {
   /** Column whose sorting state is controlled by the header. */
-  column: Column<TDataTableFeatures, TData, TValue>
+  column: Column<DataTableFeatures, TData, TValue>
   /** Visible header label. */
   title: string
 }
 
-export interface TDataTableViewOptionsProps<TData extends RowData> {
+export interface DataTableViewOptionsProps<TData extends RowData> {
   /** Table instance created by {@link DataTable}. */
-  table: ReactTable<TDataTableFeatures, TData>
+  table: ReactTable<DataTableFeatures, TData>
   /**
    * Trigger label. Defaults to `View`.
    * @default `'View'`
@@ -22,9 +22,9 @@ export interface TDataTableViewOptionsProps<TData extends RowData> {
   className?: string | undefined
 }
 
-export interface TDataTablePaginationProps<TData extends RowData> {
+export interface DataTablePaginationProps<TData extends RowData> {
   /** Table instance created by {@link DataTable}. */
-  table: ReactTable<TDataTableFeatures, TData>
+  table: ReactTable<DataTableFeatures, TData>
   /**
    * Available page sizes. Defaults to 10, 20, 25, 30, 40, and 50.
    * @default 10, 20, 25, 30, 40, 50
@@ -52,12 +52,12 @@ export interface TDataTablePaginationProps<TData extends RowData> {
   getSelectionLabel?: ((selected: number, total: number) => string) | undefined
 }
 
-export interface TDataTableProps<TData extends RowData> extends Pick<
-  TDataTablePaginationProps<TData>,
+export interface DataTableProps<TData extends RowData> extends Pick<
+  DataTablePaginationProps<TData>,
   'getPageLabel' | 'getSelectionLabel' | 'pageSizeLabel'
 > {
   /** Column definitions from TanStack Table. */
-  columns: ColumnDef<TDataTableFeatures, TData>[]
+  columns: ColumnDef<DataTableFeatures, TData>[]
   /** Rows rendered by the table. */
   data: TData[]
   /** Column used by the default filter input. Omit to hide the input. */
@@ -105,5 +105,5 @@ export interface TDataTableProps<TData extends RowData> extends Pick<
    */
   noResultsDescription?: string | undefined
   /** Replaces the default toolbar. */
-  toolbar?: ((table: ReactTable<TDataTableFeatures, TData>) => ReactNode) | undefined
+  toolbar?: ((table: ReactTable<DataTableFeatures, TData>) => ReactNode) | undefined
 }

@@ -1,24 +1,24 @@
 import { createMcpHandler } from 'agents/mcp/server'
 
 import generated from './content.generated.json'
-import type { TContent } from './content.js'
-import { refusal, type TRateLimiter } from './guard.js'
+import type { Content } from './content.js'
+import { type RateLimiter, refusal } from './guard.js'
 import { createServer } from './server.js'
 
-const content: TContent = generated
+const content: Content = generated
 
-interface TEnv {
+interface Env {
   /** Where the site runs, for the preview links. */
   siteUrl: string
   /** The exact path the server answers at. */
   mcpPath: string
-  limiter?: TRateLimiter
+  limiter?: RateLimiter
 }
 
-type THandler = ReturnType<typeof createMcpHandler>
+type Handler = ReturnType<typeof createMcpHandler>
 
 export default {
-  async fetch(request: Request, env: TEnv, context: Parameters<THandler>[2]): Promise<Response> {
+  async fetch(request: Request, env: Env, context: Parameters<Handler>[2]): Promise<Response> {
     if (new URL(request.url).pathname !== env.mcpPath) {
       return new Response(`The Frontier MCP server is at ${env.mcpPath}.`, { status: 404 })
     }

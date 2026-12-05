@@ -1,6 +1,6 @@
 'use client'
 
-import { isColorToken, isSafeValue, type TMode, type TTheme } from '@frontier/themes/theme'
+import { isColorToken, isSafeValue, type Mode, type Theme } from '@frontier/themes/theme'
 import {
   Button,
   ChevronDown,
@@ -16,7 +16,7 @@ import { type ReactElement, useState } from 'react'
 
 import { toHex } from './colors.ts'
 import { LiveColorPicker } from './live-color-picker.tsx'
-import type { TTokenGroup } from './token-groups.ts'
+import type { TokenGroup } from './token-groups.ts'
 import { rangeOf, tokenLabel } from './token-label.ts'
 
 /** A value typed by hand; the theme takes it on Enter or on leaving the field. */
@@ -116,9 +116,9 @@ export function Variables({
   onChange,
   onPreview,
 }: {
-  groups: readonly TTokenGroup[]
-  theme: TTheme
-  mode: TMode
+  groups: readonly TokenGroup[]
+  theme: Theme
+  mode: Mode
   /** What the preview shows for a variable. */
   valueOf: (token: string) => string
   onChange: (token: string, value: string | undefined) => void

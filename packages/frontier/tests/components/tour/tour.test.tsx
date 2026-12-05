@@ -2,9 +2,9 @@ import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { Tour, type TTourStep } from '../../../source/components/tour/index.js'
+import { Tour, type TourStep } from '../../../source/components/tour/index.js'
 
-const steps: readonly TTourStep[] = [
+const steps: readonly TourStep[] = [
   { title: 'Welcome', description: 'A short walk.' },
   { target: '#search', title: 'Search' },
   { target: '#missing', title: 'Settings' },

@@ -1,13 +1,13 @@
 import type { HTMLAttributes, ReactElement, ReactNode } from 'react'
 
 /** Side of the trigger where the card is placed. */
-export type THoverCardSide = 'top' | 'right' | 'bottom' | 'left'
+export type HoverCardSide = 'top' | 'right' | 'bottom' | 'left'
 
 /** Alignment of the card along the chosen side. */
-export type THoverCardAlign = 'start' | 'center' | 'end'
+export type HoverCardAlign = 'start' | 'center' | 'end'
 
 /** Props for the {@link HoverCard} root component. */
-export interface THoverCardProps {
+export interface HoverCardProps {
   /** Hover card parts: `HoverCard.Trigger` and `HoverCard.Content`. */
   children?: ReactNode | undefined
   /**
@@ -32,18 +32,18 @@ export interface THoverCardProps {
 }
 
 /** Props for `HoverCard.Trigger`. */
-export interface THoverCardTriggerProps {
+export interface HoverCardTriggerProps {
   /** A single element that opens the card when it is hovered or focused. */
   children: ReactElement
 }
 
 /** Props for `HoverCard.Content`, which renders the card. */
-export type THoverCardContentProps = HTMLAttributes<HTMLDivElement> & {
+export type HoverCardContentProps = HTMLAttributes<HTMLDivElement> & {
   /**
    * Alignment along the chosen side. Defaults to `center`.
    * @default `'center'`
    */
-  align?: THoverCardAlign | undefined
+  align?: HoverCardAlign | undefined
   /**
    * Distance in pixels to shift the card along the aligned edge. Defaults to `0`.
    * @default `0`
@@ -53,7 +53,7 @@ export type THoverCardContentProps = HTMLAttributes<HTMLDivElement> & {
    * Side of the trigger where the card appears. Defaults to `bottom`.
    * @default `'bottom'`
    */
-  side?: THoverCardSide | undefined
+  side?: HoverCardSide | undefined
   /**
    * Distance in pixels between the trigger and the card. Defaults to `8`.
    * @default `8`

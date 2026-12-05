@@ -5,11 +5,11 @@ import { Button } from '../../button/button.js'
 import { Collapsible } from '../../collapsible/collapsible.js'
 import { Tooltip } from '../../tooltip/tooltip.js'
 import { useSidebarContext } from '../context.js'
-import type { TSidebarSubmenuItemProps, TSidebarSubmenuProps } from '../types.js'
+import type { SidebarSubmenuItemProps, SidebarSubmenuProps } from '../types.js'
 
 import { SidebarItem } from './menu.js'
 
-export const SidebarSubmenu = forwardRef<HTMLDivElement, TSidebarSubmenuProps>(
+export const SidebarSubmenu = forwardRef<HTMLDivElement, SidebarSubmenuProps>(
   function SidebarSubmenu(
     { label, icon, open, defaultOpen = false, onOpenChange, className, children, ...props },
     ref,
@@ -88,7 +88,7 @@ export const SidebarSubmenu = forwardRef<HTMLDivElement, TSidebarSubmenuProps>(
   },
 )
 
-export const SidebarSubmenuItem = forwardRef<HTMLElement, TSidebarSubmenuItemProps>(
+export const SidebarSubmenuItem = forwardRef<HTMLElement, SidebarSubmenuItemProps>(
   function SidebarSubmenuItem({ className, ...props }, ref) {
     return (
       <li className={['frontier-sidebar__submenu-item', className].filter(Boolean).join(' ')}>

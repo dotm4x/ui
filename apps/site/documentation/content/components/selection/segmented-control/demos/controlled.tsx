@@ -1,15 +1,15 @@
 import { SegmentedControl } from '@rayscale/frontier'
 import { useState } from 'react'
 
-type TView = 'list' | 'board'
+type View = 'list' | 'board'
 
-const options: { label: string; value: TView }[] = [
+const options: { label: string; value: View }[] = [
   { label: 'List', value: 'list' },
   { label: 'Board', value: 'board' },
 ]
 
 export default function Controlled() {
-  const [view, setView] = useState<TView>('list')
+  const [view, setView] = useState<View>('list')
 
   return (
     <>

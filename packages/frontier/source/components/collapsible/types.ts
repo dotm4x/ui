@@ -1,7 +1,7 @@
 import type { ComponentPropsWithoutRef, HTMLAttributes, ReactNode } from 'react'
 
 /** Props for {@link Collapsible}, in addition to native `div` attributes. */
-export type TCollapsibleProps = HTMLAttributes<HTMLDivElement> & {
+export type CollapsibleProps = HTMLAttributes<HTMLDivElement> & {
   /** Trigger and content of the collapsible. */
   children?: ReactNode | undefined
   /** Expanded state for controlled use. Omit it to let the component manage its own state. */
@@ -21,7 +21,7 @@ export type TCollapsibleProps = HTMLAttributes<HTMLDivElement> & {
 }
 
 /** Props for {@link CollapsibleTrigger}, in addition to native `button` attributes. */
-export type TCollapsibleTriggerProps = ComponentPropsWithoutRef<'button'>
+export type CollapsibleTriggerProps = ComponentPropsWithoutRef<'button'>
 
 /** Props for {@link CollapsibleContent}, in addition to native `div` attributes. */
-export type TCollapsibleContentProps = HTMLAttributes<HTMLDivElement>
+export type CollapsibleContentProps = HTMLAttributes<HTMLDivElement>

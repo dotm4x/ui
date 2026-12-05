@@ -18,6 +18,12 @@ const namingConvention = [
     custom: { regex: '^T[A-Z][a-zA-Z0-9]+$', match: true },
   },
   { selector: 'typeLike', format: ['PascalCase'] },
+  // Types are named for what they are: the `T` is kept for generic parameters.
+  {
+    selector: ['typeAlias', 'interface'],
+    format: ['PascalCase'],
+    custom: { regex: '^T[A-Z]', match: false },
+  },
   { selector: 'property', modifiers: ['requiresQuotes'], format: null },
   {
     selector: ['classProperty', 'parameterProperty'],

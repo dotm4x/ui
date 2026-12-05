@@ -18,20 +18,20 @@ import { fileItemContext, useFileItem, useFileUploadContext } from '../context.j
 import { formatFileSize } from '../helpers/validation.js'
 import { useObjectUrl } from '../hooks/use-object-url.js'
 import type {
-  TFileUploadClearProps,
-  TFileUploadItemProps,
-  TFileUploadListProps,
-  TFileUploadNameProps,
-  TFileUploadPreviewProps,
-  TFileUploadRemoveProps,
-  TFileUploadSizeProps,
+  FileUploadClearProps,
+  FileUploadItemProps,
+  FileUploadListProps,
+  FileUploadNameProps,
+  FileUploadPreviewProps,
+  FileUploadRemoveProps,
+  FileUploadSizeProps,
 } from '../types.js'
 
 export function FileUploadList({
   children,
   className,
   ...props
-}: TFileUploadListProps): ReactElement {
+}: FileUploadListProps): ReactElement {
   const { select, files, full, multiple, mode, openPicker } = useFileUploadContext()
   const showAddTile = mode === 'media' && select && !(multiple && full)
   let addLabel = 'Add file'
@@ -68,7 +68,7 @@ export function FileUploadItem({
   className,
   file,
   ...props
-}: TFileUploadItemProps): ReactElement {
+}: FileUploadItemProps): ReactElement {
   const reduceMotion = useReducedMotion()
 
   return (
@@ -116,7 +116,7 @@ function getFileIcon(file: File): ElementType {
   return FileIcon
 }
 
-export function FileUploadPreview({ className, ...props }: TFileUploadPreviewProps): ReactElement {
+export function FileUploadPreview({ className, ...props }: FileUploadPreviewProps): ReactElement {
   const file = useFileItem()
   const imageState = file.type.startsWith('image/')
   const imageUrl = useObjectUrl(imageState ? file : null)
@@ -141,7 +141,7 @@ export function FileUploadName({
   className,
   children,
   ...props
-}: TFileUploadNameProps): ReactElement {
+}: FileUploadNameProps): ReactElement {
   const file = useFileItem()
 
   return (
@@ -159,7 +159,7 @@ export function FileUploadSize({
   className,
   children,
   ...props
-}: TFileUploadSizeProps): ReactElement {
+}: FileUploadSizeProps): ReactElement {
   const file = useFileItem()
 
   return (
@@ -174,7 +174,7 @@ export function FileUploadRemove({
   className,
   onClick,
   ...props
-}: TFileUploadRemoveProps): ReactElement {
+}: FileUploadRemoveProps): ReactElement {
   const file = useFileItem()
   const { select, removeFile } = useFileUploadContext()
 
@@ -204,7 +204,7 @@ export function FileUploadClear({
   className,
   onClick,
   ...props
-}: TFileUploadClearProps): ReactElement {
+}: FileUploadClearProps): ReactElement {
   const { select, clearFiles, files } = useFileUploadContext()
 
   return (

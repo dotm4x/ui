@@ -14,7 +14,7 @@ import {
 } from 'react'
 
 import { classNames } from '../../internal/helpers/class-names.js'
-import { type TSelectorBounds, useSelectorDrag } from '../../internal/helpers/use-selector-drag.js'
+import { type SelectorBounds, useSelectorDrag } from '../../internal/helpers/use-selector-drag.js'
 import { springHighlight, springSelector } from '../../styles/motion.js'
 
 import { bottomNavigationContext } from './context.js'
@@ -26,10 +26,10 @@ const selectionWait = 600
 const chaseTime = 500
 
 /** Whether the mark stays put, leaves for another item, or follows one it left for. */
-type TMotion = 'still' | 'travel' | 'chase'
+type Motion = 'still' | 'travel' | 'chase'
 
 /** The mark springs between items, but stays under the pointer while it is dragged. */
-function transitionFor(reduceMotion: boolean | null, dragging: boolean, motion: TMotion) {
+function transitionFor(reduceMotion: boolean | null, dragging: boolean, motion: Motion) {
   // Behind an item that resizes it has to keep up, not spring after it.
   if (reduceMotion || (motion === 'still' && !dragging)) {
     return { duration: 0 }
@@ -44,7 +44,7 @@ function transitionFor(reduceMotion: boolean | null, dragging: boolean, motion: 
 }
 
 /** Layout offsets, so a transform around the bar does not distort the measure. */
-function boundsOf(item: HTMLElement): TSelectorBounds {
+function boundsOf(item: HTMLElement): SelectorBounds {
   return {
     left: item.offsetLeft,
     width: item.offsetWidth,
@@ -61,7 +61,7 @@ export const BottomNavigationList = forwardRef<HTMLUListElement, HTMLAttributes<
   ) {
     const value = useContext(bottomNavigationContext)?.value
     const list = useRef<HTMLUListElement>(null)
-    const [bounds, setBounds] = useState<TSelectorBounds | null>(null)
+    const [bounds, setBounds] = useState<SelectorBounds | null>(null)
     const reduceMotion = useReducedMotion()
     const swallowed = useRef(false)
     // Read through a call: the click in between changes it, which types cannot see.
@@ -89,7 +89,7 @@ export const BottomNavigationList = forwardRef<HTMLUListElement, HTMLAttributes<
       [elementOf],
     )
     // On its way to another item, as opposed to following one that resizes.
-    const [motionKind, setMotionKind] = useState<TMotion>('still')
+    const [motionKind, setMotionKind] = useState<Motion>('still')
     const leftAt = useRef(-Infinity)
     const marked = useRef(value)
     // Where the mark was last measured to, and whether a drag has carried it off since.

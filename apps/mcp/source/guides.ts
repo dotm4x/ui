@@ -1,7 +1,7 @@
-import type { TContent } from './content.js'
+import type { Content } from './content.js'
 
 /** How to add the package to an application and use it. */
-export function installGuide(content: TContent, manager = 'pnpm'): string {
+export function installGuide(content: Content, manager = 'pnpm'): string {
   const add = manager === 'npm' ? 'npm install' : `${manager} add`
 
   return `# Install Frontier

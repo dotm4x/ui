@@ -3,16 +3,16 @@
 import {
   accents,
   answerOf,
+  type Choice,
   corners,
   customAccent,
   density,
   motion,
   shadows,
-  type TChoice,
   withAccent,
   withAnswer,
 } from '@frontier/themes/options'
-import type { TMode, TTheme } from '@frontier/themes/theme'
+import type { Mode, Theme } from '@frontier/themes/theme'
 import {
   Button,
   ColorPicker,
@@ -26,7 +26,7 @@ import {
 } from '@rayscale/frontier'
 import { type ReactElement, type ReactNode, useState } from 'react'
 
-import type { TToken } from '#/components/token-reference/tokens.ts'
+import type { Token } from '#/components/token-reference/tokens.ts'
 
 import { FontPicker } from './font-picker.tsx'
 import { LiveColorPicker } from './live-color-picker.tsx'
@@ -52,11 +52,11 @@ export function Panel({
   valueOf,
   onSet,
 }: {
-  theme: TTheme
-  onChange: (theme: TTheme) => void
-  mode: TMode
+  theme: Theme
+  onChange: (theme: Theme) => void
+  mode: Mode
   onPreview: (values: { [token: string]: string }) => void
-  tokens: readonly TToken[]
+  tokens: readonly Token[]
   valueOf: (token: string) => string
   onSet: (token: string, value: string | undefined) => void
 }): ReactElement {
@@ -70,7 +70,7 @@ export function Panel({
     (item) => item.colors.light['--frontier-color-primary'] === primary,
   )?.name
 
-  const segmented = (choice: TChoice) => (
+  const segmented = (choice: Choice) => (
     <Section title={choice.label}>
       <SegmentedControl
         aria-label={choice.label}

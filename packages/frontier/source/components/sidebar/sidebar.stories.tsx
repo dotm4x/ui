@@ -28,7 +28,7 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
 function SidebarExample({ defaultOpen = true }: { defaultOpen?: boolean }) {
   return (
@@ -122,7 +122,7 @@ function SidebarExample({ defaultOpen = true }: { defaultOpen?: boolean }) {
   )
 }
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   render: () => <SidebarExample />,
   parameters: {
     docs: {
@@ -134,7 +134,7 @@ export const Default: TStory = {
   },
 }
 
-export const Collapsed: TStory = {
+export const Collapsed: StoryCase = {
   render: () => <SidebarExample defaultOpen={false} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)

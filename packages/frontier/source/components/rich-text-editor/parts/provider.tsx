@@ -6,17 +6,17 @@ import { useExtensionSignalValue } from '@lexical/react/useExtensionSignalValue'
 import { $createParagraphNode, $getRoot, type LexicalEditor } from 'lexical'
 import { type ReactElement, type ReactNode, useEffect, useRef, useState } from 'react'
 
-import { richTextContext, type TRichTextContextValue } from '../context.js'
+import { richTextContext, type RichTextContextValue } from '../context.js'
 import { isSafeLink } from '../helpers/safe-url.js'
 import { $readSelection, emptySelection } from '../helpers/selection.js'
 import { transformers } from '../helpers/transformers.js'
 import { $writeText, parseDocument, readValue } from '../helpers/value.js'
-import type { TRichTextFormat } from '../types.js'
+import type { RichTextFormat } from '../types.js'
 
 /** Marks the updates that load a document, which are not changes people made. */
 const loadTag = 'frontier-load'
 
-function load(editor: LexicalEditor, format: TRichTextFormat, value: string): void {
+function load(editor: LexicalEditor, format: RichTextFormat, value: string): void {
   const tag = [loadTag, 'skip-dom-selection']
 
   if (format !== 'json') {
@@ -43,8 +43,8 @@ function load(editor: LexicalEditor, format: TRichTextFormat, value: string): vo
   }
 }
 
-type TProviderProps = Pick<
-  TRichTextContextValue,
+type ProviderProps = Pick<
+  RichTextContextValue,
   'field' | 'format' | 'labels' | 'onImageUpload' | 'placeholder'
 > & {
   children: ReactNode
@@ -65,7 +65,7 @@ export function Provider({
   onValueChange,
   value,
   ...shared
-}: TProviderProps): ReactElement {
+}: ProviderProps): ReactElement {
   const [editor] = useLexicalComposerContext()
   const [text, setText] = useState(value ?? defaultValue)
   const [source, setSource] = useState(false)

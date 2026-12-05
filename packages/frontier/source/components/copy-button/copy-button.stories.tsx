@@ -32,13 +32,13 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: { docs: { description: { story: 'Shows the default example of the copy button.' } } },
 }
 
-export const IconOnly: TStory = {
+export const IconOnly: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -51,7 +51,7 @@ export const IconOnly: TStory = {
   },
 }
 
-export const CustomLabels: TStory = {
+export const CustomLabels: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -65,7 +65,7 @@ export const CustomLabels: TStory = {
   },
 }
 
-export const Outline: TStory = {
+export const Outline: StoryCase = {
   parameters: { docs: { description: { story: 'Shows the outline example of the copy button.' } } },
   args: {
     size: 'medium',

@@ -44,9 +44,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -56,7 +56,7 @@ export const Default: TStory = {
   },
 }
 
-export const Sizes: TStory = {
+export const Sizes: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -100,7 +100,7 @@ export const Sizes: TStory = {
   ),
 }
 
-export const DifferentOptionCounts: TStory = {
+export const DifferentOptionCounts: StoryCase = {
   parameters: {
     docs: {
       description: { story: 'Shows the different option counts example of the segmented control.' },
@@ -167,14 +167,14 @@ function ControlledDemo() {
   )
 }
 
-export const Controlled: TStory = {
+export const Controlled: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the controlled example of the segmented control.' } },
   },
   render: () => <ControlledDemo />,
 }
 
-export const Uncontrolled: TStory = {
+export const Uncontrolled: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the uncontrolled example of the segmented control.' } },
   },
@@ -189,7 +189,7 @@ export const Uncontrolled: TStory = {
   },
 }
 
-export const WithIcons: TStory = {
+export const WithIcons: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the with icons example of the segmented control.' } },
   },
@@ -210,7 +210,7 @@ export const WithIcons: TStory = {
   ),
 }
 
-export const IndividualDisabledOptions: TStory = {
+export const IndividualDisabledOptions: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -229,7 +229,7 @@ export const IndividualDisabledOptions: TStory = {
   },
 }
 
-export const EntireControlDisabled: TStory = {
+export const EntireControlDisabled: StoryCase = {
   parameters: {
     docs: {
       description: { story: 'Shows the entire control disabled example of the segmented control.' },
@@ -247,7 +247,7 @@ export const EntireControlDisabled: TStory = {
   },
 }
 
-export const LongLabelsOrWiderLayout: TStory = {
+export const LongLabelsOrWiderLayout: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -313,7 +313,7 @@ function InteractivePeriodDemo() {
   )
 }
 
-export const InteractivePeriodSelector: TStory = {
+export const InteractivePeriodSelector: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -360,14 +360,14 @@ function DraggableDemo() {
   )
 }
 
-export const Draggable: TStory = {
+export const Draggable: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the draggable example of the segmented control.' } },
   },
   render: () => <DraggableDemo />,
 }
 
-export const DifferentWidths: TStory = {
+export const DifferentWidths: StoryCase = {
   parameters: {
     docs: {
       description: { story: 'Shows the different widths example of the segmented control.' },

@@ -7,7 +7,7 @@ import { sitePath } from '#/site-path.ts'
 
 import { ComponentPreview } from './component-preview.tsx'
 
-export interface TComponentCard {
+export interface ComponentCard {
   path: string
   title: string
   directory: string | undefined
@@ -19,7 +19,7 @@ export function ComponentCards({
   cards,
   labelledBy,
 }: {
-  cards: readonly TComponentCard[]
+  cards: readonly ComponentCard[]
   labelledBy: string | undefined
 }): ReactElement {
   return (

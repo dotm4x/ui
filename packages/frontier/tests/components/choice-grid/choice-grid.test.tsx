@@ -2,9 +2,9 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
-import { ChoiceGrid, type TChoiceGridProps } from '../../../source/components/choice-grid/index.js'
+import { ChoiceGrid, type ChoiceGridProps } from '../../../source/components/choice-grid/index.js'
 
-const setup = (props: TChoiceGridProps = {}) => {
+const setup = (props: ChoiceGridProps = {}) => {
   render(
     <ChoiceGrid aria-label="Views" {...props}>
       {['Cards', 'Pricing', 'Store'].map((name) => (

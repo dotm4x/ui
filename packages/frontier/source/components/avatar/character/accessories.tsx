@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react'
 
 /** Where an accessory holds on, so that it never has to know the shape under it. */
-export interface TAnchors {
+export interface Anchors {
   /** The middle of the top of the head, and how wide the head is. */
   top: { x: number; y: number; width: number }
   /** The middle between the eyes, the distance from it to each, and the size of one. */
@@ -11,18 +11,18 @@ export interface TAnchors {
 }
 
 /** A component that draws on a character. Its `slot` keeps two of one place from showing. */
-export interface TAccessory {
+export interface Accessory {
   (props: {
     /**
      * Where it holds on to the character.
      */
-    anchors: TAnchors
+    anchors: Anchors
   }): ReactElement
   /** Where it is worn. Of two in one place, the last shows. */
   slot?: 'head' | 'face' | 'ears' | 'neck'
 }
 
-export const Cap: TAccessory = ({ anchors: { top } }) => {
+export const Cap: Accessory = ({ anchors: { top } }) => {
   const r = top.width * 0.3
 
   return (
@@ -37,7 +37,7 @@ export const Cap: TAccessory = ({ anchors: { top } }) => {
 
 Cap.slot = 'head'
 
-export const Crown: TAccessory = ({ anchors: { top } }) => {
+export const Crown: Accessory = ({ anchors: { top } }) => {
   const half = top.width * 0.22
   const base = top.y + 4
 
@@ -54,7 +54,7 @@ export const Crown: TAccessory = ({ anchors: { top } }) => {
 
 Crown.slot = 'head'
 
-export const Sprout: TAccessory = ({ anchors: { top } }) => (
+export const Sprout: Accessory = ({ anchors: { top } }) => (
   <g transform={`translate(${String(top.x)} ${String(top.y + 2)})`}>
     <path d="M0 2v-9" stroke="#3d7a2a" strokeWidth={2.2} strokeLinecap="round" />
     <path d="M0-6c-9 1-11-6-11-6s9-3 11 6ZM0-6c9 1 11-6 11-6s-9-3-11 6Z" fill="#6cbb3c" />
@@ -62,7 +62,7 @@ export const Sprout: TAccessory = ({ anchors: { top } }) => (
 )
 Sprout.slot = 'head'
 
-export const Glasses: TAccessory = ({ anchors: { eyes } }) => {
+export const Glasses: Accessory = ({ anchors: { eyes } }) => {
   const r = Math.max(eyes.size * 1.5, 5.5)
   const gap = Math.max(eyes.gap, r + 1)
 
@@ -77,7 +77,7 @@ export const Glasses: TAccessory = ({ anchors: { eyes } }) => {
 
 Glasses.slot = 'face'
 
-export const Headphones: TAccessory = ({ anchors: { sides, top } }) => (
+export const Headphones: Accessory = ({ anchors: { sides, top } }) => (
   <g>
     <path
       d={`M${String(sides.left + 1)} ${String(sides.y)}C${String(sides.left)} ${String(top.y - 8)} ${String(sides.right)} ${String(top.y - 8)} ${String(sides.right - 1)} ${String(sides.y)}`}
@@ -91,7 +91,7 @@ export const Headphones: TAccessory = ({ anchors: { sides, top } }) => (
 )
 Headphones.slot = 'ears'
 
-export const Bow: TAccessory = ({ anchors: { top } }) => (
+export const Bow: Accessory = ({ anchors: { top } }) => (
   <g transform={`translate(${String(top.x + top.width * 0.2)} ${String(top.y + 5)}) rotate(18)`}>
     <path
       d="M0 0-10-6v12ZM0 0l10-6v12Z"
@@ -105,7 +105,7 @@ export const Bow: TAccessory = ({ anchors: { top } }) => (
 )
 Bow.slot = 'head'
 
-export const characterAccessories: readonly TAccessory[] = [
+export const characterAccessories: readonly Accessory[] = [
   Cap,
   Crown,
   Sprout,

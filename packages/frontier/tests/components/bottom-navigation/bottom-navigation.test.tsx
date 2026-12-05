@@ -4,10 +4,10 @@ import { describe, expect, it, vi } from 'vitest'
 
 import {
   BottomNavigation,
-  type TBottomNavigationProps,
+  type BottomNavigationProps,
 } from '../../../source/components/bottom-navigation/index.js'
 
-const bar = (props: TBottomNavigationProps = {}) => (
+const bar = (props: BottomNavigationProps = {}) => (
   <BottomNavigation aria-label="Main" {...props}>
     <BottomNavigation.List>
       <BottomNavigation.Item icon="h" value="home">

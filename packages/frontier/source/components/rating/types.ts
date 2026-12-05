@@ -1,7 +1,7 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 
 /** Props for the {@link Rating} component. */
-export type TRatingProps = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'defaultValue'> & {
+export type RatingProps = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'defaultValue'> & {
   /**
    * Lets people click the rating they already gave to take it back. Defaults to `false`.
    * @default `false`

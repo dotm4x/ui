@@ -8,7 +8,7 @@ import { Field } from '../field/field.js'
 import './input-otp.css'
 
 /** Props for a one-time code input with an optional label, description, and error. */
-export type TInputOTPProps = Omit<
+export type InputOTPProps = Omit<
   ComponentPropsWithoutRef<'input'>,
   'children' | 'maxLength' | 'minLength' | 'onChange' | 'pattern' | 'size' | 'type' | 'value'
 > & {
@@ -64,7 +64,7 @@ function resolveGroups(length: number, groups: readonly number[] | undefined): r
  * Renders a one-time code as a row of single-character slots over one native input, so typing,
  * pasting, autofill, and password managers keep working. Forwards its ref to the native input.
  */
-export const InputOTP = forwardRef<HTMLInputElement, TInputOTPProps>(function InputOTP(
+export const InputOTP = forwardRef<HTMLInputElement, InputOTPProps>(function InputOTP(
   {
     className,
     description,

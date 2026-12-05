@@ -28,9 +28,9 @@ const meta = {
     role: 'note',
   },
   decorators: [
-    (TStory) => (
+    (StoryCase) => (
       <div style={{ width: 520 }}>
-        <TStory />
+        <StoryCase />
       </div>
     ),
   ],
@@ -49,9 +49,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: { docs: { description: { story: 'Shows the default example of the callout.' } } },
 }
 
@@ -74,7 +74,7 @@ const tones = [
   },
 ] as const
 
-export const Tones: TStory = {
+export const Tones: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -97,7 +97,7 @@ export const Tones: TStory = {
   ),
 }
 
-export const WithActions: TStory = {
+export const WithActions: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -124,7 +124,7 @@ export const WithActions: TStory = {
   ),
 }
 
-export const Alert: TStory = {
+export const Alert: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -177,7 +177,7 @@ function DismissibleExample() {
   )
 }
 
-export const Dismissible: TStory = {
+export const Dismissible: StoryCase = {
   parameters: {
     docs: {
       description: {

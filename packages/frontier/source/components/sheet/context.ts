@@ -1,23 +1,23 @@
 import { createContext, type RefObject, useContext } from 'react'
 
-import type { TSheetSide } from './types.js'
+import type { SheetSide } from './types.js'
 
 /** One mounted sheet in the stack, used to close it and the sheets in front of it. */
-export interface TSheetStackEntry {
+export interface SheetStackEntry {
   popupRef: RefObject<HTMLElement | null>
   close: () => void
   closeOnBackdropClickRef: RefObject<boolean>
 }
 
-export interface TSheetContextValue {
+export interface SheetContextValue {
   closeOnBackdropClickRef: RefObject<boolean>
-  side: TSheetSide
-  stackEntry: TSheetStackEntry
+  side: SheetSide
+  stackEntry: SheetStackEntry
 }
 
-export const sheetContext = createContext<TSheetContextValue | null>(null)
+export const sheetContext = createContext<SheetContextValue | null>(null)
 
-export function useSheetContext(componentName: string): TSheetContextValue {
+export function useSheetContext(componentName: string): SheetContextValue {
   const context = useContext(sheetContext)
 
   if (!context) {

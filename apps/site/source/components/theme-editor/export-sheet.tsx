@@ -1,6 +1,6 @@
 'use client'
 
-import { encodeTheme, toCss, toThemeName, type TTheme } from '@frontier/themes/theme'
+import { encodeTheme, type Theme, toCss, toThemeName } from '@frontier/themes/theme'
 import { Button, CopyButton, Input, Sheet, Upload } from '@rayscale/frontier'
 import { type ReactElement, useState } from 'react'
 
@@ -13,8 +13,8 @@ export function ExportSheet({
   theme,
   onChange,
 }: {
-  theme: TTheme
-  onChange: (theme: TTheme) => void
+  theme: Theme
+  onChange: (theme: Theme) => void
 }): ReactElement {
   const [open, setOpen] = useState(false)
   const css = toCss(theme)

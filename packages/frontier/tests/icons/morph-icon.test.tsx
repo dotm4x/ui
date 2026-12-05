@@ -3,6 +3,7 @@ import { useReducedMotion } from 'motion/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import {
+  type AnimatedIconComponent,
   ArrowUp,
   Check,
   ChevronDown,
@@ -15,11 +16,10 @@ import {
   Play,
   Plus,
   Stop,
-  type TAnimatedIconComponent,
   X,
 } from '../../source/icons/index.js'
 
-interface TPlayback {
+interface Playback {
   onUpdate?: (progress: number) => void
   onComplete?: () => void
 }
@@ -31,8 +31,8 @@ const animate = vi.hoisted(() =>
 vi.mock('motion/react', () => ({ animate, useReducedMotion: vi.fn(() => false) }))
 
 /** The playback that the latest morph asked for. */
-function morph(): TPlayback {
-  return animate.mock.lastCall?.[2] as TPlayback
+function morph(): Playback {
+  return animate.mock.lastCall?.[2] as Playback
 }
 
 function paths(): (string | null)[] {
@@ -41,7 +41,7 @@ function paths(): (string | null)[] {
   )
 }
 
-const drawn = (icon: TAnimatedIconComponent) => icon.iconNode.map(([, shape]) => shape.d)
+const drawn = (icon: AnimatedIconComponent) => icon.iconNode.map(([, shape]) => shape.d)
 
 describe('MorphIcon', () => {
   beforeEach(() => {

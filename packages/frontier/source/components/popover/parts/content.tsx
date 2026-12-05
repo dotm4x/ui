@@ -4,9 +4,9 @@ import { forwardRef } from 'react'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { FloatingPopup } from '../../../internal/primitives/floating-popup/floating-popup.js'
 import { Button } from '../../button/button.js'
-import type { TPopoverCloseProps, TPopoverContentProps } from '../types.js'
+import type { PopoverCloseProps, PopoverContentProps } from '../types.js'
 
-export const PopoverContent = forwardRef<HTMLDivElement, TPopoverContentProps>(
+export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
   function PopoverContent(
     {
       side = 'bottom',
@@ -36,7 +36,7 @@ export const PopoverContent = forwardRef<HTMLDivElement, TPopoverContentProps>(
   },
 )
 
-export const PopoverClose = forwardRef<HTMLButtonElement, TPopoverCloseProps>(
+export const PopoverClose = forwardRef<HTMLButtonElement, PopoverCloseProps>(
   function PopoverClose(props, ref) {
     return (
       <BasePopover.Close ref={ref} render={<Button variant="outline" {...props} type="button" />} />

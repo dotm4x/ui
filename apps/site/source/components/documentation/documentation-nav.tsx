@@ -1,16 +1,16 @@
 'use client'
 
-import { Button, PanelLeft, Sheet, Tree, type TTreeNode } from '@rayscale/frontier'
+import { Button, PanelLeft, Sheet, Tree, type TreeNode } from '@rayscale/frontier'
 import { usePathname } from 'next/navigation'
 import { type ReactElement, useMemo, useState } from 'react'
 
 import { renderSidebarIcon } from '#/documentation/icons.tsx'
-import type { TDocumentationNavigationNode } from '#/documentation/types.ts'
+import type { DocumentationNavigationNode } from '#/documentation/types.ts'
 import { sitePath } from '#/site-path.ts'
 
 import { useDocumentationNavigation } from './documentation-provider.tsx'
 
-function toTreeNode(node: TDocumentationNavigationNode): TTreeNode {
+function toTreeNode(node: DocumentationNavigationNode): TreeNode {
   return {
     id: node.id,
     label: node.label,

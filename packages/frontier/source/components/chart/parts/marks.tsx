@@ -1,21 +1,21 @@
 import { type CSSProperties, forwardRef, type ReactElement, useLayoutEffect } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
-import type { TCssCustomProperties } from '../../../internal/helpers/css-custom-properties.js'
+import type { CssCustomProperties } from '../../../internal/helpers/css-custom-properties.js'
 import { useChart, useChartPlot, useChartSeries } from '../context.js'
-import { buildAreaPath, buildBarPath, buildLinePath, type TChartPoint } from '../helpers/paths.js'
+import { buildAreaPath, buildBarPath, buildLinePath, type ChartPoint } from '../helpers/paths.js'
 import { readValue } from '../helpers/series.js'
-import type { TChartAreaProps, TChartBarProps, TChartLineProps } from '../types.js'
+import type { ChartAreaProps, ChartBarProps, ChartLineProps } from '../types.js'
 
 function seriesStyle(
   style: CSSProperties | undefined,
   color: string,
-): CSSProperties & TCssCustomProperties {
+): CSSProperties & CssCustomProperties {
   return { ...style, '--_series-color': color }
 }
 
 /** The point of a series at each position, at the center of the position. */
-function usePoints(dataKey: string): readonly TChartPoint[] {
+function usePoints(dataKey: string): readonly ChartPoint[] {
   const { data } = useChart()
   const { xScale } = useChartPlot()
 
@@ -26,7 +26,7 @@ function usePoints(dataKey: string): readonly TChartPoint[] {
 }
 
 /** The ring that marks the point under the cursor. */
-function ActivePoint({ points }: { points: readonly TChartPoint[] }): ReactElement | null {
+function ActivePoint({ points }: { points: readonly ChartPoint[] }): ReactElement | null {
   const { activeIndex, yScale } = useChartPlot()
   const point = activeIndex === null ? undefined : points[activeIndex]
 
@@ -42,7 +42,7 @@ function ActivePoint({ points }: { points: readonly TChartPoint[] }): ReactEleme
 /** Corner radius of the top of each bar, in pixels. */
 const barRadius = 4
 
-export const ChartBar = forwardRef<SVGGElement, TChartBarProps>(function ChartBar(
+export const ChartBar = forwardRef<SVGGElement, ChartBarProps>(function ChartBar(
   { className, dataKey, style, ...props },
   ref,
 ) {
@@ -99,7 +99,7 @@ export const ChartBar = forwardRef<SVGGElement, TChartBarProps>(function ChartBa
   )
 })
 
-export const ChartLine = forwardRef<SVGGElement, TChartLineProps>(function ChartLine(
+export const ChartLine = forwardRef<SVGGElement, ChartLineProps>(function ChartLine(
   { className, curve = 'monotone', dataKey, dots = false, style, ...props },
   ref,
 ) {
@@ -133,7 +133,7 @@ export const ChartLine = forwardRef<SVGGElement, TChartLineProps>(function Chart
   )
 })
 
-export const ChartArea = forwardRef<SVGGElement, TChartAreaProps>(function ChartArea(
+export const ChartArea = forwardRef<SVGGElement, ChartAreaProps>(function ChartArea(
   { className, curve = 'monotone', dataKey, style, ...props },
   ref,
 ) {

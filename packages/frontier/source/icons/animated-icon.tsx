@@ -6,16 +6,16 @@ import { forwardRef, useCallback, useEffect, useRef } from 'react'
 import { mergeRefs } from './helpers/merge-refs.js'
 import { readSeconds } from './helpers/read-seconds.js'
 import { Icon } from './icon.js'
-import type { TAnimatedIconProps, TIconAnimation, TIconNode } from './types.js'
+import type { AnimatedIconProps, IconAnimation, IconNode } from './types.js'
 
-type TAnimatedIconRenderProps = TAnimatedIconProps & {
-  animation: TIconAnimation
-  iconNode: TIconNode
+type AnimatedIconRenderProps = AnimatedIconProps & {
+  animation: IconAnimation
+  iconNode: IconNode
   loop?: boolean | undefined
 }
 
 /** Starts every track of an animation on the shapes of a drawn icon. */
-function playTracks(svg: SVGSVGElement, animation: TIconAnimation, repeat: number) {
+function playTracks(svg: SVGSVGElement, animation: IconAnimation, repeat: number) {
   const total = readSeconds(svg, '--frontier-duration-slow', 0.8)
   const shapes = Array.from(svg.children) as SVGElement[]
 
@@ -39,7 +39,7 @@ function playTracks(svg: SVGSVGElement, animation: TIconAnimation, repeat: numbe
 }
 
 /** An icon that plays its own animation. A generic `motion` given to it replaces that animation. */
-export const AnimatedIcon = forwardRef<SVGSVGElement, TAnimatedIconRenderProps>(
+export const AnimatedIcon = forwardRef<SVGSVGElement, AnimatedIconRenderProps>(
   function AnimatedIcon(
     { animate: playing, animation, controls, loop, motion, onAnimationStart, ...props },
     ref,

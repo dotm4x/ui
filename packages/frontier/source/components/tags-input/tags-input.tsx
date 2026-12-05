@@ -17,7 +17,7 @@ import '../../internal/styles/visually-hidden.css'
 import './tags-input.css'
 
 /** Props for a field where people write several tags. */
-export type TTagsInputProps = Omit<
+export type TagsInputProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,
   'defaultValue' | 'onChange' | 'type' | 'value'
 > & {
@@ -70,7 +70,7 @@ function getDefaultRemoveLabel(tag: string): string {
  * Ctrl or Command with A selects them all. Repeated and empty tags are ignored. It forwards its ref
  * to the native input.
  */
-export const TagsInput = forwardRef<HTMLInputElement, TTagsInputProps>(function TagsInput(
+export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function TagsInput(
   {
     'aria-describedby': ariaDescribedBy,
     className,

@@ -5,10 +5,10 @@ import { Icon, LoaderCircle } from '../../icons/index.js'
 import './spinner.css'
 
 /** Available loading indicator sizes. */
-export type TSpinnerSize = 'small' | 'medium' | 'large'
+export type SpinnerSize = 'small' | 'medium' | 'large'
 
 /** Props for {@link Spinner}, in addition to native `span` attributes. */
-export type TSpinnerProps = HTMLAttributes<HTMLSpanElement> & {
+export type SpinnerProps = HTMLAttributes<HTMLSpanElement> & {
   /** Additional CSS class for the status element. */
   className?: string | undefined
   /**
@@ -20,11 +20,11 @@ export type TSpinnerProps = HTMLAttributes<HTMLSpanElement> & {
    * Indicator size. Defaults to `medium`.
    * @default `'medium'`
    */
-  size?: TSpinnerSize | undefined
+  size?: SpinnerSize | undefined
 }
 
 /** Renders a decorative loading icon inside an accessible status element. */
-export const Spinner = forwardRef<HTMLSpanElement, TSpinnerProps>(function Spinner(
+export const Spinner = forwardRef<HTMLSpanElement, SpinnerProps>(function Spinner(
   { className, label = 'Loading', size = 'medium', 'aria-label': ariaLabel, ...props },
   ref,
 ) {

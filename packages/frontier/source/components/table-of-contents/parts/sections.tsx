@@ -5,12 +5,12 @@ import { durationBase, easingStandard, springLayout } from '../../../styles/moti
 import { useTableOfContentsContext } from '../context.js'
 import { getFragmentId } from '../helpers/fragment.js'
 import type {
-  TTableOfContentsHeaderProps,
-  TTableOfContentsItemProps,
-  TTableOfContentsListProps,
+  TableOfContentsHeaderProps,
+  TableOfContentsItemProps,
+  TableOfContentsListProps,
 } from '../types.js'
 
-export const TableOfContentsHeader = forwardRef<HTMLHeadingElement, TTableOfContentsHeaderProps>(
+export const TableOfContentsHeader = forwardRef<HTMLHeadingElement, TableOfContentsHeaderProps>(
   function TableOfContentsHeader({ className, ...props }, ref) {
     return (
       <h2
@@ -22,7 +22,7 @@ export const TableOfContentsHeader = forwardRef<HTMLHeadingElement, TTableOfCont
   },
 )
 
-export const TableOfContentsList = forwardRef<HTMLUListElement, TTableOfContentsListProps>(
+export const TableOfContentsList = forwardRef<HTMLUListElement, TableOfContentsListProps>(
   function TableOfContentsList({ className, ...props }, ref) {
     return (
       <ul
@@ -34,7 +34,7 @@ export const TableOfContentsList = forwardRef<HTMLUListElement, TTableOfContents
   },
 )
 
-export const TableOfContentsItem = forwardRef<HTMLAnchorElement, TTableOfContentsItemProps>(
+export const TableOfContentsItem = forwardRef<HTMLAnchorElement, TableOfContentsItemProps>(
   function TableOfContentsItem({ children, className, href, label, onClick, ...props }, ref) {
     const { activeId, handleLinkClick, prefersReducedMotion, reach, side } =
       useTableOfContentsContext()

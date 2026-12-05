@@ -1,7 +1,7 @@
 import { ChevronDown } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import type { TExampleProps } from '../types.ts'
+import type { ExampleProps } from '../types.ts'
 
 const rowStyle = {
   alignItems: 'center',
@@ -11,7 +11,7 @@ const rowStyle = {
   padding: '6px 12px',
 } as const
 
-export default function HierarchyDisclosure({ side }: TExampleProps): ReactElement {
+export default function HierarchyDisclosure({ side }: ExampleProps): ReactElement {
   return (
     <div style={{ display: 'grid', gap: 4, width: '100%' }}>
       <div style={rowStyle}>

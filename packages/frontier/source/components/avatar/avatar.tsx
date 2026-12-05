@@ -1,19 +1,19 @@
 import type { FC } from 'react'
 
 import { AvatarCharacter, AvatarFallback, AvatarImage, AvatarRoot } from './parts/sections.js'
-import type { TAvatarProps } from './types.js'
+import type { AvatarProps } from './types.js'
 
 import './avatar.css'
 
 export type {
-  TAvatarCharacterProps,
-  TAvatarFallbackProps,
-  TAvatarImageProps,
-  TAvatarProps,
-  TAvatarSize,
+  AvatarCharacterProps,
+  AvatarFallbackProps,
+  AvatarImageProps,
+  AvatarProps,
+  AvatarSize,
 } from './types.js'
 
-export interface TAvatarComponent extends FC<TAvatarProps> {
+export interface AvatarComponent extends FC<AvatarProps> {
   /**
    * Shows the avatar image after it loads and accepts native image attributes.
    * Renders no image when both `src` and `srcSet` are omitted.
@@ -29,7 +29,7 @@ export interface TAvatarComponent extends FC<TAvatarProps> {
  * Compound avatar component. Compose `Avatar.Image` and `Avatar.Fallback` as
  * children of the root component.
  */
-export const Avatar: TAvatarComponent = Object.assign(AvatarRoot, {
+export const Avatar: AvatarComponent = Object.assign(AvatarRoot, {
   Image: AvatarImage,
   Fallback: AvatarFallback,
   Character: AvatarCharacter,

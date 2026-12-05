@@ -1,7 +1,7 @@
 import { Button } from '@rayscale/frontier'
 import { type ReactElement, useState } from 'react'
 
-import type { TExampleProps } from '../types.ts'
+import type { ExampleProps } from '../types.ts'
 
 const keyframes = `
 @keyframes guideline-wrong-place { from { opacity: 0; transform: translateX(-56px); } }
@@ -10,7 +10,7 @@ const keyframes = `
 }
 `
 
-export default function MotionFirstFrame({ side }: TExampleProps): ReactElement {
+export default function MotionFirstFrame({ side }: ExampleProps): ReactElement {
   const [run, setRun] = useState(0)
 
   return (

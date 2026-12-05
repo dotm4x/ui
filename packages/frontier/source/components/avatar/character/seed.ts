@@ -19,7 +19,7 @@ const finalize = (state: number): number => {
 }
 
 /** Reads the choices a seed makes. Each key has its own number, so a new one moves no other. */
-export interface TTraits {
+export interface Traits {
   /** A number in `[0, 1)`. */
   (key: string): number
   /** A number from `min` to `max`. */
@@ -30,12 +30,12 @@ export interface TTraits {
   pick: <TItem>(key: string, items: readonly TItem[]) => TItem | undefined
 }
 
-export function traits(seed: string): TTraits {
+export function traits(seed: string): Traits {
   const utf8 = new TextEncoder()
   const text = seed.normalize('NFC').trim().toLowerCase()
   const state = feed(1779033703 ^ text.length, utf8.encode(text))
   const read = ((key: string) =>
-    finalize(feed(feed(state, Uint8Array.of(0xff)), utf8.encode(key))) / 4294967296) as TTraits
+    finalize(feed(feed(state, Uint8Array.of(0xff)), utf8.encode(key))) / 4294967296) as Traits
 
   read.between = (key, min, max) => min + read(key) * (max - min)
   read.whole = (key, min, max) => min + Math.floor(read(key) * (max - min + 1))

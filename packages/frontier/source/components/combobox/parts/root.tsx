@@ -2,7 +2,7 @@ import { Combobox as BaseCombobox } from '@base-ui/react/combobox'
 import { forwardRef, type ReactElement, useMemo } from 'react'
 
 import { Input } from '../../input/input.js'
-import type { TComboboxInputProps, TComboboxOption, TComboboxProps } from '../types.js'
+import type { ComboboxInputProps, ComboboxOption, ComboboxProps } from '../types.js'
 
 export function ComboboxRoot({
   items,
@@ -17,10 +17,10 @@ export function ComboboxRoot({
   required,
   name,
   children,
-}: TComboboxProps): ReactElement {
+}: ComboboxProps): ReactElement {
   const collection = useMemo(
     () =>
-      BaseCombobox.createItems<TComboboxOption, string>(items, {
+      BaseCombobox.createItems<ComboboxOption, string>(items, {
         getValue: (option) => option.value,
         getLabel: (option) => option.label,
       }),
@@ -46,7 +46,7 @@ export function ComboboxRoot({
   )
 }
 
-export const ComboboxInput = forwardRef<HTMLInputElement, TComboboxInputProps>(
+export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(
   function ComboboxInput(
     { children, className, description, error, invalid, label, leadingIcon, ...props },
     ref,

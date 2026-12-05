@@ -1,15 +1,15 @@
 import { type ElementType, forwardRef } from 'react'
 
 import type {
-  TEmptyContentProps,
-  TEmptyDescriptionProps,
-  TEmptyHeaderProps,
-  TEmptyMediaProps,
-  TEmptyRootProps,
-  TEmptyTitleProps,
+  EmptyContentProps,
+  EmptyDescriptionProps,
+  EmptyHeaderProps,
+  EmptyMediaProps,
+  EmptyRootProps,
+  EmptyTitleProps,
 } from '../types.js'
 
-export const EmptyRoot = forwardRef<HTMLDivElement, TEmptyRootProps>(function EmptyRoot(
+export const EmptyRoot = forwardRef<HTMLDivElement, EmptyRootProps>(function EmptyRoot(
   { children, className, variant = 'default', size = 'medium', ...props },
   ref,
 ) {
@@ -29,7 +29,7 @@ export const EmptyRoot = forwardRef<HTMLDivElement, TEmptyRootProps>(function Em
   )
 })
 
-export const EmptyHeader = forwardRef<HTMLDivElement, TEmptyHeaderProps>(function EmptyHeader(
+export const EmptyHeader = forwardRef<HTMLDivElement, EmptyHeaderProps>(function EmptyHeader(
   { children, className, ...props },
   ref,
 ) {
@@ -42,7 +42,7 @@ export const EmptyHeader = forwardRef<HTMLDivElement, TEmptyHeaderProps>(functio
   )
 })
 
-export const EmptyMedia = forwardRef<HTMLDivElement, TEmptyMediaProps>(function EmptyMedia(
+export const EmptyMedia = forwardRef<HTMLDivElement, EmptyMediaProps>(function EmptyMedia(
   { children, className, variant = 'default', ...props },
   ref,
 ) {
@@ -61,7 +61,7 @@ export const EmptyMedia = forwardRef<HTMLDivElement, TEmptyMediaProps>(function 
   )
 })
 
-export const EmptyTitle = forwardRef<HTMLElement, TEmptyTitleProps>(function EmptyTitle(
+export const EmptyTitle = forwardRef<HTMLElement, EmptyTitleProps>(function EmptyTitle(
   { as: Element = 'h3', children, className, ...props },
   ref,
 ) {
@@ -75,7 +75,7 @@ export const EmptyTitle = forwardRef<HTMLElement, TEmptyTitleProps>(function Emp
   )
 })
 
-export const EmptyDescription = forwardRef<HTMLElement, TEmptyDescriptionProps>(
+export const EmptyDescription = forwardRef<HTMLElement, EmptyDescriptionProps>(
   function EmptyDescription({ as: Element = 'p', children, className, ...props }, ref) {
     const Component = Element as ElementType
     const classes = ['frontier-empty__description', className].filter(Boolean).join(' ')
@@ -88,7 +88,7 @@ export const EmptyDescription = forwardRef<HTMLElement, TEmptyDescriptionProps>(
   },
 )
 
-export const EmptyContent = forwardRef<HTMLDivElement, TEmptyContentProps>(function EmptyContent(
+export const EmptyContent = forwardRef<HTMLDivElement, EmptyContentProps>(function EmptyContent(
   { children, className, ...props },
   ref,
 ) {

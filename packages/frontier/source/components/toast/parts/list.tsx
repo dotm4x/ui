@@ -2,7 +2,7 @@ import { Toast as BaseToast } from '@base-ui/react/toast'
 import type { ReactElement } from 'react'
 
 import { Bell, Check, CircleX, Info, TriangleAlert, X } from '../../../icons/index.js'
-import type { TToastData } from '../types.js'
+import type { ToastData } from '../types.js'
 
 // Each icon plays as its notification arrives.
 function VariantIcon(props: { variant: string }): ReactElement {
@@ -21,7 +21,7 @@ function VariantIcon(props: { variant: string }): ReactElement {
 }
 
 export function ToastList(): ReactElement[] {
-  const { toasts } = BaseToast.useToastManager<TToastData>()
+  const { toasts } = BaseToast.useToastManager<ToastData>()
 
   return toasts.map((notification) => {
     const data = notification.data

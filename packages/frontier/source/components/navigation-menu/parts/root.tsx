@@ -3,11 +3,11 @@ import { forwardRef, useState } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { navigationMenuContext } from '../context.js'
-import type { TNavigationMenuProps } from '../types.js'
+import type { NavigationMenuProps } from '../types.js'
 
 import { StackedRoot } from './stacked.js'
 
-export const NavigationMenuRoot = forwardRef<HTMLElement, TNavigationMenuProps>(
+export const NavigationMenuRoot = forwardRef<HTMLElement, NavigationMenuProps>(
   function NavigationMenuRoot(
     {
       value,

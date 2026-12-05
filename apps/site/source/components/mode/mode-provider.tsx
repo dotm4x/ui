@@ -15,24 +15,24 @@ import { modeStorageKey } from './mode-script.ts'
 import { useSystemDark } from './system-mode.ts'
 
 /** What the visitor chose. `system` follows the operating system. */
-export type TModePreference = 'light' | 'dark' | 'system'
+export type ModePreference = 'light' | 'dark' | 'system'
 
 /** The color mode that applies. */
-export type TResolvedMode = 'light' | 'dark'
+export type ResolvedMode = 'light' | 'dark'
 
-export interface TModeContext {
-  preference: TModePreference
-  resolved: TResolvedMode
-  setPreference: (preference: TModePreference) => void
+export interface ModeContext {
+  preference: ModePreference
+  resolved: ResolvedMode
+  setPreference: (preference: ModePreference) => void
 }
 
-const modeContext = createContext<TModeContext | null>(null)
+const modeContext = createContext<ModeContext | null>(null)
 
-function isPreference(value: unknown): value is TModePreference {
+function isPreference(value: unknown): value is ModePreference {
   return value === 'light' || value === 'dark' || value === 'system'
 }
 
-function resolveMode(preference: TModePreference, systemDark: boolean): TResolvedMode {
+function resolveMode(preference: ModePreference, systemDark: boolean): ResolvedMode {
   if (preference !== 'system') {
     return preference
   }
@@ -40,7 +40,7 @@ function resolveMode(preference: TModePreference, systemDark: boolean): TResolve
   return systemDark ? 'dark' : 'light'
 }
 
-function readStoredPreference(): TModePreference {
+function readStoredPreference(): ModePreference {
   try {
     const stored = window.localStorage.getItem(modeStorageKey)
 
@@ -54,7 +54,7 @@ function readStoredPreference(): TModePreference {
 export function ModeProvider({ children }: { children: ReactNode }): ReactElement {
   // The page is rendered once for everyone, so the stored choice is read after it hydrates. An
   // inline script in the document head applies it before the first paint.
-  const [preference, setStoredPreference] = useState<TModePreference>('system')
+  const [preference, setStoredPreference] = useState<ModePreference>('system')
   const [ready, setReady] = useState(false)
   const systemDark = useSystemDark()
   const resolved = resolveMode(preference, systemDark)
@@ -70,7 +70,7 @@ export function ModeProvider({ children }: { children: ReactNode }): ReactElemen
     }
   }, [ready, resolved])
 
-  const setPreference = useCallback((next: TModePreference) => {
+  const setPreference = useCallback((next: ModePreference) => {
     setStoredPreference(next)
 
     try {
@@ -89,7 +89,7 @@ export function ModeProvider({ children }: { children: ReactNode }): ReactElemen
 }
 
 /** Reads the mode and changes it. Must be used inside `ModeProvider`. */
-export function useMode(): TModeContext {
+export function useMode(): ModeContext {
   const context = useContext(modeContext)
 
   if (!context) {

@@ -79,14 +79,14 @@ Use a namespace API when a component has meaningful public parts:
   hovering a part shows what it is for. A comment on the part function is not what a consumer sees.
 
   ```ts
-  export interface TFieldComponent {
+  export interface FieldComponent {
     /** Groups one field's parts and shares its ids and accessible relationships. */
     Root: typeof FieldRoot
     /** Renders the control's label with the required marker. */
     Label: typeof FieldLabel
   }
 
-  export const Field: TFieldComponent = { Root: FieldRoot, Label: FieldLabel }
+  export const Field: FieldComponent = { Root: FieldRoot, Label: FieldLabel }
   ```
 
 ### Interaction primitives
@@ -153,7 +153,7 @@ Follow the workspace naming rules. Package-specific names follow the same conven
 - Files and directories: kebab-case (`radio-group/`, `radio-group.tsx`).
 - React components and namespaces: PascalCase.
 - Variables, functions, hooks, and parameters: camelCase.
-- Named types and interfaces: `T`-prefixed PascalCase (`TButtonProps`, `TDialogState`).
+- Named types and interfaces: PascalCase with no prefix (`ButtonProps`, `DialogState`).
 - Generic parameters: `T`-prefixed PascalCase (`TValue`, `TElement`, `TResult`).
 - Tests and stories: `{component}.test.tsx` and `{component}.stories.tsx`.
 - CSS classes: BEM-inspired with the `frontier-` prefix (`frontier-button`,
@@ -300,9 +300,9 @@ const meta = {
   },
 } satisfies Meta<typeof Button>
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {

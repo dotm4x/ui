@@ -4,9 +4,9 @@ import { join } from 'node:path'
 import type { ReactElement } from 'react'
 
 import { pageTypeNames } from '#/documentation/build/props.ts'
-import { readTypes, type TTypeDoc } from '#/documentation/build/types.ts'
+import { readTypes, type TypeDoc } from '#/documentation/build/types.ts'
 import { contentDirectory } from '#/documentation/pages.ts'
-import type { TDocumentationPage } from '#/documentation/types.ts'
+import type { DocumentationPage } from '#/documentation/types.ts'
 
 import {
   DocumentationTable,
@@ -18,7 +18,7 @@ import {
 } from './documentation-table.tsx'
 import { prose } from './prose.tsx'
 
-function TypeBody({ type }: { type: TTypeDoc }): ReactElement {
+function TypeBody({ type }: { type: TypeDoc }): ReactElement {
   return (
     <>
       {type.description && <p>{prose(type.description)}</p>}
@@ -75,7 +75,7 @@ export async function ApiType({ name }: { name: string }): Promise<ReactElement>
 }
 
 /** The types that the tables of a page name, read from the library. */
-export async function ApiTypes({ page }: { page: TDocumentationPage }): Promise<ReactElement> {
+export async function ApiTypes({ page }: { page: DocumentationPage }): Promise<ReactElement> {
   const source = await readFile(join(contentDirectory, page.file), 'utf8')
   // Those already shown in place are not shown again.
   const shown = new Set(

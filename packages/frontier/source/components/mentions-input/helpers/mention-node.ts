@@ -6,7 +6,7 @@ import {
   type Spread,
 } from 'lexical'
 
-export type TSerializedMentionNode = Spread<
+export type SerializedMentionNode = Spread<
   { mentionId: string; text: string; trigger: string },
   SerializedLexicalNode
 >
@@ -35,11 +35,11 @@ export class MentionNode extends DecoratorNode<null> {
     return new MentionNode(node.text, node.mentionId, node.trigger, node.__key)
   }
 
-  public static override importJSON(serialized: TSerializedMentionNode): MentionNode {
+  public static override importJSON(serialized: SerializedMentionNode): MentionNode {
     return createMentionNode(serialized.text, serialized.mentionId, serialized.trigger)
   }
 
-  public override exportJSON(): TSerializedMentionNode {
+  public override exportJSON(): SerializedMentionNode {
     return {
       ...super.exportJSON(),
       mentionId: this.mentionId,

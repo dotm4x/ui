@@ -1,12 +1,12 @@
 import type { ReactNode, VideoHTMLAttributes } from 'react'
 
-import type { TMediaRootProps } from '../../internal/primitives/media/root.js'
+import type { MediaRootProps } from '../../internal/primitives/media/root.js'
 
-export type TVideoPlayerRootProps = TMediaRootProps
+export type VideoPlayerRootProps = MediaRootProps
 
-export type TVideoPlayerMediaProps = VideoHTMLAttributes<HTMLVideoElement>
+export type VideoPlayerMediaProps = VideoHTMLAttributes<HTMLVideoElement>
 
-export interface TVideoPlayerControlsProps {
+export interface VideoPlayerControlsProps {
   /**
    * Content of `VideoPlayer.Controls`.
    */
@@ -17,9 +17,9 @@ export interface TVideoPlayerControlsProps {
   className?: string | undefined
 }
 
-export type TVideoPlayerProps = Omit<TVideoPlayerRootProps, 'children'> &
+export type VideoPlayerProps = Omit<VideoPlayerRootProps, 'children'> &
   Pick<
-    TVideoPlayerMediaProps,
+    VideoPlayerMediaProps,
     'autoPlay' | 'crossOrigin' | 'loop' | 'muted' | 'poster' | 'preload'
   > & {
     /** Address of the video file. */
@@ -33,5 +33,5 @@ export type TVideoPlayerProps = Omit<TVideoPlayerRootProps, 'children'> &
     /**
      * Image shown before it plays.
      */
-    poster?: TVideoPlayerMediaProps['poster'] | undefined
+    poster?: VideoPlayerMediaProps['poster'] | undefined
   }

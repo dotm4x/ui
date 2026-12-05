@@ -8,24 +8,24 @@ import {
   EmptyRoot,
   EmptyTitle,
 } from './parts/sections.js'
-import type { TEmptyRootProps } from './types.js'
+import type { EmptyRootProps } from './types.js'
 
 import './empty.css'
 
 export type {
-  TEmptyContentProps,
-  TEmptyDescriptionProps,
-  TEmptyHeaderProps,
-  TEmptyMediaProps,
-  TEmptyMediaVariant,
-  TEmptyRootProps,
-  TEmptySize,
-  TEmptyTitleProps,
-  TEmptyVariant,
+  EmptyContentProps,
+  EmptyDescriptionProps,
+  EmptyHeaderProps,
+  EmptyMediaProps,
+  EmptyMediaVariant,
+  EmptyRootProps,
+  EmptySize,
+  EmptyTitleProps,
+  EmptyVariant,
 } from './types.js'
 
-export interface TEmptyComponent extends ForwardRefExoticComponent<
-  TEmptyRootProps & RefAttributes<HTMLDivElement>
+export interface EmptyComponent extends ForwardRefExoticComponent<
+  EmptyRootProps & RefAttributes<HTMLDivElement>
 > {
   /** Renders the region that groups media, title, and description. */
   Header: typeof EmptyHeader
@@ -47,7 +47,7 @@ export interface TEmptyComponent extends ForwardRefExoticComponent<
  * `Empty.Header`, `Empty.Media`, `Empty.Title`, `Empty.Description`, and
  * `Empty.Content`.
  */
-export const Empty: TEmptyComponent = Object.assign(EmptyRoot, {
+export const Empty: EmptyComponent = Object.assign(EmptyRoot, {
   Header: EmptyHeader,
   Media: EmptyMedia,
   Title: EmptyTitle,

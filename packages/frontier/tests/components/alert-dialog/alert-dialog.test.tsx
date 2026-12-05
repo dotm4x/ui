@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import {
   AlertDialog,
-  type TAlertDialogActionProps,
+  type AlertDialogActionProps,
 } from '../../../source/components/alert-dialog/index.js'
 import { Button } from '../../../source/components/button/button.js'
 
@@ -13,7 +13,7 @@ afterEach(() => {
   cleanup()
 })
 
-function renderDialog(action: TAlertDialogActionProps = {}) {
+function renderDialog(action: AlertDialogActionProps = {}) {
   return render(
     <AlertDialog>
       <AlertDialog.Trigger>

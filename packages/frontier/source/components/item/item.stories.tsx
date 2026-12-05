@@ -35,9 +35,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: { docs: { description: { story: 'A person with one action.' } } },
   render: (args) => (
     <Item {...args}>
@@ -59,7 +59,7 @@ export const Default: TStory = {
   ),
 }
 
-export const Links: TStory = {
+export const Links: StoryCase = {
   parameters: {
     docs: { description: { story: 'A list whose items are links, separated by lines.' } },
   },

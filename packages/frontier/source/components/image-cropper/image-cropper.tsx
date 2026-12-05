@@ -11,28 +11,28 @@ import {
 
 import { Minus, Plus } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
-import type { TCssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
+import type { CssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
 import { getPressMoveProps } from '../../internal/helpers/press-move.js'
 import { Slider } from '../slider/slider.js'
 
 import {
   clamp,
   getCropArea,
-  type TImageCropArea,
-  type TImagePoint,
-  type TImageSize,
+  type ImageCropArea,
+  type ImagePoint,
+  type ImageSize,
 } from './helpers/area.js'
 
 import '../../internal/styles/visually-hidden.css'
 import './image-cropper.css'
 
-export type { TImageCropArea } from './helpers/area.js'
+export type { ImageCropArea } from './helpers/area.js'
 
 /** Shape of the part that is kept. A circle is cut as the square around it. */
-export type TImageCropperShape = 'circle' | 'rectangle'
+export type ImageCropperShape = 'circle' | 'rectangle'
 
 /** Props for a frame where people choose which part of a picture to keep. */
-export type TImageCropperProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
+export type ImageCropperProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
   /** Says what the picture shows. */
   alt: string
   /** Address of the picture. */
@@ -68,14 +68,14 @@ export type TImageCropperProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'
    */
   maxZoom?: number | undefined
   /** Called with the part in the frame, in pixels of the picture, each time it changes. */
-  onCropChange?: ((area: TImageCropArea) => void) | undefined
+  onCropChange?: ((area: ImageCropArea) => void) | undefined
   /** Called with the zoom each time people change it. */
   onZoomChange?: ((zoom: number) => void) | undefined
   /**
    * Shape of the part that is kept. Defaults to `rectangle`.
    * @default `'rectangle'`
    */
-  shape?: TImageCropperShape | undefined
+  shape?: ImageCropperShape | undefined
   /**
    * Shows a slider for the zoom under the frame. Defaults to `true`.
    * @default `true`
@@ -95,14 +95,14 @@ const largeKeyStep = 0.1
 const zoomStep = 0.1
 const wheelSpeed = 0.002
 
-const directions = new Map<string, TImagePoint>([
+const directions = new Map<string, ImagePoint>([
   ['ArrowDown', { x: 0, y: 1 }],
   ['ArrowLeft', { x: -1, y: 0 }],
   ['ArrowRight', { x: 1, y: 0 }],
   ['ArrowUp', { x: 0, y: -1 }],
 ])
 
-function getDistance(points: readonly TImagePoint[]): number {
+function getDistance(points: readonly ImagePoint[]): number {
   const [first, second] = points
 
   return first && second ? Math.hypot(first.x - second.x, first.y - second.y) : 0
@@ -113,7 +113,7 @@ function getDistance(points: readonly TImagePoint[]): number {
  * pinch it, turn the wheel, or use the arrow keys and plus and minus. It reports that part in the
  * pixels of the picture, which `cropImage` cuts out. It forwards its ref to the outer element.
  */
-export const ImageCropper = forwardRef<HTMLDivElement, TImageCropperProps>(function ImageCropper(
+export const ImageCropper = forwardRef<HTMLDivElement, ImageCropperProps>(function ImageCropper(
   {
     alt,
     aspect = 1,
@@ -137,9 +137,9 @@ export const ImageCropper = forwardRef<HTMLDivElement, TImageCropperProps>(funct
   const instructionsId = useId()
   const frameRef = useRef<HTMLDivElement>(null)
   const imageRef = useRef<HTMLImageElement>(null)
-  const pointers = useRef(new Map<number, TImagePoint>())
-  const [loaded, setLoaded] = useState<(TImageSize & { src: string }) | null>(null)
-  const [center, setCenter] = useState<TImagePoint | null>(null)
+  const pointers = useRef(new Map<number, ImagePoint>())
+  const [loaded, setLoaded] = useState<(ImageSize & { src: string }) | null>(null)
+  const [center, setCenter] = useState<ImagePoint | null>(null)
   const [internalZoom, setInternalZoom] = useState(defaultZoom)
   const currentZoom = clamp(zoom ?? internalZoom, 1, maxZoom)
   const image = loaded?.src === src ? loaded : null
@@ -286,7 +286,7 @@ export const ImageCropper = forwardRef<HTMLDivElement, TImageCropperProps>(funct
     }
   }
 
-  const frameStyle: TCssCustomProperties = { '--_image-cropper-aspect': String(aspect) }
+  const frameStyle: CssCustomProperties = { '--_image-cropper-aspect': String(aspect) }
 
   return (
     <div

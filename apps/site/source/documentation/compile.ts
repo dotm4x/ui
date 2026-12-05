@@ -11,15 +11,15 @@ import remarkGfm from 'remark-gfm'
 
 import { remarkGuideline } from './guidelines.ts'
 import { contentDirectory, guidelinesDirectory } from './pages.ts'
-import type { TDocumentationPage } from './types.ts'
+import type { DocumentationPage } from './types.ts'
 
-type TContent = ComponentType<{ components?: MDXComponents }>
+type Content = ComponentType<{ components?: MDXComponents }>
 
 /**
  * Compiles a page into a component. A page of the content is MDX. A guideline is plain Markdown,
  * so it is read as Markdown and prepared to be a page. Runs on the server while the site is built.
  */
-export async function compilePage(page: TDocumentationPage): Promise<TContent> {
+export async function compilePage(page: DocumentationPage): Promise<Content> {
   const path = join(contentDirectory, page.file)
   const source = await readFile(path, 'utf8')
   const guideline = page.file.endsWith('.md')

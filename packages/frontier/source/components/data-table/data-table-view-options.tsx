@@ -5,14 +5,14 @@ import { Settings } from '../../icons/index.js'
 import { Button } from '../button/button.js'
 import { DropdownMenu } from '../dropdown-menu/dropdown-menu.js'
 
-import type { TDataTableViewOptionsProps } from './types.js'
+import type { DataTableViewOptionsProps } from './types.js'
 
 /** Menu that toggles the visibility of hideable columns. */
 export function DataTableViewOptions<TData extends RowData>({
   table,
   label = 'View',
   className,
-}: TDataTableViewOptionsProps<TData>): ReactElement | null {
+}: DataTableViewOptionsProps<TData>): ReactElement | null {
   const columns = table.getAllColumns().filter((column) => column.getCanHide())
 
   if (columns.length === 0) {

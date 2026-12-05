@@ -83,17 +83,17 @@ export function rewriteGuidelineLink(url: string, fromFile: string): string {
 }
 
 /** The part of a Markdown syntax tree that the guideline plugin reads and changes. */
-interface TNode {
+interface Node {
   type: string
   depth?: number
   url?: string
   value?: string
   name?: string
   attributes?: { type: string; name: string; value: string }[]
-  children?: TNode[]
+  children?: Node[]
 }
 
-function rewriteLinks(node: TNode, fromFile: string): void {
+function rewriteLinks(node: Node, fromFile: string): void {
   if (node.type === 'link' && node.url !== undefined) {
     node.url = rewriteGuidelineLink(node.url, fromFile)
   }
@@ -103,14 +103,14 @@ function rewriteLinks(node: TNode, fromFile: string): void {
   })
 }
 
-function isDoDontTable(node: TNode): boolean {
+function isDoDontTable(node: Node): boolean {
   const header = node.type === 'table' ? node.children?.[0] : undefined
   const heads = (header?.children ?? []).map((cell) => plainText(cell).trim())
 
   return heads.length === 2 && heads[0] === 'Do' && heads[1] === "Don't"
 }
 
-function plainText(node: TNode): string {
+function plainText(node: Node): string {
   if (node.value !== undefined) {
     return node.value
   }
@@ -124,7 +124,7 @@ function plainText(node: TNode): string {
  * them for each table of the file, in order, and for each row of the table. A table with no
  * examples stays a table.
  */
-function replaceExamples(nodes: TNode[], file: string): TNode[] {
+function replaceExamples(nodes: Node[], file: string): Node[] {
   const tables = guidelineExamples.get(file) ?? []
   let ordinal = 0
 
@@ -159,10 +159,10 @@ function replaceExamples(nodes: TNode[], file: string): TNode[] {
  * Prepares a guideline to be a page. The page header shows the title, so the first heading goes. A
  * later top-level heading becomes a section heading, and links between guidelines point to pages.
  */
-export function remarkGuideline({ file }: { file: string }): (tree: TNode) => void {
+export function remarkGuideline({ file }: { file: string }): (tree: Node) => void {
   return (tree) => {
     let titleRemoved = false
-    const children: TNode[] = []
+    const children: Node[] = []
 
     for (const node of tree.children ?? []) {
       if (node.type === 'heading' && node.depth === 1) {

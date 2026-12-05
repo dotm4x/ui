@@ -103,9 +103,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -132,7 +132,7 @@ export const Default: TStory = {
   ),
 }
 
-export const Dots: TStory = {
+export const Dots: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -159,7 +159,7 @@ export const Dots: TStory = {
   ),
 }
 
-export const SeveralSlides: TStory = {
+export const SeveralSlides: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -189,7 +189,7 @@ export const SeveralSlides: TStory = {
   ),
 }
 
-export const Loop: TStory = {
+export const Loop: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -219,7 +219,7 @@ export const Loop: TStory = {
   ),
 }
 
-export const Vertical: TStory = {
+export const Vertical: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -249,7 +249,7 @@ export const Vertical: TStory = {
   ),
 }
 
-export const Controlled: TStory = {
+export const Controlled: StoryCase = {
   parameters: {
     docs: {
       description: {

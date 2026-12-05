@@ -5,27 +5,27 @@ import type { ReactElement } from 'react'
 import { makeToastApi } from './helpers/controller.js'
 import { ToastList } from './parts/list.js'
 import { toastControllerBrand } from './types.js'
-import type { TToastController, TToastData, TToastProviderProps } from './types.js'
+import type { ToastController, ToastData, ToastProviderProps } from './types.js'
 
 import './toast.css'
 
 export type {
-  TToastAction,
-  TToastApi,
-  TToastController,
-  TToastInput,
-  TToastOptions,
-  TToastPosition,
-  TToastPromiseMessage,
-  TToastPromiseMessages,
-  TToastProviderProps,
-  TToastVariant,
+  ToastAction,
+  ToastApi,
+  ToastController,
+  ToastInput,
+  ToastOptions,
+  ToastPosition,
+  ToastPromiseMessage,
+  ToastPromiseMessages,
+  ToastProviderProps,
+  ToastVariant,
 } from './types.js'
 
-const managers = new WeakMap<TToastController, ToastManager<TToastData>>()
+const managers = new WeakMap<ToastController, ToastManager<ToastData>>()
 
-export function createToastController(): TToastController {
-  const manager = BaseToast.createToastManager<TToastData>()
+export function createToastController(): ToastController {
+  const manager = BaseToast.createToastManager<ToastData>()
   const controller = {
     toast: makeToastApi(manager),
     [toastControllerBrand]: true as const,
@@ -43,7 +43,7 @@ export function ToastProvider({
   defaultDuration = 5000,
   maxToasts = 5,
   controller = defaultController,
-}: TToastProviderProps): ReactElement {
+}: ToastProviderProps): ReactElement {
   const manager = managers.get(controller)
   if (!manager) {
     throw new Error('ToastProvider controller must be created with createToastController().')

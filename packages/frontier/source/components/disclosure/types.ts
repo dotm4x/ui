@@ -1,7 +1,7 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 
 /** Props for {@link Disclosure}, in addition to native `div` attributes. */
-export type TDisclosureProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
+export type DisclosureProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
   /** Visible label of the trigger. */
   title: ReactNode
   /** Content revealed when the section is open. */

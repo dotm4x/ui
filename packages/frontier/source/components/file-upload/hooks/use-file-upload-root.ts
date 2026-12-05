@@ -1,18 +1,18 @@
 import { type ChangeEvent, type DragEvent, useRef, useState } from 'react'
 
-import type { TFileUploadContextValue } from '../context.js'
+import type { FileUploadContextValue } from '../context.js'
 import { hasFileData } from '../helpers/drop.js'
 import {
   describeFileConstraints,
+  type FileUploadRejection,
   mightAcceptDraggedType,
   resolveFileSelection,
-  type TFileUploadRejection,
 } from '../helpers/validation.js'
-import type { TFileUploadMode } from '../types.js'
+import type { FileUploadMode } from '../types.js'
 
 import { useStrayFileDropGuard } from './use-stray-file-drop-guard.js'
 
-interface TUseFileUploadRootOptions {
+interface UseFileUploadRootOptions {
   accept: string | undefined
   defaultValue: File[] | undefined
   disabled: boolean
@@ -20,15 +20,15 @@ interface TUseFileUploadRootOptions {
   maxFileSize: number | undefined
   maxFiles: number | undefined
   minFileSize: number | undefined
-  mode: TFileUploadMode
+  mode: FileUploadMode
   multiple: boolean
   onValueChange: ((files: File[]) => void) | undefined
-  onFilesRejected: ((rejections: TFileUploadRejection[]) => void) | undefined
+  onFilesRejected: ((rejections: FileUploadRejection[]) => void) | undefined
   readOnly: boolean
   value: File[] | undefined
 }
 
-type TFileUploadRootResult = TFileUploadContextValue & {
+type FileUploadRootResult = FileUploadContextValue & {
   handleInputChange: (event: ChangeEvent<HTMLInputElement>) => void
   handleDragEnter: (event: DragEvent<HTMLDivElement>) => void
   handleDragOver: (event: DragEvent<HTMLDivElement>) => void
@@ -50,9 +50,9 @@ export function useFileUploadRoot({
   onFilesRejected,
   readOnly,
   value,
-}: TUseFileUploadRootOptions): TFileUploadRootResult {
+}: UseFileUploadRootOptions): FileUploadRootResult {
   const [internalFiles, setInternalFiles] = useState<File[]>(defaultValue ?? [])
-  const [rejections, setRejections] = useState<TFileUploadRejection[]>([])
+  const [rejections, setRejections] = useState<FileUploadRejection[]>([])
   const [dragging, setIsDragging] = useState(false)
   const [dragRejected, setIsDragRejected] = useState(false)
   const dragDepth = useRef(0)

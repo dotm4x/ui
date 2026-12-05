@@ -2,7 +2,7 @@ import { type CallToolResult, McpServer } from '@modelcontextprotocol/server'
 import { z } from 'zod'
 
 import { checkCode } from './check-code.js'
-import type { TContent } from './content.js'
+import type { Content } from './content.js'
 import { checklistAreas, installGuide, reviewChecklist } from './guides.js'
 import {
   findComponent,
@@ -48,7 +48,7 @@ function found<TResult>(tool: string, query: string, results: TResult[]): TResul
   return results
 }
 
-export function createServer(content: TContent, siteUrl: string): McpServer {
+export function createServer(content: Content, siteUrl: string): McpServer {
   // The content comes from the repository, which may be ahead of what npm has.
   const described =
     content.changes[0]?.version === 'unreleased'

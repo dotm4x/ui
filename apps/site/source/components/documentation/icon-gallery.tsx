@@ -4,17 +4,13 @@ import { Badge, ChoiceGrid, ControlGroup, Input, Select } from '@rayscale/fronti
 import Link from 'next/link'
 import { type ReactElement, useMemo, useState } from 'react'
 
-import {
-  iconCatalog,
-  iconCategories,
-  type TIconCatalogEntry,
-} from '#/documentation/icon-catalog.ts'
+import { iconCatalog, type IconCatalogEntry, iconCategories } from '#/documentation/icon-catalog.ts'
 
 import { HighlightedCode } from './highlighted-code.tsx'
 
 import './icon-gallery.css'
 
-function IconDetail({ entry }: { entry: TIconCatalogEntry }): ReactElement {
+function IconDetail({ entry }: { entry: IconCatalogEntry }): ReactElement {
   const Current = entry.iconComponent
 
   return (

@@ -1,8 +1,8 @@
 import { join } from 'node:path'
 
-import { typeNames } from './types.ts'
+import { readTypes, typeNames } from './types.ts'
 
-export interface TPropDoc {
+export interface PropDoc {
   name: string
   type: string
   required: boolean
@@ -10,28 +10,28 @@ export interface TPropDoc {
   fallback: string | undefined
 }
 
-interface TExtracted extends TPropDoc {
+interface Extracted extends PropDoc {
   written?: string
 }
 
-interface TComponentApi {
-  props?: TExtracted[]
-  parts?: { [part: string]: TComponentApi }
+interface ComponentApi {
+  props?: Extracted[]
+  parts?: { [part: string]: ComponentApi }
 }
 
 const library = join(process.cwd(), '..', '..', 'packages', 'frontier')
 
-let api: Promise<{ [component: string]: TComponentApi }> | undefined
+let api: Promise<{ [component: string]: ComponentApi }> | undefined
 
 // The extractor of the MCP server, so what a page and an assistant say never differ. It
 // type-checks the whole library, so it is loaded only when a page asks and kept from then on.
-async function readApi(): Promise<{ [component: string]: TComponentApi }> {
+async function readApi(): Promise<{ [component: string]: ComponentApi }> {
   const { extractApi } = await import('../../../../mcp/scripts/extract-api.mjs')
-  return extractApi(library).components as { [component: string]: TComponentApi }
+  return extractApi(library).components as { [component: string]: ComponentApi }
 }
 
 /** The props of a component or one of its parts, written as `Avatar.Image`. */
-export async function readProps(of: string): Promise<TPropDoc[]> {
+export async function readProps(of: string): Promise<PropDoc[]> {
   api ??= readApi()
   const components = await api
   const [component = '', ...parts] = of.split('.')
@@ -60,5 +60,7 @@ export async function pageTypeNames(source: string): Promise<string[]> {
   const parts = [...source.matchAll(/<ApiProps of="([^"]+)" \/>/g)].map(([, of = '']) => of)
   const generated = (await Promise.all(parts.map(readProps))).flat().map((prop) => prop.type)
 
-  return typeNames([...rows, ...generated].join('\n'))
+  const types = await readTypes(typeNames([...rows, ...generated].join('\n')))
+
+  return types.map((type) => type.name)
 }

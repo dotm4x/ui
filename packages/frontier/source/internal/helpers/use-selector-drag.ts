@@ -11,33 +11,33 @@ import { readScale } from './read-scale.js'
 
 const dragThreshold = 3
 
-export interface TSelectorBounds {
+export interface SelectorBounds {
   left: number
   width: number
   top?: number | undefined
   height?: number | undefined
 }
 
-interface TSelectorDragState {
+interface SelectorDragState {
   pointerId: number
   startPosition: number
   offset: number
   moved: boolean
 }
 
-export interface TSelectorDragItem<TValue extends string> {
+export interface SelectorDragItem<TValue extends string> {
   value: TValue
   disabled?: boolean | undefined
 }
 
-interface TUseSelectorDragOptions<TValue extends string> {
+interface UseSelectorDragOptions<TValue extends string> {
   containerRef: RefObject<HTMLDivElement | null>
   disabled: boolean
-  indicatorBounds: TSelectorBounds | null
-  getItems: () => readonly TSelectorDragItem<TValue>[]
+  indicatorBounds: SelectorBounds | null
+  getItems: () => readonly SelectorDragItem<TValue>[]
   getItemElement: (value: TValue) => HTMLElement | undefined
-  getItemBounds: (value: TValue) => TSelectorBounds | null
-  onBoundsChange: (bounds: TSelectorBounds) => void
+  getItemBounds: (value: TValue) => SelectorBounds | null
+  onBoundsChange: (bounds: SelectorBounds) => void
   onSelect: (value: TValue) => void
   measureIndicator: () => void
   selectedValue: TValue | undefined
@@ -56,7 +56,7 @@ export function useSelectorDrag<TValue extends string>({
   measureIndicator,
   selectedValue,
   orientation = 'horizontal',
-}: TUseSelectorDragOptions<TValue>): {
+}: UseSelectorDragOptions<TValue>): {
   dragging: boolean
   onPointerDown: (event: ReactPointerEvent<HTMLDivElement>) => void
   onPointerMove: (event: ReactPointerEvent<HTMLDivElement>) => void
@@ -64,13 +64,13 @@ export function useSelectorDrag<TValue extends string>({
   onPointerCancel: (event: ReactPointerEvent<HTMLDivElement>) => void
   onClickCapture: (event: ReactMouseEvent<HTMLDivElement>) => void
 } {
-  const dragRef = useRef<TSelectorDragState | null>(null)
+  const dragRef = useRef<SelectorDragState | null>(null)
   const suppressClickRef = useRef(false)
   const [dragging, setIsDragging] = useState(false)
 
   const getItemAtPosition = useCallback(
     (clientPosition: number) => {
-      let closestItem: TSelectorDragItem<TValue> | undefined
+      let closestItem: SelectorDragItem<TValue> | undefined
       let closestDistance = Number.POSITIVE_INFINITY
 
       for (const item of getItems()) {

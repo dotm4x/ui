@@ -1,14 +1,14 @@
 import type { ToastManager } from '@base-ui/react/toast'
 
-import type { TToastApi, TToastData, TToastInput, TToastOptions, TToastVariant } from '../types.js'
+import type { ToastApi, ToastData, ToastInput, ToastOptions, ToastVariant } from '../types.js'
 
-function inputOptions(input: TToastInput, variant?: TToastVariant): TToastOptions {
+function inputOptions(input: ToastInput, variant?: ToastVariant): ToastOptions {
   return typeof input === 'string'
     ? { description: input, variant }
     : { ...input, variant: variant ?? input.variant }
 }
 
-function toManagerOptions(options: TToastOptions, variant: TToastVariant = 'default') {
+function toManagerOptions(options: ToastOptions, variant: ToastVariant = 'default') {
   const actualVariant = options.variant ?? variant
   return {
     id: options.id,
@@ -26,7 +26,7 @@ function toManagerOptions(options: TToastOptions, variant: TToastVariant = 'defa
   }
 }
 
-function promiseOptions(input: string | TToastOptions, variant: TToastVariant, loading = false) {
+function promiseOptions(input: string | ToastOptions, variant: ToastVariant, loading = false) {
   const options = inputOptions(input, variant)
   return {
     ...toManagerOptions(options, variant),
@@ -34,9 +34,9 @@ function promiseOptions(input: string | TToastOptions, variant: TToastVariant, l
   }
 }
 
-export function makeToastApi(manager: ToastManager<TToastData>): TToastApi {
-  const toast = ((input: TToastInput) =>
-    manager.add(toManagerOptions(inputOptions(input)))) as TToastApi
+export function makeToastApi(manager: ToastManager<ToastData>): ToastApi {
+  const toast = ((input: ToastInput) =>
+    manager.add(toManagerOptions(inputOptions(input)))) as ToastApi
 
   toast.success = (input) => manager.add(toManagerOptions(inputOptions(input, 'success')))
   toast.danger = (input) => manager.add(toManagerOptions(inputOptions(input, 'danger')))

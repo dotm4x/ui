@@ -7,32 +7,32 @@ import { ChartArea, ChartBar, ChartLine } from './parts/marks.js'
 import { ChartPlot } from './parts/plot.js'
 import { ChartRoot } from './parts/root.js'
 import { ChartTooltip } from './parts/tooltip.js'
-import type { TChartRootProps } from './types.js'
+import type { ChartRootProps } from './types.js'
 
 import './chart.css'
 
 export type {
-  TChartAreaProps,
-  TChartBarProps,
-  TChartConfig,
-  TChartCurve,
-  TChartDatum,
-  TChartGridProps,
-  TChartLegendProps,
-  TChartLineProps,
-  TChartMargin,
-  TChartPlotProps,
-  TChartRootProps,
-  TChartSeriesConfig,
-  TChartTooltipInfo,
-  TChartTooltipItem,
-  TChartTooltipProps,
-  TChartXAxisProps,
-  TChartYAxisProps,
+  ChartAreaProps,
+  ChartBarProps,
+  ChartConfig,
+  ChartCurve,
+  ChartDatum,
+  ChartGridProps,
+  ChartLegendProps,
+  ChartLineProps,
+  ChartMargin,
+  ChartPlotProps,
+  ChartRootProps,
+  ChartSeriesConfig,
+  ChartTooltipInfo,
+  ChartTooltipItem,
+  ChartTooltipProps,
+  ChartXAxisProps,
+  ChartYAxisProps,
 } from './types.js'
 
-export interface TChartComponent extends ForwardRefExoticComponent<
-  TChartRootProps & RefAttributes<HTMLDivElement>
+export interface ChartComponent extends ForwardRefExoticComponent<
+  ChartRootProps & RefAttributes<HTMLDivElement>
 > {
   /** The drawing area. It measures its container, scales the data, and gives the marks their place. */
   Plot: typeof ChartPlot
@@ -59,7 +59,7 @@ export interface TChartComponent extends ForwardRefExoticComponent<
  * them. Compose it with `Chart` and `Chart.Plot`, and add the axes, grid, marks, tooltip, and
  * legend you need.
  */
-export const Chart: TChartComponent = Object.assign(ChartRoot, {
+export const Chart: ChartComponent = Object.assign(ChartRoot, {
   Plot: ChartPlot,
   Grid: ChartGrid,
   XAxis: ChartXAxis,

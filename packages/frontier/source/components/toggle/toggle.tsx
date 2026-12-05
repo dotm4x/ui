@@ -7,13 +7,13 @@ import { springInteractive } from '../../styles/motion.js'
 import './toggle.css'
 
 /** Visual appearance of a toggle. */
-export type TToggleVariant = 'default' | 'outline'
+export type ToggleVariant = 'default' | 'outline'
 
 /** Available toggle sizes. */
-export type TToggleSize = 'small' | 'medium' | 'large'
+export type ToggleSize = 'small' | 'medium' | 'large'
 
 /** Props for an independent two-state toggle button. */
-export type TToggleProps = Omit<
+export type ToggleProps = Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
   'aria-pressed' | 'value'
 > & {
@@ -34,16 +34,16 @@ export type TToggleProps = Omit<
    * Visual appearance. Defaults to `default`.
    * @default `'default'`
    */
-  variant?: TToggleVariant | undefined
+  variant?: ToggleVariant | undefined
   /**
    * Visual size. Defaults to `medium`.
    * @default `'medium'`
    */
-  size?: TToggleSize | undefined
+  size?: ToggleSize | undefined
 }
 
 /** Renders an independently controlled two-state button. */
-export const Toggle = forwardRef<HTMLButtonElement, TToggleProps>(function Toggle(
+export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(function Toggle(
   {
     className,
     defaultPressed,

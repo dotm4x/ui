@@ -42,15 +42,15 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: { description: { story: 'A waveform to seek in, with cover, speeds, and volume.' } },
   },
 }
 
-export const Playlist: TStory = {
+export const Playlist: StoryCase = {
   parameters: {
     docs: {
       description: { story: 'Several tracks, which follow one another and can be picked.' },
@@ -67,7 +67,7 @@ export const Playlist: TStory = {
   ),
 }
 
-export const Bar: TStory = {
+export const Bar: StoryCase = {
   args: { variant: 'bar' },
   parameters: {
     docs: {
@@ -76,7 +76,7 @@ export const Bar: TStory = {
   },
 }
 
-export const Composed: TStory = {
+export const Composed: StoryCase = {
   parameters: {
     docs: { description: { story: 'Only the parts you choose, in your order.' } },
   },

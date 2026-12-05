@@ -1,22 +1,22 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 
 /** Variant of the callout, mapped to the semantic color tokens. */
-export type TCalloutVariant = 'info' | 'success' | 'warning' | 'danger'
+export type CalloutVariant = 'info' | 'success' | 'warning' | 'danger'
 
 /** Accessible role of the callout. Defaults to `note`. */
-export type TCalloutRole = 'note' | 'alert' | 'status'
+export type CalloutRole = 'note' | 'alert' | 'status'
 
-export type TCalloutProps = HTMLAttributes<HTMLDivElement> & {
+export type CalloutProps = HTMLAttributes<HTMLDivElement> & {
   /**
    * Semantic variant of the message. Defaults to `info`.
    * @default `'info'`
    */
-  variant?: TCalloutVariant | undefined
+  variant?: CalloutVariant | undefined
   /**
    * Accessible role. Use `alert` only for urgent, time-sensitive messages.
    * @default `'note'`
    */
-  role?: TCalloutRole | undefined
+  role?: CalloutRole | undefined
   /**
    * Shows a button that dismisses the message, and calls this when it is pressed. The callout does
    * not hide itself: remove it in the handler.
@@ -33,21 +33,21 @@ export type TCalloutProps = HTMLAttributes<HTMLDivElement> & {
   children?: ReactNode | undefined
 }
 
-export type TCalloutIconProps = HTMLAttributes<HTMLSpanElement> & {
+export type CalloutIconProps = HTMLAttributes<HTMLSpanElement> & {
   /**
    * Content of `Callout.Icon`.
    */
   children?: ReactNode | undefined
 }
 
-export type TCalloutContentProps = HTMLAttributes<HTMLDivElement> & {
+export type CalloutContentProps = HTMLAttributes<HTMLDivElement> & {
   /**
    * Content of `Callout.Content`.
    */
   children?: ReactNode | undefined
 }
 
-export type TCalloutTitleProps = HTMLAttributes<HTMLElement> & {
+export type CalloutTitleProps = HTMLAttributes<HTMLElement> & {
   /**
    * Element to render. Defaults to `p`.
    * @default `'p'`
@@ -59,7 +59,7 @@ export type TCalloutTitleProps = HTMLAttributes<HTMLElement> & {
   children?: ReactNode | undefined
 }
 
-export type TCalloutActionsProps = HTMLAttributes<HTMLDivElement> & {
+export type CalloutActionsProps = HTMLAttributes<HTMLDivElement> & {
   /**
    * Content of `Callout.Actions`.
    */

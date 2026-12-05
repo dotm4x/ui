@@ -1,15 +1,15 @@
 import { type CSSProperties, type PointerEvent, type ReactElement, useState } from 'react'
 
-import type { TCssCustomProperties } from '../../../internal/helpers/css-custom-properties.js'
+import type { CssCustomProperties } from '../../../internal/helpers/css-custom-properties.js'
 import { CursorCard } from '../../cursor-card/cursor-card.js'
 import { useChart, useChartPlot } from '../context.js'
 import { readValue } from '../helpers/series.js'
-import type { TChartTooltipInfo, TChartTooltipProps } from '../types.js'
+import type { ChartTooltipInfo, ChartTooltipProps } from '../types.js'
 
 function formatValue(
   value: number | null,
   key: string,
-  valueFormat: TChartTooltipProps['valueFormat'],
+  valueFormat: ChartTooltipProps['valueFormat'],
 ): string {
   if (value === null) {
     return '—'
@@ -22,15 +22,15 @@ function DefaultContent({
   info,
   valueFormat,
 }: {
-  info: TChartTooltipInfo
-  valueFormat: TChartTooltipProps['valueFormat']
+  info: ChartTooltipInfo
+  valueFormat: ChartTooltipProps['valueFormat']
 }): ReactElement {
   return (
     <div className="frontier-chart__tooltip">
       <div className="frontier-chart__tooltip-label">{info.label}</div>
       <ul className="frontier-chart__tooltip-list">
         {info.items.map((item) => {
-          const style: CSSProperties & TCssCustomProperties = { '--_series-color': item.color }
+          const style: CSSProperties & CssCustomProperties = { '--_series-color': item.color }
 
           return (
             <li key={item.key} className="frontier-chart__tooltip-item" style={style}>
@@ -52,7 +52,7 @@ export function ChartTooltip({
   side = 'top',
   valueFormat,
   ...props
-}: TChartTooltipProps): ReactElement {
+}: ChartTooltipProps): ReactElement {
   const chart = useChart()
   const { innerHeight, innerWidth, setActiveIndex, xScale } = useChartPlot()
   const [shownIndex, setShownIndex] = useState(0)
@@ -72,7 +72,7 @@ export function ChartTooltip({
     setActiveIndex(index)
   }
 
-  const info: TChartTooltipInfo | null = datum
+  const info: ChartTooltipInfo | null = datum
     ? {
         datum,
         index: shownIndex,

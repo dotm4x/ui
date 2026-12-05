@@ -1,30 +1,30 @@
 import type { HTMLAttributes, ReactElement, ReactNode } from 'react'
 
-import type { TSeparatorOrientation, TSeparatorProps } from '../separator/separator.js'
+import type { SeparatorOrientation, SeparatorProps } from '../separator/separator.js'
 
-/** TLayout direction of the group. */
-export type TControlGroupOrientation = 'horizontal' | 'vertical'
+/** Layout direction of the group. */
+export type ControlGroupOrientation = 'horizontal' | 'vertical'
 
 /** Props for the ControlGroup root. */
-export type TControlGroupProps = Omit<HTMLAttributes<HTMLDivElement>, 'role'> & {
+export type ControlGroupProps = Omit<HTMLAttributes<HTMLDivElement>, 'role'> & {
   /**
-   * TLayout direction. Defaults to `horizontal`.
+   * Layout direction. Defaults to `horizontal`.
    * @default `'horizontal'`
    */
-  orientation?: TControlGroupOrientation | undefined
+  orientation?: ControlGroupOrientation | undefined
 }
 
 /** Props for the ControlGroup separator. */
-export type TControlGroupSeparatorProps = Omit<TSeparatorProps, 'orientation'> & {
+export type ControlGroupSeparatorProps = Omit<SeparatorProps, 'orientation'> & {
   /**
    * Line direction. Defaults to the axis perpendicular to the group.
    * @default perpendicular to the group
    */
-  orientation?: TSeparatorOrientation | undefined
+  orientation?: SeparatorOrientation | undefined
 }
 
 /** Props for the ControlGroup text part. */
-export type TControlGroupTextProps = HTMLAttributes<HTMLSpanElement> & {
+export type ControlGroupTextProps = HTMLAttributes<HTMLSpanElement> & {
   /** Element to render instead of the default `span`. */
   render?: ReactElement<{
     className?: string | undefined

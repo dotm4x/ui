@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { Button } from '../button/button.js'
 import { Select } from '../select/select.js'
 
-import { createToastController, toast, ToastProvider, type TToastPosition } from './toast.js'
+import { createToastController, toast, type ToastPosition, ToastProvider } from './toast.js'
 
 const meta = {
   parameters: {
@@ -17,10 +17,10 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
 function ToastExamples() {
-  const [position, setPosition] = useState<TToastPosition>('bottom-right')
+  const [position, setPosition] = useState<ToastPosition>('bottom-right')
   const [variant, setVariant] = useState<string>('default')
 
   const handleSendToast = () => {
@@ -58,7 +58,7 @@ function ToastExamples() {
             value={position}
             onValueChange={(val) => {
               if (val) {
-                setPosition(val as TToastPosition)
+                setPosition(val as ToastPosition)
               }
             }}
           >
@@ -168,7 +168,7 @@ function MultipleRootsExample() {
   )
 }
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -180,7 +180,7 @@ export const Default: TStory = {
   render: () => <ToastExamples />,
 }
 
-export const MultipleRoots: TStory = {
+export const MultipleRoots: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -191,7 +191,7 @@ export const MultipleRoots: TStory = {
   render: () => <MultipleRootsExample />,
 }
 
-export const Configuration: TStory = {
+export const Configuration: StoryCase = {
   parameters: {
     docs: {
       description: {

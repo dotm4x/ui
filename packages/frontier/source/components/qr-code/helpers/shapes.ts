@@ -1,8 +1,8 @@
 import { encode } from 'uqr'
 
-import type { TQRCodeEyeVariant, TQRCodeOptions, TQRCodeVariant } from '../types.js'
+import type { QRCodeEyeVariant, QRCodeOptions, QRCodeVariant } from '../types.js'
 
-export interface TQRCodeShapes {
+export interface QRCodeShapes {
   /** Side of the whole drawing, in modules. */
   side: number
   /** Corner radius of the background. */
@@ -17,14 +17,14 @@ export interface TQRCodeShapes {
   logo?: { side: number; start: number } | undefined
 }
 
-const eyeFor: { [variant in TQRCodeVariant]: TQRCodeEyeVariant } = {
+const eyeFor: { [variant in QRCodeVariant]: QRCodeEyeVariant } = {
   rounded: 'rounded',
   tiles: 'rounded',
   square: 'square',
 }
 
 /** Corner radii of the ring, its hole, and the center of a marker. */
-const eyeRadii: { [variant in TQRCodeEyeVariant]: [number, number, number] } = {
+const eyeRadii: { [variant in QRCodeEyeVariant]: [number, number, number] } = {
   rounded: [2.25, 1.25, 1],
   circle: [3.5, 2.5, 1.5],
   square: [0, 0, 0],
@@ -70,8 +70,8 @@ export function getQRCodeShapes(
     logoSize = 0.22,
     margin = 4,
     variant = 'rounded',
-  }: TQRCodeOptions = {},
-): TQRCodeShapes {
+  }: QRCodeOptions = {},
+): QRCodeShapes {
   const code = encode(value, { ecc: errorCorrection ?? (logo ? 'H' : 'M'), border: 0 })
   const count = code.size
   const quiet = Math.max(margin, 0)

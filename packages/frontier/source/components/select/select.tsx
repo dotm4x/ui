@@ -2,27 +2,27 @@ import { SelectGroup, SelectGroupLabel, SelectItem, SelectSeparator } from './pa
 import { SelectContent, SelectList } from './parts/popup.js'
 import { SelectRoot } from './parts/root.js'
 import { SelectIcon, SelectLabel, SelectTrigger, SelectValue } from './parts/trigger.js'
-import type { TSelectProps } from './types.js'
+import type { SelectProps } from './types.js'
 
 import '../../internal/styles/floating-surface.css'
 import '../../internal/styles/option-list.css'
 import './select.css'
 
 export type {
-  TSelectContentProps,
-  TSelectGroupLabelProps,
-  TSelectGroupProps,
-  TSelectIconProps,
-  TSelectItemProps,
-  TSelectLabelProps,
-  TSelectListProps,
-  TSelectProps,
-  TSelectSeparatorProps,
-  TSelectTriggerProps,
-  TSelectValueProps,
+  SelectContentProps,
+  SelectGroupLabelProps,
+  SelectGroupProps,
+  SelectIconProps,
+  SelectItemProps,
+  SelectLabelProps,
+  SelectListProps,
+  SelectProps,
+  SelectSeparatorProps,
+  SelectTriggerProps,
+  SelectValueProps,
 } from './types.js'
 
-export interface TSelectComponent extends React.FC<TSelectProps> {
+export interface SelectComponent extends React.FC<SelectProps> {
   /** Renders the accessible label for the select. */
   Label: typeof SelectLabel
   /** Renders the trigger button for opening the select popup. */
@@ -50,7 +50,7 @@ export interface TSelectComponent extends React.FC<TSelectProps> {
  * `Select.Value`, `Select.Icon`, and `Select.Content`. Forwards refs to the
  * DOM element each part renders.
  */
-export const Select: TSelectComponent = Object.assign(SelectRoot, {
+export const Select: SelectComponent = Object.assign(SelectRoot, {
   Label: SelectLabel,
   Trigger: SelectTrigger,
   Value: SelectValue,

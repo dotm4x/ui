@@ -4,11 +4,11 @@ import {
   drawMorph,
   pairStrokes,
   planMorph,
-  type TStroke,
+  type Stroke,
   turn,
 } from '../../source/icons/helpers/auto-morph.js'
 
-const line = (x1: number, y1: number, x2: number, y2: number): TStroke =>
+const line = (x1: number, y1: number, x2: number, y2: number): Stroke =>
   Array.from(
     { length: 48 },
     (_, index) => [x1 + ((x2 - x1) * index) / 47, y1 + ((y2 - y1) * index) / 47] as const,

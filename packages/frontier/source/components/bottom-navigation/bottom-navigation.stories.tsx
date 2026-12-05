@@ -17,9 +17,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: { docs: { story: 'A highlight glides to the current destination.' } },
   render: () => (
     <BottomNavigation aria-label="Main" defaultValue="home" placement="static">
@@ -82,17 +82,17 @@ function Scrolling({ behavior }: { behavior: 'hide' | 'minimize' }): ReactElemen
   )
 }
 
-export const MinimizesOnScroll: TStory = {
+export const MinimizesOnScroll: StoryCase = {
   parameters: { docs: { story: 'Going down, it shrinks to its icons; going up, it grows back.' } },
   render: () => <Scrolling behavior="minimize" />,
 }
 
-export const HidesOnScroll: TStory = {
+export const HidesOnScroll: StoryCase = {
   parameters: { docs: { story: 'Going down, it leaves; going up, it returns.' } },
   render: () => <Scrolling behavior="hide" />,
 }
 
-export const Badges: TStory = {
+export const Badges: StoryCase = {
   parameters: { docs: { story: 'A badge counts what waits at a destination, and is read aloud.' } },
   render: () => (
     <BottomNavigation aria-label="Mail" defaultValue="home" placement="static">
@@ -153,7 +153,7 @@ function Player(): ReactElement {
   )
 }
 
-export const WithPanel: TStory = {
+export const WithPanel: StoryCase = {
   parameters: {
     docs: {
       story: 'A panel of your own floats above the bar, and joins it as the page goes down.',
@@ -162,7 +162,7 @@ export const WithPanel: TStory = {
   render: () => <Player />,
 }
 
-export const WithSearch: TStory = {
+export const WithSearch: StoryCase = {
   parameters: {
     docs: { story: 'A search apart from the destinations opens into a field. Escape closes it.' },
   },

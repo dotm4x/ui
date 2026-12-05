@@ -3,12 +3,12 @@ import userEvent from '@testing-library/user-event'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 
 import {
+  type Signature,
   SignaturePad,
   signatureToSvg,
-  type TSignature,
 } from '../../../source/components/signature-pad/index.js'
 
-const signature: TSignature = [
+const signature: Signature = [
   [
     [10, 10, 0.5],
     [60, 40, 0.5],

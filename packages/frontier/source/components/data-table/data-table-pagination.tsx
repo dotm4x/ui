@@ -6,7 +6,7 @@ import { type ReactElement, useId } from 'react'
 import { Pagination } from '../pagination/pagination.js'
 import { Select } from '../select/select.js'
 
-import type { TDataTablePaginationProps } from './types.js'
+import type { DataTablePaginationProps } from './types.js'
 
 const defaultPageSizes = [10, 20, 25, 30, 40, 50]
 
@@ -19,7 +19,7 @@ export function DataTablePagination<TData extends RowData>({
   getPageLabel = (page, pageCount) => `Page ${String(page)} of ${String(pageCount)}`,
   getSelectionLabel = (selected, total) =>
     `${String(selected)} of ${String(total)} row(s) selected.`,
-}: TDataTablePaginationProps<TData>): ReactElement {
+}: DataTablePaginationProps<TData>): ReactElement {
   const pageSizeLabelId = useId()
   const pageIndex = table.state.pagination.pageIndex
   const pageSize = table.state.pagination.pageSize

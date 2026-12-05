@@ -16,37 +16,37 @@ import {
 } from '../../internal/primitives/menu/menu.js'
 
 import type {
-  TContextMenuCheckboxItemProps,
-  TContextMenuContentProps,
-  TContextMenuGroupLabelProps,
-  TContextMenuGroupProps,
-  TContextMenuItemProps,
-  TContextMenuProps,
-  TContextMenuRadioGroupProps,
-  TContextMenuRadioItemProps,
-  TContextMenuSeparatorProps,
-  TContextMenuSubmenuProps,
-  TContextMenuSubmenuTriggerProps,
-  TContextMenuTriggerProps,
+  ContextMenuCheckboxItemProps,
+  ContextMenuContentProps,
+  ContextMenuGroupLabelProps,
+  ContextMenuGroupProps,
+  ContextMenuItemProps,
+  ContextMenuProps,
+  ContextMenuRadioGroupProps,
+  ContextMenuRadioItemProps,
+  ContextMenuSeparatorProps,
+  ContextMenuSubmenuProps,
+  ContextMenuSubmenuTriggerProps,
+  ContextMenuTriggerProps,
 } from './types.js'
 
 export type {
-  TContextMenuCheckboxItemProps,
-  TContextMenuContentProps,
-  TContextMenuGroupLabelProps,
-  TContextMenuGroupProps,
-  TContextMenuItemProps,
-  TContextMenuProps,
-  TContextMenuRadioGroupProps,
-  TContextMenuRadioItemProps,
-  TContextMenuSeparatorProps,
-  TContextMenuSubmenuProps,
-  TContextMenuSubmenuTriggerProps,
-  TContextMenuTriggerProps,
+  ContextMenuCheckboxItemProps,
+  ContextMenuContentProps,
+  ContextMenuGroupLabelProps,
+  ContextMenuGroupProps,
+  ContextMenuItemProps,
+  ContextMenuProps,
+  ContextMenuRadioGroupProps,
+  ContextMenuRadioItemProps,
+  ContextMenuSeparatorProps,
+  ContextMenuSubmenuProps,
+  ContextMenuSubmenuTriggerProps,
+  ContextMenuTriggerProps,
 } from './types.js'
 import { omitUndefined } from '../../internal/helpers/omit-undefined.js'
 
-function ContextMenuRoot({ open, defaultOpen = false, onOpenChange, children }: TContextMenuProps) {
+function ContextMenuRoot({ open, defaultOpen = false, onOpenChange, children }: ContextMenuProps) {
   return (
     <MenuContextRoot {...omitUndefined({ open, onOpenChange })} defaultOpen={defaultOpen}>
       {children}
@@ -54,31 +54,31 @@ function ContextMenuRoot({ open, defaultOpen = false, onOpenChange, children }: 
   )
 }
 
-const ContextMenuTrigger = forwardRef<HTMLDivElement, TContextMenuTriggerProps>(
+const ContextMenuTrigger = forwardRef<HTMLDivElement, ContextMenuTriggerProps>(
   function ContextMenuTrigger(props, ref) {
     return <MenuContextTrigger ref={ref} {...omitUndefined(props)} />
   },
 )
 
-const ContextMenuContent = forwardRef<HTMLDivElement, TContextMenuContentProps>(
+const ContextMenuContent = forwardRef<HTMLDivElement, ContextMenuContentProps>(
   function ContextMenuContent(props, ref) {
     return <MenuContextPopup ref={ref} {...omitUndefined(props)} />
   },
 )
 
-const ContextMenuItem = forwardRef<HTMLDivElement, TContextMenuItemProps>(
+const ContextMenuItem = forwardRef<HTMLDivElement, ContextMenuItemProps>(
   function ContextMenuItem(props, ref) {
     return <MenuItem ref={ref} {...omitUndefined(props)} />
   },
 )
 
-const ContextMenuGroup = forwardRef<HTMLDivElement, TContextMenuGroupProps>(
+const ContextMenuGroup = forwardRef<HTMLDivElement, ContextMenuGroupProps>(
   function ContextMenuGroup(props, ref) {
     return <MenuGroup ref={ref} {...omitUndefined(props)} />
   },
 )
 
-const ContextMenuCheckboxItem = forwardRef<HTMLDivElement, TContextMenuCheckboxItemProps>(
+const ContextMenuCheckboxItem = forwardRef<HTMLDivElement, ContextMenuCheckboxItemProps>(
   function ContextMenuCheckboxItem({ onCheckedChange, ...props }, ref) {
     return (
       <MenuCheckboxItem
@@ -90,7 +90,7 @@ const ContextMenuCheckboxItem = forwardRef<HTMLDivElement, TContextMenuCheckboxI
   },
 )
 
-const ContextMenuRadioGroup = forwardRef<HTMLDivElement, TContextMenuRadioGroupProps>(
+const ContextMenuRadioGroup = forwardRef<HTMLDivElement, ContextMenuRadioGroupProps>(
   function ContextMenuRadioGroup({ onValueChange, ...props }, ref) {
     return (
       <MenuRadioGroup
@@ -106,19 +106,19 @@ const ContextMenuRadioGroup = forwardRef<HTMLDivElement, TContextMenuRadioGroupP
   },
 )
 
-const ContextMenuRadioItem = forwardRef<HTMLDivElement, TContextMenuRadioItemProps>(
+const ContextMenuRadioItem = forwardRef<HTMLDivElement, ContextMenuRadioItemProps>(
   function ContextMenuRadioItem(props, ref) {
     return <MenuRadioItem ref={ref} {...omitUndefined(props)} />
   },
 )
 
-const ContextMenuGroupLabel = forwardRef<HTMLDivElement, TContextMenuGroupLabelProps>(
+const ContextMenuGroupLabel = forwardRef<HTMLDivElement, ContextMenuGroupLabelProps>(
   function ContextMenuGroupLabel(props, ref) {
     return <MenuGroupLabel ref={ref} {...omitUndefined(props)} />
   },
 )
 
-const ContextMenuSeparator = forwardRef<HTMLDivElement, TContextMenuSeparatorProps>(
+const ContextMenuSeparator = forwardRef<HTMLDivElement, ContextMenuSeparatorProps>(
   function ContextMenuSeparator(props, ref) {
     return <MenuSeparator ref={ref} {...omitUndefined(props)} />
   },
@@ -129,7 +129,7 @@ function ContextMenuSubmenu({
   defaultOpen = false,
   onOpenChange,
   children,
-}: TContextMenuSubmenuProps) {
+}: ContextMenuSubmenuProps) {
   return (
     <MenuSubmenuRoot {...omitUndefined({ open, onOpenChange })} defaultOpen={defaultOpen}>
       {children}
@@ -137,13 +137,13 @@ function ContextMenuSubmenu({
   )
 }
 
-const ContextMenuSubmenuTrigger = forwardRef<HTMLDivElement, TContextMenuSubmenuTriggerProps>(
+const ContextMenuSubmenuTrigger = forwardRef<HTMLDivElement, ContextMenuSubmenuTriggerProps>(
   function ContextMenuSubmenuTrigger(props, ref) {
     return <MenuSubmenuTrigger ref={ref} {...omitUndefined(props)} />
   },
 )
 
-export interface TContextMenuComponent extends React.FC<TContextMenuProps> {
+export interface ContextMenuComponent extends React.FC<ContextMenuProps> {
   /** Renders the trigger region that opens the menu on right click or long press. */
   Trigger: typeof ContextMenuTrigger
   /** Renders the popup container for menu items. */
@@ -175,7 +175,7 @@ export interface TContextMenuComponent extends React.FC<TContextMenuProps> {
  * radio, and submenu parts. The menu opens at the pointer, and submenus open
  * beside their trigger. Forwards refs to the DOM element each part renders.
  */
-export const ContextMenu: TContextMenuComponent = Object.assign(ContextMenuRoot, {
+export const ContextMenu: ContextMenuComponent = Object.assign(ContextMenuRoot, {
   Trigger: ContextMenuTrigger,
   Content: ContextMenuContent,
   Item: ContextMenuItem,

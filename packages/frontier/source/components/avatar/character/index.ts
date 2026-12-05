@@ -1,4 +1,6 @@
 export {
+  type Accessory,
+  type Anchors,
   Bow,
   Cap,
   characterAccessories,
@@ -6,17 +8,18 @@ export {
   Glasses,
   Headphones,
   Sprout,
-  type TAccessory,
-  type TAnchors,
 } from './accessories.js'
-export { defineCast, type TCast } from './cast.js'
-export type { TCharacterProps, TReactions } from './character.js'
+export { type CharacterCast, defineCast } from './cast.js'
+export type { CharacterProps, Reactions } from './character.js'
 export {
   bounce,
+  type Expression,
+  type EyePose,
   Happy,
   Idle,
   Love,
   Mad,
+  type Pose,
   Sad,
   Scared,
   shake,
@@ -25,15 +28,12 @@ export {
   Sleepy,
   Smug,
   Surprised,
-  type TExpression,
-  type TEyePose,
   Thinking,
-  type TPose,
-  type TTrack,
+  type Track,
   Unsure,
   Wink,
 } from './expressions.js'
-export { characterPalette, type TColors } from './palette.js'
-export type { TTraits } from './seed.js'
+export { characterPalette, type Colors } from './palette.js'
+export type { Traits } from './seed.js'
 export * from './shapes.js'
-export type { TLookAt } from './use-gaze.js'
+export type { LookAt } from './use-gaze.js'

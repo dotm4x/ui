@@ -4,14 +4,14 @@ import { Button } from '../../button/button.js'
 import { Tooltip } from '../../tooltip/tooltip.js'
 import { useSidebarContext } from '../context.js'
 import type {
-  TSidebarItemProps,
-  TSidebarMenuActionProps,
-  TSidebarMenuBadgeProps,
-  TSidebarMenuItemProps,
-  TSidebarMenuProps,
+  SidebarItemProps,
+  SidebarMenuActionProps,
+  SidebarMenuBadgeProps,
+  SidebarMenuItemProps,
+  SidebarMenuProps,
 } from '../types.js'
 
-export const SidebarMenu = forwardRef<HTMLUListElement, TSidebarMenuProps>(function SidebarMenu(
+export const SidebarMenu = forwardRef<HTMLUListElement, SidebarMenuProps>(function SidebarMenu(
   { className, ...props },
   ref,
 ) {
@@ -24,7 +24,7 @@ export const SidebarMenu = forwardRef<HTMLUListElement, TSidebarMenuProps>(funct
   )
 })
 
-export const SidebarMenuItem = forwardRef<HTMLLIElement, TSidebarMenuItemProps>(
+export const SidebarMenuItem = forwardRef<HTMLLIElement, SidebarMenuItemProps>(
   function SidebarMenuItem({ className, ...props }, ref) {
     return (
       <li
@@ -36,7 +36,7 @@ export const SidebarMenuItem = forwardRef<HTMLLIElement, TSidebarMenuItemProps>(
   },
 )
 
-export const SidebarItem = forwardRef<HTMLElement, TSidebarItemProps>(function SidebarItem(
+export const SidebarItem = forwardRef<HTMLElement, SidebarItemProps>(function SidebarItem(
   {
     href,
     icon,
@@ -130,7 +130,7 @@ export const SidebarItem = forwardRef<HTMLElement, TSidebarItemProps>(function S
   )
 })
 
-export const SidebarMenuAction = forwardRef<HTMLButtonElement, TSidebarMenuActionProps>(
+export const SidebarMenuAction = forwardRef<HTMLButtonElement, SidebarMenuActionProps>(
   function SidebarMenuAction({ className, ...props }, ref) {
     return (
       <Button
@@ -145,7 +145,7 @@ export const SidebarMenuAction = forwardRef<HTMLButtonElement, TSidebarMenuActio
   },
 )
 
-export const SidebarMenuBadge = forwardRef<HTMLSpanElement, TSidebarMenuBadgeProps>(
+export const SidebarMenuBadge = forwardRef<HTMLSpanElement, SidebarMenuBadgeProps>(
   function SidebarMenuBadge({ className, ...props }, ref) {
     return (
       <span

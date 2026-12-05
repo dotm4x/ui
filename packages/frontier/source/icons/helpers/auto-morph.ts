@@ -1,15 +1,15 @@
-import type { TIconNode } from '../types.js'
+import type { IconNode } from '../types.js'
 
 /** A point of the 24 by 24 canvas. */
-export type TPoint = readonly [number, number]
+export type Point = readonly [number, number]
 
 /** One continuous line, as points evenly spaced along it. */
-export type TStroke = readonly TPoint[]
+export type Stroke = readonly Point[]
 
 /** How one icon becomes another. */
-export type TMorphPlan =
-  | { kind: 'turn'; from: readonly TStroke[]; degrees: number }
-  | { kind: 'morph'; from: readonly TStroke[]; to: readonly TStroke[] }
+export type MorphPlan =
+  | { kind: 'turn'; from: readonly Stroke[]; degrees: number }
+  | { kind: 'morph'; from: readonly Stroke[]; to: readonly Stroke[] }
   | { kind: 'swap' }
 
 const samples = 48
@@ -21,7 +21,7 @@ const farthest = 5.5
 const d = (strings: TemplateStringsArray, ...values: number[]): string =>
   String.raw({ raw: strings }, ...values)
 
-function toPath([tag, attributes]: TIconNode[number]): string {
+function toPath([tag, attributes]: IconNode[number]): string {
   const read = (name: string): number => Number(attributes[name] ?? 0)
 
   if (tag === 'path') {
@@ -70,7 +70,7 @@ function toPath([tag, attributes]: TIconNode[number]): string {
  * The lines of an icon, measured by the browser. It is `undefined` where paths cannot be measured,
  * as on a server.
  */
-export function readStrokes(iconNode: TIconNode): TStroke[] | undefined {
+export function readStrokes(iconNode: IconNode): Stroke[] | undefined {
   if (typeof document === 'undefined') {
     return undefined
   }
@@ -81,7 +81,7 @@ export function readStrokes(iconNode: TIconNode): TStroke[] | undefined {
     return undefined
   }
 
-  const strokes: TStroke[] = []
+  const strokes: Stroke[] = []
 
   for (const node of iconNode) {
     let before = ''
@@ -121,16 +121,16 @@ export function readStrokes(iconNode: TIconNode): TStroke[] | undefined {
   return strokes
 }
 
-function distance(a: TPoint, b: TPoint): number {
+function distance(a: Point, b: Point): number {
   return Math.hypot(a[0] - b[0], a[1] - b[1])
 }
 
-function travel(from: TStroke, to: TStroke): number {
+function travel(from: Stroke, to: Stroke): number {
   return from.reduce((sum, point, index) => sum + distance(point, to[index] ?? point), 0) / samples
 }
 
 /** `to`, drawn from the end and in the direction that moves the points of `from` the least. */
-function align(from: TStroke, to: TStroke): TStroke {
+function align(from: Stroke, to: Stroke): Stroke {
   const reversed = [...to].reverse()
   const options = [to, reversed]
   const [first, last] = [to[0], to.at(-1)]
@@ -154,9 +154,9 @@ function align(from: TStroke, to: TStroke): TStroke {
  * stays still. A line with no partner grows from, or folds into, the closest one.
  */
 export function pairStrokes(
-  from: readonly TStroke[],
-  to: readonly TStroke[],
-): { from: TStroke[]; to: TStroke[] } {
+  from: readonly Stroke[],
+  to: readonly Stroke[],
+): { from: Stroke[]; to: Stroke[] } {
   const options = from
     .flatMap((a, i) => to.map((b, j) => ({ i, j, cost: travel(a, align(a, b)) })))
     .sort((a, b) => a.cost - b.cost)
@@ -191,7 +191,7 @@ export function pairStrokes(
   return { from: pairs.map(([a]) => a), to: pairs.map(([, b]) => b) }
 }
 
-export function turn(strokes: readonly TStroke[], degrees: number): TStroke[] {
+export function turn(strokes: readonly Stroke[], degrees: number): Stroke[] {
   const radians = (degrees * Math.PI) / 180
   const [cos, sin] = [Math.cos(radians), Math.sin(radians)]
 
@@ -205,17 +205,17 @@ export function turn(strokes: readonly TStroke[], degrees: number): TStroke[] {
 }
 
 /** Whether every point of each drawing lies on the other one. */
-function covers(a: readonly TStroke[], b: readonly TStroke[]): boolean {
-  const near = (points: TPoint[], others: TPoint[]): boolean =>
+function covers(a: readonly Stroke[], b: readonly Stroke[]): boolean {
+  const near = (points: Point[], others: Point[]): boolean =>
     points.every((point) => others.some((other) => distance(point, other) < 0.8))
 
   return near(a.flat(), b.flat()) && near(b.flat(), a.flat())
 }
 
 export function planMorph(
-  from: readonly TStroke[] | undefined,
-  to: readonly TStroke[] | undefined,
-): TMorphPlan {
+  from: readonly Stroke[] | undefined,
+  to: readonly Stroke[] | undefined,
+): MorphPlan {
   if (!from?.length || !to?.length) {
     return { kind: 'swap' }
   }
@@ -236,9 +236,9 @@ export function planMorph(
 
 /** The drawing part of the way through a plan, as path data. `progress` goes from `0` to `1`. */
 export function drawMorph(
-  plan: Exclude<TMorphPlan, { kind: 'swap' }>,
+  plan: Exclude<MorphPlan, { kind: 'swap' }>,
   progress: number,
-): { strokes: TStroke[]; paths: string[] } {
+): { strokes: Stroke[]; paths: string[] } {
   const strokes =
     plan.kind === 'turn'
       ? turn(plan.from, plan.degrees * progress)
