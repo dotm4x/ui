@@ -1,11 +1,9 @@
 'use client'
 
-import { Button, Header, NavigationMenu } from '@rayscale/frontier'
+import { Button, Github, Header, NavigationMenu } from '@rayscale/frontier'
 import { usePathname } from 'next/navigation'
 import type { ReactElement } from 'react'
-import { siGithub } from 'simple-icons'
 
-import { BrandIcon } from '#/components/brand-icon/index.js'
 import { Logo } from '#/components/logo/index.js'
 import { ModeToggle } from '#/components/mode/index.js'
 import { SiteSearch } from '#/components/site-search/index.js'
@@ -66,7 +64,7 @@ export function SiteHeader({ search }: TSiteHeaderProps): ReactElement {
           <SiteSearch groups={search} />
           <Button asChild variant="ghost" size="icon">
             <a aria-label="Frontier on GitHub" href="https://github.com/rayscale/frontier">
-              <BrandIcon brand={siGithub} />
+              <Github size={20} />
             </a>
           </Button>
           <ModeToggle />

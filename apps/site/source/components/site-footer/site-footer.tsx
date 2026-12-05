@@ -1,10 +1,8 @@
 'use client'
 
-import { Button, Footer } from '@rayscale/frontier'
+import { Button, Footer, Github } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
-import { siGithub } from 'simple-icons'
 
-import { BrandIcon } from '#/components/brand-icon/index.js'
 import { Logo } from '#/components/logo/index.js'
 import { ModeToggle } from '#/components/mode/index.js'
 import { sitePath } from '#/site-path.js'
@@ -74,7 +72,7 @@ export function SiteFooter(): ReactElement {
         <span className="site-footer__actions">
           <Button asChild variant="ghost" size="icon">
             <a aria-label="Frontier on GitHub" href="https://github.com/rayscale/frontier">
-              <BrandIcon brand={siGithub} />
+              <Github size={20} />
             </a>
           </Button>
           <ModeToggle />

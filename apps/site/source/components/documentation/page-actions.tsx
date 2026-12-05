@@ -4,6 +4,8 @@ import {
   Button,
   Check,
   ChevronDown,
+  Claude,
+  Codex,
   ControlGroup,
   Copy,
   DropdownMenu,
@@ -14,8 +16,6 @@ import { type ReactElement, useState } from 'react'
 
 import { sitePath } from '#/site-path.js'
 
-import { brandIconPaths } from './brand-icons.js'
-
 export interface TPageActionsProps {
   /** The page as Markdown, which is what gets copied. */
   markdown: string
@@ -23,14 +23,6 @@ export interface TPageActionsProps {
   path: string
   /** The whole address of the Markdown, which an assistant can open. */
   url: string
-}
-
-function Brand({ d }: { d: string }): ReactElement {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-      <path d={d} />
-    </svg>
-  )
 }
 
 /** Takes the page elsewhere: to the clipboard, to plain Markdown, or to an assistant. */
@@ -81,7 +73,7 @@ export function PageActions({ markdown, path, url }: TPageActionsProps): ReactEl
               open(`https://chatgpt.com/?q=${prompt}`)
             }}
           >
-            <Brand d={brandIconPaths.codex} />
+            <Codex />
             Open in ChatGPT
           </DropdownMenu.Item>
           <DropdownMenu.Item
@@ -89,7 +81,7 @@ export function PageActions({ markdown, path, url }: TPageActionsProps): ReactEl
               open(`https://claude.ai/new?q=${prompt}`)
             }}
           >
-            <Brand d={brandIconPaths.claude} />
+            <Claude />
             Open in Claude
           </DropdownMenu.Item>
         </DropdownMenu.Content>
