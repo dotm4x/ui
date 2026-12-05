@@ -804,3 +804,37 @@ describe('dragging onto a disabled option', () => {
     expect(screen.getByRole('radio', { name: 'Pro' })).toBeChecked()
   })
 })
+
+describe('a SegmentedControl inside a scaled canvas', () => {
+  it('places the indicator in its own pixels, not in those of the screen', () => {
+    render(
+      <SegmentedControl
+        aria-label="Department"
+        options={[
+          { label: 'All', value: 'all' },
+          { label: 'Men', value: 'men' },
+          { label: 'Women', value: 'women' },
+        ]}
+        defaultValue="men"
+      />,
+    )
+    const group = screen.getByRole('radiogroup')
+    const rect = (left: number, width: number): DOMRect => ({ left, width }) as DOMRect
+
+    // 300 wide, drawn at one and a half times.
+    Object.defineProperty(group, 'offsetWidth', { value: 300 })
+    vi.spyOn(group, 'getBoundingClientRect').mockReturnValue(rect(0, 450))
+    group
+      .querySelectorAll<HTMLElement>('.frontier-segmented-control__item')
+      .forEach((item, index) => {
+        vi.spyOn(item, 'getBoundingClientRect').mockReturnValue(rect(index * 150, 150))
+      })
+    fireEvent(window, new Event('resize'))
+    fireEvent.keyDown(group, { key: 'End' })
+
+    const indicator = group.querySelector<HTMLElement>('.frontier-segmented-control__indicator')
+
+    expect(indicator?.style.left).toBe('200px')
+    expect(indicator?.style.width).toBe('100px')
+  })
+})

@@ -6,6 +6,9 @@ import {
   useRef,
   useState,
 } from 'react'
+
+import { readScale } from './read-scale.js'
+
 const dragThreshold = 3
 
 export interface TSelectorBounds {
@@ -119,9 +122,12 @@ export function useSelectorDrag<TValue extends string>({
       const containerRect = container.getBoundingClientRect()
       const verticalState = orientation === 'vertical'
       const startPosition = verticalState ? event.clientY : event.clientX
+      // The bounds are in the pixels of the container, and the pointer in those of the screen.
+      const scale = readScale(container)
       const indicatorPosition = verticalState
-        ? containerRect.top + container.clientTop + (indicatorBounds.top ?? 0)
-        : containerRect.left + container.clientLeft - container.scrollLeft + indicatorBounds.left
+        ? containerRect.top + (container.clientTop + (indicatorBounds.top ?? 0)) * scale
+        : containerRect.left +
+          (container.clientLeft - container.scrollLeft + indicatorBounds.left) * scale
 
       dragRef.current = {
         pointerId: event.pointerId,
@@ -182,12 +188,12 @@ export function useSelectorDrag<TValue extends string>({
       }
 
       const containerRect = container.getBoundingClientRect()
-      const pointerPosition =
-        clientPosition -
-        (verticalState
-          ? containerRect.top + container.clientTop
-          : containerRect.left + container.clientLeft - container.scrollLeft) -
-        drag.offset
+      const scale = readScale(container)
+      const pointerPosition = verticalState
+        ? (clientPosition - containerRect.top - drag.offset) / scale - container.clientTop
+        : (clientPosition - containerRect.left - drag.offset) / scale -
+          container.clientLeft +
+          container.scrollLeft
 
       if (verticalState) {
         const maximumTop =

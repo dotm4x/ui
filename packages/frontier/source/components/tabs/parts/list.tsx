@@ -12,6 +12,7 @@ import {
 } from 'react'
 
 import { holdInside } from '../../../internal/helpers/hold-inside.js'
+import { readScale } from '../../../internal/helpers/read-scale.js'
 import {
   type TSelectorBounds,
   type TSelectorDragItem,
@@ -93,12 +94,13 @@ export const TabsList = forwardRef<HTMLDivElement, TTabsListProps>(function Tabs
       }
 
       const listRect = list.getBoundingClientRect()
+      const scale = readScale(list)
       const tabRect = tab.getBoundingClientRect()
       return {
-        left: tabRect.left - listRect.left - list.clientLeft + list.scrollLeft,
-        width: tabRect.width,
-        top: tabRect.top - listRect.top - list.clientTop,
-        height: tabRect.height,
+        left: (tabRect.left - listRect.left) / scale - list.clientLeft + list.scrollLeft,
+        width: tabRect.width / scale,
+        top: (tabRect.top - listRect.top) / scale - list.clientTop,
+        height: tabRect.height / scale,
       }
     },
     [getItemElement],
@@ -122,13 +124,14 @@ export const TabsList = forwardRef<HTMLDivElement, TTabsListProps>(function Tabs
 
     const listRect = list.getBoundingClientRect()
     const tabRect = activeTab.getBoundingClientRect()
+    const scale = readScale(list)
     const vertical = list.closest('.frontier-tabs')?.getAttribute('data-orientation') === 'vertical'
     setIsVertical(vertical)
     setIndicatorBounds({
-      left: tabRect.left - listRect.left - list.clientLeft + list.scrollLeft,
-      width: tabRect.width,
-      top: tabRect.top - listRect.top - list.clientTop,
-      height: tabRect.height,
+      left: (tabRect.left - listRect.left) / scale - list.clientLeft + list.scrollLeft,
+      width: tabRect.width / scale,
+      top: (tabRect.top - listRect.top) / scale - list.clientTop,
+      height: tabRect.height / scale,
     })
   }, [])
 

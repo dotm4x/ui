@@ -9,6 +9,7 @@ import {
   useState,
 } from 'react'
 
+import { readScale } from '../../../internal/helpers/read-scale.js'
 import {
   type TSelectorBounds,
   useSelectorDrag,
@@ -107,6 +108,7 @@ export function useSegmentedControl<TValue extends string>({
       }
 
       const containerRect = container.getBoundingClientRect()
+      const scale = readScale(container)
       const itemRect = item.getBoundingClientRect()
       const containerStyle = getComputedStyle(container)
       const paddingLeft = Number.parseFloat(containerStyle.paddingLeft) || 0
@@ -120,8 +122,8 @@ export function useSegmentedControl<TValue extends string>({
       const extendRight = shown && last ? paddingRight : 0
 
       return {
-        left: itemRect.left - containerRect.left - container.clientLeft - extendLeft,
-        width: itemRect.width + extendLeft + extendRight,
+        left: (itemRect.left - containerRect.left) / scale - container.clientLeft - extendLeft,
+        width: itemRect.width / scale + extendLeft + extendRight,
       }
     },
     [options],
