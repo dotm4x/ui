@@ -46,7 +46,7 @@ export function SiteFooter(): ReactElement {
       <Footer.Content className="site-footer__content">
         <Footer.Brand className="site-footer__brand">
           <Logo aria-hidden="false" aria-label="Frontier" role="img" />
-          <p className="site-footer__slogan">Change the look. Keep the manners.</p>
+          <p className="site-footer__slogan">Change the look. Keep the behavior.</p>
           <Button asChild size="small">
             <a href={sitePath('/documentation/installation')}>Get started</a>
           </Button>

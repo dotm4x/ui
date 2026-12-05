@@ -1,6 +1,6 @@
 # Frontier
 
-**Change the look. Keep the manners.**
+**Change the look. Keep the behavior.**
 
 [![npm](https://img.shields.io/npm/v/@rayscale/frontier)](https://www.npmjs.com/package/@rayscale/frontier)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)

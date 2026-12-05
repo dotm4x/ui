@@ -1,6 +1,6 @@
 {
   "name": "frontier-workspace",
-  "description": "Design system that keeps its manners in every theme.",
+  "description": "Design system that keeps its behavior in every theme.",
   "license": "MIT",
   "private": true,
   "type": "module",

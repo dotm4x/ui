@@ -10,7 +10,7 @@ const install = 'pnpm add @rayscale/frontier'
 export function Hero(): ReactElement {
   return (
     <section className="hero" aria-labelledby="home-title">
-      <h1 id="home-title">Change the look. Keep the manners.</h1>
+      <h1 id="home-title">Change the look. Keep the behavior.</h1>
       <p className="hero__lead">
         Accessible components and icons with considered defaults. Start with a design that works,
         and make it your own.

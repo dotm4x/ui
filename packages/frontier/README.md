@@ -1,6 +1,6 @@
 # @rayscale/frontier
 
-**Change the look. Keep the manners.**
+**Change the look. Keep the behavior.**
 
 The React implementation of the Frontier design language: components, icons, and design tokens, built to work together.
 

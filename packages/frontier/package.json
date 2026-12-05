@@ -1,7 +1,7 @@
 {
   "name": "@rayscale/frontier",
   "version": "0.1.0-alpha.6",
-  "description": "Design system that keeps its manners in every theme.",
+  "description": "Design system that keeps its behavior in every theme.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/rayscale/frontier.git",
