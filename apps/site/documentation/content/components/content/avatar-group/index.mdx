@@ -50,19 +50,17 @@ Wrap the avatars in the group to overlap them. Each keeps its own fallback, so i
 
 <Demo name="vertical" />
 
-## API reference
+## Parts
 
 ### AvatarGroup
 
 Renders a `<div>` that arranges its children. It accepts the attributes of a `<div>`. The table lists the props `AvatarGroup` adds.
 
-| Prop          | Type                                              | Default        | Description                                                                           |
-| ------------- | ------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------- |
-| `children`    | `ReactNode`                                       | —              | The avatars.                                                                          |
-| `size`        | `'small' \| 'medium' \| 'large' \| 'extra-large'` | `'medium'`     | Size given to every avatar.                                                           |
-| `max`         | `number`                                          | —              | The most avatars shown. The rest are counted. A value of zero or less hides them all. |
-| `orientation` | `'horizontal' \| 'vertical'`                      | `'horizontal'` | Direction of the overlap.                                                             |
-| `overflow`    | `ReactNode`                                       | `+N`           | Content that replaces the count of hidden avatars.                                    |
+<ApiProps of="AvatarGroup" />
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

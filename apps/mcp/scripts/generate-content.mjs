@@ -46,6 +46,7 @@ function parsePage(source) {
 
 const libraryRoot = join(root, 'packages/frontier')
 const changes = readChanges(root)
+const api = extractApi(libraryRoot)
 const pages = []
 const components = []
 
@@ -57,7 +58,7 @@ for (const file of files(pagesRoot).filter((name) => name.endsWith('.mdx'))) {
     title: meta.title ?? path,
     description: meta.description ?? '',
     // The server reads text: demos, the changelog, and other tags become what they show.
-    body: renderPage(body, join(pagesRoot, path), changes),
+    body: renderPage(body, join(pagesRoot, path), changes, api.components, api.types),
   }
   const [, group, name] = /^components\/([^/]+)\/([^/]+)$/.exec(path) ?? []
 
@@ -106,7 +107,7 @@ writeFileSync(
     version,
     changes,
     blocks: readBlocks(join(root, 'apps/site/source/pages/home/blocks.tsx')),
-    api: extractApi(libraryRoot),
+    api,
   }),
 )
 console.log(

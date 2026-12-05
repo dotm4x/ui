@@ -28,23 +28,15 @@ It reads as text until pressed. Enter keeps the new value, and Escape puts the o
 
 <Demo name="default" />
 
-## API reference
+## Parts
 
 It accepts the attributes of a `span`.
 
-| Prop            | Type                                     | Default   | Description                       |
-| --------------- | ---------------------------------------- | --------- | --------------------------------- |
-| `label`         | `string`                                 | —         | What is edited.                   |
-| `value`         | `string`                                 | —         | Text, in controlled mode.         |
-| `defaultValue`  | `string`                                 | `''`      | Text to start with.               |
-| `onValueChange` | `(value: string) => void`                | —         | Called when a change is saved.    |
-| `onCancel`      | `() => void`                             | —         | Called when it is left unsaved.   |
-| `validate`      | `(value: string) => string \| undefined` | —         | Why a text cannot be saved.       |
-| `multiline`     | `boolean`                                | `false`   | Several lines.                    |
-| `placeholder`   | `string`                                 | `'Empty'` | Text while empty.                 |
-| `disabled`      | `boolean`                                | `false`   | Turns it off.                     |
-| `readOnly`      | `boolean`                                | `false`   | Shows the text without editing.   |
-| `labels`        | `Partial<TInlineEditLabels>`             | —         | Translations of the button names. |
+<ApiProps of="InlineEdit" />
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

@@ -47,22 +47,13 @@ Disabled and read only fields.
 
 <Demo name="disabled" />
 
-## API reference
+## Parts
 
 ### Input
 
 Renders a native `<input>` with an optional label, description, error, and icons. It forwards its ref and the attributes of the input. The table lists the props `Input` adds.
 
-| Prop                      | Type        | Default | Description                                                                  |
-| ------------------------- | ----------- | ------- | ---------------------------------------------------------------------------- |
-| `description`             | `ReactNode` | —       | Helper text associated with the input for assistive technology.              |
-| `error`                   | `ReactNode` | —       | Error message associated with the input. It also marks the input invalid.    |
-| `invalid`                 | `boolean`   | `false` | Marks the input as invalid even when no error is shown.                      |
-| `label`                   | `ReactNode` | —       | Visible label associated with the input.                                     |
-| `leadingIcon`             | `ReactNode` | —       | Content shown before the value.                                              |
-| `leadingIconInteractive`  | `boolean`   | `false` | Keeps the leading content available to assistive technology, for a control.  |
-| `trailingIcon`            | `ReactNode` | —       | Content shown after the value.                                               |
-| `trailingIconInteractive` | `boolean`   | `false` | Keeps the trailing content available to assistive technology, for a control. |
+<ApiProps of="Input" />
 
 ## Accessibility
 

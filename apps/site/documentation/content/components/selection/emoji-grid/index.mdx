@@ -35,27 +35,19 @@ The grid stores no recent emoji: keep them in your app and pass them in `recentE
 
 <Demo name="spanish" />
 
-## API reference
+## Parts
 
 ### EmojiGrid
 
 It accepts the attributes of a `div`. `ref` is forwarded to the outer element.
 
-| Prop               | Type                                 | Default       | Description                              |
-| ------------------ | ------------------------------------ | ------------- | ---------------------------------------- |
-| `onEmojiSelect`    | `(emoji: TEmoji) => void`            | —             | Called with `emoji` and `label`.         |
-| `recentEmojis`     | `readonly string[]`                  | `[]`          | Emoji shown first.                       |
-| `skinTone`         | `TEmojiSkinTone`                     | —             | Skin tone in controlled mode.            |
-| `defaultSkinTone`  | `TEmojiSkinTone`                     | `'none'`      | Skin tone at the start.                  |
-| `onSkinToneChange` | `(skinTone: TEmojiSkinTone) => void` | —             | Called when people change it.            |
-| `locale`           | `string`                             | `'en'`        | Language of the names and of the search. |
-| `labels`           | `Partial<TEmojiGridLabels>`          | In English    | The other texts.                         |
-| `columns`          | `number`                             | `9`           | Emoji in each row.                       |
-| `emojiDataUrl`     | `string`                             | jsDelivr CDN  | Where the data is downloaded from.       |
-| `resolveEmojiData` | `TEmojiDataResolver`                 | —             | Loads the data in your own way.          |
-| `emojiVersion`     | `number`                             | The browser's | Newest emoji version to show.            |
+<ApiProps of="EmojiGrid" />
 
 `TEmojiSkinTone` is `'none'`, `'light'`, `'medium-light'`, `'medium'`, `'medium-dark'`, or `'dark'`.
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

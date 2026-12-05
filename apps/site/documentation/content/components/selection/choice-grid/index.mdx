@@ -37,18 +37,13 @@ Each card shows what it means, so people compare the options before choosing one
 
 `Tab` reaches the chosen item, the arrows, `Home`, and `End` move around the grid, and `Enter` or `Space` chooses. Moving does not choose, so choosing can close a dialog.
 
-## API reference
+## Parts
 
 ### ChoiceGrid
 
 Renders a `<div>` with the role `group` and takes its attributes. Name it with `aria-label` or `aria-labelledby`.
 
-| Prop            | Type                      | Default   | Description                                            |
-| --------------- | ------------------------- | --------- | ------------------------------------------------------ |
-| `value`         | `string`                  | —         | The chosen item, in controlled mode.                   |
-| `defaultValue`  | `string`                  | —         | The item chosen at first.                              |
-| `onValueChange` | `(value: string) => void` | —         | Called when an item is pressed.                        |
-| `minItemWidth`  | `string`                  | `'11rem'` | Columns are added while each stays at least this wide. |
+<ApiProps of="ChoiceGrid" />
 
 ### ChoiceGrid.Item
 

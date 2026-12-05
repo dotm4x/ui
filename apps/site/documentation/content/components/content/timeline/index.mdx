@@ -60,23 +60,19 @@ Set `orientation="horizontal"` to put the events side by side, with the line acr
 
 <Demo name="tones" />
 
-## API reference
+## Parts
 
 ### Timeline
 
 Renders an `<ol>`. It forwards its ref and the attributes of an `ol`. Give it an `aria-label` that says what the events are.
 
-| Prop          | Type                         | Default      | Description                                                           |
-| ------------- | ---------------------------- | ------------ | --------------------------------------------------------------------- |
-| `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | Whether the events are stacked, or side by side with the line across. |
+<ApiProps of="Timeline" />
 
 ### Timeline.Item
 
 Renders one event as an `<li>`. It forwards its ref and the attributes of an `li`.
 
-| Prop      | Type                                                        | Default     | Description                                   |
-| --------- | ----------------------------------------------------------- | ----------- | --------------------------------------------- |
-| `variant` | `'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'neutral'` | Meaning of the event, as the indicator color. |
+<ApiProps of="Timeline.Item" />
 
 ### Timeline.Indicator
 
@@ -97,6 +93,10 @@ Says when the event happened. It renders a `<time>` and takes its attributes. Pa
 ### Timeline.Description
 
 Gives the details of the event. It renders a `<p>`.
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

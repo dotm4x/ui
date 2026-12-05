@@ -61,26 +61,23 @@ The default. The header is part of the page and leaves with it.
 
 <Demo name="dynamic" />
 
-## API reference
+## Parts
 
 ### Header
 
 Renders a `<header>`. `mode` sets how it behaves when the page scrolls. It accepts the attributes of a header.
 
-| Prop       | Type                               | Default    | Description                                                                                                                                                                                     |
-| ---------- | ---------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `mode`     | `'normal' \| 'fixed' \| 'dynamic'` | `'normal'` | `normal` stays in the flow of the page. `fixed` stays at the top. `dynamic` stays pinned to the top, gains a surface after scrolling, hides when scrolling down, and returns when scrolling up. |
-| `children` | `ReactNode`                        | —          | The logo, the navigation, the actions, or any other content.                                                                                                                                    |
+<ApiProps of="Header" />
 
 ### Header.NavigationMenu
 
 Renders a [navigation menu](/documentation/components/navigation-menu) that becomes a button and a panel when the header is compact. It accepts the props of the navigation menu, except `layout`.
 
-| Prop          | Type      | Default  | Description                                                                      |
-| ------------- | --------- | -------- | -------------------------------------------------------------------------------- |
-| `label`       | `string`  | —        | Accessible name of the navigation landmark.                                      |
-| `toggleLabel` | `string`  | `'Menu'` | Accessible name of the button that opens the compact panel.                      |
-| `compact`     | `boolean` | —        | Forces the compact panel on or off. By default, it is compact on narrow screens. |
+<ApiProps of="Header.NavigationMenu" />
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

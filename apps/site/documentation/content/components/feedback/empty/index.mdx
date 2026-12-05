@@ -48,17 +48,13 @@ When there is nothing to do, it only explains.
 
 <Demo name="noActions" />
 
-## API reference
+## Parts
 
 ### Empty
 
 Renders a `<div>` that holds the parts. It forwards its ref and the attributes of a `<div>`. The table lists the props `Empty` adds.
 
-| Prop       | Type                                  | Default     | Description                                   |
-| ---------- | ------------------------------------- | ----------- | --------------------------------------------- |
-| `variant`  | `'default' \| 'outline' \| 'surface'` | `'default'` | Visual appearance. The default has no border. |
-| `size`     | `'small' \| 'medium' \| 'large'`      | `'medium'`  | Density of the layout.                        |
-| `children` | `ReactNode`                           | —           | The parts of the empty state.                 |
+<ApiProps of="Empty" />
 
 ### Empty.Header
 
@@ -68,29 +64,27 @@ Groups the media, the title, and the description. It renders a `<div>` and accep
 
 Holds an icon or another visual, such as an illustration. It renders a `<div>` and accepts its attributes.
 
-| Prop      | Type                  | Default     | Description                                 |
-| --------- | --------------------- | ----------- | ------------------------------------------- |
-| `variant` | `'default' \| 'icon'` | `'default'` | Use `icon` to place an icon in a container. |
+<ApiProps of="Empty.Media" />
 
 ### Empty.Title
 
 Renders the title.
 
-| Prop | Type                                                   | Default | Description              |
-| ---- | ------------------------------------------------------ | ------- | ------------------------ |
-| `as` | `'h2' \| 'h3' \| 'h4' \| 'h5' \| 'h6' \| 'p' \| 'div'` | `'h3'`  | Element that it renders. |
+<ApiProps of="Empty.Title" />
 
 ### Empty.Description
 
 Renders the description. It can hold inline links.
 
-| Prop | Type           | Default | Description                                           |
-| ---- | -------------- | ------- | ----------------------------------------------------- |
-| `as` | `'p' \| 'div'` | `'p'`   | Element that it renders. Use `div` for block content. |
+<ApiProps of="Empty.Description" />
 
 ### Empty.Content
 
 Holds the actions or other content under the header. It renders a `<div>` and accepts its attributes.
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

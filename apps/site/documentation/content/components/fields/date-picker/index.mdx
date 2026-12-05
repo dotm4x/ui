@@ -47,28 +47,13 @@ Disabled and read only fields.
 
 <Demo name="disabled" />
 
-## API reference
+## Parts
 
 ### DatePicker
 
 Renders a `<button>` that opens a calendar. It forwards its ref and the attributes of a button, except `defaultValue`, `type`, and `value`.
 
-| Prop             | Type                      | Default            | Description                                                                       |
-| ---------------- | ------------------------- | ------------------ | --------------------------------------------------------------------------------- |
-| `value`          | `Date \| null`            | —                  | Selected date, in controlled mode. `null` means no date.                          |
-| `defaultValue`   | `Date \| null`            | `null`             | Date selected at the start, in uncontrolled mode.                                 |
-| `onValueChange`  | `(date: Date) => void`    | —                  | Called with the chosen date. It is not called when the same date is chosen again. |
-| `open`           | `boolean`                 | —                  | Whether the calendar is open, in controlled mode.                                 |
-| `defaultOpen`    | `boolean`                 | `false`            | Whether the calendar starts open.                                                 |
-| `onOpenChange`   | `(open: boolean) => void` | —                  | Called when the calendar opens or closes.                                         |
-| `disabled`       | `boolean`                 | `false`            | Disables the button, so the calendar cannot open.                                 |
-| `readOnly`       | `boolean`                 | `false`            | Shows the date without letting people change it.                                  |
-| `minDate`        | `Date`                    | —                  | Earliest date that can be chosen.                                                 |
-| `maxDate`        | `Date`                    | —                  | Latest date that can be chosen.                                                   |
-| `isDateDisabled` | `(date: Date) => boolean` | —                  | Returns `true` for dates that cannot be chosen.                                   |
-| `placeholder`    | `string`                  | `'Select a date'`  | Text shown while no date is selected.                                             |
-| `locale`         | `string`                  | locale of the user | Locale of the calendar and of the date.                                           |
-| `formatDate`     | `(date: Date) => string`  | locale format      | Formats the date shown in the button.                                             |
+<ApiProps of="DatePicker" />
 
 ## Accessibility
 

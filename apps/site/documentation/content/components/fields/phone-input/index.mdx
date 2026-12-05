@@ -32,25 +32,16 @@ Flags are emoji, which Windows shows as two letters. Give `renderFlag` to draw y
 <PhoneInput renderFlag={(country) => <img alt="" src={`/flags/${country}.svg`} />} />
 ```
 
-## API reference
+## Parts
 
-| Prop                 | Type                                              | Default | Description                            |
-| -------------------- | ------------------------------------------------- | ------- | -------------------------------------- |
-| `value`              | `string`                                          | —       | E.164 number, in controlled mode.      |
-| `defaultValue`       | `string`                                          | `''`    | Number to start with.                  |
-| `onValueChange`      | `(value: string, details: TPhoneDetails) => void` | —       | The number, its country, and validity. |
-| `country`            | `TPhoneCountry`                                   | —       | Country, in controlled mode.           |
-| `defaultCountry`     | `TPhoneCountry`                                   | `'US'`  | Country to start with.                 |
-| `onCountryChange`    | `(country: TPhoneCountry) => void`                | —       | Called when it changes.                |
-| `countries`          | `TPhoneCountry[]`                                 | all     | Countries offered.                     |
-| `preferredCountries` | `TPhoneCountry[]`                                 | —       | Countries listed first.                |
-| `locale`             | `string`                                          | browser | Language of the country names.         |
-| `renderFlag`         | `(country: TPhoneCountry) => ReactNode`           | emoji   | Draws a flag.                          |
-| `name`, `form`       | `string`                                          | —       | Submits the number with a form.        |
-| `labels`             | `Partial<TPhoneInputLabels>`                      | —       | Translations of the list.              |
+<ApiProps of="PhoneInput" />
 
 It also takes `label`, `description`, `error`, `invalid`, `disabled`, `readOnly`, `required`,
 `placeholder`, and `className`. `ref` is forwarded to the input.
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

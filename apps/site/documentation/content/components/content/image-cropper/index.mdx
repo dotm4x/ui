@@ -46,32 +46,21 @@ The frame stays still while the picture moves under it, so what you see inside i
 
 <Demo name="avatar" />
 
-## API reference
+## Parts
 
 ### ImageCropper
 
 It accepts the attributes of a `div`. `ref` is forwarded to the outer element.
 
-| Prop           | Type                             | Default       | Description                                  |
-| -------------- | -------------------------------- | ------------- | -------------------------------------------- |
-| `src`          | `string`                         | —             | Address of the picture.                      |
-| `alt`          | `string`                         | —             | Says what the picture shows.                 |
-| `aspect`       | `number`                         | `1`           | Width of the frame divided by its height.    |
-| `shape`        | `'rectangle' \| 'circle'`        | `'rectangle'` | Shape of the part that is kept.              |
-| `onCropChange` | `(area: TImageCropArea) => void` | —             | Called with `x`, `y`, `width`, and `height`. |
-| `zoom`         | `number`                         | —             | Zoom in controlled mode.                     |
-| `defaultZoom`  | `number`                         | `1`           | Zoom at the start.                           |
-| `maxZoom`      | `number`                         | `3`           | Largest zoom.                                |
-| `onZoomChange` | `(zoom: number) => void`         | —             | Called when people change the zoom.          |
-| `showZoom`     | `boolean`                        | `true`        | Shows the zoom slider.                       |
-| `disabled`     | `boolean`                        | `false`       | Keeps the picture still.                     |
-| `frameLabel`   | `string`                         | `'Crop area'` | Name of the frame.                           |
-| `instructions` | `string`                         | In English    | Tells screen reader users how to move it.    |
-| `zoomLabel`    | `string`                         | `'Zoom'`      | Name of the slider.                          |
+<ApiProps of="ImageCropper" />
 
 ### cropImage
 
 `cropImage(source, area, options)` returns a `Promise<Blob>`. `source` is an address or a loaded `img`. The options are `width` (that of the area), `type` (`'image/png'`), and `quality`.
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

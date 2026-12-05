@@ -54,21 +54,13 @@ Use `NavigationMenu.Group` to split a panel into sections.
 
 <Demo name="stacked" />
 
-## API reference
+## Parts
 
 ### NavigationMenu
 
 Renders a `<nav>` and shares which item is open with its parts. It accepts the attributes of an element, except `defaultValue`.
 
-| Prop            | Type                              | Default    | Description                                                                                       |
-| --------------- | --------------------------------- | ---------- | ------------------------------------------------------------------------------------------------- |
-| `value`         | `string \| null`                  | —          | Identifier of the open item, in controlled mode. `null` closes every item.                        |
-| `defaultValue`  | `string \| null`                  | `null`     | Item open at the start, in uncontrolled mode.                                                     |
-| `onValueChange` | `(value: string \| null) => void` | —          | Called with the identifier of the item that opened or closed.                                     |
-| `layout`        | `'inline' \| 'stacked'`           | `'inline'` | `inline` is a row with floating panels. `stacked` is a column that opens in place.                |
-| `revealed`      | `boolean`                         | —          | For a stacked menu in a container that hides it, so the items can enter one by one when it shows. |
-| `delay`         | `number`                          | `50`       | Milliseconds before an item opens on hover.                                                       |
-| `closeDelay`    | `number`                          | `50`       | Milliseconds before a hovered item closes.                                                        |
+<ApiProps of="NavigationMenu" />
 
 ### NavigationMenu.List
 
@@ -78,9 +70,7 @@ Renders the list of items. It accepts the attributes of a `<ul>`.
 
 Renders one entry of the list. It accepts the attributes of an `<li>`.
 
-| Prop    | Type     | Default   | Description                                    |
-| ------- | -------- | --------- | ---------------------------------------------- |
-| `value` | `string` | generated | Identifier used by `value` and `defaultValue`. |
+<ApiProps of="NavigationMenu.Item" />
 
 ### NavigationMenu.Trigger
 
@@ -98,10 +88,11 @@ Renders a section of links inside a panel. It accepts the attributes of a `<div>
 
 Renders a link. It accepts the attributes of an anchor.
 
-| Prop           | Type      | Default | Description                                  |
-| -------------- | --------- | ------- | -------------------------------------------- |
-| `active`       | `boolean` | `false` | Marks the link as the current page.          |
-| `closeOnClick` | `boolean` | `false` | Closes any open panel when the link is used. |
+<ApiProps of="NavigationMenu.Link" />
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

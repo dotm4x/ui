@@ -51,18 +51,13 @@ Pass `open` and `onOpenChange` to keep the open state in your component.
 
 <Demo name="controlled" />
 
-## API reference
+## Parts
 
 ### Popover
 
 Holds the open state and shares it with its parts. It renders no element of its own.
 
-| Prop           | Type                      | Default | Description                                              |
-| -------------- | ------------------------- | ------- | -------------------------------------------------------- |
-| `open`         | `boolean`                 | —       | Whether the popover is open, in controlled mode.         |
-| `defaultOpen`  | `boolean`                 | `false` | Whether the popover starts open.                         |
-| `onOpenChange` | `(open: boolean) => void` | —       | Called with the requested state when it opens or closes. |
-| `children`     | `ReactNode`               | —       | The parts of the popover.                                |
+<ApiProps of="Popover" />
 
 ### Popover.Trigger
 
@@ -72,12 +67,7 @@ Opens and closes the popover. Pass one element and it keeps its attributes and i
 
 Renders the floating panel. It accepts the attributes of a `<div>`.
 
-| Prop          | Type                                     | Default    | Description                                  |
-| ------------- | ---------------------------------------- | ---------- | -------------------------------------------- |
-| `side`        | `'top' \| 'right' \| 'bottom' \| 'left'` | `'bottom'` | Side of the trigger where the panel appears. |
-| `align`       | `'start' \| 'center' \| 'end'`           | `'center'` | Alignment along the chosen side.             |
-| `sideOffset`  | `number`                                 | `8`        | Distance from the trigger, in pixels.        |
-| `alignOffset` | `number`                                 | `0`        | Shift along the aligned edge, in pixels.     |
+<ApiProps of="Popover.Content" />
 
 ### Popover.Header
 
@@ -90,6 +80,10 @@ Render the title and the description, and link them to the popover for assistive
 ### Popover.Close
 
 Renders a button that closes the popover. It accepts the props of a button, and its type is always `button`.
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

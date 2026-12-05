@@ -40,7 +40,7 @@ Your own words for each direction.
 
 <Demo name="labels" />
 
-## API reference
+## Parts
 
 ### Pager
 
@@ -48,13 +48,11 @@ Renders a `<nav>` with a link for each direction. It accepts the attributes of a
 
 A destination is an object with an `href` and a `label`.
 
-| Prop            | Type                              | Default        | Description                                      |
-| --------------- | --------------------------------- | -------------- | ------------------------------------------------ |
-| `previous`      | `{ href: string; label: string }` | —              | Previous destination. Omit it on the first page. |
-| `next`          | `{ href: string; label: string }` | —              | Next destination. Omit it on the last page.      |
-| `previousLabel` | `string`                          | `'Previous'`   | Label of the previous direction.                 |
-| `nextLabel`     | `string`                          | `'Next'`       | Label of the next direction.                     |
-| `label`         | `string`                          | `'Pagination'` | Accessible name of the navigation landmark.      |
+<ApiProps of="Pager" />
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

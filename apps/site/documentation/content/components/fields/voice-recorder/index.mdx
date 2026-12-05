@@ -23,17 +23,15 @@ Set `maxDuration` to cap the length. After recording, people can listen before k
 
 <Demo name="default" />
 
-## API reference
+## Parts
 
 It accepts the attributes of a `div`. `ref` is forwarded to it.
 
-| Prop                  | Type                                                   | Default | Description                  |
-| --------------------- | ------------------------------------------------------ | ------- | ---------------------------- |
-| `onRecordingComplete` | `(audio: Blob, details: { duration: number }) => void` | —       | Called when it is finished.  |
-| `onDiscard`           | `() => void`                                           | —       | Called when it is deleted.   |
-| `maxDuration`         | `number`                                               | —       | Seconds after which it ends. |
-| `disabled`            | `boolean`                                              | `false` | Turns it off.                |
-| `labels`              | `Partial<TVoiceRecorderLabels>`                        | —       | Translations.                |
+<ApiProps of="VoiceRecorder" />
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

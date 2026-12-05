@@ -53,21 +53,17 @@ Disabled, pressed or not.
 
 <Demo name="disabled" />
 
-## API reference
+## Parts
 
 ### Toggle
 
 Renders a `<button>` that keeps a pressed state. It forwards its ref and the attributes of a button, except `aria-pressed` and `value`. The table lists the props `Toggle` adds.
 
-| Prop              | Type                             | Default     | Description                                                  |
-| ----------------- | -------------------------------- | ----------- | ------------------------------------------------------------ |
-| `children`        | `ReactNode`                      | —           | Content of the toggle.                                       |
-| `value`           | `string`                         | —           | Unique value, when the toggle is used inside a toggle group. |
-| `pressed`         | `boolean`                        | —           | Whether the toggle is pressed, in controlled mode.           |
-| `defaultPressed`  | `boolean`                        | `false`     | Whether the toggle starts pressed, in uncontrolled mode.     |
-| `onPressedChange` | `(pressed: boolean) => void`     | —           | Called when the pressed state changes.                       |
-| `variant`         | `'default' \| 'outline'`         | `'default'` | Visual appearance.                                           |
-| `size`            | `'small' \| 'medium' \| 'large'` | `'medium'`  | Visual size.                                                 |
+<ApiProps of="Toggle" />
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

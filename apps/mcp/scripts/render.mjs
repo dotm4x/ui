@@ -34,7 +34,44 @@ export function readChanges(root) {
   return pending.length > 0 ? [{ version: 'unreleased', notes: pending }, ...released] : released
 }
 
-export function renderPage(body, directory, changes) {
+/** The props of `<ApiProps of="Avatar.Image" />` as a Markdown table. */
+export function propsTable(components, of) {
+  const [head, ...parts] = of.split('.')
+  const node = parts.reduce((found, part) => found?.parts?.[part], components?.[head])
+  const cell = (text) =>
+    String(text || '—')
+      .replaceAll('|', '\\|')
+      .replaceAll(/\s+/g, ' ')
+
+  return [
+    '| Prop | Type | Default | Description |',
+    '| --- | --- | --- | --- |',
+    ...(node?.props ?? []).map(
+      (prop) =>
+        `| \`${prop.name}\` | \`${cell(prop.written ?? prop.type)}\` | ${cell(
+          prop.fallback ?? (prop.required ? 'Required' : ''),
+        )} | ${cell(prop.description)} |`,
+    ),
+  ].join('\n')
+}
+
+/** The fields of `<ApiType name="TTourStep" />` as a Markdown table. */
+export function typeTable(types, name) {
+  const cell = (text) =>
+    String(text || '—')
+      .replaceAll('|', '\\|')
+      .replaceAll(/\s+/g, ' ')
+
+  return [
+    '| Field | Type | Description |',
+    '| --- | --- | --- |',
+    ...(types?.[name] ?? []).map(
+      (field) => `| \`${field.name}\` | \`${cell(field.type)}\` | ${cell(field.description)} |`,
+    ),
+  ].join('\n')
+}
+
+export function renderPage(body, directory, changes, components, types) {
   return (
     body
       .replaceAll(/<Demo name="([^"]+)" \/>/g, (tag, name) => {
@@ -42,6 +79,8 @@ export function renderPage(body, directory, changes) {
 
         return existsSync(file) ? `\`\`\`tsx\n${readFileSync(file, 'utf8').trim()}\n\`\`\`` : tag
       })
+      .replaceAll(/<ApiProps of="([^"]+)" \/>/g, (_, of) => propsTable(components, of))
+      .replaceAll(/<ApiType name="([^"]+)" \/>/g, (_, name) => typeTable(types, name))
       .replaceAll('<Changelog />', () =>
         changes
           .map(({ version, notes }) => `## ${version}\n\n${notes.map((n) => `- ${n}`).join('\n')}`)

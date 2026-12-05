@@ -56,15 +56,13 @@ A footer row for totals.
 
 <Demo name="sortable" />
 
-## API reference
+## Parts
 
 ### Table
 
 Renders a `<table>` inside a container that scrolls horizontally. It accepts the attributes of a `<table>`.
 
-| Prop                 | Type     | Default | Description                                       |
-| -------------------- | -------- | ------- | ------------------------------------------------- |
-| `containerClassName` | `string` | —       | Additional CSS class for the scrolling container. |
+<ApiProps of="Table" />
 
 ### Table.Caption, Table.Header, Table.Body, Table.Footer
 
@@ -74,26 +72,23 @@ Render a `<caption>`, a `<thead>`, a `<tbody>`, and a `<tfoot>`. Each one accept
 
 Renders a `<tr>`. It accepts the attributes of a `<tr>`.
 
-| Prop       | Type      | Default | Description                |
-| ---------- | --------- | ------- | -------------------------- |
-| `selected` | `boolean` | —       | Marks the row as selected. |
+<ApiProps of="Table.Row" />
 
 ### Table.Head
 
 Renders a `<th>`. It accepts the attributes of a `<th>`, except `align`.
 
-| Prop    | Type                                    | Default   | Description                                      |
-| ------- | --------------------------------------- | --------- | ------------------------------------------------ |
-| `align` | `'start' \| 'center' \| 'end'`          | `'start'` | Horizontal alignment.                            |
-| `sort`  | `'ascending' \| 'descending' \| 'none'` | —         | Sort direction. It sets `aria-sort` on the cell. |
+<ApiProps of="Table.Head" />
 
 ### Table.Cell
 
 Renders a `<td>`. It accepts the attributes of a `<td>`, except `align`.
 
-| Prop    | Type                           | Default   | Description           |
-| ------- | ------------------------------ | --------- | --------------------- |
-| `align` | `'start' \| 'center' \| 'end'` | `'start'` | Horizontal alignment. |
+<ApiProps of="Table.Cell" />
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

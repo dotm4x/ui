@@ -29,16 +29,35 @@ The change shows its direction with an arrow and a color, and the text after it 
 
 <Demo name="default" />
 
-## API reference
+## Parts
 
-| Part               | Description                                                       |
-| ------------------ | ----------------------------------------------------------------- |
-| `Stat.Group`       | Metrics in as many columns as fit.                                |
-| `Stat`             | The card of one metric.                                           |
-| `Stat.Label`       | What is measured.                                                 |
-| `Stat.Value`       | `value` with `format` and `locale`, or any children.              |
-| `Stat.Change`      | `value`, `goodWhen` (`'up'` by default), and children as context. |
-| `Stat.Description` | Any other detail, such as a chart.                                |
+### Stat.Group
+
+Metrics in as many columns as fit.
+
+### Stat
+
+The card of one metric.
+
+### Stat.Label
+
+What is measured.
+
+### Stat.Value
+
+The `value`, written with `format` and `locale`, or any children.
+
+<ApiProps of="Stat.Value" />
+
+### Stat.Change
+
+How much it changed, with its children as context.
+
+<ApiProps of="Stat.Change" />
+
+### Stat.Description
+
+Any other detail, such as a chart.
 
 ## Accessibility
 

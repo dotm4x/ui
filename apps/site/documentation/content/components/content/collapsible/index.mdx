@@ -46,19 +46,13 @@ Pass `open` and `onOpenChange` to keep the state in your component.
 
 <Demo name="disabled" />
 
-## API reference
+## Parts
 
 ### Collapsible
 
 Renders a `<div>` that holds the state. It accepts the attributes of a `<div>`. The table lists the props `Collapsible` adds.
 
-| Prop           | Type                      | Default | Description                                            |
-| -------------- | ------------------------- | ------- | ------------------------------------------------------ |
-| `open`         | `boolean`                 | —       | Whether the content is shown, in controlled mode.      |
-| `defaultOpen`  | `boolean`                 | `false` | Whether the content starts shown.                      |
-| `onOpenChange` | `(open: boolean) => void` | —       | Called with the new state when the trigger changes it. |
-| `disabled`     | `boolean`                 | `false` | Prevents the trigger from changing the content.        |
-| `children`     | `ReactNode`               | —       | The trigger and the content.                           |
+<ApiProps of="Collapsible" />
 
 ### Collapsible.Trigger
 

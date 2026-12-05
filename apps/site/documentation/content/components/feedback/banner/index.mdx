@@ -25,23 +25,17 @@ Keep it to one short message about the whole page, and let people dismiss it whe
 
 <Demo name="default" />
 
-## API reference
+## Parts
 
 It accepts the attributes of a `div`. `ref` is forwarded to the bar.
 
-| Prop           | Type                                                        | Default     | Description                       |
-| -------------- | ----------------------------------------------------------- | ----------- | --------------------------------- |
-| `variant`      | `'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'neutral'` | What the message means.           |
-| `icon`         | `ReactNode`                                                 | —           | Icon before the message.          |
-| `actions`      | `ReactNode`                                                 | —           | A link or button.                 |
-| `dismissible`  | `boolean`                                                   | `false`     | Adds a close button.              |
-| `open`         | `boolean`                                                   | —           | Whether it shows, controlled.     |
-| `defaultOpen`  | `boolean`                                                   | `true`      | Whether it shows at first.        |
-| `onOpenChange` | `(open: boolean) => void`                                   | —           | Called when people close it.      |
-| `sticky`       | `boolean`                                                   | `false`     | Stays at the top while scrolling. |
-| `dismissLabel` | `string`                                                    | `'Dismiss'` | Name of the close button.         |
+<ApiProps of="Banner" />
 
 It does not remember that it was closed. Save that in `onOpenChange` and pass `open`.
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

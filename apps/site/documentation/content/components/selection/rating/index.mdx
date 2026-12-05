@@ -61,27 +61,13 @@ Pass `value` and `onValueChange` to keep the rating in the page.
 
 <Demo name="controlled" />
 
-## API reference
+## Parts
 
 ### Rating
 
 Renders a `<div>` with `role="radiogroup"`, or `role="img"` when it is read only. It forwards its ref and the attributes of a `div`, except `children`.
 
-| Prop            | Type                                     | Default    | Description                                                          |
-| --------------- | ---------------------------------------- | ---------- | -------------------------------------------------------------------- |
-| `allowClear`    | `boolean`                                | `false`    | Lets people click the rating they gave to take it back.              |
-| `defaultValue`  | `number`                                 | `0`        | Rating at the start, in uncontrolled mode.                           |
-| `disabled`      | `boolean`                                | `false`    | Stops people from changing the rating.                               |
-| `getLabel`      | `(value: number, max: number) => string` | `'3 of 5'` | Names each choice, and the whole rating when it is read only.        |
-| `icon`          | `ReactNode`                              | A star     | The shape that is repeated.                                          |
-| `label`         | `string`                                 | —          | Name of the rating. Say what is rated.                               |
-| `max`           | `number`                                 | `5`        | How many shapes there are, and the highest rating.                   |
-| `name`          | `string`                                 | —          | Name of the field, so the rating is sent with a form.                |
-| `onValueChange` | `(value: number) => void`                | —          | Called with the new rating. It is `0` when the rating is taken back. |
-| `precision`     | `0.5 \| 1`                               | `1`        | Whether people can give half a shape.                                |
-| `readOnly`      | `boolean`                                | `false`    | Shows the rating without letting people change it.                   |
-| `size`          | `'small' \| 'medium' \| 'large'`         | `'medium'` | Size of the shapes.                                                  |
-| `value`         | `number`                                 | —          | Rating, in controlled mode. `0` is no rating.                        |
+<ApiProps of="Rating" />
 
 ## Accessibility
 

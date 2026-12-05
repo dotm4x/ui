@@ -49,17 +49,13 @@ Pass an element to `render` to change what `Field.Control` renders.
 
 <Demo name="customControl" />
 
-## API reference
+## Parts
 
 ### Field
 
 Groups the parts of a field and shares their state, so the label, the hint, and the error stay linked to the control. It renders a `<div>` and accepts its attributes.
 
-| Prop       | Type      | Default | Description                                     |
-| ---------- | --------- | ------- | ----------------------------------------------- |
-| `disabled` | `boolean` | `false` | Disables the control.                           |
-| `invalid`  | `boolean` | `false` | Marks the field as invalid.                     |
-| `name`     | `string`  | —       | Name of the control when the form is submitted. |
+<ApiProps of="Field" />
 
 ### Field.Label
 
@@ -73,9 +69,7 @@ Wraps the control and the icons around it, and draws the edge of the field. It r
 
 Renders the control, an `<input>` by default. It accepts the attributes of an input.
 
-| Prop     | Type           | Default | Description                            |
-| -------- | -------------- | ------- | -------------------------------------- |
-| `render` | `ReactElement` | —       | Element rendered instead of the input. |
+<ApiProps of="Field.Control" />
 
 ### Field.Description
 
@@ -85,9 +79,7 @@ Renders the hint under the control and links it to the control. It accepts the a
 
 Renders the error message and links it to the control.
 
-| Prop    | Type      | Default | Description                                                                     |
-| ------- | --------- | ------- | ------------------------------------------------------------------------------- |
-| `match` | `boolean` | —       | Shows the message. Without it, the message follows the validity of the control. |
+<ApiProps of="Field.Error" />
 
 ## Accessibility
 

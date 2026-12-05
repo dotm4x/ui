@@ -75,20 +75,13 @@ Pass `value` and `onValueChange` to keep the color in the page.
 
 <Demo name="controlled" />
 
-## API reference
+## Parts
 
 ### ColorPicker
 
 Holds the color and shares it with the parts inside. It renders no element.
 
-| Prop            | Type                                              | Default     | Description                                      |
-| --------------- | ------------------------------------------------- | ----------- | ------------------------------------------------ |
-| `alpha`         | `boolean`                                         | `false`     | Whether the color can be see-through.            |
-| `defaultValue`  | `string`                                          | `'#000000'` | Color at the start, in uncontrolled mode.        |
-| `disabled`      | `boolean`                                         | `false`     | Stops people from changing the color.            |
-| `format`        | `'hex' \| 'rgb' \| 'hsl' \| 'oklch'`              | `'hex'`     | How the value is written.                        |
-| `onValueChange` | `(value: string, details: TColorDetails) => void` | —           | Called with the new color every time it changes. |
-| `value`         | `string`                                          | —           | Color, as any CSS color, in controlled mode.     |
+<ApiProps of="ColorPicker" />
 
 `details` holds `color`, the color as `{ hue, saturation, brightness, alpha }`, and `hex`, the color as a hex string whatever the format is. The hue is 0 to 360, saturation and brightness are 0 to 100, and alpha is 0 to 1.
 
@@ -100,10 +93,7 @@ Each part takes `alpha`, `defaultValue`, `format`, `onValueChange`, and `value` 
 
 A square where the horizontal axis is the saturation and the vertical axis is the brightness, on the current hue. It renders a `<div>` with `role="group"` and forwards its ref and its attributes. It has one slider for each axis, for assistive technology and the keyboard.
 
-| Prop              | Type     | Default        | Description                     |
-| ----------------- | -------- | -------------- | ------------------------------- |
-| `saturationLabel` | `string` | `'Saturation'` | Name of the saturation control. |
-| `brightnessLabel` | `string` | `'Brightness'` | Name of the brightness control. |
+<ApiProps of="ColorPicker.Area" />
 
 It fills its container, and is never narrower than 16rem. Set its size with `className` or `style`.
 
@@ -111,19 +101,13 @@ It fills its container, and is never narrower than 16rem. Set its size with `cla
 
 A slider for one channel. It is built the same way as [Slider](/documentation/components/slider), so the thumb, the dragging, and the keyboard work the same. The track shows the channel from its lowest to its highest value, so people can see what each position gives. It renders a `<div>` and forwards its ref and its attributes.
 
-| Prop          | Type                                                                             | Default            | Description                       |
-| ------------- | -------------------------------------------------------------------------------- | ------------------ | --------------------------------- |
-| `channel`     | `'hue' \| 'saturation' \| 'brightness' \| 'alpha' \| 'red' \| 'green' \| 'blue'` | —                  | The part of the color it changes. |
-| `label`       | `string`                                                                         | The channel's name | Name of the slider.               |
-| `orientation` | `'horizontal' \| 'vertical'`                                                     | `'horizontal'`     | Direction of the track.           |
+<ApiProps of="ColorPicker.Slider" />
 
 ### ColorPicker.Wheel
 
 A ring where people pick the hue. It renders a `<div>` and forwards its ref and its attributes.
 
-| Prop    | Type     | Default | Description        |
-| ------- | -------- | ------- | ------------------ |
-| `label` | `string` | `'Hue'` | Name of the wheel. |
+<ApiProps of="ColorPicker.Wheel" />
 
 It is 12rem wide by default. Set its size with `className` or `style`.
 
@@ -131,9 +115,7 @@ It is 12rem wide by default. Set its size with `className` or `style`.
 
 A field with the color as text, or with one channel as a number. It takes the props of an [input](/documentation/components/input), such as `label`, `description`, and `error`.
 
-| Prop      | Type                                                                             | Default | Description                                                      |
-| --------- | -------------------------------------------------------------------------------- | ------- | ---------------------------------------------------------------- |
-| `channel` | `'hue' \| 'saturation' \| 'brightness' \| 'alpha' \| 'red' \| 'green' \| 'blue'` | —       | Edit one channel as a number instead of the whole color as text. |
+<ApiProps of="ColorPicker.Input" />
 
 Text changes the color when people press Enter or leave the field, and only when it is a color. Text that is not a color is marked invalid, and the field goes back to the current color when people leave it. Escape drops the text. A number changes the color as people type.
 
@@ -141,11 +123,7 @@ Text changes the color when people press Enter or leave the field, and only when
 
 A group of ready-made colors, shown as radio buttons. It renders a `<div>` with `role="radiogroup"` and forwards its ref and its attributes.
 
-| Prop            | Type                        | Default    | Description                                     |
-| --------------- | --------------------------- | ---------- | ----------------------------------------------- |
-| `colors`        | `readonly string[]`         | —          | The colors people can choose, as any CSS color. |
-| `label`         | `string`                    | `'Colors'` | Name of the group.                              |
-| `getColorLabel` | `(color: string) => string` | The color  | Name of each color.                             |
+<ApiProps of="ColorPicker.Swatches" />
 
 ### ColorPicker.EyeDropper
 
@@ -154,6 +132,10 @@ A button that takes a color from anywhere on the screen, through the browser's e
 ### ColorPicker.Preview
 
 Shows the current color, with the checkerboard behind it. It is a [color swatch](/documentation/components/color-swatch), so it takes its props, except `color`.
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

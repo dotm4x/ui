@@ -31,24 +31,15 @@ const png = await qrCodeToImage(value, { size: 2048, logo: '/logo.png' })
 A logo from another origin must allow CORS to be part of a PNG. In an SVG file it stays a link, so
 use a data URL to keep it inside.
 
-## API reference
+## Parts
 
 It accepts the attributes of an `svg`. `ref` is forwarded to it.
 
-| Prop              | Type                                | Default                  | Description                  |
-| ----------------- | ----------------------------------- | ------------------------ | ---------------------------- |
-| `value`           | `string`                            | —                        | What the code says.          |
-| `size`            | `number \| string`                  | `192`                    | Width and height.            |
-| `variant`         | `'rounded' \| 'tiles' \| 'square'`  | `'rounded'`              | Shape of the modules.        |
-| `eyeVariant`      | `'rounded' \| 'circle' \| 'square'` | follows `variant`        | Shape of the corner markers. |
-| `color`           | `string`                            | near black               | Color of the modules.        |
-| `eyeColor`        | `string`                            | `color`                  | Color of the corner markers. |
-| `background`      | `string`                            | white                    | Color behind the code.       |
-| `logo`            | `string`                            | —                        | Image in the middle.         |
-| `logoSize`        | `number`                            | `0.22`                   | Its width, up to `0.3`.      |
-| `errorCorrection` | `'L' \| 'M' \| 'Q' \| 'H'`          | `'M'`, `'H'` with a logo | Damage it survives.          |
-| `margin`          | `number`                            | `4`                      | Quiet zone, in modules.      |
-| `label`           | `string`                            | `'QR code: …'`           | Name for screen readers.     |
+<ApiProps of="QRCode" />
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

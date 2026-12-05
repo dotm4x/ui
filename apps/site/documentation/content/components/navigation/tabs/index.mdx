@@ -56,18 +56,13 @@ A disabled trigger cannot be selected, and the arrow keys pass over it.
 
 <Demo name="disabled" />
 
-## API reference
+## Parts
 
 ### Tabs
 
 Groups the list and the panels, and shares the selected value between them. It renders a `<div>` and forwards its attributes and ref.
 
-| Prop            | Type                              | Default        | Description                                           |
-| --------------- | --------------------------------- | -------------- | ----------------------------------------------------- |
-| `value`         | `string \| null`                  | —              | Selected tab in controlled mode. `null` selects none. |
-| `defaultValue`  | `string \| null`                  | —              | Initial selected tab in uncontrolled mode.            |
-| `onValueChange` | `(value: string \| null) => void` | —              | Called when the selected tab changes.                 |
-| `orientation`   | `'horizontal' \| 'vertical'`      | `'horizontal'` | Direction of the tab list.                            |
+<ApiProps of="Tabs" />
 
 ### Tabs.List
 
@@ -77,17 +72,17 @@ Renders the row or column of triggers. It renders a `<div>` and accepts its attr
 
 Renders a `<button>` that selects its panel, and forwards the attributes of a button. It sets `type="button"` by default.
 
-| Prop    | Type     | Default | Description                                         |
-| ------- | -------- | ------- | --------------------------------------------------- |
-| `value` | `string` | —       | Value that links the trigger to its `Tabs.Content`. |
+<ApiProps of="Tabs.Trigger" />
 
 ### Tabs.Content
 
 Renders the panel of one tab. It renders a `<div>` and accepts its attributes. A panel that is not selected stays mounted but hidden, so its state is kept when someone returns to it.
 
-| Prop    | Type     | Default | Description                                       |
-| ------- | -------- | ------- | ------------------------------------------------- |
-| `value` | `string` | —       | Value that links the panel to its `Tabs.Trigger`. |
+<ApiProps of="Tabs.Content" />
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

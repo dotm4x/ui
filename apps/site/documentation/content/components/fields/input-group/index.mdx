@@ -68,20 +68,13 @@ Disabled and read only groups.
 
 <Demo name="disabled" />
 
-## API reference
+## Parts
 
 ### InputGroup
 
 Renders the box that holds the field and its addons, with an optional label, description, and error. It forwards its ref and the attributes of a `div` to the box.
 
-| Prop          | Type        | Default | Description                                                         |
-| ------------- | ----------- | ------- | ------------------------------------------------------------------- |
-| `description` | `ReactNode` | —       | Helper text linked to the field.                                    |
-| `disabled`    | `boolean`   | `false` | Disables the field and shows the whole group as unavailable.        |
-| `error`       | `ReactNode` | —       | Error message linked to the field. It also marks the field invalid. |
-| `invalid`     | `boolean`   | `false` | Marks the field invalid even when no error is shown.                |
-| `label`       | `ReactNode` | —       | Visible label linked to the field.                                  |
-| `readOnly`    | `boolean`   | `false` | Lets people select the text of the field but not change it.         |
+<ApiProps of="InputGroup" />
 
 ### InputGroup.Input
 
@@ -91,10 +84,7 @@ Renders the single-line field. It forwards its ref and the attributes of an inpu
 
 Renders the multi-line field. It forwards its ref and the attributes of a textarea, except `disabled`, `id`, and `readOnly`, which the group sets.
 
-| Prop       | Type      | Default | Description                                                                                        |
-| ---------- | --------- | ------- | -------------------------------------------------------------------------------------------------- |
-| `autoSize` | `boolean` | `true`  | Grows and shrinks the field with its content. Set it to `false` to keep `rows` and scroll instead. |
-| `rows`     | `number`  | `3`     | Number of lines shown before the text grows or scrolls.                                            |
+<ApiProps of="InputGroup.Textarea" />
 
 The field has no resize handle: it grows with what people type. Limit how far it grows with `max-height` through `className` or `style`; the text then scrolls. Browsers without the CSS `field-sizing` property keep the height set by `rows`.
 
@@ -102,13 +92,15 @@ The field has no resize handle: it grows with what people type. Limit how far it
 
 Renders a strip of content attached to one side of the field. It forwards its ref and the attributes of a `div`. Clicking an empty part of it moves focus to the field.
 
-| Prop    | Type                                    | Default   | Description                                                                       |
-| ------- | --------------------------------------- | --------- | --------------------------------------------------------------------------------- |
-| `align` | `'start' \| 'end' \| 'top' \| 'bottom'` | `'start'` | Side the addon is attached to. `top` and `bottom` take a full row above or below. |
+<ApiProps of="InputGroup.Addon" />
 
 ### InputGroup.Text
 
 Renders static text, such as a prefix, a unit, or a counter, inside an addon. It forwards its ref and the attributes of a `span`.
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

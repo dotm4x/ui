@@ -47,36 +47,29 @@ Set `maxVisibleItems` to replace the middle items with a button that opens a men
 
 <Demo name="dropdown" />
 
-## API reference
+## Parts
 
 ### Breadcrumb
 
 Renders a `<nav>` that holds an ordered list. It accepts the attributes of a `<nav>`.
 
-| Prop              | Type        | Default | Description                                                                                                            |
-| ----------------- | ----------- | ------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `separator`       | `ReactNode` | chevron | Shown between the items, and hidden from assistive technology.                                                         |
-| `maxVisibleItems` | `number`    | —       | Collapses the middle items when there are more items than this. Values below 3 count as 3. Omit it to show every item. |
-| `children`        | `ReactNode` | —       | `Breadcrumb.Item` and `Breadcrumb.Dropdown` entries, from the root to the current page.                                |
+<ApiProps of="Breadcrumb" />
 
 ### Breadcrumb.Item
 
 Renders one level of the trail.
 
-| Prop       | Type        | Default | Description                                                    |
-| ---------- | ----------- | ------- | -------------------------------------------------------------- |
-| `href`     | `string`    | —       | Destination of the item. An item without one is shown as text. |
-| `current`  | `boolean`   | `false` | Marks the item as the current page. It is not a link.          |
-| `children` | `ReactNode` | —       | Label of the item.                                             |
+<ApiProps of="Breadcrumb.Item" />
 
 ### Breadcrumb.Dropdown
 
 Renders an item that opens a menu of destinations.
 
-| Prop    | Type                                            | Default | Description                            |
-| ------- | ----------------------------------------------- | ------- | -------------------------------------- |
-| `label` | `ReactNode`                                     | —       | Label of the item that opens the menu. |
-| `items` | `readonly { label: ReactNode; href: string }[]` | —       | The destinations in the menu.          |
+<ApiProps of="Breadcrumb.Dropdown" />
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

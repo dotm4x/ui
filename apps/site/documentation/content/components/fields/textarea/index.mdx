@@ -53,21 +53,13 @@ Disabled and read only fields.
 
 <Demo name="disabled" />
 
-## API reference
+## Parts
 
 ### Textarea
 
 Renders a native `<textarea>` with an optional label, description, and error. It forwards its ref and the attributes of a textarea. The table lists the props `Textarea` adds or changes.
 
-| Prop          | Type                   | Default      | Description                                                        |
-| ------------- | ---------------------- | ------------ | ------------------------------------------------------------------ |
-| `autoSize`    | `boolean`              | `false`      | Grows and shrinks the field with its content instead of scrolling. |
-| `description` | `ReactNode`            | —            | Helper text linked to the textarea.                                |
-| `error`       | `ReactNode`            | —            | Error message linked to the textarea. It also marks it invalid.    |
-| `invalid`     | `boolean`              | `false`      | Marks the textarea invalid even when no error is shown.            |
-| `label`       | `ReactNode`            | —            | Visible label linked to the textarea.                              |
-| `resize`      | `'none' \| 'vertical'` | `'vertical'` | Whether people can drag the corner to change the height.           |
-| `rows`        | `number`               | `3`          | Number of lines shown before the text scrolls.                     |
+<ApiProps of="Textarea" />
 
 ## Accessibility
 

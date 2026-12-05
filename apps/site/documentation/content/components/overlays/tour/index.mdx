@@ -30,33 +30,19 @@ Each step points at one element and explains it. People can go forward, go back,
 
 <Demo name="default" />
 
-## API reference
+## Parts
 
 ### Tour
 
-| Prop               | Type                      | Default    | Description                                       |
-| ------------------ | ------------------------- | ---------- | ------------------------------------------------- |
-| `steps`            | `readonly TTourStep[]`    | —          | The stops, in order.                              |
-| `open`             | `boolean`                 | —          | Open state in controlled mode.                    |
-| `defaultOpen`      | `boolean`                 | `false`    | Starts open.                                      |
-| `onOpenChange`     | `(open: boolean) => void` | —          | Called when the tour closes.                      |
-| `step`             | `number`                  | —          | Current step in controlled mode, from 0.          |
-| `defaultStep`      | `number`                  | `0`        | Step where it starts.                             |
-| `onStepChange`     | `(step: number) => void`  | —          | Called with the step it moves to.                 |
-| `onFinish`         | `() => void`              | —          | Called from the button of the last step.          |
-| `labels`           | `Partial<TTourLabels>`    | In English | `back`, `next`, `finish`, `skip`, and `progress`. |
-| `spotlightPadding` | `number`                  | `8`        | Pixels between the element and the dim.           |
-| `className`        | `string`                  | —          | Class of the card.                                |
+<ApiProps of="Tour" />
 
 ### TTourStep
 
-| Property      | Type                                     | Default    | Description                       |
-| ------------- | ---------------------------------------- | ---------- | --------------------------------- |
-| `title`       | `ReactNode`                              | —          | Heading of the card.              |
-| `description` | `ReactNode`                              | —          | What the step explains.           |
-| `target`      | `string \| RefObject<Element \| null>`   | —          | The element to light up.          |
-| `side`        | `'top' \| 'right' \| 'bottom' \| 'left'` | `'bottom'` | Side of the element for the card. |
-| `align`       | `'start' \| 'center' \| 'end'`           | `'center'` | How the card lines up with it.    |
+<ApiType name="TTourStep" />
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

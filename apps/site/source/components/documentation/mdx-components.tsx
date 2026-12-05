@@ -6,6 +6,9 @@ import { DoDont } from '#/components/guideline-examples/index.ts'
 import { TokenReference } from '#/components/token-reference/index.ts'
 import type { TDocumentationPage } from '#/documentation/types.ts'
 
+import { ApiProps } from './api-props.tsx'
+import { ApiType, ApiTypes } from './api-types.tsx'
+import AvatarEditor from './avatar-editor.tsx'
 import { ClientTab, ClientTabs } from './client-tabs.tsx'
 import { Demo } from './demo.tsx'
 import { Action } from './documentation-action.tsx'
@@ -57,6 +60,10 @@ export function createMdxComponents(
     ClientTab,
     PageList: () => <PageList current={page} pages={pages} />,
     IconGallery,
+    AvatarEditor,
+    ApiProps,
+    ApiType,
+    ApiTypes: () => <ApiTypes page={page} />,
     DoDont,
   }
 }

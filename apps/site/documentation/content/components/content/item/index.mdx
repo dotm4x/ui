@@ -30,23 +30,41 @@ Combine the media, content, and actions parts to build a row, and leave out the 
 
 <Demo name="default" />
 
-## API reference
+## Parts
 
-| Part               | Description                                         |
-| ------------------ | --------------------------------------------------- |
-| `Item.Group`       | A list of items; plain ones are separated by lines. |
-| `Item`             | One row.                                            |
-| `Item.Media`       | An icon, an avatar, or an image.                    |
-| `Item.Content`     | The title and description.                          |
-| `Item.Title`       | Name, on one line.                                  |
-| `Item.Description` | Detail under the title.                             |
-| `Item.Actions`     | Controls at the end.                                |
+### Item.Group
 
-| Prop of `Item` | Type                              | Default    | Description                         |
-| -------------- | --------------------------------- | ---------- | ----------------------------------- |
-| `variant`      | `'plain' \| 'outline' \| 'muted'` | `'plain'`  | Look.                               |
-| `size`         | `'small' \| 'medium'`             | `'medium'` | Spacing.                            |
-| `render`       | `ReactElement`                    | —          | A link or button to render instead. |
+A list of items; plain ones are separated by lines.
+
+### Item
+
+One row.
+
+<ApiProps of="Item" />
+
+### Item.Media
+
+An icon, an avatar, or an image.
+
+### Item.Content
+
+The title and description.
+
+### Item.Title
+
+Name, on one line.
+
+### Item.Description
+
+Detail under the title.
+
+### Item.Actions
+
+Controls at the end.
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

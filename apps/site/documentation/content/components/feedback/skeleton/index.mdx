@@ -41,20 +41,17 @@ A skeleton is hidden from assistive technology, so announce the loading state on
 
 <Demo name="layout" />
 
-## API reference
+## Parts
 
 ### Skeleton
 
 Renders a decorative `<span>`. It accepts the attributes of a `<span>`, except `children`. The table lists the props `Skeleton` adds.
 
-| Prop        | Type                                                      | Default         | Description                                                                        |
-| ----------- | --------------------------------------------------------- | --------------- | ---------------------------------------------------------------------------------- |
-| `variant`   | `'text' \| 'circular' \| 'rectangular'`                   | `'rectangular'` | Basic shape. A circular placeholder stays circular when only one dimension is set. |
-| `animation` | `'shimmer' \| 'pulse' \| 'none'`                          | `'shimmer'`     | Animation of the placeholder.                                                      |
-| `width`     | `number \| string`                                        | —               | Width. A number is pixels.                                                         |
-| `height`    | `number \| string`                                        | —               | Height. A number is pixels.                                                        |
-| `radius`    | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl' \| 'full'` | —               | A step of the radius scale.                                                        |
-| `className` | `string`                                                  | —               | Additional CSS class.                                                              |
+<ApiProps of="Skeleton" />
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

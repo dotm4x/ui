@@ -7,5 +7,5 @@
     "resolveJsonModule": true,
     "types": ["node"]
   },
-  "include": ["source", "tests"]
+  "include": ["source", "tests", "scripts/extract-api.d.mts"]
 }

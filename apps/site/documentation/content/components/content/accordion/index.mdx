@@ -50,33 +50,19 @@ Disable one item, or the whole accordion with `disabled` on the root.
 
 <Demo name="disabled" />
 
-## API reference
+## Parts
 
 ### Accordion
 
 Holds the open items and shares them with its items. `Accordion` is the same component. The props depend on `type`.
 
-| Prop            | Type                                                         | Default         | Description                                                       |
-| --------------- | ------------------------------------------------------------ | --------------- | ----------------------------------------------------------------- |
-| `type`          | `'single' \| 'multiple'`                                     | —               | Whether one item or several can be open.                          |
-| `value`         | `string \| null` in single mode, `string[]` in multiple mode | —               | The open items, in controlled mode. Omit it for uncontrolled use. |
-| `defaultValue`  | `string \| null` in single mode, `string[]` in multiple mode | `null`, or `[]` | The items open at the start.                                      |
-| `onValueChange` | `(value) => void`, with the same type as `value`             | —               | Called with the open items after each change.                     |
-| `disabled`      | `boolean`                                                    | `false`         | Disables every item.                                              |
-| `className`     | `string`                                                     | —               | Additional CSS class for the root.                                |
-| `children`      | `ReactNode`                                                  | —               | The items.                                                        |
+<ApiProps of="Accordion" />
 
 ### Accordion.Item
 
 One section with a trigger and a panel.
 
-| Prop        | Type        | Default | Description                                     |
-| ----------- | ----------- | ------- | ----------------------------------------------- |
-| `value`     | `string`    | —       | Identifies the item. Each value must be unique. |
-| `title`     | `ReactNode` | —       | Label of the trigger.                           |
-| `children`  | `ReactNode` | —       | Content of the panel.                           |
-| `disabled`  | `boolean`   | `false` | Prevents the item from opening or closing.      |
-| `className` | `string`    | —       | Additional CSS class for the item.              |
+<ApiProps of="Accordion.Item" />
 
 ## Accessibility
 

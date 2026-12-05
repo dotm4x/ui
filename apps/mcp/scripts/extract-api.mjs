@@ -4,9 +4,10 @@ import { join } from 'node:path'
 
 import ts from 'typescript'
 
-const isPascal = (name) => /^[A-Z][a-z]/.test(name) || /^[A-Z]{2}[a-z]/.test(name)
+const isPascal = (name) => /^[A-Z]+[a-z]/.test(name)
 
-export function extractApi(libraryRoot) {
+/** With `locations`, each prop also says where it is declared, for tools that edit the sources. */
+export function extractApi(libraryRoot, { locations = false } = {}) {
   const source = join(libraryRoot, 'source')
   const config = ts.getParsedCommandLineOfConfigFile(
     join(libraryRoot, 'tsconfig.json'),
@@ -78,6 +79,34 @@ export function extractApi(libraryRoot) {
           description: ts.displayPartsToString(property.getDocumentationComment(checker)),
         }
         const values = literalValues(propertyType)
+        const declared = (property.declarations ?? []).filter((declaration) =>
+          declaration.getSourceFile().fileName.startsWith(source),
+        )
+
+        // The type as its author wrote it, which reads better than what it expands to.
+        found.written ??= declared
+          .find((declaration) => declaration.type)
+          ?.type.getText()
+          .replaceAll(/\/\*\*[\s\S]*?\*\//g, '')
+          .replaceAll(/\s+/g, ' ')
+          .replace(/ \| undefined$/, '')
+
+        // `Native['rows']` says less than what it stands for.
+        if (found.written?.includes("['")) {
+          found.written = found.type
+        }
+
+        found.fallback ??= ts
+          .getJSDocTags(declared[0] ?? property.valueDeclaration ?? {})
+          .find((tag) => tag.tagName.text === 'default')
+          ?.comment?.toString()
+
+        if (locations) {
+          found.at = declared.map((declaration) => ({
+            file: declaration.getSourceFile().fileName,
+            start: declaration.getStart(),
+          }))
+        }
 
         if (values) {
           found.values = [...new Set([...(found.values ?? []), ...values])]
@@ -92,6 +121,8 @@ export function extractApi(libraryRoot) {
 
   const exports = []
   const components = {}
+  // The fields of the data types, for the pages that show one in place.
+  const types = {}
 
   for (let symbol of checker.getExportsOfModule(root)) {
     const name = symbol.getName()
@@ -102,6 +133,16 @@ export function extractApi(libraryRoot) {
     }
 
     const file = symbol.declarations?.[0]?.getSourceFile().fileName ?? ''
+
+    if (symbol.flags & ts.SymbolFlags.Interface && !name.endsWith('Props')) {
+      types[name] = checker
+        .getPropertiesOfType(checker.getDeclaredTypeOfSymbol(symbol))
+        .map((field) => ({
+          name: field.getName(),
+          type: checker.typeToString(checker.getTypeOfSymbol(field)).slice(0, 160),
+          description: ts.displayPartsToString(field.getDocumentationComment(checker)),
+        }))
+    }
 
     if (!(symbol.flags & ts.SymbolFlags.Value) || !file.includes('/source/components/')) {
       continue
@@ -140,5 +181,5 @@ export function extractApi(libraryRoot) {
     }
   }
 
-  return { exports: exports.sort(), components, nativeSets }
+  return { exports: exports.sort(), components, types, nativeSets }
 }

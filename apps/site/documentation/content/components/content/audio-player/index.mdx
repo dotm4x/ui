@@ -58,27 +58,17 @@ A control of your own reads the state with `useMediaPlayer`, one value at a time
 const paused = useMediaPlayer((state) => state.paused)
 ```
 
-## API reference
+## Parts
 
 ### AudioPlayer
 
-| Prop                 | Type                          | Default      | Description                                       |
-| -------------------- | ----------------------------- | ------------ | ------------------------------------------------- |
-| `src`                | `string`                      | —            | Address of the audio. Leave it out with `tracks`. |
-| `tracks`             | `TAudioTrack[]`               | —            | The playlist.                                     |
-| `trackIndex`         | `number`                      | —            | Current track, in controlled mode.                |
-| `defaultTrackIndex`  | `number`                      | `0`          | First track.                                      |
-| `onTrackIndexChange` | `(index: number) => void`     | —            | Called when the track changes.                    |
-| `title`              | `string`                      | —            | Name of what plays, and of the player.            |
-| `artist`             | `string`                      | —            | Author.                                           |
-| `artwork`            | `string`                      | —            | Cover image.                                      |
-| `variant`            | `'waveform' \| 'bar'`         | `'waveform'` | How progress is drawn.                            |
-| `peaks`              | `number[][]`                  | —            | Precomputed waveform.                             |
-| `seekSeconds`        | `number`                      | `10`         | Seconds that the seek buttons and keys move.      |
-| `playbackRates`      | `number[]`                    | —            | Speeds in the menu.                               |
-| `labels`             | `Partial<TMediaPlayerLabels>` | —            | Translations of the accessible names.             |
+<ApiProps of="AudioPlayer" />
 
 `autoPlay`, `loop`, `preload`, and `crossOrigin` go to the `<audio>` element.
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

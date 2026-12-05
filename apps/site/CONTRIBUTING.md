@@ -84,15 +84,15 @@ on the server; the interactive parts run in the browser too.
 
 ### Component pages
 
-Every component page follows the same order: `## Usage`, `## Examples`, `## API reference`, and
-`## Accessibility`.
+Every component page follows the same order: `## Usage`, `## Examples`, `## Parts`, `## Types`
+when its props name any, and `## Accessibility`.
 
-- Give the API reference one `###` subsection per exported icon, written as a dotted path:
-  `### Button`, `### Table.Row`.
-- List the props a part declares in a `Prop | Type | Default | Description` table, in the order of
-  its props type. Summarize inherited attributes in one sentence.
-- Defaults come from the implementation, not from the prose of its comments.
-- Write resolved types, not internal alias names such as `TButtonProps`.
+- Give `## Parts` one `###` subsection per exported part, written as a dotted path: `### Button`,
+  `### Table.Row`. Say what it renders and which native attributes it takes.
+- Do not write the props by hand: `<ApiProps of="Table.Row" />` reads them from the library, and
+  `<ApiTypes />` under `## Types` shows the types they name.
+- Show the fields of a data type where the page talks about it with `<ApiType name="TTourStep" />`.
+- A prop is documented where it is declared, with a JSDoc comment and, when it has one, `@default`.
 
 ## Styles
 

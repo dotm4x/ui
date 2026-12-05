@@ -55,24 +55,13 @@ Disable the whole select, or only some options.
 
 <Demo name="disabled" />
 
-## API reference
+## Parts
 
 ### Select
 
 Holds the state of the select and shares it with its parts. `Select` is the same component. It renders no element of its own.
 
-| Prop            | Type                              | Default | Description                                                    |
-| --------------- | --------------------------------- | ------- | -------------------------------------------------------------- |
-| `value`         | `string \| null`                  | —       | Selected value, in controlled mode. `null` means no selection. |
-| `defaultValue`  | `string \| null`                  | —       | Value selected at the start, in uncontrolled mode.             |
-| `onValueChange` | `(value: string \| null) => void` | —       | Called when the selected value changes.                        |
-| `open`          | `boolean`                         | —       | Whether the list is open, in controlled mode.                  |
-| `defaultOpen`   | `boolean`                         | `false` | Whether the list starts open.                                  |
-| `onOpenChange`  | `(open: boolean) => void`         | —       | Called when the list opens or closes.                          |
-| `disabled`      | `boolean`                         | `false` | Prevents the select from opening.                              |
-| `readOnly`      | `boolean`                         | `false` | Shows the value without letting people change it.              |
-| `required`      | `boolean`                         | `false` | Requires a value before the form is submitted.                 |
-| `name`          | `string`                          | —       | Field name used when the form is submitted.                    |
+<ApiProps of="Select" />
 
 ### Select.Label
 
@@ -86,9 +75,7 @@ Renders the button that opens the list. It accepts the attributes of a button.
 
 Shows the label of the selected option inside the trigger.
 
-| Prop          | Type        | Default | Description                                |
-| ------------- | ----------- | ------- | ------------------------------------------ |
-| `placeholder` | `ReactNode` | —       | Content shown while no option is selected. |
+<ApiProps of="Select.Value" />
 
 ### Select.Icon
 
@@ -98,12 +85,7 @@ Renders the icon that marks the trigger as a list. It accepts the attributes of 
 
 Renders the popup that holds the list, next to the trigger. It accepts the attributes of a `<div>`.
 
-| Prop          | Type                                     | Default    | Description                                                      |
-| ------------- | ---------------------------------------- | ---------- | ---------------------------------------------------------------- |
-| `side`        | `'top' \| 'right' \| 'bottom' \| 'left'` | `'bottom'` | Preferred side of the trigger. It changes when there is no room. |
-| `align`       | `'start' \| 'center' \| 'end'`           | `'start'`  | Alignment along the chosen side.                                 |
-| `sideOffset`  | `number`                                 | `4`        | Distance from the trigger, in pixels.                            |
-| `alignOffset` | `number`                                 | `0`        | Shift along the alignment axis, in pixels.                       |
+<ApiProps of="Select.Content" />
 
 ### Select.List
 
@@ -113,10 +95,7 @@ Renders the list of options inside the popup. It accepts the attributes of a `<d
 
 Renders one option.
 
-| Prop       | Type      | Default | Description                            |
-| ---------- | --------- | ------- | -------------------------------------- |
-| `value`    | `string`  | —       | Value of the option.                   |
-| `disabled` | `boolean` | `false` | Prevents the option from being chosen. |
+<ApiProps of="Select.Item" />
 
 ### Select.Group
 
@@ -129,6 +108,10 @@ Renders the visible label of a group. It accepts the attributes of a `<div>`.
 ### Select.Separator
 
 Renders a line between groups. It accepts the attributes of a `<div>`.
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

@@ -64,22 +64,17 @@ no end shows a button that jumps to the live edge.
 The casting button appears when the browser finds a device, such as AirPlay in Safari. Google Cast
 needs the `@videojs/google-cast` extension.
 
-## API reference
+## Parts
 
 ### VideoPlayer
 
-| Prop            | Type                          | Default | Description                                |
-| --------------- | ----------------------------- | ------- | ------------------------------------------ |
-| `src`           | `string`                      | —       | Address of the video.                      |
-| `poster`        | `string`                      | —       | Image shown before it plays.               |
-| `title`         | `string`                      | —       | Name of what plays, and of the player.     |
-| `artist`        | `string`                      | —       | Author, for the system's media controls.   |
-| `artwork`       | `string`                      | —       | Image for the system's media controls.     |
-| `seekSeconds`   | `number`                      | `10`    | Seconds that buttons, keys, and taps move. |
-| `playbackRates` | `number[]`                    | —       | Speeds in the menu.                        |
-| `labels`        | `Partial<TMediaPlayerLabels>` | —       | Translations of the accessible names.      |
+<ApiProps of="VideoPlayer" />
 
 `autoPlay`, `loop`, `muted`, `preload`, and `crossOrigin` go to the `<video>` element.
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

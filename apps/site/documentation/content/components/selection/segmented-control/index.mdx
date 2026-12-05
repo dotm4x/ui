@@ -53,32 +53,21 @@ Disable the whole control, or only one option.
 
 <Demo name="disabled" />
 
-## API reference
+## Parts
 
 ### SegmentedControl
 
 Renders a group of native radio options. It forwards its ref and the attributes of a `<div>`, except `onChange` and `defaultValue`. The table lists the props `SegmentedControl` adds.
 
-| Prop            | Type                             | Default    | Description                                                 |
-| --------------- | -------------------------------- | ---------- | ----------------------------------------------------------- |
-| `options`       | `readonly Option[]`              | —          | The options of the group. See the fields below.             |
-| `value`         | `string`                         | —          | Selected value, in controlled mode.                         |
-| `defaultValue`  | `string`                         | —          | Value selected at the start, in uncontrolled mode.          |
-| `onValueChange` | `(value: string) => void`        | —          | Called with the selected value when the selection changes.  |
-| `disabled`      | `boolean`                        | `false`    | Disables every option.                                      |
-| `size`          | `'small' \| 'medium' \| 'large'` | `'medium'` | Size of the control.                                        |
-| `name`          | `string`                         | —          | Name shared by the radio inputs when the form is submitted. |
-| `label`         | `ReactNode`                      | —          | Visible label of the group, shown above the control.        |
+<ApiProps of="SegmentedControl" />
 
 Each option has these fields.
 
-| Field        | Type        | Default | Description                                       |
-| ------------ | ----------- | ------- | ------------------------------------------------- |
-| `label`      | `ReactNode` | —       | Visible content of the option.                    |
-| `value`      | `string`    | —       | Unique value of the option.                       |
-| `disabled`   | `boolean`   | `false` | Prevents the option from being chosen.            |
-| `icon`       | `ReactNode` | —       | Icon shown next to the label.                     |
-| `aria-label` | `string`    | —       | Accessible name of the option, when it needs one. |
+<ApiType name="TSegmentedControlOption" />
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

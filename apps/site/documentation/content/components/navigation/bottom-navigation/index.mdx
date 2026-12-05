@@ -58,23 +58,13 @@ A `badge` counts what waits at a destination. `badgeLabel` says what a screen re
 
 <Demo name="search" />
 
-## API reference
+## Parts
 
 ### BottomNavigation
 
 Renders a `<nav>` and takes its attributes. Name it with `aria-label`.
 
-| Prop                 | Type                                | Default    | Description                                       |
-| -------------------- | ----------------------------------- | ---------- | ------------------------------------------------- |
-| `value`              | `string`                            | —          | The current item, in controlled mode.             |
-| `defaultValue`       | `string`                            | —          | The current item at first.                        |
-| `onValueChange`      | `(value: string) => void`           | —          | Called when an item is pressed.                   |
-| `labels`             | `'below' \| 'beside' \| 'none'`     | `'below'`  | `beside` shows only the current label.            |
-| `scrollBehavior`     | `'none' \| 'minimize' \| 'hide'`    | `'none'`   | What the bar does while going down.               |
-| `searchOpen`         | `boolean`                           | —          | Whether the search field is open.                 |
-| `onSearchOpenChange` | `(open: boolean) => void`           | —          | Called when the search opens or closes.           |
-| `scrollContainer`    | `RefObject<HTMLElement \| null>`    | The window | The box whose scroll it follows.                  |
-| `placement`          | `'fixed' \| 'absolute' \| 'static'` | `'fixed'`  | Over the window, over its parent, or in the flow. |
+<ApiProps of="BottomNavigation" />
 
 ### BottomNavigation.List
 
@@ -95,3 +85,7 @@ A `<div>` above the bar for your own content.
 ### BottomNavigation.Search
 
 Takes the attributes of an `input`, and `onSearch`, called with the words when they are sent. Name it with `aria-label`.
+
+## Types
+
+<ApiTypes />

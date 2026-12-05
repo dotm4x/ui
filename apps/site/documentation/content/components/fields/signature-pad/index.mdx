@@ -35,28 +35,17 @@ const png = await signatureToImage(signature)
 With `name`, a form receives an SVG data URL in black, or an empty value. A hidden field is not
 checked by the browser, so check that it has a value before accepting it.
 
-## API reference
+## Parts
 
 ### SignaturePad
 
 It accepts the attributes of a `div`. `ref` is forwarded to the outer element.
 
-| Prop            | Type                           | Default       | Description                           |
-| --------------- | ------------------------------ | ------------- | ------------------------------------- |
-| `value`         | `TSignature`                   | —             | Strokes, in controlled mode.          |
-| `defaultValue`  | `TSignature`                   | `[]`          | Strokes to start with.                |
-| `onValueChange` | `(value: TSignature) => void`  | —             | Called after each change.             |
-| `label`         | `ReactNode`                    | —             | Name of the field.                    |
-| `description`   | `ReactNode`                    | —             | Help under the pad.                   |
-| `error`         | `ReactNode`                    | —             | Message that marks it invalid.        |
-| `invalid`       | `boolean`                      | `false`       | Marks it invalid without a message.   |
-| `disabled`      | `boolean`                      | `false`       | Turns the pad off.                    |
-| `readOnly`      | `boolean`                      | `false`       | Shows a signature without editing.    |
-| `name`          | `string`                       | —             | Name in a form.                       |
-| `form`          | `string`                       | —             | Id of its form.                       |
-| `placeholder`   | `string`                       | `'Sign here'` | Text on the empty pad.                |
-| `strokeWidth`   | `number`                       | `8`           | Thickness of the strokes.             |
-| `labels`        | `Partial<TSignaturePadLabels>` | —             | Translations of the accessible names. |
+<ApiProps of="SignaturePad" />
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

@@ -50,20 +50,13 @@ Pass `open` and `onOpenChange` to control the card from the page.
 
 <Demo name="controlled" />
 
-## API reference
+## Parts
 
 ### HoverCard
 
 Holds the open state and shares it with its parts. It renders no element of its own.
 
-| Prop           | Type                      | Default | Description                                                                                             |
-| -------------- | ------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| `children`     | `ReactNode`               | —       | The parts of the hover card.                                                                            |
-| `closeDelay`   | `number`                  | `200`   | Time to wait after the pointer leaves the trigger and the card before it closes, in milliseconds.       |
-| `defaultOpen`  | `boolean`                 | `false` | Whether the card starts open.                                                                           |
-| `onOpenChange` | `(open: boolean) => void` | —       | Called with the requested state when it opens or closes.                                                |
-| `open`         | `boolean`                 | —       | Whether the card is open, in controlled mode.                                                           |
-| `openDelay`    | `number`                  | `400`   | Time to wait after the pointer enters or the trigger gets focus before the card opens, in milliseconds. |
+<ApiProps of="HoverCard" />
 
 ### HoverCard.Trigger
 
@@ -73,12 +66,11 @@ Opens the card when it is hovered or focused. Pass one element, and it keeps its
 
 Renders the card. It accepts the attributes of a `<div>`.
 
-| Prop          | Type                                     | Default    | Description                                 |
-| ------------- | ---------------------------------------- | ---------- | ------------------------------------------- |
-| `align`       | `'start' \| 'center' \| 'end'`           | `'center'` | Alignment along the chosen side.            |
-| `alignOffset` | `number`                                 | `0`        | Shift along the aligned edge, in pixels.    |
-| `side`        | `'top' \| 'right' \| 'bottom' \| 'left'` | `'bottom'` | Side of the trigger where the card appears. |
-| `sideOffset`  | `number`                                 | `8`        | Distance from the trigger, in pixels.       |
+<ApiProps of="HoverCard.Content" />
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

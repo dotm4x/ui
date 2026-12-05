@@ -51,20 +51,17 @@ A disabled tooltip never shows.
 
 <Demo name="disabled" />
 
-## API reference
+## Parts
 
 ### Tooltip
 
 Wraps its child in a `<span>` and shows the hint in a popup rendered in a portal. The popup is linked to the child with `aria-describedby`.
 
-| Prop        | Type                                     | Default | Description                                                                   |
-| ----------- | ---------------------------------------- | ------- | ----------------------------------------------------------------------------- |
-| `children`  | `ReactElement`                           | —       | The single element that triggers the tooltip. It receives `aria-describedby`. |
-| `content`   | `string`                                 | —       | Text shown in the tooltip.                                                    |
-| `className` | `string`                                 | —       | Extra class for the wrapper of the trigger.                                   |
-| `openDelay` | `number`                                 | `350`   | Time before the tooltip shows, in milliseconds.                               |
-| `disabled`  | `boolean`                                | `false` | Stops the tooltip from showing.                                               |
-| `side`      | `'top' \| 'right' \| 'bottom' \| 'left'` | `'top'` | Preferred side of the trigger. It changes sides when there is no room.        |
+<ApiProps of="Tooltip" />
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

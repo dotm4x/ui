@@ -59,21 +59,13 @@ The button at the bottom folds it down to icons and opens it again, and the page
 
 <Demo name="tree" />
 
-## API reference
+## Parts
 
 ### Sidebar
 
 Renders the navigation landmark and the layout around the content. `Sidebar` is the same component. It accepts the attributes of a `<div>`.
 
-| Prop               | Type                      | Default     | Description                                                                         |
-| ------------------ | ------------------------- | ----------- | ----------------------------------------------------------------------------------- |
-| `open`             | `boolean`                 | —           | Whether the sidebar is expanded on large screens, in controlled mode.               |
-| `defaultOpen`      | `boolean`                 | `true`      | Whether it starts expanded, in uncontrolled mode.                                   |
-| `onOpenChange`     | `(open: boolean) => void` | —           | Called when expanding or collapsing is requested.                                   |
-| `keyboardShortcut` | `string \| false`         | `'b'`       | Key that toggles the sidebar with the modifier key. `false` turns the shortcut off. |
-| `label`            | `string`                  | `'Sidebar'` | Accessible name of the navigation landmark.                                         |
-| `contained`        | `boolean`                 | `false`     | Takes the height of its parent instead of the window.                               |
-| `children`         | `ReactNode`               | —           | The sections of the sidebar and an optional `Sidebar.Inset`.                        |
+<ApiProps of="Sidebar" />
 
 The sidebar is as tall as the window. Pass `contained` to make it take the height of its parent.
 
@@ -85,9 +77,7 @@ Pin a header, the scrollable content, and a footer. Each one renders a `<div>` a
 
 Renders the brand name.
 
-| Prop   | Type        | Default | Description                                           |
-| ------ | ----------- | ------- | ----------------------------------------------------- |
-| `icon` | `ReactNode` | —       | Mark shown beside the name, and alone when collapsed. |
+<ApiProps of="Sidebar.Brand" />
 
 ### Sidebar.Group, Sidebar.GroupLabel, Sidebar.GroupContent
 
@@ -97,9 +87,13 @@ Group related items under a heading. They accept the attributes of their element
 
 Render an icon-only button beside a group heading or an item. They accept the props of a [button](/documentation/components/button), except `variant` and `size`.
 
-| Prop         | Type     | Default | Description                              |
-| ------------ | -------- | ------- | ---------------------------------------- |
-| `aria-label` | `string` | —       | Accessible name of the action. Required. |
+`Sidebar.GroupAction`
+
+<ApiProps of="Sidebar.GroupAction" />
+
+`Sidebar.MenuAction`
+
+<ApiProps of="Sidebar.MenuAction" />
 
 ### Sidebar.Menu, Sidebar.MenuItem
 
@@ -109,18 +103,7 @@ Render a list of items and one entry of it. They accept the attributes of a `<ul
 
 Renders a link when it has `href`, and a button when it does not.
 
-| Prop       | Type                              | Default    | Description                                             |
-| ---------- | --------------------------------- | ---------- | ------------------------------------------------------- |
-| `href`     | `string`                          | —          | Destination. Without it, the item is a button.          |
-| `icon`     | `ReactNode`                       | —          | Mark shown before the label.                            |
-| `active`   | `boolean`                         | `false`    | Marks the item as the current page.                     |
-| `tooltip`  | `string`                          | label      | Text shown when the sidebar is collapsed.               |
-| `label`    | `string`                          | —          | Accessible name, required when the content is not text. |
-| `disabled` | `boolean`                         | `false`    | Prevents activation.                                    |
-| `target`   | `string`                          | —          | Link target, when `href` is set.                        |
-| `rel`      | `string`                          | —          | Link relationship, when `href` is set.                  |
-| `type`     | `'button' \| 'submit' \| 'reset'` | `'button'` | Button type, when `href` is not set.                    |
-| `onClick`  | `MouseEventHandler`               | —          | Called when the item is activated.                      |
+<ApiProps of="Sidebar.Item" />
 
 ### Sidebar.MenuBadge
 
@@ -130,13 +113,7 @@ Renders a count or a status beside an item. It accepts the attributes of a `<spa
 
 Renders a group of links that opens in place.
 
-| Prop           | Type                      | Default | Description                             |
-| -------------- | ------------------------- | ------- | --------------------------------------- |
-| `label`        | `string`                  | —       | Visible label and name of the button.   |
-| `icon`         | `ReactNode`               | —       | Mark shown before the label.            |
-| `open`         | `boolean`                 | —       | Whether it is open, in controlled mode. |
-| `defaultOpen`  | `boolean`                 | `false` | Whether it starts open.                 |
-| `onOpenChange` | `(open: boolean) => void` | —       | Called when it opens or closes.         |
+<ApiProps of="Sidebar.Submenu" />
 
 ### Sidebar.SubmenuItem
 

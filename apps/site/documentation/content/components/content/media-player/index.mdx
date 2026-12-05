@@ -41,20 +41,10 @@ A control of your own, next to the play button of a player.
 
 <Demo name="default" />
 
-## API reference
+## Parts
 
 ### useMediaPlayer
 
 `useMediaPlayer(selector)` returns what `selector` picks from the `TMediaPlayerState`.
 
-| State                                           | Actions                                           |
-| ----------------------------------------------- | ------------------------------------------------- |
-| `paused`, `started`, `ended`, `waiting`         | `play`, `pause`                                   |
-| `currentTime`, `duration`, `buffered`           | `seek`                                            |
-| `volume`, `muted`                               | `setVolume`, `setMuted`                           |
-| `playbackRate`, `playbackRates`                 | `setPlaybackRate`                                 |
-| `textTrackList`, `subtitlesShowing`             | `selectSubtitlesTrack`                            |
-| `videoRenditionList`, `audioTrackList`          | `selectVideoRendition`, `selectAudioTrack`        |
-| `fullscreen`, `pictureInPicture`                | `requestFullscreen`, `requestPictureInPicture`, … |
-| `remotePlaybackAvailability`, `controlsVisible` | `promptRemotePlayback`, `requestControlsLock`     |
-| `error`                                         | `dismissError`                                    |
+<ApiType name="TMediaPlayerState" />

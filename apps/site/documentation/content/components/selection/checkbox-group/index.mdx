@@ -46,28 +46,19 @@ Disable the whole group, or only one option.
 
 <Demo name="disabled" />
 
-## API reference
+## Parts
 
 ### CheckboxGroup
 
 Renders a `<fieldset>` with the label as its legend. It forwards its ref and the attributes of a fieldset, except `defaultValue`, `onChange`, and `value`. The table lists the props `CheckboxGroup` adds.
 
-| Prop            | Type                        | Default | Description                                                         |
-| --------------- | --------------------------- | ------- | ------------------------------------------------------------------- |
-| `label`         | `ReactNode`                 | —       | Visible label of the group, shown as its legend.                    |
-| `description`   | `ReactNode`                 | —       | Helper text associated with the group.                              |
-| `defaultValue`  | `readonly string[]`         | none    | Values selected at the start, in uncontrolled mode.                 |
-| `value`         | `readonly string[]`         | —       | Selected values, in controlled mode.                                |
-| `onValueChange` | `(value: string[]) => void` | —       | Called with the complete list of selected values after each change. |
-| `disabled`      | `boolean`                   | `false` | Disables every option of the group.                                 |
+<ApiProps of="CheckboxGroup" />
 
 ### CheckboxGroup.Item
 
 Renders a [checkbox](/documentation/components/checkbox) that belongs to the group. It must be used inside a `CheckboxGroup`. It accepts the props of a checkbox, except `checked`, `defaultChecked`, `indeterminate`, and `onChange`, because the group owns them.
 
-| Prop    | Type     | Default | Description                                              |
-| ------- | -------- | ------- | -------------------------------------------------------- |
-| `value` | `string` | —       | Value added to the selection when the option is checked. |
+<ApiProps of="CheckboxGroup.Item" />
 
 ## Accessibility
 

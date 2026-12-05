@@ -59,36 +59,17 @@ A node without `href` is an action. `onAction` runs when it is activated.
 
 <Demo name="actions" />
 
-## API reference
+## Parts
 
 ### Tree
 
 Renders a `<ul>`. It accepts the attributes of a list, except `children`.
 
-| Prop                   | Type                      | Default | Description                                                 |
-| ---------------------- | ------------------------- | ------- | ----------------------------------------------------------- |
-| `items`                | `Node[]`                  | —       | The top-level nodes. See the fields below.                  |
-| `activeId`             | `string`                  | —       | Identifier of the current destination.                      |
-| `expandedIds`          | `string[]`                | —       | Identifiers of the open branches, in controlled mode.       |
-| `defaultExpandedIds`   | `string[]`                | —       | Branches open at the start, in uncontrolled mode.           |
-| `onExpandedChange`     | `(ids: string[]) => void` | —       | Called when a branch opens or closes.                       |
-| `autoExpandActive`     | `boolean`                 | `true`  | Opens the branches above `activeId`.                        |
-| `compact`              | `boolean`                 | —       | Shows only the icons, with the labels in tooltips.          |
-| `onNavigate`           | `(node: Node) => void`    | —       | Called when a link is activated.                            |
-| `onCompactBranchClick` | `() => void`              | —       | Called when a branch is pressed in compact mode.            |
-| `onAction`             | `(node: Node) => void`    | —       | Called when an action, a node without `href`, is activated. |
+<ApiProps of="Tree" />
 
 A node has these fields.
 
-| Field       | Type        | Default | Description                                                             |
-| ----------- | ----------- | ------- | ----------------------------------------------------------------------- |
-| `id`        | `string`    | —       | Unique and stable identifier, used for the state and the focus.         |
-| `label`     | `ReactNode` | —       | Visible label.                                                          |
-| `href`      | `string`    | —       | Destination. A leaf with one renders as a link.                         |
-| `icon`      | `ReactNode` | —       | Icon shown before the label.                                            |
-| `children`  | `Node[]`    | —       | Nested nodes. A node with children is a branch.                         |
-| `disabled`  | `boolean`   | `false` | Prevents interaction with the node.                                     |
-| `textValue` | `string`    | —       | Plain text for typing to find the node, when the label is not a string. |
+<ApiType name="TTreeNode" />
 
 ## Accessibility
 

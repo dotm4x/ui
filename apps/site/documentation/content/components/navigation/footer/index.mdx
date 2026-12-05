@@ -48,16 +48,13 @@ Compose it from the brand, the groups of links, and the closing line your page n
 
 <Demo name="headingLevel" />
 
-## API reference
+## Parts
 
 ### Footer
 
 Renders a `<footer>`. It accepts the attributes of a footer.
 
-| Prop          | Type        | Default | Description                                   |
-| ------------- | ----------- | ------- | --------------------------------------------- |
-| `transparent` | `boolean`   | `false` | Renders the footer without a background.      |
-| `children`    | `ReactNode` | —       | Usually `Footer.Content` and `Footer.Bottom`. |
+<ApiProps of="Footer" />
 
 ### Footer.Content
 
@@ -75,9 +72,7 @@ Holds a heading and a group of links. It renders a `<div>` and accepts its attri
 
 Renders the heading of a section.
 
-| Prop | Type                                                   | Default | Description        |
-| ---- | ------------------------------------------------------ | ------- | ------------------ |
-| `as` | `'h2' \| 'h3' \| 'h4' \| 'h5' \| 'h6' \| 'p' \| 'div'` | `'h2'`  | Element to render. |
+<ApiProps of="Footer.Heading" />
 
 ### Footer.Bottom
 

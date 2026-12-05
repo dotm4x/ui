@@ -1,6 +1,6 @@
 ---
 title: Avatar
-description: Identifies a person or an account with an image, initials, or a placeholder.
+description: Identifies a person or an account with an image, a character of its own, or initials.
 ---
 
 ## Usage
@@ -19,6 +19,10 @@ export function Example() {
 ```
 
 An avatar shows the image once it has loaded. Until then, and when the image fails, it shows the fallback, so the space never looks empty. With no children, it shows a placeholder person.
+
+## Try a character
+
+<AvatarEditor />
 
 ## Examples
 
@@ -46,16 +50,33 @@ If the image cannot load, the fallback stays visible.
 
 <Demo name="brokenImage" />
 
-## API reference
+### Characters
+
+`Avatar.Character` draws a character of its own in place of a fallback: the same text always gives the same one. No theme changes it. Pass `aria-label` and `role="img"` to name it.
+
+<Demo name="characters" />
+
+### Expressions and accessories
+
+An expression is a function that returns where things go and how they move; an accessory is a component that draws on the anchors it is given. Write your own the same way as the ones included, and gather your shapes, colors, and accessories with `defineCast`. With reduced motion, the pose stays and the movement stops.
+
+<Demo name="expressions" />
+
+### Looking and reacting
+
+`lookAt` makes the eyes follow the pointer (`'pointer'`), the pointer once near (`'hover'`), or an element given by its ref. `on` names the expression to wear under the pointer and after a press; nothing reacts unless you ask. A character is not a button: put it inside one when a press should do something.
+
+<Demo name="reactions" />
+
+## Parts
+
+What an avatar is made of, and the props of each.
 
 ### Avatar
 
 Renders a `<span>` and forwards its attributes. Compose `Avatar.Image`, `Avatar.Fallback`, or both as its children. The table lists the props `Avatar` adds.
 
-| Prop       | Type                                              | Default    | Description                                               |
-| ---------- | ------------------------------------------------- | ---------- | --------------------------------------------------------- |
-| `size`     | `'small' \| 'medium' \| 'large' \| 'extra-large'` | `'medium'` | Size of the avatar, shared by the image and the fallback. |
-| `children` | `ReactNode`                                       | —          | `Avatar.Image`, `Avatar.Fallback`, or both.               |
+<ApiProps of="Avatar" />
 
 ### Avatar.Image
 
@@ -65,9 +86,19 @@ Renders an `<img>` and forwards its attributes. The image stays hidden until it 
 
 Renders a `<span>` with content that shows until the current image has loaded, and again if it fails.
 
-| Prop       | Type        | Default | Description                               |
-| ---------- | ----------- | ------- | ----------------------------------------- |
-| `children` | `ReactNode` | —       | Text, an icon, or other fallback content. |
+<ApiProps of="Avatar.Fallback" />
+
+### Avatar.Character
+
+A `<span>` with the character, shown while there is no image.
+
+<ApiProps of="Avatar.Character" />
+
+## Types
+
+The types the tables above name, and the ones they use.
+
+<ApiTypes />
 
 ## Accessibility
 

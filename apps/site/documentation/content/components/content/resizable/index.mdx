@@ -65,33 +65,19 @@ A number is a percentage of the group. Pass a string with a unit, such as `"12re
 
 <Demo name="disabled" />
 
-## API reference
+## Parts
 
 ### Resizable
 
 Renders a `<div>` that lays out its panels and handles. It forwards its ref and the attributes of a `div`.
 
-| Prop             | Type                                       | Default        | Description                                                      |
-| ---------------- | ------------------------------------------ | -------------- | ---------------------------------------------------------------- |
-| `defaultLayout`  | `Record<string, number>`                   | —              | Sizes the panels start with, as percentages keyed by panel `id`. |
-| `disabled`       | `boolean`                                  | `false`        | Prevents every panel from being resized.                         |
-| `onLayoutChange` | `(layout: Record<string, number>) => void` | —              | Called with the new layout once a resize has finished.           |
-| `orientation`    | `'horizontal' \| 'vertical'`               | `'horizontal'` | Direction in which panels sit side by side.                      |
+<ApiProps of="Resizable" />
 
 ### Resizable.Panel
 
 Renders a region whose size changes when a neighboring handle moves. It forwards its ref and the attributes of a `div`, except `id`.
 
-| Prop            | Type                     | Default | Description                                                                    |
-| --------------- | ------------------------ | ------- | ------------------------------------------------------------------------------ |
-| `collapsedSize` | `number \| string`       | `0`     | Size the panel collapses to.                                                   |
-| `collapsible`   | `boolean`                | `false` | Lets the panel collapse when it is resized below `minSize`.                    |
-| `defaultSize`   | `number \| string`       | —       | Size the panel starts with. Panels without one share the remaining space.      |
-| `disabled`      | `boolean`                | `false` | Prevents the panel from being resized, directly or through its neighbors.      |
-| `id`            | `string`                 | —       | Identifies the panel in a layout. Required to save and restore a layout.       |
-| `maxSize`       | `number \| string`       | `100`   | Largest size the panel can take.                                               |
-| `minSize`       | `number \| string`       | `0`     | Smallest size the panel can take.                                              |
-| `onResize`      | `(size: number) => void` | —       | Called with the panel's size as a percentage of the group whenever it changes. |
+<ApiProps of="Resizable.Panel" />
 
 A size is a number, read as a percentage of the group, or a string with a unit: `%`, `px`, `em`, `rem`, `vh`, or `vw`.
 
@@ -99,11 +85,11 @@ A size is a number, read as a percentage of the group, or a string with a unit: 
 
 Renders the separator between two panels. It sits directly inside `Resizable`, between the panels it resizes. It forwards its ref and the attributes of a `div`, except `id`.
 
-| Prop       | Type      | Default | Description                                       |
-| ---------- | --------- | ------- | ------------------------------------------------- |
-| `disabled` | `boolean` | `false` | Prevents this handle from resizing its neighbors. |
-| `grip`     | `boolean` | `false` | Shows a grip so the handle is easy to spot.       |
-| `id`       | `string`  | —       | Identifies the handle in the group.               |
+<ApiProps of="Resizable.Handle" />
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

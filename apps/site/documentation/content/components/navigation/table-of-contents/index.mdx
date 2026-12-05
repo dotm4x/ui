@@ -41,16 +41,13 @@ It lists the headings of the page and links to each, so people can jump to the p
 
 <Demo name="rightSide" />
 
-## API reference
+## Parts
 
 ### TableOfContents
 
 Renders a `<nav>`. `TableOfContents` is the same component. It accepts the attributes of an element.
 
-| Prop       | Type                | Default  | Description                                |
-| ---------- | ------------------- | -------- | ------------------------------------------ |
-| `side`     | `'left' \| 'right'` | `'left'` | Side of the content on which it is placed. |
-| `children` | `ReactNode`         | —        | The header and the list.                   |
+<ApiProps of="TableOfContents" />
 
 ### TableOfContents.Header
 
@@ -64,11 +61,11 @@ Renders a list of items. It accepts the attributes of a `<ul>`.
 
 Renders a link to a section, and an optional nested list. It accepts the attributes of an anchor, except `children` and `href`.
 
-| Prop       | Type        | Default | Description                                |
-| ---------- | ----------- | ------- | ------------------------------------------ |
-| `href`     | `string`    | —       | Fragment of the section, such as `#usage`. |
-| `label`    | `ReactNode` | —       | Visible label of the link.                 |
-| `children` | `ReactNode` | —       | A nested `TableOfContents.List`.           |
+<ApiProps of="TableOfContents.Item" />
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

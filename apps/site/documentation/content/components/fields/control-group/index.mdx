@@ -58,31 +58,29 @@ Groups inside a group keep their own shape, with space between.
 
 <Demo name="nested" />
 
-## API reference
+## Parts
 
 ### ControlGroup
 
 Renders a `<div>` with the `group` role. It forwards its ref and the attributes of a `<div>`, except `role`.
 
-| Prop          | Type                         | Default        | Description             |
-| ------------- | ---------------------------- | -------------- | ----------------------- |
-| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Direction of the group. |
+<ApiProps of="ControlGroup" />
 
 ### ControlGroup.Separator
 
 Renders a line between two controls. It accepts the props of a [separator](/documentation/components/separator), except `orientation` has a default.
 
-| Prop          | Type                         | Default                    | Description            |
-| ------------- | ---------------------------- | -------------------------- | ---------------------- |
-| `orientation` | `'horizontal' \| 'vertical'` | perpendicular to the group | Direction of the line. |
+<ApiProps of="ControlGroup.Separator" />
 
 ### ControlGroup.Text
 
 Renders fixed text inside the group. It renders a `<span>` and accepts its attributes.
 
-| Prop     | Type           | Default | Description                               |
-| -------- | -------------- | ------- | ----------------------------------------- |
-| `render` | `ReactElement` | —       | Element rendered instead of the `<span>`. |
+<ApiProps of="ControlGroup.Text" />
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

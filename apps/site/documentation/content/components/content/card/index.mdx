@@ -49,18 +49,13 @@ Render the card as an `article` or a `section`, and choose the level of the titl
 
 <Demo name="semanticElement" />
 
-## API reference
+## Parts
 
 ### Card
 
 Renders the container. It accepts the attributes of an element, and forwards its ref. The table lists the props `Card` adds.
 
-| Prop       | Type                              | Default     | Description                                         |
-| ---------- | --------------------------------- | ----------- | --------------------------------------------------- |
-| `as`       | `'div' \| 'section' \| 'article'` | `'div'`     | Element that it renders.                            |
-| `padding`  | `'default' \| 'none'`             | `'default'` | Inner padding. `none` lets content reach the edges. |
-| `autoSize` | `boolean`                         | `false`     | Animates the height when the content changes size.  |
-| `children` | `ReactNode`                       | —           | The parts of the card.                              |
+<ApiProps of="Card" />
 
 ### Card.Header
 
@@ -70,17 +65,13 @@ Groups the title and the description. It renders a `<div>` and accepts its attri
 
 Renders the title.
 
-| Prop | Type                                                   | Default | Description              |
-| ---- | ------------------------------------------------------ | ------- | ------------------------ |
-| `as` | `'h2' \| 'h3' \| 'h4' \| 'h5' \| 'h6' \| 'p' \| 'div'` | `'h3'`  | Element that it renders. |
+<ApiProps of="Card.Title" />
 
 ### Card.Description
 
 Renders the description.
 
-| Prop | Type           | Default | Description                                           |
-| ---- | -------------- | ------- | ----------------------------------------------------- |
-| `as` | `'p' \| 'div'` | `'p'`   | Element that it renders. Use `div` for block content. |
+<ApiProps of="Card.Description" />
 
 ### Card.Content
 
@@ -89,6 +80,10 @@ Holds the main content. It renders a `<div>` and accepts its attributes.
 ### Card.Footer
 
 Holds the actions. It renders a `<div>` and accepts its attributes.
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

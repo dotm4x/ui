@@ -54,19 +54,13 @@ Pass `open` and `onOpenChange` to keep the open state in your component.
 
 <Demo name="controlled" />
 
-## API reference
+## Parts
 
 ### Sheet
 
 Holds the open state and shares it with its parts. It renders no element of its own.
 
-| Prop           | Type                                     | Default   | Description                                              |
-| -------------- | ---------------------------------------- | --------- | -------------------------------------------------------- |
-| `open`         | `boolean`                                | —         | Whether the sheet is open, in controlled mode.           |
-| `defaultOpen`  | `boolean`                                | `false`   | Whether the sheet starts open.                           |
-| `onOpenChange` | `(open: boolean) => void`                | —         | Called with the requested state when it opens or closes. |
-| `side`         | `'right' \| 'left' \| 'top' \| 'bottom'` | `'right'` | Edge the sheet slides in from.                           |
-| `children`     | `ReactNode`                              | —         | The parts of the sheet.                                  |
+<ApiProps of="Sheet" />
 
 ### Sheet.Trigger
 
@@ -76,11 +70,7 @@ Opens the sheet. Pass one element and it keeps its attributes and its `onClick`.
 
 Renders the panel and the backdrop behind it. It accepts the attributes of a `<div>`.
 
-| Prop                   | Type                             | Default    | Description                                    |
-| ---------------------- | -------------------------------- | ---------- | ---------------------------------------------- |
-| `size`                 | `'small' \| 'medium' \| 'large'` | `'medium'` | Width, or height for a top or bottom sheet.    |
-| `showCloseButton`      | `boolean`                        | `true`     | Shows a close button in the corner.            |
-| `closeOnBackdropClick` | `boolean`                        | `true`     | Closes the sheet when the backdrop is pressed. |
+<ApiProps of="Sheet.Content" />
 
 ### Sheet.Header, Sheet.Footer
 
@@ -93,6 +83,10 @@ Render the title and the description, and name the sheet for assistive technolog
 ### Sheet.Close
 
 Renders a button that closes the sheet. It accepts the props of a button, and its type is always `button`.
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

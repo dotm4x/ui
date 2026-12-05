@@ -61,18 +61,13 @@ Items that show but cannot be chosen.
 
 <Demo name="disabled" />
 
-## API reference
+## Parts
 
 ### DropdownMenu
 
 Holds the open state and shares it with its parts. `DropdownMenu` is the same component. It renders no element of its own.
 
-| Prop           | Type                      | Default | Description                                              |
-| -------------- | ------------------------- | ------- | -------------------------------------------------------- |
-| `open`         | `boolean`                 | —       | Whether the menu is open, in controlled mode.            |
-| `defaultOpen`  | `boolean`                 | `false` | Whether the menu starts open.                            |
-| `onOpenChange` | `(open: boolean) => void` | —       | Called with the requested state when it opens or closes. |
-| `children`     | `ReactNode`               | —       | The parts of the menu.                                   |
+<ApiProps of="DropdownMenu" />
 
 ### DropdownMenu.Trigger
 
@@ -82,50 +77,31 @@ Opens the menu. Pass one element and it keeps its attributes and its `onClick`. 
 
 Renders the menu. It accepts the attributes of a `<div>`.
 
-| Prop          | Type                                     | Default                               | Description                                 |
-| ------------- | ---------------------------------------- | ------------------------------------- | ------------------------------------------- |
-| `side`        | `'top' \| 'right' \| 'bottom' \| 'left'` | `'bottom'`, or `'right'` in a submenu | Side of the trigger where the menu appears. |
-| `align`       | `'start' \| 'center' \| 'end'`           | `'start'`                             | Alignment along the chosen side.            |
-| `sideOffset`  | `number`                                 | `4`                                   | Distance from the trigger, in pixels.       |
-| `alignOffset` | `number`                                 | —                                     | Shift along the aligned edge, in pixels.    |
+<ApiProps of="DropdownMenu.Content" />
 
 ### DropdownMenu.Item
 
 Renders an action. Choosing it closes the menu. It accepts the attributes of a `<div>`, such as `onClick`.
 
-| Prop       | Type      | Default | Description                             |
-| ---------- | --------- | ------- | --------------------------------------- |
-| `disabled` | `boolean` | `false` | Keeps the item visible but unavailable. |
+<ApiProps of="DropdownMenu.Item" />
 
 ### DropdownMenu.CheckboxItem
 
 Renders an item that turns an option on or off. It keeps the menu open.
 
-| Prop              | Type                         | Default | Description                                     |
-| ----------------- | ---------------------------- | ------- | ----------------------------------------------- |
-| `checked`         | `boolean`                    | —       | Whether it is on, in controlled mode.           |
-| `defaultChecked`  | `boolean`                    | `false` | Whether it starts on, in uncontrolled mode.     |
-| `onCheckedChange` | `(checked: boolean) => void` | —       | Called with the new state when it is activated. |
-| `disabled`        | `boolean`                    | `false` | Keeps the item visible but unavailable.         |
+<ApiProps of="DropdownMenu.CheckboxItem" />
 
 ### DropdownMenu.RadioGroup
 
 Groups radio items so exactly one is selected. It accepts the attributes of a `<div>`.
 
-| Prop            | Type                      | Default | Description                           |
-| --------------- | ------------------------- | ------- | ------------------------------------- |
-| `value`         | `string`                  | —       | Selected value, in controlled mode.   |
-| `defaultValue`  | `string`                  | —       | Value selected at the start.          |
-| `onValueChange` | `(value: string) => void` | —       | Called with the newly selected value. |
+<ApiProps of="DropdownMenu.RadioGroup" />
 
 ### DropdownMenu.RadioItem
 
 Renders one choice of a radio group. It keeps the menu open.
 
-| Prop       | Type      | Default | Description                                  |
-| ---------- | --------- | ------- | -------------------------------------------- |
-| `value`    | `string`  | —       | Value that the item stands for in its group. |
-| `disabled` | `boolean` | `false` | Keeps the item visible but unavailable.      |
+<ApiProps of="DropdownMenu.RadioItem" />
 
 ### DropdownMenu.Group, DropdownMenu.GroupLabel, DropdownMenu.Separator
 
@@ -135,19 +111,17 @@ Group related items, label the group, and draw a line between sets. They accept 
 
 Holds the state of a nested menu. It contains a `DropdownMenu.SubmenuTrigger` and a `DropdownMenu.Content`.
 
-| Prop           | Type                      | Default | Description                                      |
-| -------------- | ------------------------- | ------- | ------------------------------------------------ |
-| `open`         | `boolean`                 | —       | Whether the submenu is open, in controlled mode. |
-| `defaultOpen`  | `boolean`                 | `false` | Whether the submenu starts open.                 |
-| `onOpenChange` | `(open: boolean) => void` | —       | Called when the submenu opens or closes.         |
+<ApiProps of="DropdownMenu.Submenu" />
 
 ### DropdownMenu.SubmenuTrigger
 
 Renders an item that opens a submenu, with a chevron.
 
-| Prop       | Type      | Default | Description                        |
-| ---------- | --------- | ------- | ---------------------------------- |
-| `disabled` | `boolean` | `false` | Prevents the submenu from opening. |
+<ApiProps of="DropdownMenu.SubmenuTrigger" />
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

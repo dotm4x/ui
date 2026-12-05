@@ -57,19 +57,13 @@ The role decides how assistive technology announces the callout.
 
 <Demo name="roles" />
 
-## API reference
+## Parts
 
 ### Callout
 
 Renders a `<div>` that holds the message. It forwards its ref and the attributes of a `<div>`. The table lists the props `Callout` adds.
 
-| Prop           | Type                                           | Default     | Description                                                                   |
-| -------------- | ---------------------------------------------- | ----------- | ----------------------------------------------------------------------------- |
-| `variant`      | `'info' \| 'success' \| 'warning' \| 'danger'` | `'info'`    | Meaning of the message.                                                       |
-| `role`         | `'note' \| 'alert' \| 'status'`                | `'note'`    | How assistive technology announces it. Use `alert` only for urgent messages.  |
-| `onDismiss`    | `() => void`                                   | —           | Shows a button that dismisses the message, and calls this when it is pressed. |
-| `dismissLabel` | `string`                                       | `'Dismiss'` | Name of the dismiss button.                                                   |
-| `children`     | `ReactNode`                                    | —           | The parts of the callout.                                                     |
+<ApiProps of="Callout" />
 
 ### Callout.Icon
 
@@ -83,13 +77,15 @@ Groups the title, the text, and the actions. It renders a `<div>` and accepts it
 
 Renders the title.
 
-| Prop | Type                                   | Default | Description              |
-| ---- | -------------------------------------- | ------- | ------------------------ |
-| `as` | `'p' \| 'div' \| 'h2' \| 'h3' \| 'h4'` | `'p'`   | Element that it renders. |
+<ApiProps of="Callout.Title" />
 
 ### Callout.Actions
 
 Groups the actions of the callout. It renders a `<div>` and accepts its attributes.
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 
