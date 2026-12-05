@@ -7,8 +7,14 @@ import {
   useState,
 } from 'react'
 
+import { Character } from '../character/character.js'
 import { avatarContext, useAvatarContext } from '../context.js'
-import type { TAvatarFallbackProps, TAvatarImageProps, TAvatarProps } from '../types.js'
+import type {
+  TAvatarCharacterProps,
+  TAvatarFallbackProps,
+  TAvatarImageProps,
+  TAvatarProps,
+} from '../types.js'
 
 export const AvatarRoot = forwardRef<HTMLElement, TAvatarProps>(function AvatarRoot(
   { children, className, size = 'medium', ...props },
@@ -31,18 +37,28 @@ export const AvatarRoot = forwardRef<HTMLElement, TAvatarProps>(function AvatarR
   const customFallback = childItems.some(
     (child) => isValidElement(child) && child.type === AvatarFallback,
   )
-  const classes = ['frontier-avatar', `frontier-avatar--${size}`, className]
+  const imageShown = activeSource !== null && loadedSource === activeSource
+  const character = childItems.some(
+    (child) => isValidElement(child) && child.type === AvatarCharacter,
+  )
+  const classes = [
+    'frontier-avatar',
+    `frontier-avatar--${size}`,
+    // A character has no frame: nothing clips its hat.
+    character && !imageShown && 'frontier-avatar--character',
+    className,
+  ]
     .filter(Boolean)
     .join(' ')
 
   return (
     <avatarContext.Provider value={{ activeSource, loadedSource, setLoadedSource }}>
       <span ref={ref} {...props} className={classes}>
-        {!customFallback && (
+        {!customFallback && !character && (
           <span
             className="frontier-avatar__fallback frontier-avatar__fallback--default"
             aria-hidden="true"
-            hidden={activeSource !== null && loadedSource === activeSource}
+            hidden={imageShown}
           >
             <svg
               viewBox="0 0 24 24"
@@ -113,6 +129,36 @@ export const AvatarFallback = forwardRef<HTMLSpanElement, TAvatarFallbackProps>(
         hidden={activeSource !== null && loadedSource === activeSource}
       >
         {children}
+      </span>
+    )
+  },
+)
+
+export const AvatarCharacter = forwardRef<HTMLSpanElement, TAvatarCharacterProps>(
+  function AvatarCharacter(
+    { accessories, animated, cast, className, expression, lookAt, on, seed, ...props },
+    ref,
+  ) {
+    const { activeSource, loadedSource } = useAvatarContext()
+
+    return (
+      <span
+        ref={ref}
+        {...props}
+        className={['frontier-avatar__fallback', 'frontier-avatar__fallback--character', className]
+          .filter(Boolean)
+          .join(' ')}
+        hidden={activeSource !== null && loadedSource === activeSource}
+      >
+        <Character
+          accessories={accessories}
+          animated={animated}
+          cast={cast}
+          expression={expression}
+          lookAt={lookAt}
+          on={on}
+          seed={seed}
+        />
       </span>
     )
   },

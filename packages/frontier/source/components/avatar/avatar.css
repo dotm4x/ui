@@ -16,6 +16,25 @@
     vertical-align: middle;
   }
 
+  .frontier-avatar--character {
+    overflow: visible;
+    border-color: transparent;
+    border-radius: 0;
+    background: none;
+  }
+
+  .frontier-avatar__fallback.frontier-avatar__fallback--character {
+    padding: 0;
+    overflow: visible;
+    background: none;
+  }
+
+  .frontier-avatar__character {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
   .frontier-avatar--small {
     --_avatar-size: var(--frontier-spacing-8);
   }

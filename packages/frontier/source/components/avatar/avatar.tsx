@@ -1,11 +1,17 @@
 import type { FC } from 'react'
 
-import { AvatarFallback, AvatarImage, AvatarRoot } from './parts/sections.js'
+import { AvatarCharacter, AvatarFallback, AvatarImage, AvatarRoot } from './parts/sections.js'
 import type { TAvatarProps } from './types.js'
 
 import './avatar.css'
 
-export type { TAvatarFallbackProps, TAvatarImageProps, TAvatarProps, TAvatarSize } from './types.js'
+export type {
+  TAvatarCharacterProps,
+  TAvatarFallbackProps,
+  TAvatarImageProps,
+  TAvatarProps,
+  TAvatarSize,
+} from './types.js'
 
 export interface TAvatarComponent extends FC<TAvatarProps> {
   /**
@@ -15,6 +21,8 @@ export interface TAvatarComponent extends FC<TAvatarProps> {
   Image: typeof AvatarImage
   /** Shows fallback content until the current image has loaded. */
   Fallback: typeof AvatarFallback
+  /** Shows a character drawn from a text until the image has loaded, with no frame around it. */
+  Character: typeof AvatarCharacter
 }
 
 /**
@@ -24,4 +32,5 @@ export interface TAvatarComponent extends FC<TAvatarProps> {
 export const Avatar: TAvatarComponent = Object.assign(AvatarRoot, {
   Image: AvatarImage,
   Fallback: AvatarFallback,
+  Character: AvatarCharacter,
 })

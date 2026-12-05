@@ -180,6 +180,9 @@ Follow the workspace naming rules. Package-specific names follow the same conven
 
 ## Styles and tokens
 
+The one exception is the character of `Avatar` (`components/avatar/character/`): it is somebody's
+identity, so its colors, shapes, and timings are fixed on purpose and no theme changes them.
+
 The styles in `source/styles/` implement the guidelines and are the only source of values.
 
 - Reuse tokens for color, spacing, typeface, radii, borders, focus, controls, icons, layering,
