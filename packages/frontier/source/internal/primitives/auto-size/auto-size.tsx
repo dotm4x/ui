@@ -158,9 +158,11 @@ export function AutoSize({
         return
       }
 
+      // The size applied last, which a flex or grid parent may be stretching on screen: starting
+      // from the stretched one would push its neighbours away before easing back.
       const from: TMeasuredSize = {
-        width: container.offsetWidth,
-        height: container.offsetHeight,
+        width: Number.parseFloat(container.style.width) || container.offsetWidth,
+        height: Number.parseFloat(container.style.height) || container.offsetHeight,
       }
       const { axis: currentAxis } = latestOptions.current
       const widthChanged = animatesWidth(currentAxis) && from.width !== target.width

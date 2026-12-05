@@ -215,4 +215,20 @@ describe('AutoSize', () => {
     unmount()
     expect(observer?.disconnect).toHaveBeenCalledTimes(1)
   })
+
+  // A flex parent can stretch the box past the size it was given.
+  it('starts from the size it applied, not from a stretched box', () => {
+    const { container } = render(
+      <AutoSize axis="horizontal" transition={fastTransition}>
+        words
+      </AutoSize>,
+    )
+    const box = container.firstElementChild as HTMLElement
+    reportContentSize(96, 20)
+    Object.defineProperty(box, 'offsetWidth', { configurable: true, value: 300 })
+
+    reportContentSize(109, 20)
+
+    expect(box.style.width).toBe('96px')
+  })
 })
