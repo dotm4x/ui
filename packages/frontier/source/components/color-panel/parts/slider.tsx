@@ -28,8 +28,8 @@ function getValueText(channel: ColorChannel, value: number): string {
  * A slider for one channel of the color. Base UI handles the dragging and the keyboard, as it does
  * for `Slider`; this part adds the track that shows the channel from its lowest to its highest value.
  */
-export const ColorPickerSlider = forwardRef<HTMLDivElement, ColorSliderProps>(
-  function ColorPickerSlider(
+export const ColorPanelSlider = forwardRef<HTMLDivElement, ColorSliderProps>(
+  function ColorPanelSlider(
     {
       alpha,
       channel,

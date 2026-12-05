@@ -29,7 +29,7 @@ export interface ColorDetails {
   hex: string
 }
 
-/** The props that every part takes to work on its own, without a `ColorPicker` around it. */
+/** The props that every part takes to work on its own, without a `ColorPanel` around it. */
 export interface ColorValueProps {
   /**
    * Format of the value. Defaults to `hex`.
@@ -52,18 +52,18 @@ export interface ColorValueProps {
   onValueChange?: ((value: string, details: ColorDetails) => void) | undefined
 }
 
-/** Props for `ColorPicker`. */
-export type ColorPickerRootProps = ColorValueProps & {
+/** Props for `ColorPanel`. */
+export type ColorPanelRootProps = ColorValueProps & {
   /**
    * Stops people from changing the color.
    * @default `false`
    */
   disabled?: boolean | undefined
-  /** Parts, such as `ColorPicker.Area` and `ColorPicker.Slider`. */
+  /** Parts, such as `ColorPanel.Area` and `ColorPanel.Slider`. */
   children?: ReactNode | undefined
 }
 
-/** Props for `ColorPicker.Area`. */
+/** Props for `ColorPanel.Area`. */
 export type ColorAreaProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'onChange'> &
   ColorValueProps & {
     /**
@@ -83,7 +83,7 @@ export type ColorAreaProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue'
     brightnessLabel?: string | undefined
   }
 
-/** Props for `ColorPicker.Slider`. */
+/** Props for `ColorPanel.Slider`. */
 export type ColorSliderProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'onChange'> &
   ColorValueProps & {
     /** The part of the color the slider changes. */
@@ -105,7 +105,7 @@ export type ColorSliderProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValu
     orientation?: 'horizontal' | 'vertical' | undefined
   }
 
-/** Props for `ColorPicker.Wheel`. */
+/** Props for `ColorPanel.Wheel`. */
 export type ColorWheelProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'onChange'> &
   ColorValueProps & {
     /**
@@ -120,7 +120,7 @@ export type ColorWheelProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue
     label?: string | undefined
   }
 
-/** Props for `ColorPicker.Input`. It takes the props of an input, except those that hold the value. */
+/** Props for `ColorPanel.Input`. It takes the props of an input, except those that hold the value. */
 export type ColorInputProps = Omit<
   InputProps,
   'defaultValue' | 'max' | 'min' | 'onChange' | 'step' | 'type' | 'value'
@@ -130,7 +130,7 @@ export type ColorInputProps = Omit<
     channel?: ColorChannel | undefined
   }
 
-/** Props for `ColorPicker.Swatches`. */
+/** Props for `ColorPanel.Swatches`. */
 export type ColorSwatchesProps = Omit<
   HTMLAttributes<HTMLDivElement>,
   'defaultValue' | 'onChange' | 'children'
@@ -155,8 +155,8 @@ export type ColorSwatchesProps = Omit<
     getColorLabel?: ((color: string) => string) | undefined
   }
 
-/** Props for `ColorPicker.EyeDropper`. It is a button, so it takes the props of a button. */
+/** Props for `ColorPanel.EyeDropper`. It is a button, so it takes the props of a button. */
 export type ColorEyeDropperProps = ButtonProps
 
-/** Props for `ColorPicker.Preview`. It takes the props of a color swatch, except the color. */
-export type ColorPickerPreviewProps = Omit<ColorSwatchProps, 'color'>
+/** Props for `ColorPanel.Preview`. It takes the props of a color swatch, except the color. */
+export type ColorPanelPreviewProps = Omit<ColorSwatchProps, 'color'>

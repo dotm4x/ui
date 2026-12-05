@@ -1,16 +1,16 @@
-import { ColorPicker } from '@rayscale/frontier'
+import { ColorPanel } from '@rayscale/frontier'
 
 const formats = ['hex', 'rgb', 'hsl', 'oklch'] as const
 
 export default function Formats() {
   return (
-    <ColorPicker defaultValue="#2563eb">
+    <ColorPanel defaultValue="#2563eb">
       <div style={{ display: 'grid', gap: '1rem', width: '18rem' }}>
-        <ColorPicker.Area />
+        <ColorPanel.Area />
         {formats.map((format) => (
-          <ColorPicker.Input key={format} format={format} label={format} />
+          <ColorPanel.Input key={format} format={format} label={format} />
         ))}
       </div>
-    </ColorPicker>
+    </ColorPanel>
   )
 }

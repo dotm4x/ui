@@ -1,14 +1,14 @@
-import { Button, ColorPicker } from '@rayscale/frontier'
+import { Button, ColorPanel } from '@rayscale/frontier'
 import { useState } from 'react'
 
 export default function Controlled() {
   const [color, setColor] = useState('#2563eb')
 
   return (
-    <ColorPicker value={color} onValueChange={setColor}>
+    <ColorPanel value={color} onValueChange={setColor}>
       <div style={{ display: 'grid', gap: '1rem', width: '16rem' }}>
-        <ColorPicker.Area />
-        <ColorPicker.Slider channel="hue" />
+        <ColorPanel.Area />
+        <ColorPanel.Slider channel="hue" />
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <span>{color}</span>
           <Button
@@ -21,6 +21,6 @@ export default function Controlled() {
           </Button>
         </div>
       </div>
-    </ColorPicker>
+    </ColorPanel>
   )
 }

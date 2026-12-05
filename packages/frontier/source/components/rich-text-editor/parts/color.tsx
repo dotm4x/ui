@@ -2,7 +2,7 @@ import { type ReactElement, useState } from 'react'
 
 import { Palette } from '../../../icons/index.js'
 import { Button } from '../../button/index.js'
-import { ColorPicker } from '../../color-picker/index.js'
+import { ColorPanel } from '../../color-panel/index.js'
 import { Popover } from '../../popover/index.js'
 import { Toolbar } from '../../toolbar/index.js'
 import { useRichTextContext } from '../context.js'
@@ -36,7 +36,7 @@ export function Color(): ReactElement | null {
       <Popover.Content align="start" aria-label={labels.color}>
         <div className="frontier-rich-text-editor__form">
           <span aria-hidden="true">{labels.color}</span>
-          <ColorPicker.Swatches
+          <ColorPanel.Swatches
             colors={textColors}
             label={labels.color}
             value={selection.color || 'transparent'}
@@ -45,7 +45,7 @@ export function Color(): ReactElement | null {
             }}
           />
           <span aria-hidden="true">{labels.highlight}</span>
-          <ColorPicker.Swatches
+          <ColorPanel.Swatches
             colors={highlights}
             label={labels.highlight}
             value={selection.highlight || 'transparent'}

@@ -10,8 +10,8 @@ import type { ColorSwatchesProps } from '../types.js'
 
 import '../../../internal/styles/visually-hidden.css'
 
-export const ColorPickerSwatches = forwardRef<HTMLDivElement, ColorSwatchesProps>(
-  function ColorPickerSwatches(
+export const ColorPanelSwatches = forwardRef<HTMLDivElement, ColorSwatchesProps>(
+  function ColorPanelSwatches(
     {
       alpha,
       className,

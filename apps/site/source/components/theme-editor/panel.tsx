@@ -15,7 +15,7 @@ import {
 import type { Mode, Theme } from '@frontier/themes/theme'
 import {
   Button,
-  ColorPicker,
+  ColorPanel,
   Input,
   Plus,
   Popover,
@@ -110,7 +110,7 @@ export function Panel({
             <div className="theme-editor__tab">
               <Section title="Accent">
                 <div className="theme-editor__accents">
-                  <ColorPicker.Swatches
+                  <ColorPanel.Swatches
                     className="theme-editor__swatches"
                     colors={accents.map((item) => item.swatch)}
                     format="hex"
@@ -152,9 +152,9 @@ export function Panel({
                         }}
                       >
                         <div className="theme-editor__picker">
-                          <ColorPicker.Area />
-                          <ColorPicker.Slider channel="hue" />
-                          <ColorPicker.Input label="Accent color" />
+                          <ColorPanel.Area />
+                          <ColorPanel.Slider channel="hue" />
+                          <ColorPanel.Input label="Accent color" />
                         </div>
                       </LiveColorPicker>
                     </Popover.Content>

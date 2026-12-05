@@ -13,7 +13,7 @@ function clamp(value: number): number {
   return Math.min(1, Math.max(0, value))
 }
 
-export const ColorPickerArea = forwardRef<HTMLDivElement, ColorAreaProps>(function ColorPickerArea(
+export const ColorPanelArea = forwardRef<HTMLDivElement, ColorAreaProps>(function ColorPanelArea(
   {
     alpha,
     brightnessLabel = 'Brightness',

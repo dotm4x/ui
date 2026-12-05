@@ -1,26 +1,26 @@
-import { Button, ColorPicker, Popover } from '@rayscale/frontier'
+import { Button, ColorPanel, Popover } from '@rayscale/frontier'
 
 export default function PopoverDemo() {
   return (
-    <ColorPicker defaultValue="#2563eb">
+    <ColorPanel defaultValue="#2563eb">
       <Popover>
         <Popover.Trigger>
           <Button variant="outline">
-            <ColorPicker.Preview size="small" />
+            <ColorPanel.Preview size="small" />
             Pick a color
           </Button>
         </Popover.Trigger>
         <Popover.Content align="start">
           <div style={{ display: 'grid', gap: '1rem' }}>
-            <ColorPicker.Area />
+            <ColorPanel.Area />
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <ColorPicker.EyeDropper />
-              <ColorPicker.Slider channel="hue" />
+              <ColorPanel.EyeDropper />
+              <ColorPanel.Slider channel="hue" />
             </div>
-            <ColorPicker.Input label="Color" />
+            <ColorPanel.Input label="Color" />
           </div>
         </Popover.Content>
       </Popover>
-    </ColorPicker>
+    </ColorPanel>
   )
 }

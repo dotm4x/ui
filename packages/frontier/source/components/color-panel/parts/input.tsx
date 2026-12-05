@@ -11,8 +11,8 @@ import {
 } from '../helpers/color.js'
 import type { ColorInputProps } from '../types.js'
 
-export const ColorPickerInput = forwardRef<HTMLInputElement, ColorInputProps>(
-  function ColorPickerInput(
+export const ColorPanelInput = forwardRef<HTMLInputElement, ColorInputProps>(
+  function ColorPanelInput(
     {
       alpha,
       channel,

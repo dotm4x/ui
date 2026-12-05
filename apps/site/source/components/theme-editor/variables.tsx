@@ -5,7 +5,7 @@ import {
   Button,
   ChevronDown,
   Collapsible,
-  ColorPicker,
+  ColorPanel,
   ColorSwatch,
   Input,
   Popover,
@@ -161,9 +161,9 @@ export function Variables({
                   }}
                 >
                   <div className="theme-editor__picker">
-                    <ColorPicker.Area />
-                    <ColorPicker.Slider channel="hue" />
-                    <ColorPicker.Input label={`${label} color`} />
+                    <ColorPanel.Area />
+                    <ColorPanel.Slider channel="hue" />
+                    <ColorPanel.Input label={`${label} color`} />
                   </div>
                 </LiveColorPicker>
               </Popover.Content>

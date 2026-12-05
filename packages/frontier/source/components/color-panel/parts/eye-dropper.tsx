@@ -24,7 +24,7 @@ function subscribe(): () => void {
   return () => undefined
 }
 
-export function ColorPickerEyeDropper({
+export function ColorPanelEyeDropper({
   className,
   disabled = false,
   onClick,
