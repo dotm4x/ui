@@ -255,8 +255,9 @@ export const TabsList = forwardRef<HTMLDivElement, TTabsListProps>(function Tabs
           data-orientation={verticalState ? 'vertical' : 'horizontal'}
           aria-hidden="true"
           initial={false}
+          // Only a drag moves it at once. While it springs, the cap would pull it back from here.
           style={holdInside(
-            verticalState ? 0 : (listRef.current?.scrollWidth ?? 0),
+            verticalState || !drag.dragging ? 0 : (listRef.current?.scrollWidth ?? 0),
             indicatorBounds.left,
           )}
           animate={

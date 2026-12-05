@@ -139,7 +139,11 @@ export const SegmentedControl: TSegmentedControlComponent = forwardRef(function 
           data-disabled={disabled || (selectedOption.disabled ?? false) || undefined}
           aria-hidden="true"
           initial={false}
-          style={holdInside(containerRef.current?.clientWidth ?? 0, indicatorBounds.left)}
+          // Only a drag moves it at once. While it springs, the cap would pull it back from here.
+          style={holdInside(
+            drag.dragging ? (containerRef.current?.clientWidth ?? 0) : 0,
+            indicatorBounds.left,
+          )}
           animate={{
             left: indicatorBounds.left,
             width: indicatorBounds.width,

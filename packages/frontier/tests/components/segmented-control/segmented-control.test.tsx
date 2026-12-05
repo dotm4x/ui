@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { SegmentedControl } from '../../../source/components/segmented-control/index.js'
 import { assertDefined } from '../../../source/internal/helpers/assert-defined.js'
+import * as holdInside from '../../../source/internal/helpers/hold-inside.js'
 
 const sampleOptions = [
   { label: 'Day', value: 'day' },
@@ -836,5 +837,30 @@ describe('a SegmentedControl inside a scaled canvas', () => {
 
     expect(indicator?.style.left).toBe('200px')
     expect(indicator?.style.width).toBe('100px')
+  })
+})
+
+describe('a SegmentedControl springing to a narrower option', () => {
+  it('is not pulled back by the cap that holds a drag inside', async () => {
+    const user = userEvent.setup()
+    const hold = vi.spyOn(holdInside, 'holdInside')
+    render(
+      <SegmentedControl
+        aria-label="View"
+        options={[
+          { label: 'Preview', value: 'preview' },
+          { label: 'Code', value: 'code' },
+        ]}
+        defaultValue="preview"
+      />,
+    )
+    const group = screen.getByRole('radiogroup')
+    Object.defineProperty(group, 'clientWidth', { value: 150 })
+
+    await user.click(screen.getByRole('radio', { name: 'Code' }))
+
+    // jsdom drops the value of the style, so what is asked of the cap is read: no end, no cap.
+    expect(hold).toHaveBeenCalled()
+    expect(hold.mock.calls.every(([end]) => end === 0)).toBe(true)
   })
 })
