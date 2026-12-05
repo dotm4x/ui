@@ -117,7 +117,11 @@ export const SignaturePad = forwardRef<HTMLDivElement, SignaturePadProps>(functi
         aria-describedby={[descriptionId, errorId].filter(Boolean).join(' ') || undefined}
         tabIndex={disabled ? undefined : 0}
         onKeyDown={(event) => {
-          if ((event.ctrlKey || event.metaKey) && !event.shiftKey && event.key === 'z') {
+          if (
+            (event.ctrlKey || event.metaKey) &&
+            !event.shiftKey &&
+            event.key.toLowerCase() === 'z'
+          ) {
             event.preventDefault()
             undo()
           }
@@ -134,6 +138,8 @@ export const SignaturePad = forwardRef<HTMLDivElement, SignaturePadProps>(functi
             }
 
             event.preventDefault()
+            // Preventing the default also keeps the focus away, and Ctrl+Z needs it.
+            event.currentTarget.parentElement?.focus({ preventScroll: true })
             event.currentTarget.setPointerCapture(event.pointerId)
             const point = toPoint(event.nativeEvent, event.currentTarget.getBoundingClientRect())
             drawing.current = { pointer: event.pointerId, points: [point] }

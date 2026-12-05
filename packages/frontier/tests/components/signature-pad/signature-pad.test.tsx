@@ -63,6 +63,19 @@ describe('SignaturePad', () => {
     expect(screen.getByRole('img', { name: 'No signature yet' })).toBeInTheDocument()
   })
 
+  it('takes the focus when drawing, so the keyboard can undo the stroke', () => {
+    render(<SignaturePad label="Signature" />)
+
+    draw()
+
+    const pad = screen.getByRole('group', { name: 'Signature' })
+    expect(pad).toHaveFocus()
+
+    fireEvent.keyDown(pad, { key: 'Z', metaKey: true })
+
+    expect(screen.getByRole('img', { name: 'No signature yet' })).toBeInTheDocument()
+  })
+
   it('keeps a controlled value until the parent changes it', () => {
     const onValueChange = vi.fn()
     render(<SignaturePad value={signature} onValueChange={onValueChange} />)
