@@ -22,6 +22,7 @@ export interface Accessory {
   slot?: 'head' | 'face' | 'ears'
 }
 
+/** @experimental */
 export const Beanie: Accessory = ({ anchors: { top, eyes } }) => {
   // A knitted hat pulled down over the head, with a fold and a pompom. Never over the eyes.
   const r = Math.max(top.width * 0.34, 15)
@@ -63,6 +64,7 @@ export const Beanie: Accessory = ({ anchors: { top, eyes } }) => {
 
 Beanie.slot = 'head'
 
+/** @experimental */
 export const Crown: Accessory = ({ anchors: { top } }) => {
   const half = top.width * 0.22
   const base = top.y + 4
@@ -80,6 +82,7 @@ export const Crown: Accessory = ({ anchors: { top } }) => {
 
 Crown.slot = 'head'
 
+/** @experimental */
 export const Sprout: Accessory = ({ anchors: { top } }) => (
   <g transform={`translate(${String(top.x)} ${String(top.y + 2)})`}>
     <path d="M0 2v-9" stroke="#3d7a2a" strokeWidth={2.2} strokeLinecap="round" />
@@ -88,6 +91,7 @@ export const Sprout: Accessory = ({ anchors: { top } }) => (
 )
 Sprout.slot = 'head'
 
+/** @experimental */
 export const Glasses: Accessory = ({ anchors: { eyes } }) => {
   // Wide lenses that frame each eye with room to spare.
   const height = Math.max(eyes.size * 4.4, 15)
@@ -124,6 +128,7 @@ export const Glasses: Accessory = ({ anchors: { eyes } }) => {
 
 Glasses.slot = 'face'
 
+/** @experimental */
 export const Headphones: Accessory = ({ anchors: { sides, top } }) => (
   <g>
     <path
@@ -138,6 +143,7 @@ export const Headphones: Accessory = ({ anchors: { sides, top } }) => (
 )
 Headphones.slot = 'ears'
 
+/** @experimental */
 export const Bow: Accessory = ({ anchors: { top } }) => (
   <g transform={`translate(${String(top.x + top.width * 0.2)} ${String(top.y + 5)}) rotate(18)`}>
     <path
@@ -154,6 +160,7 @@ Bow.slot = 'head'
 
 const n = String
 
+/** @experimental */
 export const Antennae: Accessory = ({ anchors: { top } }) => (
   <g stroke="#4b4b55" strokeWidth={1.8} strokeLinecap="round">
     {[-1, 1].map((side) => (
@@ -169,6 +176,7 @@ export const Antennae: Accessory = ({ anchors: { top } }) => (
 )
 Antennae.slot = 'head'
 
+/** @experimental */
 export const Halo: Accessory = ({ anchors: { top } }) => (
   <ellipse
     cx={top.x}
@@ -182,6 +190,7 @@ export const Halo: Accessory = ({ anchors: { top } }) => (
 )
 Halo.slot = 'head'
 
+/** @experimental */
 export const Flower: Accessory = ({ anchors: { top } }) => {
   const x = top.x + top.width * 0.26
   const y = top.y + 6
@@ -204,6 +213,7 @@ export const Flower: Accessory = ({ anchors: { top } }) => {
 
 Flower.slot = 'head'
 
+/** @experimental */
 export const Horns: Accessory = ({ anchors: { top } }) => (
   <g fill="#c0392b">
     {[-1, 1].map((side) => {
@@ -220,6 +230,7 @@ export const Horns: Accessory = ({ anchors: { top } }) => (
 )
 Horns.slot = 'head'
 
+/** @experimental */
 export const Sunglasses: Accessory = ({ anchors: { eyes } }) => {
   const height = Math.max(eyes.size * 3.8, 13)
   const gap = Math.max(eyes.gap, height * 0.66 + 1.2)
@@ -257,6 +268,7 @@ export const Sunglasses: Accessory = ({ anchors: { eyes } }) => {
 
 Sunglasses.slot = 'face'
 
+/** @experimental */
 export const Mask: Accessory = ({ anchors: { eyes } }) => {
   const height = Math.max(eyes.size * 4.2, 14)
   const half = eyes.gap + height * 0.8

@@ -140,6 +140,7 @@ export const AvatarFallback = forwardRef<HTMLSpanElement, AvatarFallbackProps>(
   },
 )
 
+/** @experimental Its looks and props may change in any release. */
 export const AvatarCharacter = forwardRef<HTMLSpanElement, AvatarCharacterProps>(
   function AvatarCharacter(
     { accessories, animated, cast, className, expression, lookAt, on, seed, ...props },

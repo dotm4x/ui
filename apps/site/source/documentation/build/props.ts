@@ -15,6 +15,7 @@ interface Extracted extends PropDoc {
 }
 
 interface ComponentApi {
+  experimental?: boolean
   props?: Extracted[]
   parts?: { [part: string]: ComponentApi }
 }
@@ -28,6 +29,19 @@ let api: Promise<{ [component: string]: ComponentApi }> | undefined
 async function readApi(): Promise<{ [component: string]: ComponentApi }> {
   const { extractApi } = await import('../../../../mcp/scripts/extract-api.mjs')
   return extractApi(library).components as { [component: string]: ComponentApi }
+}
+
+/** Whether the part is marked `@experimental` in the library. */
+export async function readExperimental(of: string): Promise<boolean> {
+  api ??= readApi()
+  const [component = '', ...parts] = of.split('.')
+  let node = (await api)[component]
+
+  for (const part of parts) {
+    node = node?.parts?.[part]
+  }
+
+  return node?.experimental === true
 }
 
 /** The props of a component or one of its parts, written as `Avatar.Image`. */

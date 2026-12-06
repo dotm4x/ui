@@ -28,7 +28,11 @@ export interface AvatarComponent extends FC<AvatarProps> {
   Image: typeof AvatarImage
   /** Shows fallback content until the current image has loaded. */
   Fallback: typeof AvatarFallback
-  /** Shows a character drawn from a text until the image has loaded, with no frame around it. */
+  /**
+   * Shows a character drawn from a text until the image has loaded, with no frame around it.
+   *
+   * @experimental Its looks and props may change in any release.
+   */
   Character: typeof AvatarCharacter
   /** A count or a point on a corner, such as unread messages or being online. */
   Badge: typeof AvatarBadge

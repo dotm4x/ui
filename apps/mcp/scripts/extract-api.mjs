@@ -169,7 +169,10 @@ export function extractApi(libraryRoot, { locations = false } = {}) {
         const described = describe(checker.getTypeOfSymbol(member))
 
         if (described) {
-          parts[part] = described
+          const experimental = member
+            .getJsDocTags(checker)
+            .some((tag) => tag.name === 'experimental')
+          parts[part] = experimental ? { ...described, experimental } : described
         }
       }
     }

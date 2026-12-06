@@ -13,7 +13,11 @@ export interface CharacterCast {
   colors?: ((traits: Traits) => Colors) | undefined
 }
 
-/** Your own world of characters: what is left out comes from the one of Frontier. */
+/**
+ * Your own world of characters: what is left out comes from the one of Frontier.
+ *
+ * @experimental
+ */
 export function defineCast(cast: Partial<CharacterCast> = {}): CharacterCast {
   return {
     shapes: characterShapes,

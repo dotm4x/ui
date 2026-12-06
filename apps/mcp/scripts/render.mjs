@@ -44,6 +44,7 @@ export function propsTable(components, of) {
       .replaceAll(/\s+/g, ' ')
 
   return [
+    ...(node?.experimental ? ['**Experimental:** it may change in any release.', ''] : []),
     '| Prop | Type | Default | Description |',
     '| --- | --- | --- | --- |',
     ...(node?.props ?? []).map(
