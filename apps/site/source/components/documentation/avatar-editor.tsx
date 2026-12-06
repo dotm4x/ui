@@ -147,7 +147,7 @@ export default function AvatarEditor(): ReactElement {
             />
             <Button
               aria-label="Random name"
-              size="icon"
+              size="icon-large"
               variant="outline"
               onClick={() => {
                 setSeed(Math.random().toString(36).slice(2, 8))

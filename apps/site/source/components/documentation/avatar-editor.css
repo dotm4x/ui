@@ -39,6 +39,8 @@
 
   .avatar-editor__name {
     display: flex;
+    /* Not stretched, so that the round button stays round. */
+    align-items: center;
     gap: var(--frontier-spacing-2);
   }
 
