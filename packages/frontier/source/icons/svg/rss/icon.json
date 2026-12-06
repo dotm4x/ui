@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "rss",
+  "description": "A feed.",
+  "keywords": ["rss", "subscribe"],
+  "categories": ["content"],
+  "aliases": [],
+  "useCases": []
+}

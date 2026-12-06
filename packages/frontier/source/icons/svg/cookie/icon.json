@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "cookie",
+  "description": "A cookie.",
+  "keywords": ["cookie", "food", "snack"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": []
+}

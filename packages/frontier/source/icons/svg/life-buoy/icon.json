@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "life-buoy",
+  "description": "A lifebuoy.",
+  "keywords": ["life buoy", "help", "safety"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": []
+}

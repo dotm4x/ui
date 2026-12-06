@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "circle-chevron-right",
+  "description": "A circle with a chevron right.",
+  "keywords": ["circle chevron right", "chevron"],
+  "categories": ["arrows"],
+  "aliases": [],
+  "useCases": []
+}

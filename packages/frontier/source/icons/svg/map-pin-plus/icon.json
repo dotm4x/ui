@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "map-pin-plus",
+  "description": "Adds a place.",
+  "keywords": ["map pin plus", "location"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": []
+}

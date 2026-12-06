@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "message-square-more",
+  "description": "A message with more.",
+  "keywords": ["message square more", "chat"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": []
+}

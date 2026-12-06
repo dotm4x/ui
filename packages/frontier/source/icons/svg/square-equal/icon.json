@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-equal",
+  "description": "An equal box.",
+  "keywords": ["square equal", "math"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": []
+}

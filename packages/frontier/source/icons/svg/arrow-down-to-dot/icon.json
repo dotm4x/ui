@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "arrow-down-to-dot",
+  "description": "Goes down to a point.",
+  "keywords": ["arrow down to dot", "target"],
+  "categories": ["arrows"],
+  "aliases": [],
+  "useCases": []
+}

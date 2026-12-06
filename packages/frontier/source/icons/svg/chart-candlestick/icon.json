@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "chart-candlestick",
+  "description": "Market candles.",
+  "keywords": ["chart candlestick", "stocks"],
+  "categories": ["charts"],
+  "aliases": [],
+  "useCases": []
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "hexagon",
+  "description": "A hexagon.",
+  "keywords": ["hexagon", "shape"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": []
+}

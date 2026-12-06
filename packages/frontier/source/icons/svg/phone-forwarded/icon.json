@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "phone-forwarded",
+  "description": "A forwarded call.",
+  "keywords": ["phone forwarded", "call"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": []
+}

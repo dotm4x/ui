@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "octagon-x",
+  "description": "A stopped state.",
+  "keywords": ["octagon x", "stop"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": []
+}

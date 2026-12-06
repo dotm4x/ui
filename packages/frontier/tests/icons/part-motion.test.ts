@@ -4,6 +4,8 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 const svg = join(process.cwd(), 'source', 'icons', 'svg')
+// Read as one object: turning an hourglass over moves all of it.
+const wholeOnly = new Set(['hammer', 'hourglass'])
 const shapes = /<(path|circle|rect|line|polyline|polygon|ellipse)\b/g
 
 describe('icon micro-interactions', () => {
@@ -18,7 +20,7 @@ describe('icon micro-interactions', () => {
           ([, list = '']) => list.split(',').filter((part) => part.trim()).length < count,
         )
 
-        return count > 1 && !some
+        return count > 1 && !some && !wholeOnly.has(name)
       })
 
     expect(whole).toEqual([])

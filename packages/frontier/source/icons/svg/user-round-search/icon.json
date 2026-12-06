@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "user-round-search",
+  "description": "Finds a person.",
+  "keywords": ["user round search", "find"],
+  "categories": ["account"],
+  "aliases": [],
+  "useCases": []
+}

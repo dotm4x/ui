@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "presentation",
+  "description": "A presentation.",
+  "keywords": ["presentation", "slides"],
+  "categories": ["content"],
+  "aliases": [],
+  "useCases": []
+}

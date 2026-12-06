@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "banknote",
+  "description": "Cash.",
+  "keywords": ["banknote", "money", "bill"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": []
+}

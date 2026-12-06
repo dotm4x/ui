@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "list-minus",
+  "description": "Takes from a list.",
+  "keywords": ["list minus", "remove"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": []
+}

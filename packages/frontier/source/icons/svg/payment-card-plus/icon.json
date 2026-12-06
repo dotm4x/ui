@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "payment-card-plus",
+  "description": "Adds a card.",
+  "keywords": ["payment card plus", "payment"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": []
+}

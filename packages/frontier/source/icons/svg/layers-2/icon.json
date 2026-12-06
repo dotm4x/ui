@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "layers-2",
+  "description": "Two layers.",
+  "keywords": ["layers 2", "stack"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": []
+}

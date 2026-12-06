@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "circle-equal",
+  "description": "An equal circle.",
+  "keywords": ["circle equal", "math"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": []
+}

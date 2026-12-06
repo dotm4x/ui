@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "hexagon-x",
+  "description": "Closes in a hexagon.",
+  "keywords": ["hexagon x", "close"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": []
+}

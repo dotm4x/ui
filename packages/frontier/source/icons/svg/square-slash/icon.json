@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-slash",
+  "description": "A slashed box.",
+  "keywords": ["square slash", "divider"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": []
+}

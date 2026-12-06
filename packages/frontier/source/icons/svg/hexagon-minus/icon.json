@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "hexagon-minus",
+  "description": "Removes in a hexagon.",
+  "keywords": ["hexagon minus", "remove"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": []
+}

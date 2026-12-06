@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "bell-check",
+  "description": "A notification that was read.",
+  "keywords": ["bell check", "notification"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": []
+}

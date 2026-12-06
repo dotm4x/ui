@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "piggy-bank",
+  "description": "Savings.",
+  "keywords": ["piggy bank", "money", "save"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": []
+}

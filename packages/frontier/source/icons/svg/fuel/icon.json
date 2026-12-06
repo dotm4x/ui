@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "fuel",
+  "description": "Fuel.",
+  "keywords": ["fuel", "gas"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": []
+}

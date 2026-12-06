@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "database-minus",
+  "description": "Removes data.",
+  "keywords": ["database minus", "storage"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": []
+}

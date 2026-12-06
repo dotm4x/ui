@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "sailboat",
+  "description": "A sailboat.",
+  "keywords": ["sailboat", "boat", "sea"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": []
+}

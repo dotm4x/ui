@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "timer-reset",
+  "description": "Resets a timer.",
+  "keywords": ["timer reset", "stopwatch"],
+  "categories": ["time"],
+  "aliases": [],
+  "useCases": []
+}

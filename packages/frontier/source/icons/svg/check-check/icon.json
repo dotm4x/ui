@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "check-check",
+  "description": "Done twice.",
+  "keywords": ["check check", "read", "done"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": []
+}

@@ -4,6 +4,6 @@
   "description": "Opens a menu.",
   "keywords": ["menu", "hamburger", "navigation"],
   "categories": ["navigation"],
-  "aliases": ["hamburger"],
+  "aliases": ["align-justify", "hamburger"],
   "useCases": ["opens a menu"]
 }

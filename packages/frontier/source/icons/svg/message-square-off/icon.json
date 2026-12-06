@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "message-square-off",
+  "description": "Messages off.",
+  "keywords": ["message square off", "mute"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": []
+}

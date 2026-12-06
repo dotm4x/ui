@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "database-check",
+  "description": "Data that was saved.",
+  "keywords": ["database check", "storage"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": []
+}

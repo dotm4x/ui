@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "circle-stop",
+  "description": "Stops, in a circle.",
+  "keywords": ["circle stop", "halt"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": []
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "columns-4",
+  "description": "Four columns.",
+  "keywords": ["columns 4", "grid"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": []
+}

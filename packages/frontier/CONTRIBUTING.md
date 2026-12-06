@@ -246,7 +246,8 @@ the component that first needed them.
 - Every icon is a micro-interaction: its parts move, each doing what it is. The head of an arrow
   leads its shaft, a lock drops its shackle, a mark (plus, minus, check, cross) answers inside its
   frame. Moving only the whole icon is for an icon of a single shape; split a shape that has two
-  things to say. A test fails when an icon of several shapes moves only as one.
+  things to say. An object that only reads as one, such as an hourglass turning over or a hammer swinging, moves whole;
+  list it in the test, which fails when any other icon of several shapes moves only as one.
 - Every icon has an animation of its own, in an `animation.ts` beside its SVG that exports
   `ownMotion`. Its tracks move shapes by their order in the generated component, which groups them
   by element, keep the icon whole (no

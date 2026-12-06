@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "receipt",
+  "description": "A receipt.",
+  "keywords": ["receipt", "bill", "invoice"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": []
+}

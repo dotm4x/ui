@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "usb",
+  "description": "A USB stick.",
+  "keywords": ["usb", "drive"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": []
+}

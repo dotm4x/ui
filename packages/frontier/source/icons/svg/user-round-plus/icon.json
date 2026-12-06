@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "user-round-plus",
+  "description": "Adds a person.",
+  "keywords": ["user round plus", "invite"],
+  "categories": ["account"],
+  "aliases": [],
+  "useCases": []
+}

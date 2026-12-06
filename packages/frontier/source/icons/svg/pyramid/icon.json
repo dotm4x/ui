@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "pyramid",
+  "description": "A pyramid.",
+  "keywords": ["pyramid", "shape"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": []
+}

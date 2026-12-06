@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "folder-up",
+  "description": "Sends a folder up.",
+  "keywords": ["folder up", "upload"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": []
+}

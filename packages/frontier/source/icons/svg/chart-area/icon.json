@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "chart-area",
+  "description": "A filled trend.",
+  "keywords": ["chart area", "graph"],
+  "categories": ["charts"],
+  "aliases": [],
+  "useCases": []
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "route",
+  "description": "A route.",
+  "keywords": ["route", "path"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": []
+}

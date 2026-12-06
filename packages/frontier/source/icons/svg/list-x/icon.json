@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "list-x",
+  "description": "Clears a list.",
+  "keywords": ["list x", "clear"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": []
+}

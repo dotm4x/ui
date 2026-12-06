@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "image-plus",
+  "description": "Adds a picture.",
+  "keywords": ["image plus", "upload", "photo"],
+  "categories": ["content"],
+  "aliases": [],
+  "useCases": []
+}

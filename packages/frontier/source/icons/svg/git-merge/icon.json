@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "git-merge",
+  "description": "Merges branches.",
+  "keywords": ["git merge", "merge"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": []
+}

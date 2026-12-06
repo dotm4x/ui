@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "files",
+  "description": "Several files.",
+  "keywords": ["files", "documents", "copy"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": []
+}

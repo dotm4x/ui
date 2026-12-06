@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "dna",
+  "description": "DNA.",
+  "keywords": ["dna", "genes", "science"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": []
+}

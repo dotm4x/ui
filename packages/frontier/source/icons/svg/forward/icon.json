@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "forward",
+  "description": "Forwards.",
+  "keywords": ["forward", "send"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": []
+}

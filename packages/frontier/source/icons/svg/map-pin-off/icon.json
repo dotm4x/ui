@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "map-pin-off",
+  "description": "No location.",
+  "keywords": ["map pin off", "location"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": []
+}

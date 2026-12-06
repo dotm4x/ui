@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "cloud-upload",
+  "description": "Sends to the cloud.",
+  "keywords": ["cloud upload", "upload", "sync"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": []
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "briefcase-medical",
+  "description": "A medical bag.",
+  "keywords": ["briefcase medical", "health"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": []
+}

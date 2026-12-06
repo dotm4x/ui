@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "diamond-minus",
+  "description": "Removes in a diamond.",
+  "keywords": ["diamond minus", "remove"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": []
+}

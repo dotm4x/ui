@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "file-terminal",
+  "description": "A script.",
+  "keywords": ["file terminal", "document"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": []
+}

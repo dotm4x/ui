@@ -48,6 +48,105 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "devices"
+    ],
+    "component": "Airplay",
+    "contributors": [],
+    "description": "Sends to a screen.",
+    "keywords": [
+      "airplay",
+      "cast"
+    ],
+    "name": "airplay",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "time"
+    ],
+    "component": "AlarmClock",
+    "contributors": [],
+    "description": "An alarm.",
+    "keywords": [
+      "alarm clock",
+      "wake"
+    ],
+    "name": "alarm-clock",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "time"
+    ],
+    "component": "AlarmClockCheck",
+    "contributors": [],
+    "description": "An alarm that is set.",
+    "keywords": [
+      "alarm clock check",
+      "alarm",
+      "reminder"
+    ],
+    "name": "alarm-clock-check",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "time"
+    ],
+    "component": "AlarmClockMinus",
+    "contributors": [],
+    "description": "Removes an alarm.",
+    "keywords": [
+      "alarm clock minus",
+      "alarm",
+      "reminder"
+    ],
+    "name": "alarm-clock-minus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "time"
+    ],
+    "component": "AlarmClockOff",
+    "contributors": [],
+    "description": "Alarm off.",
+    "keywords": [
+      "alarm clock off",
+      "disabled"
+    ],
+    "name": "alarm-clock-off",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "time"
+    ],
+    "component": "AlarmClockPlus",
+    "contributors": [],
+    "description": "Adds an alarm.",
+    "keywords": [
+      "alarm clock plus",
+      "alarm",
+      "reminder"
+    ],
+    "name": "alarm-clock-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "formatting"
     ],
     "component": "AlignCenter",
@@ -63,6 +162,86 @@ export const iconMetadata: IconMetadata[] = [
     "useCases": [
       "centers text"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
+    "component": "AlignCenterHorizontal",
+    "contributors": [],
+    "description": "Centers.",
+    "keywords": [
+      "align center horizontal",
+      "distribute"
+    ],
+    "name": "align-center-horizontal",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
+    "component": "AlignCenterVertical",
+    "contributors": [],
+    "description": "Centers.",
+    "keywords": [
+      "align center vertical",
+      "distribute"
+    ],
+    "name": "align-center-vertical",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
+    "component": "AlignEndHorizontal",
+    "contributors": [],
+    "description": "Aligns to the bottom.",
+    "keywords": [
+      "align end horizontal",
+      "distribute"
+    ],
+    "name": "align-end-horizontal",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
+    "component": "AlignEndVertical",
+    "contributors": [],
+    "description": "Aligns to the right.",
+    "keywords": [
+      "align end vertical",
+      "distribute"
+    ],
+    "name": "align-end-vertical",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
+    "component": "AlignHorizontalSpaceBetween",
+    "contributors": [],
+    "description": "Spaces horizontally.",
+    "keywords": [
+      "align horizontal space between",
+      "distribute"
+    ],
+    "name": "align-horizontal-space-between",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [],
@@ -105,6 +284,119 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "layout"
+    ],
+    "component": "AlignStartHorizontal",
+    "contributors": [],
+    "description": "Aligns to the top.",
+    "keywords": [
+      "align start horizontal",
+      "distribute"
+    ],
+    "name": "align-start-horizontal",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
+    "component": "AlignStartVertical",
+    "contributors": [],
+    "description": "Aligns to the left.",
+    "keywords": [
+      "align start vertical",
+      "distribute"
+    ],
+    "name": "align-start-vertical",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
+    "component": "AlignVerticalSpaceBetween",
+    "contributors": [],
+    "description": "Spaces vertically.",
+    "keywords": [
+      "align vertical space between",
+      "distribute"
+    ],
+    "name": "align-vertical-space-between",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "navigation"
+    ],
+    "component": "Ambulance",
+    "contributors": [],
+    "description": "An ambulance.",
+    "keywords": [
+      "ambulance",
+      "emergency"
+    ],
+    "name": "ambulance",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "navigation"
+    ],
+    "component": "Anchor",
+    "contributors": [],
+    "description": "An anchor.",
+    "keywords": [
+      "anchor",
+      "harbor"
+    ],
+    "name": "anchor",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "Angry",
+    "contributors": [],
+    "description": "Angry.",
+    "keywords": [
+      "angry",
+      "face",
+      "mad"
+    ],
+    "name": "angry",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "Annoyed",
+    "contributors": [],
+    "description": "Annoyed.",
+    "keywords": [
+      "annoyed",
+      "face"
+    ],
+    "name": "annoyed",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "brands"
     ],
     "component": "Antigravity",
@@ -124,6 +416,22 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "objects"
+    ],
+    "component": "Apple",
+    "contributors": [],
+    "description": "An apple.",
+    "keywords": [
+      "apple",
+      "fruit"
+    ],
+    "name": "apple",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "files"
     ],
     "component": "Archive",
@@ -139,6 +447,166 @@ export const iconMetadata: IconMetadata[] = [
     "useCases": [
       "archive item"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "ArchiveRestore",
+    "contributors": [],
+    "description": "Brings back an archive.",
+    "keywords": [
+      "archive restore",
+      "unarchive"
+    ],
+    "name": "archive-restore",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "ArchiveX",
+    "contributors": [],
+    "description": "Discards an archive.",
+    "keywords": [
+      "archive x",
+      "box"
+    ],
+    "name": "archive-x",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "ArrowBigDown",
+    "contributors": [],
+    "description": "A big arrow going down.",
+    "keywords": [
+      "arrow big down",
+      "down"
+    ],
+    "name": "arrow-big-down",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "ArrowBigDownDash",
+    "contributors": [],
+    "description": "A big arrow going down, from a line.",
+    "keywords": [
+      "arrow big down dash",
+      "down"
+    ],
+    "name": "arrow-big-down-dash",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "ArrowBigLeft",
+    "contributors": [],
+    "description": "A big arrow going left.",
+    "keywords": [
+      "arrow big left",
+      "left"
+    ],
+    "name": "arrow-big-left",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "ArrowBigLeftDash",
+    "contributors": [],
+    "description": "A big arrow going left, from a line.",
+    "keywords": [
+      "arrow big left dash",
+      "left"
+    ],
+    "name": "arrow-big-left-dash",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "ArrowBigRight",
+    "contributors": [],
+    "description": "A big arrow going right.",
+    "keywords": [
+      "arrow big right",
+      "right"
+    ],
+    "name": "arrow-big-right",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "ArrowBigRightDash",
+    "contributors": [],
+    "description": "A big arrow going right, from a line.",
+    "keywords": [
+      "arrow big right dash",
+      "right"
+    ],
+    "name": "arrow-big-right-dash",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "ArrowBigUp",
+    "contributors": [],
+    "description": "A big arrow going up.",
+    "keywords": [
+      "arrow big up",
+      "up"
+    ],
+    "name": "arrow-big-up",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "ArrowBigUpDash",
+    "contributors": [],
+    "description": "A big arrow going up, from a line.",
+    "keywords": [
+      "arrow big up dash",
+      "up"
+    ],
+    "name": "arrow-big-up-dash",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [],
@@ -163,6 +631,22 @@ export const iconMetadata: IconMetadata[] = [
     "categories": [
       "arrows"
     ],
+    "component": "ArrowDownFromLine",
+    "contributors": [],
+    "description": "Leaves down from a line.",
+    "keywords": [
+      "arrow down from line",
+      "start"
+    ],
+    "name": "arrow-down-from-line",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
     "component": "ArrowDownLeft",
     "contributors": [],
     "description": "Points down left.",
@@ -179,6 +663,23 @@ export const iconMetadata: IconMetadata[] = [
     "categories": [
       "arrows"
     ],
+    "component": "ArrowDownNarrowWide",
+    "contributors": [],
+    "description": "Sorts by size.",
+    "keywords": [
+      "arrow down narrow wide",
+      "sort",
+      "order"
+    ],
+    "name": "arrow-down-narrow-wide",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
     "component": "ArrowDownRight",
     "contributors": [],
     "description": "Points down right.",
@@ -187,6 +688,55 @@ export const iconMetadata: IconMetadata[] = [
       "direction"
     ],
     "name": "arrow-down-right",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "ArrowDownToDot",
+    "contributors": [],
+    "description": "Goes down to a point.",
+    "keywords": [
+      "arrow down to dot",
+      "target"
+    ],
+    "name": "arrow-down-to-dot",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "ArrowDownToLine",
+    "contributors": [],
+    "description": "Goes down to the end.",
+    "keywords": [
+      "arrow down to line",
+      "end"
+    ],
+    "name": "arrow-down-to-line",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "ArrowDownWideNarrow",
+    "contributors": [],
+    "description": "Sorts by size.",
+    "keywords": [
+      "arrow down wide narrow",
+      "sort",
+      "order"
+    ],
+    "name": "arrow-down-wide-narrow",
     "tags": [],
     "useCases": []
   },
@@ -217,6 +767,22 @@ export const iconMetadata: IconMetadata[] = [
     "categories": [
       "arrows"
     ],
+    "component": "ArrowLeftFromLine",
+    "contributors": [],
+    "description": "Leaves a line to the left.",
+    "keywords": [
+      "arrow left from line",
+      "start"
+    ],
+    "name": "arrow-left-from-line",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
     "component": "ArrowLeftRight",
     "contributors": [],
     "description": "Goes both ways.",
@@ -226,6 +792,22 @@ export const iconMetadata: IconMetadata[] = [
       "exchange"
     ],
     "name": "arrow-left-right",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "ArrowLeftToLine",
+    "contributors": [],
+    "description": "Goes left to the end.",
+    "keywords": [
+      "arrow left to line",
+      "end"
+    ],
+    "name": "arrow-left-to-line",
     "tags": [],
     "useCases": []
   },
@@ -250,6 +832,38 @@ export const iconMetadata: IconMetadata[] = [
       "next",
       "go forward"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "ArrowRightFromLine",
+    "contributors": [],
+    "description": "Leaves a line to the right.",
+    "keywords": [
+      "arrow right from line",
+      "start"
+    ],
+    "name": "arrow-right-from-line",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "ArrowRightToLine",
+    "contributors": [],
+    "description": "Goes right to the end.",
+    "keywords": [
+      "arrow right to line",
+      "end"
+    ],
+    "name": "arrow-right-to-line",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [],
@@ -291,6 +905,38 @@ export const iconMetadata: IconMetadata[] = [
     "categories": [
       "arrows"
     ],
+    "component": "ArrowUpFromDot",
+    "contributors": [],
+    "description": "Leaves a point upward.",
+    "keywords": [
+      "arrow up from dot",
+      "start"
+    ],
+    "name": "arrow-up-from-dot",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "ArrowUpFromLine",
+    "contributors": [],
+    "description": "Leaves up from a line.",
+    "keywords": [
+      "arrow up from line",
+      "start"
+    ],
+    "name": "arrow-up-from-line",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
     "component": "ArrowUpLeft",
     "contributors": [],
     "description": "Points up left.",
@@ -307,6 +953,23 @@ export const iconMetadata: IconMetadata[] = [
     "categories": [
       "arrows"
     ],
+    "component": "ArrowUpNarrowWide",
+    "contributors": [],
+    "description": "Sorts by size.",
+    "keywords": [
+      "arrow up narrow wide",
+      "sort",
+      "order"
+    ],
+    "name": "arrow-up-narrow-wide",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
     "component": "ArrowUpRight",
     "contributors": [],
     "description": "Points up right.",
@@ -315,6 +978,39 @@ export const iconMetadata: IconMetadata[] = [
       "direction"
     ],
     "name": "arrow-up-right",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "ArrowUpToLine",
+    "contributors": [],
+    "description": "Goes up to the end.",
+    "keywords": [
+      "arrow up to line",
+      "end"
+    ],
+    "name": "arrow-up-to-line",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "ArrowUpWideNarrow",
+    "contributors": [],
+    "description": "Sorts by size.",
+    "keywords": [
+      "arrow up wide narrow",
+      "sort",
+      "order"
+    ],
+    "name": "arrow-up-wide-narrow",
     "tags": [],
     "useCases": []
   },
@@ -358,6 +1054,234 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "objects"
+    ],
+    "component": "Atom",
+    "contributors": [],
+    "description": "An atom.",
+    "keywords": [
+      "atom",
+      "science",
+      "physics"
+    ],
+    "name": "atom",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "AudioLines",
+    "contributors": [],
+    "description": "Sound.",
+    "keywords": [
+      "audio lines",
+      "waveform",
+      "voice"
+    ],
+    "name": "audio-lines",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "Award",
+    "contributors": [],
+    "description": "An award.",
+    "keywords": [
+      "award",
+      "prize",
+      "medal"
+    ],
+    "name": "award",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Backpack",
+    "contributors": [],
+    "description": "A backpack.",
+    "keywords": [
+      "backpack",
+      "school",
+      "travel"
+    ],
+    "name": "backpack",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "BadgeAlert",
+    "contributors": [],
+    "description": "A badge that needs attention.",
+    "keywords": [
+      "badge alert",
+      "seal"
+    ],
+    "name": "badge-alert",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "BadgeCheck",
+    "contributors": [],
+    "description": "A verified badge.",
+    "keywords": [
+      "badge check",
+      "seal"
+    ],
+    "name": "badge-check",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "BadgeDollarSign",
+    "contributors": [],
+    "description": "A price badge.",
+    "keywords": [
+      "badge dollar sign",
+      "price"
+    ],
+    "name": "badge-dollar-sign",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "BadgeHelp",
+    "contributors": [],
+    "description": "A badge with a question.",
+    "keywords": [
+      "badge help",
+      "seal"
+    ],
+    "name": "badge-help",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "BadgeInfo",
+    "contributors": [],
+    "description": "An informative badge.",
+    "keywords": [
+      "badge info",
+      "seal"
+    ],
+    "name": "badge-info",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "BadgeMinus",
+    "contributors": [],
+    "description": "Removes a badge.",
+    "keywords": [
+      "badge minus",
+      "seal"
+    ],
+    "name": "badge-minus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "BadgePercent",
+    "contributors": [],
+    "description": "A discount badge.",
+    "keywords": [
+      "badge percent",
+      "sale"
+    ],
+    "name": "badge-percent",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "BadgePlus",
+    "contributors": [],
+    "description": "Adds a badge.",
+    "keywords": [
+      "badge plus",
+      "seal"
+    ],
+    "name": "badge-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "BadgeX",
+    "contributors": [],
+    "description": "A rejected badge.",
+    "keywords": [
+      "badge x",
+      "seal"
+    ],
+    "name": "badge-x",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Balloon",
+    "contributors": [],
+    "description": "A balloon.",
+    "keywords": [
+      "balloon",
+      "party"
+    ],
+    "name": "balloon",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "status"
     ],
     "component": "Ban",
@@ -369,6 +1293,72 @@ export const iconMetadata: IconMetadata[] = [
       "forbidden"
     ],
     "name": "ban",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "commerce"
+    ],
+    "component": "Banknote",
+    "contributors": [],
+    "description": "Cash.",
+    "keywords": [
+      "banknote",
+      "money",
+      "bill"
+    ],
+    "name": "banknote",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "commerce"
+    ],
+    "component": "Barcode",
+    "contributors": [],
+    "description": "A barcode.",
+    "keywords": [
+      "barcode",
+      "scan",
+      "product"
+    ],
+    "name": "barcode",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Basketball",
+    "contributors": [],
+    "description": "A basketball.",
+    "keywords": [
+      "basketball",
+      "sport"
+    ],
+    "name": "basketball",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Bath",
+    "contributors": [],
+    "description": "A bathtub.",
+    "keywords": [
+      "bath",
+      "bathroom"
+    ],
+    "name": "bath",
     "tags": [],
     "useCases": []
   },
@@ -392,6 +1382,135 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "devices"
+    ],
+    "component": "BatteryCharging",
+    "contributors": [],
+    "description": "Charging.",
+    "keywords": [
+      "battery charging",
+      "power"
+    ],
+    "name": "battery-charging",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "BatteryFull",
+    "contributors": [],
+    "description": "Full charge.",
+    "keywords": [
+      "battery full",
+      "power"
+    ],
+    "name": "battery-full",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "BatteryLow",
+    "contributors": [],
+    "description": "Little charge.",
+    "keywords": [
+      "battery low",
+      "power"
+    ],
+    "name": "battery-low",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "BatteryMedium",
+    "contributors": [],
+    "description": "Half charge.",
+    "keywords": [
+      "battery medium",
+      "power"
+    ],
+    "name": "battery-medium",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "BatteryPlus",
+    "contributors": [],
+    "description": "Adds charge.",
+    "keywords": [
+      "battery plus",
+      "power"
+    ],
+    "name": "battery-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "BatteryWarning",
+    "contributors": [],
+    "description": "Low and failing.",
+    "keywords": [
+      "battery warning",
+      "power"
+    ],
+    "name": "battery-warning",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Bed",
+    "contributors": [],
+    "description": "A bed.",
+    "keywords": [
+      "bed",
+      "sleep",
+      "hotel"
+    ],
+    "name": "bed",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Beer",
+    "contributors": [],
+    "description": "A beer.",
+    "keywords": [
+      "beer",
+      "drink"
+    ],
+    "name": "beer",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "communication"
     ],
     "component": "Bell",
@@ -407,6 +1526,38 @@ export const iconMetadata: IconMetadata[] = [
     "useCases": [
       "notifications"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "BellCheck",
+    "contributors": [],
+    "description": "A notification that was read.",
+    "keywords": [
+      "bell check",
+      "notification"
+    ],
+    "name": "bell-check",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "BellDot",
+    "contributors": [],
+    "description": "An unread notification.",
+    "keywords": [
+      "bell dot",
+      "unread"
+    ],
+    "name": "bell-dot",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [],
@@ -460,6 +1611,118 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "status"
+    ],
+    "component": "BellRing",
+    "contributors": [],
+    "description": "A ringing bell.",
+    "keywords": [
+      "bell ring",
+      "alarm"
+    ],
+    "name": "bell-ring",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "BellX",
+    "contributors": [],
+    "description": "A dismissed notification.",
+    "keywords": [
+      "bell x",
+      "notification"
+    ],
+    "name": "bell-x",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "navigation"
+    ],
+    "component": "Bike",
+    "contributors": [],
+    "description": "A bicycle.",
+    "keywords": [
+      "bike",
+      "cycle"
+    ],
+    "name": "bike",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "code"
+    ],
+    "component": "Binary",
+    "contributors": [],
+    "description": "Binary.",
+    "keywords": [
+      "binary",
+      "data"
+    ],
+    "name": "binary",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Bird",
+    "contributors": [],
+    "description": "A bird.",
+    "keywords": [
+      "bird",
+      "animal"
+    ],
+    "name": "bird",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "Bluetooth",
+    "contributors": [],
+    "description": "Bluetooth.",
+    "keywords": [
+      "bluetooth",
+      "wireless"
+    ],
+    "name": "bluetooth",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "BluetoothOff",
+    "contributors": [],
+    "description": "Bluetooth off.",
+    "keywords": [
+      "bluetooth off",
+      "wireless"
+    ],
+    "name": "bluetooth-off",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "text"
     ],
     "component": "Bold",
@@ -475,6 +1738,39 @@ export const iconMetadata: IconMetadata[] = [
     "useCases": [
       "format text"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Bolt",
+    "contributors": [],
+    "description": "A bolt.",
+    "keywords": [
+      "bolt",
+      "hardware",
+      "settings"
+    ],
+    "name": "bolt",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Bomb",
+    "contributors": [],
+    "description": "A bomb.",
+    "keywords": [
+      "bomb",
+      "danger"
+    ],
+    "name": "bomb",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [
@@ -504,6 +1800,87 @@ export const iconMetadata: IconMetadata[] = [
     "categories": [
       "content"
     ],
+    "component": "BookCheck",
+    "contributors": [],
+    "description": "A finished book.",
+    "keywords": [
+      "book check",
+      "read"
+    ],
+    "name": "book-check",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
+    "component": "BookHeart",
+    "contributors": [],
+    "description": "A favorite book.",
+    "keywords": [
+      "book heart",
+      "love"
+    ],
+    "name": "book-heart",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
+    "component": "BookOpen",
+    "contributors": [],
+    "description": "An open book.",
+    "keywords": [
+      "book open",
+      "read",
+      "docs"
+    ],
+    "name": "book-open",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
+    "component": "BookPlus",
+    "contributors": [],
+    "description": "Adds a book.",
+    "keywords": [
+      "book plus",
+      "library"
+    ],
+    "name": "book-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
+    "component": "BookUser",
+    "contributors": [],
+    "description": "A book of a person.",
+    "keywords": [
+      "book user",
+      "profile"
+    ],
+    "name": "book-user",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
     "component": "Bookmark",
     "contributors": [],
     "description": "Keeps for later.",
@@ -521,6 +1898,54 @@ export const iconMetadata: IconMetadata[] = [
     "categories": [
       "content"
     ],
+    "component": "BookmarkCheck",
+    "contributors": [],
+    "description": "A saved mark.",
+    "keywords": [
+      "bookmark check",
+      "saved"
+    ],
+    "name": "bookmark-check",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
+    "component": "BookmarkMinus",
+    "contributors": [],
+    "description": "Removes a mark.",
+    "keywords": [
+      "bookmark minus",
+      "remove"
+    ],
+    "name": "bookmark-minus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
+    "component": "BookmarkOff",
+    "contributors": [],
+    "description": "A mark that is off.",
+    "keywords": [
+      "bookmark off",
+      "saved"
+    ],
+    "name": "bookmark-off",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
     "component": "BookmarkPlus",
     "contributors": [],
     "description": "Adds a bookmark.",
@@ -529,6 +1954,22 @@ export const iconMetadata: IconMetadata[] = [
       "save"
     ],
     "name": "bookmark-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
+    "component": "BookmarkX",
+    "contributors": [],
+    "description": "Clears a mark.",
+    "keywords": [
+      "bookmark x",
+      "remove"
+    ],
+    "name": "bookmark-x",
     "tags": [],
     "useCases": []
   },
@@ -578,6 +2019,267 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "code"
+    ],
+    "component": "Braces",
+    "contributors": [],
+    "description": "Braces.",
+    "keywords": [
+      "braces",
+      "json"
+    ],
+    "name": "braces",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "code"
+    ],
+    "component": "Brackets",
+    "contributors": [],
+    "description": "Brackets.",
+    "keywords": [
+      "brackets",
+      "array"
+    ],
+    "name": "brackets",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Brain",
+    "contributors": [],
+    "description": "A brain.",
+    "keywords": [
+      "brain",
+      "mind",
+      "ai"
+    ],
+    "name": "brain",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Briefcase",
+    "contributors": [],
+    "description": "Work.",
+    "keywords": [
+      "briefcase",
+      "job",
+      "work"
+    ],
+    "name": "briefcase",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "BriefcaseMedical",
+    "contributors": [],
+    "description": "A medical bag.",
+    "keywords": [
+      "briefcase medical",
+      "health"
+    ],
+    "name": "briefcase-medical",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "BriefcasePlus",
+    "contributors": [],
+    "description": "Adds work.",
+    "keywords": [
+      "briefcase plus",
+      "job"
+    ],
+    "name": "briefcase-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "code"
+    ],
+    "component": "Bug",
+    "contributors": [],
+    "description": "A bug.",
+    "keywords": [
+      "bug",
+      "debug",
+      "error"
+    ],
+    "name": "bug",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Building",
+    "contributors": [],
+    "description": "A building.",
+    "keywords": [
+      "building",
+      "company",
+      "office"
+    ],
+    "name": "building",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "navigation"
+    ],
+    "component": "Bus",
+    "contributors": [],
+    "description": "A bus.",
+    "keywords": [
+      "bus",
+      "transit"
+    ],
+    "name": "bus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Cactus",
+    "contributors": [],
+    "description": "A cactus.",
+    "keywords": [
+      "cactus",
+      "desert",
+      "plant"
+    ],
+    "name": "cactus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Cake",
+    "contributors": [],
+    "description": "A cake.",
+    "keywords": [
+      "cake",
+      "birthday"
+    ],
+    "name": "cake",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "commerce"
+    ],
+    "component": "Calculator",
+    "contributors": [],
+    "description": "A calculator.",
+    "keywords": [
+      "calculator",
+      "math"
+    ],
+    "name": "calculator",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "time"
+    ],
+    "component": "CalendarArrowDown",
+    "contributors": [],
+    "description": "Moves an event down.",
+    "keywords": [
+      "calendar arrow down",
+      "reschedule"
+    ],
+    "name": "calendar-arrow-down",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "time"
+    ],
+    "component": "CalendarArrowLeft",
+    "contributors": [],
+    "description": "Moves an event earlier.",
+    "keywords": [
+      "calendar arrow left",
+      "reschedule"
+    ],
+    "name": "calendar-arrow-left",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "time"
+    ],
+    "component": "CalendarArrowRight",
+    "contributors": [],
+    "description": "Moves an event later.",
+    "keywords": [
+      "calendar arrow right",
+      "reschedule"
+    ],
+    "name": "calendar-arrow-right",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "time"
+    ],
+    "component": "CalendarArrowUp",
+    "contributors": [],
+    "description": "Moves an event up.",
+    "keywords": [
+      "calendar arrow up",
+      "reschedule"
+    ],
+    "name": "calendar-arrow-up",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "time"
     ],
     "component": "CalendarCheck",
@@ -588,6 +2290,22 @@ export const iconMetadata: IconMetadata[] = [
       "done"
     ],
     "name": "calendar-check",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "time"
+    ],
+    "component": "CalendarClock",
+    "contributors": [],
+    "description": "An event at a time.",
+    "keywords": [
+      "calendar clock",
+      "schedule"
+    ],
+    "name": "calendar-clock",
     "tags": [],
     "useCases": []
   },
@@ -609,6 +2327,55 @@ export const iconMetadata: IconMetadata[] = [
     "useCases": [
       "month view"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "time"
+    ],
+    "component": "CalendarHeart",
+    "contributors": [],
+    "description": "A special date.",
+    "keywords": [
+      "calendar heart",
+      "love",
+      "anniversary"
+    ],
+    "name": "calendar-heart",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "time"
+    ],
+    "component": "CalendarMinus",
+    "contributors": [],
+    "description": "Removes an event.",
+    "keywords": [
+      "calendar minus",
+      "event"
+    ],
+    "name": "calendar-minus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "time"
+    ],
+    "component": "CalendarOff",
+    "contributors": [],
+    "description": "Events off.",
+    "keywords": [
+      "calendar off",
+      "disabled"
+    ],
+    "name": "calendar-off",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [],
@@ -648,6 +2415,38 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "time"
+    ],
+    "component": "CalendarSearch",
+    "contributors": [],
+    "description": "Finds an event.",
+    "keywords": [
+      "calendar search",
+      "event"
+    ],
+    "name": "calendar-search",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "time"
+    ],
+    "component": "CalendarX",
+    "contributors": [],
+    "description": "Cancels an event.",
+    "keywords": [
+      "calendar x",
+      "event"
+    ],
+    "name": "calendar-x",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "devices"
     ],
     "component": "Camera",
@@ -658,6 +2457,39 @@ export const iconMetadata: IconMetadata[] = [
       "photo"
     ],
     "name": "camera",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "CameraOff",
+    "contributors": [],
+    "description": "Photos off.",
+    "keywords": [
+      "camera off",
+      "disabled"
+    ],
+    "name": "camera-off",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Candle",
+    "contributors": [],
+    "description": "A candle.",
+    "keywords": [
+      "candle",
+      "flame",
+      "light"
+    ],
+    "name": "candle",
     "tags": [],
     "useCases": []
   },
@@ -683,6 +2515,55 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "navigation"
+    ],
+    "component": "Car",
+    "contributors": [],
+    "description": "A car.",
+    "keywords": [
+      "car",
+      "vehicle"
+    ],
+    "name": "car",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "text"
+    ],
+    "component": "CaseSensitive",
+    "contributors": [],
+    "description": "Matches the case.",
+    "keywords": [
+      "case sensitive",
+      "font"
+    ],
+    "name": "case-sensitive",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "CassetteTape",
+    "contributors": [],
+    "description": "A cassette.",
+    "keywords": [
+      "cassette tape",
+      "tape",
+      "music"
+    ],
+    "name": "cassette-tape",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "actions"
     ],
     "component": "Cast",
@@ -702,6 +2583,71 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "objects"
+    ],
+    "component": "Cat",
+    "contributors": [],
+    "description": "A cat.",
+    "keywords": [
+      "cat",
+      "pet",
+      "animal"
+    ],
+    "name": "cat",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "charts"
+    ],
+    "component": "ChartArea",
+    "contributors": [],
+    "description": "A filled trend.",
+    "keywords": [
+      "chart area",
+      "graph"
+    ],
+    "name": "chart-area",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "charts"
+    ],
+    "component": "ChartBar",
+    "contributors": [],
+    "description": "Horizontal bars.",
+    "keywords": [
+      "chart bar",
+      "graph"
+    ],
+    "name": "chart-bar",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "charts"
+    ],
+    "component": "ChartCandlestick",
+    "contributors": [],
+    "description": "Market candles.",
+    "keywords": [
+      "chart candlestick",
+      "stocks"
+    ],
+    "name": "chart-candlestick",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "content"
     ],
     "component": "ChartColumn",
@@ -713,6 +2659,54 @@ export const iconMetadata: IconMetadata[] = [
       "statistics"
     ],
     "name": "chart-column",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "charts"
+    ],
+    "component": "ChartColumnDecreasing",
+    "contributors": [],
+    "description": "Shrinking columns.",
+    "keywords": [
+      "chart column decreasing",
+      "decline"
+    ],
+    "name": "chart-column-decreasing",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "charts"
+    ],
+    "component": "ChartColumnIncreasing",
+    "contributors": [],
+    "description": "Growing columns.",
+    "keywords": [
+      "chart column increasing",
+      "growth"
+    ],
+    "name": "chart-column-increasing",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "charts"
+    ],
+    "component": "ChartGantt",
+    "contributors": [],
+    "description": "A plan in time.",
+    "keywords": [
+      "chart gantt",
+      "graph"
+    ],
+    "name": "chart-gantt",
     "tags": [],
     "useCases": []
   },
@@ -736,6 +2730,22 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "charts"
+    ],
+    "component": "ChartNoAxesColumn",
+    "contributors": [],
+    "description": "Columns.",
+    "keywords": [
+      "chart no axes column",
+      "bars"
+    ],
+    "name": "chart-no-axes-column",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "content"
     ],
     "component": "ChartPie",
@@ -747,6 +2757,54 @@ export const iconMetadata: IconMetadata[] = [
       "statistics"
     ],
     "name": "chart-pie",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "charts"
+    ],
+    "component": "ChartRadar",
+    "contributors": [],
+    "description": "A radar chart.",
+    "keywords": [
+      "chart radar",
+      "spider"
+    ],
+    "name": "chart-radar",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "charts"
+    ],
+    "component": "ChartScatter",
+    "contributors": [],
+    "description": "Scattered points.",
+    "keywords": [
+      "chart scatter",
+      "graph"
+    ],
+    "name": "chart-scatter",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "charts"
+    ],
+    "component": "ChartSpline",
+    "contributors": [],
+    "description": "A curve.",
+    "keywords": [
+      "chart spline",
+      "graph"
+    ],
+    "name": "chart-spline",
     "tags": [],
     "useCases": []
   },
@@ -781,6 +2839,23 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "actions"
+    ],
+    "component": "CheckCheck",
+    "contributors": [],
+    "description": "Done twice.",
+    "keywords": [
+      "check check",
+      "read",
+      "done"
+    ],
+    "name": "check-check",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "status"
     ],
     "component": "CheckCircle",
@@ -796,6 +2871,38 @@ export const iconMetadata: IconMetadata[] = [
     "useCases": [
       "success message"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "ChefHat",
+    "contributors": [],
+    "description": "A chef hat.",
+    "keywords": [
+      "chef hat",
+      "kitchen"
+    ],
+    "name": "chef-hat",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Cherry",
+    "contributors": [],
+    "description": "Cherries.",
+    "keywords": [
+      "cherry",
+      "fruit"
+    ],
+    "name": "cherry",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [],
@@ -817,6 +2924,38 @@ export const iconMetadata: IconMetadata[] = [
       "open select",
       "expand"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "ChevronFirst",
+    "contributors": [],
+    "description": "Goes to the first.",
+    "keywords": [
+      "chevron first",
+      "start"
+    ],
+    "name": "chevron-first",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "ChevronLast",
+    "contributors": [],
+    "description": "Goes to the last.",
+    "keywords": [
+      "chevron last",
+      "end"
+    ],
+    "name": "chevron-last",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [],
@@ -897,6 +3036,22 @@ export const iconMetadata: IconMetadata[] = [
     "categories": [
       "arrows"
     ],
+    "component": "ChevronsDownUp",
+    "contributors": [],
+    "description": "Folds in.",
+    "keywords": [
+      "chevrons down up",
+      "collapse"
+    ],
+    "name": "chevrons-down-up",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
     "component": "ChevronsLeft",
     "contributors": [],
     "description": "Jumps to the first item.",
@@ -916,6 +3071,23 @@ export const iconMetadata: IconMetadata[] = [
     "categories": [
       "arrows"
     ],
+    "component": "ChevronsLeftRight",
+    "contributors": [],
+    "description": "Widens.",
+    "keywords": [
+      "chevrons left right",
+      "expand",
+      "code"
+    ],
+    "name": "chevrons-left-right",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
     "component": "ChevronsRight",
     "contributors": [],
     "description": "Jumps to the last item.",
@@ -929,6 +3101,22 @@ export const iconMetadata: IconMetadata[] = [
     "useCases": [
       "last page"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "ChevronsRightLeft",
+    "contributors": [],
+    "description": "Narrows.",
+    "keywords": [
+      "chevrons right left",
+      "collapse"
+    ],
+    "name": "chevrons-right-left",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [],
@@ -1019,6 +3207,38 @@ export const iconMetadata: IconMetadata[] = [
     "categories": [
       "arrows"
     ],
+    "component": "CircleArrowDownLeft",
+    "contributors": [],
+    "description": "Goes down-left, in a circle.",
+    "keywords": [
+      "circle arrow down left",
+      "down left"
+    ],
+    "name": "circle-arrow-down-left",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "CircleArrowDownRight",
+    "contributors": [],
+    "description": "Goes down-right, in a circle.",
+    "keywords": [
+      "circle arrow down right",
+      "down right"
+    ],
+    "name": "circle-arrow-down-right",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
     "component": "CircleArrowLeft",
     "contributors": [],
     "description": "Goes left.",
@@ -1065,6 +3285,152 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "arrows"
+    ],
+    "component": "CircleArrowUpLeft",
+    "contributors": [],
+    "description": "Goes up-left, in a circle.",
+    "keywords": [
+      "circle arrow up left",
+      "up left"
+    ],
+    "name": "circle-arrow-up-left",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "CircleArrowUpRight",
+    "contributors": [],
+    "description": "Goes up-right, in a circle.",
+    "keywords": [
+      "circle arrow up right",
+      "up right"
+    ],
+    "name": "circle-arrow-up-right",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "CircleChevronDown",
+    "contributors": [],
+    "description": "A circle with a chevron down.",
+    "keywords": [
+      "circle chevron down",
+      "chevron"
+    ],
+    "name": "circle-chevron-down",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "CircleChevronLeft",
+    "contributors": [],
+    "description": "A circle with a chevron left.",
+    "keywords": [
+      "circle chevron left",
+      "chevron"
+    ],
+    "name": "circle-chevron-left",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "CircleChevronRight",
+    "contributors": [],
+    "description": "A circle with a chevron right.",
+    "keywords": [
+      "circle chevron right",
+      "chevron"
+    ],
+    "name": "circle-chevron-right",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "CircleChevronUp",
+    "contributors": [],
+    "description": "A circle with a chevron up.",
+    "keywords": [
+      "circle chevron up",
+      "chevron"
+    ],
+    "name": "circle-chevron-up",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "shapes"
+    ],
+    "component": "CircleDashed",
+    "contributors": [],
+    "description": "A dashed circle.",
+    "keywords": [
+      "circle dashed",
+      "empty",
+      "placeholder"
+    ],
+    "name": "circle-dashed",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "shapes"
+    ],
+    "component": "CircleDivide",
+    "contributors": [],
+    "description": "A divide circle.",
+    "keywords": [
+      "circle divide",
+      "math"
+    ],
+    "name": "circle-divide",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "commerce"
+    ],
+    "component": "CircleDollarSign",
+    "contributors": [],
+    "description": "A coin.",
+    "keywords": [
+      "circle dollar sign",
+      "money",
+      "price"
+    ],
+    "name": "circle-dollar-sign",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "status"
     ],
     "component": "CircleDot",
@@ -1096,6 +3462,22 @@ export const iconMetadata: IconMetadata[] = [
     "useCases": [
       "more options"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "shapes"
+    ],
+    "component": "CircleEqual",
+    "contributors": [],
+    "description": "An equal circle.",
+    "keywords": [
+      "circle equal",
+      "math"
+    ],
+    "name": "circle-equal",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [],
@@ -1136,6 +3518,22 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "navigation"
+    ],
+    "component": "CircleParking",
+    "contributors": [],
+    "description": "Parking.",
+    "keywords": [
+      "circle parking",
+      "car"
+    ],
+    "name": "circle-parking",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "actions"
     ],
     "component": "CirclePause",
@@ -1146,6 +3544,25 @@ export const iconMetadata: IconMetadata[] = [
       "wait"
     ],
     "name": "circle-pause",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [
+      "percent-circle"
+    ],
+    "categories": [
+      "commerce"
+    ],
+    "component": "CirclePercent",
+    "contributors": [],
+    "description": "A discount.",
+    "keywords": [
+      "circle percent",
+      "sale",
+      "offer"
+    ],
+    "name": "circle-percent",
     "tags": [],
     "useCases": []
   },
@@ -1184,6 +3601,38 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "actions"
+    ],
+    "component": "CirclePower",
+    "contributors": [],
+    "description": "Power, in a circle.",
+    "keywords": [
+      "circle power",
+      "switch"
+    ],
+    "name": "circle-power",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "CircleStop",
+    "contributors": [],
+    "description": "Stops, in a circle.",
+    "keywords": [
+      "circle stop",
+      "halt"
+    ],
+    "name": "circle-stop",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "people"
     ],
     "component": "CircleUser",
@@ -1216,6 +3665,22 @@ export const iconMetadata: IconMetadata[] = [
     "useCases": [
       "error message"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
+    "component": "Clapperboard",
+    "contributors": [],
+    "description": "A movie take.",
+    "keywords": [
+      "clapperboard",
+      "movie"
+    ],
+    "name": "clapperboard",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [],
@@ -1297,6 +3762,70 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "files"
+    ],
+    "component": "ClipboardMinus",
+    "contributors": [],
+    "description": "Takes from the clipboard.",
+    "keywords": [
+      "clipboard minus",
+      "paste"
+    ],
+    "name": "clipboard-minus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "ClipboardPaste",
+    "contributors": [],
+    "description": "Pastes.",
+    "keywords": [
+      "clipboard paste",
+      "paste"
+    ],
+    "name": "clipboard-paste",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "ClipboardPlus",
+    "contributors": [],
+    "description": "Adds to the clipboard.",
+    "keywords": [
+      "clipboard plus",
+      "paste"
+    ],
+    "name": "clipboard-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "ClipboardX",
+    "contributors": [],
+    "description": "Clears the clipboard.",
+    "keywords": [
+      "clipboard x",
+      "paste"
+    ],
+    "name": "clipboard-x",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "time"
     ],
     "component": "Clock",
@@ -1312,6 +3841,316 @@ export const iconMetadata: IconMetadata[] = [
     "useCases": [
       "time picker"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "time"
+    ],
+    "component": "ClockAlert",
+    "contributors": [],
+    "description": "A time that needs attention.",
+    "keywords": [
+      "clock alert",
+      "schedule"
+    ],
+    "name": "clock-alert",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "time"
+    ],
+    "component": "ClockArrowDown",
+    "contributors": [],
+    "description": "Moves a time down.",
+    "keywords": [
+      "clock arrow down",
+      "reschedule"
+    ],
+    "name": "clock-arrow-down",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "time"
+    ],
+    "component": "ClockArrowUp",
+    "contributors": [],
+    "description": "Moves a time up.",
+    "keywords": [
+      "clock arrow up",
+      "reschedule"
+    ],
+    "name": "clock-arrow-up",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "time"
+    ],
+    "component": "ClockCheck",
+    "contributors": [],
+    "description": "A time that was met.",
+    "keywords": [
+      "clock check",
+      "schedule"
+    ],
+    "name": "clock-check",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "time"
+    ],
+    "component": "ClockPlus",
+    "contributors": [],
+    "description": "Adds a time.",
+    "keywords": [
+      "clock plus",
+      "schedule"
+    ],
+    "name": "clock-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Cloud",
+    "contributors": [],
+    "description": "A cloud.",
+    "keywords": [
+      "cloud",
+      "weather",
+      "storage"
+    ],
+    "name": "cloud",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "CloudAlert",
+    "contributors": [],
+    "description": "A cloud problem.",
+    "keywords": [
+      "cloud alert",
+      "error"
+    ],
+    "name": "cloud-alert",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "CloudCheck",
+    "contributors": [],
+    "description": "Synced.",
+    "keywords": [
+      "cloud check",
+      "sync"
+    ],
+    "name": "cloud-check",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "CloudDownload",
+    "contributors": [],
+    "description": "Takes from the cloud.",
+    "keywords": [
+      "cloud download",
+      "download",
+      "sync"
+    ],
+    "name": "cloud-download",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "CloudDrizzle",
+    "contributors": [],
+    "description": "Light rain.",
+    "keywords": [
+      "cloud drizzle",
+      "weather"
+    ],
+    "name": "cloud-drizzle",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "CloudFog",
+    "contributors": [],
+    "description": "Fog.",
+    "keywords": [
+      "cloud fog",
+      "weather"
+    ],
+    "name": "cloud-fog",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "CloudHail",
+    "contributors": [],
+    "description": "Hail.",
+    "keywords": [
+      "cloud hail",
+      "weather"
+    ],
+    "name": "cloud-hail",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "CloudLightning",
+    "contributors": [],
+    "description": "A storm.",
+    "keywords": [
+      "cloud lightning",
+      "weather",
+      "thunder"
+    ],
+    "name": "cloud-lightning",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "CloudMoon",
+    "contributors": [],
+    "description": "A cloudy night.",
+    "keywords": [
+      "cloud moon",
+      "weather",
+      "night"
+    ],
+    "name": "cloud-moon",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "CloudOff",
+    "contributors": [],
+    "description": "No cloud.",
+    "keywords": [
+      "cloud off",
+      "offline"
+    ],
+    "name": "cloud-off",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "CloudRain",
+    "contributors": [],
+    "description": "Rain.",
+    "keywords": [
+      "cloud rain",
+      "weather"
+    ],
+    "name": "cloud-rain",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "CloudSnow",
+    "contributors": [],
+    "description": "Snow.",
+    "keywords": [
+      "cloud snow",
+      "weather",
+      "winter"
+    ],
+    "name": "cloud-snow",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "CloudSun",
+    "contributors": [],
+    "description": "Partly sunny.",
+    "keywords": [
+      "cloud sun",
+      "weather"
+    ],
+    "name": "cloud-sun",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "CloudUpload",
+    "contributors": [],
+    "description": "Sends to the cloud.",
+    "keywords": [
+      "cloud upload",
+      "upload",
+      "sync"
+    ],
+    "name": "cloud-upload",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [],
@@ -1353,6 +4192,39 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "objects"
+    ],
+    "component": "Coffee",
+    "contributors": [],
+    "description": "A hot drink.",
+    "keywords": [
+      "coffee",
+      "cafe"
+    ],
+    "name": "coffee",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "commerce"
+    ],
+    "component": "Coins",
+    "contributors": [],
+    "description": "Coins.",
+    "keywords": [
+      "coins",
+      "money",
+      "currency"
+    ],
+    "name": "coins",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "layout"
     ],
     "component": "Columns2",
@@ -1363,6 +4235,38 @@ export const iconMetadata: IconMetadata[] = [
       "split"
     ],
     "name": "columns-2",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
+    "component": "Columns3",
+    "contributors": [],
+    "description": "Three columns.",
+    "keywords": [
+      "columns 3",
+      "grid"
+    ],
+    "name": "columns-3",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
+    "component": "Columns4",
+    "contributors": [],
+    "description": "Four columns.",
+    "keywords": [
+      "columns 4",
+      "grid"
+    ],
+    "name": "columns-4",
     "tags": [],
     "useCases": []
   },
@@ -1400,6 +4304,40 @@ export const iconMetadata: IconMetadata[] = [
       "address"
     ],
     "name": "contact",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Cookie",
+    "contributors": [],
+    "description": "A cookie.",
+    "keywords": [
+      "cookie",
+      "food",
+      "snack"
+    ],
+    "name": "cookie",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "CookingPot",
+    "contributors": [],
+    "description": "A pot.",
+    "keywords": [
+      "cooking pot",
+      "kitchen",
+      "food"
+    ],
+    "name": "cooking-pot",
     "tags": [],
     "useCases": []
   },
@@ -1444,6 +4382,70 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "actions"
+    ],
+    "component": "CopyCheck",
+    "contributors": [],
+    "description": "A copy that worked.",
+    "keywords": [
+      "copy check",
+      "duplicate"
+    ],
+    "name": "copy-check",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "CopyMinus",
+    "contributors": [],
+    "description": "Removes a copy.",
+    "keywords": [
+      "copy minus",
+      "duplicate"
+    ],
+    "name": "copy-minus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "CopyPlus",
+    "contributors": [],
+    "description": "Adds a copy.",
+    "keywords": [
+      "copy plus",
+      "duplicate"
+    ],
+    "name": "copy-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "CopyX",
+    "contributors": [],
+    "description": "A copy that failed.",
+    "keywords": [
+      "copy x",
+      "duplicate"
+    ],
+    "name": "copy-x",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "arrows"
     ],
     "component": "CornerDownLeft",
@@ -1472,6 +4474,70 @@ export const iconMetadata: IconMetadata[] = [
       "turn"
     ],
     "name": "corner-down-right",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "CornerLeftDown",
+    "contributors": [],
+    "description": "Turns a corner.",
+    "keywords": [
+      "corner left down",
+      "turn"
+    ],
+    "name": "corner-left-down",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "CornerLeftUp",
+    "contributors": [],
+    "description": "Turns a corner.",
+    "keywords": [
+      "corner left up",
+      "turn"
+    ],
+    "name": "corner-left-up",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "CornerRightDown",
+    "contributors": [],
+    "description": "Turns a corner.",
+    "keywords": [
+      "corner right down",
+      "turn"
+    ],
+    "name": "corner-right-down",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "CornerRightUp",
+    "contributors": [],
+    "description": "Turns a corner.",
+    "keywords": [
+      "corner right up",
+      "turn"
+    ],
+    "name": "corner-right-up",
     "tags": [],
     "useCases": []
   },
@@ -1529,6 +4595,54 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "actions"
+    ],
+    "component": "Crop",
+    "contributors": [],
+    "description": "Crops.",
+    "keywords": [
+      "crop",
+      "trim"
+    ],
+    "name": "crop",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Crosshair",
+    "contributors": [],
+    "description": "Aims.",
+    "keywords": [
+      "crosshair",
+      "aim"
+    ],
+    "name": "crosshair",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "CupSoda",
+    "contributors": [],
+    "description": "A cold drink.",
+    "keywords": [
+      "cup soda",
+      "drink"
+    ],
+    "name": "cup-soda",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "brands"
     ],
     "component": "Cursor",
@@ -1563,6 +4677,182 @@ export const iconMetadata: IconMetadata[] = [
     "useCases": []
   },
   {
+    "aliases": [],
+    "categories": [
+      "development"
+    ],
+    "component": "DatabaseCheck",
+    "contributors": [],
+    "description": "Data that was saved.",
+    "keywords": [
+      "database check",
+      "storage"
+    ],
+    "name": "database-check",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "development"
+    ],
+    "component": "DatabaseMinus",
+    "contributors": [],
+    "description": "Removes data.",
+    "keywords": [
+      "database minus",
+      "storage"
+    ],
+    "name": "database-minus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "development"
+    ],
+    "component": "DatabasePlus",
+    "contributors": [],
+    "description": "Adds data.",
+    "keywords": [
+      "database plus",
+      "storage"
+    ],
+    "name": "database-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "development"
+    ],
+    "component": "DatabaseSearch",
+    "contributors": [],
+    "description": "Searches data.",
+    "keywords": [
+      "database search",
+      "query"
+    ],
+    "name": "database-search",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "development"
+    ],
+    "component": "DatabaseX",
+    "contributors": [],
+    "description": "Clears data.",
+    "keywords": [
+      "database x",
+      "storage"
+    ],
+    "name": "database-x",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "development"
+    ],
+    "component": "DatabaseZap",
+    "contributors": [],
+    "description": "A fast database.",
+    "keywords": [
+      "database zap",
+      "cache"
+    ],
+    "name": "database-zap",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Diamond",
+    "contributors": [],
+    "description": "A diamond.",
+    "keywords": [
+      "diamond",
+      "shape"
+    ],
+    "name": "diamond",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "shapes"
+    ],
+    "component": "DiamondMinus",
+    "contributors": [],
+    "description": "Removes in a diamond.",
+    "keywords": [
+      "diamond minus",
+      "remove"
+    ],
+    "name": "diamond-minus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "shapes"
+    ],
+    "component": "DiamondPercent",
+    "contributors": [],
+    "description": "A discount diamond.",
+    "keywords": [
+      "diamond percent",
+      "sale"
+    ],
+    "name": "diamond-percent",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "shapes"
+    ],
+    "component": "DiamondPlus",
+    "contributors": [],
+    "description": "Adds in a diamond.",
+    "keywords": [
+      "diamond plus",
+      "add"
+    ],
+    "name": "diamond-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "shapes"
+    ],
+    "component": "DiamondX",
+    "contributors": [],
+    "description": "Closes in a diamond.",
+    "keywords": [
+      "diamond x",
+      "close"
+    ],
+    "name": "diamond-x",
+    "tags": [],
+    "useCases": []
+  },
+  {
     "aliases": [
       "random"
     ],
@@ -1583,6 +4873,239 @@ export const iconMetadata: IconMetadata[] = [
     "useCases": [
       "picks something at random"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Dice1",
+    "contributors": [],
+    "description": "A die showing 1.",
+    "keywords": [
+      "dice 1",
+      "game",
+      "random"
+    ],
+    "name": "dice-1",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Dice2",
+    "contributors": [],
+    "description": "A die showing 2.",
+    "keywords": [
+      "dice 2",
+      "game",
+      "random"
+    ],
+    "name": "dice-2",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Dice3",
+    "contributors": [],
+    "description": "A die showing 3.",
+    "keywords": [
+      "dice 3",
+      "game",
+      "random"
+    ],
+    "name": "dice-3",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Dice4",
+    "contributors": [],
+    "description": "A die showing 4.",
+    "keywords": [
+      "dice 4",
+      "game",
+      "random"
+    ],
+    "name": "dice-4",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Dice5",
+    "contributors": [],
+    "description": "A die showing 5.",
+    "keywords": [
+      "dice 5",
+      "game",
+      "random"
+    ],
+    "name": "dice-5",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Dice6",
+    "contributors": [],
+    "description": "A die showing 6.",
+    "keywords": [
+      "dice 6",
+      "game",
+      "random"
+    ],
+    "name": "dice-6",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "Disc",
+    "contributors": [],
+    "description": "A record.",
+    "keywords": [
+      "disc",
+      "album"
+    ],
+    "name": "disc",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Divide",
+    "contributors": [],
+    "description": "Divides.",
+    "keywords": [
+      "divide",
+      "math"
+    ],
+    "name": "divide",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Dna",
+    "contributors": [],
+    "description": "DNA.",
+    "keywords": [
+      "dna",
+      "genes",
+      "science"
+    ],
+    "name": "dna",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Dog",
+    "contributors": [],
+    "description": "A dog.",
+    "keywords": [
+      "dog",
+      "pet",
+      "animal"
+    ],
+    "name": "dog",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "commerce"
+    ],
+    "component": "DollarSign",
+    "contributors": [],
+    "description": "Dollars.",
+    "keywords": [
+      "dollar sign",
+      "currency"
+    ],
+    "name": "dollar-sign",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Donut",
+    "contributors": [],
+    "description": "A donut.",
+    "keywords": [
+      "donut",
+      "food"
+    ],
+    "name": "donut",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "navigation"
+    ],
+    "component": "DoorClosed",
+    "contributors": [],
+    "description": "A closed door.",
+    "keywords": [
+      "door closed",
+      "closed"
+    ],
+    "name": "door-closed",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "navigation"
+    ],
+    "component": "DoorOpen",
+    "contributors": [],
+    "description": "An open door.",
+    "keywords": [
+      "door open",
+      "exit",
+      "enter"
+    ],
+    "name": "door-open",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [],
@@ -1609,6 +5132,135 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "objects"
+    ],
+    "component": "Droplet",
+    "contributors": [],
+    "description": "A drop.",
+    "keywords": [
+      "droplet",
+      "water"
+    ],
+    "name": "droplet",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Drum",
+    "contributors": [],
+    "description": "A drum.",
+    "keywords": [
+      "drum",
+      "music"
+    ],
+    "name": "drum",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Dumbbell",
+    "contributors": [],
+    "description": "A weight.",
+    "keywords": [
+      "dumbbell",
+      "gym"
+    ],
+    "name": "dumbbell",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Ear",
+    "contributors": [],
+    "description": "An ear.",
+    "keywords": [
+      "ear",
+      "hear"
+    ],
+    "name": "ear",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "EarOff",
+    "contributors": [],
+    "description": "Muted ears.",
+    "keywords": [
+      "ear off",
+      "mute"
+    ],
+    "name": "ear-off",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Eclipse",
+    "contributors": [],
+    "description": "An eclipse.",
+    "keywords": [
+      "eclipse",
+      "sun",
+      "moon"
+    ],
+    "name": "eclipse",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Egg",
+    "contributors": [],
+    "description": "An egg.",
+    "keywords": [
+      "egg",
+      "food"
+    ],
+    "name": "egg",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Eject",
+    "contributors": [],
+    "description": "Ejects.",
+    "keywords": [
+      "eject",
+      "remove"
+    ],
+    "name": "eject",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "ui"
     ],
     "component": "Ellipsis",
@@ -1630,6 +5282,39 @@ export const iconMetadata: IconMetadata[] = [
     "categories": [
       "actions"
     ],
+    "component": "EllipsisVertical",
+    "contributors": [],
+    "description": "More options.",
+    "keywords": [
+      "ellipsis vertical",
+      "menu",
+      "more"
+    ],
+    "name": "ellipsis-vertical",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Equal",
+    "contributors": [],
+    "description": "Equals.",
+    "keywords": [
+      "equal",
+      "math"
+    ],
+    "name": "equal",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
     "component": "Eraser",
     "contributors": [],
     "description": "Removes formatting.",
@@ -1642,6 +5327,22 @@ export const iconMetadata: IconMetadata[] = [
     "useCases": [
       "removes formatting"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "commerce"
+    ],
+    "component": "Euro",
+    "contributors": [],
+    "description": "Euros.",
+    "keywords": [
+      "euro",
+      "currency"
+    ],
+    "name": "euro",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [],
@@ -1703,6 +5404,22 @@ export const iconMetadata: IconMetadata[] = [
     ]
   },
   {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
+    "component": "EyeClosed",
+    "contributors": [],
+    "description": "A closed eye.",
+    "keywords": [
+      "eye closed",
+      "hide"
+    ],
+    "name": "eye-closed",
+    "tags": [],
+    "useCases": []
+  },
+  {
     "aliases": [
       "hide"
     ],
@@ -1729,6 +5446,54 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "objects"
+    ],
+    "component": "Factory",
+    "contributors": [],
+    "description": "A factory.",
+    "keywords": [
+      "factory",
+      "industry"
+    ],
+    "name": "factory",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Fan",
+    "contributors": [],
+    "description": "A fan.",
+    "keywords": [
+      "fan",
+      "cooling"
+    ],
+    "name": "fan",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "FastForward",
+    "contributors": [],
+    "description": "Plays faster.",
+    "keywords": [
+      "fast forward",
+      "speed"
+    ],
+    "name": "fast-forward",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "files"
     ],
     "component": "File",
@@ -1743,6 +5508,22 @@ export const iconMetadata: IconMetadata[] = [
     "useCases": [
       "file"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FileAlert",
+    "contributors": [],
+    "description": "A file with a problem.",
+    "keywords": [
+      "file alert",
+      "warning"
+    ],
+    "name": "file-alert",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [],
@@ -1768,6 +5549,22 @@ export const iconMetadata: IconMetadata[] = [
     "categories": [
       "files"
     ],
+    "component": "FileChartColumn",
+    "contributors": [],
+    "description": "A file of data.",
+    "keywords": [
+      "file chart column",
+      "report"
+    ],
+    "name": "file-chart-column",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
     "component": "FileCheck",
     "contributors": [],
     "description": "A checked file.",
@@ -1776,6 +5573,86 @@ export const iconMetadata: IconMetadata[] = [
       "document"
     ],
     "name": "file-check",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FileClock",
+    "contributors": [],
+    "description": "A recent file.",
+    "keywords": [
+      "file clock",
+      "history"
+    ],
+    "name": "file-clock",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FileCode",
+    "contributors": [],
+    "description": "A code file.",
+    "keywords": [
+      "file code",
+      "source"
+    ],
+    "name": "file-code",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FileDiff",
+    "contributors": [],
+    "description": "Changes in a file.",
+    "keywords": [
+      "file diff",
+      "changes"
+    ],
+    "name": "file-diff",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FileDown",
+    "contributors": [],
+    "description": "Brings a file down.",
+    "keywords": [
+      "file down",
+      "download"
+    ],
+    "name": "file-down",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FileHeart",
+    "contributors": [],
+    "description": "A favorite file.",
+    "keywords": [
+      "file heart",
+      "love"
+    ],
+    "name": "file-heart",
     "tags": [],
     "useCases": []
   },
@@ -1803,6 +5680,38 @@ export const iconMetadata: IconMetadata[] = [
     "categories": [
       "files"
     ],
+    "component": "FileJson",
+    "contributors": [],
+    "description": "A data file.",
+    "keywords": [
+      "file json",
+      "data"
+    ],
+    "name": "file-json",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FileLock",
+    "contributors": [],
+    "description": "A locked file.",
+    "keywords": [
+      "file lock",
+      "secure"
+    ],
+    "name": "file-lock",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
     "component": "FileMinus",
     "contributors": [],
     "description": "Removes from a file.",
@@ -1811,6 +5720,38 @@ export const iconMetadata: IconMetadata[] = [
       "document"
     ],
     "name": "file-minus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FileMusic",
+    "contributors": [],
+    "description": "A music file.",
+    "keywords": [
+      "file music",
+      "document"
+    ],
+    "name": "file-music",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FilePen",
+    "contributors": [],
+    "description": "Edits a file.",
+    "keywords": [
+      "file pen",
+      "document"
+    ],
+    "name": "file-pen",
     "tags": [],
     "useCases": []
   },
@@ -1838,6 +5779,22 @@ export const iconMetadata: IconMetadata[] = [
     "categories": [
       "files"
     ],
+    "component": "FileQuestion",
+    "contributors": [],
+    "description": "An unknown file.",
+    "keywords": [
+      "file question",
+      "document"
+    ],
+    "name": "file-question",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
     "component": "FileSearch",
     "contributors": [],
     "description": "Searches a file.",
@@ -1846,6 +5803,38 @@ export const iconMetadata: IconMetadata[] = [
       "find"
     ],
     "name": "file-search",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FileSpreadsheet",
+    "contributors": [],
+    "description": "A spreadsheet.",
+    "keywords": [
+      "file spreadsheet",
+      "document"
+    ],
+    "name": "file-spreadsheet",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FileTerminal",
+    "contributors": [],
+    "description": "A script.",
+    "keywords": [
+      "file terminal",
+      "document"
+    ],
+    "name": "file-terminal",
     "tags": [],
     "useCases": []
   },
@@ -1867,6 +5856,38 @@ export const iconMetadata: IconMetadata[] = [
     "useCases": [
       "document"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FileUp",
+    "contributors": [],
+    "description": "Sends a file up.",
+    "keywords": [
+      "file up",
+      "upload"
+    ],
+    "name": "file-up",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FileUser",
+    "contributors": [],
+    "description": "A file of a person.",
+    "keywords": [
+      "file user",
+      "profile"
+    ],
+    "name": "file-user",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [],
@@ -1900,6 +5921,39 @@ export const iconMetadata: IconMetadata[] = [
       "document"
     ],
     "name": "file-x",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "Files",
+    "contributors": [],
+    "description": "Several files.",
+    "keywords": [
+      "files",
+      "documents",
+      "copy"
+    ],
+    "name": "files",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
+    "component": "Film",
+    "contributors": [],
+    "description": "Film.",
+    "keywords": [
+      "film",
+      "movie"
+    ],
+    "name": "film",
     "tags": [],
     "useCases": []
   },
@@ -1942,6 +5996,23 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "objects"
+    ],
+    "component": "Fish",
+    "contributors": [],
+    "description": "A fish.",
+    "keywords": [
+      "fish",
+      "animal",
+      "sea"
+    ],
+    "name": "fish",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "status"
     ],
     "component": "Flag",
@@ -1953,6 +6024,123 @@ export const iconMetadata: IconMetadata[] = [
       "mark"
     ],
     "name": "flag",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Flame",
+    "contributors": [],
+    "description": "Fire.",
+    "keywords": [
+      "flame",
+      "hot",
+      "trending"
+    ],
+    "name": "flame",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Flashlight",
+    "contributors": [],
+    "description": "A torch.",
+    "keywords": [
+      "flashlight",
+      "light"
+    ],
+    "name": "flashlight",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "FlaskConical",
+    "contributors": [],
+    "description": "A flask.",
+    "keywords": [
+      "flask conical",
+      "lab",
+      "experiment"
+    ],
+    "name": "flask-conical",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "FlaskRound",
+    "contributors": [],
+    "description": "A round flask.",
+    "keywords": [
+      "flask round",
+      "lab",
+      "potion"
+    ],
+    "name": "flask-round",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "FlipHorizontal",
+    "contributors": [],
+    "description": "Flips sideways.",
+    "keywords": [
+      "flip horizontal",
+      "mirror"
+    ],
+    "name": "flip-horizontal",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "FlipVertical",
+    "contributors": [],
+    "description": "Flips upside down.",
+    "keywords": [
+      "flip vertical",
+      "mirror"
+    ],
+    "name": "flip-vertical",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [
+      "flower"
+    ],
+    "categories": [
+      "objects"
+    ],
+    "component": "FlowerBloom",
+    "contributors": [],
+    "description": "A flower.",
+    "keywords": [
+      "flower bloom",
+      "bloom"
+    ],
+    "name": "flower-bloom",
     "tags": [],
     "useCases": []
   },
@@ -1987,6 +6175,102 @@ export const iconMetadata: IconMetadata[] = [
       "directory"
     ],
     "name": "folder-check",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FolderClock",
+    "contributors": [],
+    "description": "A recent folder.",
+    "keywords": [
+      "folder clock",
+      "history"
+    ],
+    "name": "folder-clock",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FolderCode",
+    "contributors": [],
+    "description": "A folder of code.",
+    "keywords": [
+      "folder code",
+      "source"
+    ],
+    "name": "folder-code",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FolderCog",
+    "contributors": [],
+    "description": "Settings of a folder.",
+    "keywords": [
+      "folder cog",
+      "settings"
+    ],
+    "name": "folder-cog",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FolderDown",
+    "contributors": [],
+    "description": "Brings a folder down.",
+    "keywords": [
+      "folder down",
+      "download"
+    ],
+    "name": "folder-down",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FolderHeart",
+    "contributors": [],
+    "description": "A favorite folder.",
+    "keywords": [
+      "folder heart",
+      "love"
+    ],
+    "name": "folder-heart",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FolderLock",
+    "contributors": [],
+    "description": "A locked folder.",
+    "keywords": [
+      "folder lock",
+      "private"
+    ],
+    "name": "folder-lock",
     "tags": [],
     "useCases": []
   },
@@ -2046,6 +6330,70 @@ export const iconMetadata: IconMetadata[] = [
     "categories": [
       "files"
     ],
+    "component": "FolderSearch",
+    "contributors": [],
+    "description": "Searches a folder.",
+    "keywords": [
+      "folder search",
+      "find"
+    ],
+    "name": "folder-search",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FolderTree",
+    "contributors": [],
+    "description": "Nested folders.",
+    "keywords": [
+      "folder tree",
+      "hierarchy"
+    ],
+    "name": "folder-tree",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FolderUp",
+    "contributors": [],
+    "description": "Sends a folder up.",
+    "keywords": [
+      "folder up",
+      "upload"
+    ],
+    "name": "folder-up",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FolderUser",
+    "contributors": [],
+    "description": "A folder of a person.",
+    "keywords": [
+      "folder user",
+      "profile"
+    ],
+    "name": "folder-user",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
     "component": "FolderX",
     "contributors": [],
     "description": "A rejected folder.",
@@ -2054,6 +6402,152 @@ export const iconMetadata: IconMetadata[] = [
       "directory"
     ],
     "name": "folder-x",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "Folders",
+    "contributors": [],
+    "description": "Several folders.",
+    "keywords": [
+      "folders",
+      "directories"
+    ],
+    "name": "folders",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Forward",
+    "contributors": [],
+    "description": "Forwards.",
+    "keywords": [
+      "forward",
+      "send"
+    ],
+    "name": "forward",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
+    "component": "Frame",
+    "contributors": [],
+    "description": "A frame.",
+    "keywords": [
+      "frame",
+      "crop",
+      "layout"
+    ],
+    "name": "frame",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "Frown",
+    "contributors": [],
+    "description": "Sad.",
+    "keywords": [
+      "frown",
+      "face"
+    ],
+    "name": "frown",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "navigation"
+    ],
+    "component": "Fuel",
+    "contributors": [],
+    "description": "Fuel.",
+    "keywords": [
+      "fuel",
+      "gas"
+    ],
+    "name": "fuel",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "Gamepad",
+    "contributors": [],
+    "description": "A game controller.",
+    "keywords": [
+      "gamepad",
+      "games"
+    ],
+    "name": "gamepad",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "charts"
+    ],
+    "component": "Gauge",
+    "contributors": [],
+    "description": "A gauge.",
+    "keywords": [
+      "gauge",
+      "speed",
+      "meter"
+    ],
+    "name": "gauge",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Gem",
+    "contributors": [],
+    "description": "A gem.",
+    "keywords": [
+      "gem",
+      "jewel"
+    ],
+    "name": "gem",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Ghost",
+    "contributors": [],
+    "description": "A ghost.",
+    "keywords": [
+      "ghost",
+      "spooky"
+    ],
+    "name": "ghost",
     "tags": [],
     "useCases": []
   },
@@ -2111,6 +6605,70 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "development"
+    ],
+    "component": "GitCompare",
+    "contributors": [],
+    "description": "Compares branches.",
+    "keywords": [
+      "git compare",
+      "diff"
+    ],
+    "name": "git-compare",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "development"
+    ],
+    "component": "GitFork",
+    "contributors": [],
+    "description": "Forks.",
+    "keywords": [
+      "git fork",
+      "branch"
+    ],
+    "name": "git-fork",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "development"
+    ],
+    "component": "GitMerge",
+    "contributors": [],
+    "description": "Merges branches.",
+    "keywords": [
+      "git merge",
+      "merge"
+    ],
+    "name": "git-merge",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "development"
+    ],
+    "component": "GitPullRequest",
+    "contributors": [],
+    "description": "Asks to merge.",
+    "keywords": [
+      "git pull request",
+      "review"
+    ],
+    "name": "git-pull-request",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "brands"
     ],
     "component": "Github",
@@ -2128,6 +6686,55 @@ export const iconMetadata: IconMetadata[] = [
     ]
   },
   {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "GlassWater",
+    "contributors": [],
+    "description": "A glass of water.",
+    "keywords": [
+      "glass water",
+      "drink"
+    ],
+    "name": "glass-water",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "navigation"
+    ],
+    "component": "Globe",
+    "contributors": [],
+    "description": "The world.",
+    "keywords": [
+      "globe",
+      "web",
+      "language"
+    ],
+    "name": "globe",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "GraduationCap",
+    "contributors": [],
+    "description": "Graduation.",
+    "keywords": [
+      "graduation cap",
+      "school"
+    ],
+    "name": "graduation-cap",
+    "tags": [],
+    "useCases": []
+  },
+  {
     "aliases": [
       "grid-2-x-2"
     ],
@@ -2142,6 +6749,22 @@ export const iconMetadata: IconMetadata[] = [
       "grid"
     ],
     "name": "grid-2x2",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
+    "component": "Grid3x3",
+    "contributors": [],
+    "description": "A three by three grid.",
+    "keywords": [
+      "grid 3x3",
+      "table"
+    ],
+    "name": "grid-3x3",
     "tags": [],
     "useCases": []
   },
@@ -2170,6 +6793,72 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "objects"
+    ],
+    "component": "Hammer",
+    "contributors": [],
+    "description": "A hammer.",
+    "keywords": [
+      "hammer",
+      "build"
+    ],
+    "name": "hammer",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Hand",
+    "contributors": [],
+    "description": "An open hand.",
+    "keywords": [
+      "hand",
+      "stop",
+      "wave"
+    ],
+    "name": "hand",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "commerce"
+    ],
+    "component": "HandCoins",
+    "contributors": [],
+    "description": "Money in hand.",
+    "keywords": [
+      "hand coins",
+      "donate",
+      "pay"
+    ],
+    "name": "hand-coins",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "HardDrive",
+    "contributors": [],
+    "description": "A disk.",
+    "keywords": [
+      "hard drive",
+      "storage"
+    ],
+    "name": "hard-drive",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "text"
     ],
     "component": "Hash",
@@ -2188,6 +6877,102 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "formatting"
+    ],
+    "component": "Heading",
+    "contributors": [],
+    "description": "A heading.",
+    "keywords": [
+      "heading",
+      "title"
+    ],
+    "name": "heading",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "formatting"
+    ],
+    "component": "Heading1",
+    "contributors": [],
+    "description": "A heading of level 1.",
+    "keywords": [
+      "heading 1",
+      "title"
+    ],
+    "name": "heading-1",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "formatting"
+    ],
+    "component": "Heading2",
+    "contributors": [],
+    "description": "A heading of level 2.",
+    "keywords": [
+      "heading 2",
+      "title"
+    ],
+    "name": "heading-2",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "formatting"
+    ],
+    "component": "Heading3",
+    "contributors": [],
+    "description": "A heading of level 3.",
+    "keywords": [
+      "heading 3",
+      "title"
+    ],
+    "name": "heading-3",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "formatting"
+    ],
+    "component": "Heading4",
+    "contributors": [],
+    "description": "A heading of level 4.",
+    "keywords": [
+      "heading 4",
+      "title"
+    ],
+    "name": "heading-4",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "Headset",
+    "contributors": [],
+    "description": "A headset.",
+    "keywords": [
+      "headset",
+      "support"
+    ],
+    "name": "headset",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "status"
     ],
     "component": "Heart",
@@ -2199,6 +6984,183 @@ export const iconMetadata: IconMetadata[] = [
       "favorite"
     ],
     "name": "heart",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "HeartCrack",
+    "contributors": [],
+    "description": "A broken heart.",
+    "keywords": [
+      "heart crack",
+      "broken"
+    ],
+    "name": "heart-crack",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "HeartMinus",
+    "contributors": [],
+    "description": "Takes from favorites.",
+    "keywords": [
+      "heart minus",
+      "love"
+    ],
+    "name": "heart-minus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "HeartOff",
+    "contributors": [],
+    "description": "Not loved.",
+    "keywords": [
+      "heart off",
+      "unlike"
+    ],
+    "name": "heart-off",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "HeartPlus",
+    "contributors": [],
+    "description": "Adds to favorites.",
+    "keywords": [
+      "heart plus",
+      "love"
+    ],
+    "name": "heart-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "HeartPulse",
+    "contributors": [],
+    "description": "A heartbeat.",
+    "keywords": [
+      "heart pulse",
+      "health"
+    ],
+    "name": "heart-pulse",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Hexagon",
+    "contributors": [],
+    "description": "A hexagon.",
+    "keywords": [
+      "hexagon",
+      "shape"
+    ],
+    "name": "hexagon",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "shapes"
+    ],
+    "component": "HexagonMinus",
+    "contributors": [],
+    "description": "Removes in a hexagon.",
+    "keywords": [
+      "hexagon minus",
+      "remove"
+    ],
+    "name": "hexagon-minus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "shapes"
+    ],
+    "component": "HexagonPlus",
+    "contributors": [],
+    "description": "Adds in a hexagon.",
+    "keywords": [
+      "hexagon plus",
+      "add"
+    ],
+    "name": "hexagon-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "shapes"
+    ],
+    "component": "HexagonX",
+    "contributors": [],
+    "description": "Closes in a hexagon.",
+    "keywords": [
+      "hexagon x",
+      "close"
+    ],
+    "name": "hexagon-x",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "text"
+    ],
+    "component": "Highlighter",
+    "contributors": [],
+    "description": "Highlights.",
+    "keywords": [
+      "highlighter",
+      "marker"
+    ],
+    "name": "highlighter",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "time"
+    ],
+    "component": "History",
+    "contributors": [],
+    "description": "Past activity.",
+    "keywords": [
+      "history",
+      "past",
+      "recent"
+    ],
+    "name": "history",
     "tags": [],
     "useCases": []
   },
@@ -2224,6 +7186,22 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "objects"
+    ],
+    "component": "Hospital",
+    "contributors": [],
+    "description": "A hospital.",
+    "keywords": [
+      "hospital",
+      "health"
+    ],
+    "name": "hospital",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "time"
     ],
     "component": "Hourglass",
@@ -2235,6 +7213,72 @@ export const iconMetadata: IconMetadata[] = [
       "time"
     ],
     "name": "hourglass",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "navigation"
+    ],
+    "component": "HouseHeart",
+    "contributors": [],
+    "description": "A loved home.",
+    "keywords": [
+      "house heart",
+      "home",
+      "love"
+    ],
+    "name": "house-heart",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "navigation"
+    ],
+    "component": "HousePlus",
+    "contributors": [],
+    "description": "Adds a home.",
+    "keywords": [
+      "house plus",
+      "home"
+    ],
+    "name": "house-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "navigation"
+    ],
+    "component": "HouseWifi",
+    "contributors": [],
+    "description": "A connected home.",
+    "keywords": [
+      "house wifi",
+      "home",
+      "smart"
+    ],
+    "name": "house-wifi",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "navigation"
+    ],
+    "component": "HouseX",
+    "contributors": [],
+    "description": "Removes a home.",
+    "keywords": [
+      "house x",
+      "home"
+    ],
+    "name": "house-x",
     "tags": [],
     "useCases": []
   },
@@ -2261,6 +7305,38 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "objects"
+    ],
+    "component": "IceCreamCone",
+    "contributors": [],
+    "description": "An ice cream.",
+    "keywords": [
+      "ice cream cone",
+      "dessert"
+    ],
+    "name": "ice-cream-cone",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "account"
+    ],
+    "component": "IdCard",
+    "contributors": [],
+    "description": "An ID card.",
+    "keywords": [
+      "id card",
+      "identity"
+    ],
+    "name": "id-card",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "content"
     ],
     "component": "Image",
@@ -2272,6 +7348,104 @@ export const iconMetadata: IconMetadata[] = [
       "picture"
     ],
     "name": "image",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
+    "component": "ImageDown",
+    "contributors": [],
+    "description": "Takes a picture.",
+    "keywords": [
+      "image down",
+      "download"
+    ],
+    "name": "image-down",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
+    "component": "ImageMinus",
+    "contributors": [],
+    "description": "Removes a picture.",
+    "keywords": [
+      "image minus",
+      "photo"
+    ],
+    "name": "image-minus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
+    "component": "ImageOff",
+    "contributors": [],
+    "description": "No picture.",
+    "keywords": [
+      "image off",
+      "missing"
+    ],
+    "name": "image-off",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
+    "component": "ImagePlus",
+    "contributors": [],
+    "description": "Adds a picture.",
+    "keywords": [
+      "image plus",
+      "upload",
+      "photo"
+    ],
+    "name": "image-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
+    "component": "ImageUp",
+    "contributors": [],
+    "description": "Sends a picture.",
+    "keywords": [
+      "image up",
+      "upload"
+    ],
+    "name": "image-up",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
+    "component": "Images",
+    "contributors": [],
+    "description": "A gallery.",
+    "keywords": [
+      "images",
+      "photos",
+      "gallery"
+    ],
+    "name": "images",
     "tags": [],
     "useCases": []
   },
@@ -2293,6 +7467,40 @@ export const iconMetadata: IconMetadata[] = [
     "useCases": [
       "empty state"
     ]
+  },
+  {
+    "aliases": [
+      "outdent"
+    ],
+    "categories": [
+      "formatting"
+    ],
+    "component": "IndentDecrease",
+    "contributors": [],
+    "description": "Outdents text.",
+    "keywords": [
+      "indent decrease",
+      "tab"
+    ],
+    "name": "indent-decrease",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "formatting"
+    ],
+    "component": "IndentIncrease",
+    "contributors": [],
+    "description": "Indents text.",
+    "keywords": [
+      "indent increase",
+      "tab"
+    ],
+    "name": "indent-increase",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [],
@@ -2335,6 +7543,39 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "commerce"
+    ],
+    "component": "JapaneseYen",
+    "contributors": [],
+    "description": "Yen.",
+    "keywords": [
+      "japanese yen",
+      "currency"
+    ],
+    "name": "japanese-yen",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
+    "component": "Kanban",
+    "contributors": [],
+    "description": "A board of columns.",
+    "keywords": [
+      "kanban",
+      "board",
+      "tasks"
+    ],
+    "name": "kanban",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "security"
     ],
     "component": "Key",
@@ -2346,6 +7587,121 @@ export const iconMetadata: IconMetadata[] = [
       "access"
     ],
     "name": "key",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "security"
+    ],
+    "component": "KeyRound",
+    "contributors": [],
+    "description": "A round key.",
+    "keywords": [
+      "key round",
+      "password"
+    ],
+    "name": "key-round",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "Keyboard",
+    "contributors": [],
+    "description": "A keyboard.",
+    "keywords": [
+      "keyboard",
+      "type",
+      "input"
+    ],
+    "name": "keyboard",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "KeyboardOff",
+    "contributors": [],
+    "description": "Keyboard off.",
+    "keywords": [
+      "keyboard off",
+      "disabled"
+    ],
+    "name": "keyboard-off",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Lamp",
+    "contributors": [],
+    "description": "A lamp.",
+    "keywords": [
+      "lamp",
+      "light"
+    ],
+    "name": "lamp",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "LampFloor",
+    "contributors": [],
+    "description": "A floor lamp.",
+    "keywords": [
+      "lamp floor",
+      "light"
+    ],
+    "name": "lamp-floor",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "commerce"
+    ],
+    "component": "Landmark",
+    "contributors": [],
+    "description": "A bank.",
+    "keywords": [
+      "landmark",
+      "bank",
+      "government"
+    ],
+    "name": "landmark",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "text"
+    ],
+    "component": "Languages",
+    "contributors": [],
+    "description": "Languages.",
+    "keywords": [
+      "languages",
+      "translate",
+      "i18n"
+    ],
+    "name": "languages",
     "tags": [],
     "useCases": []
   },
@@ -2367,6 +7723,23 @@ export const iconMetadata: IconMetadata[] = [
     "useCases": [
       "system theme"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "Laugh",
+    "contributors": [],
+    "description": "Laughing.",
+    "keywords": [
+      "laugh",
+      "face",
+      "happy"
+    ],
+    "name": "laugh",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [
@@ -2395,6 +7768,71 @@ export const iconMetadata: IconMetadata[] = [
     "categories": [
       "layout"
     ],
+    "component": "Layers2",
+    "contributors": [],
+    "description": "Two layers.",
+    "keywords": [
+      "layers 2",
+      "stack"
+    ],
+    "name": "layers-2",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
+    "component": "LayersMinus",
+    "contributors": [],
+    "description": "Removes a layer.",
+    "keywords": [
+      "layers minus",
+      "stack"
+    ],
+    "name": "layers-minus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
+    "component": "LayersPlus",
+    "contributors": [],
+    "description": "Adds a layer.",
+    "keywords": [
+      "layers plus",
+      "stack"
+    ],
+    "name": "layers-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
+    "component": "LayoutDashboard",
+    "contributors": [],
+    "description": "A dashboard.",
+    "keywords": [
+      "layout dashboard",
+      "overview",
+      "widgets"
+    ],
+    "name": "layout-dashboard",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
     "component": "LayoutGrid",
     "contributors": [],
     "description": "Represents a grid of items.",
@@ -2408,6 +7846,119 @@ export const iconMetadata: IconMetadata[] = [
     "useCases": [
       "grid view"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
+    "component": "LayoutList",
+    "contributors": [],
+    "description": "A list layout.",
+    "keywords": [
+      "layout list",
+      "view"
+    ],
+    "name": "layout-list",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
+    "component": "LayoutPanelLeft",
+    "contributors": [],
+    "description": "A side panel layout.",
+    "keywords": [
+      "layout panel left",
+      "sidebar"
+    ],
+    "name": "layout-panel-left",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
+    "component": "LayoutPanelTop",
+    "contributors": [],
+    "description": "A top panel layout.",
+    "keywords": [
+      "layout panel top",
+      "header"
+    ],
+    "name": "layout-panel-top",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Leaf",
+    "contributors": [],
+    "description": "A leaf.",
+    "keywords": [
+      "leaf",
+      "eco"
+    ],
+    "name": "leaf",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "text"
+    ],
+    "component": "LetterSpacing",
+    "contributors": [],
+    "description": "Spaces letters.",
+    "keywords": [
+      "letter spacing",
+      "tracking"
+    ],
+    "name": "letter-spacing",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
+    "component": "Library",
+    "contributors": [],
+    "description": "Books on a shelf.",
+    "keywords": [
+      "library",
+      "books"
+    ],
+    "name": "library",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "LifeBuoy",
+    "contributors": [],
+    "description": "A lifebuoy.",
+    "keywords": [
+      "life buoy",
+      "help",
+      "safety"
+    ],
+    "name": "life-buoy",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [
@@ -2433,6 +7984,22 @@ export const iconMetadata: IconMetadata[] = [
       "tip callout",
       "suggestion"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "LightbulbOff",
+    "contributors": [],
+    "description": "Ideas off.",
+    "keywords": [
+      "lightbulb off",
+      "disabled"
+    ],
+    "name": "lightbulb-off",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [
@@ -2494,6 +8061,39 @@ export const iconMetadata: IconMetadata[] = [
     "categories": [
       "formatting"
     ],
+    "component": "ListFilter",
+    "contributors": [],
+    "description": "Filters a list.",
+    "keywords": [
+      "list filter",
+      "filter",
+      "sort"
+    ],
+    "name": "list-filter",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "formatting"
+    ],
+    "component": "ListMinus",
+    "contributors": [],
+    "description": "Takes from a list.",
+    "keywords": [
+      "list minus",
+      "remove"
+    ],
+    "name": "list-minus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "formatting"
+    ],
     "component": "ListOrdered",
     "contributors": [],
     "description": "A numbered list.",
@@ -2507,6 +8107,105 @@ export const iconMetadata: IconMetadata[] = [
     "useCases": [
       "a numbered list"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "formatting"
+    ],
+    "component": "ListPlus",
+    "contributors": [],
+    "description": "Adds to a list.",
+    "keywords": [
+      "list plus",
+      "add"
+    ],
+    "name": "list-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "formatting"
+    ],
+    "component": "ListRestart",
+    "contributors": [],
+    "description": "Restarts a list.",
+    "keywords": [
+      "list restart",
+      "reset"
+    ],
+    "name": "list-restart",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "formatting"
+    ],
+    "component": "ListTodo",
+    "contributors": [],
+    "description": "Tasks to do.",
+    "keywords": [
+      "list todo",
+      "tasks",
+      "checklist"
+    ],
+    "name": "list-todo",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "formatting"
+    ],
+    "component": "ListTree",
+    "contributors": [],
+    "description": "A tree list.",
+    "keywords": [
+      "list tree",
+      "hierarchy",
+      "outline"
+    ],
+    "name": "list-tree",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "formatting"
+    ],
+    "component": "ListX",
+    "contributors": [],
+    "description": "Clears a list.",
+    "keywords": [
+      "list x",
+      "clear"
+    ],
+    "name": "list-x",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Loader",
+    "contributors": [],
+    "description": "Loading.",
+    "keywords": [
+      "loader",
+      "spinner",
+      "wait"
+    ],
+    "name": "loader",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [],
@@ -2530,6 +8229,22 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "navigation"
+    ],
+    "component": "Locate",
+    "contributors": [],
+    "description": "Finds your place.",
+    "keywords": [
+      "locate",
+      "gps"
+    ],
+    "name": "locate",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "security"
     ],
     "component": "Lock",
@@ -2541,6 +8256,38 @@ export const iconMetadata: IconMetadata[] = [
       "private"
     ],
     "name": "lock",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "security"
+    ],
+    "component": "LockKeyhole",
+    "contributors": [],
+    "description": "A locked item.",
+    "keywords": [
+      "lock keyhole",
+      "secure"
+    ],
+    "name": "lock-keyhole",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "security"
+    ],
+    "component": "LockKeyholeOpen",
+    "contributors": [],
+    "description": "An unlocked item.",
+    "keywords": [
+      "lock keyhole open",
+      "open"
+    ],
+    "name": "lock-keyhole-open",
     "tags": [],
     "useCases": []
   },
@@ -2606,6 +8353,54 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "objects"
+    ],
+    "component": "Lollipop",
+    "contributors": [],
+    "description": "A lollipop.",
+    "keywords": [
+      "lollipop",
+      "candy"
+    ],
+    "name": "lollipop",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Luggage",
+    "contributors": [],
+    "description": "A suitcase.",
+    "keywords": [
+      "luggage",
+      "travel"
+    ],
+    "name": "luggage",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Magnet",
+    "contributors": [],
+    "description": "A magnet.",
+    "keywords": [
+      "magnet",
+      "snap"
+    ],
+    "name": "magnet",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "communication"
     ],
     "component": "Mail",
@@ -2621,6 +8416,169 @@ export const iconMetadata: IconMetadata[] = [
     "useCases": [
       "email"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "MailAlert",
+    "contributors": [],
+    "description": "An email that needs attention.",
+    "keywords": [
+      "mail alert",
+      "email"
+    ],
+    "name": "mail-alert",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "MailCheck",
+    "contributors": [],
+    "description": "An email that was sent.",
+    "keywords": [
+      "mail check",
+      "email"
+    ],
+    "name": "mail-check",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "MailMinus",
+    "contributors": [],
+    "description": "Removes an email.",
+    "keywords": [
+      "mail minus",
+      "email"
+    ],
+    "name": "mail-minus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "MailOpen",
+    "contributors": [],
+    "description": "An opened email.",
+    "keywords": [
+      "mail open",
+      "email",
+      "read"
+    ],
+    "name": "mail-open",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "MailPlus",
+    "contributors": [],
+    "description": "Writes a new email.",
+    "keywords": [
+      "mail plus",
+      "email"
+    ],
+    "name": "mail-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "MailQuestion",
+    "contributors": [],
+    "description": "An unknown email.",
+    "keywords": [
+      "mail question",
+      "email"
+    ],
+    "name": "mail-question",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "MailSearch",
+    "contributors": [],
+    "description": "Searches email.",
+    "keywords": [
+      "mail search",
+      "email"
+    ],
+    "name": "mail-search",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "MailX",
+    "contributors": [],
+    "description": "Deletes an email.",
+    "keywords": [
+      "mail x",
+      "email"
+    ],
+    "name": "mail-x",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "Mails",
+    "contributors": [],
+    "description": "Several emails.",
+    "keywords": [
+      "mails",
+      "email"
+    ],
+    "name": "mails",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [
+      "map"
+    ],
+    "categories": [
+      "navigation"
+    ],
+    "component": "MapFolded",
+    "contributors": [],
+    "description": "A map.",
+    "keywords": [
+      "map folded",
+      "atlas"
+    ],
+    "name": "map-folded",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [
@@ -2649,6 +8607,102 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "navigation"
+    ],
+    "component": "MapPinCheck",
+    "contributors": [],
+    "description": "A confirmed place.",
+    "keywords": [
+      "map pin check",
+      "location"
+    ],
+    "name": "map-pin-check",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "navigation"
+    ],
+    "component": "MapPinMinus",
+    "contributors": [],
+    "description": "Removes a place.",
+    "keywords": [
+      "map pin minus",
+      "location"
+    ],
+    "name": "map-pin-minus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "navigation"
+    ],
+    "component": "MapPinOff",
+    "contributors": [],
+    "description": "No location.",
+    "keywords": [
+      "map pin off",
+      "location"
+    ],
+    "name": "map-pin-off",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "navigation"
+    ],
+    "component": "MapPinPlus",
+    "contributors": [],
+    "description": "Adds a place.",
+    "keywords": [
+      "map pin plus",
+      "location"
+    ],
+    "name": "map-pin-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "navigation"
+    ],
+    "component": "MapPinX",
+    "contributors": [],
+    "description": "A rejected place.",
+    "keywords": [
+      "map pin x",
+      "location"
+    ],
+    "name": "map-pin-x",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Martini",
+    "contributors": [],
+    "description": "A cocktail.",
+    "keywords": [
+      "martini",
+      "drink"
+    ],
+    "name": "martini",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "actions"
     ],
     "component": "Maximize",
@@ -2665,7 +8719,72 @@ export const iconMetadata: IconMetadata[] = [
     ]
   },
   {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Maximize2",
+    "contributors": [],
+    "description": "Expands.",
+    "keywords": [
+      "maximize 2",
+      "fullscreen"
+    ],
+    "name": "maximize-2",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Medal",
+    "contributors": [],
+    "description": "A medal.",
+    "keywords": [
+      "medal",
+      "prize"
+    ],
+    "name": "medal",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "Megaphone",
+    "contributors": [],
+    "description": "An announcement.",
+    "keywords": [
+      "megaphone",
+      "announce"
+    ],
+    "name": "megaphone",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "Meh",
+    "contributors": [],
+    "description": "Neutral.",
+    "keywords": [
+      "meh",
+      "face"
+    ],
+    "name": "meh",
+    "tags": [],
+    "useCases": []
+  },
+  {
     "aliases": [
+      "align-justify",
       "hamburger"
     ],
     "categories": [
@@ -2684,6 +8803,22 @@ export const iconMetadata: IconMetadata[] = [
     "useCases": [
       "opens a menu"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Merge",
+    "contributors": [],
+    "description": "Joins into one.",
+    "keywords": [
+      "merge",
+      "join"
+    ],
+    "name": "merge",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [
@@ -2712,6 +8847,315 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "communication"
+    ],
+    "component": "MessageCircleAlert",
+    "contributors": [],
+    "description": "A chat that needs attention.",
+    "keywords": [
+      "message circle alert",
+      "chat"
+    ],
+    "name": "message-circle-alert",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "MessageCircleCheck",
+    "contributors": [],
+    "description": "A chat that was read.",
+    "keywords": [
+      "message circle check",
+      "chat"
+    ],
+    "name": "message-circle-check",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "MessageCircleHeart",
+    "contributors": [],
+    "description": "A loved chat.",
+    "keywords": [
+      "message circle heart",
+      "chat"
+    ],
+    "name": "message-circle-heart",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "MessageCircleMore",
+    "contributors": [],
+    "description": "A chat with more.",
+    "keywords": [
+      "message circle more",
+      "chat"
+    ],
+    "name": "message-circle-more",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "MessageCircleOff",
+    "contributors": [],
+    "description": "Chat off.",
+    "keywords": [
+      "message circle off",
+      "mute"
+    ],
+    "name": "message-circle-off",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "MessageCirclePlus",
+    "contributors": [],
+    "description": "Starts a chat.",
+    "keywords": [
+      "message circle plus",
+      "chat"
+    ],
+    "name": "message-circle-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "MessageCircleQuestion",
+    "contributors": [],
+    "description": "An unknown chat.",
+    "keywords": [
+      "message circle question",
+      "chat"
+    ],
+    "name": "message-circle-question",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "MessageCircleReply",
+    "contributors": [],
+    "description": "Replies in a chat.",
+    "keywords": [
+      "message circle reply",
+      "chat"
+    ],
+    "name": "message-circle-reply",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "MessageCircleX",
+    "contributors": [],
+    "description": "Closes a chat.",
+    "keywords": [
+      "message circle x",
+      "chat"
+    ],
+    "name": "message-circle-x",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "MessageSquare",
+    "contributors": [],
+    "description": "A message.",
+    "keywords": [
+      "message square",
+      "chat",
+      "comment"
+    ],
+    "name": "message-square",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "MessageSquareAlert",
+    "contributors": [],
+    "description": "A message that needs attention.",
+    "keywords": [
+      "message square alert",
+      "chat",
+      "comment"
+    ],
+    "name": "message-square-alert",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "MessageSquareCheck",
+    "contributors": [],
+    "description": "A message that was read.",
+    "keywords": [
+      "message square check",
+      "chat",
+      "comment"
+    ],
+    "name": "message-square-check",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "MessageSquareHeart",
+    "contributors": [],
+    "description": "A loved message.",
+    "keywords": [
+      "message square heart",
+      "love"
+    ],
+    "name": "message-square-heart",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "MessageSquareMore",
+    "contributors": [],
+    "description": "A message with more.",
+    "keywords": [
+      "message square more",
+      "chat"
+    ],
+    "name": "message-square-more",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "MessageSquareOff",
+    "contributors": [],
+    "description": "Messages off.",
+    "keywords": [
+      "message square off",
+      "mute"
+    ],
+    "name": "message-square-off",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "MessageSquarePlus",
+    "contributors": [],
+    "description": "Writes a new message.",
+    "keywords": [
+      "message square plus",
+      "chat",
+      "comment"
+    ],
+    "name": "message-square-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "MessageSquareReply",
+    "contributors": [],
+    "description": "A reply.",
+    "keywords": [
+      "message square reply",
+      "answer"
+    ],
+    "name": "message-square-reply",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "MessageSquareX",
+    "contributors": [],
+    "description": "Deletes a message.",
+    "keywords": [
+      "message square x",
+      "chat",
+      "comment"
+    ],
+    "name": "message-square-x",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "MessagesSquare",
+    "contributors": [],
+    "description": "A conversation.",
+    "keywords": [
+      "messages square",
+      "chat"
+    ],
+    "name": "messages-square",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "actions"
     ],
     "component": "Mic",
@@ -2731,6 +9175,71 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "devices"
+    ],
+    "component": "MicOff",
+    "contributors": [],
+    "description": "Microphone off.",
+    "keywords": [
+      "mic off",
+      "mute"
+    ],
+    "name": "mic-off",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Microscope",
+    "contributors": [],
+    "description": "A microscope.",
+    "keywords": [
+      "microscope",
+      "lab",
+      "science"
+    ],
+    "name": "microscope",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Microwave",
+    "contributors": [],
+    "description": "A microwave.",
+    "keywords": [
+      "microwave",
+      "kitchen"
+    ],
+    "name": "microwave",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Milk",
+    "contributors": [],
+    "description": "A milk bottle.",
+    "keywords": [
+      "milk",
+      "drink"
+    ],
+    "name": "milk",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "actions"
     ],
     "component": "Minimize",
@@ -2745,6 +9254,22 @@ export const iconMetadata: IconMetadata[] = [
     "useCases": [
       "exits full screen"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Minimize2",
+    "contributors": [],
+    "description": "Shrinks.",
+    "keywords": [
+      "minimize 2",
+      "shrink"
+    ],
+    "name": "minimize-2",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [],
@@ -2787,6 +9312,150 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "devices"
+    ],
+    "component": "MonitorCheck",
+    "contributors": [],
+    "description": "A screen that works.",
+    "keywords": [
+      "monitor check",
+      "display"
+    ],
+    "name": "monitor-check",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "MonitorDown",
+    "contributors": [],
+    "description": "Takes to a screen.",
+    "keywords": [
+      "monitor down",
+      "display"
+    ],
+    "name": "monitor-down",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "MonitorOff",
+    "contributors": [],
+    "description": "Screen off.",
+    "keywords": [
+      "monitor off",
+      "display"
+    ],
+    "name": "monitor-off",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "MonitorPause",
+    "contributors": [],
+    "description": "Pauses on a screen.",
+    "keywords": [
+      "monitor pause",
+      "display"
+    ],
+    "name": "monitor-pause",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "MonitorPlay",
+    "contributors": [],
+    "description": "Plays on a screen.",
+    "keywords": [
+      "monitor play",
+      "video"
+    ],
+    "name": "monitor-play",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "MonitorSmartphone",
+    "contributors": [],
+    "description": "Screens together.",
+    "keywords": [
+      "monitor smartphone",
+      "responsive"
+    ],
+    "name": "monitor-smartphone",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "MonitorStop",
+    "contributors": [],
+    "description": "Stops on a screen.",
+    "keywords": [
+      "monitor stop",
+      "display"
+    ],
+    "name": "monitor-stop",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "MonitorUp",
+    "contributors": [],
+    "description": "Sends from a screen.",
+    "keywords": [
+      "monitor up",
+      "display"
+    ],
+    "name": "monitor-up",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "MonitorX",
+    "contributors": [],
+    "description": "A screen that was closed.",
+    "keywords": [
+      "monitor x",
+      "display"
+    ],
+    "name": "monitor-x",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "theme"
     ],
     "component": "Moon",
@@ -2802,6 +9471,71 @@ export const iconMetadata: IconMetadata[] = [
     "useCases": [
       "dark theme"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "MoonStar",
+    "contributors": [],
+    "description": "Night.",
+    "keywords": [
+      "moon star",
+      "sleep"
+    ],
+    "name": "moon-star",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Mountain",
+    "contributors": [],
+    "description": "A mountain.",
+    "keywords": [
+      "mountain",
+      "peak"
+    ],
+    "name": "mountain",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "Mouse",
+    "contributors": [],
+    "description": "A computer mouse.",
+    "keywords": [
+      "mouse",
+      "scroll",
+      "click"
+    ],
+    "name": "mouse",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "MouseOff",
+    "contributors": [],
+    "description": "Mouse off.",
+    "keywords": [
+      "mouse off",
+      "disabled"
+    ],
+    "name": "mouse-off",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [],
@@ -2857,6 +9591,119 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "objects"
+    ],
+    "component": "Mushroom",
+    "contributors": [],
+    "description": "A mushroom.",
+    "keywords": [
+      "mushroom",
+      "fungi"
+    ],
+    "name": "mushroom",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Music",
+    "contributors": [],
+    "description": "Music.",
+    "keywords": [
+      "music",
+      "song"
+    ],
+    "name": "music",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "navigation"
+    ],
+    "component": "NavigationArrow",
+    "contributors": [],
+    "description": "Heading.",
+    "keywords": [
+      "navigation arrow",
+      "gps"
+    ],
+    "name": "navigation-arrow",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "navigation"
+    ],
+    "component": "NavigationArrowOff",
+    "contributors": [],
+    "description": "Heading off.",
+    "keywords": [
+      "navigation arrow off",
+      "gps"
+    ],
+    "name": "navigation-arrow-off",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "development"
+    ],
+    "component": "Network",
+    "contributors": [],
+    "description": "A network.",
+    "keywords": [
+      "network",
+      "nodes",
+      "tree"
+    ],
+    "name": "network",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
+    "component": "Notebook",
+    "contributors": [],
+    "description": "A notebook.",
+    "keywords": [
+      "notebook",
+      "journal"
+    ],
+    "name": "notebook",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Octagon",
+    "contributors": [],
+    "description": "An octagon.",
+    "keywords": [
+      "octagon",
+      "shape"
+    ],
+    "name": "octagon",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "status"
     ],
     "component": "OctagonAlert",
@@ -2868,6 +9715,54 @@ export const iconMetadata: IconMetadata[] = [
       "stop"
     ],
     "name": "octagon-alert",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "OctagonMinus",
+    "contributors": [],
+    "description": "A blocked state.",
+    "keywords": [
+      "octagon minus",
+      "stop"
+    ],
+    "name": "octagon-minus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "OctagonPause",
+    "contributors": [],
+    "description": "A paused state.",
+    "keywords": [
+      "octagon pause",
+      "pause"
+    ],
+    "name": "octagon-pause",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "OctagonX",
+    "contributors": [],
+    "description": "A stopped state.",
+    "keywords": [
+      "octagon x",
+      "stop"
+    ],
+    "name": "octagon-x",
     "tags": [],
     "useCases": []
   },
@@ -2915,6 +9810,102 @@ export const iconMetadata: IconMetadata[] = [
     ]
   },
   {
+    "aliases": [],
+    "categories": [
+      "commerce"
+    ],
+    "component": "PackageMinus",
+    "contributors": [],
+    "description": "Takes a package.",
+    "keywords": [
+      "package minus",
+      "box"
+    ],
+    "name": "package-minus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "commerce"
+    ],
+    "component": "PackageOpen",
+    "contributors": [],
+    "description": "An opened package.",
+    "keywords": [
+      "package open",
+      "unbox"
+    ],
+    "name": "package-open",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "commerce"
+    ],
+    "component": "PackagePlus",
+    "contributors": [],
+    "description": "Adds a package.",
+    "keywords": [
+      "package plus",
+      "box"
+    ],
+    "name": "package-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "commerce"
+    ],
+    "component": "PackageSearch",
+    "contributors": [],
+    "description": "Finds a package.",
+    "keywords": [
+      "package search",
+      "box"
+    ],
+    "name": "package-search",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "commerce"
+    ],
+    "component": "PackageX",
+    "contributors": [],
+    "description": "A package that failed.",
+    "keywords": [
+      "package x",
+      "box"
+    ],
+    "name": "package-x",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Paintbrush",
+    "contributors": [],
+    "description": "A brush.",
+    "keywords": [
+      "paintbrush",
+      "paint"
+    ],
+    "name": "paintbrush",
+    "tags": [],
+    "useCases": []
+  },
+  {
     "aliases": [
       "theme"
     ],
@@ -2958,6 +9949,38 @@ export const iconMetadata: IconMetadata[] = [
     "categories": [
       "layout"
     ],
+    "component": "PanelBottomClose",
+    "contributors": [],
+    "description": "Closes a bottom panel.",
+    "keywords": [
+      "panel bottom close",
+      "sidebar"
+    ],
+    "name": "panel-bottom-close",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
+    "component": "PanelBottomOpen",
+    "contributors": [],
+    "description": "Opens a bottom panel.",
+    "keywords": [
+      "panel bottom open",
+      "sidebar"
+    ],
+    "name": "panel-bottom-open",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
     "component": "PanelLeft",
     "contributors": [],
     "description": "Toggles a side panel.",
@@ -2971,6 +9994,38 @@ export const iconMetadata: IconMetadata[] = [
     "useCases": [
       "sidebar toggle"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
+    "component": "PanelLeftClose",
+    "contributors": [],
+    "description": "Closes a side panel.",
+    "keywords": [
+      "panel left close",
+      "sidebar"
+    ],
+    "name": "panel-left-close",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
+    "component": "PanelLeftOpen",
+    "contributors": [],
+    "description": "Opens a side panel.",
+    "keywords": [
+      "panel left open",
+      "sidebar"
+    ],
+    "name": "panel-left-open",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [],
@@ -2993,6 +10048,38 @@ export const iconMetadata: IconMetadata[] = [
     "categories": [
       "layout"
     ],
+    "component": "PanelRightClose",
+    "contributors": [],
+    "description": "Closes a right panel.",
+    "keywords": [
+      "panel right close",
+      "sidebar"
+    ],
+    "name": "panel-right-close",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
+    "component": "PanelRightOpen",
+    "contributors": [],
+    "description": "Opens a right panel.",
+    "keywords": [
+      "panel right open",
+      "sidebar"
+    ],
+    "name": "panel-right-open",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
     "component": "PanelTop",
     "contributors": [],
     "description": "A panel on top.",
@@ -3001,6 +10088,38 @@ export const iconMetadata: IconMetadata[] = [
       "header"
     ],
     "name": "panel-top",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
+    "component": "PanelTopClose",
+    "contributors": [],
+    "description": "Closes a top panel.",
+    "keywords": [
+      "panel top close",
+      "sidebar"
+    ],
+    "name": "panel-top-close",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
+    "component": "PanelTopOpen",
+    "contributors": [],
+    "description": "Opens a top panel.",
+    "keywords": [
+      "panel top open",
+      "sidebar"
+    ],
+    "name": "panel-top-open",
     "tags": [],
     "useCases": []
   },
@@ -3025,6 +10144,22 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "code"
+    ],
+    "component": "Parentheses",
+    "contributors": [],
+    "description": "Parentheses.",
+    "keywords": [
+      "parentheses",
+      "group"
+    ],
+    "name": "parentheses",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "actions"
     ],
     "component": "Pause",
@@ -3039,6 +10174,23 @@ export const iconMetadata: IconMetadata[] = [
     "useCases": [
       "pauses media"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "PawPrint",
+    "contributors": [],
+    "description": "A paw.",
+    "keywords": [
+      "paw print",
+      "pet",
+      "animal"
+    ],
+    "name": "paw-print",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [
@@ -3057,6 +10209,72 @@ export const iconMetadata: IconMetadata[] = [
       "bank"
     ],
     "name": "payment-card",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [
+      "credit-card-check"
+    ],
+    "categories": [
+      "commerce"
+    ],
+    "component": "PaymentCardCheck",
+    "contributors": [],
+    "description": "A payment that passed.",
+    "keywords": [
+      "payment card check",
+      "paid"
+    ],
+    "name": "payment-card-check",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "commerce"
+    ],
+    "component": "PaymentCardMinus",
+    "contributors": [],
+    "description": "Removes a card.",
+    "keywords": [
+      "payment card minus",
+      "payment"
+    ],
+    "name": "payment-card-minus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "commerce"
+    ],
+    "component": "PaymentCardPlus",
+    "contributors": [],
+    "description": "Adds a card.",
+    "keywords": [
+      "payment card plus",
+      "payment"
+    ],
+    "name": "payment-card-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "commerce"
+    ],
+    "component": "PaymentCardX",
+    "contributors": [],
+    "description": "A card that failed.",
+    "keywords": [
+      "payment card x",
+      "payment"
+    ],
+    "name": "payment-card-x",
     "tags": [],
     "useCases": []
   },
@@ -3082,6 +10300,22 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "objects"
+    ],
+    "component": "Pentagon",
+    "contributors": [],
+    "description": "A pentagon.",
+    "keywords": [
+      "pentagon",
+      "shape"
+    ],
+    "name": "pentagon",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "text"
     ],
     "component": "Percent",
@@ -3093,6 +10327,151 @@ export const iconMetadata: IconMetadata[] = [
       "rate"
     ],
     "name": "percent",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "Phone",
+    "contributors": [],
+    "description": "A phone.",
+    "keywords": [
+      "phone",
+      "call"
+    ],
+    "name": "phone",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "PhoneCall",
+    "contributors": [],
+    "description": "A call in progress.",
+    "keywords": [
+      "phone call",
+      "ringing"
+    ],
+    "name": "phone-call",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "PhoneForwarded",
+    "contributors": [],
+    "description": "A forwarded call.",
+    "keywords": [
+      "phone forwarded",
+      "call"
+    ],
+    "name": "phone-forwarded",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "PhoneIncoming",
+    "contributors": [],
+    "description": "A call coming in.",
+    "keywords": [
+      "phone incoming",
+      "call"
+    ],
+    "name": "phone-incoming",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "PhoneMissed",
+    "contributors": [],
+    "description": "A missed call.",
+    "keywords": [
+      "phone missed",
+      "call"
+    ],
+    "name": "phone-missed",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "PhoneOff",
+    "contributors": [],
+    "description": "Calls off.",
+    "keywords": [
+      "phone off",
+      "mute"
+    ],
+    "name": "phone-off",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "PhoneOutgoing",
+    "contributors": [],
+    "description": "A call going out.",
+    "keywords": [
+      "phone outgoing",
+      "call"
+    ],
+    "name": "phone-outgoing",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "code"
+    ],
+    "component": "Pi",
+    "contributors": [],
+    "description": "Pi.",
+    "keywords": [
+      "pi",
+      "math"
+    ],
+    "name": "pi",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Piano",
+    "contributors": [],
+    "description": "A piano.",
+    "keywords": [
+      "piano",
+      "music",
+      "keys"
+    ],
+    "name": "piano",
     "tags": [],
     "useCases": []
   },
@@ -3134,6 +10513,87 @@ export const iconMetadata: IconMetadata[] = [
     ]
   },
   {
+    "aliases": [],
+    "categories": [
+      "commerce"
+    ],
+    "component": "PiggyBank",
+    "contributors": [],
+    "description": "Savings.",
+    "keywords": [
+      "piggy bank",
+      "money",
+      "save"
+    ],
+    "name": "piggy-bank",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "formatting"
+    ],
+    "component": "Pilcrow",
+    "contributors": [],
+    "description": "A paragraph.",
+    "keywords": [
+      "pilcrow",
+      "paragraph"
+    ],
+    "name": "pilcrow",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Pill",
+    "contributors": [],
+    "description": "A pill.",
+    "keywords": [
+      "pill",
+      "medicine"
+    ],
+    "name": "pill",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Pin",
+    "contributors": [],
+    "description": "Pins.",
+    "keywords": [
+      "pin",
+      "keep"
+    ],
+    "name": "pin",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "PinOff",
+    "contributors": [],
+    "description": "Unpins.",
+    "keywords": [
+      "pin off",
+      "unpin"
+    ],
+    "name": "pin-off",
+    "tags": [],
+    "useCases": []
+  },
+  {
     "aliases": [
       "eyedropper"
     ],
@@ -3159,6 +10619,38 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "objects"
+    ],
+    "component": "Pizza",
+    "contributors": [],
+    "description": "A pizza slice.",
+    "keywords": [
+      "pizza",
+      "food"
+    ],
+    "name": "pizza",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "navigation"
+    ],
+    "component": "Plane",
+    "contributors": [],
+    "description": "A flight.",
+    "keywords": [
+      "plane",
+      "travel"
+    ],
+    "name": "plane",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "actions"
     ],
     "component": "Play",
@@ -3174,6 +10666,22 @@ export const iconMetadata: IconMetadata[] = [
     "useCases": [
       "plays media"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "Plug",
+    "contributors": [],
+    "description": "A plug.",
+    "keywords": [
+      "plug",
+      "power"
+    ],
+    "name": "plug",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [
@@ -3204,6 +10712,38 @@ export const iconMetadata: IconMetadata[] = [
     ]
   },
   {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "PlusMinus",
+    "contributors": [],
+    "description": "Plus or minus.",
+    "keywords": [
+      "plus minus",
+      "math"
+    ],
+    "name": "plus-minus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Podcast",
+    "contributors": [],
+    "description": "A broadcast.",
+    "keywords": [
+      "podcast",
+      "audio"
+    ],
+    "name": "podcast",
+    "tags": [],
+    "useCases": []
+  },
+  {
     "aliases": [
       "cursor"
     ],
@@ -3229,6 +10769,22 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "commerce"
+    ],
+    "component": "PoundSterling",
+    "contributors": [],
+    "description": "Pounds.",
+    "keywords": [
+      "pound sterling",
+      "currency"
+    ],
+    "name": "pound-sterling",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "actions"
     ],
     "component": "Power",
@@ -3246,6 +10802,22 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "content"
+    ],
+    "component": "Presentation",
+    "contributors": [],
+    "description": "A presentation.",
+    "keywords": [
+      "presentation",
+      "slides"
+    ],
+    "name": "presentation",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "devices"
     ],
     "component": "Printer",
@@ -3257,6 +10829,56 @@ export const iconMetadata: IconMetadata[] = [
       "paper"
     ],
     "name": "printer",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "Projector",
+    "contributors": [],
+    "description": "A projector.",
+    "keywords": [
+      "projector",
+      "screen"
+    ],
+    "name": "projector",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Pyramid",
+    "contributors": [],
+    "description": "A pyramid.",
+    "keywords": [
+      "pyramid",
+      "shape"
+    ],
+    "name": "pyramid",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [
+      "qr-code"
+    ],
+    "categories": [
+      "commerce"
+    ],
+    "component": "QrMatrix",
+    "contributors": [],
+    "description": "A QR code.",
+    "keywords": [
+      "qr matrix",
+      "scan"
+    ],
+    "name": "qr-matrix",
     "tags": [],
     "useCases": []
   },
@@ -3281,6 +10903,122 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "devices"
+    ],
+    "component": "Radio",
+    "contributors": [],
+    "description": "A radio.",
+    "keywords": [
+      "radio",
+      "audio"
+    ],
+    "name": "radio",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "RadioTower",
+    "contributors": [],
+    "description": "A radio tower.",
+    "keywords": [
+      "radio tower",
+      "broadcast",
+      "signal"
+    ],
+    "name": "radio-tower",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Rainbow",
+    "contributors": [],
+    "description": "A rainbow.",
+    "keywords": [
+      "rainbow",
+      "weather"
+    ],
+    "name": "rainbow",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "commerce"
+    ],
+    "component": "Receipt",
+    "contributors": [],
+    "description": "A receipt.",
+    "keywords": [
+      "receipt",
+      "bill",
+      "invoice"
+    ],
+    "name": "receipt",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "text"
+    ],
+    "component": "RectangleEllipsis",
+    "contributors": [],
+    "description": "A field with dots.",
+    "keywords": [
+      "rectangle ellipsis",
+      "password"
+    ],
+    "name": "rectangle-ellipsis",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "shapes"
+    ],
+    "component": "RectangleHorizontal",
+    "contributors": [],
+    "description": "A wide rectangle.",
+    "keywords": [
+      "rectangle horizontal",
+      "shape"
+    ],
+    "name": "rectangle-horizontal",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "shapes"
+    ],
+    "component": "RectangleVertical",
+    "contributors": [],
+    "description": "A tall rectangle.",
+    "keywords": [
+      "rectangle vertical",
+      "shape"
+    ],
+    "name": "rectangle-vertical",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [
+      "redo-2"
+    ],
+    "categories": [
       "actions"
     ],
     "component": "Redo",
@@ -3295,6 +11033,22 @@ export const iconMetadata: IconMetadata[] = [
     "useCases": [
       "does it again"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "RefreshCcw",
+    "contributors": [],
+    "description": "Refreshes the other way.",
+    "keywords": [
+      "refresh ccw",
+      "sync"
+    ],
+    "name": "refresh-ccw",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [],
@@ -3316,6 +11070,39 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "objects"
+    ],
+    "component": "Refrigerator",
+    "contributors": [],
+    "description": "A fridge.",
+    "keywords": [
+      "refrigerator",
+      "kitchen"
+    ],
+    "name": "refrigerator",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "code"
+    ],
+    "component": "Regex",
+    "contributors": [],
+    "description": "A pattern.",
+    "keywords": [
+      "regex",
+      "pattern",
+      "search"
+    ],
+    "name": "regex",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "actions"
     ],
     "component": "Repeat",
@@ -3330,6 +11117,87 @@ export const iconMetadata: IconMetadata[] = [
     "useCases": [
       "repeats playback"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Repeat1",
+    "contributors": [],
+    "description": "Repeats one.",
+    "keywords": [
+      "repeat 1",
+      "loop"
+    ],
+    "name": "repeat-1",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Reply",
+    "contributors": [],
+    "description": "Replies.",
+    "keywords": [
+      "reply",
+      "answer"
+    ],
+    "name": "reply",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "ReplyAll",
+    "contributors": [],
+    "description": "Replies to everyone.",
+    "keywords": [
+      "reply all",
+      "answer"
+    ],
+    "name": "reply-all",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Rewind",
+    "contributors": [],
+    "description": "Goes back fast.",
+    "keywords": [
+      "rewind",
+      "speed"
+    ],
+    "name": "rewind",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Rocket",
+    "contributors": [],
+    "description": "A launch.",
+    "keywords": [
+      "rocket",
+      "launch",
+      "start"
+    ],
+    "name": "rocket",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [],
@@ -3372,6 +11240,38 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "navigation"
+    ],
+    "component": "Route",
+    "contributors": [],
+    "description": "A route.",
+    "keywords": [
+      "route",
+      "path"
+    ],
+    "name": "route",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "Router",
+    "contributors": [],
+    "description": "A router.",
+    "keywords": [
+      "router",
+      "network"
+    ],
+    "name": "router",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "layout"
     ],
     "component": "Rows2",
@@ -3382,6 +11282,87 @@ export const iconMetadata: IconMetadata[] = [
       "split"
     ],
     "name": "rows-2",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
+    "component": "Rows3",
+    "contributors": [],
+    "description": "Three rows.",
+    "keywords": [
+      "rows 3",
+      "grid"
+    ],
+    "name": "rows-3",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
+    "component": "Rows4",
+    "contributors": [],
+    "description": "Four rows.",
+    "keywords": [
+      "rows 4",
+      "grid"
+    ],
+    "name": "rows-4",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
+    "component": "Rss",
+    "contributors": [],
+    "description": "A feed.",
+    "keywords": [
+      "rss",
+      "subscribe"
+    ],
+    "name": "rss",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Ruler",
+    "contributors": [],
+    "description": "A ruler.",
+    "keywords": [
+      "ruler",
+      "measure"
+    ],
+    "name": "ruler",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "navigation"
+    ],
+    "component": "Sailboat",
+    "contributors": [],
+    "description": "A sailboat.",
+    "keywords": [
+      "sailboat",
+      "boat",
+      "sea"
+    ],
+    "name": "sailboat",
     "tags": [],
     "useCases": []
   },
@@ -3405,6 +11386,104 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "objects"
+    ],
+    "component": "Scale",
+    "contributors": [],
+    "description": "Scales.",
+    "keywords": [
+      "scale",
+      "law",
+      "balance"
+    ],
+    "name": "scale",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Scan",
+    "contributors": [],
+    "description": "Scans.",
+    "keywords": [
+      "scan",
+      "camera",
+      "read"
+    ],
+    "name": "scan",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "ScanEye",
+    "contributors": [],
+    "description": "Scans an eye.",
+    "keywords": [
+      "scan eye",
+      "biometric"
+    ],
+    "name": "scan-eye",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "ScanFace",
+    "contributors": [],
+    "description": "Scans a face.",
+    "keywords": [
+      "scan face",
+      "biometric"
+    ],
+    "name": "scan-face",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "ScanSearch",
+    "contributors": [],
+    "description": "Scans for something.",
+    "keywords": [
+      "scan search",
+      "find"
+    ],
+    "name": "scan-search",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "ScanText",
+    "contributors": [],
+    "description": "Scans text.",
+    "keywords": [
+      "scan text",
+      "ocr"
+    ],
+    "name": "scan-text",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "actions"
     ],
     "component": "Scissors",
@@ -3416,6 +11495,22 @@ export const iconMetadata: IconMetadata[] = [
       "trim"
     ],
     "name": "scissors",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "ScreenShare",
+    "contributors": [],
+    "description": "Shares a screen.",
+    "keywords": [
+      "screen share",
+      "present"
+    ],
+    "name": "screen-share",
     "tags": [],
     "useCases": []
   },
@@ -3446,6 +11541,38 @@ export const iconMetadata: IconMetadata[] = [
       "find",
       "filter"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "SearchAlert",
+    "contributors": [],
+    "description": "A search problem.",
+    "keywords": [
+      "search alert",
+      "find"
+    ],
+    "name": "search-alert",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "SearchCheck",
+    "contributors": [],
+    "description": "A search that found it.",
+    "keywords": [
+      "search check",
+      "find"
+    ],
+    "name": "search-check",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [],
@@ -3497,6 +11624,22 @@ export const iconMetadata: IconMetadata[] = [
       "backend"
     ],
     "name": "server",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "ServerOff",
+    "contributors": [],
+    "description": "A server that is off.",
+    "keywords": [
+      "server off",
+      "offline"
+    ],
+    "name": "server-off",
     "tags": [],
     "useCases": []
   },
@@ -3632,6 +11775,70 @@ export const iconMetadata: IconMetadata[] = [
     "categories": [
       "security"
     ],
+    "component": "ShieldEllipsis",
+    "contributors": [],
+    "description": "A shield in progress.",
+    "keywords": [
+      "shield ellipsis",
+      "pending"
+    ],
+    "name": "shield-ellipsis",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "security"
+    ],
+    "component": "ShieldHalf",
+    "contributors": [],
+    "description": "Half protected.",
+    "keywords": [
+      "shield half",
+      "partial"
+    ],
+    "name": "shield-half",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "security"
+    ],
+    "component": "ShieldLock",
+    "contributors": [],
+    "description": "A locked shield.",
+    "keywords": [
+      "shield lock",
+      "secure"
+    ],
+    "name": "shield-lock",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "security"
+    ],
+    "component": "ShieldMinus",
+    "contributors": [],
+    "description": "Removes protection.",
+    "keywords": [
+      "shield minus",
+      "protect"
+    ],
+    "name": "shield-minus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "security"
+    ],
     "component": "ShieldOff",
     "contributors": [],
     "description": "Protection turned off.",
@@ -3648,6 +11855,54 @@ export const iconMetadata: IconMetadata[] = [
     "categories": [
       "security"
     ],
+    "component": "ShieldPlus",
+    "contributors": [],
+    "description": "Adds protection.",
+    "keywords": [
+      "shield plus",
+      "protect"
+    ],
+    "name": "shield-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "security"
+    ],
+    "component": "ShieldQuestion",
+    "contributors": [],
+    "description": "Unknown safety.",
+    "keywords": [
+      "shield question",
+      "unknown"
+    ],
+    "name": "shield-question",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "security"
+    ],
+    "component": "ShieldUser",
+    "contributors": [],
+    "description": "A protected account.",
+    "keywords": [
+      "shield user",
+      "admin"
+    ],
+    "name": "shield-user",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "security"
+    ],
     "component": "ShieldX",
     "contributors": [],
     "description": "Protection failed.",
@@ -3656,6 +11911,73 @@ export const iconMetadata: IconMetadata[] = [
       "unsafe"
     ],
     "name": "shield-x",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "navigation"
+    ],
+    "component": "Ship",
+    "contributors": [],
+    "description": "A ship.",
+    "keywords": [
+      "ship",
+      "boat",
+      "cruise"
+    ],
+    "name": "ship",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Shirt",
+    "contributors": [],
+    "description": "A shirt.",
+    "keywords": [
+      "shirt",
+      "clothes"
+    ],
+    "name": "shirt",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "commerce"
+    ],
+    "component": "ShoppingBag",
+    "contributors": [],
+    "description": "A shopping bag.",
+    "keywords": [
+      "shopping bag",
+      "buy",
+      "store"
+    ],
+    "name": "shopping-bag",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "commerce"
+    ],
+    "component": "ShoppingBasket",
+    "contributors": [],
+    "description": "A basket.",
+    "keywords": [
+      "shopping basket",
+      "buy",
+      "store"
+    ],
+    "name": "shopping-basket",
     "tags": [],
     "useCases": []
   },
@@ -3687,6 +12009,56 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "commerce"
+    ],
+    "component": "ShoppingCartMinus",
+    "contributors": [],
+    "description": "Takes from the cart.",
+    "keywords": [
+      "shopping cart minus",
+      "buy",
+      "basket"
+    ],
+    "name": "shopping-cart-minus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "commerce"
+    ],
+    "component": "ShoppingCartPlus",
+    "contributors": [],
+    "description": "Adds to the cart.",
+    "keywords": [
+      "shopping cart plus",
+      "buy",
+      "basket"
+    ],
+    "name": "shopping-cart-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "commerce"
+    ],
+    "component": "ShoppingCartX",
+    "contributors": [],
+    "description": "Empties the cart.",
+    "keywords": [
+      "shopping cart x",
+      "buy"
+    ],
+    "name": "shopping-cart-x",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "actions"
     ],
     "component": "Shrink",
@@ -3697,6 +12069,87 @@ export const iconMetadata: IconMetadata[] = [
       "reduce"
     ],
     "name": "shrink",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Shuffle",
+    "contributors": [],
+    "description": "Mixes the order.",
+    "keywords": [
+      "shuffle",
+      "random"
+    ],
+    "name": "shuffle",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "code"
+    ],
+    "component": "Sigma",
+    "contributors": [],
+    "description": "A sum.",
+    "keywords": [
+      "sigma",
+      "math"
+    ],
+    "name": "sigma",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "Signal",
+    "contributors": [],
+    "description": "Signal strength.",
+    "keywords": [
+      "signal",
+      "network"
+    ],
+    "name": "signal",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "navigation"
+    ],
+    "component": "Signpost",
+    "contributors": [],
+    "description": "Directions.",
+    "keywords": [
+      "signpost",
+      "direction"
+    ],
+    "name": "signpost",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Siren",
+    "contributors": [],
+    "description": "A siren.",
+    "keywords": [
+      "siren",
+      "alarm",
+      "police"
+    ],
+    "name": "siren",
     "tags": [],
     "useCases": []
   },
@@ -3739,6 +12192,72 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "objects"
+    ],
+    "component": "Skull",
+    "contributors": [],
+    "description": "A skull.",
+    "keywords": [
+      "skull",
+      "danger"
+    ],
+    "name": "skull",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "shapes"
+    ],
+    "component": "Slash",
+    "contributors": [],
+    "description": "A slash.",
+    "keywords": [
+      "slash",
+      "divider"
+    ],
+    "name": "slash",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "SlidersHorizontal",
+    "contributors": [],
+    "description": "Adjusts values.",
+    "keywords": [
+      "sliders horizontal",
+      "settings",
+      "controls"
+    ],
+    "name": "sliders-horizontal",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "SlidersVertical",
+    "contributors": [],
+    "description": "Adjusts values.",
+    "keywords": [
+      "sliders vertical",
+      "settings",
+      "mixer"
+    ],
+    "name": "sliders-vertical",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "devices"
     ],
     "component": "Smartphone",
@@ -3749,6 +12268,22 @@ export const iconMetadata: IconMetadata[] = [
       "mobile"
     ],
     "name": "smartphone",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "SmartphoneCharging",
+    "contributors": [],
+    "description": "A phone charging.",
+    "keywords": [
+      "smartphone charging",
+      "power"
+    ],
+    "name": "smartphone-charging",
     "tags": [],
     "useCases": []
   },
@@ -3776,6 +12311,70 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "objects"
+    ],
+    "component": "Snowflake",
+    "contributors": [],
+    "description": "Cold.",
+    "keywords": [
+      "snowflake",
+      "winter"
+    ],
+    "name": "snowflake",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Sofa",
+    "contributors": [],
+    "description": "A sofa.",
+    "keywords": [
+      "sofa",
+      "furniture"
+    ],
+    "name": "sofa",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Soup",
+    "contributors": [],
+    "description": "A hot bowl.",
+    "keywords": [
+      "soup",
+      "food"
+    ],
+    "name": "soup",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Sparkle",
+    "contributors": [],
+    "description": "A sparkle.",
+    "keywords": [
+      "sparkle",
+      "magic"
+    ],
+    "name": "sparkle",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "ui"
     ],
     "component": "Sparkles",
@@ -3795,6 +12394,73 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "devices"
+    ],
+    "component": "Speaker",
+    "contributors": [],
+    "description": "A loudspeaker.",
+    "keywords": [
+      "speaker",
+      "audio"
+    ],
+    "name": "speaker",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "text"
+    ],
+    "component": "SpellCheck",
+    "contributors": [],
+    "description": "Checks spelling.",
+    "keywords": [
+      "spell check",
+      "proofread"
+    ],
+    "name": "spell-check",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Split",
+    "contributors": [],
+    "description": "Divides in two.",
+    "keywords": [
+      "split",
+      "branch"
+    ],
+    "name": "split",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [
+      "sprout"
+    ],
+    "categories": [
+      "objects"
+    ],
+    "component": "SproutLeaf",
+    "contributors": [],
+    "description": "New growth.",
+    "keywords": [
+      "sprout leaf",
+      "seedling",
+      "grow"
+    ],
+    "name": "sprout-leaf",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "shapes"
     ],
     "component": "Square",
@@ -3806,6 +12472,150 @@ export const iconMetadata: IconMetadata[] = [
       "stop"
     ],
     "name": "square",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "SquareArrowDown",
+    "contributors": [],
+    "description": "Goes down, in a square.",
+    "keywords": [
+      "square arrow down",
+      "down"
+    ],
+    "name": "square-arrow-down",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "SquareArrowDownLeft",
+    "contributors": [],
+    "description": "Goes down-left, in a square.",
+    "keywords": [
+      "square arrow down left",
+      "down left"
+    ],
+    "name": "square-arrow-down-left",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "SquareArrowDownRight",
+    "contributors": [],
+    "description": "Goes down-right, in a square.",
+    "keywords": [
+      "square arrow down right",
+      "down right"
+    ],
+    "name": "square-arrow-down-right",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "SquareArrowLeft",
+    "contributors": [],
+    "description": "Goes left, in a square.",
+    "keywords": [
+      "square arrow left",
+      "left"
+    ],
+    "name": "square-arrow-left",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "SquareArrowRight",
+    "contributors": [],
+    "description": "Goes right, in a square.",
+    "keywords": [
+      "square arrow right",
+      "right"
+    ],
+    "name": "square-arrow-right",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "SquareArrowUp",
+    "contributors": [],
+    "description": "Goes up, in a square.",
+    "keywords": [
+      "square arrow up",
+      "up"
+    ],
+    "name": "square-arrow-up",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "SquareArrowUpLeft",
+    "contributors": [],
+    "description": "Goes up-left, in a square.",
+    "keywords": [
+      "square arrow up left",
+      "up left"
+    ],
+    "name": "square-arrow-up-left",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "SquareArrowUpRight",
+    "contributors": [],
+    "description": "Goes up-right, in a square.",
+    "keywords": [
+      "square arrow up right",
+      "up right"
+    ],
+    "name": "square-arrow-up-right",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "shapes"
+    ],
+    "component": "SquareAsterisk",
+    "contributors": [],
+    "description": "A required box.",
+    "keywords": [
+      "square asterisk",
+      "required"
+    ],
+    "name": "square-asterisk",
     "tags": [],
     "useCases": []
   },
@@ -3828,6 +12638,135 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "arrows"
+    ],
+    "component": "SquareChevronDown",
+    "contributors": [],
+    "description": "A square with a chevron down.",
+    "keywords": [
+      "square chevron down",
+      "chevron"
+    ],
+    "name": "square-chevron-down",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "SquareChevronLeft",
+    "contributors": [],
+    "description": "A square with a chevron left.",
+    "keywords": [
+      "square chevron left",
+      "chevron"
+    ],
+    "name": "square-chevron-left",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "SquareChevronRight",
+    "contributors": [],
+    "description": "A square with a chevron right.",
+    "keywords": [
+      "square chevron right",
+      "chevron"
+    ],
+    "name": "square-chevron-right",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "SquareChevronUp",
+    "contributors": [],
+    "description": "A square with a chevron up.",
+    "keywords": [
+      "square chevron up",
+      "chevron"
+    ],
+    "name": "square-chevron-up",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "shapes"
+    ],
+    "component": "SquareCode",
+    "contributors": [],
+    "description": "A code box.",
+    "keywords": [
+      "square code",
+      "source"
+    ],
+    "name": "square-code",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "shapes"
+    ],
+    "component": "SquareDashed",
+    "contributors": [],
+    "description": "A dashed square.",
+    "keywords": [
+      "square dashed",
+      "empty",
+      "placeholder"
+    ],
+    "name": "square-dashed",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "shapes"
+    ],
+    "component": "SquareDot",
+    "contributors": [],
+    "description": "A square with a dot.",
+    "keywords": [
+      "square dot",
+      "record"
+    ],
+    "name": "square-dot",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "shapes"
+    ],
+    "component": "SquareEqual",
+    "contributors": [],
+    "description": "An equal box.",
+    "keywords": [
+      "square equal",
+      "math"
+    ],
+    "name": "square-equal",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "status"
     ],
     "component": "SquareMinus",
@@ -3838,6 +12777,38 @@ export const iconMetadata: IconMetadata[] = [
       "box"
     ],
     "name": "square-minus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "navigation"
+    ],
+    "component": "SquareParking",
+    "contributors": [],
+    "description": "Parking, in a square.",
+    "keywords": [
+      "square parking",
+      "car"
+    ],
+    "name": "square-parking",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "SquarePause",
+    "contributors": [],
+    "description": "Pauses, in a square.",
+    "keywords": [
+      "square pause",
+      "halt"
+    ],
+    "name": "square-pause",
     "tags": [],
     "useCases": []
   },
@@ -3863,6 +12834,22 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "actions"
+    ],
+    "component": "SquarePlay",
+    "contributors": [],
+    "description": "Plays, in a square.",
+    "keywords": [
+      "square play",
+      "video"
+    ],
+    "name": "square-play",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "status"
     ],
     "component": "SquarePlus",
@@ -3879,6 +12866,54 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "actions"
+    ],
+    "component": "SquarePower",
+    "contributors": [],
+    "description": "Power, in a square.",
+    "keywords": [
+      "square power",
+      "switch"
+    ],
+    "name": "square-power",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "shapes"
+    ],
+    "component": "SquareSlash",
+    "contributors": [],
+    "description": "A slashed box.",
+    "keywords": [
+      "square slash",
+      "divider"
+    ],
+    "name": "square-slash",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "account"
+    ],
+    "component": "SquareUser",
+    "contributors": [],
+    "description": "A person in a square.",
+    "keywords": [
+      "square user",
+      "profile"
+    ],
+    "name": "square-user",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "status"
     ],
     "component": "SquareX",
@@ -3889,6 +12924,38 @@ export const iconMetadata: IconMetadata[] = [
       "box"
     ],
     "name": "square-x",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "shapes"
+    ],
+    "component": "Squircle",
+    "contributors": [],
+    "description": "A squircle.",
+    "keywords": [
+      "squircle",
+      "shape"
+    ],
+    "name": "squircle",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Stamp",
+    "contributors": [],
+    "description": "A stamp.",
+    "keywords": [
+      "stamp",
+      "seal"
+    ],
+    "name": "stamp",
     "tags": [],
     "useCases": []
   },
@@ -3914,6 +12981,166 @@ export const iconMetadata: IconMetadata[] = [
       "ratings",
       "favorites"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "StarHalf",
+    "contributors": [],
+    "description": "Half a rating.",
+    "keywords": [
+      "star half",
+      "rating"
+    ],
+    "name": "star-half",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "StarOff",
+    "contributors": [],
+    "description": "Not a favorite.",
+    "keywords": [
+      "star off",
+      "unfavorite"
+    ],
+    "name": "star-off",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "StepBack",
+    "contributors": [],
+    "description": "One step back.",
+    "keywords": [
+      "step back",
+      "frame"
+    ],
+    "name": "step-back",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "StepForward",
+    "contributors": [],
+    "description": "One step ahead.",
+    "keywords": [
+      "step forward",
+      "frame"
+    ],
+    "name": "step-forward",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Stethoscope",
+    "contributors": [],
+    "description": "A stethoscope.",
+    "keywords": [
+      "stethoscope",
+      "doctor"
+    ],
+    "name": "stethoscope",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
+    "component": "StickyNote",
+    "contributors": [],
+    "description": "A note.",
+    "keywords": [
+      "sticky note",
+      "memo"
+    ],
+    "name": "sticky-note",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
+    "component": "StickyNoteCheck",
+    "contributors": [],
+    "description": "A done note.",
+    "keywords": [
+      "sticky note check",
+      "memo"
+    ],
+    "name": "sticky-note-check",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
+    "component": "StickyNoteMinus",
+    "contributors": [],
+    "description": "Removes a note.",
+    "keywords": [
+      "sticky note minus",
+      "memo"
+    ],
+    "name": "sticky-note-minus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
+    "component": "StickyNotePlus",
+    "contributors": [],
+    "description": "Adds a note.",
+    "keywords": [
+      "sticky note plus",
+      "memo"
+    ],
+    "name": "sticky-note-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
+    "component": "StickyNoteX",
+    "contributors": [],
+    "description": "Discards a note.",
+    "keywords": [
+      "sticky note x",
+      "memo"
+    ],
+    "name": "sticky-note-x",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [],
@@ -3978,6 +13205,38 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "formatting"
+    ],
+    "component": "Subscript",
+    "contributors": [],
+    "description": "Subscript.",
+    "keywords": [
+      "subscript",
+      "math"
+    ],
+    "name": "subscript",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
+    "component": "Subtitles",
+    "contributors": [],
+    "description": "Subtitles.",
+    "keywords": [
+      "subtitles",
+      "captions"
+    ],
+    "name": "subtitles",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "theme"
     ],
     "component": "Sun",
@@ -3993,6 +13252,118 @@ export const iconMetadata: IconMetadata[] = [
     "useCases": [
       "light theme"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "SunDim",
+    "contributors": [],
+    "description": "A dim sun.",
+    "keywords": [
+      "sun dim",
+      "brightness"
+    ],
+    "name": "sun-dim",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "SunMoon",
+    "contributors": [],
+    "description": "Day and night.",
+    "keywords": [
+      "sun moon",
+      "theme"
+    ],
+    "name": "sun-moon",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Sunrise",
+    "contributors": [],
+    "description": "Sunrise.",
+    "keywords": [
+      "sunrise",
+      "morning"
+    ],
+    "name": "sunrise",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Sunset",
+    "contributors": [],
+    "description": "Sunset.",
+    "keywords": [
+      "sunset",
+      "evening"
+    ],
+    "name": "sunset",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "formatting"
+    ],
+    "component": "Superscript",
+    "contributors": [],
+    "description": "Superscript.",
+    "keywords": [
+      "superscript",
+      "math"
+    ],
+    "name": "superscript",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Sword",
+    "contributors": [],
+    "description": "A sword.",
+    "keywords": [
+      "sword",
+      "weapon"
+    ],
+    "name": "sword",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Syringe",
+    "contributors": [],
+    "description": "An injection.",
+    "keywords": [
+      "syringe",
+      "vaccine"
+    ],
+    "name": "syringe",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [
@@ -4050,6 +13421,183 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "commerce"
+    ],
+    "component": "TagPlus",
+    "contributors": [],
+    "description": "Adds a tag.",
+    "keywords": [
+      "tag plus",
+      "label"
+    ],
+    "name": "tag-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "commerce"
+    ],
+    "component": "TagX",
+    "contributors": [],
+    "description": "Removes a tag.",
+    "keywords": [
+      "tag x",
+      "label"
+    ],
+    "name": "tag-x",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "commerce"
+    ],
+    "component": "Tags",
+    "contributors": [],
+    "description": "Several tags.",
+    "keywords": [
+      "tags",
+      "labels"
+    ],
+    "name": "tags",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Tally1",
+    "contributors": [],
+    "description": "A count of 1.",
+    "keywords": [
+      "tally 1",
+      "count"
+    ],
+    "name": "tally-1",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Tally2",
+    "contributors": [],
+    "description": "A count of 2.",
+    "keywords": [
+      "tally 2",
+      "count"
+    ],
+    "name": "tally-2",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Tally3",
+    "contributors": [],
+    "description": "A count of 3.",
+    "keywords": [
+      "tally 3",
+      "count"
+    ],
+    "name": "tally-3",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Tally4",
+    "contributors": [],
+    "description": "A count of 4.",
+    "keywords": [
+      "tally 4",
+      "count"
+    ],
+    "name": "tally-4",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Tally5",
+    "contributors": [],
+    "description": "A count of 5.",
+    "keywords": [
+      "tally 5",
+      "count"
+    ],
+    "name": "tally-5",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Target",
+    "contributors": [],
+    "description": "A target.",
+    "keywords": [
+      "target",
+      "goal",
+      "aim"
+    ],
+    "name": "target",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "TennisBall",
+    "contributors": [],
+    "description": "A tennis ball.",
+    "keywords": [
+      "tennis ball",
+      "sport"
+    ],
+    "name": "tennis-ball",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Tent",
+    "contributors": [],
+    "description": "A tent.",
+    "keywords": [
+      "tent",
+      "camping"
+    ],
+    "name": "tent",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "development"
     ],
     "component": "Terminal",
@@ -4061,6 +13609,217 @@ export const iconMetadata: IconMetadata[] = [
       "shell"
     ],
     "name": "terminal",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "TestTube",
+    "contributors": [],
+    "description": "A test tube.",
+    "keywords": [
+      "test tube",
+      "lab"
+    ],
+    "name": "test-tube",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "text"
+    ],
+    "component": "TextCursor",
+    "contributors": [],
+    "description": "A text cursor.",
+    "keywords": [
+      "text cursor",
+      "caret",
+      "input"
+    ],
+    "name": "text-cursor",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "text"
+    ],
+    "component": "TextCursorInput",
+    "contributors": [],
+    "description": "A text field.",
+    "keywords": [
+      "text cursor input",
+      "input"
+    ],
+    "name": "text-cursor-input",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "text"
+    ],
+    "component": "TextQuote",
+    "contributors": [],
+    "description": "A quotation.",
+    "keywords": [
+      "text quote",
+      "blockquote"
+    ],
+    "name": "text-quote",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Thermometer",
+    "contributors": [],
+    "description": "Temperature.",
+    "keywords": [
+      "thermometer",
+      "weather"
+    ],
+    "name": "thermometer",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "ThermometerSun",
+    "contributors": [],
+    "description": "Heat.",
+    "keywords": [
+      "thermometer sun",
+      "heat",
+      "weather"
+    ],
+    "name": "thermometer-sun",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "ThumbsDown",
+    "contributors": [],
+    "description": "Rejects.",
+    "keywords": [
+      "thumbs down",
+      "dislike"
+    ],
+    "name": "thumbs-down",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "ThumbsUp",
+    "contributors": [],
+    "description": "Approves.",
+    "keywords": [
+      "thumbs up",
+      "like"
+    ],
+    "name": "thumbs-up",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "commerce"
+    ],
+    "component": "Ticket",
+    "contributors": [],
+    "description": "A ticket.",
+    "keywords": [
+      "ticket",
+      "coupon",
+      "event"
+    ],
+    "name": "ticket",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "commerce"
+    ],
+    "component": "TicketCheck",
+    "contributors": [],
+    "description": "A valid ticket.",
+    "keywords": [
+      "ticket check",
+      "event"
+    ],
+    "name": "ticket-check",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "commerce"
+    ],
+    "component": "TicketMinus",
+    "contributors": [],
+    "description": "Removes a ticket.",
+    "keywords": [
+      "ticket minus",
+      "event"
+    ],
+    "name": "ticket-minus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "commerce"
+    ],
+    "component": "TicketPlus",
+    "contributors": [],
+    "description": "Adds a ticket.",
+    "keywords": [
+      "ticket plus",
+      "event"
+    ],
+    "name": "ticket-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "commerce"
+    ],
+    "component": "TicketX",
+    "contributors": [],
+    "description": "An invalid ticket.",
+    "keywords": [
+      "ticket x",
+      "event"
+    ],
+    "name": "ticket-x",
     "tags": [],
     "useCases": []
   },
@@ -4084,6 +13843,137 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "time"
+    ],
+    "component": "TimerOff",
+    "contributors": [],
+    "description": "No timer.",
+    "keywords": [
+      "timer off",
+      "stopwatch"
+    ],
+    "name": "timer-off",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "time"
+    ],
+    "component": "TimerReset",
+    "contributors": [],
+    "description": "Resets a timer.",
+    "keywords": [
+      "timer reset",
+      "stopwatch"
+    ],
+    "name": "timer-reset",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "ToggleLeft",
+    "contributors": [],
+    "description": "A switch that is off.",
+    "keywords": [
+      "toggle left",
+      "switch",
+      "off"
+    ],
+    "name": "toggle-left",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "ToggleRight",
+    "contributors": [],
+    "description": "A switch that is on.",
+    "keywords": [
+      "toggle right",
+      "switch",
+      "on"
+    ],
+    "name": "toggle-right",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Tornado",
+    "contributors": [],
+    "description": "A tornado.",
+    "keywords": [
+      "tornado",
+      "storm",
+      "weather"
+    ],
+    "name": "tornado",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "navigation"
+    ],
+    "component": "TrafficCone",
+    "contributors": [],
+    "description": "Works ahead.",
+    "keywords": [
+      "traffic cone",
+      "construction"
+    ],
+    "name": "traffic-cone",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "navigation"
+    ],
+    "component": "TrafficLight",
+    "contributors": [],
+    "description": "A traffic light.",
+    "keywords": [
+      "traffic light",
+      "road"
+    ],
+    "name": "traffic-light",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "navigation"
+    ],
+    "component": "Train",
+    "contributors": [],
+    "description": "A train.",
+    "keywords": [
+      "train",
+      "rail"
+    ],
+    "name": "train",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "actions"
     ],
     "component": "Trash",
@@ -4099,6 +13989,54 @@ export const iconMetadata: IconMetadata[] = [
     "useCases": [
       "deletes something"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "TreeDeciduous",
+    "contributors": [],
+    "description": "A leafy tree.",
+    "keywords": [
+      "tree deciduous",
+      "forest"
+    ],
+    "name": "tree-deciduous",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "TreePine",
+    "contributors": [],
+    "description": "A pine.",
+    "keywords": [
+      "tree pine",
+      "forest"
+    ],
+    "name": "tree-pine",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Trees",
+    "contributors": [],
+    "description": "A forest.",
+    "keywords": [
+      "trees",
+      "forest"
+    ],
+    "name": "trees",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [],
@@ -4137,6 +14075,22 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "objects"
+    ],
+    "component": "Triangle",
+    "contributors": [],
+    "description": "A triangle.",
+    "keywords": [
+      "triangle",
+      "shape"
+    ],
+    "name": "triangle",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "status"
     ],
     "component": "TriangleAlert",
@@ -4152,6 +14106,23 @@ export const iconMetadata: IconMetadata[] = [
     "useCases": [
       "warning message"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "Trophy",
+    "contributors": [],
+    "description": "A trophy.",
+    "keywords": [
+      "trophy",
+      "win",
+      "prize"
+    ],
+    "name": "trophy",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [
@@ -4177,6 +14148,22 @@ export const iconMetadata: IconMetadata[] = [
       "shipping method",
       "order in transit"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "Tv",
+    "contributors": [],
+    "description": "A television.",
+    "keywords": [
+      "tv",
+      "television"
+    ],
+    "name": "tv",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [
@@ -4206,6 +14193,23 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "objects"
+    ],
+    "component": "Umbrella",
+    "contributors": [],
+    "description": "An umbrella.",
+    "keywords": [
+      "umbrella",
+      "rain",
+      "insurance"
+    ],
+    "name": "umbrella",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "text"
     ],
     "component": "Underline",
@@ -4222,7 +14226,9 @@ export const iconMetadata: IconMetadata[] = [
     ]
   },
   {
-    "aliases": [],
+    "aliases": [
+      "undo-2"
+    ],
     "categories": [
       "actions"
     ],
@@ -4263,6 +14269,22 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "devices"
+    ],
+    "component": "Usb",
+    "contributors": [],
+    "description": "A USB stick.",
+    "keywords": [
+      "usb",
+      "drive"
+    ],
+    "name": "usb",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "people"
     ],
     "component": "UserCheck",
@@ -4280,6 +14302,38 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "account"
+    ],
+    "component": "UserCog",
+    "contributors": [],
+    "description": "Settings of a person.",
+    "keywords": [
+      "user cog",
+      "preferences"
+    ],
+    "name": "user-cog",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "security"
+    ],
+    "component": "UserLock",
+    "contributors": [],
+    "description": "A locked account.",
+    "keywords": [
+      "user lock",
+      "private"
+    ],
+    "name": "user-lock",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "people"
     ],
     "component": "UserMinus",
@@ -4291,6 +14345,23 @@ export const iconMetadata: IconMetadata[] = [
       "account"
     ],
     "name": "user-minus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "account"
+    ],
+    "component": "UserPen",
+    "contributors": [],
+    "description": "Edits a person.",
+    "keywords": [
+      "user pen",
+      "edit",
+      "profile"
+    ],
+    "name": "user-pen",
     "tags": [],
     "useCases": []
   },
@@ -4332,6 +14403,86 @@ export const iconMetadata: IconMetadata[] = [
       "profile",
       "avatar fallback"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "account"
+    ],
+    "component": "UserRoundCheck",
+    "contributors": [],
+    "description": "A confirmed account.",
+    "keywords": [
+      "user round check",
+      "verified"
+    ],
+    "name": "user-round-check",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "account"
+    ],
+    "component": "UserRoundMinus",
+    "contributors": [],
+    "description": "Removes a person.",
+    "keywords": [
+      "user round minus",
+      "remove"
+    ],
+    "name": "user-round-minus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "account"
+    ],
+    "component": "UserRoundPlus",
+    "contributors": [],
+    "description": "Adds a person.",
+    "keywords": [
+      "user round plus",
+      "invite"
+    ],
+    "name": "user-round-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "account"
+    ],
+    "component": "UserRoundSearch",
+    "contributors": [],
+    "description": "Finds a person.",
+    "keywords": [
+      "user round search",
+      "find"
+    ],
+    "name": "user-round-search",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "account"
+    ],
+    "component": "UserRoundX",
+    "contributors": [],
+    "description": "A rejected account.",
+    "keywords": [
+      "user round x",
+      "remove"
+    ],
+    "name": "user-round-x",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [],
@@ -4386,6 +14537,23 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "objects"
+    ],
+    "component": "Utensils",
+    "contributors": [],
+    "description": "Cutlery.",
+    "keywords": [
+      "utensils",
+      "food",
+      "restaurant"
+    ],
+    "name": "utensils",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "devices"
     ],
     "component": "Video",
@@ -4397,6 +14565,54 @@ export const iconMetadata: IconMetadata[] = [
       "film"
     ],
     "name": "video",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "VideoOff",
+    "contributors": [],
+    "description": "Camera off.",
+    "keywords": [
+      "video off",
+      "mute"
+    ],
+    "name": "video-off",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "VideoPlus",
+    "contributors": [],
+    "description": "Adds a video.",
+    "keywords": [
+      "video plus",
+      "camera"
+    ],
+    "name": "video-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "Voicemail",
+    "contributors": [],
+    "description": "A voicemail.",
+    "keywords": [
+      "voicemail",
+      "message"
+    ],
+    "name": "voicemail",
     "tags": [],
     "useCases": []
   },
@@ -4438,6 +14654,22 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "devices"
+    ],
+    "component": "Volume2",
+    "contributors": [],
+    "description": "Loud.",
+    "keywords": [
+      "volume 2",
+      "sound"
+    ],
+    "name": "volume-2",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "actions"
     ],
     "component": "VolumeOff",
@@ -4453,6 +14685,22 @@ export const iconMetadata: IconMetadata[] = [
     "useCases": [
       "represents muted sound"
     ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "VolumeX",
+    "contributors": [],
+    "description": "Muted.",
+    "keywords": [
+      "volume x",
+      "mute"
+    ],
+    "name": "volume-x",
+    "tags": [],
+    "useCases": []
   },
   {
     "aliases": [],
@@ -4474,6 +14722,119 @@ export const iconMetadata: IconMetadata[] = [
   {
     "aliases": [],
     "categories": [
+      "commerce"
+    ],
+    "component": "WalletCards",
+    "contributors": [],
+    "description": "Cards in a wallet.",
+    "keywords": [
+      "wallet cards",
+      "wallet"
+    ],
+    "name": "wallet-cards",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Wand",
+    "contributors": [],
+    "description": "Magic.",
+    "keywords": [
+      "wand",
+      "magic",
+      "auto"
+    ],
+    "name": "wand",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Warehouse",
+    "contributors": [],
+    "description": "A warehouse.",
+    "keywords": [
+      "warehouse",
+      "storage"
+    ],
+    "name": "warehouse",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "WashingMachine",
+    "contributors": [],
+    "description": "A washing machine.",
+    "keywords": [
+      "washing machine",
+      "laundry"
+    ],
+    "name": "washing-machine",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "Watch",
+    "contributors": [],
+    "description": "A watch.",
+    "keywords": [
+      "watch",
+      "time"
+    ],
+    "name": "watch",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Waves",
+    "contributors": [],
+    "description": "Water.",
+    "keywords": [
+      "waves",
+      "sea"
+    ],
+    "name": "waves",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "Webcam",
+    "contributors": [],
+    "description": "A web camera.",
+    "keywords": [
+      "webcam",
+      "camera"
+    ],
+    "name": "webcam",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
       "devices"
     ],
     "component": "Wifi",
@@ -4485,6 +14846,120 @@ export const iconMetadata: IconMetadata[] = [
       "signal"
     ],
     "name": "wifi",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "WifiHigh",
+    "contributors": [],
+    "description": "A strong connection.",
+    "keywords": [
+      "wifi high",
+      "network"
+    ],
+    "name": "wifi-high",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "WifiLow",
+    "contributors": [],
+    "description": "A weak connection.",
+    "keywords": [
+      "wifi low",
+      "network"
+    ],
+    "name": "wifi-low",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "WifiOff",
+    "contributors": [],
+    "description": "No connection.",
+    "keywords": [
+      "wifi off",
+      "offline"
+    ],
+    "name": "wifi-off",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Wind",
+    "contributors": [],
+    "description": "Wind.",
+    "keywords": [
+      "wind",
+      "weather",
+      "air"
+    ],
+    "name": "wind",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Wine",
+    "contributors": [],
+    "description": "A glass of wine.",
+    "keywords": [
+      "wine",
+      "drink"
+    ],
+    "name": "wine",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "formatting"
+    ],
+    "component": "WrapText",
+    "contributors": [],
+    "description": "Wraps a line.",
+    "keywords": [
+      "wrap text",
+      "text"
+    ],
+    "name": "wrap-text",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Wrench",
+    "contributors": [],
+    "description": "A wrench.",
+    "keywords": [
+      "wrench",
+      "settings",
+      "repair"
+    ],
+    "name": "wrench",
     "tags": [],
     "useCases": []
   },
@@ -4532,6 +15007,22 @@ export const iconMetadata: IconMetadata[] = [
       "energy"
     ],
     "name": "zap",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "ZapOff",
+    "contributors": [],
+    "description": "Power off.",
+    "keywords": [
+      "zap off",
+      "disabled"
+    ],
+    "name": "zap-off",
     "tags": [],
     "useCases": []
   },

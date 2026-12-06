@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "equal",
+  "description": "Equals.",
+  "keywords": ["equal", "math"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": []
+}

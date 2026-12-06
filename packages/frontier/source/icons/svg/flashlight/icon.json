@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "flashlight",
+  "description": "A torch.",
+  "keywords": ["flashlight", "light"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": []
+}

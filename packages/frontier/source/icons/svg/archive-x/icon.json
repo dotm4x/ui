@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "archive-x",
+  "description": "Discards an archive.",
+  "keywords": ["archive x", "box"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": []
+}

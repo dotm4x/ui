@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "refresh-ccw",
+  "description": "Refreshes the other way.",
+  "keywords": ["refresh ccw", "sync"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": []
+}

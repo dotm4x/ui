@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "user-round-minus",
+  "description": "Removes a person.",
+  "keywords": ["user round minus", "remove"],
+  "categories": ["account"],
+  "aliases": [],
+  "useCases": []
+}

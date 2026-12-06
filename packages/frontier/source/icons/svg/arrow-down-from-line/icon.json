@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "arrow-down-from-line",
+  "description": "Leaves down from a line.",
+  "keywords": ["arrow down from line", "start"],
+  "categories": ["arrows"],
+  "aliases": [],
+  "useCases": []
+}

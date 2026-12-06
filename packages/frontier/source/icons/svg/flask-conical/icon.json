@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "flask-conical",
+  "description": "A flask.",
+  "keywords": ["flask conical", "lab", "experiment"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": []
+}

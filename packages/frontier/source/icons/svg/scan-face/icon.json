@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "scan-face",
+  "description": "Scans a face.",
+  "keywords": ["scan face", "biometric"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": []
+}

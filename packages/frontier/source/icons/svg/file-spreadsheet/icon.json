@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "file-spreadsheet",
+  "description": "A spreadsheet.",
+  "keywords": ["file spreadsheet", "document"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": []
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "shield-half",
+  "description": "Half protected.",
+  "keywords": ["shield half", "partial"],
+  "categories": ["security"],
+  "aliases": [],
+  "useCases": []
+}

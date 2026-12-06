@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "payment-card-x",
+  "description": "A card that failed.",
+  "keywords": ["payment card x", "payment"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": []
+}
