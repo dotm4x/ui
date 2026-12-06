@@ -18,8 +18,14 @@ export const ownMotion: IconOwnMotion = {
     {
       parts: [0],
       origin: '12px 12px',
-      keyframes: { transform: ['scale(1)', 'scale(0.93)', 'scale(1.03)', 'scale(1)'] },
-      delay: 0.2,
+      keyframes: {
+        transform: [
+          'translate(0px, 0px)',
+          'translate(2px, 0px)',
+          'translate(-0.5px, 0.0px)',
+          'translate(0px, 0px)',
+        ],
+      },
       duration: 0.6,
     },
   ],

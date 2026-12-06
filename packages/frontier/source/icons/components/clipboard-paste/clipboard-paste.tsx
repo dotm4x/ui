@@ -3,10 +3,9 @@ import { ownMotion } from '../../svg/clipboard-paste/animation.js'
 import type { IconNode } from '../../types.js'
 
 const iconNode: IconNode = [
-  ['path', { d: 'M9 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3' }],
-  ['path', { d: 'M15 5h3a1 1 0 0 1 1 1v4' }],
-  ['path', { d: 'M21 13.5L12 13.5' }],
-  ['path', { d: 'M15 10.5l-3 3 3 3' }],
+  ['path', { d: 'M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2' }],
+  ['path', { d: 'M17 14L9 14' }],
+  ['path', { d: 'M12 11l-3 3 3 3' }],
   ['rect', { x: 9, y: 3, width: 6, height: 4, rx: 1 }],
 ]
 

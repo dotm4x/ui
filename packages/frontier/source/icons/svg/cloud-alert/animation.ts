@@ -10,7 +10,7 @@ export const ownMotion: IconOwnMotion = {
     },
     {
       parts: [1, 2],
-      origin: '12px 13px',
+      origin: '12px 12px',
       keyframes: {
         transform: [
           'translate(0px, 0px)',

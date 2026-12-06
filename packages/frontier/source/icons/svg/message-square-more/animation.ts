@@ -5,15 +5,15 @@ export const ownMotion: IconOwnMotion = {
     {
       parts: [0],
       origin: '12px 12px',
-      keyframes: { transform: ['scale(1)', 'scale(0.93)', 'scale(1.03)', 'scale(1)'] },
-      duration: 0.5,
+      keyframes: { transform: ['scale(1)', 'scale(0.94)', 'scale(1.03)', 'scale(1)'] },
+      duration: 0.6,
     },
     {
       parts: [1],
       origin: '12.5px 10.5px',
-      keyframes: { transform: ['scale(1)', 'scale(1.8)', 'scale(0.7)', 'scale(1)'] },
+      keyframes: { transform: ['scale(1)', 'scale(0.82)', 'scale(1.12)', 'scale(1)'] },
       delay: 0.12,
-      duration: 0.55,
+      duration: 0.6,
     },
   ],
 }

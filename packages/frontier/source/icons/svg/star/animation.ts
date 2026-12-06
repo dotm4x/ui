@@ -4,15 +4,10 @@ export const ownMotion: IconOwnMotion = {
   // The star spins up and bursts.
   animation: [
     {
-      keyframes: {
-        transform: [
-          'rotate(0deg) scale(1)',
-          'rotate(-30deg) scale(0.75)',
-          'rotate(15deg) scale(1.22)',
-          'rotate(0deg) scale(1)',
-        ],
-      },
-      duration: 0.75,
+      parts: [0],
+      origin: '12px 12px',
+      keyframes: { transform: ['scale(1)', 'scale(0.94)', 'scale(1.03)', 'scale(1)'] },
+      duration: 0.7,
     },
   ],
 }

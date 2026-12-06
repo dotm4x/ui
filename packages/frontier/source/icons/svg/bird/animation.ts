@@ -25,7 +25,7 @@ export const ownMotion: IconOwnMotion = {
     {
       parts: [3],
       origin: '12px 22px',
-      keyframes: { transform: ['scaleY(1)', 'scaleY(0.6)', 'scaleY(1.1)', 'scaleY(1)'] },
+      keyframes: { transform: ['scaleY(1)', 'scaleY(1.6)', 'scaleY(0.85)', 'scaleY(1)'] },
       delay: 0.15,
       duration: 0.6,
     },

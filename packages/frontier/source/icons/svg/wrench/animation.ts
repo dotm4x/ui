@@ -4,9 +4,9 @@ export const ownMotion: IconOwnMotion = {
   animation: [
     {
       parts: [0],
-      origin: '5px 19px',
-      keyframes: { transform: ['rotate(0deg)', 'rotate(-20deg)', 'rotate(10deg)', 'rotate(0deg)'] },
-      duration: 0.6,
+      origin: '12px 12px',
+      keyframes: { transform: ['scale(1)', 'scale(0.94)', 'scale(1.03)', 'scale(1)'] },
+      duration: 0.7,
     },
   ],
 }

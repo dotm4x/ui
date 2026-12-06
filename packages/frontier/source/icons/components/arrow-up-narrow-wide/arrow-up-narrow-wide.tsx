@@ -3,9 +3,9 @@ import { ownMotion } from '../../svg/arrow-up-narrow-wide/animation.js'
 import type { IconNode } from '../../types.js'
 
 const iconNode: IconNode = [
-  ['path', { d: 'M11 5h4' }],
-  ['path', { d: 'M11 9h7' }],
-  ['path', { d: 'M11 13h10' }],
+  ['path', { d: 'M14 6h3' }],
+  ['path', { d: 'M14 12h5' }],
+  ['path', { d: 'M14 18h7' }],
   ['path', { d: 'M3 8l4-4 4 4M7 4v16' }],
 ]
 

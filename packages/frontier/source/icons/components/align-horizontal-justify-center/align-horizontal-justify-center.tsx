@@ -4,8 +4,8 @@ import type { IconNode } from '../../types.js'
 
 const iconNode: IconNode = [
   ['path', { d: 'M12 3v18' }],
-  ['rect', { x: 6, y: 6, width: 4, height: 12, rx: 1 }],
-  ['rect', { x: 14, y: 8, width: 4, height: 8, rx: 1 }],
+  ['rect', { x: 5, y: 6, width: 4, height: 12, rx: 1 }],
+  ['rect', { x: 15, y: 8, width: 4, height: 8, rx: 1 }],
 ]
 
 /**

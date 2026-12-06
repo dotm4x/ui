@@ -3,16 +3,16 @@ import type { IconOwnMotion } from '../../types.js'
 export const ownMotion: IconOwnMotion = {
   animation: [
     {
-      parts: [2],
+      parts: [0],
       origin: '12px 12px',
-      keyframes: { transform: ['rotate(360deg)', 'rotate(0deg)'] },
-      duration: 0.8,
+      keyframes: { transform: ['scale(1)', 'scale(0.92)', 'scale(1.01)', 'scale(1)'] },
+      duration: 0.7,
     },
     {
-      parts: [0, 1],
+      parts: [1, 2],
       origin: '12px 12px',
-      keyframes: { transform: ['rotate(0deg)', 'rotate(-30deg)', 'rotate(0deg)'] },
-      duration: 0.6,
+      keyframes: { transform: ['scale(1)', 'scale(0.92)', 'scale(1.01)', 'scale(1)'] },
+      duration: 0.7,
     },
   ],
 }

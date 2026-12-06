@@ -3,8 +3,8 @@ import { ownMotion } from '../../svg/arrow-down-to-dot/animation.js'
 import type { IconNode } from '../../types.js'
 
 const iconNode: IconNode = [
-  ['path', { d: 'M12 3L12 15' }],
-  ['path', { d: 'M8 11l4 4 4 -4' }],
+  ['path', { d: 'M12 3L12 17' }],
+  ['path', { d: 'M8 13l4 4 4 -4' }],
   ['path', { d: 'M12 21h.01' }],
 ]
 

@@ -4,7 +4,7 @@ import type { IconNode } from '../../types.js'
 
 const iconNode: IconNode = [
   ['circle', { cx: 12, cy: 12, r: 9 }],
-  ['path', { d: 'M9.44 7.52L9.44 13.28C9.44 17.44 14.56 17.44 14.56 13.28L14.56 7.52' }],
+  ['path', { d: 'M9.44 7.56L9.44 13.32C9.44 17.48 14.56 17.48 14.56 13.32L14.56 7.56' }],
 ]
 
 /**

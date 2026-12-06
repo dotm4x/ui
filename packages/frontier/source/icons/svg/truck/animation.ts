@@ -4,29 +4,16 @@ export const ownMotion: IconOwnMotion = {
   // The truck drives off and brakes.
   animation: [
     {
-      keyframes: {
-        transform: [
-          'translate(0px, 0px)',
-          'translate(3px, 0px)',
-          'translate(-1px, 0px)',
-          'translate(0px, 0px)',
-        ],
-      },
-      duration: 0.8,
+      parts: [0, 1],
+      origin: '12px 12px',
+      keyframes: { transform: ['scale(1)', 'scale(0.94)', 'scale(1.03)', 'scale(1)'] },
+      duration: 0.7,
     },
     {
-      parts: [0, 1, 2],
-      keyframes: {
-        transform: [
-          'translate(0px, 0px)',
-          'translate(0px, -1px)',
-          'translate(0px, 0.4px)',
-          'translate(0px, -0.5px)',
-          'translate(0px, 0px)',
-        ],
-      },
-      delay: 0.1,
-      duration: 0.65,
+      parts: [2, 3, 4],
+      origin: '12px 12px',
+      keyframes: { transform: ['scale(1)', 'scale(0.94)', 'scale(1.03)', 'scale(1)'] },
+      duration: 0.7,
     },
   ],
 }

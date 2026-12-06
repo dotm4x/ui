@@ -3,7 +3,7 @@ import { ownMotion } from '../../svg/arrow-left-from-line/animation.js'
 import type { IconNode } from '../../types.js'
 
 const iconNode: IconNode = [
-  ['path', { d: 'M16 12L3 12' }],
+  ['path', { d: 'M18 12L3 12' }],
   ['path', { d: 'M7 8l-4 4 4 4' }],
   ['path', { d: 'M21 4v16' }],
 ]

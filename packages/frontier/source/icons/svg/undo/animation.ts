@@ -5,28 +5,15 @@ export const ownMotion: IconOwnMotion = {
   animation: [
     {
       parts: [0],
-      keyframes: {
-        transform: [
-          'translate(0px, 0px)',
-          'translate(-3.5px, 0px)',
-          'translate(1px, 0px)',
-          'translate(0px, 0px)',
-        ],
-      },
-      duration: 0.65,
+      origin: '12px 12px',
+      keyframes: { transform: ['rotate(0deg)', 'rotate(-30deg)', 'rotate(8deg)', 'rotate(0deg)'] },
+      duration: 0.7,
     },
     {
       parts: [1],
-      keyframes: {
-        transform: [
-          'translate(0px, 0px)',
-          'translate(-2px, 0px)',
-          'translate(0.5px, 0px)',
-          'translate(0px, 0px)',
-        ],
-      },
-      delay: 0.12,
-      duration: 0.65,
+      origin: '12px 12px',
+      keyframes: { transform: ['rotate(0deg)', 'rotate(-30deg)', 'rotate(8deg)', 'rotate(0deg)'] },
+      duration: 0.7,
     },
   ],
 }

@@ -3,8 +3,8 @@ import { ownMotion } from '../../svg/cloud-moon/animation.js'
 import type { IconNode } from '../../types.js'
 
 const iconNode: IconNode = [
-  ['path', { d: 'M10 21a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10 1.5A3.5 3.5 0 0 1 19 21z' }],
-  ['path', { d: 'M12.5 9.5A5 5 0 1 1 8.5 3a4 4 0 0 0 4 6.5z' }],
+  ['path', { d: 'M5 21a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10-1A3.7 3.7 0 0 1 14.5 21z' }],
+  ['path', { d: 'M20.72 8.53A3.43 3.43 0 1 1 16.5 4.3a2.82 2.82 0 0 0 4.22 4.23z' }],
 ]
 
 /**

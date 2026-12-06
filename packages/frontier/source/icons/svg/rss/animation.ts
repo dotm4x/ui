@@ -3,24 +3,17 @@ import type { IconOwnMotion } from '../../types.js'
 export const ownMotion: IconOwnMotion = {
   animation: [
     {
+      parts: [0, 1],
+      origin: '12px 12px',
+      keyframes: { transform: ['scale(1)', 'scale(0.94)', 'scale(1.03)', 'scale(1)'] },
+      duration: 0.6,
+    },
+    {
       parts: [2],
-      origin: '5px 19px',
-      keyframes: { transform: ['scale(1)', 'scale(2)', 'scale(0.8)', 'scale(1)'] },
-      duration: 0.4,
-    },
-    {
-      parts: [0],
-      origin: '4px 20px',
-      keyframes: { transform: ['scale(1)', 'scale(0.6)', 'scale(1.18)', 'scale(1)'] },
-      delay: 0.2,
-      duration: 0.55,
-    },
-    {
-      parts: [1],
-      origin: '4px 20px',
-      keyframes: { transform: ['scale(1)', 'scale(0.6)', 'scale(1.18)', 'scale(1)'] },
-      delay: 0.4,
-      duration: 0.55,
+      origin: '5.0px 19.0px',
+      keyframes: { transform: ['scale(1)', 'scale(0.82)', 'scale(1.12)', 'scale(1)'] },
+      delay: 0.12,
+      duration: 0.6,
     },
   ],
 }

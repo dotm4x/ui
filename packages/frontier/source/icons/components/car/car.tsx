@@ -3,11 +3,11 @@ import { ownMotion } from '../../svg/car/animation.js'
 import type { IconNode } from '../../types.js'
 
 const iconNode: IconNode = [
-  ['path', { d: 'M5 17H3v-5l2-5h12l4 5v5h-2' }],
-  ['path', { d: 'M9 17h6' }],
-  ['path', { d: 'M3 12h18' }],
-  ['circle', { cx: 7, cy: 17, r: 2 }],
-  ['circle', { cx: 17, cy: 17, r: 2 }],
+  ['path', { d: 'M3 16v-4l2.5-1.5L8 6h8l2.5 4.5L21 12v4' }],
+  ['path', { d: 'M6.5 10.5h11' }],
+  ['path', { d: 'M3 16h2.5M10.5 16h3M18.5 16H21' }],
+  ['circle', { cx: 8, cy: 16.5, r: 2.5 }],
+  ['circle', { cx: 16, cy: 16.5, r: 2.5 }],
 ]
 
 /**

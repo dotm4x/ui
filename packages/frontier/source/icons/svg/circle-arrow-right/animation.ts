@@ -21,12 +21,11 @@ export const ownMotion: IconOwnMotion = {
       keyframes: {
         transform: [
           'translate(0px, 0px)',
-          'translate(1.7999999999999998px, 0.0px)',
-          'translate(-0.45px, -0.0px)',
+          'translate(3px, 0px)',
+          'translate(-0.75px, 0.0px)',
           'translate(0px, 0px)',
         ],
       },
-      delay: 0.08,
       duration: 0.5,
     },
     {

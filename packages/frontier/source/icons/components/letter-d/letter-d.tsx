@@ -3,7 +3,10 @@ import { ownMotion } from '../../svg/letter-d/animation.js'
 import type { IconNode } from '../../types.js'
 
 const iconNode: IconNode = [
-  ['path', { d: 'M7.6 4.3L7.6 19.7M7.6 4.3L11.45 4.3C19.7 4.3 19.7 19.7 11.45 19.7L7.6 19.7' }],
+  [
+    'path',
+    { d: 'M6.98 4.3L6.98 19.7M6.98 4.3L10.83 4.3C19.08 4.3 19.08 19.7 10.83 19.7L6.98 19.7' },
+  ],
 ]
 
 /**

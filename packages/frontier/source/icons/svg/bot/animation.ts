@@ -26,29 +26,15 @@ export const ownMotion: IconOwnMotion = {
     },
     {
       parts: [1],
-      origin: '12px 12px',
-      keyframes: {
-        transform: [
-          'translate(0px, 0px)',
-          'translate(-1.2px, 0px)',
-          'translate(0.3px, 0.0px)',
-          'translate(0px, 0px)',
-        ],
-      },
+      origin: '4px 14px',
+      keyframes: { transform: ['scaleX(1)', 'scaleX(0.6)', 'scaleX(1.2)', 'scaleX(1)'] },
       delay: 0.1,
       duration: 0.6,
     },
     {
       parts: [2],
-      origin: '12px 12px',
-      keyframes: {
-        transform: [
-          'translate(0px, 0px)',
-          'translate(1.2px, 0px)',
-          'translate(-0.3px, 0.0px)',
-          'translate(0px, 0px)',
-        ],
-      },
+      origin: '20px 14px',
+      keyframes: { transform: ['scaleX(1)', 'scaleX(0.6)', 'scaleX(1.2)', 'scaleX(1)'] },
       delay: 0.1,
       duration: 0.6,
     },

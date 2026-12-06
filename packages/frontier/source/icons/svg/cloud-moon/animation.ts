@@ -4,8 +4,8 @@ export const ownMotion: IconOwnMotion = {
   animation: [
     {
       parts: [1],
-      origin: '10px 7px',
-      keyframes: { transform: ['rotate(0deg)', 'rotate(-12deg)', 'rotate(6deg)', 'rotate(0deg)'] },
+      origin: '18px 7px',
+      keyframes: { transform: ['rotate(0deg)', 'rotate(-12deg)', 'rotate(8deg)', 'rotate(0deg)'] },
       duration: 0.6,
     },
     {
@@ -14,8 +14,8 @@ export const ownMotion: IconOwnMotion = {
       keyframes: {
         transform: [
           'translate(0px, 0px)',
-          'translate(-1.5px, 0px)',
-          'translate(0.38px, 0.0px)',
+          'translate(-1px, 0px)',
+          'translate(0.25px, 0.0px)',
           'translate(0px, 0px)',
         ],
       },

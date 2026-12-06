@@ -4,22 +4,16 @@ export const ownMotion: IconOwnMotion = {
   // The pipette dips and lets a drop out.
   animation: [
     {
-      keyframes: {
-        transform: [
-          'translate(0px, 0px)',
-          'translate(-2px, 2px)',
-          'translate(0.5px, -0.5px)',
-          'translate(0px, 0px)',
-        ],
-      },
-      duration: 0.65,
+      parts: [0],
+      origin: '12px 12px',
+      keyframes: { transform: ['scale(1)', 'scale(0.94)', 'scale(1.03)', 'scale(1)'] },
+      duration: 0.7,
     },
     {
-      parts: [2],
-      keyframes: { transform: ['scale(1)', 'scale(0)', 'scale(2.5)', 'scale(1)'] },
-      origin: '2px 22px',
-      delay: 0.45,
-      duration: 0.55,
+      parts: [1, 2],
+      origin: '12px 12px',
+      keyframes: { transform: ['scale(1)', 'scale(0.94)', 'scale(1.03)', 'scale(1)'] },
+      duration: 0.7,
     },
   ],
 }

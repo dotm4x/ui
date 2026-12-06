@@ -3,10 +3,11 @@ import { ownMotion } from '../../svg/bed/animation.js'
 import type { IconNode } from '../../types.js'
 
 const iconNode: IconNode = [
-  ['path', { d: 'M3 5v15' }],
-  ['path', { d: 'M3 16h18v4' }],
-  ['path', { d: 'M3 11h15a3 3 0 0 1 3 3v2' }],
-  ['circle', { cx: 7.5, cy: 8, r: 1.5 }],
+  ['path', { d: 'M3 4v16' }],
+  ['path', { d: 'M3 17h18' }],
+  ['path', { d: 'M21 17v3' }],
+  ['path', { d: 'M3 12h14a4 4 0 0 1 4 4v1' }],
+  ['rect', { x: 5.5, y: 8.5, width: 4.5, height: 3, rx: 1.5 }],
 ]
 
 /**
