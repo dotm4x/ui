@@ -1,17 +1,19 @@
 import { EmojiPicker as Frimousse } from 'frimousse'
-import { forwardRef, useRef, useState } from 'react'
+import { forwardRef, useMemo, useRef, useState } from 'react'
 
 import { Search } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import type { CssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
 import { omitUndefined } from '../../internal/helpers/omit-undefined.js'
 import { useLocale } from '../../internal/i18n/context.js'
-import { useMessages } from '../../internal/i18n/messages.js'
+import { languageOf, useMessages } from '../../internal/i18n/messages.js'
 import { AnimatedHighlight } from '../../internal/primitives/animated-highlight/animated-highlight.js'
 import { useHighlightTarget } from '../../internal/primitives/animated-highlight/use-highlight-target.js'
 import { Skeleton } from '../skeleton/skeleton.js'
 
 import { Categories } from './categories.js'
+import { arabicEmojiResolver } from './helpers/arabic-emoji.js'
+import { emojiLocale } from './helpers/emoji-locale.js'
 import { messages } from './messages.js'
 import { listComponents } from './parts.js'
 import { SkinTone } from './skin-tone.js'
@@ -58,6 +60,11 @@ export const EmojiGrid = forwardRef<HTMLDivElement, EmojiGridProps>(function Emo
 ) {
   const provided = useLocale()
   const locale = localeProp ?? provided ?? 'en'
+  const arabic = languageOf(locale) === 'ar'
+  const resolver = useMemo(
+    () => resolveEmojiData ?? (arabic ? arabicEmojiResolver(emojiDataUrl) : undefined),
+    [arabic, emojiDataUrl, resolveEmojiData],
+  )
   const [internalTone, setInternalTone] = useState(defaultSkinTone)
   const [query, setQuery] = useState('')
   const viewportRef = useRef<HTMLDivElement>(null)
@@ -86,11 +93,11 @@ export const EmojiGrid = forwardRef<HTMLDivElement, EmojiGridProps>(function Emo
   return (
     <Frimousse.Root
       {...props}
-      {...omitUndefined({ emojiVersion, resolveEmojiData, emojibaseUrl: emojiDataUrl })}
+      {...omitUndefined({ emojiVersion, resolveEmojiData: resolver, emojibaseUrl: emojiDataUrl })}
       ref={ref}
       className={classNames('frontier-emoji-grid', className)}
       columns={columns}
-      locale={locale}
+      locale={arabic ? 'ar' : emojiLocale(locale)}
       skinTone={tone}
       style={{ ...inlineStyle, ...style }}
       onEmojiSelect={(emoji) => onEmojiSelect?.(emoji)}
