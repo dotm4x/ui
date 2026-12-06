@@ -4,6 +4,6 @@
   "description": "A square with a chevron left.",
   "keywords": ["square chevron left", "chevron"],
   "categories": ["arrows"],
-  "aliases": [],
+  "aliases": ["chevron-left-square"],
   "useCases": []
 }

@@ -208,7 +208,7 @@ export const ${component} = ${factory}({ name: '${component}', iconNode${options
 function generateBarrel(prepared: readonly PreparedIcon[]): string {
   return `${prepared
     .map(({ name }) => `export * from './components/${name}/index.js'`)
-    .sort()
+    .sort((first, second) => first.localeCompare(second, 'en', { numeric: true }))
     .join('\n')}\n`
 }
 

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "indian-rupee",
+  "description": "The indian rupee symbol.",
+  "keywords": ["indian rupee", "currency", "money", "indian rupee"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": []
+}

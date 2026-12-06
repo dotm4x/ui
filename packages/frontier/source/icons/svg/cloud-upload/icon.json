@@ -4,6 +4,6 @@
   "description": "Sends to the cloud.",
   "keywords": ["cloud upload", "upload", "sync"],
   "categories": ["actions"],
-  "aliases": [],
+  "aliases": ["upload-cloud"],
   "useCases": []
 }

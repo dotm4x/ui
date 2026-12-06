@@ -4,6 +4,6 @@
   "description": "A badge with a question.",
   "keywords": ["badge help", "seal"],
   "categories": ["status"],
-  "aliases": [],
+  "aliases": ["badge-question-mark"],
   "useCases": []
 }

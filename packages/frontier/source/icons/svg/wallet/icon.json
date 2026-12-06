@@ -4,6 +4,6 @@
   "description": "A wallet.",
   "keywords": ["wallet", "money", "payment"],
   "categories": ["commerce"],
-  "aliases": [],
+  "aliases": ["wallet-2"],
   "useCases": []
 }

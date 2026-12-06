@@ -4,6 +4,6 @@
   "description": "A slashed box.",
   "keywords": ["square slash", "divider"],
   "categories": ["shapes"],
-  "aliases": [],
+  "aliases": ["slash-square"],
   "useCases": []
 }

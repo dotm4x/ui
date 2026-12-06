@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "margin-bottom",
+  "description": "Outer space of a box.",
+  "keywords": ["margin bottom", "margin", "spacing"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": []
+}

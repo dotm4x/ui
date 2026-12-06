@@ -4,6 +4,6 @@
   "description": "More options.",
   "keywords": ["ellipsis vertical", "menu", "more"],
   "categories": ["actions"],
-  "aliases": [],
+  "aliases": ["more-vertical"],
   "useCases": []
 }

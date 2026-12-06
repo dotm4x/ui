@@ -4,6 +4,6 @@
   "description": "Marks a failure or an error.",
   "keywords": ["error", "failed", "close"],
   "categories": ["status"],
-  "aliases": [],
+  "aliases": ["x-circle"],
   "useCases": ["error message"]
 }

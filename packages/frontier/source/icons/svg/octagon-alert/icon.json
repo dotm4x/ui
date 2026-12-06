@@ -4,6 +4,6 @@
   "description": "Stop and look.",
   "keywords": ["octagon alert", "danger", "stop"],
   "categories": ["status"],
-  "aliases": [],
+  "aliases": ["alert-octagon", "octagon-exclamation-point"],
   "useCases": []
 }

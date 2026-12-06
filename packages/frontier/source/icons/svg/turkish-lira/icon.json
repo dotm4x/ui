@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "turkish-lira",
+  "description": "The turkish lira symbol.",
+  "keywords": ["turkish lira", "currency", "money", "turkish lira"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": []
+}

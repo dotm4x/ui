@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "swiss-franc",
+  "description": "The swiss franc symbol.",
+  "keywords": ["swiss franc", "currency", "money", "swiss franc"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": []
+}

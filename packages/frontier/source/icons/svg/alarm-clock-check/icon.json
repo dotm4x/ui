@@ -4,6 +4,6 @@
   "description": "An alarm that is set.",
   "keywords": ["alarm clock check", "alarm", "reminder"],
   "categories": ["time"],
-  "aliases": [],
+  "aliases": ["alarm-check"],
   "useCases": []
 }

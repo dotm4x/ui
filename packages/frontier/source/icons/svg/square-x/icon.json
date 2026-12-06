@@ -4,6 +4,6 @@
   "description": "A rejected box.",
   "keywords": ["square x", "box"],
   "categories": ["status"],
-  "aliases": [],
+  "aliases": ["x-square"],
   "useCases": []
 }

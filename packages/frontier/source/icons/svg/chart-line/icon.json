@@ -4,6 +4,6 @@
   "description": "A line chart.",
   "keywords": ["chart line", "graph", "statistics"],
   "categories": ["content"],
-  "aliases": [],
+  "aliases": ["line-chart"],
   "useCases": []
 }

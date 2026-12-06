@@ -4,6 +4,6 @@
   "description": "Goes up, in a square.",
   "keywords": ["square arrow up", "up"],
   "categories": ["arrows"],
-  "aliases": [],
+  "aliases": ["arrow-up-square"],
   "useCases": []
 }

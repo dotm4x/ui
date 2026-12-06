@@ -4,6 +4,6 @@
   "description": "Power, in a circle.",
   "keywords": ["circle power", "switch"],
   "categories": ["actions"],
-  "aliases": [],
+  "aliases": ["power-circle"],
   "useCases": []
 }

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "panel-right-dashed",
+  "description": "A right panel, dashed.",
+  "keywords": ["panel right dashed", "sidebar"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": []
+}

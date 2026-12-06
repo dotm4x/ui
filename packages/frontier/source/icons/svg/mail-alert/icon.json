@@ -4,6 +4,6 @@
   "description": "An email that needs attention.",
   "keywords": ["mail alert", "email"],
   "categories": ["communication"],
-  "aliases": [],
+  "aliases": ["mail-exclamation-point", "mail-warning"],
   "useCases": []
 }

@@ -4,6 +4,6 @@
   "description": "Adds to a box.",
   "keywords": ["square plus", "box"],
   "categories": ["status"],
-  "aliases": [],
+  "aliases": ["plus-square"],
   "useCases": []
 }

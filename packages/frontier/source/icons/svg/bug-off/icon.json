@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "bug-off",
+  "description": "Bug is off.",
+  "keywords": ["bug off", "bug", "off", "disabled"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": []
+}

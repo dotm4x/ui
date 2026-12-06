@@ -4,6 +4,6 @@
   "description": "Removes.",
   "keywords": ["circle minus", "circle"],
   "categories": ["status"],
-  "aliases": [],
+  "aliases": ["minus-circle"],
   "useCases": []
 }

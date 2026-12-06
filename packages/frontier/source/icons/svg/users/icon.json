@@ -4,6 +4,6 @@
   "description": "A group of people.",
   "keywords": ["users", "team", "group"],
   "categories": ["people"],
-  "aliases": [],
+  "aliases": ["users-2"],
   "useCases": []
 }

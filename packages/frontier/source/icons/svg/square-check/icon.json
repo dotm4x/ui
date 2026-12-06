@@ -4,6 +4,6 @@
   "description": "A checked box.",
   "keywords": ["square check", "box"],
   "categories": ["status"],
-  "aliases": [],
+  "aliases": ["check-square", "check-square-2"],
   "useCases": []
 }

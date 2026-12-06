@@ -4,6 +4,6 @@
   "description": "Plays, in a square.",
   "keywords": ["square play", "video"],
   "categories": ["actions"],
-  "aliases": [],
+  "aliases": ["play-square"],
   "useCases": []
 }

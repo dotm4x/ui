@@ -4,6 +4,6 @@
   "description": "Adds an alarm.",
   "keywords": ["alarm clock plus", "alarm", "reminder"],
   "categories": ["time"],
-  "aliases": [],
+  "aliases": ["alarm-plus"],
   "useCases": []
 }

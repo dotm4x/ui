@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "clipboard-clock",
+  "description": "A timed list.",
+  "keywords": ["clipboard clock", "schedule"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": []
+}

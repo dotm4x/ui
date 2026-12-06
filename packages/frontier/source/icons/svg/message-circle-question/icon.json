@@ -4,6 +4,6 @@
   "description": "An unknown chat.",
   "keywords": ["message circle question", "chat"],
   "categories": ["communication"],
-  "aliases": [],
+  "aliases": ["message-circle-question-mark"],
   "useCases": []
 }

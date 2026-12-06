@@ -4,6 +4,6 @@
   "description": "Power, in a square.",
   "keywords": ["square power", "switch"],
   "categories": ["actions"],
-  "aliases": [],
+  "aliases": ["power-square"],
   "useCases": []
 }

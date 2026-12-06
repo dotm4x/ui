@@ -4,6 +4,6 @@
   "description": "Adds a person.",
   "keywords": ["user round plus", "invite"],
   "categories": ["account"],
-  "aliases": [],
+  "aliases": ["user-plus-2"],
   "useCases": []
 }

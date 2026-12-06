@@ -4,6 +4,6 @@
   "description": "An equal box.",
   "keywords": ["square equal", "math"],
   "categories": ["shapes"],
-  "aliases": [],
+  "aliases": ["equal-square"],
   "useCases": []
 }

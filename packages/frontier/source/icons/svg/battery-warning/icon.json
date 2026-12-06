@@ -4,6 +4,6 @@
   "description": "Low and failing.",
   "keywords": ["battery warning", "power"],
   "categories": ["devices"],
-  "aliases": [],
+  "aliases": ["battery-exclamation-point"],
   "useCases": []
 }

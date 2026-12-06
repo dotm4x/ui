@@ -4,6 +4,6 @@
   "description": "Stops, in a circle.",
   "keywords": ["circle stop", "halt"],
   "categories": ["actions"],
-  "aliases": [],
+  "aliases": ["stop-circle"],
   "useCases": []
 }

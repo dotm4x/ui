@@ -4,6 +4,6 @@
   "description": "A filled trend.",
   "keywords": ["chart area", "graph"],
   "categories": ["charts"],
-  "aliases": [],
+  "aliases": ["area-chart"],
   "useCases": []
 }

@@ -4,6 +4,6 @@
   "description": "Adds.",
   "keywords": ["circle plus", "circle"],
   "categories": ["status"],
-  "aliases": [],
+  "aliases": ["plus-circle"],
   "useCases": []
 }

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "banknote-arrow-down",
+  "description": "Receives cash.",
+  "keywords": ["banknote arrow down", "cash"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": []
+}

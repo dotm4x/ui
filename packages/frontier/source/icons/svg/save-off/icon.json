@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "save-off",
+  "description": "Save is off.",
+  "keywords": ["save off", "save", "off", "disabled"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": []
+}

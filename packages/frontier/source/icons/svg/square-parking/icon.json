@@ -4,6 +4,6 @@
   "description": "Parking, in a square.",
   "keywords": ["square parking", "car"],
   "categories": ["navigation"],
-  "aliases": [],
+  "aliases": ["parking-square"],
   "useCases": []
 }

@@ -4,6 +4,6 @@
   "description": "Scattered points.",
   "keywords": ["chart scatter", "graph"],
   "categories": ["charts"],
-  "aliases": [],
+  "aliases": ["scatter-chart"],
   "useCases": []
 }

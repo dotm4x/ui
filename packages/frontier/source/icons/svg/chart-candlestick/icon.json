@@ -4,6 +4,6 @@
   "description": "Market candles.",
   "keywords": ["chart candlestick", "stocks"],
   "categories": ["charts"],
-  "aliases": [],
+  "aliases": ["candlestick-chart"],
   "useCases": []
 }

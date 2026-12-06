@@ -4,6 +4,6 @@
   "description": "Pauses.",
   "keywords": ["circle pause", "wait"],
   "categories": ["actions"],
-  "aliases": [],
+  "aliases": ["pause-circle"],
   "useCases": []
 }

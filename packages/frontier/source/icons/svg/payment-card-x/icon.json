@@ -4,6 +4,6 @@
   "description": "A card that failed.",
   "keywords": ["payment card x", "payment"],
   "categories": ["commerce"],
-  "aliases": [],
+  "aliases": ["credit-card-x"],
   "useCases": []
 }

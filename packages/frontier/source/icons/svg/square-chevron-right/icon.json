@@ -4,6 +4,6 @@
   "description": "A square with a chevron right.",
   "keywords": ["square chevron right", "chevron"],
   "categories": ["arrows"],
-  "aliases": [],
+  "aliases": ["chevron-right-square"],
   "useCases": []
 }

@@ -4,6 +4,6 @@
   "description": "A column chart.",
   "keywords": ["chart column", "bar", "statistics"],
   "categories": ["content"],
-  "aliases": [],
+  "aliases": ["bar-chart"],
   "useCases": []
 }

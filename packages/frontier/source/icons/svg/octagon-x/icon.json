@@ -4,6 +4,6 @@
   "description": "A stopped state.",
   "keywords": ["octagon x", "stop"],
   "categories": ["status"],
-  "aliases": [],
+  "aliases": ["x-octagon"],
   "useCases": []
 }

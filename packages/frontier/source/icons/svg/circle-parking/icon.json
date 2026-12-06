@@ -4,6 +4,6 @@
   "description": "Parking.",
   "keywords": ["circle parking", "car"],
   "categories": ["navigation"],
-  "aliases": [],
+  "aliases": ["parking-circle"],
   "useCases": []
 }

@@ -4,6 +4,6 @@
   "description": "A search problem.",
   "keywords": ["search alert", "find"],
   "categories": ["actions"],
-  "aliases": [],
+  "aliases": ["search-exclamation-point"],
   "useCases": []
 }

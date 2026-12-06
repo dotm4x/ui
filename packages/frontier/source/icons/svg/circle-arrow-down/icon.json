@@ -4,6 +4,6 @@
   "description": "Goes down.",
   "keywords": ["circle arrow down", "circle"],
   "categories": ["arrows"],
-  "aliases": [],
+  "aliases": ["arrow-down-circle"],
   "useCases": []
 }

@@ -4,6 +4,6 @@
   "description": "Represents a computer or the system theme.",
   "keywords": ["laptop", "computer", "system"],
   "categories": ["devices"],
-  "aliases": [],
+  "aliases": ["laptop-2"],
   "useCases": ["system theme"]
 }

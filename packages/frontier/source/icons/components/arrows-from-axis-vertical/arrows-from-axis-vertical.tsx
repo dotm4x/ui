@@ -1,0 +1,20 @@
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/arrows-from-axis-vertical/animation.js'
+import type { IconNode } from '../../types.js'
+
+const iconNode: IconNode = [
+  ['path', { d: 'M3 12h18' }],
+  ['path', { d: 'M12 10L12 3' }],
+  ['path', { d: 'M9 6l3 -3 3 3' }],
+  ['path', { d: 'M12 14L12 21' }],
+  ['path', { d: 'M9 18l3 3 3 -3' }],
+]
+
+/**
+ * Arrows from an axis.
+ */
+export const ArrowsFromAxisVertical = createAnimatedIcon({
+  name: 'ArrowsFromAxisVertical',
+  iconNode,
+  ...ownMotion,
+})

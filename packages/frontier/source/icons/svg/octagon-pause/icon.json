@@ -4,6 +4,6 @@
   "description": "A paused state.",
   "keywords": ["octagon pause", "pause"],
   "categories": ["status"],
-  "aliases": [],
+  "aliases": ["pause-octagon"],
   "useCases": []
 }

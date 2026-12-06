@@ -4,6 +4,6 @@
   "description": "Warns about a risk or a problem.",
   "keywords": ["warning", "alert", "caution"],
   "categories": ["status"],
-  "aliases": [],
+  "aliases": ["alert-triangle", "triangle-exclamation-point"],
   "useCases": ["warning message"]
 }

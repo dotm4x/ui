@@ -4,6 +4,6 @@
   "description": "Removes a person.",
   "keywords": ["user round minus", "remove"],
   "categories": ["account"],
-  "aliases": [],
+  "aliases": ["user-minus-2"],
   "useCases": []
 }

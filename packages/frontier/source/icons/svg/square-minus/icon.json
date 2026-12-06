@@ -4,6 +4,6 @@
   "description": "Takes from a box.",
   "keywords": ["square minus", "box"],
   "categories": ["status"],
-  "aliases": [],
+  "aliases": ["minus-square"],
   "useCases": []
 }

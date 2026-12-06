@@ -4,6 +4,6 @@
   "description": "Takes from the cloud.",
   "keywords": ["cloud download", "download", "sync"],
   "categories": ["actions"],
-  "aliases": [],
+  "aliases": ["download-cloud"],
   "useCases": []
 }

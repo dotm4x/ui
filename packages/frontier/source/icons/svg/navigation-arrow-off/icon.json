@@ -4,6 +4,6 @@
   "description": "Heading off.",
   "keywords": ["navigation arrow off", "gps"],
   "categories": ["navigation"],
-  "aliases": [],
+  "aliases": ["navigation-2-off", "navigation-off"],
   "useCases": []
 }

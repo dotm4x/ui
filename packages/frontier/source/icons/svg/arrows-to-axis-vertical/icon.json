@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "arrows-to-axis-vertical",
+  "description": "Arrows to an axis.",
+  "keywords": ["arrows to axis vertical", "axis"],
+  "categories": ["arrows"],
+  "aliases": [],
+  "useCases": []
+}

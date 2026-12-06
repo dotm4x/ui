@@ -4,6 +4,6 @@
   "description": "Clears a filter.",
   "keywords": ["filter x", "funnel", "clear"],
   "categories": ["actions"],
-  "aliases": [],
+  "aliases": ["funnel-x"],
   "useCases": []
 }

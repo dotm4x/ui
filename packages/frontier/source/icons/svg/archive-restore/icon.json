@@ -4,6 +4,6 @@
   "description": "Brings back an archive.",
   "keywords": ["archive restore", "unarchive"],
   "categories": ["files"],
-  "aliases": [],
+  "aliases": ["archive-arrow-up"],
   "useCases": []
 }

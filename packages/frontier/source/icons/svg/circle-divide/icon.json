@@ -4,6 +4,6 @@
   "description": "A divide circle.",
   "keywords": ["circle divide", "math"],
   "categories": ["shapes"],
-  "aliases": [],
+  "aliases": ["divide-circle"],
   "useCases": []
 }

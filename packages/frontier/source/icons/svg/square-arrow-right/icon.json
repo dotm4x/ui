@@ -4,6 +4,6 @@
   "description": "Goes right, in a square.",
   "keywords": ["square arrow right", "right"],
   "categories": ["arrows"],
-  "aliases": [],
+  "aliases": ["arrow-right-square"],
   "useCases": []
 }

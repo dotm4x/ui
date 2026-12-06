@@ -4,6 +4,6 @@
   "description": "A cloud problem.",
   "keywords": ["cloud alert", "error"],
   "categories": ["objects"],
-  "aliases": [],
+  "aliases": ["cloud-exclamation-point"],
   "useCases": []
 }

@@ -4,6 +4,6 @@
   "description": "A pie chart.",
   "keywords": ["chart pie", "share", "statistics"],
   "categories": ["content"],
-  "aliases": [],
+  "aliases": ["pie-chart"],
   "useCases": []
 }

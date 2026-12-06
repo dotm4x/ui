@@ -4,6 +4,6 @@
   "description": "Protection failed.",
   "keywords": ["shield x", "unsafe"],
   "categories": ["security"],
-  "aliases": [],
+  "aliases": ["shield-close"],
   "useCases": []
 }

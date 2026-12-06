@@ -4,6 +4,6 @@
   "description": "Plays.",
   "keywords": ["circle play", "start"],
   "categories": ["actions"],
-  "aliases": [],
+  "aliases": ["play-circle"],
   "useCases": []
 }

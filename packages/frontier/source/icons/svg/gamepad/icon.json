@@ -4,6 +4,6 @@
   "description": "A game controller.",
   "keywords": ["gamepad", "games"],
   "categories": ["devices"],
-  "aliases": [],
+  "aliases": ["gamepad-2"],
   "useCases": []
 }

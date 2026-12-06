@@ -4,6 +4,6 @@
   "description": "Aligns text to the right.",
   "keywords": ["align", "right", "editor"],
   "categories": ["formatting"],
-  "aliases": [],
+  "aliases": ["text-align-end"],
   "useCases": ["aligns text to the right"]
 }

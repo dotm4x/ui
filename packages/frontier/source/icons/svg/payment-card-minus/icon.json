@@ -4,6 +4,6 @@
   "description": "Removes a card.",
   "keywords": ["payment card minus", "payment"],
   "categories": ["commerce"],
-  "aliases": [],
+  "aliases": ["credit-card-minus"],
   "useCases": []
 }

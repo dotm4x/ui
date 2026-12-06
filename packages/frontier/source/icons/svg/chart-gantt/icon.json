@@ -4,6 +4,6 @@
   "description": "A plan in time.",
   "keywords": ["chart gantt", "graph"],
   "categories": ["charts"],
-  "aliases": [],
+  "aliases": ["gantt-chart"],
   "useCases": []
 }

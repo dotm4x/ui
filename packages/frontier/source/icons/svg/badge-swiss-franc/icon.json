@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "badge-swiss-franc",
+  "description": "A swiss franc badge.",
+  "keywords": ["badge swiss franc", "price", "currency"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": []
+}

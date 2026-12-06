@@ -4,6 +4,6 @@
   "description": "A required box.",
   "keywords": ["square asterisk", "required"],
   "categories": ["shapes"],
-  "aliases": [],
+  "aliases": ["asterisk-square"],
   "useCases": []
 }

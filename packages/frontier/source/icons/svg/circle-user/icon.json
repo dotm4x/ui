@@ -4,6 +4,6 @@
   "description": "A person in a circle.",
   "keywords": ["circle user", "avatar", "account"],
   "categories": ["people"],
-  "aliases": [],
+  "aliases": ["user-circle", "user-circle-2"],
   "useCases": []
 }

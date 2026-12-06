@@ -4,6 +4,6 @@
   "description": "A code box.",
   "keywords": ["square code", "source"],
   "categories": ["shapes"],
-  "aliases": [],
+  "aliases": ["code-square"],
   "useCases": []
 }

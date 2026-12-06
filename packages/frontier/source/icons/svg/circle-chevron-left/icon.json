@@ -4,6 +4,6 @@
   "description": "A circle with a chevron left.",
   "keywords": ["circle chevron left", "chevron"],
   "categories": ["arrows"],
-  "aliases": [],
+  "aliases": ["chevron-left-circle"],
   "useCases": []
 }

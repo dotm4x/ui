@@ -4,6 +4,6 @@
   "description": "Goes left, in a square.",
   "keywords": ["square arrow left", "left"],
   "categories": ["arrows"],
-  "aliases": [],
+  "aliases": ["arrow-left-square"],
   "useCases": []
 }

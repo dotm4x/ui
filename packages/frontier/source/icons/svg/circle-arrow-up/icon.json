@@ -4,6 +4,6 @@
   "description": "Goes up.",
   "keywords": ["circle arrow up", "circle"],
   "categories": ["arrows"],
-  "aliases": [],
+  "aliases": ["arrow-up-circle"],
   "useCases": []
 }

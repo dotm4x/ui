@@ -4,6 +4,6 @@
   "description": "Unknown safety.",
   "keywords": ["shield question", "unknown"],
   "categories": ["security"],
-  "aliases": [],
+  "aliases": ["shield-question-mark"],
   "useCases": []
 }

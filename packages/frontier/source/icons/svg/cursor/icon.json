@@ -4,6 +4,6 @@
   "description": "The Cursor logo.",
   "keywords": ["cursor", "brand", "logo"],
   "categories": ["brands"],
-  "aliases": [],
+  "aliases": ["mouse-pointer"],
   "useCases": ["link or action for Cursor"]
 }

@@ -4,6 +4,6 @@
   "description": "Sorts by size.",
   "keywords": ["arrow down wide narrow", "sort", "order"],
   "categories": ["arrows"],
-  "aliases": [],
+  "aliases": ["list-sort-descending", "sort-desc"],
   "useCases": []
 }

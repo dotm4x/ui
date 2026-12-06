@@ -4,6 +4,6 @@
   "description": "Goes left.",
   "keywords": ["circle arrow left", "circle"],
   "categories": ["arrows"],
-  "aliases": [],
+  "aliases": ["arrow-left-circle"],
   "useCases": []
 }

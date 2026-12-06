@@ -4,6 +4,6 @@
   "description": "Centers text.",
   "keywords": ["align", "center", "editor"],
   "categories": ["formatting"],
-  "aliases": [],
+  "aliases": ["text-align-center"],
   "useCases": ["centers text"]
 }

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "archive-arrow-down",
+  "description": "Archives downward.",
+  "keywords": ["archive arrow down", "store"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": []
+}

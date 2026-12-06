@@ -4,6 +4,6 @@
   "description": "A circle with a chevron down.",
   "keywords": ["circle chevron down", "chevron"],
   "categories": ["arrows"],
-  "aliases": [],
+  "aliases": ["chevron-down-circle"],
   "useCases": []
 }

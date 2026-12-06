@@ -4,6 +4,6 @@
   "description": "Settings of a person.",
   "keywords": ["user cog", "preferences"],
   "categories": ["account"],
-  "aliases": [],
+  "aliases": ["user-cog-2"],
   "useCases": []
 }

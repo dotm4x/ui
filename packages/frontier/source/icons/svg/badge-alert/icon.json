@@ -4,6 +4,6 @@
   "description": "A badge that needs attention.",
   "keywords": ["badge alert", "seal"],
   "categories": ["status"],
-  "aliases": [],
+  "aliases": ["badge-exclamation-point"],
   "useCases": []
 }

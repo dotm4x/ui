@@ -4,6 +4,6 @@
   "description": "A person in a square.",
   "keywords": ["square user", "profile"],
   "categories": ["account"],
-  "aliases": [],
+  "aliases": ["user-square"],
   "useCases": []
 }

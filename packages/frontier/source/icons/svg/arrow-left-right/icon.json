@@ -4,6 +4,6 @@
   "description": "Goes both ways.",
   "keywords": ["arrow left right", "swap", "exchange"],
   "categories": ["arrows"],
-  "aliases": [],
+  "aliases": ["arrow-right-left"],
   "useCases": []
 }

@@ -4,6 +4,6 @@
   "description": "A chat that needs attention.",
   "keywords": ["message circle alert", "chat"],
   "categories": ["communication"],
-  "aliases": [],
+  "aliases": ["message-circle-exclamation-point", "message-circle-warning"],
   "useCases": []
 }

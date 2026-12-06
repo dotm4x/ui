@@ -4,6 +4,6 @@
   "description": "An unknown file.",
   "keywords": ["file question", "document"],
   "categories": ["files"],
-  "aliases": [],
+  "aliases": ["file-question-mark"],
   "useCases": []
 }

@@ -4,6 +4,6 @@
   "description": "A square with a chevron down.",
   "keywords": ["square chevron down", "chevron"],
   "categories": ["arrows"],
-  "aliases": [],
+  "aliases": ["chevron-down-square"],
   "useCases": []
 }
