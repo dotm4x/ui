@@ -39,10 +39,9 @@ const expressions = [
 ]
 // One of each place can be worn, so each place is its own choice.
 const places = [
-  ['Head', ['Cap', 'Crown', 'Sprout', 'Bow']],
-  ['Face', ['Glasses']],
+  ['Head', ['Beanie', 'Crown', 'Sprout', 'Bow', 'Antennae', 'Halo', 'Flower', 'Horns']],
+  ['Face', ['Glasses', 'Sunglasses', 'Mask']],
   ['Ears', ['Headphones']],
-  ['Neck', ['Tie']],
 ] as const
 const shapes = [
   'round',

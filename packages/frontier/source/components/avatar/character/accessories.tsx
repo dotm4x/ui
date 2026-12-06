@@ -6,8 +6,6 @@ export interface Anchors {
   top: { x: number; y: number; width: number }
   /** The middle between the eyes, the distance from it to each, and the size of one. */
   eyes: { x: number; y: number; gap: number; size: number }
-  /** The middle of the bottom of the head, and how wide the head is. */
-  bottom: { x: number; y: number; width: number }
   /** The two sides of the head. */
   sides: { left: number; right: number; y: number }
 }
@@ -21,23 +19,49 @@ export interface Accessory {
     anchors: Anchors
   }): ReactElement
   /** Where it is worn. Of two in one place, the last shows. */
-  slot?: 'head' | 'face' | 'ears' | 'neck'
+  slot?: 'head' | 'face' | 'ears'
 }
 
-export const Cap: Accessory = ({ anchors: { top } }) => {
-  const r = top.width * 0.3
+export const Beanie: Accessory = ({ anchors: { top, eyes } }) => {
+  // A knitted hat pulled down over the head, with a fold and a pompom. Never over the eyes.
+  const r = Math.max(top.width * 0.34, 15)
+  const base = Math.min(top.y + r * 0.46, eyes.y - eyes.size * 2.4)
+  const height = r * 0.98
+  const fold = height * 0.32
+  const at = (dx: number, dy: number): string =>
+    `${String(top.x + r * dx)} ${String(base + height * dy)}`
 
   return (
-    <g fill="#2f4ea8">
+    <g strokeLinejoin="round" strokeLinecap="round">
       <path
-        d={`M${String(top.x - r)} ${String(top.y + 6)}a${String(r)} ${String(r * 0.85)} 0 0 1 ${String(r * 2)} 0Z`}
+        d={`M${at(-0.96, -0.2)}C${at(-0.98, -0.86)} ${at(-0.5, -1.12)} ${at(0, -1.12)}C${at(0.5, -1.12)} ${at(0.98, -0.86)} ${at(0.96, -0.2)}Z`}
+        fill="#d9534a"
       />
-      <rect x={top.x} y={top.y + 4} width={r * 1.5} height={3.2} rx={1.6} fill="#22387c" />
+      <circle cx={top.x} cy={base - height * 1.14} r={r * 0.22} fill="#f6efe6" />
+      {/* The folded edge and its ribs. */}
+      <rect
+        x={top.x - r * 1.04}
+        y={base - fold}
+        width={r * 2.08}
+        height={fold}
+        rx={fold / 2}
+        fill="#b83d36"
+      />
+      <path
+        d={[-0.7, -0.35, 0, 0.35, 0.7]
+          .map(
+            (dx) =>
+              `M${String(top.x + r * dx)} ${String(base - fold * 0.78)}v${String(fold * 0.56)}`,
+          )
+          .join('')}
+        stroke="#d9534a"
+        strokeWidth={1.1}
+      />
     </g>
   )
 }
 
-Cap.slot = 'head'
+Beanie.slot = 'head'
 
 export const Crown: Accessory = ({ anchors: { top } }) => {
   const half = top.width * 0.22
@@ -128,43 +152,144 @@ export const Bow: Accessory = ({ anchors: { top } }) => (
 )
 Bow.slot = 'head'
 
-export const Tie: Accessory = ({ anchors: { bottom, eyes } }) => {
-  const { x } = bottom
-  // Under the face, however flat the head is.
-  const top = Math.max(bottom.y - bottom.width * 0.34, eyes.y + eyes.size * 1.8)
-  const tip = bottom.y + 5
-  const half = bottom.width * 0.12
-  const at = (dx: number, y: number): string => `${String(x + dx)} ${String(y)}`
+const n = String
+
+export const Antennae: Accessory = ({ anchors: { top } }) => (
+  <g stroke="#4b4b55" strokeWidth={1.8} strokeLinecap="round">
+    {[-1, 1].map((side) => (
+      <g key={side}>
+        <path
+          d={`M${n(top.x + side * 6)} ${n(top.y + 3)}q${n(side)} -9 ${n(side * 7)} -13`}
+          fill="none"
+        />
+        <circle cx={top.x + side * 13} cy={top.y - 11} r={3.2} fill="#7c5cff" stroke="none" />
+      </g>
+    ))}
+  </g>
+)
+Antennae.slot = 'head'
+
+export const Halo: Accessory = ({ anchors: { top } }) => (
+  <ellipse
+    cx={top.x}
+    cy={top.y - 6}
+    rx={top.width * 0.24}
+    ry={top.width * 0.07}
+    fill="none"
+    stroke="#f4c026"
+    strokeWidth={2.8}
+  />
+)
+Halo.slot = 'head'
+
+export const Flower: Accessory = ({ anchors: { top } }) => {
+  const x = top.x + top.width * 0.26
+  const y = top.y + 6
 
   return (
-    <g strokeLinejoin="round">
-      {/* The collar is what tells it apart from a mouth or a tongue. */}
+    <g fill="#f27ba5">
+      {[0, 72, 144, 216, 288].map((turn) => (
+        <circle
+          key={turn}
+          cx={x}
+          cy={y - 4.6}
+          r={3.8}
+          transform={`rotate(${n(turn)} ${n(x)} ${n(y)})`}
+        />
+      ))}
+      <circle cx={x} cy={y} r={2.8} fill="#ffd54a" />
+    </g>
+  )
+}
+
+Flower.slot = 'head'
+
+export const Horns: Accessory = ({ anchors: { top } }) => (
+  <g fill="#c0392b">
+    {[-1, 1].map((side) => {
+      const x = top.x + side * top.width * 0.2
+
+      return (
+        <path
+          key={side}
+          d={`M${n(x - side * 5)} ${n(top.y + 7)}C${n(x - side * 3)} ${n(top.y - 1)} ${n(x + side * 2)} ${n(top.y - 6)} ${n(x + side * 7)} ${n(top.y - 8)}C${n(x + side * 5)} ${n(top.y - 2)} ${n(x + side * 6)} ${n(top.y + 3)} ${n(x + side * 5)} ${n(top.y + 8)}Z`}
+        />
+      )
+    })}
+  </g>
+)
+Horns.slot = 'head'
+
+export const Sunglasses: Accessory = ({ anchors: { eyes } }) => {
+  const height = Math.max(eyes.size * 3.8, 13)
+  const gap = Math.max(eyes.gap, height * 0.66 + 1.2)
+  const width = Math.min(height * 1.3, gap * 2 - 2.4)
+  const y = eyes.y - height * 0.45
+
+  return (
+    <g stroke="#101014" strokeWidth={2} strokeLinecap="round">
+      {[-1, 1].map((side) => (
+        <g key={side}>
+          <rect
+            x={eyes.x + side * gap - width / 2}
+            y={y}
+            width={width}
+            height={height}
+            rx={height * 0.36}
+            fill="#1d1d26"
+          />
+          <path
+            d={`M${n(eyes.x + side * (gap - width * 0.22))} ${n(y + height * 0.24)}l-3 4`}
+            stroke="#8a8fa8"
+            strokeWidth={1.4}
+          />
+          <path
+            d={`M${n(eyes.x + side * (gap + width / 2))} ${n(y + height * 0.3)}l${n(side * 4)} -1.5`}
+          />
+        </g>
+      ))}
       <path
-        d={`M${at(0, top + 2)}L${at(-half * 1.7, top - 3)}L${at(-half * 0.9, top + 6)}ZM${at(0, top + 2)}L${at(half * 1.7, top - 3)}L${at(half * 0.9, top + 6)}Z`}
-        fill="#ffffff"
-        stroke="#c9ccd1"
-        strokeWidth={0.8}
-      />
-      <path
-        d={`M${at(-half * 0.45, top + 5)}L${at(-half, tip - 6)}L${at(0, tip)}L${at(half, tip - 6)}L${at(half * 0.45, top + 5)}Z`}
-        fill="#c0392b"
-      />
-      <path
-        d={`M${at(-half * 0.65, top)}H${String(x + half * 0.65)}L${at(half * 0.4, top + 6)}H${String(x - half * 0.4)}Z`}
-        fill="#962d22"
+        d={`M${n(eyes.x - gap + width / 2)} ${n(y + height * 0.3)}H${n(eyes.x + gap - width / 2)}`}
       />
     </g>
   )
 }
 
-Tie.slot = 'neck'
+Sunglasses.slot = 'face'
+
+export const Mask: Accessory = ({ anchors: { eyes } }) => {
+  const height = Math.max(eyes.size * 4.2, 14)
+  const half = eyes.gap + height * 0.8
+  const hole = (side: number): string => {
+    const rx = height * 0.34
+    const ry = height * 0.36
+
+    return `M${n(eyes.x + side * eyes.gap - rx)} ${n(eyes.y)}a${n(rx)} ${n(ry)} 0 1 0 ${n(rx * 2)} 0a${n(rx)} ${n(ry)} 0 1 0 ${n(-rx * 2)} 0Z`
+  }
+
+  // A band with two openings, so that the eyes are seen through it.
+  return (
+    <path
+      d={`M${n(eyes.x - half)} ${n(eyes.y - height * 0.4)}Q${n(eyes.x)} ${n(eyes.y - height * 0.62)} ${n(eyes.x + half)} ${n(eyes.y - height * 0.4)}Q${n(eyes.x + half * 0.7)} ${n(eyes.y + height * 0.66)} ${n(eyes.x)} ${n(eyes.y + height * 0.28)}Q${n(eyes.x - half * 0.7)} ${n(eyes.y + height * 0.66)} ${n(eyes.x - half)} ${n(eyes.y - height * 0.4)}Z${hole(-1)}${hole(1)}`}
+      fill="#2b2b36"
+      fillRule="evenodd"
+    />
+  )
+}
+
+Mask.slot = 'face'
 
 export const characterAccessories: readonly Accessory[] = [
-  Cap,
+  Beanie,
   Crown,
   Sprout,
   Glasses,
   Headphones,
   Bow,
-  Tie,
+  Antennae,
+  Flower,
+  Halo,
+  Horns,
+  Mask,
+  Sunglasses,
 ]

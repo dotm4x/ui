@@ -102,7 +102,7 @@ function eyeTarget(both: EyePose, own: EyePose, side: -1 | 1) {
  * How much of the movement of the eyes each place takes. The head turns as one: the face goes all
  * the way, and what holds further from it goes less.
  */
-const shares = { face: 1, head: 0.6, neck: 0.5, ears: 0.35 } as const
+const shares = { face: 1, head: 0.6, ears: 0.35 } as const
 
 /** Moves an accessory along with the eyes, so that it turns with the head. */
 function Following({

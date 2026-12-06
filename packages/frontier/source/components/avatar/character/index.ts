@@ -1,14 +1,19 @@
 export {
   type Accessory,
   type Anchors,
+  Antennae,
+  Beanie,
   Bow,
-  Cap,
   characterAccessories,
   Crown,
+  Flower,
   Glasses,
+  Halo,
   Headphones,
+  Horns,
+  Mask,
   Sprout,
-  Tie,
+  Sunglasses,
 } from './accessories.js'
 export { type CharacterCast, defineCast } from './cast.js'
 export type { CharacterProps, Reactions } from './character.js'

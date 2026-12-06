@@ -98,7 +98,6 @@ export function layoutCharacter(seed: string, cast: CharacterCast): CharacterLay
     anchors: {
       top: { x: body.cx, y: body.cy - body.ry, width: body.rx * 2 },
       eyes: { x: (left.cx + right.cx) / 2, y: (left.cy + right.cy) / 2, gap, size },
-      bottom: { x: body.cx, y: body.cy + body.ry, width: body.rx * 2 },
       sides: { left: body.cx - body.rx, right: body.cx + body.rx, y: body.cy },
     },
   }
