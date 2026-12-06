@@ -11,6 +11,9 @@ import { ChevronLeft, ChevronRight } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import type { CssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
 import { getPressMoveProps } from '../../internal/helpers/press-move.js'
+import { useMessages } from '../../internal/i18n/messages.js'
+
+import { messages } from './messages.js'
 
 import './image-compare.css'
 
@@ -46,7 +49,7 @@ export type ImageCompareProps = Omit<
   getValueText?: ((position: number) => string) | undefined
   /**
    * Name of the divider for screen readers.
-   * @default `'Comparison'`
+   * @default The word for `'Comparison'` in the language
    */
   label?: string | undefined
   /** Called with the position every time people move the divider. */
@@ -81,7 +84,7 @@ export const ImageCompare = forwardRef<HTMLDivElement, ImageCompareProps>(functi
     defaultPosition = 50,
     disabled = false,
     getValueText = getDefaultValueText,
-    label = 'Comparison',
+    label: labelProp,
     onPositionChange,
     orientation = 'horizontal',
     position,
@@ -90,6 +93,9 @@ export const ImageCompare = forwardRef<HTMLDivElement, ImageCompareProps>(functi
   },
   ref,
 ) {
+  const text = useMessages(messages)
+  const label = labelProp ?? text.comparison
+
   const [internal, setInternal] = useState(defaultPosition)
   const current = clamp(position ?? internal)
   const vertical = orientation === 'vertical'

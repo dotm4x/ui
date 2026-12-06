@@ -4,25 +4,16 @@ import RecordPlugin from 'wavesurfer.js/plugins/record'
 
 import { Check, Mic, MorphIcon, Pause, Trash } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
+import { useMessages } from '../../internal/i18n/messages.js'
 import { formatTime } from '../../internal/primitives/media/format.js'
 import { AudioPlayer } from '../audio-player/index.js'
 import { Button } from '../button/index.js'
 import { Tooltip } from '../tooltip/index.js'
 
-import type { VoiceRecorderLabels, VoiceRecorderProps } from './types.js'
+import { messages } from './messages.js'
+import type { VoiceRecorderProps } from './types.js'
 
 import './voice-recorder.css'
-
-const defaultLabels: VoiceRecorderLabels = {
-  cancel: 'Cancel recording',
-  discard: 'Delete recording',
-  error: 'The microphone could not be used. Check its permission.',
-  finish: 'Finish recording',
-  pause: 'Pause recording',
-  preview: 'Voice recording',
-  record: 'Record voice note',
-  resume: 'Resume recording',
-}
 
 interface Session {
   record: ReturnType<typeof RecordPlugin.create>
@@ -56,7 +47,7 @@ export const VoiceRecorder = forwardRef<HTMLDivElement, VoiceRecorderProps>(func
   { className, disabled = false, labels, maxDuration, onDiscard, onRecordingComplete, ...props },
   ref,
 ) {
-  const text = { ...defaultLabels, ...labels }
+  const text = useMessages(messages, labels)
   const [status, setStatus] = useState<'idle' | 'recording' | 'paused' | 'error'>('idle')
   const [elapsed, setElapsed] = useState(0)
   const [recording, setRecording] = useState<string | null>(null)

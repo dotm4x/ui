@@ -2,7 +2,10 @@ import { forwardRef, type HTMLAttributes, useEffect, useId, useRef, useState } f
 
 import { Check, SquarePen, X } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
+import { useMessages } from '../../internal/i18n/messages.js'
 import { Button } from '../button/index.js'
+
+import { messages } from './messages.js'
 
 import './inline-edit.css'
 
@@ -35,7 +38,7 @@ export type InlineEditProps = Omit<HTMLAttributes<HTMLSpanElement>, 'defaultValu
   multiline?: boolean | undefined
   /**
    * Text shown while empty. Defaults to `Empty`.
-   * @default `'Empty'`
+   * @default The word for `'Empty'` in the language
    */
   placeholder?: string | undefined
   /**
@@ -52,8 +55,6 @@ export type InlineEditProps = Omit<HTMLAttributes<HTMLSpanElement>, 'defaultValu
   labels?: Partial<InlineEditLabels> | undefined
 }
 
-const defaultLabels: InlineEditLabels = { cancel: 'Cancel', edit: 'Edit', save: 'Save' }
-
 /**
  * Text that turns into a field where it is, to rename or correct it. Enter or
  * leaving the field saves, and Escape cancels. It takes the typography around it,
@@ -69,7 +70,7 @@ export const InlineEdit = forwardRef<HTMLSpanElement, InlineEditProps>(function 
     multiline = false,
     onCancel,
     onValueChange,
-    placeholder = 'Empty',
+    placeholder: placeholderProp,
     readOnly = false,
     validate,
     value,
@@ -84,7 +85,8 @@ export const InlineEdit = forwardRef<HTMLSpanElement, InlineEditProps>(function 
   const trigger = useRef<HTMLButtonElement>(null)
   const restoreFocus = useRef(false)
   const current = value ?? uncontrolledValue
-  const text = { ...defaultLabels, ...labels }
+  const text = useMessages(messages, labels)
+  const placeholder = placeholderProp ?? text.placeholder
   const editing = draft !== null && !disabled && !readOnly
 
   useEffect(() => {

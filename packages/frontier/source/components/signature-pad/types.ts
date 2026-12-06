@@ -63,7 +63,7 @@ export type SignaturePadProps = Omit<
   form?: string | undefined
   /**
    * Text on the empty pad. Defaults to `Sign here`.
-   * @default `'Sign here'`
+   * @default The word for `'Sign here'` in the language
    */
   placeholder?: string | undefined
   /**

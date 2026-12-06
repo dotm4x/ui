@@ -2,6 +2,8 @@ import { Autocomplete as BaseAutocomplete } from '@base-ui/react/autocomplete'
 import { forwardRef } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
+import { useMessages } from '../../../internal/i18n/messages.js'
+import { messages } from '../messages.js'
 import type {
   CommandEmptyProps,
   CommandGroupLabelProps,
@@ -10,9 +12,12 @@ import type {
 } from '../types.js'
 
 export const CommandEmpty = forwardRef<HTMLDivElement, CommandEmptyProps>(function CommandEmpty(
-  { className, children = 'No results found', ...props },
+  { className, children: childrenProp, ...props },
   ref,
 ) {
+  const text = useMessages(messages)
+  const children = childrenProp ?? text.noResults
+
   return (
     <BaseAutocomplete.Empty
       ref={ref}

@@ -1,10 +1,13 @@
 import { type ButtonHTMLAttributes, forwardRef, type ReactNode, useId, useState } from 'react'
 
+import { useMessages } from '../../internal/i18n/messages.js'
 import { ColorPanel } from '../color-panel/color-panel.js'
 import type { ColorFormat } from '../color-panel/types.js'
 import { ColorSwatch } from '../color-swatch/color-swatch.js'
 import { Field } from '../field/field.js'
 import { Popover } from '../popover/popover.js'
+
+import { messages } from './messages.js'
 
 import './color-picker.css'
 
@@ -36,7 +39,7 @@ export type ColorPickerProps = Omit<
   swatches?: readonly string[] | undefined
   /**
    * Shown while no color is chosen.
-   * @default `'Choose a color'`
+   * @default The word for `'Choose a color'` in the language
    */
   placeholder?: string | undefined
   /** Visible name of the field. */
@@ -65,13 +68,16 @@ export const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(funct
     label,
     name,
     onValueChange,
-    placeholder = 'Choose a color',
+    placeholder: placeholderProp,
     swatches,
     value: controlled,
     ...props
   },
   ref,
 ) {
+  const text = useMessages(messages)
+  const placeholder = placeholderProp ?? text.chooseColor
+
   const generated = useId()
   const buttonId = id ?? `${generated}button`
   const descriptionId = `${generated}description`
@@ -119,7 +125,7 @@ export const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(funct
             </span>
           </Field.Box>
         </Popover.Trigger>
-        <Popover.Content align="start" aria-label="Choose a color">
+        <Popover.Content align="start" aria-label={text.chooseColor}>
           <ColorPanel
             alpha={alpha}
             format={format}
@@ -131,8 +137,8 @@ export const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(funct
               <ColorPanel.Area />
               <ColorPanel.Slider channel="hue" />
               {alpha && <ColorPanel.Slider channel="alpha" />}
-              <ColorPanel.Input label="Color" />
-              {swatches && <ColorPanel.Swatches colors={[...swatches]} label="Swatches" />}
+              <ColorPanel.Input label={text.color} />
+              {swatches && <ColorPanel.Swatches colors={[...swatches]} label={text.swatches} />}
             </div>
           </ColorPanel>
         </Popover.Content>

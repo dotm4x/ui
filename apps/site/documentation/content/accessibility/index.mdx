@@ -15,6 +15,31 @@ icon: accessibility
 - **Gestures.** Anything you drag has a way to do it without dragging.
 - **Notes for each component.** Every [component page](/documentation/components) says how it behaves and what it needs from you.
 
+## Languages and reading direction
+
+Wrap your app in `LocaleProvider` and every built-in text, date, and number follows its language.
+Arabic and other right-to-left languages also turn the layout, the arrows, and the arrow keys.
+
+```tsx
+import { LocaleProvider } from '@rayscale/frontier'
+
+export function App({ children }) {
+  return <LocaleProvider locale="es-MX">{children}</LocaleProvider>
+}
+```
+
+- **Languages.** English, Spanish, Portuguese (Brazil), French, German, Italian, Russian, Japanese,
+  Korean, Simplified Chinese, and Arabic. A regional variant such as `es-AR` uses its language.
+  Any other language gets English texts, with its own formats and direction.
+- **Your words.** A `labels` or label prop of a component wins over the translation.
+- **Direction.** It comes from the language. Set `dir` to force it.
+- **Server rendering.** The provider sets `lang` and `dir` on the document once the page runs. Write
+  them on your `<html>` too, so the first paint is right.
+- **What does not turn.** Where you choose a physical side, such as `side="left"` on a sheet or a
+  popup, it stays on that side.
+
+The translations have not been reviewed by native speakers. Tell us what reads wrong.
+
 ## What stays with you
 
 - **Names.** Give every control a name that includes the text people see. A control with only an icon needs one that says what it does.

@@ -2,10 +2,13 @@ import { forwardRef, useId } from 'react'
 
 import { Clock as ClockIcon } from '../../icons/index.js'
 import { resolveLabelledBy } from '../../internal/helpers/resolve-labelled-by.js'
+import { useLocale } from '../../internal/i18n/context.js'
+import { useMessages } from '../../internal/i18n/messages.js'
 import { Field } from '../field/field.js'
 import { Popover } from '../popover/popover.js'
 
 import { useTimePicker } from './hooks/use-time-picker.js'
+import { messages } from './messages.js'
 import { TimePickerPopup } from './parts/popup.js'
 import type { TimePickerProps } from './types.js'
 
@@ -28,12 +31,12 @@ export const TimePicker = forwardRef<HTMLButtonElement, TimePickerProps>(functio
     onOpenChange,
     disabled = false,
     readOnly = false,
-    placeholder = 'Select a time',
+    placeholder: placeholderProp,
     format = '24h',
     minuteStep = 1,
     minTime,
     maxTime,
-    locale,
+    locale: localeProp,
     className,
     'aria-label': ariaLabel,
     'aria-labelledby': ariaLabelledBy,
@@ -41,6 +44,11 @@ export const TimePicker = forwardRef<HTMLButtonElement, TimePickerProps>(functio
   },
   ref,
 ) {
+  const providedLocale = useLocale()
+  const locale = localeProp ?? providedLocale
+  const text = useMessages(messages)
+  const placeholder = placeholderProp ?? text.selectTime
+
   const labelId = useId()
   const picker = useTimePicker({
     value,

@@ -2,10 +2,12 @@ import { LayoutGroup, useReducedMotion } from 'motion/react'
 import { forwardRef, useCallback, useEffect, useId, useRef, useState } from 'react'
 import type { MouseEvent as ReactMouseEvent } from 'react'
 
+import { useMessages } from '../../../internal/i18n/messages.js'
 import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
 import { tableOfContentsContext, type TableOfContentsContextValue } from '../context.js'
 import { getFragmentId } from '../helpers/fragment.js'
 import { useReach } from '../helpers/use-reach.js'
+import { messages } from '../messages.js'
 import type { TableOfContentsRootProps } from '../types.js'
 
 /** How far down the screen a section counts as reached. */
@@ -25,6 +27,8 @@ export const TableOfContentsRoot = forwardRef<HTMLElement, TableOfContentsRootPr
     },
     ref,
   ) {
+    const text = useMessages(messages)
+
     const rootRef = useRef<HTMLElement | null>(null)
     const lastClickRef = useRef<{ id: string; time: number } | null>(null)
     const [activeId, setActiveId] = useState<string | null>(null)
@@ -137,7 +141,7 @@ export const TableOfContentsRoot = forwardRef<HTMLElement, TableOfContentsRootPr
           <nav
             {...props}
             ref={setRootRef}
-            aria-label={ariaLabel ?? (ariaLabelledBy ? undefined : 'On this page')}
+            aria-label={ariaLabel ?? (ariaLabelledBy ? undefined : text.onThisPage)}
             aria-labelledby={ariaLabelledBy}
             className={[
               'frontier-table-of-contents',

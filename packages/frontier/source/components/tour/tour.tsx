@@ -14,6 +14,7 @@ import {
 
 import { classNames } from '../../internal/helpers/class-names.js'
 import type { CssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
+import { useMessages } from '../../internal/i18n/messages.js'
 import {
   type FloatingAlign,
   FloatingPopup,
@@ -22,6 +23,7 @@ import {
 import { Button } from '../button/button.js'
 
 import { type TourTarget, useStepTarget } from './hooks/use-step-target.js'
+import { messages } from './messages.js'
 
 import '../../internal/styles/floating-surface.css'
 import '../../internal/styles/visually-hidden.css'
@@ -116,14 +118,6 @@ function readSteps(children: ReactNode): TourStepProps[] {
   })
 }
 
-const defaultLabels: TourLabels = {
-  back: 'Back',
-  finish: 'Done',
-  next: 'Next',
-  progress: (step, total) => `Step ${String(step)} of ${String(total)}`,
-  skip: 'Skip tour',
-}
-
 /** Space between the light and the card. */
 const cardGap = 12
 
@@ -156,7 +150,7 @@ function TourRoot({
   const current = steps[index]
   const shown = (open ?? internalOpen) && current !== undefined
   const { box, element } = useStepTarget(current?.target, shown)
-  const texts = { ...defaultLabels, ...labels }
+  const texts = useMessages(messages, labels)
   const reduceMotion = useReducedMotion()
   // The card stays on its step and by its element while it leaves, then comes in at the new one.
   const [card, setCard] = useState({ element, index })

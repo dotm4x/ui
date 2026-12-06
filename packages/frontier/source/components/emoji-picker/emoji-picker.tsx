@@ -4,9 +4,13 @@ import { type ButtonHTMLAttributes, forwardRef, useState } from 'react'
 import { Smile } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import { omitUndefined } from '../../internal/helpers/omit-undefined.js'
+import { useLocale } from '../../internal/i18n/context.js'
+import { useMessages } from '../../internal/i18n/messages.js'
 import { Button } from '../button/button.js'
 import { EmojiGrid, type EmojiGridProps } from '../emoji-grid/emoji-grid.js'
 import { Popover } from '../popover/popover.js'
+
+import { messages } from './messages.js'
 
 import './emoji-picker.css'
 
@@ -54,8 +58,8 @@ export type EmojiPickerProps = Omit<
     /** Whether the panel is open, in controlled mode. */
     open?: boolean | undefined
     /**
-     * Name of the button, and of the panel. Defaults to `Choose an emoji`.
-     * @default `'Choose an emoji'`
+     * Name of the button, and of the panel. Defaults to `Choose an emoji`, translated.
+     * @default The word for `'Choose an emoji'` in the language
      */
     placeholder?: string | undefined
     /** Styles of the button. */
@@ -87,13 +91,13 @@ export const EmojiPicker = forwardRef<HTMLButtonElement, EmojiPickerProps>(funct
     emojiDataUrl,
     emojiVersion,
     labels,
-    locale,
+    locale: localeProp,
     onEmojiSelect,
     onOpenChange,
     onSkinToneChange,
     onValueChange,
     open,
-    placeholder = 'Choose an emoji',
+    placeholder: placeholderProp,
     recentEmojis,
     resolveEmojiData,
     skinTone,
@@ -103,6 +107,11 @@ export const EmojiPicker = forwardRef<HTMLButtonElement, EmojiPickerProps>(funct
   },
   ref,
 ) {
+  const providedLocale = useLocale()
+  const locale = localeProp ?? providedLocale
+  const text = useMessages(messages)
+  const placeholder = placeholderProp ?? text.chooseEmoji
+
   const [internalOpen, setInternalOpen] = useState(defaultOpen)
   const [internalValue, setInternalValue] = useState(defaultValue ?? null)
   // Kept here, so the tone lasts while the panel is closed.

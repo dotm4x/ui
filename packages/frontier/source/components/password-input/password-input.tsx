@@ -2,8 +2,11 @@ import { forwardRef, useId, useState } from 'react'
 
 import { Eye, EyeOff, MorphIcon } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
+import { useMessages } from '../../internal/i18n/messages.js'
 import { Button } from '../button/button.js'
 import { Input, type InputProps } from '../input/input.js'
+
+import { messages } from './messages.js'
 
 import './password-input.css'
 
@@ -13,13 +16,13 @@ export type PasswordInputProps = Omit<
   'trailingIcon' | 'trailingIconInteractive' | 'type'
 > & {
   /**
-   * Name of the button while the password is shown. Defaults to `Hide password`.
-   * @default `'Hide password'`
+   * Name of the button while the password is shown. Defaults to `Hide password`, translated.
+   * @default The word for `'Hide password'` in the language
    */
   hideLabel?: string | undefined
   /**
-   * Name of the button while the password is hidden. Defaults to `Show password`.
-   * @default `'Show password'`
+   * Name of the button while the password is hidden. Defaults to `Show password`, translated.
+   * @default The word for `'Show password'` in the language
    */
   showLabel?: string | undefined
 } & {
@@ -40,13 +43,17 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
     {
       autoComplete = 'current-password',
       className,
-      hideLabel = 'Hide password',
+      hideLabel: hideLabelProp,
       id,
-      showLabel = 'Show password',
+      showLabel: showLabelProp,
       ...props
     },
     ref,
   ) {
+    const text = useMessages(messages)
+    const hideLabel = hideLabelProp ?? text.hide
+    const showLabel = showLabelProp ?? text.show
+
     const generatedId = useId()
     const inputId = id ?? generatedId
     const [visible, setVisible] = useState(false)

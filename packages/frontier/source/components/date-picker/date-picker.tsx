@@ -2,9 +2,13 @@ import { type ButtonHTMLAttributes, forwardRef, useId, useMemo, useState } from 
 
 import { CalendarDays as CalendarIcon } from '../../icons/index.js'
 import { resolveLabelledBy } from '../../internal/helpers/resolve-labelled-by.js'
+import { useLocale } from '../../internal/i18n/context.js'
+import { useMessages } from '../../internal/i18n/messages.js'
 import { Calendar } from '../calendar/calendar.js'
 import { Field } from '../field/field.js'
 import { Popover } from '../popover/popover.js'
+
+import { messages } from './messages.js'
 
 /** Props for {@link DatePicker}, in addition to native `button` attributes. */
 export type DatePickerProps = Omit<
@@ -46,8 +50,8 @@ export type DatePickerProps = Omit<
   /** Returns `true` for dates that cannot be selected. */
   isDateDisabled?: ((date: Date) => boolean) | undefined
   /**
-   * Text shown in the trigger when no date is selected. Defaults to `Select a date`.
-   * @default `'Select a date'`
+   * Text shown in the trigger when no date is selected. Defaults to `Select a date`, translated.
+   * @default The word for `'Select a date'` in the language
    */
   placeholder?: string | undefined
   /**
@@ -79,8 +83,8 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
     minDate,
     maxDate,
     isDateDisabled,
-    placeholder = 'Select a date',
-    locale,
+    placeholder: placeholderProp,
+    locale: localeProp,
     formatDate,
     className,
     'aria-label': ariaLabel,
@@ -89,6 +93,11 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
   },
   ref,
 ) {
+  const providedLocale = useLocale()
+  const locale = localeProp ?? providedLocale
+  const text = useMessages(messages)
+  const placeholder = placeholderProp ?? text.selectDate
+
   const labelId = useId()
   const valueId = useId()
   const [internalValue, setInternalValue] = useState(defaultValue)
@@ -163,7 +172,7 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
             </span>
           </Field.Box>
         </Popover.Trigger>
-        <Popover.Content aria-label="Choose date" align="start">
+        <Popover.Content aria-label={text.chooseDate} align="start">
           <Calendar
             value={value}
             onValueChange={handleSelect}

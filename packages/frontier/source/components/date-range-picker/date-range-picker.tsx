@@ -2,11 +2,14 @@ import { forwardRef, useId, useMemo, useState } from 'react'
 
 import { CalendarRange, X } from '../../icons/index.js'
 import { resolveLabelledBy } from '../../internal/helpers/resolve-labelled-by.js'
+import { useLocale } from '../../internal/i18n/context.js'
+import { useMessages } from '../../internal/i18n/messages.js'
 import { Calendar } from '../calendar/calendar.js'
 import { Field } from '../field/field.js'
 import { Popover } from '../popover/popover.js'
 
 import { compareDays, emptyRange, isSpanOpen } from './helpers/range.js'
+import { messages } from './messages.js'
 import type { DateRange, DateRangePickerProps } from './types.js'
 
 import './date-range-picker.css'
@@ -33,8 +36,8 @@ export const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProp
       minDate,
       maxDate,
       isDateDisabled,
-      placeholder = 'Select a date range',
-      locale,
+      placeholder: placeholderProp,
+      locale: localeProp,
       weekStartsOn,
       formatDate,
       className,
@@ -44,6 +47,11 @@ export const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProp
     },
     ref,
   ) {
+    const providedLocale = useLocale()
+    const locale = localeProp ?? providedLocale
+    const text = useMessages(messages)
+    const placeholder = placeholderProp ?? text.selectRange
+
     const labelId = useId()
     const valueId = useId()
     const [internalValue, setInternalValue] = useState(defaultValue)
@@ -166,7 +174,7 @@ export const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProp
                 </span>
               </Field.Box>
             </Popover.Trigger>
-            <Popover.Content aria-label="Choose date range" align="start">
+            <Popover.Content aria-label={text.chooseRange} align="start">
               <Calendar
                 value={null}
                 onValueChange={handlePick}
@@ -185,7 +193,7 @@ export const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProp
             <button
               type="button"
               className="frontier-date-range-picker__clear"
-              aria-label="Clear date range"
+              aria-label={text.clearRange}
               onClick={handleClear}
             >
               <X aria-hidden="true" />

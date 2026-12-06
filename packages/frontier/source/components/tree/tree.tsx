@@ -13,6 +13,7 @@ import {
 } from 'react'
 
 import { classNames } from '../../internal/helpers/class-names.js'
+import { isRightToLeft } from '../../internal/helpers/is-right-to-left.js'
 import { AnimatedHighlight } from '../../internal/primitives/animated-highlight/animated-highlight.js'
 import { useHighlightTarget } from '../../internal/primitives/animated-highlight/use-highlight-target.js'
 import { CurrentRail } from '../../internal/primitives/current-rail/current-rail.js'
@@ -245,7 +246,15 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(
       const rows = getVisibleRows()
       const index = rows.indexOf(row)
 
-      switch (event.key) {
+      // Right opens and Left closes, and the other way round from right to left.
+      const mirrored: { [key: string]: string } = {
+        ArrowLeft: 'ArrowRight',
+        ArrowRight: 'ArrowLeft',
+      }
+      const key =
+        (isRightToLeft(event.currentTarget) ? mirrored[event.key] : undefined) ?? event.key
+
+      switch (key) {
         case 'ArrowDown':
           event.preventDefault()
           focusRow(rows[Math.min(index + 1, rows.length - 1)]?.dataset.treeId)

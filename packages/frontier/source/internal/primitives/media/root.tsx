@@ -5,8 +5,10 @@ import type { MediaPlayerLabels } from '../../../components/media-player/index.j
 import { classNames } from '../../helpers/class-names.js'
 import { omitUndefined } from '../../helpers/omit-undefined.js'
 import { portalContainerContext } from '../../helpers/portal-container.js'
+import { useMessages } from '../../i18n/messages.js'
 
-import { defaultMediaLabels, mediaContext } from './context.js'
+import { mediaContext } from './context.js'
+import { messages } from './messages.js'
 import { MediaProvider, useMediaStore } from './player.js'
 import { useMediaSession } from './use-media-session.js'
 
@@ -67,7 +69,7 @@ function MediaFrame({
   const fullscreen = useMediaStore((state) => state.isFullscreen)
   const controlsVisible = useMediaStore((state) => state.controlsVisible)
   const paused = useMediaStore((state) => state.paused)
-  const allLabels = useMemo(() => ({ ...defaultMediaLabels, ...labels }), [labels])
+  const allLabels = useMessages(messages, labels)
   const context = useMemo(
     () => ({ labels: allLabels, mediaElement, seekSeconds, setMediaElement }),
     [allLabels, mediaElement, seekSeconds],

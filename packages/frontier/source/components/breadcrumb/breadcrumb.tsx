@@ -1,6 +1,9 @@
 import { Children, forwardRef, isValidElement } from 'react'
 
+import { useMessages } from '../../internal/i18n/messages.js'
+
 import { defaultSeparator, getSlots } from './helpers/slots.js'
+import { messages } from './messages.js'
 import { BreadcrumbCollapsed } from './parts/collapsed.js'
 import { BreadcrumbDropdown, BreadcrumbDropdownItem } from './parts/dropdown.js'
 import { BreadcrumbItem } from './parts/item.js'
@@ -19,12 +22,14 @@ const BreadcrumbRoot = forwardRef<HTMLElement, BreadcrumbProps>(function Breadcr
   { separator = defaultSeparator, maxVisibleItems, className, children, ...props },
   ref,
 ) {
+  const text = useMessages(messages)
+
   const slots = getSlots(Children.toArray(children), maxVisibleItems, BreadcrumbCollapsed)
 
   return (
     <nav
       ref={ref}
-      aria-label="Breadcrumb"
+      aria-label={text.breadcrumb}
       className={['frontier-breadcrumb', className].filter(Boolean).join(' ')}
       {...props}
     >

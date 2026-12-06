@@ -2,10 +2,12 @@ import { Autocomplete as BaseAutocomplete } from '@base-ui/react/autocomplete'
 import { forwardRef, Fragment } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
+import { useMessages } from '../../../internal/i18n/messages.js'
 import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
 import { Shortcut } from '../../shortcut/shortcut.js'
 import { useCommandContext } from '../context.js'
 import { isCommandGroup } from '../helpers/filter.js'
+import { messages } from '../messages.js'
 import type { CommandGroup, CommandItem, CommandItemProps, CommandListProps } from '../types.js'
 
 export const CommandItemPart = forwardRef<HTMLDivElement, CommandItemProps>(
@@ -50,6 +52,8 @@ export const CommandList = forwardRef<HTMLDivElement, CommandListProps>(function
   { className, children, ...props },
   ref,
 ) {
+  const text = useMessages(messages)
+
   const renderItem = children ?? ((item: CommandItem) => <CommandItemPart item={item} />)
 
   return (
@@ -57,7 +61,7 @@ export const CommandList = forwardRef<HTMLDivElement, CommandListProps>(function
       <AnimatedHighlight />
       <BaseAutocomplete.List
         ref={ref}
-        aria-label="Commands"
+        aria-label={text.commands}
         className={classNames('frontier-command__list', className)}
         {...props}
       >

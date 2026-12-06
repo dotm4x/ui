@@ -1,8 +1,10 @@
 import { forwardRef, useState } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
+import { useMessages } from '../../../internal/i18n/messages.js'
 import { paginationContext } from '../context.js'
 import type { PaginationContextValue } from '../context.js'
+import { messages } from '../messages.js'
 import type { PaginationProps } from '../types.js'
 
 import { PaginationFirst, PaginationLast, PaginationNext, PaginationPrevious } from './controls.js'
@@ -26,6 +28,8 @@ export const PaginationRoot = forwardRef<HTMLElement, PaginationProps>(function 
   },
   ref,
 ) {
+  const text = useMessages(messages)
+
   const [uncontrolledPage, setUncontrolledPage] = useState(defaultPage)
   const currentPage = Math.min(
     Math.max(Math.floor(page ?? uncontrolledPage), 1),
@@ -53,7 +57,7 @@ export const PaginationRoot = forwardRef<HTMLElement, PaginationProps>(function 
     <paginationContext.Provider value={context}>
       <nav
         ref={ref}
-        aria-label="Pagination"
+        aria-label={text.pagination}
         {...props}
         className={classNames('frontier-pagination', `frontier-pagination--${size}`, className)}
         data-disabled={disabled || undefined}

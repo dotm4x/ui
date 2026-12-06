@@ -2,8 +2,12 @@ import type { ReactElement, ReactNode } from 'react'
 
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from '../../../icons/index.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
+import { useMessages } from '../../../internal/i18n/messages.js'
 import { usePaginationContext } from '../context.js'
+import { messages } from '../messages.js'
 import type { PaginationControlProps } from '../types.js'
+
+import '../../../internal/styles/mirrored.css'
 
 export function PaginationControl({
   className,
@@ -22,7 +26,7 @@ export function PaginationControl({
 }
 
 type PaginationEdgeControlProps = PaginationControlProps & {
-  defaultLabel: string
+  defaultLabel: 'first' | 'last' | 'next' | 'previous'
   icon: ReactNode
   boundaryDisabled: boolean
   onNavigate: () => void
@@ -39,9 +43,10 @@ function PaginationEdgeControl({
   disabled,
   ...props
 }: PaginationEdgeControlProps) {
+  const text = useMessages(messages)
   return (
     <PaginationControl
-      aria-label={children ? undefined : defaultLabel}
+      aria-label={children ? undefined : text[defaultLabel]}
       {...props}
       disabled={boundaryDisabled || disabled}
       onClick={(event) => {
@@ -60,8 +65,10 @@ export function PaginationFirst(props: PaginationControlProps): ReactElement {
   return (
     <PaginationEdgeControl
       {...props}
-      defaultLabel="Go to first page"
-      icon={<ChevronsLeft aria-hidden="true" className="frontier-pagination__icon" />}
+      defaultLabel="first"
+      icon={
+        <ChevronsLeft aria-hidden="true" className="frontier-mirrored frontier-pagination__icon" />
+      }
       boundaryDisabled={currentPage <= 1}
       onNavigate={() => {
         goToPage(1)
@@ -75,8 +82,10 @@ export function PaginationPrevious(props: PaginationControlProps): ReactElement 
   return (
     <PaginationEdgeControl
       {...props}
-      defaultLabel="Go to previous page"
-      icon={<ChevronLeft aria-hidden="true" className="frontier-pagination__icon" />}
+      defaultLabel="previous"
+      icon={
+        <ChevronLeft aria-hidden="true" className="frontier-mirrored frontier-pagination__icon" />
+      }
       boundaryDisabled={currentPage <= 1}
       onNavigate={() => {
         goToPage(currentPage - 1)
@@ -90,8 +99,10 @@ export function PaginationNext(props: PaginationControlProps): ReactElement {
   return (
     <PaginationEdgeControl
       {...props}
-      defaultLabel="Go to next page"
-      icon={<ChevronRight aria-hidden="true" className="frontier-pagination__icon" />}
+      defaultLabel="next"
+      icon={
+        <ChevronRight aria-hidden="true" className="frontier-mirrored frontier-pagination__icon" />
+      }
       boundaryDisabled={currentPage >= pageCount}
       onNavigate={() => {
         goToPage(currentPage + 1)
@@ -105,8 +116,10 @@ export function PaginationLast(props: PaginationControlProps): ReactElement {
   return (
     <PaginationEdgeControl
       {...props}
-      defaultLabel="Go to last page"
-      icon={<ChevronsRight aria-hidden="true" className="frontier-pagination__icon" />}
+      defaultLabel="last"
+      icon={
+        <ChevronsRight aria-hidden="true" className="frontier-mirrored frontier-pagination__icon" />
+      }
       boundaryDisabled={currentPage >= pageCount}
       onNavigate={() => {
         goToPage(pageCount)

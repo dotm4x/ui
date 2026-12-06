@@ -5,14 +5,17 @@ import { Search } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import type { CssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
 import { omitUndefined } from '../../internal/helpers/omit-undefined.js'
+import { useLocale } from '../../internal/i18n/context.js'
+import { useMessages } from '../../internal/i18n/messages.js'
 import { AnimatedHighlight } from '../../internal/primitives/animated-highlight/animated-highlight.js'
 import { useHighlightTarget } from '../../internal/primitives/animated-highlight/use-highlight-target.js'
 import { Skeleton } from '../skeleton/skeleton.js'
 
 import { Categories } from './categories.js'
+import { messages } from './messages.js'
 import { listComponents } from './parts.js'
 import { SkinTone } from './skin-tone.js'
-import type { EmojiGridLabels, EmojiGridProps, EmojiSkinTone } from './types.js'
+import type { EmojiGridProps, EmojiSkinTone } from './types.js'
 
 import '../../internal/styles/visually-hidden.css'
 import './emoji-grid.css'
@@ -24,24 +27,6 @@ export type {
   EmojiResolver,
   EmojiSkinTone,
 } from './types.js'
-
-const defaultLabels: EmojiGridLabels = {
-  categories: 'Categories',
-  empty: 'No emoji found',
-  loading: 'Loading emoji',
-  preview: 'Choose an emoji',
-  recent: 'Recent',
-  search: 'Search emoji',
-  skinTone: 'Skin tone',
-  tones: {
-    none: 'Default',
-    light: 'Light',
-    'medium-light': 'Medium light',
-    medium: 'Medium',
-    'medium-dark': 'Medium dark',
-    dark: 'Dark',
-  },
-}
 
 /** Rows of placeholders that fill the view while the emoji arrive. */
 const loadingRows = 7
@@ -60,7 +45,7 @@ export const EmojiGrid = forwardRef<HTMLDivElement, EmojiGridProps>(function Emo
     emojiDataUrl,
     emojiVersion,
     labels,
-    locale = 'en',
+    locale: localeProp,
     onEmojiSelect,
     onSkinToneChange,
     recentEmojis = [],
@@ -71,6 +56,8 @@ export const EmojiGrid = forwardRef<HTMLDivElement, EmojiGridProps>(function Emo
   },
   ref,
 ) {
+  const provided = useLocale()
+  const locale = localeProp ?? provided ?? 'en'
   const [internalTone, setInternalTone] = useState(defaultSkinTone)
   const [query, setQuery] = useState('')
   const viewportRef = useRef<HTMLDivElement>(null)
@@ -82,7 +69,7 @@ export const EmojiGrid = forwardRef<HTMLDivElement, EmojiGridProps>(function Emo
     selector: '.frontier-emoji-grid__emoji',
   })
   const tone = skinTone ?? internalTone
-  const texts = { ...defaultLabels, ...labels }
+  const texts = useMessages(messages, labels)
   const inlineStyle: CssCustomProperties = {
     '--_emoji-grid-columns': String(columns),
   }

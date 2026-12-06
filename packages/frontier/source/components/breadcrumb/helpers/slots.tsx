@@ -6,9 +6,11 @@ import { BreadcrumbDropdown, BreadcrumbDropdownItem } from '../parts/dropdown.js
 import { BreadcrumbItem } from '../parts/item.js'
 import type { BreadcrumbDropdownProps, BreadcrumbItemProps } from '../types.js'
 
+import '../../../internal/styles/mirrored.css'
+
 export const minVisibleItems = 3
 
-export const defaultSeparator = <ChevronRight aria-hidden="true" />
+export const defaultSeparator = <ChevronRight className="frontier-mirrored" aria-hidden="true" />
 
 /** Renders one hidden entry as a menu row. Unknown children are skipped. */
 export function renderHiddenEntry(entry: ReactNode): ReactNode {

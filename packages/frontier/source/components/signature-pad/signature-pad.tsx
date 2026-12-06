@@ -2,27 +2,16 @@ import { forwardRef, type PointerEvent as ReactPointerEvent, useId, useRef, useS
 
 import { Undo, X } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
+import { useMessages } from '../../internal/i18n/messages.js'
 import { Button } from '../button/index.js'
 import { Field } from '../field/index.js'
 import { Tooltip } from '../tooltip/index.js'
 
 import { getStrokePath, padSize, signatureToSvg } from './helpers/signature.js'
-import type {
-  Signature,
-  SignaturePadLabels,
-  SignaturePadProps,
-  SignaturePoint,
-  SignatureStroke,
-} from './types.js'
+import { messages } from './messages.js'
+import type { Signature, SignaturePadProps, SignaturePoint, SignatureStroke } from './types.js'
 
 import './signature-pad.css'
-
-const defaultLabels: SignaturePadLabels = {
-  clear: 'Clear signature',
-  empty: 'No signature yet',
-  signed: 'Signature drawn',
-  undo: 'Undo last stroke',
-}
 
 function toPoint(event: PointerEvent, bounds: DOMRect): SignaturePoint {
   const scaleX = bounds.width > 0 ? padSize.width / bounds.width : 1
@@ -53,7 +42,7 @@ export const SignaturePad = forwardRef<HTMLDivElement, SignaturePadProps>(functi
     labels,
     name,
     onValueChange,
-    placeholder = 'Sign here',
+    placeholder: placeholderProp,
     readOnly = false,
     strokeWidth = 8,
     value,
@@ -67,7 +56,8 @@ export const SignaturePad = forwardRef<HTMLDivElement, SignaturePadProps>(functi
   // The stroke in progress, read by events that can come faster than renders.
   const drawing = useRef<{ pointer: number; points: SignaturePoint[] } | null>(null)
   const strokes = value ?? uncontrolledValue
-  const text = { ...defaultLabels, ...labels }
+  const text = useMessages(messages, labels)
+  const placeholder = placeholderProp ?? text.placeholder
   const locked = disabled || readOnly
   const invalidState = invalid || Boolean(error)
   const labelId = label ? `${id}-label` : undefined

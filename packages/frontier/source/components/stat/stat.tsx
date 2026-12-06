@@ -2,6 +2,7 @@ import { forwardRef, type HTMLAttributes } from 'react'
 
 import { ArrowDown, ArrowUp } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
+import { useLocale } from '../../internal/i18n/context.js'
 import { NumberFlow } from '../number-flow/index.js'
 
 import './stat.css'
@@ -67,9 +68,11 @@ const Label = part('frontier-stat__label')
 const Description = part('frontier-stat__description')
 
 const Value = forwardRef<HTMLDivElement, StatValueProps>(function StatValue(
-  { children, className, format, locale, value, ...props },
+  { children, className, format, locale: localeProp, value, ...props },
   ref,
 ) {
+  const provided = useLocale()
+  const locale = localeProp ?? provided
   return (
     <div {...props} ref={ref} className={classNames('frontier-stat__value', className)}>
       {value === undefined ? (
@@ -82,9 +85,11 @@ const Value = forwardRef<HTMLDivElement, StatValueProps>(function StatValue(
 })
 
 const Change = forwardRef<HTMLDivElement, StatChangeProps>(function StatChange(
-  { children, className, format = percent, goodWhen = 'up', locale, value, ...props },
+  { children, className, format = percent, goodWhen = 'up', locale: localeProp, value, ...props },
   ref,
 ) {
+  const provided = useLocale()
+  const locale = localeProp ?? provided
   const direction = getDirection(value)
   let tone = 'neutral'
 

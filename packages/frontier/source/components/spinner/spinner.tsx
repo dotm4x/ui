@@ -1,6 +1,9 @@
 import { forwardRef, type HTMLAttributes } from 'react'
 
 import { Icon, LoaderCircle } from '../../icons/index.js'
+import { useMessages } from '../../internal/i18n/messages.js'
+
+import { messages } from './messages.js'
 
 import './spinner.css'
 
@@ -13,7 +16,7 @@ export type SpinnerProps = HTMLAttributes<HTMLSpanElement> & {
   className?: string | undefined
   /**
    * Accessible status name. Defaults to `Loading`; `aria-label` takes precedence.
-   * @default `'Loading'`
+   * @default The word for `'Loading'` in the language
    */
   label?: string | undefined
   /**
@@ -25,9 +28,12 @@ export type SpinnerProps = HTMLAttributes<HTMLSpanElement> & {
 
 /** Renders a decorative loading icon inside an accessible status element. */
 export const Spinner = forwardRef<HTMLSpanElement, SpinnerProps>(function Spinner(
-  { className, label = 'Loading', size = 'medium', 'aria-label': ariaLabel, ...props },
+  { className, label: labelProp, size = 'medium', 'aria-label': ariaLabel, ...props },
   ref,
 ) {
+  const text = useMessages(messages)
+  const label = labelProp ?? text.loading
+
   const classes = ['frontier-spinner', `frontier-spinner--${size}`, className]
     .filter(Boolean)
     .join(' ')

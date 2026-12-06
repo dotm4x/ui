@@ -11,6 +11,7 @@ import {
 } from '@tanstack/react-table'
 import { type ReactElement, useState } from 'react'
 
+import { useMessages } from '../../internal/i18n/messages.js'
 import { Checkbox } from '../checkbox/checkbox.js'
 import { Empty } from '../empty/empty.js'
 import { Input } from '../input/input.js'
@@ -19,6 +20,7 @@ import { Table } from '../table/table.js'
 import { DataTablePagination } from './data-table-pagination.js'
 import { DataTableViewOptions } from './data-table-view-options.js'
 import { dataTableFeatures, type DataTableFeatures } from './features.js'
+import { messages } from './messages.js'
 import type { DataTableProps } from './types.js'
 
 import './data-table.css'
@@ -56,13 +58,17 @@ export function DataTable<TData extends RowData>({
   filterPlaceholder = 'Filter…',
   getPageLabel,
   getSelectionLabel,
-  noResultsDescription = 'No rows match the current filters.',
-  noResultsLabel = 'No results',
+  noResultsDescription: noResultsDescriptionProp,
+  noResultsLabel: noResultsLabelProp,
   pageSize = 10,
   pageSizeLabel,
   pageSizeOptions = defaultPageSizes,
   toolbar,
 }: DataTableProps<TData>): ReactElement {
+  const text = useMessages(messages)
+  const noResultsDescription = noResultsDescriptionProp ?? text.noResultsDescription
+  const noResultsLabel = noResultsLabelProp ?? text.noResults
+
   const [sorting, setSorting] = useState<SortingState>([])
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
   const [columnVisibility, setColumnVisibility] = useState<ColumnVisibilityState>({})
@@ -74,7 +80,7 @@ export function DataTable<TData extends RowData>({
     enableSorting: false,
     header: ({ table }) => (
       <Checkbox
-        aria-label="Select all rows on this page"
+        aria-label={text.selectAll}
         checked={table.getIsAllPageRowsSelected()}
         indeterminate={table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected()}
         onChange={(event) => {
@@ -84,7 +90,7 @@ export function DataTable<TData extends RowData>({
     ),
     cell: ({ row }) => (
       <Checkbox
-        aria-label="Select row"
+        aria-label={text.selectRow}
         checked={row.getIsSelected()}
         disabled={!row.getCanSelect()}
         onChange={(event) => {

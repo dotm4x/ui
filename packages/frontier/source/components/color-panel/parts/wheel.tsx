@@ -2,9 +2,11 @@ import { forwardRef, useState } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
 import type { CssCustomProperties } from '../../../internal/helpers/css-custom-properties.js'
+import { useMessages } from '../../../internal/i18n/messages.js'
 import { useColorControl } from '../context.js'
 import { getHueFromPoint, getShortestTurn, getWheelGradient, toCssColor } from '../helpers/color.js'
 import { usePointerDrag } from '../hooks/use-pointer-drag.js'
+import { messages } from '../messages.js'
 import type { ColorWheelProps } from '../types.js'
 
 import '../../../internal/styles/visually-hidden.css'
@@ -19,7 +21,7 @@ export const ColorPanelWheel = forwardRef<HTMLDivElement, ColorWheelProps>(funct
     defaultValue,
     disabled,
     format,
-    label = 'Hue',
+    label: labelProp,
     onValueChange,
     style,
     value,
@@ -27,6 +29,9 @@ export const ColorPanelWheel = forwardRef<HTMLDivElement, ColorWheelProps>(funct
   },
   ref,
 ) {
+  const text = useMessages(messages)
+  const label = labelProp ?? text.hue
+
   const {
     color,
     disabled: disabledState,

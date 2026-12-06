@@ -16,12 +16,13 @@ import {
 } from 'react'
 
 import { classNames } from '../../internal/helpers/class-names.js'
+import { useMessages } from '../../internal/i18n/messages.js'
 import { Field } from '../field/field.js'
 
 import { ImageNode } from './helpers/image-node.js'
-import { defaultLabels } from './helpers/labels.js'
 import { isSafeLink } from './helpers/safe-url.js'
 import { $writeText } from './helpers/value.js'
+import { messages } from './messages.js'
 import { BubbleMenu } from './parts/bubble-menu.js'
 import { Color } from './parts/color.js'
 import { Content } from './parts/content.js'
@@ -85,7 +86,7 @@ const Editor = forwardRef<HTMLDivElement, RichTextEditorProps>(function RichText
   const errorId = `${fieldId}-error`
   const invalidState = invalid || Boolean(error)
   const editable = !disabled && !readOnly
-  const labels = { ...defaultLabels, ...labelsProp }
+  const labels = useMessages(messages, labelsProp)
   const [text, setText] = useState(value ?? defaultValue ?? '')
   // The editor is made once. Another format needs another editor, so the key follows it.
   const [extension] = useState(() => {

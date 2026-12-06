@@ -2,40 +2,6 @@ import { createContext, useContext } from 'react'
 
 import type { MediaPlayerLabels } from '../../../components/media-player/index.js'
 
-export const defaultMediaLabels: MediaPlayerLabels = {
-  audioPlayer: 'Audio player',
-  audioTrack: 'Audio track',
-  auto: 'Auto',
-  captions: 'Captions',
-  enterFullscreen: 'Enter full screen',
-  enterPictureInPicture: 'Picture in picture',
-  error: 'This media could not be played.',
-  exitFullscreen: 'Exit full screen',
-  exitPictureInPicture: 'Exit picture in picture',
-  live: 'Live',
-  loading: 'Loading media',
-  loop: 'Repeat',
-  mute: 'Mute',
-  next: 'Next track',
-  off: 'Off',
-  pause: 'Pause',
-  play: 'Play',
-  playlist: 'Playlist',
-  previous: 'Previous track',
-  quality: 'Quality',
-  remotePlayback: 'Play on another device',
-  retry: 'Try again',
-  seek: 'Seek',
-  seekBackward: (seconds) => `Back ${String(seconds)} seconds`,
-  seekForward: (seconds) => `Forward ${String(seconds)} seconds`,
-  settings: 'Settings',
-  speed: 'Playback speed',
-  toggleTime: 'Switch between elapsed and remaining time',
-  unmute: 'Unmute',
-  videoPlayer: 'Video player',
-  volume: 'Volume',
-}
-
 export interface MediaContext {
   labels: MediaPlayerLabels
   mediaElement: HTMLMediaElement | null

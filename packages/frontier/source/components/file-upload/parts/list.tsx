@@ -11,12 +11,14 @@ import {
   X,
 } from '../../../icons/index.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
+import { useMessages } from '../../../internal/i18n/messages.js'
 import { AutoSize } from '../../../internal/primitives/auto-size/auto-size.js'
 import { durationBase, easingStandard } from '../../../styles/motion.js'
 import { Button } from '../../button/button.js'
 import { fileItemContext, useFileItem, useFileUploadContext } from '../context.js'
 import { formatFileSize } from '../helpers/validation.js'
 import { useObjectUrl } from '../hooks/use-object-url.js'
+import { messages } from '../messages.js'
 import type {
   FileUploadClearProps,
   FileUploadItemProps,
@@ -32,14 +34,16 @@ export function FileUploadList({
   className,
   ...props
 }: FileUploadListProps): ReactElement {
+  const text = useMessages(messages)
+
   const { select, files, full, multiple, mode, openPicker } = useFileUploadContext()
   const showAddTile = mode === 'media' && select && !(multiple && full)
-  let addLabel = 'Add file'
+  let addLabel = text.addFile
 
   if (multiple) {
-    addLabel = 'Add files'
+    addLabel = text.addFiles
   } else if (files.length > 0) {
-    addLabel = 'Replace file'
+    addLabel = text.replaceFile
   }
 
   return (
@@ -175,6 +179,7 @@ export function FileUploadRemove({
   onClick,
   ...props
 }: FileUploadRemoveProps): ReactElement {
+  const text = useMessages(messages)
   const file = useFileItem()
   const { select, removeFile } = useFileUploadContext()
 
@@ -184,7 +189,7 @@ export function FileUploadRemove({
       variant="ghost"
       size="icon-small"
       className={classNames('frontier-file-upload__remove', className)}
-      aria-label={`Remove ${file.name}`}
+      aria-label={text.remove(file.name)}
       disabled={!select}
       onClick={(event) => {
         onClick?.(event)
@@ -205,6 +210,8 @@ export function FileUploadClear({
   onClick,
   ...props
 }: FileUploadClearProps): ReactElement {
+  const text = useMessages(messages)
+
   const { select, clearFiles, files } = useFileUploadContext()
 
   return (
@@ -222,7 +229,7 @@ export function FileUploadClear({
       }}
       {...props}
     >
-      {children ?? 'Clear all'}
+      {children ?? text.clearAll}
     </Button>
   )
 }

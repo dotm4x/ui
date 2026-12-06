@@ -2,9 +2,11 @@ import { type CSSProperties, forwardRef } from 'react'
 
 import { classNames } from '../../internal/helpers/class-names.js'
 import type { CssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
+import { useMessages } from '../../internal/i18n/messages.js'
 
 import { detectCreditCardBrand } from './helpers/detect-brand.js'
 import { formatCardNumber, getLastDigits } from './helpers/format-number.js'
+import { messages } from './messages.js'
 import { BrandLogo } from './parts/brand-logo.js'
 import { ContactlessIcon } from './parts/contactless-icon.js'
 import type { CreditCardBrand, CreditCardProps } from './types.js'
@@ -56,6 +58,7 @@ export const CreditCard = forwardRef<HTMLDivElement, CreditCardProps>(function C
   },
   ref,
 ) {
+  const text = useMessages(messages)
   const resolvedBrand = brand === 'auto' ? detectCreditCardBrand(number) : brand
   const lastDigits = getLastDigits(number)
   const label = lastDigits
@@ -98,7 +101,7 @@ export const CreditCard = forwardRef<HTMLDivElement, CreditCardProps>(function C
                 <span
                   className="frontier-credit-card__number"
                   role="img"
-                  aria-label={`Card number ending in ${lastDigits}`}
+                  aria-label={text.endingIn(lastDigits)}
                 >
                   {formatCardNumber(number, resolvedBrand, true)}
                 </span>

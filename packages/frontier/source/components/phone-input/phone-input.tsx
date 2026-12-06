@@ -3,6 +3,8 @@ import { forwardRef, type ReactElement, useMemo, useRef, useState } from 'react'
 
 import { ChevronDown } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
+import { useLocale } from '../../internal/i18n/context.js'
+import { useMessages } from '../../internal/i18n/messages.js'
 import { Button } from '../button/index.js'
 import { Command, type CommandGroup, type CommandItem } from '../command/index.js'
 import { Field } from '../field/index.js'
@@ -10,17 +12,10 @@ import { InputGroup } from '../input-group/index.js'
 import { Popover } from '../popover/index.js'
 
 import { findCaret, getFlag, type PhoneState, readPhone, showPhone } from './helpers/phone.js'
-import type { PhoneCountry, PhoneInputLabels, PhoneInputProps } from './types.js'
+import { messages } from './messages.js'
+import type { PhoneCountry, PhoneInputProps } from './types.js'
 
 import './phone-input.css'
-
-const defaultLabels: PhoneInputLabels = {
-  all: 'All countries',
-  country: 'Country',
-  empty: 'No country found',
-  preferred: 'Suggested',
-  search: 'Search by name or code',
-}
 
 /**
  * A phone number with its country: it formats while people type, accepts a
@@ -41,7 +36,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function
     invalid = false,
     label,
     labels,
-    locale,
+    locale: localeProp,
     name,
     onCountryChange,
     onValueChange,
@@ -54,7 +49,9 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function
   },
   ref,
 ): ReactElement {
-  const text = { ...defaultLabels, ...labels }
+  const providedLocale = useLocale()
+  const locale = localeProp ?? providedLocale
+  const text = useMessages(messages, labels)
   const [state, setState] = useState<PhoneState>(() =>
     showPhone(value ?? defaultValue, country ?? defaultCountry),
   )

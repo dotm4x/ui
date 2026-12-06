@@ -4,14 +4,15 @@ import { forwardRef } from 'react'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import type { CssCustomProperties } from '../../../internal/helpers/css-custom-properties.js'
 import { getPressMoveProps } from '../../../internal/helpers/press-move.js'
+import { useMessages } from '../../../internal/i18n/messages.js'
 import { useColorControl } from '../context.js'
 import {
   getChannelGradient,
-  getChannelLabel,
   getChannelRange,
   getChannelValue,
   setChannelValue,
 } from '../helpers/color.js'
+import { messages } from '../messages.js'
 import type { ColorChannel, ColorSliderProps } from '../types.js'
 
 function getValueText(channel: ColorChannel, value: number): string {
@@ -46,6 +47,7 @@ export const ColorPanelSlider = forwardRef<HTMLDivElement, ColorSliderProps>(
     },
     ref,
   ) {
+    const text = useMessages(messages)
     const {
       color,
       disabled: disabledState,
@@ -92,7 +94,7 @@ export const ColorPanelSlider = forwardRef<HTMLDivElement, ColorSliderProps>(
         <BaseSlider.Control className="frontier-color-slider__control">
           <BaseSlider.Track className="frontier-color-slider__track">
             <BaseSlider.Thumb
-              aria-label={label ?? getChannelLabel(channel)}
+              aria-label={label ?? text[channel]}
               className="frontier-color-slider__thumb"
               getAriaValueText={(_formatted, thumbValue) => getValueText(channel, thumbValue)}
             />

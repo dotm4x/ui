@@ -4,8 +4,10 @@ import { forwardRef, useLayoutEffect } from 'react'
 import { X } from '../../../icons/index.js'
 import { omitUndefined } from '../../../internal/helpers/omit-undefined.js'
 import { withConsumerClick } from '../../../internal/helpers/with-consumer-click.js'
+import { useMessages } from '../../../internal/i18n/messages.js'
 import { Button } from '../../button/button.js'
 import { useDialogContext } from '../context.js'
+import { messages } from '../messages.js'
 import type { DialogCloseProps, DialogContentProps } from '../types.js'
 
 export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(function DialogContent(
@@ -20,6 +22,8 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(func
   },
   ref,
 ) {
+  const text = useMessages(messages)
+
   const { closeOnBackdropClickRef } = useDialogContext('Dialog.Content')
 
   useLayoutEffect(() => {
@@ -48,7 +52,7 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(func
                   variant="ghost"
                   size="icon"
                   className="frontier-dialog__close-button"
-                  aria-label="Close dialog"
+                  aria-label={text.close}
                 />
               }
             >

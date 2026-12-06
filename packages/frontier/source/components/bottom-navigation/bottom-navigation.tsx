@@ -13,9 +13,11 @@ import {
 
 import { Search as SearchIcon, X } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
+import { useMessages } from '../../internal/i18n/messages.js'
 
 import { bottomNavigationContext } from './context.js'
 import { BottomNavigationList } from './list.js'
+import { messages } from './messages.js'
 import type {
   BottomNavigationAccessoryProps,
   BottomNavigationItemProps,
@@ -227,9 +229,12 @@ const Panel = forwardRef<HTMLDivElement, BottomNavigationPanelProps>(function Bo
 
 const Search = forwardRef<HTMLInputElement, BottomNavigationSearchProps>(
   function BottomNavigationSearch(
-    { 'aria-label': label, className, closeLabel = 'Close search', onKeyDown, onSearch, ...props },
+    { 'aria-label': label, className, closeLabel: closeLabelProp, onKeyDown, onSearch, ...props },
     ref,
   ) {
+    const text = useMessages(messages)
+    const closeLabel = closeLabelProp ?? text.closeSearch
+
     const bar = useContext(bottomNavigationContext)
     const input = useRef<HTMLInputElement>(null)
     const button = useRef<HTMLButtonElement>(null)

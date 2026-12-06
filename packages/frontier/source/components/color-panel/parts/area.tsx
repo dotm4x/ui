@@ -2,9 +2,11 @@ import { forwardRef } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
 import type { CssCustomProperties } from '../../../internal/helpers/css-custom-properties.js'
+import { useMessages } from '../../../internal/i18n/messages.js'
 import { useColorControl } from '../context.js'
 import { toCssColor } from '../helpers/color.js'
 import { usePointerDrag } from '../hooks/use-pointer-drag.js'
+import { messages } from '../messages.js'
 import type { ColorAreaProps } from '../types.js'
 
 import '../../../internal/styles/visually-hidden.css'
@@ -16,19 +18,23 @@ function clamp(value: number): number {
 export const ColorPanelArea = forwardRef<HTMLDivElement, ColorAreaProps>(function ColorPanelArea(
   {
     alpha,
-    brightnessLabel = 'Brightness',
+    brightnessLabel: brightnessLabelProp,
     className,
     defaultValue,
     disabled,
     format,
     onValueChange,
-    saturationLabel = 'Saturation',
+    saturationLabel: saturationLabelProp,
     style,
     value,
     ...props
   },
   ref,
 ) {
+  const text = useMessages(messages)
+  const brightnessLabel = brightnessLabelProp ?? text.brightness
+  const saturationLabel = saturationLabelProp ?? text.saturation
+
   const {
     color,
     disabled: disabledState,
@@ -57,7 +63,7 @@ export const ColorPanelArea = forwardRef<HTMLDivElement, ColorAreaProps>(functio
 
   return (
     <div
-      aria-label="Color"
+      aria-label={text.color}
       role="group"
       {...props}
       ref={ref}

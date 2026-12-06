@@ -3,6 +3,7 @@ import { type CSSProperties, forwardRef, useCallback, useId, useState } from 're
 
 import { classNames } from '../../internal/helpers/class-names.js'
 import { getPressMoveProps } from '../../internal/helpers/press-move.js'
+import { useLocale } from '../../internal/i18n/context.js'
 
 import { getMarkPercentage, getSliderMarks, hasMarkLabel, isMarkActive } from './helpers/marks.js'
 import type { SliderProps, SliderValue } from './types.js'
@@ -34,7 +35,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
     invalid = false,
     label,
     largeStep,
-    locale,
+    locale: localeProp,
     max = 100,
     min = 0,
     minStepsBetweenValues,
@@ -56,6 +57,8 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
   },
   ref,
 ) {
+  const providedLocale = useLocale()
+  const locale = localeProp ?? providedLocale
   const generatedId = useId()
   const sliderId = id ?? generatedId
   const descriptionPresent =

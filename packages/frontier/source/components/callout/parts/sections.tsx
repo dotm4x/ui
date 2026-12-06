@@ -2,7 +2,9 @@ import { type ElementType, forwardRef } from 'react'
 
 import { X } from '../../../icons/index.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
+import { useMessages } from '../../../internal/i18n/messages.js'
 import { Button } from '../../button/button.js'
+import { messages } from '../messages.js'
 import type {
   CalloutActionsProps,
   CalloutContentProps,
@@ -15,7 +17,7 @@ export const CalloutRoot = forwardRef<HTMLDivElement, CalloutProps>(function Cal
   {
     children,
     className,
-    dismissLabel = 'Dismiss',
+    dismissLabel: dismissLabelProp,
     onDismiss,
     role = 'note',
     variant = 'info',
@@ -23,6 +25,9 @@ export const CalloutRoot = forwardRef<HTMLDivElement, CalloutProps>(function Cal
   },
   ref,
 ) {
+  const text = useMessages(messages)
+  const dismissLabel = dismissLabelProp ?? text.dismiss
+
   return (
     <div
       ref={ref}

@@ -1,11 +1,13 @@
 import { Autocomplete as BaseAutocomplete } from '@base-ui/react/autocomplete'
 import { type ReactElement, useCallback, useMemo, useState } from 'react'
 
+import { useMessages } from '../../../internal/i18n/messages.js'
 import { AutoSize } from '../../../internal/primitives/auto-size/auto-size.js'
 import { Dialog } from '../../dialog/dialog.js'
 import { commandContext, type CommandContextValue } from '../context.js'
 import { isGroupedCommandList, matchesCommandQuery } from '../helpers/filter.js'
 import { useCommandShortcut } from '../hooks/use-command-shortcut.js'
+import { messages } from '../messages.js'
 import type { CommandDialogProps, CommandRootProps } from '../types.js'
 
 import { CommandEmpty } from './group.js'
@@ -65,12 +67,15 @@ export function CommandDialog({
   defaultOpen = false,
   onOpenChange,
   shortcut = 'Mod+K',
-  label = 'Command palette',
+  label: labelProp,
   size = 'medium',
   items,
   filter,
   children,
 }: CommandDialogProps): ReactElement {
+  const text = useMessages(messages)
+  const label = labelProp ?? text.palette
+
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen)
   const controlled = open !== undefined
   const openState = open ?? uncontrolledOpen

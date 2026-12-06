@@ -3,8 +3,10 @@ import { forwardRef, type ReactElement, useEffect, useRef } from 'react'
 import { ChevronLeft, ChevronRight } from '../../../icons/index.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { useMediaQuery } from '../../../internal/helpers/use-media-query.js'
+import { useMessages } from '../../../internal/i18n/messages.js'
 import { Button } from '../../button/button.js'
 import { useLightboxContext } from '../context.js'
+import { messages } from '../messages.js'
 import type {
   LightboxButtonProps,
   LightboxCaptionProps,
@@ -13,17 +15,21 @@ import type {
   LightboxThumbnailsProps,
 } from '../types.js'
 
+import '../../../internal/styles/mirrored.css'
+
 export function LightboxPrevious({
   className,
   disabled = false,
   onClick,
   ...props
 }: LightboxButtonProps): ReactElement {
+  const text = useMessages(messages)
+
   const { previous, previousAvailable } = useLightboxContext('Lightbox.Previous')
 
   return (
     <Button
-      aria-label="Previous image"
+      aria-label={text.previous}
       size="icon"
       variant="ghost"
       {...props}
@@ -43,7 +49,7 @@ export function LightboxPrevious({
         }
       }}
     >
-      <ChevronLeft aria-hidden="true" />
+      <ChevronLeft className="frontier-mirrored" aria-hidden="true" />
     </Button>
   )
 }
@@ -54,11 +60,13 @@ export function LightboxNext({
   onClick,
   ...props
 }: LightboxButtonProps): ReactElement {
+  const text = useMessages(messages)
+
   const { next, nextAvailable } = useLightboxContext('Lightbox.Next')
 
   return (
     <Button
-      aria-label="Next image"
+      aria-label={text.next}
       size="icon"
       variant="ghost"
       {...props}
@@ -78,7 +86,7 @@ export function LightboxNext({
         }
       }}
     >
-      <ChevronRight aria-hidden="true" />
+      <ChevronRight className="frontier-mirrored" aria-hidden="true" />
     </Button>
   )
 }
@@ -130,6 +138,8 @@ export const LightboxCaption = forwardRef<HTMLParagraphElement, LightboxCaptionP
 
 export const LightboxThumbnails = forwardRef<HTMLDivElement, LightboxThumbnailsProps>(
   function LightboxThumbnails({ className, ...props }, ref) {
+    const text = useMessages(messages)
+
     const { goTo, index, items } = useLightboxContext('Lightbox.Thumbnails')
     const currentRef = useRef<HTMLButtonElement | null>(null)
     const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
@@ -145,7 +155,7 @@ export const LightboxThumbnails = forwardRef<HTMLDivElement, LightboxThumbnailsP
 
     return (
       <div
-        aria-label="Thumbnails"
+        aria-label={text.thumbnails}
         role="group"
         {...props}
         ref={ref}

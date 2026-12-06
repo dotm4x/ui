@@ -13,8 +13,12 @@ import {
 import { GripVertical } from '../../icons/index.js'
 import { assertDefined } from '../../internal/helpers/assert-defined.js'
 import { classNames } from '../../internal/helpers/class-names.js'
+import { isRightToLeft } from '../../internal/helpers/is-right-to-left.js'
 import { omitUndefined } from '../../internal/helpers/omit-undefined.js'
+import { useMessages } from '../../internal/i18n/messages.js'
 import { springLayout } from '../../styles/motion.js'
+
+import { messages } from './messages.js'
 
 import '../../internal/styles/visually-hidden.css'
 import './sortable.css'
@@ -96,13 +100,15 @@ function SortableRoot<TValue>({
   value,
   ...props
 }: SortableProps<TValue>): ReactElement {
+  const text = useMessages(messages)
+
   const [grabbed, setGrabbed] = useState<unknown>(nothing)
   const [announcement, setAnnouncement] = useState('')
   const before = useRef<readonly TValue[]>(value)
   const moving = useRef(false)
 
   function place(order: readonly TValue[], item: unknown): string {
-    return `position ${String(order.indexOf(item as TValue) + 1)} of ${String(order.length)}`
+    return text.place(order.indexOf(item as TValue) + 1, order.length)
   }
 
   function move(next: TValue[]): void {
@@ -119,12 +125,12 @@ function SortableRoot<TValue>({
     grab(item, label) {
       before.current = value
       setGrabbed(item)
-      setAnnouncement(`Picked up ${label}, ${place(value, item)}`)
+      setAnnouncement(text.pickedUp(label, place(value, item)))
     },
     drop() {
       if (grabbed !== nothing) {
         setGrabbed(nothing)
-        setAnnouncement('Dropped')
+        setAnnouncement(text.dropped)
       }
     },
     keyDown(key, item, label) {
@@ -134,7 +140,7 @@ function SortableRoot<TValue>({
 
       if (key === 'Escape') {
         setGrabbed(nothing)
-        setAnnouncement(`Cancelled, ${label} is back in ${place(before.current, item)}`)
+        setAnnouncement(text.cancelled(label, place(before.current, item)))
         move([...before.current])
 
         return true
@@ -142,9 +148,15 @@ function SortableRoot<TValue>({
 
       const horizontal = orientation === 'horizontal'
       const from = value.indexOf(item as TValue)
+      const rtl = isRightToLeft(document.activeElement ?? document.documentElement)
+      let [previousKey, nextKey] = ['ArrowUp', 'ArrowDown']
+      if (horizontal) {
+        ;[previousKey, nextKey] = rtl ? ['ArrowRight', 'ArrowLeft'] : ['ArrowLeft', 'ArrowRight']
+      }
+
       const targets: { [key: string]: number } = {
-        [horizontal ? 'ArrowLeft' : 'ArrowUp']: from - 1,
-        [horizontal ? 'ArrowRight' : 'ArrowDown']: from + 1,
+        [previousKey]: from - 1,
+        [nextKey]: from + 1,
         Home: 0,
         End: value.length - 1,
       }
@@ -157,7 +169,7 @@ function SortableRoot<TValue>({
       if (target !== from && target >= 0 && target < value.length) {
         const next = value.filter((current) => current !== item)
         next.splice(target, 0, item as TValue)
-        setAnnouncement(`Moved ${label} to ${place(next, item)}`)
+        setAnnouncement(text.moved(label, place(next, item)))
         move(next)
       }
 
@@ -194,6 +206,7 @@ function SortableItem<TValue>({
     useContext(SortableContext),
     'Sortable.Item must be used within Sortable',
   )
+  const text = useMessages(messages)
   const controls = useDragControls()
   const reduceMotion = useReducedMotion()
   const handleRef = useRef<HTMLButtonElement>(null)
@@ -228,7 +241,7 @@ function SortableItem<TValue>({
     >
       <button
         ref={handleRef}
-        aria-label={`Reorder ${label}`}
+        aria-label={text.reorder(label)}
         aria-pressed={grabbed}
         className="frontier-sortable__handle"
         disabled={context.disabled}

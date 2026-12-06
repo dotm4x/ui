@@ -2,9 +2,11 @@ import { type ReactElement, useSyncExternalStore } from 'react'
 
 import { Pipette } from '../../../icons/index.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
+import { useMessages } from '../../../internal/i18n/messages.js'
 import { Button } from '../../button/button.js'
 import { useColorControl } from '../context.js'
 import { parseColor } from '../helpers/color.js'
+import { messages } from '../messages.js'
 import type { ColorEyeDropperProps } from '../types.js'
 
 /** The browser's eyedropper, which TypeScript's DOM types do not describe yet. */
@@ -30,6 +32,8 @@ export function ColorPanelEyeDropper({
   onClick,
   ...props
 }: ColorEyeDropperProps): ReactElement | null {
+  const text = useMessages(messages)
+
   const supported = useSyncExternalStore(
     subscribe,
     () => getEyeDropper() !== undefined,
@@ -61,7 +65,7 @@ export function ColorPanelEyeDropper({
 
   return (
     <Button
-      aria-label="Pick a color from the screen"
+      aria-label={text.pickFromScreen}
       {...props}
       className={classNames('frontier-color-eye-dropper', className)}
       disabled={control.disabled}

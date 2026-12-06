@@ -26,11 +26,13 @@ import {
 } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
+import { useMessages } from '../../../internal/i18n/messages.js'
 import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
 import { FloatingPopup } from '../../../internal/primitives/floating-popup/floating-popup.js'
 import { filterItems, findMention, getNextIndex, type MentionMatch } from '../helpers/match.js'
 import { createMentionNode, MentionNode } from '../helpers/mention-node.js'
 import { getMentionText } from '../helpers/parse.js'
+import { messages } from '../messages.js'
 import type { MentionItem, MentionsInputProps, MentionTrigger } from '../types.js'
 
 /** The trigger that people are typing after, and where it is in the editor. */
@@ -88,6 +90,8 @@ export function MentionTypeahead({
   onSelect,
   triggers,
 }: Pick<MentionsInputProps, 'onQueryChange' | 'onSelect' | 'triggers'>): ReactElement {
+  const text = useMessages(messages)
+
   const [editor] = useLexicalComposerContext()
   const listId = useId()
   const [tracked, setTracked] = useState<Tracked | null>(null)
@@ -318,7 +322,7 @@ export function MentionTypeahead({
               <>
                 <AnimatedHighlight />
                 <ul
-                  aria-label={shown.label ?? 'Suggestions'}
+                  aria-label={shown.label ?? text.suggestions}
                   className="frontier-mentions-input__list frontier-option-list"
                   id={listId}
                   role="listbox"

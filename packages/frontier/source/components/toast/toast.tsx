@@ -2,7 +2,10 @@ import { Toast as BaseToast } from '@base-ui/react/toast'
 import type { ToastManager } from '@base-ui/react/toast'
 import type { ReactElement } from 'react'
 
+import { useMessages } from '../../internal/i18n/messages.js'
+
 import { makeToastApi } from './helpers/controller.js'
+import { messages } from './messages.js'
 import { ToastList } from './parts/list.js'
 import { toastControllerBrand } from './types.js'
 import type { ToastController, ToastData, ToastProviderProps } from './types.js'
@@ -49,13 +52,20 @@ export function ToastProvider({
     throw new Error('ToastProvider controller must be created with createToastController().')
   }
 
+  const text = useMessages(messages)
+
   return (
     <BaseToast.Provider toastManager={manager} timeout={defaultDuration} limit={maxToasts}>
       {children}
       <BaseToast.Portal>
         <BaseToast.Viewport
           className={`frontier-toast__viewport frontier-toast__viewport--${position}`}
-          aria-label={`Notifications ${position.replace(/-/g, ' ')}`}
+          aria-label={[
+            text.notifications,
+            ...position
+              .split('-')
+              .map((part) => text[part as 'bottom' | 'center' | 'left' | 'right' | 'top']),
+          ].join(' ')}
         >
           <ToastList />
         </BaseToast.Viewport>

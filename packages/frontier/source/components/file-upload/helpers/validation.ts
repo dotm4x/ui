@@ -23,15 +23,6 @@ export interface FileUploadSelectionResult {
   rejections: FileUploadRejection[]
 }
 
-/** Human-readable message for each rejection code. */
-export const fileUploadRejectionMessages: { [TKey in FileUploadRejectionCode]: string } = {
-  'invalid-type': 'This file type is not supported.',
-  'file-too-large': 'This file is larger than the maximum size.',
-  'file-too-small': 'This file is smaller than the minimum size.',
-  'duplicate-file': 'This file has already been selected.',
-  'too-many-files': 'The maximum number of files has been reached.',
-}
-
 /** Identifies a file for duplicate detection and list keys. */
 export function getStableFileKey(file: File): string {
   return `${file.name}::${String(file.size)}::${String(file.lastModified)}`

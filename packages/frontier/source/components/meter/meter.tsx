@@ -3,6 +3,7 @@ import { forwardRef, type HTMLAttributes, type ReactNode } from 'react'
 
 import { classNames } from '../../internal/helpers/class-names.js'
 import { omitUndefined } from '../../internal/helpers/omit-undefined.js'
+import { useLocale } from '../../internal/i18n/context.js'
 
 import './meter.css'
 
@@ -62,7 +63,7 @@ export const Meter = forwardRef<HTMLDivElement, MeterProps>(function Meter(
     className,
     format,
     label,
-    locale,
+    locale: localeProp,
     max = 100,
     min = 0,
     showValue = false,
@@ -73,6 +74,8 @@ export const Meter = forwardRef<HTMLDivElement, MeterProps>(function Meter(
   },
   ref,
 ) {
+  const providedLocale = useLocale()
+  const locale = localeProp ?? providedLocale
   return (
     <BaseMeter.Root
       {...props}

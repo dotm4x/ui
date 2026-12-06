@@ -2,8 +2,10 @@ import { forwardRef, type ReactElement } from 'react'
 
 import { Minus, Plus, X } from '../../../icons/index.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
+import { useMessages } from '../../../internal/i18n/messages.js'
 import { Button } from '../../button/button.js'
 import { useImageZoomContext } from '../context.js'
+import { messages } from '../messages.js'
 import type {
   ImageZoomButtonProps,
   ImageZoomCaptionProps,
@@ -14,9 +16,11 @@ const zoomStep = 1.5
 
 export const ImageZoomToolbar = forwardRef<HTMLDivElement, ImageZoomToolbarProps>(
   function ImageZoomToolbar({ className, placement = 'top', ...props }, ref) {
+    const text = useMessages(messages)
+
     return (
       <div
-        aria-label="Image controls"
+        aria-label={text.controls}
         role="group"
         {...props}
         ref={ref}
@@ -36,11 +40,13 @@ export function ImageZoomZoomIn({
   onClick,
   ...props
 }: ImageZoomButtonProps): ReactElement {
+  const text = useMessages(messages)
+
   const { imageRef, maxZoom, zoom, zoomBy } = useImageZoomContext('ImageZoom.ZoomIn')
 
   return (
     <Button
-      aria-label="Zoom in"
+      aria-label={text.zoomIn}
       size="icon"
       variant="ghost"
       {...props}
@@ -67,11 +73,13 @@ export function ImageZoomZoomOut({
   onClick,
   ...props
 }: ImageZoomButtonProps): ReactElement {
+  const text = useMessages(messages)
+
   const { imageRef, zoom, zoomBy } = useImageZoomContext('ImageZoom.ZoomOut')
 
   return (
     <Button
-      aria-label="Zoom out"
+      aria-label={text.zoomOut}
       size="icon"
       variant="ghost"
       {...props}
@@ -94,11 +102,13 @@ export function ImageZoomZoomOut({
 }
 
 export function ImageZoomClose({ onClick, ...props }: ImageZoomButtonProps): ReactElement {
+  const text = useMessages(messages)
+
   const { requestOpenChange } = useImageZoomContext('ImageZoom.Close')
 
   return (
     <Button
-      aria-label="Close"
+      aria-label={text.close}
       size="icon"
       variant="ghost"
       {...props}

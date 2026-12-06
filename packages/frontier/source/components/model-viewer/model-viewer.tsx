@@ -12,28 +12,18 @@ import {
 import { Box, Maximize, Minus, MorphIcon, Plus, RotateCcw, X } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import { portalContainerContext } from '../../internal/helpers/portal-container.js'
+import { useMessages } from '../../internal/i18n/messages.js'
 import { Button } from '../button/index.js'
 import { Progress } from '../progress/index.js'
 import { SegmentedControl } from '../segmented-control/index.js'
 import { Tooltip } from '../tooltip/index.js'
 
 import { afterFrames, fly, getFlight, type PictureOptions, takePicture } from './helpers/flight.js'
+import { messages } from './messages.js'
 import { Hotspot } from './parts/hotspot.js'
-import type { ModelViewerLabels, ModelViewerProps } from './types.js'
+import type { ModelViewerProps } from './types.js'
 
 import './model-viewer.css'
-
-const defaultLabels: ModelViewerLabels = {
-  ar: 'View in your space',
-  collapse: 'Close full view',
-  error: 'This model could not be shown.',
-  expand: 'Open full view',
-  loading: 'Loading the model',
-  reset: 'Reset the view',
-  variants: 'Variant',
-  zoomIn: 'Zoom in',
-  zoomOut: 'Zoom out',
-}
 
 const startOrbit = '0deg 75deg 105%'
 
@@ -99,7 +89,7 @@ const Viewer = forwardRef<HTMLDivElement, ModelViewerProps>(function ModelViewer
   },
   ref,
 ) {
-  const text = { ...defaultLabels, ...labels }
+  const text = useMessages(messages, labels)
   const plain = appearance === 'plain'
   const controls = controlsProp ?? !plain
   const expandOnClick = expandOnClickProp ?? plain

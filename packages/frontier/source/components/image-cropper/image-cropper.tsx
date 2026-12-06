@@ -13,6 +13,7 @@ import { Minus, Plus } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import type { CssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
 import { getPressMoveProps } from '../../internal/helpers/press-move.js'
+import { useMessages } from '../../internal/i18n/messages.js'
 import { Slider } from '../slider/slider.js'
 
 import {
@@ -22,6 +23,7 @@ import {
   type ImagePoint,
   type ImageSize,
 } from './helpers/area.js'
+import { messages } from './messages.js'
 
 import '../../internal/styles/visually-hidden.css'
 import './image-cropper.css'
@@ -54,7 +56,7 @@ export type ImageCropperProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'>
   disabled?: boolean | undefined
   /**
    * Name of the frame for screen readers.
-   * @default `'Crop area'`
+   * @default The word for `'Crop area'` in the language
    */
   frameLabel?: string | undefined
   /**
@@ -85,7 +87,7 @@ export type ImageCropperProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'>
   zoom?: number | undefined
   /**
    * Name of the zoom slider.
-   * @default `'Zoom'`
+   * @default The word for `'Zoom'` in the language
    */
   zoomLabel?: string | undefined
 }
@@ -120,8 +122,8 @@ export const ImageCropper = forwardRef<HTMLDivElement, ImageCropperProps>(functi
     className,
     defaultZoom = 1,
     disabled = false,
-    frameLabel = 'Crop area',
-    instructions = 'Move the picture with the arrow keys. Zoom with plus and minus.',
+    frameLabel: frameLabelProp,
+    instructions: instructionsProp,
     maxZoom = 3,
     onCropChange,
     onZoomChange,
@@ -129,11 +131,16 @@ export const ImageCropper = forwardRef<HTMLDivElement, ImageCropperProps>(functi
     showZoom = true,
     src,
     zoom,
-    zoomLabel = 'Zoom',
+    zoomLabel: zoomLabelProp,
     ...props
   },
   ref,
 ) {
+  const text = useMessages(messages)
+  const frameLabel = frameLabelProp ?? text.frame
+  const instructions = instructionsProp ?? text.instructions
+  const zoomLabel = zoomLabelProp ?? text.zoom
+
   const instructionsId = useId()
   const frameRef = useRef<HTMLDivElement>(null)
   const imageRef = useRef<HTMLImageElement>(null)

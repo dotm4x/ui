@@ -10,6 +10,8 @@ import {
   useState,
 } from 'react'
 
+import { isRightToLeft } from '../../internal/helpers/is-right-to-left.js'
+
 import './switch.css'
 
 /** Props for a checkbox exposed with switch semantics. */
@@ -136,7 +138,8 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
       return
     }
 
-    const deltaX = event.clientX - drag.startX
+    const side = isRightToLeft(event.currentTarget) ? -1 : 1
+    const deltaX = (event.clientX - drag.startX) * side
 
     if (!drag.moved && Math.abs(deltaX) < dragThreshold) {
       return

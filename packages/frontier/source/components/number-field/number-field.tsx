@@ -4,8 +4,12 @@ import { forwardRef, type InputHTMLAttributes, type ReactNode, useId } from 'rea
 import { Minus, Plus } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import { omitUndefined } from '../../internal/helpers/omit-undefined.js'
+import { useLocale } from '../../internal/i18n/context.js'
+import { useMessages } from '../../internal/i18n/messages.js'
 import { Button } from '../button/button.js'
 import { Field } from '../field/field.js'
+
+import { messages } from './messages.js'
 
 import './number-field.css'
 
@@ -25,8 +29,8 @@ export type NumberFieldProps = Omit<
    */
   controls?: 'sides' | 'end' | 'none' | undefined
   /**
-   * Name of the button that lowers the value. Defaults to `Decrease`.
-   * @default `'Decrease'`
+   * Name of the button that lowers the value. Defaults to `Decrease`, translated.
+   * @default The word for `'Decrease'` in the language
    */
   decrementLabel?: string | undefined
   /** Number at the start, in uncontrolled mode. */
@@ -38,8 +42,8 @@ export type NumberFieldProps = Omit<
   /** How the number is written, such as a currency or a percent. */
   format?: Intl.NumberFormatOptions | undefined
   /**
-   * Name of the button that raises the value. Defaults to `Increase`.
-   * @default `'Increase'`
+   * Name of the button that raises the value. Defaults to `Increase`, translated.
+   * @default The word for `'Increase'` in the language
    */
   incrementLabel?: string | undefined
   /**
@@ -91,7 +95,7 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(functi
     allowWheelScrub,
     className,
     controls = 'sides',
-    decrementLabel = 'Decrease',
+    decrementLabel: decrementLabelProp,
     defaultValue,
     description,
     disabled,
@@ -99,11 +103,11 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(functi
     form,
     format,
     id,
-    incrementLabel = 'Increase',
+    incrementLabel: incrementLabelProp,
     invalid = false,
     label,
     largeStep,
-    locale,
+    locale: localeProp,
     max,
     min,
     name,
@@ -118,6 +122,12 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(functi
   },
   ref,
 ) {
+  const providedLocale = useLocale()
+  const locale = localeProp ?? providedLocale
+  const text = useMessages(messages)
+  const decrementLabel = decrementLabelProp ?? text.decrease
+  const incrementLabel = incrementLabelProp ?? text.increase
+
   const generatedId = useId()
   const inputId = id ?? generatedId
   const invalidState = invalid || Boolean(error)

@@ -2,10 +2,12 @@ import { forwardRef, useId } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { selectEdgeRadioOnKeyDown } from '../../../internal/helpers/radio-edge-keys.js'
+import { useMessages } from '../../../internal/i18n/messages.js'
 import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
 import { ColorSwatch } from '../../color-swatch/color-swatch.js'
 import { useColorControl } from '../context.js'
 import { isSameColor, parseColor } from '../helpers/color.js'
+import { messages } from '../messages.js'
 import type { ColorSwatchesProps } from '../types.js'
 
 import '../../../internal/styles/visually-hidden.css'
@@ -20,7 +22,7 @@ export const ColorPanelSwatches = forwardRef<HTMLDivElement, ColorSwatchesProps>
       disabled,
       format,
       getColorLabel,
-      label = 'Colors',
+      label: labelProp,
       onKeyDown,
       onValueChange,
       value,
@@ -28,6 +30,9 @@ export const ColorPanelSwatches = forwardRef<HTMLDivElement, ColorSwatchesProps>
     },
     ref,
   ) {
+    const text = useMessages(messages)
+    const label = labelProp ?? text.colors
+
     const name = useId()
     const control = useColorControl({
       alpha,

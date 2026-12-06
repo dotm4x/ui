@@ -33,20 +33,6 @@ const channelRanges: { readonly [channel in ColorChannel]: ChannelRange } = {
   blue: { min: 0, max: 255, step: 1 },
 }
 
-const channelLabels: { readonly [channel in ColorChannel]: string } = {
-  hue: 'Hue',
-  saturation: 'Saturation',
-  brightness: 'Brightness',
-  alpha: 'Alpha',
-  red: 'Red',
-  green: 'Green',
-  blue: 'Blue',
-}
-
-export function getChannelLabel(channel: ColorChannel): string {
-  return channelLabels[channel]
-}
-
 export function getChannelRange(channel: ColorChannel): ChannelRange {
   return channelRanges[channel]
 }

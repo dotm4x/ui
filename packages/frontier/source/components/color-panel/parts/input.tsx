@@ -1,14 +1,10 @@
 import { forwardRef, useState } from 'react'
 
+import { useMessages } from '../../../internal/i18n/messages.js'
 import { Input } from '../../input/input.js'
 import { useColorControl } from '../context.js'
-import {
-  getChannelLabel,
-  getChannelRange,
-  getChannelValue,
-  parseColor,
-  setChannelValue,
-} from '../helpers/color.js'
+import { getChannelRange, getChannelValue, parseColor, setChannelValue } from '../helpers/color.js'
+import { messages } from '../messages.js'
 import type { ColorInputProps } from '../types.js'
 
 export const ColorPanelInput = forwardRef<HTMLInputElement, ColorInputProps>(
@@ -28,6 +24,8 @@ export const ColorPanelInput = forwardRef<HTMLInputElement, ColorInputProps>(
     },
     ref,
   ) {
+    const text = useMessages(messages)
+
     const control = useColorControl({
       alpha: alpha ?? channel === 'alpha',
       defaultValue,
@@ -44,7 +42,7 @@ export const ColorPanelInput = forwardRef<HTMLInputElement, ColorInputProps>(
 
       return (
         <Input
-          aria-label={label === undefined ? getChannelLabel(channel) : undefined}
+          aria-label={label === undefined ? text[channel] : undefined}
           label={label}
           {...props}
           ref={ref}
@@ -81,7 +79,7 @@ export const ColorPanelInput = forwardRef<HTMLInputElement, ColorInputProps>(
 
     return (
       <Input
-        aria-label={label === undefined ? 'Color' : undefined}
+        aria-label={label === undefined ? text.color : undefined}
         label={label}
         spellCheck={false}
         {...props}

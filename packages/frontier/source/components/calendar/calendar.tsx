@@ -12,6 +12,9 @@ import {
 } from 'react'
 
 import { ChevronLeft, ChevronRight } from '../../icons/index.js'
+import { isRightToLeft } from '../../internal/helpers/is-right-to-left.js'
+import { useLocale } from '../../internal/i18n/context.js'
+import { useMessages } from '../../internal/i18n/messages.js'
 import { AnimatedHighlight } from '../../internal/primitives/animated-highlight/animated-highlight.js'
 import { AutoSize } from '../../internal/primitives/auto-size/auto-size.js'
 import { Button } from '../button/button.js'
@@ -30,6 +33,7 @@ import {
 } from './helpers/date.js'
 import { daysPerWeek, getFocusDate, getWeekdays, getWeekOffset } from './helpers/grid.js'
 import { getCalendarRange } from './helpers/range.js'
+import { messages } from './messages.js'
 import { CalendarMonth } from './parts/month.js'
 import type { CalendarProps } from './types.js'
 
@@ -37,6 +41,8 @@ import './calendar.css'
 import '../../internal/styles/visually-hidden.css'
 
 export type { CalendarDayOfWeek, CalendarProps } from './types.js'
+
+import '../../internal/styles/mirrored.css'
 
 /**
  * Month grid for choosing one date. Supports controlled and uncontrolled
@@ -58,13 +64,17 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
     disabled = false,
     isDateDisabled,
     weekStartsOn = 0,
-    locale,
+    locale: localeProp,
     rangeStart = null,
     rangeEnd = null,
     ...props
   },
   ref,
 ) {
+  const providedLocale = useLocale()
+  const locale = localeProp ?? providedLocale
+  const text = useMessages(messages)
+
   const reduceMotionState = useReducedMotion() ?? false
   const titleId = useId()
   const rootRef = useRef<HTMLDivElement | null>(null)
@@ -202,7 +212,10 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
     const weekOffset = getWeekOffset(date, weekStartsOn)
     let target: Date
 
-    switch (event.key) {
+    const rtl = isRightToLeft(event.currentTarget)
+    const mirrored: { [key: string]: string } = { ArrowLeft: 'ArrowRight', ArrowRight: 'ArrowLeft' }
+
+    switch ((rtl ? mirrored[event.key] : undefined) ?? event.key) {
       case 'ArrowLeft':
         target = addDays(date, -1)
         break
@@ -249,13 +262,16 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
         <Button
           variant="ghost"
           size="icon"
-          aria-label="Previous month"
+          aria-label={text.previousMonth}
           disabled={disabled || !goPrevious}
           onClick={() => {
             shiftMonth(-1)
           }}
         >
-          <ChevronLeft className="frontier-calendar__nav-icon" aria-hidden="true" />
+          <ChevronLeft
+            className="frontier-mirrored frontier-calendar__nav-icon"
+            aria-hidden="true"
+          />
         </Button>
         <AutoSize axis="horizontal" className="frontier-calendar__title-container">
           <span id={titleId} className="frontier-calendar__title" aria-live="polite">
@@ -265,13 +281,16 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
         <Button
           variant="ghost"
           size="icon"
-          aria-label="Next month"
+          aria-label={text.nextMonth}
           disabled={disabled || !goNext}
           onClick={() => {
             shiftMonth(1)
           }}
         >
-          <ChevronRight className="frontier-calendar__nav-icon" aria-hidden="true" />
+          <ChevronRight
+            className="frontier-mirrored frontier-calendar__nav-icon"
+            aria-hidden="true"
+          />
         </Button>
       </div>
 

@@ -10,7 +10,10 @@ import {
 
 import { X } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
+import { useMessages } from '../../internal/i18n/messages.js'
 import { Field } from '../field/field.js'
+
+import { messages } from './messages.js'
 
 import '../../internal/styles/chip.css'
 import '../../internal/styles/visually-hidden.css'
@@ -43,7 +46,7 @@ export type TagsInputProps = Omit<
   onValueChange?: ((value: readonly string[]) => void) | undefined
   /**
    * Names the button that removes a tag. Defaults to `Remove design`.
-   * @default `` (tag) => `Remove ${tag}` ``
+   * @default `Remove` and the tag, in the language
    */
   getRemoveLabel?: ((tag: string) => string) | undefined
   /** Tags in controlled mode. */
@@ -60,10 +63,6 @@ const separator = /[,\n]/
 
 const modifiers = new Set(['Alt', 'Control', 'Meta', 'Shift'])
 
-function getDefaultRemoveLabel(tag: string): string {
-  return `Remove ${tag}`
-}
-
 /**
  * Renders a field where people write tags: Enter or a comma turns the text into a chip, and each
  * chip has a button that removes it. Backspace in the empty field removes the last one, and
@@ -79,7 +78,7 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
     disabled = false,
     error,
     form,
-    getRemoveLabel = getDefaultRemoveLabel,
+    getRemoveLabel: getRemoveLabelProp,
     invalid = false,
     label,
     max,
@@ -95,6 +94,9 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
   },
   ref,
 ) {
+  const text = useMessages(messages)
+  const getRemoveLabel = getRemoveLabelProp ?? text.remove
+
   const inputRef = useRef<HTMLInputElement>(null)
   useImperativeHandle<HTMLInputElement | null, HTMLInputElement | null>(
     ref,
@@ -134,7 +136,7 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
     const added = fresh.slice(0, room)
 
     if (added.length > 0) {
-      change([...tags, ...added], `Added ${added.join(', ')}`)
+      change([...tags, ...added], text.added(added.join(', ')))
     }
 
     return fresh.slice(room)
@@ -143,7 +145,7 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
   function remove(tag: string): void {
     change(
       tags.filter((current) => current !== tag),
-      `Removed ${tag}`,
+      text.removed(tag),
     )
   }
 
@@ -242,7 +244,7 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
               if (tags.length > 0 && (draft === '' || textSelected)) {
                 event.preventDefault()
                 setAllSelected(true)
-                setAnnouncement('Selected all tags')
+                setAnnouncement(text.selectedAll)
               }
 
               return
@@ -254,7 +256,7 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
               if (event.key === 'Backspace' || event.key === 'Delete') {
                 event.preventDefault()
                 setDraft('')
-                change([], 'Removed all tags')
+                change([], text.removedAll)
 
                 return
               }

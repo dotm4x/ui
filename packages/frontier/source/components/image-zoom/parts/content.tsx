@@ -15,9 +15,11 @@ import {
 import { classNames } from '../../../internal/helpers/class-names.js'
 import type { CssCustomProperties } from '../../../internal/helpers/css-custom-properties.js'
 import { useMediaQuery } from '../../../internal/helpers/use-media-query.js'
+import { useMessages } from '../../../internal/i18n/messages.js'
 import { useImageZoomContext } from '../context.js'
 import { measureFlight, readMotion } from '../helpers/flight.js'
 import type { Size } from '../helpers/zoom.js'
+import { messages } from '../messages.js'
 import type { ImageZoomContentProps } from '../types.js'
 
 import { ImageZoomClose, ImageZoomToolbar, ImageZoomZoomIn, ImageZoomZoomOut } from './toolbar.js'
@@ -178,6 +180,8 @@ export const ImageZoomContent = forwardRef<HTMLDivElement, ImageZoomContentProps
     },
     ref,
   ) {
+    const text = useMessages(messages)
+
     const {
       getDirection,
       getTrigger,
@@ -473,7 +477,7 @@ export const ImageZoomContent = forwardRef<HTMLDivElement, ImageZoomContentProps
         <BaseDialog.Popup
           {...props}
           ref={attachPopup}
-          aria-label={label ?? (resolvedAlt || 'Image')}
+          aria-label={label ?? (resolvedAlt || text.image)}
           className={classNames('frontier-image-zoom', className)}
           data-zoomed={zoom.scale > 1 ? '' : undefined}
           finalFocus={getTrigger}

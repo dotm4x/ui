@@ -1,6 +1,7 @@
 import { type CSSProperties, type ReactElement, useMemo } from 'react'
 
 import type { CssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
+import { useLocale } from '../../internal/i18n/context.js'
 
 import { createPieces, resolveDigitGlyphs } from './helpers/digits.js'
 import { NumberFlowDigit } from './parts/digit.js'
@@ -23,12 +24,14 @@ export type { NumberFlowProps } from './types.js'
 export function NumberFlow({
   value,
   format,
-  locale,
+  locale: localeProp,
   duration,
   className,
   style,
   ...props
 }: NumberFlowProps): ReactElement {
+  const providedLocale = useLocale()
+  const locale = localeProp ?? providedLocale
   const { formatter, glyphs } = useMemo(
     () => ({
       formatter: new Intl.NumberFormat(locale, format),

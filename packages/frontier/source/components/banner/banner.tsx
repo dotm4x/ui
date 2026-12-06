@@ -3,8 +3,11 @@ import { forwardRef, type HTMLAttributes, type ReactNode, useState } from 'react
 
 import { X } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
+import { useMessages } from '../../internal/i18n/messages.js'
 import { springLayout } from '../../styles/motion.js'
 import { Button } from '../button/index.js'
+
+import { messages } from './messages.js'
 
 import './banner.css'
 
@@ -41,8 +44,8 @@ export type BannerProps = HTMLAttributes<HTMLDivElement> & {
    */
   sticky?: boolean | undefined
   /**
-   * Name of the close button. Defaults to `Dismiss`.
-   * @default `'Dismiss'`
+   * Name of the close button. Defaults to `Dismiss`, translated.
+   * @default The word for `'Dismiss'` in the language
    */
   dismissLabel?: string | undefined
 }
@@ -59,7 +62,7 @@ export const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
     className,
     defaultOpen = true,
     dismissible = false,
-    dismissLabel = 'Dismiss',
+    dismissLabel: dismissLabelProp,
     icon,
     onOpenChange,
     open,
@@ -69,6 +72,9 @@ export const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
   },
   ref,
 ) {
+  const text = useMessages(messages)
+  const dismissLabel = dismissLabelProp ?? text.dismiss
+
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen)
   const reduceMotion = useReducedMotion()
   const shown = open ?? uncontrolledOpen
@@ -86,7 +92,7 @@ export const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
         >
           <div
             role="region"
-            aria-label="Announcement"
+            aria-label={text.announcement}
             {...props}
             ref={ref}
             className={classNames('frontier-banner', className)}

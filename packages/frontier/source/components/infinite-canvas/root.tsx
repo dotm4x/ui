@@ -13,9 +13,11 @@ import {
 } from 'react'
 
 import { classNames } from '../../internal/helpers/class-names.js'
+import { useMessages } from '../../internal/i18n/messages.js'
 
 import { infiniteCanvasContext } from './context.js'
 import { clamp, fitWidth, zoomAround } from './helpers/view.js'
+import { messages } from './messages.js'
 import type { CanvasView, InfiniteCanvasProps } from './types.js'
 
 const step = 1.25
@@ -73,6 +75,8 @@ export const InfiniteCanvasRoot = forwardRef<HTMLDivElement, InfiniteCanvasProps
     },
     ref,
   ) {
+    const text = useMessages(messages)
+
     const canvas = useRef<HTMLDivElement>(null)
     const content = useRef<HTMLDivElement>(null)
     const [own, setOwn] = useState(defaultView)
@@ -316,7 +320,7 @@ export const InfiniteCanvasRoot = forwardRef<HTMLDivElement, InfiniteCanvasProps
         }}
       >
         <div
-          aria-label="Canvas"
+          aria-label={text.canvas}
           role="application"
           tabIndex={0}
           {...props}
