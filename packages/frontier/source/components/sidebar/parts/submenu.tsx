@@ -25,9 +25,8 @@ export const SidebarSubmenu = forwardRef<HTMLDivElement, SidebarSubmenuProps>(
     const submenuId = useId()
 
     const handleOpenChange = (nextOpen: boolean) => {
-      if (nextOpen) {
-        setHasBeenOpened(true)
-      }
+      // Armed by the first press, so a submenu open from the start does not play on load.
+      setHasBeenOpened(true)
 
       if (open === undefined) {
         setUncontrolledOpen(nextOpen)

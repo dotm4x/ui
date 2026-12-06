@@ -384,7 +384,8 @@
   }
 
   .frontier-sidebar__submenu .frontier-collapsible__content {
-    transition: grid-template-rows var(--_sidebar-duration) var(--_sidebar-easing);
+    transition: grid-template-rows var(--_sidebar-duration)
+      var(--frontier-easing-emphasized-decelerate);
   }
 
   /* The sliding marker takes over from the bar each item draws before the page runs. */
@@ -470,6 +471,71 @@
       opacity: 1;
       filter: blur(0);
       transform: translateX(0);
+    }
+  }
+
+  /* While the panel closes, Base UI keeps it mounted with data-ending-style until
+     the animations finish. The exit mirrors the enter and runs bottom to top, as in the tree. */
+  .frontier-sidebar__submenu[data-sidebar-stagger]
+    [data-ending-style]
+    .frontier-sidebar__submenu-item {
+    animation: frontier-sidebar-submenu-exit var(--frontier-duration-exit)
+      var(--frontier-easing-emphasized-accelerate) forwards;
+  }
+
+  .frontier-sidebar__submenu[data-sidebar-stagger]
+    [data-ending-style]
+    .frontier-sidebar__submenu-item:nth-last-child(1) {
+    animation-delay: calc(var(--_stagger-step) * 0);
+  }
+
+  .frontier-sidebar__submenu[data-sidebar-stagger]
+    [data-ending-style]
+    .frontier-sidebar__submenu-item:nth-last-child(2) {
+    animation-delay: calc(var(--_stagger-step) * 1);
+  }
+
+  .frontier-sidebar__submenu[data-sidebar-stagger]
+    [data-ending-style]
+    .frontier-sidebar__submenu-item:nth-last-child(3) {
+    animation-delay: calc(var(--_stagger-step) * 2);
+  }
+
+  .frontier-sidebar__submenu[data-sidebar-stagger]
+    [data-ending-style]
+    .frontier-sidebar__submenu-item:nth-last-child(4) {
+    animation-delay: calc(var(--_stagger-step) * 3);
+  }
+
+  .frontier-sidebar__submenu[data-sidebar-stagger]
+    [data-ending-style]
+    .frontier-sidebar__submenu-item:nth-last-child(5) {
+    animation-delay: calc(var(--_stagger-step) * 4);
+  }
+
+  .frontier-sidebar__submenu[data-sidebar-stagger]
+    [data-ending-style]
+    .frontier-sidebar__submenu-item:nth-last-child(n + 6) {
+    animation-delay: calc(var(--_stagger-step) * 5);
+  }
+
+  /* Hold the panel open while the items leave, so the collapse does not clip the exit. */
+  .frontier-sidebar__submenu[data-sidebar-stagger]
+    .frontier-collapsible__content[data-ending-style] {
+    transition-delay: calc(var(--_stagger-step) * 5 + var(--frontier-duration-exit));
+  }
+
+  @keyframes frontier-sidebar-submenu-exit {
+    from {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateX(0);
+    }
+
+    to {
+      opacity: 0;
+      filter: blur(var(--frontier-blur-subtle));
+      transform: translateX(var(--frontier-spacing-2));
     }
   }
 
@@ -731,6 +797,40 @@
       [data-open]
       .frontier-sidebar__submenu-item:nth-child(n + 6) {
       animation-delay: 0s;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .frontier-sidebar__submenu[data-sidebar-stagger]
+      [data-ending-style]
+      .frontier-sidebar__submenu-item {
+      animation: none;
+    }
+
+    .frontier-sidebar__submenu[data-sidebar-stagger]
+      [data-ending-style]
+      .frontier-sidebar__submenu-item:nth-last-child(1),
+    .frontier-sidebar__submenu[data-sidebar-stagger]
+      [data-ending-style]
+      .frontier-sidebar__submenu-item:nth-last-child(2),
+    .frontier-sidebar__submenu[data-sidebar-stagger]
+      [data-ending-style]
+      .frontier-sidebar__submenu-item:nth-last-child(3),
+    .frontier-sidebar__submenu[data-sidebar-stagger]
+      [data-ending-style]
+      .frontier-sidebar__submenu-item:nth-last-child(4),
+    .frontier-sidebar__submenu[data-sidebar-stagger]
+      [data-ending-style]
+      .frontier-sidebar__submenu-item:nth-last-child(5),
+    .frontier-sidebar__submenu[data-sidebar-stagger]
+      [data-ending-style]
+      .frontier-sidebar__submenu-item:nth-last-child(n + 6) {
+      animation-delay: 0s;
+    }
+
+    .frontier-sidebar__submenu[data-sidebar-stagger]
+      .frontier-collapsible__content[data-ending-style] {
+      transition-delay: 0s;
     }
   }
 }
