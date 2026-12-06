@@ -58,7 +58,7 @@ Pass `value` and `onValueChange` to keep the time in your component.
 
 ### TimePicker
 
-Renders a `<button>` that opens the list of times. It forwards its ref and the attributes of a button, except `defaultValue`, `type`, and `value`.
+Renders a field people can type in, with a button that opens the columns of times. It forwards its ref and attributes to the `<input>`, except `defaultValue`, `type`, and `value`.
 
 <ApiProps of="TimePicker" />
 
@@ -68,10 +68,11 @@ Renders a `<button>` that opens the list of times. It forwards its ref and the a
 
 ## Keyboard
 
-| Key          | Action         |
-| ------------ | -------------- |
-| Enter, Space | Open the popup |
-| Escape       | Close it       |
+| Key      | Action                        |
+| -------- | ----------------------------- |
+| Enter    | Take the typed time           |
+| Up, Down | Step the time by `minuteStep` |
+| Escape   | Close it                      |
 
 ## Accessibility
 
@@ -80,7 +81,7 @@ Renders a `<button>` that opens the list of times. It forwards its ref and the a
   a label, so people know which time they are choosing.
 </Callout>
 
-- The button shows the chosen time as text, so the value is read with the name.
+- The field holds the chosen time as text, and a named button opens the popup.
 - Times outside `minTime` and `maxTime` cannot be chosen.
 - A disabled or read-only picker cannot open its popup.
 - Ranges that cross midnight are not supported. Use two pickers for them.

@@ -1,16 +1,16 @@
-import type { ButtonHTMLAttributes } from 'react'
+import type { InputHTMLAttributes } from 'react'
 
 /** Display format for the trigger and the popup. */
 export type TimePickerFormat = '12h' | '24h'
 
 /**
- * Props for {@link TimePicker}, in addition to native `button` attributes.
+ * Props for {@link TimePicker}, in addition to native `input` attributes.
  *
  * Values use the normalized `HH:mm` 24-hour string format, for example
  * `"09:30"` or `"23:05"`, regardless of `format`.
  */
 export type TimePickerProps = Omit<
-  ButtonHTMLAttributes<HTMLButtonElement>,
+  InputHTMLAttributes<HTMLInputElement>,
   'defaultValue' | 'type' | 'value'
 > & {
   /** Selected time as `HH:mm` for controlled use. `null` or an invalid string shows the placeholder. Omit it to let the picker manage its own selection. */
@@ -32,7 +32,7 @@ export type TimePickerProps = Omit<
   /** Called with the requested open state when the popup opens or closes. */
   onOpenChange?: ((open: boolean) => void) | undefined
   /**
-   * Prevents interaction. The trigger is disabled and the popup cannot open.
+   * Prevents interaction. The field is disabled and the popup cannot open.
    * @default `false`
    */
   disabled?: boolean | undefined
@@ -60,6 +60,11 @@ export type TimePickerProps = Omit<
   minTime?: string | undefined
   /** Latest selectable time as `HH:mm`, inclusive. Must not be earlier than `minTime`. Ranges that cross midnight are not supported. */
   maxTime?: string | undefined
+  /**
+   * Times offered as shortcuts under the columns, as `HH:mm`. An empty list hides them.
+   * @default `['09:00', '12:00', '18:00']`
+   */
+  presets?: readonly string[] | undefined
   /**
    * BCP 47 locale used for the AM and PM labels. Defaults to the runtime locale.
    * @default locale of the user

@@ -70,6 +70,8 @@ export function useTimePicker({
   selectHour12: (hour12: number) => void
   selectMinute: (minute: number) => void
   selectPeriod: (period: Period) => void
+  /** Chooses a time of the day, when the limits allow it. */
+  selectTime: (dayMinutes: number) => void
   isHourEnabled: (hour: number) => boolean
   isHour12Enabled: (hour12: number) => boolean
   isMinuteEnabled: (minute: number) => boolean
@@ -194,6 +196,11 @@ export function useTimePicker({
     selectHour12,
     selectMinute,
     selectPeriod,
+    selectTime: (dayMinutes: number) => {
+      if (interactive && inRange(constraints, dayMinutes)) {
+        commit(dayMinutes)
+      }
+    },
     isHourEnabled: (hour: number) => isHourEnabled(constraints, hour),
     isHour12Enabled,
     isMinuteEnabled: (minute: number) => isMinuteEnabled(constraints, selectedHour, minute),

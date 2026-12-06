@@ -137,6 +137,7 @@ export function CurrentRail({ selector, resolve, className }: CurrentRailProps):
         'data-current',
         'data-disabled',
         'data-active',
+        'data-selected',
         'aria-current',
         'aria-expanded',
       ],

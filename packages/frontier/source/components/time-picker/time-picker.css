@@ -4,8 +4,49 @@
     font-weight: var(--frontier-font-weight-medium);
   }
 
-  .frontier-time-picker__value[data-placeholder] {
+  .frontier-time-picker__value::placeholder {
     font-weight: var(--frontier-font-weight-regular);
+  }
+
+  .frontier-time-picker__open {
+    display: inline-flex;
+    flex: none;
+    padding: var(--frontier-spacing-1);
+    border: 0;
+    border-radius: var(--frontier-radius-sm);
+    background: transparent;
+    color: var(--frontier-color-text-muted);
+    cursor: pointer;
+  }
+
+  .frontier-time-picker__open:hover:not(:disabled) {
+    background: var(--frontier-color-surface-hover);
+    color: var(--frontier-color-text);
+  }
+
+  .frontier-time-picker__open:focus-visible {
+    outline: var(--frontier-focus-width) solid var(--frontier-color-focus);
+  }
+
+  .frontier-time-picker__open:disabled {
+    cursor: not-allowed;
+  }
+
+  .frontier-time-picker__open > :where(svg) {
+    inline-size: var(--frontier-icon-size-control);
+    block-size: var(--frontier-icon-size-control);
+  }
+
+  .frontier-time-picker__footer {
+    display: flex;
+    align-items: center;
+    gap: var(--frontier-spacing-1);
+    padding: var(--frontier-spacing-2);
+    border-block-start: var(--frontier-border-width) solid var(--frontier-color-border);
+  }
+
+  .frontier-time-picker__now {
+    margin-inline-start: auto;
   }
   .frontier-popover.frontier-time-picker__popup {
     width: max-content;
@@ -21,6 +62,8 @@
   }
   .frontier-time-picker__column {
     display: flex;
+    /* The columns share the width, also when the footer makes the popup wider. */
+    flex: 1 1 0;
     flex-direction: column;
     min-width: 0;
     margin: 0;
@@ -45,41 +88,36 @@
     display: flex;
     flex-direction: column;
     gap: var(--frontier-spacing-0);
-    max-height: 14rem;
+    block-size: calc(var(--frontier-item-height) * 5);
+    box-sizing: border-box;
     overflow-y: auto;
-    padding: var(--frontier-spacing-0);
+    /* The wheel stays in the column instead of moving the page at the ends. */
+    overscroll-behavior: contain;
+    padding: 0;
+    scrollbar-width: none;
   }
 
   .frontier-time-picker__option {
     position: relative;
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: center;
     min-width: var(--frontier-spacing-12);
     min-height: var(--frontier-item-height);
-    padding: 0 var(--frontier-spacing-3);
+    padding: var(--frontier-spacing-2) var(--frontier-spacing-3);
     border-radius: var(--frontier-radius-md);
     color: var(--frontier-color-text);
     font-family: var(--frontier-font-family);
     font-size: var(--frontier-font-size-md);
     font-variant-numeric: tabular-nums;
     cursor: pointer;
-  }
-  .frontier-time-picker__option[data-selected] {
-    color: var(--frontier-color-primary);
-    font-weight: var(--frontier-font-weight-semibold);
+    flex: none;
   }
 
-  .frontier-time-picker__option[data-selected]::after {
-    content: '';
-    position: absolute;
-    inset-inline-start: 0;
-    top: 50%;
-    width: 3px;
-    height: var(--frontier-spacing-5);
-    border-radius: var(--frontier-radius-full);
-    background: var(--frontier-color-primary);
-    transform: translateY(-50%);
+  .frontier-time-picker__option[data-selected] {
+    color: var(--frontier-color-text);
+    font-weight: var(--frontier-font-weight-semibold);
   }
 
   .frontier-time-picker__option:has(.frontier-time-picker__input:focus-visible) {

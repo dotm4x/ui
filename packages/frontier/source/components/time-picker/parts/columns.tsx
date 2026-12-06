@@ -1,6 +1,8 @@
 import type { ReactElement, ReactNode } from 'react'
 
-import { revealSelection } from '../helpers/reveal-selection.js'
+import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
+import { CurrentRail } from '../../../internal/primitives/current-rail/current-rail.js'
+import { useRevealSelection } from '../helpers/reveal-selection.js'
 
 import '../../../internal/styles/visually-hidden.css'
 
@@ -10,11 +12,15 @@ interface TimeColumnProps {
 }
 
 export function TimeColumn({ legend, children }: TimeColumnProps): ReactElement {
+  const list = useRevealSelection()
+
   return (
     <fieldset className="frontier-time-picker__column">
       <legend className="frontier-time-picker__legend">{legend}</legend>
-      <div className="frontier-time-picker__list" ref={revealSelection}>
+      <div className="frontier-time-picker__list" ref={list}>
+        <AnimatedHighlight followTargetShape />
         {children}
+        <CurrentRail selector="[data-selected]" />
       </div>
     </fieldset>
   )
