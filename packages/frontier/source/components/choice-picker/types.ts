@@ -61,16 +61,12 @@ export interface ChoicePickerOptionProps {
   description?: ReactNode | undefined
   /** Small picture of the option, shown in the dialog and in the field. */
   preview?: ReactNode | undefined
-  /** A `Badge` over the corner of the option, such as a count or a point. */
-  badge?: ReactNode | undefined
 }
 
 /** Props for `ChoicePicker.Group`, a category of the dialog. */
 export interface ChoicePickerGroupProps {
   /** Name of the category, shown as its tab. */
   label: string
-  /** A `Badge` beside the name of the tab. */
-  badge?: ReactNode | undefined
   /** Its `ChoicePicker.Option` elements. */
   children?: ReactNode | undefined
 }

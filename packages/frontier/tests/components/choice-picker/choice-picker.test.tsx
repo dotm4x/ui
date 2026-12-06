@@ -2,7 +2,6 @@ import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
-import { Badge } from '../../../source/components/badge/badge.js'
 import { ChoicePicker } from '../../../source/components/choice-picker/index.js'
 
 describe('ChoicePicker', () => {
@@ -82,17 +81,16 @@ describe('ChoicePicker', () => {
     })
   })
 
-  it('counts the previews it does not stack, and shows badges', async () => {
-    const user = userEvent.setup()
+  it('counts the previews it does not stack', () => {
     render(
       <ChoicePicker defaultValue={['a', 'b', 'c']} label="Wear" maxPreviews={1} type="multiple">
-        <ChoicePicker.Group badge={<Badge dot aria-label="New" />} label="One">
+        <ChoicePicker.Group label="One">
           <ChoicePicker.Option preview={<svg />} value="a">
             A
           </ChoicePicker.Option>
         </ChoicePicker.Group>
         <ChoicePicker.Group label="Two">
-          <ChoicePicker.Option badge={<Badge>3</Badge>} preview={<svg />} value="b">
+          <ChoicePicker.Option preview={<svg />} value="b">
             B
           </ChoicePicker.Option>
         </ChoicePicker.Group>
@@ -106,10 +104,5 @@ describe('ChoicePicker', () => {
 
     const field = screen.getByRole('button', { name: 'Wear' })
     expect(field.textContent).toContain('+2')
-    await user.click(field)
-    const dialog = within(screen.getByRole('dialog'))
-    expect(dialog.getByRole('img', { name: 'New' })).toBeInTheDocument()
-    await user.click(dialog.getByRole('tab', { name: 'Two' }))
-    expect(dialog.getByText('3')).toBeInTheDocument()
   })
 })

@@ -1,5 +1,7 @@
 import type { HTMLAttributes, ImgHTMLAttributes, ReactNode } from 'react'
 
+import type { BadgeProps } from '../badge/badge.js'
+
 import type { CharacterProps } from './character/character.js'
 
 /** Available avatar sizes. */
@@ -29,5 +31,14 @@ export type AvatarFallbackProps = HTMLAttributes<HTMLSpanElement> & {
  * Props for `Avatar.Character`: a character drawn from `seed`, in place of a fallback. The same text
  * gives the same character, and no theme changes it.
  */
+/** Props for `Avatar.Badge`, a `Badge` on a corner of the avatar. */
+export type AvatarBadgeProps = BadgeProps & {
+  /**
+   * The corner it sits on, at the end of the line.
+   * @default `'bottom'`
+   */
+  placement?: 'bottom' | 'top' | undefined
+}
+
 export type AvatarCharacterProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> &
   CharacterProps

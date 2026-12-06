@@ -101,4 +101,45 @@
       transition: none;
     }
   }
+
+  .frontier-avatar--badged {
+    overflow: visible;
+  }
+
+  .frontier-badge.frontier-avatar__badge {
+    position: absolute;
+    z-index: 1;
+    box-shadow: 0 0 0 2px var(--frontier-color-surface);
+  }
+
+  /* A point rests on the edge of the circle, which is well inside the corner of its box. */
+  .frontier-badge.frontier-avatar__badge.frontier-badge--dot {
+    inset-inline-end: 6%;
+  }
+
+  .frontier-badge.frontier-avatar__badge--bottom.frontier-badge--dot {
+    inset-block-end: 6%;
+  }
+
+  .frontier-badge.frontier-avatar__badge--top.frontier-badge--dot {
+    inset-block-start: 6%;
+  }
+
+  .frontier-badge.frontier-avatar__badge:not(.frontier-badge--dot) {
+    box-sizing: border-box;
+    min-inline-size: 1rem;
+    block-size: 1rem;
+    padding: 0 0.25rem;
+    inset-inline-end: -0.125rem;
+    font-size: 0.625rem;
+    line-height: 1;
+  }
+
+  .frontier-avatar__badge--bottom {
+    inset-block-end: 0;
+  }
+
+  .frontier-avatar__badge--top {
+    inset-block-start: 0;
+  }
 }

@@ -7,9 +7,11 @@ import {
   useState,
 } from 'react'
 
+import { Badge } from '../../badge/badge.js'
 import { Character } from '../character/character.js'
 import { avatarContext, useAvatarContext } from '../context.js'
 import type {
+  AvatarBadgeProps,
   AvatarCharacterProps,
   AvatarFallbackProps,
   AvatarImageProps,
@@ -44,6 +46,10 @@ export const AvatarRoot = forwardRef<HTMLElement, AvatarProps>(function AvatarRo
   const classes = [
     'frontier-avatar',
     `frontier-avatar--${size}`,
+    // A badge sits over the edge: the frame must not clip it.
+    Children.toArray(children).some(
+      (child) => isValidElement(child) && child.type === AvatarBadge,
+    ) && 'frontier-avatar--badged',
     // A character has no frame: nothing clips its hat.
     character && !imageShown && 'frontier-avatar--character',
     className,
@@ -163,3 +169,19 @@ export const AvatarCharacter = forwardRef<HTMLSpanElement, AvatarCharacterProps>
     )
   },
 )
+
+export const AvatarBadge = forwardRef<HTMLSpanElement, AvatarBadgeProps>(function AvatarBadge(
+  { className, placement = 'bottom', size = 'small', ...props },
+  ref,
+) {
+  return (
+    <Badge
+      {...props}
+      ref={ref}
+      className={['frontier-avatar__badge', `frontier-avatar__badge--${placement}`, className]
+        .filter(Boolean)
+        .join(' ')}
+      size={size}
+    />
+  )
+})

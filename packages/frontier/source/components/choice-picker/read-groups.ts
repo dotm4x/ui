@@ -6,7 +6,6 @@ import type { ChoicePickerGroupProps, ChoicePickerOptionProps } from './types.js
 export interface OptionGroup {
   label: string | undefined
   options: ChoicePickerOptionProps[]
-  badge?: ChoicePickerGroupProps['badge']
 }
 
 /** The groups that the children declare. Options outside a group make one of their own. */
@@ -23,7 +22,7 @@ export function readGroups(children: ReactNode): OptionGroup[] {
       loose.push(child.props)
     } else if (child.type === ChoicePickerGroup) {
       const options = readGroups(child.props.children).flatMap((group) => group.options)
-      groups.push({ label: child.props.label, badge: child.props.badge, options })
+      groups.push({ label: child.props.label, options })
     } else if (child.type === Fragment) {
       for (const group of readGroups((child.props as { children?: ReactNode }).children)) {
         if (group.label === undefined) {

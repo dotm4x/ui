@@ -29,9 +29,10 @@ An avatar shows the image once it has loaded. Until then, and when the image fai
 
 ```tsx
 <Avatar>
-  <Avatar.Image />
   <Avatar.Fallback />
+  <Avatar.Badge />
   <Avatar.Character />
+  <Avatar.Image />
 </Avatar>
 ```
 
@@ -79,6 +80,18 @@ An expression is a function that returns where things go and how they move; an a
 
 <Demo name="reactions" />
 
+### Badges
+
+`Avatar.Badge` puts a [`Badge`](/documentation/components/badge) on a corner: a point for a state, or a number for notifications. Give it an `aria-label` that says what it means.
+
+<Demo name="badges" />
+
+### Notifications
+
+Show the badge only while there is something to say, and cap long counts.
+
+<Demo name="notifications" />
+
 ## Parts
 
 What an avatar is made of, and the props of each.
@@ -104,6 +117,10 @@ Renders a `<span>` with content that shows until the current image has loaded, a
 A `<span>` with the character, shown while there is no image.
 
 <ApiProps of="Avatar.Character" />
+
+### Avatar.Badge
+
+<ApiProps of="Avatar.Badge" />
 
 ## Types
 

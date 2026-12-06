@@ -74,6 +74,13 @@
     block-size: var(--frontier-spacing-2);
     min-block-size: 0;
     padding: 0;
+    border: 0;
     border-radius: var(--frontier-radius-full);
+    /* A point is too small for a soft fill: it takes the strong color of its variant. */
+    background: currentColor;
+  }
+
+  .frontier-badge--default.frontier-badge--dot {
+    background: var(--frontier-color-primary);
   }
 }

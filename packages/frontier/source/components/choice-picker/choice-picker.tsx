@@ -99,9 +99,6 @@ const ChoicePickerRoot = forwardRef(function ChoicePicker(
       >
         {group.options.map((option) => (
           <ChoiceGrid.Item key={option.value} value={option.value}>
-            {option.badge !== undefined && (
-              <span className="frontier-choice-picker__badge">{option.badge}</span>
-            )}
             {option.preview !== undefined && <ChoiceGrid.Media>{option.preview}</ChoiceGrid.Media>}
             <ChoiceGrid.Title>{option.children}</ChoiceGrid.Title>
             {option.description !== undefined && (
@@ -168,9 +165,6 @@ const ChoicePickerRoot = forwardRef(function ChoicePicker(
                 {categories.map((group) => (
                   <Tabs.Trigger key={group.label} value={group.label}>
                     {group.label}
-                    {group.badge !== undefined && (
-                      <span className="frontier-choice-picker__tab-badge">{group.badge}</span>
-                    )}
                   </Tabs.Trigger>
                 ))}
               </Tabs.List>

@@ -1,11 +1,18 @@
 import type { FC } from 'react'
 
-import { AvatarCharacter, AvatarFallback, AvatarImage, AvatarRoot } from './parts/sections.js'
+import {
+  AvatarBadge,
+  AvatarCharacter,
+  AvatarFallback,
+  AvatarImage,
+  AvatarRoot,
+} from './parts/sections.js'
 import type { AvatarProps } from './types.js'
 
 import './avatar.css'
 
 export type {
+  AvatarBadgeProps,
   AvatarCharacterProps,
   AvatarFallbackProps,
   AvatarImageProps,
@@ -23,6 +30,8 @@ export interface AvatarComponent extends FC<AvatarProps> {
   Fallback: typeof AvatarFallback
   /** Shows a character drawn from a text until the image has loaded, with no frame around it. */
   Character: typeof AvatarCharacter
+  /** A count or a point on a corner, such as unread messages or being online. */
+  Badge: typeof AvatarBadge
 }
 
 /**
@@ -33,4 +42,5 @@ export const Avatar: AvatarComponent = Object.assign(AvatarRoot, {
   Image: AvatarImage,
   Fallback: AvatarFallback,
   Character: AvatarCharacter,
+  Badge: AvatarBadge,
 })
