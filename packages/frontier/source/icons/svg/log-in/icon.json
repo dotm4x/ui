@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "log-in",
+  "description": "Signs in.",
+  "keywords": ["log in", "sign in", "enter"],
+  "categories": ["account"],
+  "aliases": [],
+  "useCases": []
+}

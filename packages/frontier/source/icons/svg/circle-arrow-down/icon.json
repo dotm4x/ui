@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "circle-arrow-down",
+  "description": "Goes down.",
+  "keywords": ["circle arrow down", "circle"],
+  "categories": ["arrows"],
+  "aliases": [],
+  "useCases": []
+}

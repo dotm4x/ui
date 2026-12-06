@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "circle-plus",
+  "description": "Adds.",
+  "keywords": ["circle plus", "circle"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": []
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "bell-off",
+  "description": "Notifications off.",
+  "keywords": ["bell off", "mute", "silent"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": []
+}

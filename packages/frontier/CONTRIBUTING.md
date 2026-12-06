@@ -243,6 +243,10 @@ the component that first needed them.
 - Add an icon as `source/icons/svg/{name}/icon.svg` plus an `icon.json` that satisfies
   `source/icons/metadata.schema.json`. That pair is the only source: the React components, the
   barrel, and the metadata module are generated from it.
+- Every icon is a micro-interaction: its parts move, each doing what it is. The head of an arrow
+  leads its shaft, a lock drops its shackle, a mark (plus, minus, check, cross) answers inside its
+  frame. Moving only the whole icon is for an icon of a single shape; split a shape that has two
+  things to say. A test fails when an icon of several shapes moves only as one.
 - Every icon has an animation of its own, in an `animation.ts` beside its SVG that exports
   `ownMotion`. Its tracks move shapes by their order in the generated component, which groups them
   by element, keep the icon whole (no
@@ -260,6 +264,12 @@ the component that first needed them.
 - Icons are decorative: they are hidden from assistive technology, and the control that contains one
   carries the accessible name.
 - Add an icon only when no existing icon carries the meaning.
+  A second name for one drawing goes in `aliases`, not in a copy.
+- Draw families from the same pieces, so that they match: circles of radius 9, boxes from 3 to 21
+  with corners of 2, arrow heads of 4, and the same plus, minus, cross, and check in every frame.
+  A slash from 4,4 to 20,20 turns something off.
+- An icon name must not be a component name: `payment-card` and `table-grid`, not `credit-card`
+  and `table`.
 
 ## Stories
 

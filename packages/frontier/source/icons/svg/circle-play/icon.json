@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "circle-play",
+  "description": "Plays.",
+  "keywords": ["circle play", "start"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": []
+}

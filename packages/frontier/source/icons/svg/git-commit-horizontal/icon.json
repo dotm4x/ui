@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "git-commit-horizontal",
+  "description": "A commit.",
+  "keywords": ["git commit horizontal", "version", "code"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": []
+}

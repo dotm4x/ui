@@ -5,1369 +5,4568 @@ import type { IconMetadata } from './types.js'
 
 export const iconMetadata: IconMetadata[] = [
   {
-    aliases: ['a11y'],
-    categories: ['ui'],
-    component: 'Accessibility',
-    contributors: [],
-    description: 'Marks accessibility settings or information.',
-    keywords: ['accessibility', 'a11y', 'person', 'inclusive'],
-    name: 'accessibility',
-    tags: [],
-    useCases: ['accessibility settings', 'accessibility documentation'],
-  },
-  {
-    aliases: [],
-    categories: ['status'],
-    component: 'Activity',
-    contributors: [],
-    description: 'Represents activity or a pulse.',
-    keywords: ['activity', 'pulse'],
-    name: 'activity',
-    tags: [],
-    useCases: ['activity feed'],
-  },
-  {
-    aliases: [],
-    categories: ['formatting'],
-    component: 'AlignCenter',
-    contributors: [],
-    description: 'Centers text.',
-    keywords: ['align', 'center', 'editor'],
-    name: 'align-center',
-    tags: [],
-    useCases: ['centers text'],
-  },
-  {
-    aliases: [],
-    categories: ['formatting'],
-    component: 'AlignLeft',
-    contributors: [],
-    description: 'Aligns text to the left.',
-    keywords: ['align', 'left', 'editor'],
-    name: 'align-left',
-    tags: [],
-    useCases: ['aligns text to the left'],
-  },
-  {
-    aliases: [],
-    categories: ['formatting'],
-    component: 'AlignRight',
-    contributors: [],
-    description: 'Aligns text to the right.',
-    keywords: ['align', 'right', 'editor'],
-    name: 'align-right',
-    tags: [],
-    useCases: ['aligns text to the right'],
-  },
-  {
-    aliases: [],
-    categories: ['brands'],
-    component: 'Antigravity',
-    contributors: [],
-    description: 'The Antigravity logo.',
-    keywords: ['antigravity', 'brand', 'logo'],
-    name: 'antigravity',
-    tags: [],
-    useCases: ['link or action for Antigravity'],
-  },
-  {
-    aliases: [],
-    categories: ['files'],
-    component: 'Archive',
-    contributors: [],
-    description: 'Stores an item out of the way.',
-    keywords: ['archive', 'box', 'store'],
-    name: 'archive',
-    tags: [],
-    useCases: ['archive item'],
-  },
-  {
-    aliases: [],
-    categories: ['arrows'],
-    component: 'ArrowDown',
-    contributors: [],
-    description: 'Points down.',
-    keywords: ['arrow', 'down'],
-    name: 'arrow-down',
-    tags: [],
-    useCases: ['sort descending'],
-  },
-  {
-    aliases: [],
-    categories: ['arrows', 'ui'],
-    component: 'ArrowLeft',
-    contributors: [],
-    description: 'Points back to the previous destination.',
-    keywords: ['arrow', 'left', 'back', 'previous'],
-    name: 'arrow-left',
-    tags: [],
-    useCases: ['go back', 'previous'],
-  },
-  {
-    aliases: [],
-    categories: ['arrows', 'ui'],
-    component: 'ArrowRight',
-    contributors: [],
-    description: 'Points forward or to the next destination.',
-    keywords: ['arrow', 'right', 'next', 'forward'],
-    name: 'arrow-right',
-    tags: [],
-    useCases: ['next', 'go forward'],
-  },
-  {
-    aliases: [],
-    categories: ['arrows'],
-    component: 'ArrowUp',
-    contributors: [],
-    description: 'Points up.',
-    keywords: ['arrow', 'up'],
-    name: 'arrow-up',
-    tags: [],
-    useCases: ['sort ascending'],
-  },
-  {
-    aliases: [],
-    categories: ['communication'],
-    component: 'AtSign',
-    contributors: [],
-    description: 'Marks an email address or a mention.',
-    keywords: ['at', 'email', 'mention'],
-    name: 'at-sign',
-    tags: [],
-    useCases: ['email address', 'mention'],
-  },
-  {
-    aliases: [],
-    categories: ['communication'],
-    component: 'Bell',
-    contributors: [],
-    description: 'Represents notifications.',
-    keywords: ['bell', 'notification', 'alert'],
-    name: 'bell',
-    tags: [],
-    useCases: ['notifications'],
-  },
-  {
-    aliases: [],
-    categories: ['text'],
-    component: 'Bold',
-    contributors: [],
-    description: 'Applies bold emphasis to text.',
-    keywords: ['bold', 'strong', 'format'],
-    name: 'bold',
-    tags: [],
-    useCases: ['format text'],
-  },
-  {
-    aliases: ['guidelines'],
-    categories: ['files'],
-    component: 'Book',
-    contributors: [],
-    description: 'Represents reference material to read.',
-    keywords: ['book', 'guide', 'read', 'docs'],
-    name: 'book',
-    tags: [],
-    useCases: ['guidelines', 'documentation'],
-  },
-  {
-    aliases: ['robot'],
-    categories: ['ui'],
-    component: 'Bot',
-    contributors: [],
-    description: 'Marks an assistant, agent, or automation.',
-    keywords: ['bot', 'robot', 'ai', 'agent', 'assistant'],
-    name: 'bot',
-    tags: [],
-    useCases: ['AI assistant', 'agent', 'automation'],
-  },
-  {
-    aliases: [],
-    categories: ['objects'],
-    component: 'Box',
-    contributors: [],
-    description: 'Represents a package or an object.',
-    keywords: ['box', 'package'],
-    name: 'box',
-    tags: [],
-    useCases: ['package'],
-  },
-  {
-    aliases: [],
-    categories: ['time'],
-    component: 'CalendarDays',
-    contributors: [],
-    description: 'Represents a calendar with individual days.',
-    keywords: ['calendar', 'days', 'month'],
-    name: 'calendar-days',
-    tags: [],
-    useCases: ['month view'],
-  },
-  {
-    aliases: [],
-    categories: ['time'],
-    component: 'CalendarRange',
-    contributors: [],
-    description: 'Represents a span between two dates.',
-    keywords: ['calendar', 'range', 'period'],
-    name: 'calendar-range',
-    tags: [],
-    useCases: ['date range'],
-  },
-  {
-    aliases: [],
-    categories: ['actions'],
-    component: 'Captions',
-    contributors: [],
-    description: 'Toggles captions.',
-    keywords: ['captions', 'subtitles', 'cc'],
-    name: 'captions',
-    tags: [],
-    useCases: ['toggles captions'],
-  },
-  {
-    aliases: [],
-    categories: ['actions'],
-    component: 'Cast',
-    contributors: [],
-    description: 'Plays on another device.',
-    keywords: ['cast', 'airplay', 'screen'],
-    name: 'cast',
-    tags: [],
-    useCases: ['plays on another device'],
-  },
-  {
-    aliases: ['tick', 'done', 'success'],
-    categories: ['status', 'ui'],
-    component: 'Check',
-    contributors: [],
-    description: 'Confirms a value or a completed step, as in a checked box.',
-    keywords: ['check', 'tick', 'confirm', 'done', 'success'],
-    name: 'check',
-    tags: [],
-    useCases: ['checked box', 'confirmation', 'completed step'],
-  },
-  {
-    aliases: [],
-    categories: ['status'],
-    component: 'CheckCircle',
-    contributors: [],
-    description: 'Confirms that something succeeded or is complete.',
-    keywords: ['check', 'success', 'done'],
-    name: 'check-circle',
-    tags: [],
-    useCases: ['success message'],
-  },
-  {
-    aliases: [],
-    categories: ['arrows', 'ui'],
-    component: 'ChevronDown',
-    contributors: [],
-    description: 'Points down or opens a list.',
-    keywords: ['chevron', 'down', 'expand'],
-    name: 'chevron-down',
-    tags: [],
-    useCases: ['open select', 'expand'],
-  },
-  {
-    aliases: [],
-    categories: ['arrows', 'ui'],
-    component: 'ChevronLeft',
-    contributors: [],
-    description: 'Points to the left or to the previous item.',
-    keywords: ['chevron', 'left', 'previous', 'back'],
-    name: 'chevron-left',
-    tags: [],
-    useCases: ['previous page'],
-  },
-  {
-    aliases: [],
-    categories: ['arrows', 'ui'],
-    component: 'ChevronRight',
-    contributors: [],
-    description: 'Points to the right or to the next item.',
-    keywords: ['chevron', 'right', 'next'],
-    name: 'chevron-right',
-    tags: [],
-    useCases: ['next page', 'expand'],
-  },
-  {
-    aliases: [],
-    categories: ['arrows'],
-    component: 'ChevronsLeft',
-    contributors: [],
-    description: 'Jumps to the first item.',
-    keywords: ['chevrons', 'first', 'left'],
-    name: 'chevrons-left',
-    tags: [],
-    useCases: ['first page'],
-  },
-  {
-    aliases: [],
-    categories: ['arrows'],
-    component: 'ChevronsRight',
-    contributors: [],
-    description: 'Jumps to the last item.',
-    keywords: ['chevrons', 'last', 'right'],
-    name: 'chevrons-right',
-    tags: [],
-    useCases: ['last page'],
-  },
-  {
-    aliases: [],
-    categories: ['shapes'],
-    component: 'Circle',
-    contributors: [],
-    description: 'Represents an empty marker or a radio.',
-    keywords: ['circle', 'dot', 'radio'],
-    name: 'circle',
-    tags: [],
-    useCases: ['radio marker'],
-  },
-  {
-    aliases: [],
-    categories: ['ui'],
-    component: 'CircleEllipsis',
-    contributors: [],
-    description: 'Shows that more options are available.',
-    keywords: ['ellipsis', 'more', 'dots'],
-    name: 'circle-ellipsis',
-    tags: [],
-    useCases: ['more options'],
-  },
-  {
-    aliases: [],
-    categories: ['status', 'ui'],
-    component: 'CircleHelp',
-    contributors: [],
-    description: 'Offers help or an explanation.',
-    keywords: ['help', 'question', 'support'],
-    name: 'circle-help',
-    tags: [],
-    useCases: ['help text'],
-  },
-  {
-    aliases: [],
-    categories: ['status'],
-    component: 'CircleX',
-    contributors: [],
-    description: 'Marks a failure or an error.',
-    keywords: ['error', 'failed', 'close'],
-    name: 'circle-x',
-    tags: [],
-    useCases: ['error message'],
-  },
-  {
-    aliases: [],
-    categories: ['brands'],
-    component: 'Claude',
-    contributors: [],
-    description: 'The Claude logo.',
-    keywords: ['claude', 'brand', 'logo'],
-    name: 'claude',
-    tags: [],
-    useCases: ['link or action for Claude'],
-  },
-  {
-    aliases: ['orders'],
-    categories: ['commerce', 'ui'],
-    component: 'ClipboardList',
-    contributors: [],
-    description: 'Represents a list of orders, tasks, or records.',
-    keywords: ['clipboard', 'list', 'orders', 'tasks'],
-    name: 'clipboard-list',
-    tags: [],
-    useCases: ['orders tab', 'task list'],
-  },
-  {
-    aliases: [],
-    categories: ['time'],
-    component: 'Clock',
-    contributors: [],
-    description: 'Represents time of day or duration.',
-    keywords: ['clock', 'time', 'hour'],
-    name: 'clock',
-    tags: [],
-    useCases: ['time picker'],
-  },
-  {
-    aliases: [],
-    categories: ['development'],
-    component: 'Code',
-    contributors: [],
-    description: 'Represents source code.',
-    keywords: ['code', 'developer'],
-    name: 'code',
-    tags: [],
-    useCases: ['code block'],
-  },
-  {
-    aliases: [],
-    categories: ['brands'],
-    component: 'Codex',
-    contributors: [],
-    description: 'The Codex logo.',
-    keywords: ['codex', 'brand', 'logo'],
-    name: 'codex',
-    tags: [],
-    useCases: ['link or action for Codex'],
-  },
-  {
-    aliases: [],
-    categories: ['navigation'],
-    component: 'Compass',
-    contributors: [],
-    description: 'Guides the way to a destination.',
-    keywords: ['compass', 'navigate', 'direction'],
-    name: 'compass',
-    tags: [],
-    useCases: ['navigation', 'explore'],
-  },
-  {
-    aliases: [],
-    categories: ['brands'],
-    component: 'Copilot',
-    contributors: [],
-    description: 'The GitHub Copilot logo.',
-    keywords: ['copilot', 'brand', 'logo'],
-    name: 'copilot',
-    tags: [],
-    useCases: ['link or action for GitHub Copilot'],
-  },
-  {
-    aliases: [],
-    categories: ['actions'],
-    component: 'Copy',
-    contributors: [],
-    description: 'Copies content.',
-    keywords: ['copy', 'duplicate', 'clipboard'],
-    name: 'copy',
-    tags: [],
-    useCases: ['copy text'],
-  },
-  {
-    aliases: [],
-    categories: ['brands'],
-    component: 'Cursor',
-    contributors: [],
-    description: 'The Cursor logo.',
-    keywords: ['cursor', 'brand', 'logo'],
-    name: 'cursor',
-    tags: [],
-    useCases: ['link or action for Cursor'],
-  },
-  {
-    aliases: ['random'],
-    categories: ['actions'],
-    component: 'Dice',
-    contributors: [],
-    description: 'Picks something at random.',
-    keywords: ['dice', 'random', 'shuffle', 'chance'],
-    name: 'dice',
-    tags: [],
-    useCases: ['picks something at random'],
-  },
-  {
-    aliases: [],
-    categories: ['files', 'actions'],
-    component: 'Download',
-    contributors: [],
-    description: 'Brings a file or package to the device.',
-    keywords: ['download', 'install', 'save', 'file'],
-    name: 'download',
-    tags: [],
-    useCases: ['download file', 'install package'],
-  },
-  {
-    aliases: [],
-    categories: ['ui'],
-    component: 'Ellipsis',
-    contributors: [],
-    description: 'Shows that more options are available.',
-    keywords: ['ellipsis', 'more', 'dots'],
-    name: 'ellipsis',
-    tags: [],
-    useCases: ['more actions'],
-  },
-  {
-    aliases: [],
-    categories: ['actions'],
-    component: 'Eraser',
-    contributors: [],
-    description: 'Removes formatting.',
-    keywords: ['eraser', 'editor'],
-    name: 'eraser',
-    tags: [],
-    useCases: ['removes formatting'],
-  },
-  {
-    aliases: ['show', 'view'],
-    categories: ['security', 'ui'],
-    component: 'Eye',
-    contributors: [],
-    description: 'Shows hidden content.',
-    keywords: ['eye', 'show', 'view', 'visible'],
-    name: 'eye',
-    tags: [],
-    useCases: ['reveal a password', 'preview'],
-  },
-  {
-    aliases: ['hide'],
-    categories: ['security', 'ui'],
-    component: 'EyeOff',
-    contributors: [],
-    description: 'Hides visible content.',
-    keywords: ['eye', 'hide', 'hidden', 'invisible'],
-    name: 'eye-off',
-    tags: [],
-    useCases: ['conceal a password', 'hidden content'],
-  },
-  {
-    aliases: [],
-    categories: ['files'],
-    component: 'File',
-    contributors: [],
-    description: 'Represents a file.',
-    keywords: ['file', 'document'],
-    name: 'file',
-    tags: [],
-    useCases: ['file'],
-  },
-  {
-    aliases: [],
-    categories: ['files'],
-    component: 'FileAudio',
-    contributors: [],
-    description: 'Represents an audio file.',
-    keywords: ['file', 'audio', 'sound'],
-    name: 'file-audio',
-    tags: [],
-    useCases: ['audio file'],
-  },
-  {
-    aliases: [],
-    categories: ['files'],
-    component: 'FileImage',
-    contributors: [],
-    description: 'Represents an image file.',
-    keywords: ['file', 'image', 'picture'],
-    name: 'file-image',
-    tags: [],
-    useCases: ['image file'],
-  },
-  {
-    aliases: [],
-    categories: ['files'],
-    component: 'FilePlus',
-    contributors: [],
-    description: 'Adds a file.',
-    keywords: ['file', 'add', 'new'],
-    name: 'file-plus',
-    tags: [],
-    useCases: ['new file'],
-  },
-  {
-    aliases: [],
-    categories: ['files'],
-    component: 'FileText',
-    contributors: [],
-    description: 'Represents a text document.',
-    keywords: ['file', 'text', 'document'],
-    name: 'file-text',
-    tags: [],
-    useCases: ['document'],
-  },
-  {
-    aliases: [],
-    categories: ['files'],
-    component: 'FileVideo',
-    contributors: [],
-    description: 'Represents a video file.',
-    keywords: ['file', 'video', 'movie'],
-    name: 'file-video',
-    tags: [],
-    useCases: ['video file'],
-  },
-  {
-    aliases: [],
-    categories: ['files'],
-    component: 'Folder',
-    contributors: [],
-    description: 'Represents a folder.',
-    keywords: ['folder', 'directory'],
-    name: 'folder',
-    tags: [],
-    useCases: ['folder'],
-  },
-  {
-    aliases: [],
-    categories: ['files'],
-    component: 'FolderOpen',
-    contributors: [],
-    description: 'Represents an open folder or an empty collection.',
-    keywords: ['folder', 'open', 'files'],
-    name: 'folder-open',
-    tags: [],
-    useCases: ['empty folder'],
-  },
-  {
-    aliases: [],
-    categories: ['brands'],
-    component: 'Github',
-    contributors: [],
-    description: 'The GitHub logo.',
-    keywords: ['github', 'brand', 'logo'],
-    name: 'github',
-    tags: [],
-    useCases: ['link or action for GitHub'],
-  },
-  {
-    aliases: [],
-    categories: ['actions', 'ui'],
-    component: 'GripVertical',
-    contributors: [],
-    description: 'Marks a handle that is dragged to move something.',
-    keywords: ['grip', 'drag', 'handle', 'reorder'],
-    name: 'grip-vertical',
-    tags: [],
-    useCases: ['reorder', 'drag handle'],
-  },
-  {
-    aliases: [],
-    categories: ['navigation'],
-    component: 'Home',
-    contributors: [],
-    description: 'Represents the home page.',
-    keywords: ['home', 'house', 'start'],
-    name: 'home',
-    tags: [],
-    useCases: ['home page'],
-  },
-  {
-    aliases: [],
-    categories: ['actions'],
-    component: 'Hyperlink',
-    contributors: [],
-    description: 'Links to another place.',
-    keywords: ['link', 'editor'],
-    name: 'hyperlink',
-    tags: [],
-    useCases: ['links to another place'],
-  },
-  {
-    aliases: [],
-    categories: ['communication'],
-    component: 'Inbox',
-    contributors: [],
-    description: 'Represents incoming items or an empty list.',
-    keywords: ['inbox', 'mail', 'empty'],
-    name: 'inbox',
-    tags: [],
-    useCases: ['empty state'],
-  },
-  {
-    aliases: [],
-    categories: ['status'],
-    component: 'Info',
-    contributors: [],
-    description: 'Provides neutral information.',
-    keywords: ['info', 'information', 'details'],
-    name: 'info',
-    tags: [],
-    useCases: ['information message'],
-  },
-  {
-    aliases: [],
-    categories: ['text'],
-    component: 'Italic',
-    contributors: [],
-    description: 'Applies italic emphasis to text.',
-    keywords: ['italic', 'slant', 'format'],
-    name: 'italic',
-    tags: [],
-    useCases: ['format text'],
-  },
-  {
-    aliases: [],
-    categories: ['devices'],
-    component: 'Laptop',
-    contributors: [],
-    description: 'Represents a computer or the system theme.',
-    keywords: ['laptop', 'computer', 'system'],
-    name: 'laptop',
-    tags: [],
-    useCases: ['system theme'],
-  },
-  {
-    aliases: ['stack'],
-    categories: ['ui'],
-    component: 'Layers',
-    contributors: [],
-    description: 'Represents content stacked above other content.',
-    keywords: ['layers', 'stack', 'overlay'],
-    name: 'layers',
-    tags: [],
-    useCases: ['overlays', 'stacked content'],
-  },
-  {
-    aliases: [],
-    categories: ['layout'],
-    component: 'LayoutGrid',
-    contributors: [],
-    description: 'Represents a grid of items.',
-    keywords: ['grid', 'layout', 'tiles'],
-    name: 'layout-grid',
-    tags: [],
-    useCases: ['grid view'],
-  },
-  {
-    aliases: ['idea', 'tip'],
-    categories: ['content', 'ui'],
-    component: 'Lightbulb',
-    contributors: [],
-    description: 'Marks an idea, a tip, or advice.',
-    keywords: ['lightbulb', 'idea', 'tip', 'hint'],
-    name: 'lightbulb',
-    tags: [],
-    useCases: ['tip callout', 'suggestion'],
-  },
-  {
-    aliases: [],
-    categories: ['formatting'],
-    component: 'List',
-    contributors: [],
-    description: 'A bulleted list.',
-    keywords: ['list', 'editor'],
-    name: 'list',
-    tags: [],
-    useCases: ['a bulleted list'],
-  },
-  {
-    aliases: [],
-    categories: ['formatting'],
-    component: 'ListChecks',
-    contributors: [],
-    description: 'A checklist.',
-    keywords: ['list', 'checks', 'editor'],
-    name: 'list-checks',
-    tags: [],
-    useCases: ['a checklist'],
-  },
-  {
-    aliases: [],
-    categories: ['formatting'],
-    component: 'ListOrdered',
-    contributors: [],
-    description: 'A numbered list.',
-    keywords: ['list', 'ordered', 'editor'],
-    name: 'list-ordered',
-    tags: [],
-    useCases: ['a numbered list'],
-  },
-  {
-    aliases: [],
-    categories: ['status'],
-    component: 'LoaderCircle',
-    contributors: [],
-    description: 'Shows that work is in progress.',
-    keywords: ['loader', 'spinner', 'loading'],
-    name: 'loader-circle',
-    tags: [],
-    useCases: ['loading indicator'],
-  },
-  {
-    aliases: ['sign-out'],
-    categories: ['account', 'ui'],
-    component: 'LogOut',
-    contributors: [],
-    description: 'Ends the current session.',
-    keywords: ['log out', 'sign out', 'exit', 'leave'],
-    name: 'log-out',
-    tags: [],
-    useCases: ['sign out', 'leave an account'],
-  },
-  {
-    aliases: [],
-    categories: ['communication'],
-    component: 'Mail',
-    contributors: [],
-    description: 'Represents email.',
-    keywords: ['mail', 'email', 'message'],
-    name: 'mail',
-    tags: [],
-    useCases: ['email'],
-  },
-  {
-    aliases: ['location'],
-    categories: ['commerce', 'navigation'],
-    component: 'MapPin',
-    contributors: [],
-    description: 'Marks a place or an address.',
-    keywords: ['map', 'pin', 'location', 'address'],
-    name: 'map-pin',
-    tags: [],
-    useCases: ['delivery address', 'pickup point'],
-  },
-  {
-    aliases: [],
-    categories: ['actions'],
-    component: 'Maximize',
-    contributors: [],
-    description: 'Enters full screen.',
-    keywords: ['fullscreen', 'expand'],
-    name: 'maximize',
-    tags: [],
-    useCases: ['enters full screen'],
-  },
-  {
-    aliases: ['hamburger'],
-    categories: ['navigation'],
-    component: 'Menu',
-    contributors: [],
-    description: 'Opens a menu.',
-    keywords: ['menu', 'hamburger', 'navigation'],
-    name: 'menu',
-    tags: [],
-    useCases: ['opens a menu'],
-  },
-  {
-    aliases: ['chat'],
-    categories: ['communication', 'ui'],
-    component: 'MessageCircle',
-    contributors: [],
-    description: 'Represents a chat message or a conversation.',
-    keywords: ['message', 'chat', 'comment', 'conversation'],
-    name: 'message-circle',
-    tags: [],
-    useCases: ['contact by chat', 'comments'],
-  },
-  {
-    aliases: [],
-    categories: ['actions'],
-    component: 'Mic',
-    contributors: [],
-    description: 'Records sound.',
-    keywords: ['microphone', 'record', 'voice'],
-    name: 'mic',
-    tags: [],
-    useCases: ['records sound'],
-  },
-  {
-    aliases: [],
-    categories: ['actions'],
-    component: 'Minimize',
-    contributors: [],
-    description: 'Exits full screen.',
-    keywords: ['fullscreen', 'shrink'],
-    name: 'minimize',
-    tags: [],
-    useCases: ['exits full screen'],
-  },
-  {
-    aliases: [],
-    categories: ['actions', 'ui'],
-    component: 'Minus',
-    contributors: [],
-    description: 'Removes or decreases something.',
-    keywords: ['minus', 'remove', 'decrease'],
-    name: 'minus',
-    tags: [],
-    useCases: ['decrement', 'mixed state'],
-  },
-  {
-    aliases: [],
-    categories: ['theme'],
-    component: 'Moon',
-    contributors: [],
-    description: 'Represents the dark theme or night.',
-    keywords: ['moon', 'dark', 'night'],
-    name: 'moon',
-    tags: [],
-    useCases: ['dark theme'],
-  },
-  {
-    aliases: [],
-    categories: ['brands'],
-    component: 'Opencode',
-    contributors: [],
-    description: 'The opencode logo.',
-    keywords: ['opencode', 'brand', 'logo'],
-    name: 'opencode',
-    tags: [],
-    useCases: ['link or action for opencode'],
-  },
-  {
-    aliases: ['delivered'],
-    categories: ['commerce', 'status'],
-    component: 'PackageCheck',
-    contributors: [],
-    description: 'Represents a parcel that was delivered or verified.',
-    keywords: ['package', 'parcel', 'delivered', 'check'],
-    name: 'package-check',
-    tags: [],
-    useCases: ['delivered order', 'received parcel'],
-  },
-  {
-    aliases: ['theme'],
-    categories: ['ui'],
-    component: 'Palette',
-    contributors: [],
-    description: 'Represents the colors and look of an interface.',
-    keywords: ['palette', 'color', 'theme', 'style'],
-    name: 'palette',
-    tags: [],
-    useCases: ['themes', 'appearance settings'],
-  },
-  {
-    aliases: [],
-    categories: ['layout'],
-    component: 'PanelLeft',
-    contributors: [],
-    description: 'Toggles a side panel.',
-    keywords: ['panel', 'sidebar', 'left'],
-    name: 'panel-left',
-    tags: [],
-    useCases: ['sidebar toggle'],
-  },
-  {
-    aliases: [],
-    categories: ['files'],
-    component: 'Paperclip',
-    contributors: [],
-    description: 'Attaches a file.',
-    keywords: ['paperclip', 'attach'],
-    name: 'paperclip',
-    tags: [],
-    useCases: ['attachment'],
-  },
-  {
-    aliases: [],
-    categories: ['actions'],
-    component: 'Pause',
-    contributors: [],
-    description: 'Pauses media.',
-    keywords: ['pause', 'media'],
-    name: 'pause',
-    tags: [],
-    useCases: ['pauses media'],
-  },
-  {
-    aliases: [],
-    categories: ['files'],
-    component: 'Picture',
-    contributors: [],
-    description: 'A picture.',
-    keywords: ['image', 'editor'],
-    name: 'picture',
-    tags: [],
-    useCases: ['a picture'],
-  },
-  {
-    aliases: [],
-    categories: ['actions'],
-    component: 'PictureInPicture',
-    contributors: [],
-    description: 'Floats a video in a small window.',
-    keywords: ['pip', 'floating', 'video'],
-    name: 'picture-in-picture',
-    tags: [],
-    useCases: ['floats a video in a small window'],
-  },
-  {
-    aliases: ['eyedropper'],
-    categories: ['ui'],
-    component: 'Pipette',
-    contributors: [],
-    description: 'Picks a color from anywhere on the screen.',
-    keywords: ['pipette', 'eyedropper', 'color', 'sample'],
-    name: 'pipette',
-    tags: [],
-    useCases: ['color pickers', 'sampling a color'],
-  },
-  {
-    aliases: [],
-    categories: ['actions'],
-    component: 'Play',
-    contributors: [],
-    description: 'Plays media.',
-    keywords: ['play', 'start', 'media'],
-    name: 'play',
-    tags: [],
-    useCases: ['plays media'],
-  },
-  {
-    aliases: ['add', 'create', 'new'],
-    categories: ['actions', 'ui'],
-    component: 'Plus',
-    contributors: [],
-    description: 'Adds or creates something, as in a new item.',
-    keywords: ['plus', 'add', 'create', 'new', 'increase'],
-    name: 'plus',
-    tags: [],
-    useCases: ['add item', 'create new', 'increment'],
-  },
-  {
-    aliases: ['cursor'],
-    categories: ['actions', 'ui'],
-    component: 'Pointer',
-    contributors: [],
-    description: 'Represents a pointer that triggers an action.',
-    keywords: ['pointer', 'cursor', 'click'],
-    name: 'pointer',
-    tags: [],
-    useCases: ['actions', 'interaction'],
-  },
-  {
-    aliases: [],
-    categories: ['formatting'],
-    component: 'Quote',
-    contributors: [],
-    description: 'Quotes someone.',
-    keywords: ['quote', 'editor'],
-    name: 'quote',
-    tags: [],
-    useCases: ['quotes someone'],
-  },
-  {
-    aliases: [],
-    categories: ['actions'],
-    component: 'Redo',
-    contributors: [],
-    description: 'Does it again.',
-    keywords: ['redo', 'editor'],
-    name: 'redo',
-    tags: [],
-    useCases: ['does it again'],
-  },
-  {
-    aliases: [],
-    categories: ['actions'],
-    component: 'Repeat',
-    contributors: [],
-    description: 'Repeats playback.',
-    keywords: ['repeat', 'loop'],
-    name: 'repeat',
-    tags: [],
-    useCases: ['repeats playback'],
-  },
-  {
-    aliases: [],
-    categories: ['actions'],
-    component: 'RotateCcw',
-    contributors: [],
-    description: 'Goes back a few seconds.',
-    keywords: ['rewind', 'back', 'replay'],
-    name: 'rotate-ccw',
-    tags: [],
-    useCases: ['goes back a few seconds'],
-  },
-  {
-    aliases: [],
-    categories: ['actions'],
-    component: 'RotateCw',
-    contributors: [],
-    description: 'Goes forward a few seconds.',
-    keywords: ['forward', 'skip', 'redo'],
-    name: 'rotate-cw',
-    tags: [],
-    useCases: ['goes forward a few seconds'],
-  },
-  {
-    aliases: ['find', 'magnifying-glass', 'lookup'],
-    categories: ['navigation', 'ui'],
-    component: 'Search',
-    contributors: [],
-    description: 'Finds content, as in a search field or a lookup action.',
-    keywords: ['search', 'find', 'magnifying glass', 'lookup', 'query'],
-    name: 'search',
-    tags: [],
-    useCases: ['search input', 'find', 'filter'],
-  },
-  {
-    aliases: [],
-    categories: ['status'],
-    component: 'SearchX',
-    contributors: [],
-    description: 'Shows that a search found nothing.',
-    keywords: ['search', 'empty', 'no results'],
-    name: 'search-x',
-    tags: [],
-    useCases: ['no results'],
-  },
-  {
-    aliases: [],
-    categories: ['ui'],
-    component: 'Settings',
-    contributors: [],
-    description: 'Opens settings.',
-    keywords: ['settings', 'gear', 'preferences'],
-    name: 'settings',
-    tags: [],
-    useCases: ['settings'],
-  },
-  {
-    aliases: ['icons', 'symbols'],
-    categories: ['design'],
-    component: 'Shapes',
-    contributors: [],
-    description: 'A triangle, a circle, and a square that stand for a set of icons.',
-    keywords: ['shapes', 'icons', 'glyphs', 'geometry'],
-    name: 'shapes',
-    tags: [],
-    useCases: ['icon library', 'icon set'],
-  },
-  {
-    aliases: ['cart'],
-    categories: ['commerce', 'ui'],
-    component: 'ShoppingCart',
-    contributors: [],
-    description: 'Represents a shopping cart.',
-    keywords: ['shopping', 'cart', 'basket', 'checkout'],
-    name: 'shopping-cart',
-    tags: [],
-    useCases: ['open the cart', 'checkout', 'add to cart'],
-  },
-  {
-    aliases: [],
-    categories: ['actions'],
-    component: 'SkipBack',
-    contributors: [],
-    description: 'Goes to the previous track.',
-    keywords: ['previous', 'track'],
-    name: 'skip-back',
-    tags: [],
-    useCases: ['goes to the previous track'],
-  },
-  {
-    aliases: [],
-    categories: ['actions'],
-    component: 'SkipForward',
-    contributors: [],
-    description: 'Goes to the next track.',
-    keywords: ['next', 'track'],
-    name: 'skip-forward',
-    tags: [],
-    useCases: ['goes to the next track'],
-  },
-  {
-    aliases: [],
-    categories: ['ui'],
-    component: 'Smile',
-    contributors: [],
-    description: 'A smiling face, for emoji and reactions.',
-    keywords: ['smile', 'emoji', 'face', 'reaction'],
-    name: 'smile',
-    tags: [],
-    useCases: ['emoji picker', 'reaction'],
-  },
-  {
-    aliases: [],
-    categories: ['ui'],
-    component: 'Sparkles',
-    contributors: [],
-    description: 'Marks something new or highlighted.',
-    keywords: ['sparkles', 'new', 'magic'],
-    name: 'sparkles',
-    tags: [],
-    useCases: ['new feature'],
-  },
-  {
-    aliases: [],
-    categories: ['actions'],
-    component: 'SquarePen',
-    contributors: [],
-    description: 'Edits content.',
-    keywords: ['edit', 'pen', 'write'],
-    name: 'square-pen',
-    tags: [],
-    useCases: ['edit item'],
-  },
-  {
-    aliases: ['favorite'],
-    categories: ['ui'],
-    component: 'Star',
-    contributors: [],
-    description: 'Marks something as a favorite, or shows a rating.',
-    keywords: ['star', 'favorite', 'rating', 'bookmark'],
-    name: 'star',
-    tags: [],
-    useCases: ['ratings', 'favorites'],
-  },
-  {
-    aliases: [],
-    categories: ['actions'],
-    component: 'Stop',
-    contributors: [],
-    description: 'Stops recording or playback.',
-    keywords: ['stop', 'end'],
-    name: 'stop',
-    tags: [],
-    useCases: ['stops recording or playback'],
-  },
-  {
-    aliases: ['shop'],
-    categories: ['commerce', 'navigation'],
-    component: 'Store',
-    contributors: [],
-    description: 'Represents a shop or a storefront.',
-    keywords: ['store', 'shop', 'storefront', 'retail'],
-    name: 'store',
-    tags: [],
-    useCases: ['store tab', 'pickup in store'],
-  },
-  {
-    aliases: [],
-    categories: ['formatting'],
-    component: 'Strikethrough',
-    contributors: [],
-    description: 'Crosses text out.',
-    keywords: ['strikethrough', 'editor'],
-    name: 'strikethrough',
-    tags: [],
-    useCases: ['crosses text out'],
-  },
-  {
-    aliases: [],
-    categories: ['theme'],
-    component: 'Sun',
-    contributors: [],
-    description: 'Represents the light theme or day.',
-    keywords: ['sun', 'light', 'day'],
-    name: 'sun',
-    tags: [],
-    useCases: ['light theme'],
-  },
-  {
-    aliases: [],
-    categories: ['actions'],
-    component: 'Trash',
-    contributors: [],
-    description: 'Deletes something.',
-    keywords: ['delete', 'remove', 'bin'],
-    name: 'trash',
-    tags: [],
-    useCases: ['deletes something'],
-  },
-  {
-    aliases: [],
-    categories: ['status'],
-    component: 'TriangleAlert',
-    contributors: [],
-    description: 'Warns about a risk or a problem.',
-    keywords: ['warning', 'alert', 'caution'],
-    name: 'triangle-alert',
-    tags: [],
-    useCases: ['warning message'],
-  },
-  {
-    aliases: ['shipping', 'delivery'],
-    categories: ['commerce', 'status'],
-    component: 'Truck',
-    contributors: [],
-    description: 'Represents shipping or delivery.',
-    keywords: ['truck', 'shipping', 'delivery', 'transport'],
-    name: 'truck',
-    tags: [],
-    useCases: ['shipping method', 'order in transit'],
-  },
-  {
-    aliases: ['font', 'typography'],
-    categories: ['text'],
-    component: 'Typeface',
-    contributors: [],
-    description: 'A capital and a lowercase letter that stand for a typeface.',
-    keywords: ['typeface', 'font', 'typography', 'letters', 'case'],
-    name: 'typeface',
-    tags: [],
-    useCases: ['typeface settings', 'font picker'],
-  },
-  {
-    aliases: [],
-    categories: ['text'],
-    component: 'Underline',
-    contributors: [],
-    description: 'Underlines text.',
-    keywords: ['underline', 'format'],
-    name: 'underline',
-    tags: [],
-    useCases: ['format text'],
-  },
-  {
-    aliases: [],
-    categories: ['actions'],
-    component: 'Undo',
-    contributors: [],
-    description: 'Reverts the last change.',
-    keywords: ['undo', 'back', 'revert'],
-    name: 'undo',
-    tags: [],
-    useCases: ['undo a stroke'],
-  },
-  {
-    aliases: [],
-    categories: ['files', 'actions'],
-    component: 'Upload',
-    contributors: [],
-    description: 'Sends a file to a destination.',
-    keywords: ['upload', 'send', 'file'],
-    name: 'upload',
-    tags: [],
-    useCases: ['upload file'],
-  },
-  {
-    aliases: [],
-    categories: ['people'],
-    component: 'UserPlus',
-    contributors: [],
-    description: 'Adds a person.',
-    keywords: ['user', 'add', 'invite'],
-    name: 'user-plus',
-    tags: [],
-    useCases: ['invite user'],
-  },
-  {
-    aliases: [],
-    categories: ['people'],
-    component: 'UserRound',
-    contributors: [],
-    description: 'Represents a person or an account.',
-    keywords: ['user', 'person', 'account'],
-    name: 'user-round',
-    tags: [],
-    useCases: ['profile', 'avatar fallback'],
-  },
-  {
-    aliases: [],
-    categories: ['actions'],
-    component: 'Volume',
-    contributors: [],
-    description: 'Represents sound.',
-    keywords: ['volume', 'sound', 'speaker'],
-    name: 'volume',
-    tags: [],
-    useCases: ['represents sound'],
-  },
-  {
-    aliases: [],
-    categories: ['actions'],
-    component: 'VolumeOff',
-    contributors: [],
-    description: 'Represents muted sound.',
-    keywords: ['mute', 'silent', 'speaker'],
-    name: 'volume-off',
-    tags: [],
-    useCases: ['represents muted sound'],
-  },
-  {
-    aliases: ['close', 'dismiss', 'cancel', 'clear'],
-    categories: ['actions', 'ui'],
-    component: 'X',
-    contributors: [],
-    description: 'Closes, dismisses, or removes something.',
-    keywords: ['x', 'close', 'dismiss', 'cancel', 'remove', 'clear'],
-    name: 'x',
-    tags: [],
-    useCases: ['clear input', 'dismiss', 'remove item'],
-  },
+    "aliases": [
+      "a11y"
+    ],
+    "categories": [
+      "ui"
+    ],
+    "component": "Accessibility",
+    "contributors": [],
+    "description": "Marks accessibility settings or information.",
+    "keywords": [
+      "accessibility",
+      "a11y",
+      "person",
+      "inclusive"
+    ],
+    "name": "accessibility",
+    "tags": [],
+    "useCases": [
+      "accessibility settings",
+      "accessibility documentation"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "Activity",
+    "contributors": [],
+    "description": "Represents activity or a pulse.",
+    "keywords": [
+      "activity",
+      "pulse"
+    ],
+    "name": "activity",
+    "tags": [],
+    "useCases": [
+      "activity feed"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "formatting"
+    ],
+    "component": "AlignCenter",
+    "contributors": [],
+    "description": "Centers text.",
+    "keywords": [
+      "align",
+      "center",
+      "editor"
+    ],
+    "name": "align-center",
+    "tags": [],
+    "useCases": [
+      "centers text"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "formatting"
+    ],
+    "component": "AlignLeft",
+    "contributors": [],
+    "description": "Aligns text to the left.",
+    "keywords": [
+      "align",
+      "left",
+      "editor"
+    ],
+    "name": "align-left",
+    "tags": [],
+    "useCases": [
+      "aligns text to the left"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "formatting"
+    ],
+    "component": "AlignRight",
+    "contributors": [],
+    "description": "Aligns text to the right.",
+    "keywords": [
+      "align",
+      "right",
+      "editor"
+    ],
+    "name": "align-right",
+    "tags": [],
+    "useCases": [
+      "aligns text to the right"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "brands"
+    ],
+    "component": "Antigravity",
+    "contributors": [],
+    "description": "The Antigravity logo.",
+    "keywords": [
+      "antigravity",
+      "brand",
+      "logo"
+    ],
+    "name": "antigravity",
+    "tags": [],
+    "useCases": [
+      "link or action for Antigravity"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "Archive",
+    "contributors": [],
+    "description": "Stores an item out of the way.",
+    "keywords": [
+      "archive",
+      "box",
+      "store"
+    ],
+    "name": "archive",
+    "tags": [],
+    "useCases": [
+      "archive item"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "ArrowDown",
+    "contributors": [],
+    "description": "Points down.",
+    "keywords": [
+      "arrow",
+      "down"
+    ],
+    "name": "arrow-down",
+    "tags": [],
+    "useCases": [
+      "sort descending"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "ArrowDownLeft",
+    "contributors": [],
+    "description": "Points down left.",
+    "keywords": [
+      "arrow down left",
+      "direction"
+    ],
+    "name": "arrow-down-left",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "ArrowDownRight",
+    "contributors": [],
+    "description": "Points down right.",
+    "keywords": [
+      "arrow down right",
+      "direction"
+    ],
+    "name": "arrow-down-right",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows",
+      "ui"
+    ],
+    "component": "ArrowLeft",
+    "contributors": [],
+    "description": "Points back to the previous destination.",
+    "keywords": [
+      "arrow",
+      "left",
+      "back",
+      "previous"
+    ],
+    "name": "arrow-left",
+    "tags": [],
+    "useCases": [
+      "go back",
+      "previous"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "ArrowLeftRight",
+    "contributors": [],
+    "description": "Goes both ways.",
+    "keywords": [
+      "arrow left right",
+      "swap",
+      "exchange"
+    ],
+    "name": "arrow-left-right",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows",
+      "ui"
+    ],
+    "component": "ArrowRight",
+    "contributors": [],
+    "description": "Points forward or to the next destination.",
+    "keywords": [
+      "arrow",
+      "right",
+      "next",
+      "forward"
+    ],
+    "name": "arrow-right",
+    "tags": [],
+    "useCases": [
+      "next",
+      "go forward"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "ArrowUp",
+    "contributors": [],
+    "description": "Points up.",
+    "keywords": [
+      "arrow",
+      "up"
+    ],
+    "name": "arrow-up",
+    "tags": [],
+    "useCases": [
+      "sort ascending"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "ArrowUpDown",
+    "contributors": [],
+    "description": "Goes up and down.",
+    "keywords": [
+      "arrow up down",
+      "sort",
+      "swap"
+    ],
+    "name": "arrow-up-down",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "ArrowUpLeft",
+    "contributors": [],
+    "description": "Points up left.",
+    "keywords": [
+      "arrow up left",
+      "direction"
+    ],
+    "name": "arrow-up-left",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "ArrowUpRight",
+    "contributors": [],
+    "description": "Points up right.",
+    "keywords": [
+      "arrow up right",
+      "direction"
+    ],
+    "name": "arrow-up-right",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "text"
+    ],
+    "component": "Asterisk",
+    "contributors": [],
+    "description": "An asterisk.",
+    "keywords": [
+      "asterisk",
+      "required",
+      "star"
+    ],
+    "name": "asterisk",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "AtSign",
+    "contributors": [],
+    "description": "Marks an email address or a mention.",
+    "keywords": [
+      "at",
+      "email",
+      "mention"
+    ],
+    "name": "at-sign",
+    "tags": [],
+    "useCases": [
+      "email address",
+      "mention"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "Ban",
+    "contributors": [],
+    "description": "Not allowed.",
+    "keywords": [
+      "ban",
+      "block",
+      "forbidden"
+    ],
+    "name": "ban",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "Battery",
+    "contributors": [],
+    "description": "A battery.",
+    "keywords": [
+      "battery",
+      "power",
+      "charge"
+    ],
+    "name": "battery",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "Bell",
+    "contributors": [],
+    "description": "Represents notifications.",
+    "keywords": [
+      "bell",
+      "notification",
+      "alert"
+    ],
+    "name": "bell",
+    "tags": [],
+    "useCases": [
+      "notifications"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "BellMinus",
+    "contributors": [],
+    "description": "Removes a notification.",
+    "keywords": [
+      "bell minus",
+      "unsubscribe"
+    ],
+    "name": "bell-minus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "BellOff",
+    "contributors": [],
+    "description": "Notifications off.",
+    "keywords": [
+      "bell off",
+      "mute",
+      "silent"
+    ],
+    "name": "bell-off",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "BellPlus",
+    "contributors": [],
+    "description": "Adds a notification.",
+    "keywords": [
+      "bell plus",
+      "subscribe"
+    ],
+    "name": "bell-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "text"
+    ],
+    "component": "Bold",
+    "contributors": [],
+    "description": "Applies bold emphasis to text.",
+    "keywords": [
+      "bold",
+      "strong",
+      "format"
+    ],
+    "name": "bold",
+    "tags": [],
+    "useCases": [
+      "format text"
+    ]
+  },
+  {
+    "aliases": [
+      "guidelines"
+    ],
+    "categories": [
+      "files"
+    ],
+    "component": "Book",
+    "contributors": [],
+    "description": "Represents reference material to read.",
+    "keywords": [
+      "book",
+      "guide",
+      "read",
+      "docs"
+    ],
+    "name": "book",
+    "tags": [],
+    "useCases": [
+      "guidelines",
+      "documentation"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
+    "component": "Bookmark",
+    "contributors": [],
+    "description": "Keeps for later.",
+    "keywords": [
+      "bookmark",
+      "save",
+      "favorite"
+    ],
+    "name": "bookmark",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
+    "component": "BookmarkPlus",
+    "contributors": [],
+    "description": "Adds a bookmark.",
+    "keywords": [
+      "bookmark plus",
+      "save"
+    ],
+    "name": "bookmark-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [
+      "robot"
+    ],
+    "categories": [
+      "ui"
+    ],
+    "component": "Bot",
+    "contributors": [],
+    "description": "Marks an assistant, agent, or automation.",
+    "keywords": [
+      "bot",
+      "robot",
+      "ai",
+      "agent",
+      "assistant"
+    ],
+    "name": "bot",
+    "tags": [],
+    "useCases": [
+      "AI assistant",
+      "agent",
+      "automation"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "objects"
+    ],
+    "component": "Box",
+    "contributors": [],
+    "description": "Represents a package or an object.",
+    "keywords": [
+      "box",
+      "package"
+    ],
+    "name": "box",
+    "tags": [],
+    "useCases": [
+      "package"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "time"
+    ],
+    "component": "CalendarCheck",
+    "contributors": [],
+    "description": "A confirmed date.",
+    "keywords": [
+      "calendar check",
+      "done"
+    ],
+    "name": "calendar-check",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "time"
+    ],
+    "component": "CalendarDays",
+    "contributors": [],
+    "description": "Represents a calendar with individual days.",
+    "keywords": [
+      "calendar",
+      "days",
+      "month"
+    ],
+    "name": "calendar-days",
+    "tags": [],
+    "useCases": [
+      "month view"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "time"
+    ],
+    "component": "CalendarPlus",
+    "contributors": [],
+    "description": "Adds an event.",
+    "keywords": [
+      "calendar plus",
+      "event"
+    ],
+    "name": "calendar-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "time"
+    ],
+    "component": "CalendarRange",
+    "contributors": [],
+    "description": "Represents a span between two dates.",
+    "keywords": [
+      "calendar",
+      "range",
+      "period"
+    ],
+    "name": "calendar-range",
+    "tags": [],
+    "useCases": [
+      "date range"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "Camera",
+    "contributors": [],
+    "description": "A camera.",
+    "keywords": [
+      "camera",
+      "photo"
+    ],
+    "name": "camera",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Captions",
+    "contributors": [],
+    "description": "Toggles captions.",
+    "keywords": [
+      "captions",
+      "subtitles",
+      "cc"
+    ],
+    "name": "captions",
+    "tags": [],
+    "useCases": [
+      "toggles captions"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Cast",
+    "contributors": [],
+    "description": "Plays on another device.",
+    "keywords": [
+      "cast",
+      "airplay",
+      "screen"
+    ],
+    "name": "cast",
+    "tags": [],
+    "useCases": [
+      "plays on another device"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
+    "component": "ChartColumn",
+    "contributors": [],
+    "description": "A column chart.",
+    "keywords": [
+      "chart column",
+      "bar",
+      "statistics"
+    ],
+    "name": "chart-column",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
+    "component": "ChartLine",
+    "contributors": [],
+    "description": "A line chart.",
+    "keywords": [
+      "chart line",
+      "graph",
+      "statistics"
+    ],
+    "name": "chart-line",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
+    "component": "ChartPie",
+    "contributors": [],
+    "description": "A pie chart.",
+    "keywords": [
+      "chart pie",
+      "share",
+      "statistics"
+    ],
+    "name": "chart-pie",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [
+      "tick",
+      "done",
+      "success"
+    ],
+    "categories": [
+      "status",
+      "ui"
+    ],
+    "component": "Check",
+    "contributors": [],
+    "description": "Confirms a value or a completed step, as in a checked box.",
+    "keywords": [
+      "check",
+      "tick",
+      "confirm",
+      "done",
+      "success"
+    ],
+    "name": "check",
+    "tags": [],
+    "useCases": [
+      "checked box",
+      "confirmation",
+      "completed step"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "CheckCircle",
+    "contributors": [],
+    "description": "Confirms that something succeeded or is complete.",
+    "keywords": [
+      "check",
+      "success",
+      "done"
+    ],
+    "name": "check-circle",
+    "tags": [],
+    "useCases": [
+      "success message"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows",
+      "ui"
+    ],
+    "component": "ChevronDown",
+    "contributors": [],
+    "description": "Points down or opens a list.",
+    "keywords": [
+      "chevron",
+      "down",
+      "expand"
+    ],
+    "name": "chevron-down",
+    "tags": [],
+    "useCases": [
+      "open select",
+      "expand"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows",
+      "ui"
+    ],
+    "component": "ChevronLeft",
+    "contributors": [],
+    "description": "Points to the left or to the previous item.",
+    "keywords": [
+      "chevron",
+      "left",
+      "previous",
+      "back"
+    ],
+    "name": "chevron-left",
+    "tags": [],
+    "useCases": [
+      "previous page"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows",
+      "ui"
+    ],
+    "component": "ChevronRight",
+    "contributors": [],
+    "description": "Points to the right or to the next item.",
+    "keywords": [
+      "chevron",
+      "right",
+      "next"
+    ],
+    "name": "chevron-right",
+    "tags": [],
+    "useCases": [
+      "next page",
+      "expand"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "ChevronUp",
+    "contributors": [],
+    "description": "Points up.",
+    "keywords": [
+      "chevron up",
+      "collapse"
+    ],
+    "name": "chevron-up",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "ChevronsDown",
+    "contributors": [],
+    "description": "Goes far down.",
+    "keywords": [
+      "chevrons down",
+      "bottom"
+    ],
+    "name": "chevrons-down",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "ChevronsLeft",
+    "contributors": [],
+    "description": "Jumps to the first item.",
+    "keywords": [
+      "chevrons",
+      "first",
+      "left"
+    ],
+    "name": "chevrons-left",
+    "tags": [],
+    "useCases": [
+      "first page"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "ChevronsRight",
+    "contributors": [],
+    "description": "Jumps to the last item.",
+    "keywords": [
+      "chevrons",
+      "last",
+      "right"
+    ],
+    "name": "chevrons-right",
+    "tags": [],
+    "useCases": [
+      "last page"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "ChevronsUp",
+    "contributors": [],
+    "description": "Goes far up.",
+    "keywords": [
+      "chevrons up",
+      "top"
+    ],
+    "name": "chevrons-up",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "ChevronsUpDown",
+    "contributors": [],
+    "description": "Opens in both directions.",
+    "keywords": [
+      "chevrons up down",
+      "select",
+      "sort"
+    ],
+    "name": "chevrons-up-down",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "shapes"
+    ],
+    "component": "Circle",
+    "contributors": [],
+    "description": "Represents an empty marker or a radio.",
+    "keywords": [
+      "circle",
+      "dot",
+      "radio"
+    ],
+    "name": "circle",
+    "tags": [],
+    "useCases": [
+      "radio marker"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "CircleAlert",
+    "contributors": [],
+    "description": "An alert.",
+    "keywords": [
+      "circle alert",
+      "circle"
+    ],
+    "name": "circle-alert",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "CircleArrowDown",
+    "contributors": [],
+    "description": "Goes down.",
+    "keywords": [
+      "circle arrow down",
+      "circle"
+    ],
+    "name": "circle-arrow-down",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "CircleArrowLeft",
+    "contributors": [],
+    "description": "Goes left.",
+    "keywords": [
+      "circle arrow left",
+      "circle"
+    ],
+    "name": "circle-arrow-left",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "CircleArrowRight",
+    "contributors": [],
+    "description": "Goes right.",
+    "keywords": [
+      "circle arrow right",
+      "circle"
+    ],
+    "name": "circle-arrow-right",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "CircleArrowUp",
+    "contributors": [],
+    "description": "Goes up.",
+    "keywords": [
+      "circle arrow up",
+      "circle"
+    ],
+    "name": "circle-arrow-up",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "CircleDot",
+    "contributors": [],
+    "description": "A point of focus.",
+    "keywords": [
+      "circle dot",
+      "circle"
+    ],
+    "name": "circle-dot",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "ui"
+    ],
+    "component": "CircleEllipsis",
+    "contributors": [],
+    "description": "Shows that more options are available.",
+    "keywords": [
+      "ellipsis",
+      "more",
+      "dots"
+    ],
+    "name": "circle-ellipsis",
+    "tags": [],
+    "useCases": [
+      "more options"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status",
+      "ui"
+    ],
+    "component": "CircleHelp",
+    "contributors": [],
+    "description": "Offers help or an explanation.",
+    "keywords": [
+      "help",
+      "question",
+      "support"
+    ],
+    "name": "circle-help",
+    "tags": [],
+    "useCases": [
+      "help text"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "CircleMinus",
+    "contributors": [],
+    "description": "Removes.",
+    "keywords": [
+      "circle minus",
+      "circle"
+    ],
+    "name": "circle-minus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "CirclePause",
+    "contributors": [],
+    "description": "Pauses.",
+    "keywords": [
+      "circle pause",
+      "wait"
+    ],
+    "name": "circle-pause",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "CirclePlay",
+    "contributors": [],
+    "description": "Plays.",
+    "keywords": [
+      "circle play",
+      "start"
+    ],
+    "name": "circle-play",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "CirclePlus",
+    "contributors": [],
+    "description": "Adds.",
+    "keywords": [
+      "circle plus",
+      "circle"
+    ],
+    "name": "circle-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "people"
+    ],
+    "component": "CircleUser",
+    "contributors": [],
+    "description": "A person in a circle.",
+    "keywords": [
+      "circle user",
+      "avatar",
+      "account"
+    ],
+    "name": "circle-user",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "CircleX",
+    "contributors": [],
+    "description": "Marks a failure or an error.",
+    "keywords": [
+      "error",
+      "failed",
+      "close"
+    ],
+    "name": "circle-x",
+    "tags": [],
+    "useCases": [
+      "error message"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "brands"
+    ],
+    "component": "Claude",
+    "contributors": [],
+    "description": "The Claude logo.",
+    "keywords": [
+      "claude",
+      "brand",
+      "logo"
+    ],
+    "name": "claude",
+    "tags": [],
+    "useCases": [
+      "link or action for Claude"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Clipboard",
+    "contributors": [],
+    "description": "A clipboard.",
+    "keywords": [
+      "clipboard",
+      "paste",
+      "copy"
+    ],
+    "name": "clipboard",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "ClipboardCheck",
+    "contributors": [],
+    "description": "Copied or done.",
+    "keywords": [
+      "clipboard check",
+      "done",
+      "copy"
+    ],
+    "name": "clipboard-check",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [
+      "orders"
+    ],
+    "categories": [
+      "commerce",
+      "ui"
+    ],
+    "component": "ClipboardList",
+    "contributors": [],
+    "description": "Represents a list of orders, tasks, or records.",
+    "keywords": [
+      "clipboard",
+      "list",
+      "orders",
+      "tasks"
+    ],
+    "name": "clipboard-list",
+    "tags": [],
+    "useCases": [
+      "orders tab",
+      "task list"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "time"
+    ],
+    "component": "Clock",
+    "contributors": [],
+    "description": "Represents time of day or duration.",
+    "keywords": [
+      "clock",
+      "time",
+      "hour"
+    ],
+    "name": "clock",
+    "tags": [],
+    "useCases": [
+      "time picker"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "development"
+    ],
+    "component": "Code",
+    "contributors": [],
+    "description": "Represents source code.",
+    "keywords": [
+      "code",
+      "developer"
+    ],
+    "name": "code",
+    "tags": [],
+    "useCases": [
+      "code block"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "brands"
+    ],
+    "component": "Codex",
+    "contributors": [],
+    "description": "The Codex logo.",
+    "keywords": [
+      "codex",
+      "brand",
+      "logo"
+    ],
+    "name": "codex",
+    "tags": [],
+    "useCases": [
+      "link or action for Codex"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
+    "component": "Columns2",
+    "contributors": [],
+    "description": "Two columns.",
+    "keywords": [
+      "columns 2",
+      "split"
+    ],
+    "name": "columns-2",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "navigation"
+    ],
+    "component": "Compass",
+    "contributors": [],
+    "description": "Guides the way to a destination.",
+    "keywords": [
+      "compass",
+      "navigate",
+      "direction"
+    ],
+    "name": "compass",
+    "tags": [],
+    "useCases": [
+      "navigation",
+      "explore"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "people"
+    ],
+    "component": "Contact",
+    "contributors": [],
+    "description": "A contact card.",
+    "keywords": [
+      "contact",
+      "card",
+      "address"
+    ],
+    "name": "contact",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "brands"
+    ],
+    "component": "Copilot",
+    "contributors": [],
+    "description": "The GitHub Copilot logo.",
+    "keywords": [
+      "copilot",
+      "brand",
+      "logo"
+    ],
+    "name": "copilot",
+    "tags": [],
+    "useCases": [
+      "link or action for GitHub Copilot"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Copy",
+    "contributors": [],
+    "description": "Copies content.",
+    "keywords": [
+      "copy",
+      "duplicate",
+      "clipboard"
+    ],
+    "name": "copy",
+    "tags": [],
+    "useCases": [
+      "copy text"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "CornerDownLeft",
+    "contributors": [],
+    "description": "Turns a corner.",
+    "keywords": [
+      "corner down left",
+      "return",
+      "turn"
+    ],
+    "name": "corner-down-left",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "CornerDownRight",
+    "contributors": [],
+    "description": "Turns a corner.",
+    "keywords": [
+      "corner down right",
+      "return",
+      "turn"
+    ],
+    "name": "corner-down-right",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "CornerUpLeft",
+    "contributors": [],
+    "description": "Turns a corner.",
+    "keywords": [
+      "corner up left",
+      "return",
+      "turn"
+    ],
+    "name": "corner-up-left",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "CornerUpRight",
+    "contributors": [],
+    "description": "Turns a corner.",
+    "keywords": [
+      "corner up right",
+      "return",
+      "turn"
+    ],
+    "name": "corner-up-right",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "development"
+    ],
+    "component": "Cpu",
+    "contributors": [],
+    "description": "A processor.",
+    "keywords": [
+      "cpu",
+      "chip",
+      "processor"
+    ],
+    "name": "cpu",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "brands"
+    ],
+    "component": "Cursor",
+    "contributors": [],
+    "description": "The Cursor logo.",
+    "keywords": [
+      "cursor",
+      "brand",
+      "logo"
+    ],
+    "name": "cursor",
+    "tags": [],
+    "useCases": [
+      "link or action for Cursor"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "development"
+    ],
+    "component": "Database",
+    "contributors": [],
+    "description": "A database.",
+    "keywords": [
+      "database",
+      "storage",
+      "data"
+    ],
+    "name": "database",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [
+      "random"
+    ],
+    "categories": [
+      "actions"
+    ],
+    "component": "Dice",
+    "contributors": [],
+    "description": "Picks something at random.",
+    "keywords": [
+      "dice",
+      "random",
+      "shuffle",
+      "chance"
+    ],
+    "name": "dice",
+    "tags": [],
+    "useCases": [
+      "picks something at random"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files",
+      "actions"
+    ],
+    "component": "Download",
+    "contributors": [],
+    "description": "Brings a file or package to the device.",
+    "keywords": [
+      "download",
+      "install",
+      "save",
+      "file"
+    ],
+    "name": "download",
+    "tags": [],
+    "useCases": [
+      "download file",
+      "install package"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "ui"
+    ],
+    "component": "Ellipsis",
+    "contributors": [],
+    "description": "Shows that more options are available.",
+    "keywords": [
+      "ellipsis",
+      "more",
+      "dots"
+    ],
+    "name": "ellipsis",
+    "tags": [],
+    "useCases": [
+      "more actions"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Eraser",
+    "contributors": [],
+    "description": "Removes formatting.",
+    "keywords": [
+      "eraser",
+      "editor"
+    ],
+    "name": "eraser",
+    "tags": [],
+    "useCases": [
+      "removes formatting"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Expand",
+    "contributors": [],
+    "description": "Grows to the corners.",
+    "keywords": [
+      "expand",
+      "enlarge",
+      "fullscreen"
+    ],
+    "name": "expand",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "navigation"
+    ],
+    "component": "ExternalLink",
+    "contributors": [],
+    "description": "Opens somewhere else.",
+    "keywords": [
+      "external link",
+      "open",
+      "new tab"
+    ],
+    "name": "external-link",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [
+      "show",
+      "view"
+    ],
+    "categories": [
+      "security",
+      "ui"
+    ],
+    "component": "Eye",
+    "contributors": [],
+    "description": "Shows hidden content.",
+    "keywords": [
+      "eye",
+      "show",
+      "view",
+      "visible"
+    ],
+    "name": "eye",
+    "tags": [],
+    "useCases": [
+      "reveal a password",
+      "preview"
+    ]
+  },
+  {
+    "aliases": [
+      "hide"
+    ],
+    "categories": [
+      "security",
+      "ui"
+    ],
+    "component": "EyeOff",
+    "contributors": [],
+    "description": "Hides visible content.",
+    "keywords": [
+      "eye",
+      "hide",
+      "hidden",
+      "invisible"
+    ],
+    "name": "eye-off",
+    "tags": [],
+    "useCases": [
+      "conceal a password",
+      "hidden content"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "File",
+    "contributors": [],
+    "description": "Represents a file.",
+    "keywords": [
+      "file",
+      "document"
+    ],
+    "name": "file",
+    "tags": [],
+    "useCases": [
+      "file"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FileAudio",
+    "contributors": [],
+    "description": "Represents an audio file.",
+    "keywords": [
+      "file",
+      "audio",
+      "sound"
+    ],
+    "name": "file-audio",
+    "tags": [],
+    "useCases": [
+      "audio file"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FileCheck",
+    "contributors": [],
+    "description": "A checked file.",
+    "keywords": [
+      "file check",
+      "document"
+    ],
+    "name": "file-check",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FileImage",
+    "contributors": [],
+    "description": "Represents an image file.",
+    "keywords": [
+      "file",
+      "image",
+      "picture"
+    ],
+    "name": "file-image",
+    "tags": [],
+    "useCases": [
+      "image file"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FileMinus",
+    "contributors": [],
+    "description": "Removes from a file.",
+    "keywords": [
+      "file minus",
+      "document"
+    ],
+    "name": "file-minus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FilePlus",
+    "contributors": [],
+    "description": "Adds a file.",
+    "keywords": [
+      "file",
+      "add",
+      "new"
+    ],
+    "name": "file-plus",
+    "tags": [],
+    "useCases": [
+      "new file"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FileSearch",
+    "contributors": [],
+    "description": "Searches a file.",
+    "keywords": [
+      "file search",
+      "find"
+    ],
+    "name": "file-search",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FileText",
+    "contributors": [],
+    "description": "Represents a text document.",
+    "keywords": [
+      "file",
+      "text",
+      "document"
+    ],
+    "name": "file-text",
+    "tags": [],
+    "useCases": [
+      "document"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FileVideo",
+    "contributors": [],
+    "description": "Represents a video file.",
+    "keywords": [
+      "file",
+      "video",
+      "movie"
+    ],
+    "name": "file-video",
+    "tags": [],
+    "useCases": [
+      "video file"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FileX",
+    "contributors": [],
+    "description": "A rejected file.",
+    "keywords": [
+      "file x",
+      "document"
+    ],
+    "name": "file-x",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [
+      "funnel"
+    ],
+    "categories": [
+      "actions"
+    ],
+    "component": "Filter",
+    "contributors": [],
+    "description": "Filters.",
+    "keywords": [
+      "filter",
+      "funnel",
+      "sort"
+    ],
+    "name": "filter",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "FilterX",
+    "contributors": [],
+    "description": "Clears a filter.",
+    "keywords": [
+      "filter x",
+      "funnel",
+      "clear"
+    ],
+    "name": "filter-x",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "Flag",
+    "contributors": [],
+    "description": "Marks.",
+    "keywords": [
+      "flag",
+      "report",
+      "mark"
+    ],
+    "name": "flag",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "Folder",
+    "contributors": [],
+    "description": "Represents a folder.",
+    "keywords": [
+      "folder",
+      "directory"
+    ],
+    "name": "folder",
+    "tags": [],
+    "useCases": [
+      "folder"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FolderCheck",
+    "contributors": [],
+    "description": "A checked folder.",
+    "keywords": [
+      "folder check",
+      "directory"
+    ],
+    "name": "folder-check",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FolderMinus",
+    "contributors": [],
+    "description": "Removes a folder.",
+    "keywords": [
+      "folder minus",
+      "directory"
+    ],
+    "name": "folder-minus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FolderOpen",
+    "contributors": [],
+    "description": "Represents an open folder or an empty collection.",
+    "keywords": [
+      "folder",
+      "open",
+      "files"
+    ],
+    "name": "folder-open",
+    "tags": [],
+    "useCases": [
+      "empty folder"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FolderPlus",
+    "contributors": [],
+    "description": "Adds a folder.",
+    "keywords": [
+      "folder plus",
+      "directory"
+    ],
+    "name": "folder-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "FolderX",
+    "contributors": [],
+    "description": "A rejected folder.",
+    "keywords": [
+      "folder x",
+      "directory"
+    ],
+    "name": "folder-x",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "commerce"
+    ],
+    "component": "Gift",
+    "contributors": [],
+    "description": "A present.",
+    "keywords": [
+      "gift",
+      "present",
+      "reward"
+    ],
+    "name": "gift",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "development"
+    ],
+    "component": "GitBranch",
+    "contributors": [],
+    "description": "A branch.",
+    "keywords": [
+      "git branch",
+      "version",
+      "code"
+    ],
+    "name": "git-branch",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "development"
+    ],
+    "component": "GitCommitHorizontal",
+    "contributors": [],
+    "description": "A commit.",
+    "keywords": [
+      "git commit horizontal",
+      "version",
+      "code"
+    ],
+    "name": "git-commit-horizontal",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "brands"
+    ],
+    "component": "Github",
+    "contributors": [],
+    "description": "The GitHub logo.",
+    "keywords": [
+      "github",
+      "brand",
+      "logo"
+    ],
+    "name": "github",
+    "tags": [],
+    "useCases": [
+      "link or action for GitHub"
+    ]
+  },
+  {
+    "aliases": [
+      "grid-2-x-2"
+    ],
+    "categories": [
+      "layout"
+    ],
+    "component": "Grid2x2",
+    "contributors": [],
+    "description": "A grid of four.",
+    "keywords": [
+      "grid 2x2",
+      "grid"
+    ],
+    "name": "grid-2x2",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions",
+      "ui"
+    ],
+    "component": "GripVertical",
+    "contributors": [],
+    "description": "Marks a handle that is dragged to move something.",
+    "keywords": [
+      "grip",
+      "drag",
+      "handle",
+      "reorder"
+    ],
+    "name": "grip-vertical",
+    "tags": [],
+    "useCases": [
+      "reorder",
+      "drag handle"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "text"
+    ],
+    "component": "Hash",
+    "contributors": [],
+    "description": "A hash sign.",
+    "keywords": [
+      "hash",
+      "number",
+      "tag",
+      "channel"
+    ],
+    "name": "hash",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "Heart",
+    "contributors": [],
+    "description": "Likes.",
+    "keywords": [
+      "heart",
+      "love",
+      "favorite"
+    ],
+    "name": "heart",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "navigation"
+    ],
+    "component": "Home",
+    "contributors": [],
+    "description": "Represents the home page.",
+    "keywords": [
+      "home",
+      "house",
+      "start"
+    ],
+    "name": "home",
+    "tags": [],
+    "useCases": [
+      "home page"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "time"
+    ],
+    "component": "Hourglass",
+    "contributors": [],
+    "description": "Waiting.",
+    "keywords": [
+      "hourglass",
+      "wait",
+      "time"
+    ],
+    "name": "hourglass",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [
+      "link"
+    ],
+    "categories": [
+      "actions"
+    ],
+    "component": "Hyperlink",
+    "contributors": [],
+    "description": "Links to another place.",
+    "keywords": [
+      "link",
+      "editor"
+    ],
+    "name": "hyperlink",
+    "tags": [],
+    "useCases": [
+      "links to another place"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
+    "component": "Image",
+    "contributors": [],
+    "description": "A picture.",
+    "keywords": [
+      "image",
+      "photo",
+      "picture"
+    ],
+    "name": "image",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "Inbox",
+    "contributors": [],
+    "description": "Represents incoming items or an empty list.",
+    "keywords": [
+      "inbox",
+      "mail",
+      "empty"
+    ],
+    "name": "inbox",
+    "tags": [],
+    "useCases": [
+      "empty state"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "Info",
+    "contributors": [],
+    "description": "Provides neutral information.",
+    "keywords": [
+      "info",
+      "information",
+      "details"
+    ],
+    "name": "info",
+    "tags": [],
+    "useCases": [
+      "information message"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "text"
+    ],
+    "component": "Italic",
+    "contributors": [],
+    "description": "Applies italic emphasis to text.",
+    "keywords": [
+      "italic",
+      "slant",
+      "format"
+    ],
+    "name": "italic",
+    "tags": [],
+    "useCases": [
+      "format text"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "security"
+    ],
+    "component": "Key",
+    "contributors": [],
+    "description": "A key.",
+    "keywords": [
+      "key",
+      "password",
+      "access"
+    ],
+    "name": "key",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "Laptop",
+    "contributors": [],
+    "description": "Represents a computer or the system theme.",
+    "keywords": [
+      "laptop",
+      "computer",
+      "system"
+    ],
+    "name": "laptop",
+    "tags": [],
+    "useCases": [
+      "system theme"
+    ]
+  },
+  {
+    "aliases": [
+      "stack"
+    ],
+    "categories": [
+      "ui"
+    ],
+    "component": "Layers",
+    "contributors": [],
+    "description": "Represents content stacked above other content.",
+    "keywords": [
+      "layers",
+      "stack",
+      "overlay"
+    ],
+    "name": "layers",
+    "tags": [],
+    "useCases": [
+      "overlays",
+      "stacked content"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
+    "component": "LayoutGrid",
+    "contributors": [],
+    "description": "Represents a grid of items.",
+    "keywords": [
+      "grid",
+      "layout",
+      "tiles"
+    ],
+    "name": "layout-grid",
+    "tags": [],
+    "useCases": [
+      "grid view"
+    ]
+  },
+  {
+    "aliases": [
+      "idea",
+      "tip"
+    ],
+    "categories": [
+      "content",
+      "ui"
+    ],
+    "component": "Lightbulb",
+    "contributors": [],
+    "description": "Marks an idea, a tip, or advice.",
+    "keywords": [
+      "lightbulb",
+      "idea",
+      "tip",
+      "hint"
+    ],
+    "name": "lightbulb",
+    "tags": [],
+    "useCases": [
+      "tip callout",
+      "suggestion"
+    ]
+  },
+  {
+    "aliases": [
+      "unlink"
+    ],
+    "categories": [
+      "actions"
+    ],
+    "component": "LinkOff",
+    "contributors": [],
+    "description": "A broken link.",
+    "keywords": [
+      "link off",
+      "unlink"
+    ],
+    "name": "link-off",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "formatting"
+    ],
+    "component": "List",
+    "contributors": [],
+    "description": "A bulleted list.",
+    "keywords": [
+      "list",
+      "editor"
+    ],
+    "name": "list",
+    "tags": [],
+    "useCases": [
+      "a bulleted list"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "formatting"
+    ],
+    "component": "ListChecks",
+    "contributors": [],
+    "description": "A checklist.",
+    "keywords": [
+      "list",
+      "checks",
+      "editor"
+    ],
+    "name": "list-checks",
+    "tags": [],
+    "useCases": [
+      "a checklist"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "formatting"
+    ],
+    "component": "ListOrdered",
+    "contributors": [],
+    "description": "A numbered list.",
+    "keywords": [
+      "list",
+      "ordered",
+      "editor"
+    ],
+    "name": "list-ordered",
+    "tags": [],
+    "useCases": [
+      "a numbered list"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "LoaderCircle",
+    "contributors": [],
+    "description": "Shows that work is in progress.",
+    "keywords": [
+      "loader",
+      "spinner",
+      "loading"
+    ],
+    "name": "loader-circle",
+    "tags": [],
+    "useCases": [
+      "loading indicator"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "security"
+    ],
+    "component": "Lock",
+    "contributors": [],
+    "description": "Something locked.",
+    "keywords": [
+      "lock",
+      "secure",
+      "private"
+    ],
+    "name": "lock",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [
+      "unlock"
+    ],
+    "categories": [
+      "security"
+    ],
+    "component": "LockOpen",
+    "contributors": [],
+    "description": "Something unlocked.",
+    "keywords": [
+      "lock open",
+      "unsecure"
+    ],
+    "name": "lock-open",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "account"
+    ],
+    "component": "LogIn",
+    "contributors": [],
+    "description": "Signs in.",
+    "keywords": [
+      "log in",
+      "sign in",
+      "enter"
+    ],
+    "name": "log-in",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [
+      "sign-out"
+    ],
+    "categories": [
+      "account",
+      "ui"
+    ],
+    "component": "LogOut",
+    "contributors": [],
+    "description": "Ends the current session.",
+    "keywords": [
+      "log out",
+      "sign out",
+      "exit",
+      "leave"
+    ],
+    "name": "log-out",
+    "tags": [],
+    "useCases": [
+      "sign out",
+      "leave an account"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "Mail",
+    "contributors": [],
+    "description": "Represents email.",
+    "keywords": [
+      "mail",
+      "email",
+      "message"
+    ],
+    "name": "mail",
+    "tags": [],
+    "useCases": [
+      "email"
+    ]
+  },
+  {
+    "aliases": [
+      "location"
+    ],
+    "categories": [
+      "commerce",
+      "navigation"
+    ],
+    "component": "MapPin",
+    "contributors": [],
+    "description": "Marks a place or an address.",
+    "keywords": [
+      "map",
+      "pin",
+      "location",
+      "address"
+    ],
+    "name": "map-pin",
+    "tags": [],
+    "useCases": [
+      "delivery address",
+      "pickup point"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Maximize",
+    "contributors": [],
+    "description": "Enters full screen.",
+    "keywords": [
+      "fullscreen",
+      "expand"
+    ],
+    "name": "maximize",
+    "tags": [],
+    "useCases": [
+      "enters full screen"
+    ]
+  },
+  {
+    "aliases": [
+      "hamburger"
+    ],
+    "categories": [
+      "navigation"
+    ],
+    "component": "Menu",
+    "contributors": [],
+    "description": "Opens a menu.",
+    "keywords": [
+      "menu",
+      "hamburger",
+      "navigation"
+    ],
+    "name": "menu",
+    "tags": [],
+    "useCases": [
+      "opens a menu"
+    ]
+  },
+  {
+    "aliases": [
+      "chat"
+    ],
+    "categories": [
+      "communication",
+      "ui"
+    ],
+    "component": "MessageCircle",
+    "contributors": [],
+    "description": "Represents a chat message or a conversation.",
+    "keywords": [
+      "message",
+      "chat",
+      "comment",
+      "conversation"
+    ],
+    "name": "message-circle",
+    "tags": [],
+    "useCases": [
+      "contact by chat",
+      "comments"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Mic",
+    "contributors": [],
+    "description": "Records sound.",
+    "keywords": [
+      "microphone",
+      "record",
+      "voice"
+    ],
+    "name": "mic",
+    "tags": [],
+    "useCases": [
+      "records sound"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Minimize",
+    "contributors": [],
+    "description": "Exits full screen.",
+    "keywords": [
+      "fullscreen",
+      "shrink"
+    ],
+    "name": "minimize",
+    "tags": [],
+    "useCases": [
+      "exits full screen"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions",
+      "ui"
+    ],
+    "component": "Minus",
+    "contributors": [],
+    "description": "Removes or decreases something.",
+    "keywords": [
+      "minus",
+      "remove",
+      "decrease"
+    ],
+    "name": "minus",
+    "tags": [],
+    "useCases": [
+      "decrement",
+      "mixed state"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "Monitor",
+    "contributors": [],
+    "description": "A screen.",
+    "keywords": [
+      "monitor",
+      "display",
+      "desktop"
+    ],
+    "name": "monitor",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "theme"
+    ],
+    "component": "Moon",
+    "contributors": [],
+    "description": "Represents the dark theme or night.",
+    "keywords": [
+      "moon",
+      "dark",
+      "night"
+    ],
+    "name": "moon",
+    "tags": [],
+    "useCases": [
+      "dark theme"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Move",
+    "contributors": [],
+    "description": "Moves in any direction.",
+    "keywords": [
+      "move",
+      "drag",
+      "position"
+    ],
+    "name": "move",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "MoveHorizontal",
+    "contributors": [],
+    "description": "Moves sideways.",
+    "keywords": [
+      "move horizontal",
+      "resize",
+      "width"
+    ],
+    "name": "move-horizontal",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "arrows"
+    ],
+    "component": "MoveVertical",
+    "contributors": [],
+    "description": "Moves up and down.",
+    "keywords": [
+      "move vertical",
+      "resize",
+      "height"
+    ],
+    "name": "move-vertical",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "OctagonAlert",
+    "contributors": [],
+    "description": "Stop and look.",
+    "keywords": [
+      "octagon alert",
+      "danger",
+      "stop"
+    ],
+    "name": "octagon-alert",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "brands"
+    ],
+    "component": "Opencode",
+    "contributors": [],
+    "description": "The opencode logo.",
+    "keywords": [
+      "opencode",
+      "brand",
+      "logo"
+    ],
+    "name": "opencode",
+    "tags": [],
+    "useCases": [
+      "link or action for opencode"
+    ]
+  },
+  {
+    "aliases": [
+      "delivered"
+    ],
+    "categories": [
+      "commerce",
+      "status"
+    ],
+    "component": "PackageCheck",
+    "contributors": [],
+    "description": "Represents a parcel that was delivered or verified.",
+    "keywords": [
+      "package",
+      "parcel",
+      "delivered",
+      "check"
+    ],
+    "name": "package-check",
+    "tags": [],
+    "useCases": [
+      "delivered order",
+      "received parcel"
+    ]
+  },
+  {
+    "aliases": [
+      "theme"
+    ],
+    "categories": [
+      "ui"
+    ],
+    "component": "Palette",
+    "contributors": [],
+    "description": "Represents the colors and look of an interface.",
+    "keywords": [
+      "palette",
+      "color",
+      "theme",
+      "style"
+    ],
+    "name": "palette",
+    "tags": [],
+    "useCases": [
+      "themes",
+      "appearance settings"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
+    "component": "PanelBottom",
+    "contributors": [],
+    "description": "A panel at the bottom.",
+    "keywords": [
+      "panel bottom",
+      "footer"
+    ],
+    "name": "panel-bottom",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
+    "component": "PanelLeft",
+    "contributors": [],
+    "description": "Toggles a side panel.",
+    "keywords": [
+      "panel",
+      "sidebar",
+      "left"
+    ],
+    "name": "panel-left",
+    "tags": [],
+    "useCases": [
+      "sidebar toggle"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
+    "component": "PanelRight",
+    "contributors": [],
+    "description": "A panel on the right.",
+    "keywords": [
+      "panel right",
+      "sidebar"
+    ],
+    "name": "panel-right",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
+    "component": "PanelTop",
+    "contributors": [],
+    "description": "A panel on top.",
+    "keywords": [
+      "panel top",
+      "header"
+    ],
+    "name": "panel-top",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "Paperclip",
+    "contributors": [],
+    "description": "Attaches a file.",
+    "keywords": [
+      "paperclip",
+      "attach"
+    ],
+    "name": "paperclip",
+    "tags": [],
+    "useCases": [
+      "attachment"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Pause",
+    "contributors": [],
+    "description": "Pauses media.",
+    "keywords": [
+      "pause",
+      "media"
+    ],
+    "name": "pause",
+    "tags": [],
+    "useCases": [
+      "pauses media"
+    ]
+  },
+  {
+    "aliases": [
+      "credit-card"
+    ],
+    "categories": [
+      "commerce"
+    ],
+    "component": "PaymentCard",
+    "contributors": [],
+    "description": "A payment card.",
+    "keywords": [
+      "payment card",
+      "credit card",
+      "payment",
+      "bank"
+    ],
+    "name": "payment-card",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [
+      "edit"
+    ],
+    "categories": [
+      "actions"
+    ],
+    "component": "Pencil",
+    "contributors": [],
+    "description": "Edits.",
+    "keywords": [
+      "pencil",
+      "edit",
+      "write"
+    ],
+    "name": "pencil",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "text"
+    ],
+    "component": "Percent",
+    "contributors": [],
+    "description": "A percent sign.",
+    "keywords": [
+      "percent",
+      "discount",
+      "rate"
+    ],
+    "name": "percent",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files"
+    ],
+    "component": "Picture",
+    "contributors": [],
+    "description": "A picture.",
+    "keywords": [
+      "image",
+      "editor"
+    ],
+    "name": "picture",
+    "tags": [],
+    "useCases": [
+      "a picture"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "PictureInPicture",
+    "contributors": [],
+    "description": "Floats a video in a small window.",
+    "keywords": [
+      "pip",
+      "floating",
+      "video"
+    ],
+    "name": "picture-in-picture",
+    "tags": [],
+    "useCases": [
+      "floats a video in a small window"
+    ]
+  },
+  {
+    "aliases": [
+      "eyedropper"
+    ],
+    "categories": [
+      "ui"
+    ],
+    "component": "Pipette",
+    "contributors": [],
+    "description": "Picks a color from anywhere on the screen.",
+    "keywords": [
+      "pipette",
+      "eyedropper",
+      "color",
+      "sample"
+    ],
+    "name": "pipette",
+    "tags": [],
+    "useCases": [
+      "color pickers",
+      "sampling a color"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Play",
+    "contributors": [],
+    "description": "Plays media.",
+    "keywords": [
+      "play",
+      "start",
+      "media"
+    ],
+    "name": "play",
+    "tags": [],
+    "useCases": [
+      "plays media"
+    ]
+  },
+  {
+    "aliases": [
+      "add",
+      "create",
+      "new"
+    ],
+    "categories": [
+      "actions",
+      "ui"
+    ],
+    "component": "Plus",
+    "contributors": [],
+    "description": "Adds or creates something, as in a new item.",
+    "keywords": [
+      "plus",
+      "add",
+      "create",
+      "new",
+      "increase"
+    ],
+    "name": "plus",
+    "tags": [],
+    "useCases": [
+      "add item",
+      "create new",
+      "increment"
+    ]
+  },
+  {
+    "aliases": [
+      "cursor"
+    ],
+    "categories": [
+      "actions",
+      "ui"
+    ],
+    "component": "Pointer",
+    "contributors": [],
+    "description": "Represents a pointer that triggers an action.",
+    "keywords": [
+      "pointer",
+      "cursor",
+      "click"
+    ],
+    "name": "pointer",
+    "tags": [],
+    "useCases": [
+      "actions",
+      "interaction"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Power",
+    "contributors": [],
+    "description": "Turns on or off.",
+    "keywords": [
+      "power",
+      "off",
+      "shutdown"
+    ],
+    "name": "power",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "Printer",
+    "contributors": [],
+    "description": "Prints.",
+    "keywords": [
+      "printer",
+      "print",
+      "paper"
+    ],
+    "name": "printer",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "formatting"
+    ],
+    "component": "Quote",
+    "contributors": [],
+    "description": "Quotes someone.",
+    "keywords": [
+      "quote",
+      "editor"
+    ],
+    "name": "quote",
+    "tags": [],
+    "useCases": [
+      "quotes someone"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Redo",
+    "contributors": [],
+    "description": "Does it again.",
+    "keywords": [
+      "redo",
+      "editor"
+    ],
+    "name": "redo",
+    "tags": [],
+    "useCases": [
+      "does it again"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "RefreshCw",
+    "contributors": [],
+    "description": "Loads again.",
+    "keywords": [
+      "refresh cw",
+      "reload",
+      "sync"
+    ],
+    "name": "refresh-cw",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Repeat",
+    "contributors": [],
+    "description": "Repeats playback.",
+    "keywords": [
+      "repeat",
+      "loop"
+    ],
+    "name": "repeat",
+    "tags": [],
+    "useCases": [
+      "repeats playback"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "RotateCcw",
+    "contributors": [],
+    "description": "Goes back a few seconds.",
+    "keywords": [
+      "rewind",
+      "back",
+      "replay"
+    ],
+    "name": "rotate-ccw",
+    "tags": [],
+    "useCases": [
+      "goes back a few seconds"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "RotateCw",
+    "contributors": [],
+    "description": "Goes forward a few seconds.",
+    "keywords": [
+      "forward",
+      "skip",
+      "redo"
+    ],
+    "name": "rotate-cw",
+    "tags": [],
+    "useCases": [
+      "goes forward a few seconds"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "layout"
+    ],
+    "component": "Rows2",
+    "contributors": [],
+    "description": "Two rows.",
+    "keywords": [
+      "rows 2",
+      "split"
+    ],
+    "name": "rows-2",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Save",
+    "contributors": [],
+    "description": "Saves.",
+    "keywords": [
+      "save",
+      "disk",
+      "store"
+    ],
+    "name": "save",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Scissors",
+    "contributors": [],
+    "description": "Cuts.",
+    "keywords": [
+      "scissors",
+      "cut",
+      "trim"
+    ],
+    "name": "scissors",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [
+      "find",
+      "magnifying-glass",
+      "lookup"
+    ],
+    "categories": [
+      "navigation",
+      "ui"
+    ],
+    "component": "Search",
+    "contributors": [],
+    "description": "Finds content, as in a search field or a lookup action.",
+    "keywords": [
+      "search",
+      "find",
+      "magnifying glass",
+      "lookup",
+      "query"
+    ],
+    "name": "search",
+    "tags": [],
+    "useCases": [
+      "search input",
+      "find",
+      "filter"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "SearchX",
+    "contributors": [],
+    "description": "Shows that a search found nothing.",
+    "keywords": [
+      "search",
+      "empty",
+      "no results"
+    ],
+    "name": "search-x",
+    "tags": [],
+    "useCases": [
+      "no results"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "communication"
+    ],
+    "component": "Send",
+    "contributors": [],
+    "description": "Sends a message.",
+    "keywords": [
+      "send",
+      "message",
+      "submit"
+    ],
+    "name": "send",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "development"
+    ],
+    "component": "Server",
+    "contributors": [],
+    "description": "A server.",
+    "keywords": [
+      "server",
+      "host",
+      "backend"
+    ],
+    "name": "server",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "ui"
+    ],
+    "component": "Settings",
+    "contributors": [],
+    "description": "Opens settings.",
+    "keywords": [
+      "settings",
+      "gear",
+      "preferences"
+    ],
+    "name": "settings",
+    "tags": [],
+    "useCases": [
+      "settings"
+    ]
+  },
+  {
+    "aliases": [
+      "icons",
+      "symbols"
+    ],
+    "categories": [
+      "design"
+    ],
+    "component": "Shapes",
+    "contributors": [],
+    "description": "A triangle, a circle, and a square that stand for a set of icons.",
+    "keywords": [
+      "shapes",
+      "icons",
+      "glyphs",
+      "geometry"
+    ],
+    "name": "shapes",
+    "tags": [],
+    "useCases": [
+      "icon library",
+      "icon set"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Share",
+    "contributors": [],
+    "description": "Shares outwards.",
+    "keywords": [
+      "share",
+      "export"
+    ],
+    "name": "share",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Share2",
+    "contributors": [],
+    "description": "Shares through connections.",
+    "keywords": [
+      "share 2",
+      "network",
+      "connect"
+    ],
+    "name": "share-2",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "security"
+    ],
+    "component": "Shield",
+    "contributors": [],
+    "description": "Protection.",
+    "keywords": [
+      "shield",
+      "protect",
+      "safe"
+    ],
+    "name": "shield",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "security"
+    ],
+    "component": "ShieldAlert",
+    "contributors": [],
+    "description": "A security warning.",
+    "keywords": [
+      "shield alert",
+      "warning",
+      "risk"
+    ],
+    "name": "shield-alert",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "security"
+    ],
+    "component": "ShieldCheck",
+    "contributors": [],
+    "description": "Protection confirmed.",
+    "keywords": [
+      "shield check",
+      "verified",
+      "safe"
+    ],
+    "name": "shield-check",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "security"
+    ],
+    "component": "ShieldOff",
+    "contributors": [],
+    "description": "Protection turned off.",
+    "keywords": [
+      "shield off",
+      "disabled"
+    ],
+    "name": "shield-off",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "security"
+    ],
+    "component": "ShieldX",
+    "contributors": [],
+    "description": "Protection failed.",
+    "keywords": [
+      "shield x",
+      "unsafe"
+    ],
+    "name": "shield-x",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [
+      "cart"
+    ],
+    "categories": [
+      "commerce",
+      "ui"
+    ],
+    "component": "ShoppingCart",
+    "contributors": [],
+    "description": "Represents a shopping cart.",
+    "keywords": [
+      "shopping",
+      "cart",
+      "basket",
+      "checkout"
+    ],
+    "name": "shopping-cart",
+    "tags": [],
+    "useCases": [
+      "open the cart",
+      "checkout",
+      "add to cart"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Shrink",
+    "contributors": [],
+    "description": "Draws in from the corners.",
+    "keywords": [
+      "shrink",
+      "reduce"
+    ],
+    "name": "shrink",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "SkipBack",
+    "contributors": [],
+    "description": "Goes to the previous track.",
+    "keywords": [
+      "previous",
+      "track"
+    ],
+    "name": "skip-back",
+    "tags": [],
+    "useCases": [
+      "goes to the previous track"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "SkipForward",
+    "contributors": [],
+    "description": "Goes to the next track.",
+    "keywords": [
+      "next",
+      "track"
+    ],
+    "name": "skip-forward",
+    "tags": [],
+    "useCases": [
+      "goes to the next track"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "Smartphone",
+    "contributors": [],
+    "description": "A phone.",
+    "keywords": [
+      "smartphone",
+      "mobile"
+    ],
+    "name": "smartphone",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "ui"
+    ],
+    "component": "Smile",
+    "contributors": [],
+    "description": "A smiling face, for emoji and reactions.",
+    "keywords": [
+      "smile",
+      "emoji",
+      "face",
+      "reaction"
+    ],
+    "name": "smile",
+    "tags": [],
+    "useCases": [
+      "emoji picker",
+      "reaction"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "ui"
+    ],
+    "component": "Sparkles",
+    "contributors": [],
+    "description": "Marks something new or highlighted.",
+    "keywords": [
+      "sparkles",
+      "new",
+      "magic"
+    ],
+    "name": "sparkles",
+    "tags": [],
+    "useCases": [
+      "new feature"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "shapes"
+    ],
+    "component": "Square",
+    "contributors": [],
+    "description": "A square.",
+    "keywords": [
+      "square",
+      "box",
+      "stop"
+    ],
+    "name": "square",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "SquareCheck",
+    "contributors": [],
+    "description": "A checked box.",
+    "keywords": [
+      "square check",
+      "box"
+    ],
+    "name": "square-check",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "SquareMinus",
+    "contributors": [],
+    "description": "Takes from a box.",
+    "keywords": [
+      "square minus",
+      "box"
+    ],
+    "name": "square-minus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "SquarePen",
+    "contributors": [],
+    "description": "Edits content.",
+    "keywords": [
+      "edit",
+      "pen",
+      "write"
+    ],
+    "name": "square-pen",
+    "tags": [],
+    "useCases": [
+      "edit item"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "SquarePlus",
+    "contributors": [],
+    "description": "Adds to a box.",
+    "keywords": [
+      "square plus",
+      "box"
+    ],
+    "name": "square-plus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "SquareX",
+    "contributors": [],
+    "description": "A rejected box.",
+    "keywords": [
+      "square x",
+      "box"
+    ],
+    "name": "square-x",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [
+      "favorite"
+    ],
+    "categories": [
+      "ui"
+    ],
+    "component": "Star",
+    "contributors": [],
+    "description": "Marks something as a favorite, or shows a rating.",
+    "keywords": [
+      "star",
+      "favorite",
+      "rating",
+      "bookmark"
+    ],
+    "name": "star",
+    "tags": [],
+    "useCases": [
+      "ratings",
+      "favorites"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Stop",
+    "contributors": [],
+    "description": "Stops recording or playback.",
+    "keywords": [
+      "stop",
+      "end"
+    ],
+    "name": "stop",
+    "tags": [],
+    "useCases": [
+      "stops recording or playback"
+    ]
+  },
+  {
+    "aliases": [
+      "shop"
+    ],
+    "categories": [
+      "commerce",
+      "navigation"
+    ],
+    "component": "Store",
+    "contributors": [],
+    "description": "Represents a shop or a storefront.",
+    "keywords": [
+      "store",
+      "shop",
+      "storefront",
+      "retail"
+    ],
+    "name": "store",
+    "tags": [],
+    "useCases": [
+      "store tab",
+      "pickup in store"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "formatting"
+    ],
+    "component": "Strikethrough",
+    "contributors": [],
+    "description": "Crosses text out.",
+    "keywords": [
+      "strikethrough",
+      "editor"
+    ],
+    "name": "strikethrough",
+    "tags": [],
+    "useCases": [
+      "crosses text out"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "theme"
+    ],
+    "component": "Sun",
+    "contributors": [],
+    "description": "Represents the light theme or day.",
+    "keywords": [
+      "sun",
+      "light",
+      "day"
+    ],
+    "name": "sun",
+    "tags": [],
+    "useCases": [
+      "light theme"
+    ]
+  },
+  {
+    "aliases": [
+      "table"
+    ],
+    "categories": [
+      "layout"
+    ],
+    "component": "TableGrid",
+    "contributors": [],
+    "description": "A table.",
+    "keywords": [
+      "table grid",
+      "table",
+      "rows",
+      "data"
+    ],
+    "name": "table-grid",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "Tablet",
+    "contributors": [],
+    "description": "A tablet.",
+    "keywords": [
+      "tablet",
+      "mobile"
+    ],
+    "name": "tablet",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "commerce"
+    ],
+    "component": "Tag",
+    "contributors": [],
+    "description": "A price tag.",
+    "keywords": [
+      "tag",
+      "label",
+      "price"
+    ],
+    "name": "tag",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "development"
+    ],
+    "component": "Terminal",
+    "contributors": [],
+    "description": "A command line.",
+    "keywords": [
+      "terminal",
+      "console",
+      "shell"
+    ],
+    "name": "terminal",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "time"
+    ],
+    "component": "Timer",
+    "contributors": [],
+    "description": "A timer.",
+    "keywords": [
+      "timer",
+      "stopwatch",
+      "countdown"
+    ],
+    "name": "timer",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Trash",
+    "contributors": [],
+    "description": "Deletes something.",
+    "keywords": [
+      "delete",
+      "remove",
+      "bin"
+    ],
+    "name": "trash",
+    "tags": [],
+    "useCases": [
+      "deletes something"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
+    "component": "TrendingDown",
+    "contributors": [],
+    "description": "Going down.",
+    "keywords": [
+      "trending down",
+      "decrease",
+      "loss"
+    ],
+    "name": "trending-down",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "content"
+    ],
+    "component": "TrendingUp",
+    "contributors": [],
+    "description": "Going up.",
+    "keywords": [
+      "trending up",
+      "growth",
+      "increase"
+    ],
+    "name": "trending-up",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "TriangleAlert",
+    "contributors": [],
+    "description": "Warns about a risk or a problem.",
+    "keywords": [
+      "warning",
+      "alert",
+      "caution"
+    ],
+    "name": "triangle-alert",
+    "tags": [],
+    "useCases": [
+      "warning message"
+    ]
+  },
+  {
+    "aliases": [
+      "shipping",
+      "delivery"
+    ],
+    "categories": [
+      "commerce",
+      "status"
+    ],
+    "component": "Truck",
+    "contributors": [],
+    "description": "Represents shipping or delivery.",
+    "keywords": [
+      "truck",
+      "shipping",
+      "delivery",
+      "transport"
+    ],
+    "name": "truck",
+    "tags": [],
+    "useCases": [
+      "shipping method",
+      "order in transit"
+    ]
+  },
+  {
+    "aliases": [
+      "font",
+      "typography"
+    ],
+    "categories": [
+      "text"
+    ],
+    "component": "Typeface",
+    "contributors": [],
+    "description": "A capital and a lowercase letter that stand for a typeface.",
+    "keywords": [
+      "typeface",
+      "font",
+      "typography",
+      "letters",
+      "case"
+    ],
+    "name": "typeface",
+    "tags": [],
+    "useCases": [
+      "typeface settings",
+      "font picker"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "text"
+    ],
+    "component": "Underline",
+    "contributors": [],
+    "description": "Underlines text.",
+    "keywords": [
+      "underline",
+      "format"
+    ],
+    "name": "underline",
+    "tags": [],
+    "useCases": [
+      "format text"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Undo",
+    "contributors": [],
+    "description": "Reverts the last change.",
+    "keywords": [
+      "undo",
+      "back",
+      "revert"
+    ],
+    "name": "undo",
+    "tags": [],
+    "useCases": [
+      "undo a stroke"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "files",
+      "actions"
+    ],
+    "component": "Upload",
+    "contributors": [],
+    "description": "Sends a file to a destination.",
+    "keywords": [
+      "upload",
+      "send",
+      "file"
+    ],
+    "name": "upload",
+    "tags": [],
+    "useCases": [
+      "upload file"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "people"
+    ],
+    "component": "UserCheck",
+    "contributors": [],
+    "description": "A person who is confirmed.",
+    "keywords": [
+      "user check",
+      "person",
+      "account"
+    ],
+    "name": "user-check",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "people"
+    ],
+    "component": "UserMinus",
+    "contributors": [],
+    "description": "Removes a person.",
+    "keywords": [
+      "user minus",
+      "person",
+      "account"
+    ],
+    "name": "user-minus",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "people"
+    ],
+    "component": "UserPlus",
+    "contributors": [],
+    "description": "Adds a person.",
+    "keywords": [
+      "user",
+      "add",
+      "invite"
+    ],
+    "name": "user-plus",
+    "tags": [],
+    "useCases": [
+      "invite user"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "people"
+    ],
+    "component": "UserRound",
+    "contributors": [],
+    "description": "Represents a person or an account.",
+    "keywords": [
+      "user",
+      "person",
+      "account"
+    ],
+    "name": "user-round",
+    "tags": [],
+    "useCases": [
+      "profile",
+      "avatar fallback"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "people"
+    ],
+    "component": "UserSearch",
+    "contributors": [],
+    "description": "Looks for a person.",
+    "keywords": [
+      "user search",
+      "find"
+    ],
+    "name": "user-search",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "people"
+    ],
+    "component": "UserX",
+    "contributors": [],
+    "description": "Rejects a person.",
+    "keywords": [
+      "user x",
+      "person",
+      "account"
+    ],
+    "name": "user-x",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "people"
+    ],
+    "component": "Users",
+    "contributors": [],
+    "description": "A group of people.",
+    "keywords": [
+      "users",
+      "team",
+      "group"
+    ],
+    "name": "users",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "Video",
+    "contributors": [],
+    "description": "A video camera.",
+    "keywords": [
+      "video",
+      "record",
+      "film"
+    ],
+    "name": "video",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "Volume",
+    "contributors": [],
+    "description": "Represents sound.",
+    "keywords": [
+      "volume",
+      "sound",
+      "speaker"
+    ],
+    "name": "volume",
+    "tags": [],
+    "useCases": [
+      "represents sound"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "Volume1",
+    "contributors": [],
+    "description": "Low volume.",
+    "keywords": [
+      "volume 1",
+      "sound"
+    ],
+    "name": "volume-1",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "VolumeOff",
+    "contributors": [],
+    "description": "Represents muted sound.",
+    "keywords": [
+      "mute",
+      "silent",
+      "speaker"
+    ],
+    "name": "volume-off",
+    "tags": [],
+    "useCases": [
+      "represents muted sound"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "commerce"
+    ],
+    "component": "Wallet",
+    "contributors": [],
+    "description": "A wallet.",
+    "keywords": [
+      "wallet",
+      "money",
+      "payment"
+    ],
+    "name": "wallet",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "devices"
+    ],
+    "component": "Wifi",
+    "contributors": [],
+    "description": "A wireless network.",
+    "keywords": [
+      "wifi",
+      "network",
+      "signal"
+    ],
+    "name": "wifi",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [
+      "close",
+      "dismiss",
+      "cancel",
+      "clear"
+    ],
+    "categories": [
+      "actions",
+      "ui"
+    ],
+    "component": "X",
+    "contributors": [],
+    "description": "Closes, dismisses, or removes something.",
+    "keywords": [
+      "x",
+      "close",
+      "dismiss",
+      "cancel",
+      "remove",
+      "clear"
+    ],
+    "name": "x",
+    "tags": [],
+    "useCases": [
+      "clear input",
+      "dismiss",
+      "remove item"
+    ]
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "status"
+    ],
+    "component": "Zap",
+    "contributors": [],
+    "description": "Fast or powered.",
+    "keywords": [
+      "zap",
+      "lightning",
+      "energy"
+    ],
+    "name": "zap",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "ZoomIn",
+    "contributors": [],
+    "description": "Makes bigger.",
+    "keywords": [
+      "zoom in",
+      "magnify"
+    ],
+    "name": "zoom-in",
+    "tags": [],
+    "useCases": []
+  },
+  {
+    "aliases": [],
+    "categories": [
+      "actions"
+    ],
+    "component": "ZoomOut",
+    "contributors": [],
+    "description": "Makes smaller.",
+    "keywords": [
+      "zoom out",
+      "magnify"
+    ],
+    "name": "zoom-out",
+    "tags": [],
+    "useCases": []
+  }
 ]
 
 export const iconMetadataByName: { [name: string]: IconMetadata } = Object.fromEntries(

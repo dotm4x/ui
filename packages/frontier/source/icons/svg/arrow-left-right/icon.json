@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "arrow-left-right",
+  "description": "Goes both ways.",
+  "keywords": ["arrow left right", "swap", "exchange"],
+  "categories": ["arrows"],
+  "aliases": [],
+  "useCases": []
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "share",
+  "description": "Shares outwards.",
+  "keywords": ["share", "export"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": []
+}

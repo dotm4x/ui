@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "printer",
+  "description": "Prints.",
+  "keywords": ["printer", "print", "paper"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": []
+}

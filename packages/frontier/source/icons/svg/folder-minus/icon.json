@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "folder-minus",
+  "description": "Removes a folder.",
+  "keywords": ["folder minus", "directory"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": []
+}

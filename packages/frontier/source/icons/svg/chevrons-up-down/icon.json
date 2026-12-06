@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "chevrons-up-down",
+  "description": "Opens in both directions.",
+  "keywords": ["chevrons up down", "select", "sort"],
+  "categories": ["arrows"],
+  "aliases": [],
+  "useCases": []
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-check",
+  "description": "A checked box.",
+  "keywords": ["square check", "box"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": []
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "refresh-cw",
+  "description": "Loads again.",
+  "keywords": ["refresh cw", "reload", "sync"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": []
+}

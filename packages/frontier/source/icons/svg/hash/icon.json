@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "hash",
+  "description": "A hash sign.",
+  "keywords": ["hash", "number", "tag", "channel"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": []
+}

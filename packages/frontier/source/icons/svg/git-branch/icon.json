@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "git-branch",
+  "description": "A branch.",
+  "keywords": ["git branch", "version", "code"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": []
+}

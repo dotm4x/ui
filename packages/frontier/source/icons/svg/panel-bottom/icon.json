@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "panel-bottom",
+  "description": "A panel at the bottom.",
+  "keywords": ["panel bottom", "footer"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": []
+}

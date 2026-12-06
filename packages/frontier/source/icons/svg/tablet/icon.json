@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "tablet",
+  "description": "A tablet.",
+  "keywords": ["tablet", "mobile"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": []
+}

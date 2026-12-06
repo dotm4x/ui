@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "tag",
+  "description": "A price tag.",
+  "keywords": ["tag", "label", "price"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": []
+}
