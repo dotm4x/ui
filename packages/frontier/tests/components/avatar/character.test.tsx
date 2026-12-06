@@ -25,7 +25,7 @@ describe('characters', () => {
   // faces of everybody change: do not update it without meaning to break them.
   it('keeps the faces it has given', () => {
     const faces = ['max', 'ada', 'grace', 'alan', 'linus', 'ken'].map((seed) => {
-      const { accessory, colors, eyes, paths } = layoutCharacter(seed, cast)
+      const { colors, eyes, paths } = layoutCharacter(seed, cast)
       const drawn = [...paths, ...eyes.map((eye) => `${eye.path}${eye.lean.toFixed(2)}`)].join('')
       let sum = 7
 
@@ -33,17 +33,17 @@ describe('characters', () => {
         sum = (sum * 31 + drawn.charCodeAt(at)) >>> 0
       }
 
-      return `${seed} ${colors.body} ${accessory?.name ?? '-'} ${String(paths.length)} ${String(sum)}`
+      return `${seed} ${colors.body} ${String(paths.length)} ${String(sum)}`
     })
 
     expect(faces).toMatchInlineSnapshot(`
       [
-        "max #f9c28b - 3 738515634",
-        "ada #a58ced - 3 3638788123",
-        "grace #368efa Crown 6 145141487",
-        "alan #e27e9d Bow 1 762120229",
-        "linus #c7d8e8 Cap 3 923402694",
-        "ken #c86035 Glasses 1 836134561",
+        "max #f9c28b 3 738515634",
+        "ada #a58ced 3 3638788123",
+        "grace #368efa 6 145141487",
+        "alan #e27e9d 1 762120229",
+        "linus #c7d8e8 3 923402694",
+        "ken #c86035 1 836134561",
       ]
     `)
   })
@@ -76,10 +76,9 @@ describe('characters', () => {
   })
 
   it('takes a cast of its own', () => {
-    const own = defineCast({ shapes: [roundShape], accessories: [] })
+    const own = defineCast({ shapes: [roundShape] })
 
     expect(layoutCharacter('max', own).paths).toHaveLength(1)
-    expect(layoutCharacter('max', own).accessory).toBeUndefined()
   })
 
   it('shows as Avatar.Character with its expression and accessories', () => {

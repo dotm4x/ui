@@ -8,6 +8,7 @@ export {
   Glasses,
   Headphones,
   Sprout,
+  Tie,
 } from './accessories.js'
 export { type CharacterCast, defineCast } from './cast.js'
 export type { CharacterProps, Reactions } from './character.js'

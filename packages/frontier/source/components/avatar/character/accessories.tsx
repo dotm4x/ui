@@ -6,6 +6,8 @@ export interface Anchors {
   top: { x: number; y: number; width: number }
   /** The middle between the eyes, the distance from it to each, and the size of one. */
   eyes: { x: number; y: number; gap: number; size: number }
+  /** The middle of the bottom of the head, and how wide the head is. */
+  bottom: { x: number; y: number; width: number }
   /** The two sides of the head. */
   sides: { left: number; right: number; y: number }
 }
@@ -63,14 +65,35 @@ export const Sprout: Accessory = ({ anchors: { top } }) => (
 Sprout.slot = 'head'
 
 export const Glasses: Accessory = ({ anchors: { eyes } }) => {
-  const r = Math.max(eyes.size * 1.5, 5.5)
-  const gap = Math.max(eyes.gap, r + 1)
+  // Wide lenses that frame each eye with room to spare.
+  const height = Math.max(eyes.size * 4.4, 15)
+  const gap = Math.max(eyes.gap, height * 0.62 + 1.5)
+  const width = Math.min(height * 1.2, gap * 2 - 3)
+  const top = eyes.y - height * 0.46
+  const inner = gap - width / 2
 
   return (
-    <g fill="none" stroke="#1d1d22" strokeWidth={1.8}>
-      <circle cx={eyes.x - gap} cy={eyes.y} r={r} />
-      <circle cx={eyes.x + gap} cy={eyes.y} r={r} />
-      <path d={`M${String(eyes.x - gap + r)} ${String(eyes.y)}h${String(2 * (gap - r))}`} />
+    <g stroke="#1d1d22" strokeWidth={2.4} strokeLinecap="round">
+      {[-1, 1].map((side) => (
+        <g key={side}>
+          <rect
+            x={eyes.x + side * gap - width / 2}
+            y={top}
+            width={width}
+            height={height}
+            rx={height * 0.34}
+            fill="none"
+          />
+          {/* The arm that goes back to the ear. */}
+          <path
+            d={`M${String(eyes.x + side * (gap + width / 2))} ${String(top + height * 0.3)}l${String(side * 4)} -1.5`}
+          />
+        </g>
+      ))}
+      <path
+        d={`M${String(eyes.x - inner)} ${String(top + height * 0.36)}q${String(inner)} -3 ${String(inner * 2)} 0`}
+        fill="none"
+      />
     </g>
   )
 }
@@ -105,6 +128,37 @@ export const Bow: Accessory = ({ anchors: { top } }) => (
 )
 Bow.slot = 'head'
 
+export const Tie: Accessory = ({ anchors: { bottom, eyes } }) => {
+  const { x } = bottom
+  // Under the face, however flat the head is.
+  const top = Math.max(bottom.y - bottom.width * 0.34, eyes.y + eyes.size * 1.8)
+  const tip = bottom.y + 5
+  const half = bottom.width * 0.12
+  const at = (dx: number, y: number): string => `${String(x + dx)} ${String(y)}`
+
+  return (
+    <g strokeLinejoin="round">
+      {/* The collar is what tells it apart from a mouth or a tongue. */}
+      <path
+        d={`M${at(0, top + 2)}L${at(-half * 1.7, top - 3)}L${at(-half * 0.9, top + 6)}ZM${at(0, top + 2)}L${at(half * 1.7, top - 3)}L${at(half * 0.9, top + 6)}Z`}
+        fill="#ffffff"
+        stroke="#c9ccd1"
+        strokeWidth={0.8}
+      />
+      <path
+        d={`M${at(-half * 0.45, top + 5)}L${at(-half, tip - 6)}L${at(0, tip)}L${at(half, tip - 6)}L${at(half * 0.45, top + 5)}Z`}
+        fill="#c0392b"
+      />
+      <path
+        d={`M${at(-half * 0.65, top)}H${String(x + half * 0.65)}L${at(half * 0.4, top + 6)}H${String(x - half * 0.4)}Z`}
+        fill="#962d22"
+      />
+    </g>
+  )
+}
+
+Tie.slot = 'neck'
+
 export const characterAccessories: readonly Accessory[] = [
   Cap,
   Crown,
@@ -112,4 +166,5 @@ export const characterAccessories: readonly Accessory[] = [
   Glasses,
   Headphones,
   Bow,
+  Tie,
 ]

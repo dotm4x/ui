@@ -1,5 +1,11 @@
-import { motion, type TargetAndTransition, type Transition, useReducedMotion } from 'motion/react'
-import { type ReactElement, useEffect, useMemo, useRef, useState } from 'react'
+import {
+  motion,
+  type TargetAndTransition,
+  type Transition,
+  useReducedMotion,
+  useTransform,
+} from 'motion/react'
+import { type ReactElement, type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 
 import type { Accessory } from './accessories.js'
 import { type CharacterCast, defineCast } from './cast.js'
@@ -25,8 +31,8 @@ export interface CharacterProps {
    */
   expression?: Expression | undefined
   /**
-   * In place of the one the seed brings. An empty list wears none.
-   * @default The seed's
+   * What it wears. The seed never adds any.
+   * @default none
    */
   accessories?: readonly Accessory[] | undefined
   /**
@@ -35,7 +41,7 @@ export interface CharacterProps {
    */
   animated?: boolean | 'hover' | undefined
   /**
-   * Your own shapes, colors and accessories, from `defineCast`.
+   * Your own shapes and colors, from `defineCast`.
    * @default Frontier's
    */
   cast?: CharacterCast | undefined
@@ -46,6 +52,7 @@ export interface CharacterProps {
 }
 
 const frontierCast = defineCast()
+const noAccessories: readonly Accessory[] = []
 /** How long the answer to a press stays, in milliseconds. */
 const pressTime = 900
 const rest = { x: 0, y: 0, rotate: 0, scaleX: 1, scaleY: 1 }
@@ -91,10 +98,41 @@ function eyeTarget(both: EyePose, own: EyePose, side: -1 | 1) {
 }
 
 /** A character drawn from a seed. No theme changes it. */
+/**
+ * How much of the movement of the eyes each place takes. The head turns as one: the face goes all
+ * the way, and what holds further from it goes less.
+ */
+const shares = { face: 1, head: 0.6, neck: 0.5, ears: 0.35 } as const
+
+/** Moves an accessory along with the eyes, so that it turns with the head. */
+function Following({
+  children,
+  gaze,
+  glance,
+  share,
+}: {
+  children: ReactNode
+  gaze: ReturnType<typeof useGaze>
+  glance: Track | undefined
+  share: number
+}): ReactElement {
+  const x = useTransform(gaze.x, (value) => value * share)
+  const y = useTransform(gaze.y, (value) => value * share)
+  const aside = glance?.keyframes.x?.map((value) => value * share)
+
+  return (
+    <motion.g style={{ x, y, scaleX: gaze.squeeze }}>
+      <motion.g {...movement(glance && aside ? [{ ...glance, keyframes: { x: aside } }] : [])}>
+        {children}
+      </motion.g>
+    </motion.g>
+  )
+}
+
 export function Character({
   seed,
   expression = Idle,
-  accessories,
+  accessories = noAccessories,
   animated = false,
   cast = frontierCast,
   lookAt,
@@ -186,9 +224,8 @@ export function Character({
   // Eyes that watch something do not wander.
   const idleEyes = lookAt === undefined ? [blink, glance] : [blink]
   const lifted = hovered && animated !== false && !reduced
-  const worn = accessories ?? (layout.accessory ? [layout.accessory] : [])
   // The last of each place wins.
-  const slots = new Map(worn.map((accessory) => [accessory.slot ?? accessory, accessory]))
+  const slots = new Map(accessories.map((accessory) => [accessory.slot ?? accessory, accessory]))
 
   return (
     <svg
@@ -248,7 +285,14 @@ export function Character({
             </motion.g>
             <motion.g {...movement(tracks('accessories'))}>
               {[...slots.values()].map((Worn) => (
-                <Worn key={Worn.name} anchors={layout.anchors} />
+                <Following
+                  key={Worn.name}
+                  gaze={gaze}
+                  glance={running && lookAt === undefined ? glance : undefined}
+                  share={shares[Worn.slot ?? 'head']}
+                >
+                  <Worn anchors={layout.anchors} />
+                </Following>
               ))}
             </motion.g>
           </motion.g>

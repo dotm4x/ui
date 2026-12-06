@@ -1,5 +1,5 @@
 // The shape bands and the placement of the eyes are adapted from blobatar (MIT). See NOTICE.md.
-import type { Accessory, Anchors } from './accessories.js'
+import type { Anchors } from './accessories.js'
 import type { CharacterCast } from './cast.js'
 import { colorsFromSeed, type DrawnColors, eyesFor } from './palette.js'
 import { superellipse } from './paths.js'
@@ -21,7 +21,6 @@ export interface CharacterLayout {
   eyes: readonly [Eye, Eye]
   paths: readonly string[]
   /** The one the seed brings, if any. */
-  accessory: Accessory | undefined
 }
 
 function pickShape(read: Traits, shapes: readonly Shape[]): Shape {
@@ -96,10 +95,10 @@ export function layoutCharacter(seed: string, cast: CharacterCast): CharacterLay
     paths: drawing.paths,
     eyes,
     colors: colorsOf(read, cast),
-    accessory: read('accessory.some') < 0.5 ? read.pick('accessory', cast.accessories) : undefined,
     anchors: {
       top: { x: body.cx, y: body.cy - body.ry, width: body.rx * 2 },
       eyes: { x: (left.cx + right.cx) / 2, y: (left.cy + right.cy) / 2, gap, size },
+      bottom: { x: body.cx, y: body.cy + body.ry, width: body.rx * 2 },
       sides: { left: body.cx - body.rx, right: body.cx + body.rx, y: body.cy },
     },
   }
