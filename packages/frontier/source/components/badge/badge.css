@@ -68,4 +68,12 @@
     background: var(--frontier-color-info-subtle);
     color: var(--frontier-color-info);
   }
+
+  .frontier-badge.frontier-badge--dot {
+    inline-size: var(--frontier-spacing-2);
+    block-size: var(--frontier-spacing-2);
+    min-block-size: 0;
+    padding: 0;
+    border-radius: var(--frontier-radius-full);
+  }
 }

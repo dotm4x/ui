@@ -42,8 +42,14 @@
     gap: var(--frontier-spacing-2);
   }
 
-  .avatar-editor__accessories {
-    flex-wrap: wrap;
+  .avatar-editor__choice {
+    inline-size: 4rem;
+    block-size: 4rem;
+  }
+
+  .frontier-choice-picker__preview .avatar-editor__choice {
+    inline-size: var(--frontier-spacing-8);
+    block-size: var(--frontier-spacing-8);
   }
 
   .avatar-editor__switch {

@@ -5,17 +5,16 @@ import {
   type Accessory,
   Avatar,
   Button,
+  ChoicePicker,
   ColorPicker,
   defineCast,
   Dice,
   type Expression,
   Input,
-  Select,
   type Shape,
   Switch,
-  ToggleGroup,
 } from '@rayscale/frontier'
-import { type ReactElement, useId, useMemo, useState } from 'react'
+import { type ComponentProps, type ReactElement, useId, useMemo, useState } from 'react'
 
 import { HighlightedCode } from './highlighted-code.tsx'
 
@@ -38,7 +37,13 @@ const expressions = [
   'Sick',
   'Thinking',
 ]
-const accessories = ['Cap', 'Crown', 'Sprout', 'Glasses', 'Headphones', 'Bow']
+// One of each place can be worn, so each place is its own choice.
+const places = [
+  ['Head', ['Cap', 'Crown', 'Sprout', 'Bow']],
+  ['Face', ['Glasses']],
+  ['Ears', ['Headphones']],
+  ['Neck', ['Tie']],
+] as const
 const shapes = [
   'round',
   'organic',
@@ -54,41 +59,12 @@ const shapes = [
 
 const exported = (name: string): unknown => (library as { [key: string]: unknown })[name]
 
-function Choice({
-  label,
-  options,
-  value,
-  onChange,
-}: {
-  label: string
-  options: readonly (readonly [string, string])[]
-  value: string
-  onChange: (value: string) => void
-}): ReactElement {
+/** A small character that shows what an option does. */
+function Face(props: ComponentProps<typeof Avatar.Character>): ReactElement {
   return (
-    <div className="avatar-editor__field">
-      <span aria-hidden="true">{label}</span>
-      <Select
-        value={value}
-        onValueChange={(next) => {
-          onChange(next ?? options[0]?.[0] ?? '')
-        }}
-      >
-        <Select.Trigger aria-label={label}>
-          <Select.Value />
-          <Select.Icon />
-        </Select.Trigger>
-        <Select.Content>
-          <Select.List>
-            {options.map(([option, name]) => (
-              <Select.Item key={option} value={option}>
-                {name}
-              </Select.Item>
-            ))}
-          </Select.List>
-        </Select.Content>
-      </Select>
-    </div>
+    <Avatar className="avatar-editor__choice">
+      <Avatar.Character {...props} />
+    </Avatar>
   )
 }
 
@@ -181,18 +157,42 @@ export default function AvatarEditor(): ReactElement {
             </Button>
           </div>
         </div>
-        <Choice
-          label="Expression"
-          options={expressions.map((name) => [name, name] as const)}
-          value={expression}
-          onChange={setExpression}
-        />
-        <Choice
-          label="Shape"
-          options={[['seed', "The name's"], ...shapes.map((name) => [name, name] as const)]}
-          value={shape}
-          onChange={setShape}
-        />
+        <ChoicePicker label="Expression" value={expression} onValueChange={setExpression}>
+          {expressions.map((name) => (
+            <ChoicePicker.Option
+              key={name}
+              preview={
+                <Face
+                  cast={cast}
+                  expression={name === 'Idle' ? undefined : (exported(name) as Expression)}
+                  seed={seed}
+                />
+              }
+              value={name}
+            >
+              {name}
+            </ChoicePicker.Option>
+          ))}
+        </ChoicePicker>
+        <ChoicePicker label="Shape" value={shape} onValueChange={setShape}>
+          <ChoicePicker.Option preview={<Face seed={seed} />} value="seed">
+            The name's
+          </ChoicePicker.Option>
+          {shapes.map((name) => (
+            <ChoicePicker.Option
+              key={name}
+              preview={
+                <Face
+                  cast={defineCast({ shapes: [exported(`${name}Shape`) as Shape] })}
+                  seed={seed}
+                />
+              }
+              value={name}
+            >
+              {name}
+            </ChoicePicker.Option>
+          ))}
+        </ChoicePicker>
         <div className="avatar-editor__field">
           <ColorPicker
             label="Color"
@@ -212,24 +212,35 @@ export default function AvatarEditor(): ReactElement {
             </Button>
           )}
         </div>
-        <div className="avatar-editor__field">
-          <span aria-hidden="true">Accessories</span>
-          <ToggleGroup
-            aria-label="Accessories"
-            className="avatar-editor__accessories"
-            type="multiple"
-            value={[...worn]}
-            onValueChange={(next) => {
-              setWorn(next)
-            }}
-          >
-            {accessories.map((name) => (
-              <ToggleGroup.Item key={name} value={name}>
-                {name}
-              </ToggleGroup.Item>
-            ))}
-          </ToggleGroup>
-        </div>
+        <ChoicePicker
+          description="One for each place. Press again to take it off."
+          label="Accessories"
+          placeholder="None"
+          type="multiple"
+          value={worn}
+          onValueChange={setWorn}
+        >
+          {places.map(([place, names]) => (
+            <ChoicePicker.Group key={place} label={place}>
+              {names.map((name) => (
+                <ChoicePicker.Option
+                  key={name}
+                  preview={
+                    <Face
+                      accessories={[exported(name) as Accessory]}
+                      cast={cast}
+                      expression={props.expression}
+                      seed={seed}
+                    />
+                  }
+                  value={name}
+                >
+                  {name}
+                </ChoicePicker.Option>
+              ))}
+            </ChoicePicker.Group>
+          ))}
+        </ChoicePicker>
         <label className="avatar-editor__switch">
           <Switch
             checked={animated}

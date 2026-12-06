@@ -89,6 +89,15 @@ Use a namespace API when a component has meaningful public parts:
   export const Field: FieldComponent = { Root: FieldRoot, Label: FieldLabel }
   ```
 
+### Lists and fields
+
+- Compose lists with parts (`SegmentedControl.Item`, `Tour.Step`), not with an array prop. Array
+  props are for data, such as a chart's rows or the options a field filters by typing.
+- Name what sits in the page after what it is, and the field that opens it in a popup `*Picker`:
+  `Calendar` and `DatePicker`, `ColorPanel` and `ColorPicker`, `ChoiceGrid` and `ChoicePicker`.
+- A field that opens a popup is `Field.Box` rendered as a `button`. Do not copy the field styles.
+- A picker that takes one value closes on the choice. When it stays open, it offers a Done button.
+
 ### Interaction primitives
 
 Use a headless primitive when a component needs complex focus, dismissal, keyboard, positioning,
@@ -206,6 +215,13 @@ The styles in `source/styles/` implement the guidelines and are the only source 
 - Use `--frontier-press-travel` for the press response instead of a local offset.
 - Wrap every transition and animation in a `prefers-reduced-motion: reduce` fallback that keeps the
   final state and the information it carries. Do not remove state feedback under reduced motion.
+
+### Current and hovered
+
+- Only hover and highlight paint a background. The current or chosen item is marked without one:
+  text weight and the sliding marker (`internal/primitives/current-rail`) or a ring.
+- `AnimatedHighlight` goes inside the element that scrolls, so it moves and clips with its items.
+- Do not add scroll snapping to lists that people scroll with a wheel.
 
 ### CSS
 
@@ -354,6 +370,16 @@ mode control.
 
 For behavior jsdom cannot represent, verify it in Storybook. Do not add a second browser automation
 framework; use the configured Storybook setup when a browser test project exists.
+
+## Languages and reading direction
+
+- Every built-in text lives in the component's `messages.ts`, in all the languages of
+  `internal/i18n/messages.ts`, and is read with `useMessages`. Never write English in the markup.
+- A text prop wins over the translation. A text with data is a function, and a count uses `plural`.
+- A `locale` prop falls back to the one of `LocaleProvider`.
+- Use logical CSS properties. What cannot be logical gets a `:dir(rtl)` rule.
+- An icon that points along the reading direction takes `frontier-mirrored`, and arrow keys swap
+  with `isRightToLeft`.
 
 ## Accessibility
 
