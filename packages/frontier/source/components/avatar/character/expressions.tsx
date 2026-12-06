@@ -82,13 +82,17 @@ export function Happy(): Pose {
 }
 
 export function Sad(): Pose {
-  return pose('Sad', [0.6, 0.56, 26, 3.6, 1.9], [-0.05, -0.07, -7, 0], 2.6)
+  return {
+    // The lean of the eyes of love, but smaller, lower, and without its color or its bounce.
+    ...pose('Sad', [0.72, 0.84, -16, 3, 0.1], [0, 0, 0, 0], 2.4),
+    motion: [{ part: 'body', keyframes: { y: [0, 1.2, 0] }, duration: 3.6 }],
+  }
 }
 
 export function Mad(): Pose {
   return {
     ...pose('Mad', [1.85, 0.26, -33, 0.4, 0.6], [0, -0.03, 5, 0], 0.8),
-    tint: { color: '#e5481f', amount: 0.55 },
+    tint: { color: '#d61f1f', amount: 0.68 },
     motion: [shake(0.7)],
   }
 }
@@ -128,7 +132,9 @@ export function Unsure(): Pose {
 
 export function Scared(): Pose {
   return {
-    ...pose('Scared', [0.78, 0.96, -12, -1.5, -0.8], [-0.04, 0.05, 4, 0], -0.6),
+    // Eyes stretched wide open, high and apart, on a face that has gone pale and trembles.
+    ...pose('Scared', [1.2, 1.75, 0, -2.8, 1.8], [0, 0, 0, 0], -1.4),
+    tint: { color: '#dbe6f5', amount: 0.45 },
     motion: [shake(0.45)],
   }
 }
