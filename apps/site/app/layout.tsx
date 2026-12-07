@@ -13,14 +13,15 @@ const description =
   'Accessible components and icons with considered defaults. A design system you can make your own.'
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  // The origin only: Next already puts the base path in front of the images it finds.
+  metadataBase: new URL('/', siteUrl),
   title: {
     default: 'Frontier: Change the look. Keep the manners.',
     template: '%s · Frontier',
   },
   description,
   openGraph: { siteName: 'Frontier', type: 'website', description },
-  twitter: { card: 'summary' },
+  twitter: { card: 'summary_large_image' },
 }
 
 /** The document: the mode, client-side link routing, and the global styles. */

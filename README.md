@@ -1,5 +1,7 @@
 # Frontier
 
+![Frontier: change the look, keep the behavior](apps/site/app/opengraph-image.png)
+
 **Change the look. Keep the behavior.**
 
 [![npm](https://img.shields.io/npm/v/@rayscale/frontier?style=flat-square)](https://www.npmjs.com/package/@rayscale/frontier)
