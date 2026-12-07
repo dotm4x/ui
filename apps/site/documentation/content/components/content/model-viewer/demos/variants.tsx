@@ -1,4 +1,5 @@
-import { ModelViewer, SegmentedControl } from '@rayscale/frontier'
+import { SegmentedControl } from '@rayscale/frontier'
+import { ModelViewer } from '@rayscale/frontier/model-viewer'
 import { useState } from 'react'
 
 export default function Demo() {

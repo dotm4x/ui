@@ -1,4 +1,4 @@
-import { ModelViewer } from '@rayscale/frontier'
+import { ModelViewer } from '@rayscale/frontier/model-viewer'
 
 export default function Default() {
   return (

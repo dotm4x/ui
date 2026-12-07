@@ -14,10 +14,11 @@ export function extractApi(libraryRoot, { locations = false } = {}) {
     {},
     { ...ts.sys, onUnRecoverableConfigFileDiagnostic: () => {} },
   )
-  const entry = join(source, 'index.ts')
-  const program = ts.createProgram([entry], config.options)
+  // The package entry, and the components kept out of it for their optional dependencies.
+  const entries = ['index.ts', 'components/model-viewer/index.ts'].map((file) => join(source, file))
+  const program = ts.createProgram(entries, config.options)
   const checker = program.getTypeChecker()
-  const root = checker.getSymbolAtLocation(program.getSourceFile(entry))
+  const roots = entries.map((entry) => checker.getSymbolAtLocation(program.getSourceFile(entry)))
 
   // Props that come from React, the DOM, or another library: only their names matter, and most
   // components share the same long list of them.
@@ -124,7 +125,7 @@ export function extractApi(libraryRoot, { locations = false } = {}) {
   // The fields of the data types, for the pages that show one in place.
   const types = {}
 
-  for (let symbol of checker.getExportsOfModule(root)) {
+  for (let symbol of roots.flatMap((root) => checker.getExportsOfModule(root))) {
     const name = symbol.getName()
     exports.push(name)
 
