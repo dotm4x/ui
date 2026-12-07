@@ -3,4 +3,9 @@
   .frontier-swap__stage {
     position: relative;
   }
+
+  /* Holds the margins of its content, which would otherwise escape the height that is measured. */
+  .frontier-swap__panel {
+    display: flow-root;
+  }
 }

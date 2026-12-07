@@ -24,6 +24,8 @@
   .frontier-card--padding-none {
     --_card-padding: 0;
 
+    /* Content reaches the edges here, and the rounder corners of a card would cut into it. */
+    border-radius: var(--frontier-radius-xl);
     overflow: hidden;
   }
 
