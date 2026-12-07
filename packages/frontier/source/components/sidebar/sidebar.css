@@ -49,6 +49,7 @@
 
   .frontier-sidebar-layout[data-contained] .frontier-sidebar {
     height: 100%;
+    max-inline-size: 35%;
   }
 
   .frontier-sidebar-layout[data-contained] .frontier-sidebar__inset {
