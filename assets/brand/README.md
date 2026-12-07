@@ -74,8 +74,8 @@ these values copied by hand.
 
 | Use                | Typeface   | Weight |
 | ------------------ | ---------- | ------ |
-| Headlines          | Outfit     | 600    |
-| Text and interface | Outfit     | 400    |
+| Headlines          | Geist      | 600    |
+| Text and interface | Geist      | 400    |
 | Code               | Geist Mono | 400    |
 
 Both are open source (SIL Open Font License) and ship with the package styles. Headlines use tight

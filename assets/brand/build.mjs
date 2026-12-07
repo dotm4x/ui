@@ -20,13 +20,13 @@ const logo = readFileSync(join(root, 'apps/site/source/components/logo/logo.tsx'
 const shape = /d="([^"]+)"/.exec(logo)[1]
 const mark = (fill) => `<path fill="${fill}" transform="rotate(-7 32 32)" d="${shape}"/>`
 
-const outfit = pathToFileURL(
+const geist = pathToFileURL(
   join(
     root,
-    'packages/frontier/node_modules/@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2',
+    'packages/frontier/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2',
   ),
 ).href
-const font = `@font-face{font-family:Outfit;src:url(${outfit});font-weight:100 900}`
+const font = `@font-face{font-family:Geist;src:url(${geist});font-weight:100 900}`
 
 function chrome(html, flags) {
   const page = join(temp, 'page.html')
@@ -54,7 +54,7 @@ function save(path, content) {
 function shoot(path, width, height, body, background = '00000000') {
   mkdirSync(join(kit, path, '..'), { recursive: true })
   chrome(
-    `<style>${font}*{margin:0;box-sizing:border-box}body{width:${width}px;height:${height}px;overflow:hidden;font-family:Outfit}</style>${body}`,
+    `<style>${font}*{margin:0;box-sizing:border-box}body{width:${width}px;height:${height}px;overflow:hidden;font-family:Geist}</style>${body}`,
     [
       `--window-size=${width},${height}`,
       `--default-background-color=${background}`,
@@ -73,7 +73,7 @@ function outlineWordmark() {
   const pdf = join(temp, 'word.pdf')
   const svg = join(temp, 'word.svg')
   chrome(
-    `<style>${font}@page{size:600px 200px;margin:0}body{margin:0;font:600 100px/200px Outfit}</style>Frontier`,
+    `<style>${font}@page{size:600px 200px;margin:0}body{margin:0;font:600 100px/200px Geist}</style>Frontier`,
     [`--print-to-pdf=${pdf}`],
   )
   execFileSync('pdftocairo', ['-svg', pdf, svg])
