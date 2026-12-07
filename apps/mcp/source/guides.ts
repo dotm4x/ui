@@ -6,7 +6,7 @@ export function installGuide(content: Content, manager = 'pnpm'): string {
 
   return `# Install Frontier
 
-React and React DOM 18 or 19 are required.
+React and React DOM 19 are required.
 
 \`\`\`bash
 ${add} @rayscale/frontier@${content.version}

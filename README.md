@@ -26,7 +26,7 @@ Accessible components and icons with considered defaults. Start with a design th
 npm install @rayscale/frontier
 ```
 
-Then import the styles once and use any component. It works with React 18 and 19.
+Then import the styles once and use any component. It works with React 19.
 
 ```tsx
 import { Button, Check } from '@rayscale/frontier'

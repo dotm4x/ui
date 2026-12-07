@@ -23,7 +23,7 @@ export function Example() {
 }
 ```
 
-React and React DOM 18 or 19 are required as peer dependencies.
+React and React DOM 19 are required as peer dependencies.
 
 The default mode is light. Set `data-mode="dark"` on the root element to switch every color role to its dark value.
 
