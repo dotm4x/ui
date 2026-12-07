@@ -2,6 +2,7 @@
   .frontier-scroll-area {
     --_scroll-area-fade-size: var(--frontier-spacing-6);
     --_scroll-area-edge-size: var(--_scroll-area-fade-size);
+    --_scroll-area-blur: var(--frontier-blur-subtle);
 
     position: relative;
     display: flex;
@@ -37,15 +38,6 @@
     overscroll-behavior: contain;
   }
 
-  /* The viewport scrolls natively, and the bars drawn here stand in for its own. */
-  .frontier-scroll-area__viewport {
-    scrollbar-width: none;
-  }
-
-  .frontier-scroll-area__viewport::-webkit-scrollbar {
-    display: none;
-  }
-
   .frontier-scroll-area__viewport:focus-visible {
     outline: var(--frontier-focus-width) solid var(--frontier-color-focus);
     outline-offset: var(--frontier-focus-offset-inset);
@@ -72,15 +64,55 @@
     -webkit-mask-image: var(--_mask-vertical), var(--_mask-horizontal);
     -webkit-mask-composite: source-in;
   }
-  .frontier-scroll-area--blur {
-    --_scroll-area-fade-size: var(--frontier-spacing-10);
+  @supports (backdrop-filter: blur(1px)) {
+    .frontier-scroll-area--blur .frontier-scroll-area__viewport {
+      mask-image: none;
+      -webkit-mask-image: none;
+    }
+  }
+  .frontier-scroll-area__edge {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    backdrop-filter: blur(var(--_scroll-area-blur));
+    -webkit-backdrop-filter: blur(var(--_scroll-area-blur));
   }
 
-  /* Read back by the script that blurs the items: no scroll can land on the viewport itself. */
-  .frontier-scroll-area--blur .frontier-scroll-area__viewport {
-    scroll-margin-block-start: var(--_scroll-area-edge-size);
+  .frontier-scroll-area__edge--top {
+    inset-block: 0 auto;
+    inset-inline: 0;
+    height: var(--_fade-top);
+    mask-image: linear-gradient(to bottom, var(--frontier-color-mask), transparent);
+    -webkit-mask-image: linear-gradient(to bottom, var(--frontier-color-mask), transparent);
   }
 
+  .frontier-scroll-area__edge--bottom {
+    inset-block: auto 0;
+    inset-inline: 0;
+    height: var(--_fade-bottom);
+    mask-image: linear-gradient(to top, var(--frontier-color-mask), transparent);
+    -webkit-mask-image: linear-gradient(to top, var(--frontier-color-mask), transparent);
+  }
+
+  .frontier-scroll-area__edge--start {
+    inset-block: 0;
+    inset-inline: 0 auto;
+    width: var(--_fade-start);
+    mask-image: linear-gradient(to right, var(--frontier-color-mask), transparent);
+    -webkit-mask-image: linear-gradient(to right, var(--frontier-color-mask), transparent);
+  }
+
+  .frontier-scroll-area__edge--end {
+    inset-block: 0;
+    inset-inline: auto 0;
+    width: var(--_fade-end);
+    mask-image: linear-gradient(to left, var(--frontier-color-mask), transparent);
+    -webkit-mask-image: linear-gradient(to left, var(--frontier-color-mask), transparent);
+  }
+
+  .frontier-scroll-area--blur:has(:focus-visible) .frontier-scroll-area__edge {
+    display: none;
+  }
   .frontier-scroll-area__content--vertical {
     overflow-x: clip;
   }
@@ -89,18 +121,18 @@
     z-index: 1;
     display: flex;
     box-sizing: border-box;
-    padding: 2px;
+    padding: var(--frontier-border-width);
     transition: opacity var(--frontier-duration-fast) var(--frontier-easing-standard);
   }
 
   .frontier-scroll-area__scrollbar--vertical {
-    width: 10px;
+    width: 14px;
     margin-block: var(--frontier-spacing-1);
     margin-inline-end: var(--frontier-spacing-1);
   }
 
   .frontier-scroll-area__scrollbar--horizontal {
-    height: 10px;
+    height: 14px;
     margin-inline: var(--frontier-spacing-1);
     margin-block-end: var(--frontier-spacing-1);
   }

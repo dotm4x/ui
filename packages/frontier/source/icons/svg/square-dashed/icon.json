@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "square-dashed",
-  "description": "A dashed square.",
-  "keywords": ["square dashed", "empty", "placeholder"],
-  "categories": ["shapes"],
-  "aliases": [],
-  "useCases": []
-}

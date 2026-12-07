@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "toggle-left",
-  "description": "A switch that is off.",
-  "keywords": ["toggle left", "switch", "off"],
-  "categories": ["actions"],
-  "aliases": [],
-  "useCases": []
-}

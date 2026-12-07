@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "scissors",
-  "description": "Cuts.",
-  "keywords": ["scissors", "cut", "trim"],
-  "categories": ["actions"],
-  "aliases": [],
-  "useCases": []
-}

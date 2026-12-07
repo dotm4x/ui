@@ -38,7 +38,7 @@ shared way to trigger them from the control around the icon.
 
 ## Steps
 
-1. Add `IconMotion` and the `motion` and `animate` props to the icon types.
+1. Add `TIconMotion` and the `motion` and `animate` props to the icon types.
 2. Render `data-motion` and `data-animate` on the icon. For `draw`, give each shape a
    normalized path length, so one rule draws any stroke.
 3. Map every built-in icon to a kind: arrows and chevrons nudge, plus, x, settings, sun, and

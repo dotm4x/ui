@@ -10,33 +10,24 @@ import {
 
 import { X } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
-import { useMessages } from '../../internal/i18n/messages.js'
 import { Field } from '../field/field.js'
-
-import { messages } from './messages.js'
 
 import '../../internal/styles/chip.css'
 import '../../internal/styles/visually-hidden.css'
 import './tags-input.css'
 
 /** Props for a field where people write several tags. */
-export type TagsInputProps = Omit<
+export type TTagsInputProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,
   'defaultValue' | 'onChange' | 'type' | 'value'
 > & {
-  /**
-   * Tags at the start, in uncontrolled mode.
-   * @default `[]`
-   */
+  /** Tags at the start, in uncontrolled mode. */
   defaultValue?: readonly string[] | undefined
   /** Helper text associated with the field for assistive technologies. */
   description?: ReactNode | undefined
   /** Error message associated with the field; also marks it as invalid. */
   error?: ReactNode | undefined
-  /**
-   * Marks the field as invalid even when no error is displayed.
-   * @default `false`
-   */
+  /** Marks the field as invalid even when no error is displayed. */
   invalid?: boolean | undefined
   /** Visible label of the field. */
   label?: ReactNode | undefined
@@ -44,18 +35,10 @@ export type TagsInputProps = Omit<
   max?: number | undefined
   /** Called with the tags every time one is added or removed. */
   onValueChange?: ((value: readonly string[]) => void) | undefined
-  /**
-   * Names the button that removes a tag. Defaults to `Remove design`.
-   * @default `Remove` and the tag, in the language
-   */
+  /** Names the button that removes a tag. Defaults to `Remove design`. */
   getRemoveLabel?: ((tag: string) => string) | undefined
   /** Tags in controlled mode. */
   value?: readonly string[] | undefined
-} & {
-  /**
-   * Sends one form value for each tag under this name.
-   */
-  name?: InputHTMLAttributes<HTMLInputElement>['name'] | undefined
 }
 
 /** A comma or a line break ends a tag, also in pasted text. */
@@ -63,13 +46,17 @@ const separator = /[,\n]/
 
 const modifiers = new Set(['Alt', 'Control', 'Meta', 'Shift'])
 
+function getDefaultRemoveLabel(tag: string): string {
+  return `Remove ${tag}`
+}
+
 /**
  * Renders a field where people write tags: Enter or a comma turns the text into a chip, and each
  * chip has a button that removes it. Backspace in the empty field removes the last one, and
  * Ctrl or Command with A selects them all. Repeated and empty tags are ignored. It forwards its ref
  * to the native input.
  */
-export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function TagsInput(
+export const TagsInput = forwardRef<HTMLInputElement, TTagsInputProps>(function TagsInput(
   {
     'aria-describedby': ariaDescribedBy,
     className,
@@ -78,7 +65,7 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
     disabled = false,
     error,
     form,
-    getRemoveLabel: getRemoveLabelProp,
+    getRemoveLabel = getDefaultRemoveLabel,
     invalid = false,
     label,
     max,
@@ -94,9 +81,6 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
   },
   ref,
 ) {
-  const text = useMessages(messages)
-  const getRemoveLabel = getRemoveLabelProp ?? text.remove
-
   const inputRef = useRef<HTMLInputElement>(null)
   useImperativeHandle<HTMLInputElement | null, HTMLInputElement | null>(
     ref,
@@ -136,7 +120,7 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
     const added = fresh.slice(0, room)
 
     if (added.length > 0) {
-      change([...tags, ...added], text.added(added.join(', ')))
+      change([...tags, ...added], `Added ${added.join(', ')}`)
     }
 
     return fresh.slice(room)
@@ -145,7 +129,7 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
   function remove(tag: string): void {
     change(
       tags.filter((current) => current !== tag),
-      text.removed(tag),
+      `Removed ${tag}`,
     )
   }
 
@@ -156,7 +140,7 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
   }
 
   return (
-    <Field
+    <Field.Root
       data-invalid={invalidState || undefined}
       data-readonly={readOnly ? true : undefined}
       disabled={disabled}
@@ -244,7 +228,7 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
               if (tags.length > 0 && (draft === '' || textSelected)) {
                 event.preventDefault()
                 setAllSelected(true)
-                setAnnouncement(text.selectedAll)
+                setAnnouncement('Selected all tags')
               }
 
               return
@@ -256,7 +240,7 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
               if (event.key === 'Backspace' || event.key === 'Delete') {
                 event.preventDefault()
                 setDraft('')
-                change([], text.removedAll)
+                change([], 'Removed all tags')
 
                 return
               }
@@ -311,6 +295,6 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
       <span aria-live="polite" className="frontier-visually-hidden" role="status">
         {announcement}
       </span>
-    </Field>
+    </Field.Root>
   )
 })

@@ -3,17 +3,16 @@ import { forwardRef } from 'react'
 
 import { ChevronDown } from '../../../icons/index.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
-import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
 import { useNavigationMenuContext } from '../context.js'
 import type {
-  NavigationMenuContentProps,
-  NavigationMenuGroupProps,
-  NavigationMenuTriggerProps,
+  TNavigationMenuContentProps,
+  TNavigationMenuGroupProps,
+  TNavigationMenuTriggerProps,
 } from '../types.js'
 
 import { StackedContent, StackedTrigger } from './stacked.js'
 
-export const NavigationMenuTrigger = forwardRef<HTMLButtonElement, NavigationMenuTriggerProps>(
+export const NavigationMenuTrigger = forwardRef<HTMLButtonElement, TNavigationMenuTriggerProps>(
   function NavigationMenuTrigger({ className, children, ...props }, ref) {
     const { layout } = useNavigationMenuContext()
 
@@ -42,30 +41,13 @@ export const NavigationMenuTrigger = forwardRef<HTMLButtonElement, NavigationMen
   },
 )
 
-/** Marks the link under the pointer or with the focus, for the highlight to travel to. */
-function mark(content: HTMLElement, target: EventTarget | null): void {
-  const link = target instanceof Element ? target.closest('.frontier-navigation-menu__link') : null
-
-  for (const item of content.querySelectorAll('.frontier-navigation-menu__link')) {
-    item.toggleAttribute('data-highlighted', item === link)
-  }
-}
-
-export const NavigationMenuContent = forwardRef<HTMLDivElement, NavigationMenuContentProps>(
-  function NavigationMenuContent(
-    { className, children, onPointerOver, onPointerLeave, onFocus, onBlur, ...props },
-    ref,
-  ) {
+export const NavigationMenuContent = forwardRef<HTMLDivElement, TNavigationMenuContentProps>(
+  function NavigationMenuContent({ className, children, ...props }, ref) {
     const { layout } = useNavigationMenuContext()
 
     if (layout === 'stacked') {
       return (
-        <StackedContent
-          {...props}
-          {...{ onPointerOver, onPointerLeave, onFocus, onBlur }}
-          ref={ref}
-          className={className}
-        >
+        <StackedContent {...props} ref={ref} className={className}>
           {children}
         </StackedContent>
       )
@@ -75,35 +57,15 @@ export const NavigationMenuContent = forwardRef<HTMLDivElement, NavigationMenuCo
       <BaseNavigationMenu.Content
         {...props}
         ref={ref}
-        className={classNames(
-          'frontier-navigation-menu__content frontier-morph-content',
-          className,
-        )}
-        onPointerOver={(event) => {
-          onPointerOver?.(event)
-          mark(event.currentTarget, event.target)
-        }}
-        onPointerLeave={(event) => {
-          onPointerLeave?.(event)
-          mark(event.currentTarget, null)
-        }}
-        onFocus={(event) => {
-          onFocus?.(event)
-          mark(event.currentTarget, event.target)
-        }}
-        onBlur={(event) => {
-          onBlur?.(event)
-          mark(event.currentTarget, event.relatedTarget)
-        }}
+        className={classNames('frontier-navigation-menu__content', className)}
       >
-        <AnimatedHighlight className="frontier-navigation-menu__highlight" />
         {children}
       </BaseNavigationMenu.Content>
     )
   },
 )
 
-export const NavigationMenuGroup = forwardRef<HTMLDivElement, NavigationMenuGroupProps>(
+export const NavigationMenuGroup = forwardRef<HTMLDivElement, TNavigationMenuGroupProps>(
   function NavigationMenuGroup({ className, children, ...props }, ref) {
     return (
       <div

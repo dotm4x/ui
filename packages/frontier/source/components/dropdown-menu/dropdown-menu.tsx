@@ -17,33 +17,33 @@ import {
 import { Button } from '../button/button.js'
 
 import type {
-  DropdownMenuCheckboxItemProps,
-  DropdownMenuContentProps,
-  DropdownMenuGroupLabelProps,
-  DropdownMenuGroupProps,
-  DropdownMenuItemProps,
-  DropdownMenuProps,
-  DropdownMenuRadioGroupProps,
-  DropdownMenuRadioItemProps,
-  DropdownMenuSeparatorProps,
-  DropdownMenuSubmenuProps,
-  DropdownMenuSubmenuTriggerProps,
-  DropdownMenuTriggerProps,
+  TDropdownMenuCheckboxItemProps,
+  TDropdownMenuContentProps,
+  TDropdownMenuGroupLabelProps,
+  TDropdownMenuGroupProps,
+  TDropdownMenuItemProps,
+  TDropdownMenuProps,
+  TDropdownMenuRadioGroupProps,
+  TDropdownMenuRadioItemProps,
+  TDropdownMenuSeparatorProps,
+  TDropdownMenuSubmenuProps,
+  TDropdownMenuSubmenuTriggerProps,
+  TDropdownMenuTriggerProps,
 } from './types.js'
 
 export type {
-  DropdownMenuCheckboxItemProps,
-  DropdownMenuContentProps,
-  DropdownMenuGroupLabelProps,
-  DropdownMenuGroupProps,
-  DropdownMenuItemProps,
-  DropdownMenuProps,
-  DropdownMenuRadioGroupProps,
-  DropdownMenuRadioItemProps,
-  DropdownMenuSeparatorProps,
-  DropdownMenuSubmenuProps,
-  DropdownMenuSubmenuTriggerProps,
-  DropdownMenuTriggerProps,
+  TDropdownMenuCheckboxItemProps,
+  TDropdownMenuContentProps,
+  TDropdownMenuGroupLabelProps,
+  TDropdownMenuGroupProps,
+  TDropdownMenuItemProps,
+  TDropdownMenuProps,
+  TDropdownMenuRadioGroupProps,
+  TDropdownMenuRadioItemProps,
+  TDropdownMenuSeparatorProps,
+  TDropdownMenuSubmenuProps,
+  TDropdownMenuSubmenuTriggerProps,
+  TDropdownMenuTriggerProps,
 } from './types.js'
 import { omitUndefined } from '../../internal/helpers/omit-undefined.js'
 
@@ -52,7 +52,7 @@ function DropdownMenuRoot({
   defaultOpen = false,
   onOpenChange,
   children,
-}: DropdownMenuProps) {
+}: TDropdownMenuProps) {
   return (
     <MenuRoot {...omitUndefined({ open, onOpenChange })} defaultOpen={defaultOpen}>
       {children}
@@ -60,13 +60,13 @@ function DropdownMenuRoot({
   )
 }
 
-function DropdownMenuTrigger({ children }: DropdownMenuTriggerProps) {
+function DropdownMenuTrigger({ children }: TDropdownMenuTriggerProps) {
   const trigger = isValidElement(children) ? children : <Button>{children}</Button>
 
   return <MenuTrigger render={trigger} />
 }
 
-const DropdownMenuContent = forwardRef<HTMLDivElement, DropdownMenuContentProps>(
+const DropdownMenuContent = forwardRef<HTMLDivElement, TDropdownMenuContentProps>(
   function DropdownMenuContent(
     { side, align, sideOffset, alignOffset, className, children, ...props },
     ref,
@@ -83,19 +83,19 @@ const DropdownMenuContent = forwardRef<HTMLDivElement, DropdownMenuContentProps>
   },
 )
 
-const DropdownMenuItem = forwardRef<HTMLDivElement, DropdownMenuItemProps>(
+const DropdownMenuItem = forwardRef<HTMLDivElement, TDropdownMenuItemProps>(
   function DropdownMenuItem(props, ref) {
     return <MenuItem ref={ref} {...omitUndefined(props)} />
   },
 )
 
-const DropdownMenuGroup = forwardRef<HTMLDivElement, DropdownMenuGroupProps>(
+const DropdownMenuGroup = forwardRef<HTMLDivElement, TDropdownMenuGroupProps>(
   function DropdownMenuGroup(props, ref) {
     return <MenuGroup ref={ref} {...omitUndefined(props)} />
   },
 )
 
-const DropdownMenuCheckboxItem = forwardRef<HTMLDivElement, DropdownMenuCheckboxItemProps>(
+const DropdownMenuCheckboxItem = forwardRef<HTMLDivElement, TDropdownMenuCheckboxItemProps>(
   function DropdownMenuCheckboxItem({ onCheckedChange, ...props }, ref) {
     return (
       <MenuCheckboxItem
@@ -107,7 +107,7 @@ const DropdownMenuCheckboxItem = forwardRef<HTMLDivElement, DropdownMenuCheckbox
   },
 )
 
-const DropdownMenuRadioGroup = forwardRef<HTMLDivElement, DropdownMenuRadioGroupProps>(
+const DropdownMenuRadioGroup = forwardRef<HTMLDivElement, TDropdownMenuRadioGroupProps>(
   function DropdownMenuRadioGroup({ onValueChange, ...props }, ref) {
     return (
       <MenuRadioGroup
@@ -123,19 +123,19 @@ const DropdownMenuRadioGroup = forwardRef<HTMLDivElement, DropdownMenuRadioGroup
   },
 )
 
-const DropdownMenuRadioItem = forwardRef<HTMLDivElement, DropdownMenuRadioItemProps>(
+const DropdownMenuRadioItem = forwardRef<HTMLDivElement, TDropdownMenuRadioItemProps>(
   function DropdownMenuRadioItem(props, ref) {
     return <MenuRadioItem ref={ref} {...omitUndefined(props)} />
   },
 )
 
-const DropdownMenuGroupLabel = forwardRef<HTMLDivElement, DropdownMenuGroupLabelProps>(
+const DropdownMenuGroupLabel = forwardRef<HTMLDivElement, TDropdownMenuGroupLabelProps>(
   function DropdownMenuGroupLabel(props, ref) {
     return <MenuGroupLabel ref={ref} {...omitUndefined(props)} />
   },
 )
 
-const DropdownMenuSeparator = forwardRef<HTMLDivElement, DropdownMenuSeparatorProps>(
+const DropdownMenuSeparator = forwardRef<HTMLDivElement, TDropdownMenuSeparatorProps>(
   function DropdownMenuSeparator(props, ref) {
     return <MenuSeparator ref={ref} {...omitUndefined(props)} />
   },
@@ -146,7 +146,7 @@ function DropdownMenuSubmenu({
   defaultOpen = false,
   onOpenChange,
   children,
-}: DropdownMenuSubmenuProps) {
+}: TDropdownMenuSubmenuProps) {
   return (
     <MenuSubmenuRoot {...omitUndefined({ open, onOpenChange })} defaultOpen={defaultOpen}>
       {children}
@@ -154,13 +154,14 @@ function DropdownMenuSubmenu({
   )
 }
 
-const DropdownMenuSubmenuTrigger = forwardRef<HTMLDivElement, DropdownMenuSubmenuTriggerProps>(
+const DropdownMenuSubmenuTrigger = forwardRef<HTMLDivElement, TDropdownMenuSubmenuTriggerProps>(
   function DropdownMenuSubmenuTrigger(props, ref) {
     return <MenuSubmenuTrigger ref={ref} {...omitUndefined(props)} />
   },
 )
 
-export interface DropdownMenuComponent extends React.FC<DropdownMenuProps> {
+export interface TDropdownMenuComponent extends React.FC<TDropdownMenuProps> {
+  Root: typeof DropdownMenuRoot
   /** Renders the trigger element that opens the dropdown menu. */
   Trigger: typeof DropdownMenuTrigger
   /** Renders the menu popup container. */
@@ -193,7 +194,8 @@ export interface DropdownMenuComponent extends React.FC<DropdownMenuProps> {
  * inline end by default and flip to the other side when there is no room.
  * Forwards refs to the DOM element each part renders.
  */
-export const DropdownMenu: DropdownMenuComponent = Object.assign(DropdownMenuRoot, {
+export const DropdownMenu: TDropdownMenuComponent = Object.assign(DropdownMenuRoot, {
+  Root: DropdownMenuRoot,
   Trigger: DropdownMenuTrigger,
   Content: DropdownMenuContent,
   Item: DropdownMenuItem,

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "message-circle-alert",
-  "description": "A chat that needs attention.",
-  "keywords": ["message circle alert", "chat"],
-  "categories": ["communication"],
-  "aliases": ["message-circle-exclamation-point", "message-circle-warning"],
-  "useCases": []
-}

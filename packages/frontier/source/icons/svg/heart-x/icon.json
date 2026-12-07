@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "heart-x",
-  "description": "A removed favorite.",
-  "keywords": ["heart x", "love"],
-  "categories": ["status"],
-  "aliases": [],
-  "useCases": []
-}

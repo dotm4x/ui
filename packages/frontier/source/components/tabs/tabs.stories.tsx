@@ -20,9 +20,9 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: {
     docs: {
       description: {
@@ -48,7 +48,7 @@ export const Default: StoryCase = {
   ),
 }
 
-export const Documentation: StoryCase = {
+export const Documentation: TStory = {
   parameters: {
     docs: {
       description: {
@@ -72,7 +72,7 @@ export const Documentation: StoryCase = {
   ),
 }
 
-export const Direction: StoryCase = {
+export const Direction: TStory = {
   parameters: {
     docs: {
       description: {
@@ -96,7 +96,7 @@ export const Direction: StoryCase = {
   ),
 }
 
-export const Lengths: StoryCase = {
+export const Lengths: TStory = {
   parameters: {
     docs: {
       description: {
@@ -119,7 +119,7 @@ export const Lengths: StoryCase = {
   ),
 }
 
-export const PanelHeights: StoryCase = {
+export const PanelHeights: TStory = {
   parameters: {
     docs: {
       description: {
@@ -150,7 +150,7 @@ export const PanelHeights: StoryCase = {
   ),
 }
 
-export const Controlled: StoryCase = {
+export const Controlled: TStory = {
   parameters: {
     docs: {
       description: {
@@ -179,7 +179,7 @@ function ControlledTabsExample() {
   )
 }
 
-export const Icons: StoryCase = {
+export const Icons: TStory = {
   parameters: {
     docs: {
       description: {
@@ -209,7 +209,7 @@ export const Icons: StoryCase = {
   ),
 }
 
-export const Disabled: StoryCase = {
+export const Disabled: TStory = {
   parameters: {
     docs: {
       description: {
@@ -233,7 +233,7 @@ export const Disabled: StoryCase = {
   ),
 }
 
-export const Scrollable: StoryCase = {
+export const Scrollable: TStory = {
   parameters: {
     docs: {
       description: {
@@ -265,7 +265,7 @@ export const Scrollable: StoryCase = {
   ),
 }
 
-export const Modes: StoryCase = {
+export const Modes: TStory = {
   parameters: {
     docs: {
       description: {
@@ -300,7 +300,7 @@ export const Modes: StoryCase = {
   ),
 }
 
-export const Vertical: StoryCase = {
+export const Vertical: TStory = {
   parameters: {
     docs: {
       description: {
@@ -322,7 +322,7 @@ export const Vertical: StoryCase = {
   ),
 }
 
-export const Keyboard: StoryCase = {
+export const Keyboard: TStory = {
   parameters: {
     docs: {
       description: {

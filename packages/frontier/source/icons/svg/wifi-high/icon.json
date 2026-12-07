@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "wifi-high",
-  "description": "A strong connection.",
-  "keywords": ["wifi high", "network"],
-  "categories": ["devices"],
-  "aliases": [],
-  "useCases": []
-}

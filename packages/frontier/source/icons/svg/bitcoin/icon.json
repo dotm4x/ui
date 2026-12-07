@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "bitcoin",
-  "description": "The bitcoin symbol.",
-  "keywords": ["bitcoin", "currency", "money", "bitcoin"],
-  "categories": ["commerce"],
-  "aliases": [],
-  "useCases": []
-}

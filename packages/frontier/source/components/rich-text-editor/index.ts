@@ -1,11 +1,11 @@
 export * from './rich-text-editor.js'
 export type {
-  RichTextAlign,
-  RichTextBlock,
-  RichTextEditorLabels,
-  RichTextEditorProps,
-  RichTextFormat,
-  RichTextMark,
-  RichTextPartProps,
-  RichTextToolbarProps,
+  TRichTextAlign,
+  TRichTextBlock,
+  TRichTextEditorLabels,
+  TRichTextEditorProps,
+  TRichTextFormat,
+  TRichTextMark,
+  TRichTextPartProps,
+  TRichTextToolbarProps,
 } from './types.js'

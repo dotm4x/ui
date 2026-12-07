@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "library",
-  "description": "Books on a shelf.",
-  "keywords": ["library", "books"],
-  "categories": ["content"],
-  "aliases": [],
-  "useCases": []
-}

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "smartphone-charging",
-  "description": "A phone charging.",
-  "keywords": ["smartphone charging", "power"],
-  "categories": ["devices"],
-  "aliases": [],
-  "useCases": []
-}

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "receipt-pound-sterling",
-  "description": "A pound sterling receipt.",
-  "keywords": ["receipt pound sterling", "bill", "currency"],
-  "categories": ["commerce"],
-  "aliases": [],
-  "useCases": []
-}

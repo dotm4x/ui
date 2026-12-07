@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "meh",
-  "description": "Neutral.",
-  "keywords": ["meh", "face"],
-  "categories": ["status"],
-  "aliases": [],
-  "useCases": []
-}

@@ -1,12 +1,12 @@
 import { CircleX, FileText } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import type { ExampleProps } from '../types.ts'
+import type { TExampleProps } from '../types.js'
 
 const danger = 'var(--frontier-color-danger)'
 const row = { alignItems: 'center', display: 'flex', gap: 8 } as const
 
-export default function ColorsStatusAlone({ side }: ExampleProps): ReactElement {
+export default function ColorsStatusAlone({ side }: TExampleProps): ReactElement {
   return side === 'do' ? (
     <div style={row}>
       <FileText aria-hidden="true" size={18} />

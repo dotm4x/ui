@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "square-off",
-  "description": "Square is off.",
-  "keywords": ["square off", "square", "off", "disabled"],
-  "categories": ["status"],
-  "aliases": [],
-  "useCases": []
-}

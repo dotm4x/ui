@@ -1,12 +1,18 @@
-import type { IconOwnMotion } from '../../types.js'
+import type { TIconOwnMotion } from '../../types.js'
 
-export const ownMotion: IconOwnMotion = {
+export const ownMotion: TIconOwnMotion = {
   // The bubble pops up from its tail.
   animation: [
     {
-      parts: [0],
-      origin: '12px 12px',
-      keyframes: { transform: ['scale(1)', 'scale(0.94)', 'scale(1.03)', 'scale(1)'] },
+      keyframes: {
+        transform: [
+          'scale(1) rotate(0deg)',
+          'scale(0.82) rotate(-8deg)',
+          'scale(1.1) rotate(5deg)',
+          'scale(1) rotate(0deg)',
+        ],
+      },
+      origin: '3px 21px',
       duration: 0.7,
     },
   ],

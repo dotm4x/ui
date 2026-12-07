@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "wifi-low",
-  "description": "A weak connection.",
-  "keywords": ["wifi low", "network"],
-  "categories": ["devices"],
-  "aliases": [],
-  "useCases": []
-}

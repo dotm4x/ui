@@ -1,1 +1,1 @@
-export { ThemeCatalog } from './theme-catalog.tsx'
+export { ThemeCatalog } from './theme-catalog.js'

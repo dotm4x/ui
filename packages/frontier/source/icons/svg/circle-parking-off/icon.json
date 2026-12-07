@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "circle-parking-off",
-  "description": "Circle parking is off.",
-  "keywords": ["circle parking off", "circle parking", "off", "disabled"],
-  "categories": ["status"],
-  "aliases": ["parking-circle-off"],
-  "useCases": []
-}

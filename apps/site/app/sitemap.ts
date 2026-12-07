@@ -1,8 +1,8 @@
 import { catalog } from '@frontier/themes/options'
 import type { MetadataRoute } from 'next'
 
-import { loadDocumentation } from '#/documentation/pages.ts'
-import { siteUrl } from '#/documentation/site-url.ts'
+import { loadDocumentation } from '#/documentation/pages.js'
+import { siteUrl } from '#/documentation/site-url.js'
 
 export const dynamic = 'force-static'
 
@@ -13,7 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return ['/', '/themes', '/themes/editor', ...themes, ...pages.map((page) => page.path)].map(
     (path) => ({
-      url: `${siteUrl}${path}`,
+      url: new URL(path, siteUrl).href,
     }),
   )
 }

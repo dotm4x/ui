@@ -1,19 +1,33 @@
-import type { IconOwnMotion } from '../../types.js'
+import type { TIconOwnMotion } from '../../types.js'
 
-export const ownMotion: IconOwnMotion = {
+export const ownMotion: TIconOwnMotion = {
   // Each shape plays on its own.
   animation: [
     {
       parts: [0],
-      origin: '12px 12px',
-      keyframes: { transform: ['scale(1)', 'scale(0.94)', 'scale(1.03)', 'scale(1)'] },
-      duration: 0.7,
+      keyframes: {
+        transform: [
+          'translate(0px, 0px)',
+          'translate(0px, -3px)',
+          'translate(0px, 0.5px)',
+          'translate(0px, 0px)',
+        ],
+      },
+      duration: 0.65,
     },
     {
-      parts: [1, 2],
-      origin: '12px 12px',
-      keyframes: { transform: ['scale(1)', 'scale(0.94)', 'scale(1.03)', 'scale(1)'] },
-      duration: 0.7,
+      parts: [1],
+      keyframes: { transform: ['scale(1)', 'scale(0.65)', 'scale(1.15)', 'scale(1)'] },
+      origin: '7px 17px',
+      delay: 0.15,
+      duration: 0.65,
+    },
+    {
+      parts: [2],
+      keyframes: { transform: ['rotate(0deg)', 'rotate(90deg)'] },
+      origin: '17.5px 17.5px',
+      delay: 0.3,
+      duration: 0.65,
     },
   ],
 }

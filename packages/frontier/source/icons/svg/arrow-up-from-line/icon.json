@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "arrow-up-from-line",
-  "description": "Leaves up from a line.",
-  "keywords": ["arrow up from line", "start"],
-  "categories": ["arrows"],
-  "aliases": [],
-  "useCases": []
-}

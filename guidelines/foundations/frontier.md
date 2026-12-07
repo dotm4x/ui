@@ -8,7 +8,7 @@ The palette is restrained: mostly neutral surfaces, with one accent and a small 
 
 ## Typeface
 
-Frontier is set in Geist for all interface text, with every weight from the same variable family. Code and other fixed-width text use Geist Mono. The system fonts are the fallback while they load or when they are unavailable.
+Frontier is set in Outfit for all interface text, with every weight from the same variable family. Code and other fixed-width text use Geist Mono. The system fonts are the fallback while they load or when they are unavailable.
 
 ## Shape
 

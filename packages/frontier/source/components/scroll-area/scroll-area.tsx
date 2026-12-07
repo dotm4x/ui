@@ -1,59 +1,42 @@
 import { ScrollArea as BaseScrollArea } from '@base-ui/react/scroll-area'
-import {
-  type CSSProperties,
-  forwardRef,
-  type HTMLAttributes,
-  type ReactNode,
-  useCallback,
-  useRef,
-} from 'react'
-
-import { useScrollBlur } from './use-scroll-blur.js'
+import { type CSSProperties, forwardRef, type HTMLAttributes, type ReactNode } from 'react'
 
 import './scroll-area.css'
 
-export type ScrollAreaOrientation = 'vertical' | 'horizontal' | 'both'
+export type TScrollAreaOrientation = 'vertical' | 'horizontal' | 'both'
 
 /** Controls which custom scrollbar orientations are displayed. */
-export type ScrollAreaScrollbar = 'none' | 'vertical' | 'horizontal' | 'both' | 'auto'
+export type TScrollAreaScrollbar = 'none' | 'vertical' | 'horizontal' | 'both' | 'auto'
 
 /**
  * `none` shows no edge indicator, `fade` fades the content at edges with hidden content,
- * and `blur` fades them too, while each item blurs and shrinks as it nears one.
+ * and `blur` blurs the content at those edges, gradually sharpening toward the middle.
+ * The blur needs `backdrop-filter` support. Without it, `blur` falls back to `fade`.
  */
-export type ScrollAreaEdgeEffect = 'none' | 'fade' | 'blur'
+export type TScrollAreaEdgeEffect = 'none' | 'fade' | 'blur'
 
-export type ScrollAreaProps = Omit<HTMLAttributes<HTMLDivElement>, 'className' | 'style'> & {
-  /**
-   * Axes that can scroll. Overflow on the other axis is clipped. Defaults to `vertical`.
-   * @default `'vertical'`
-   */
-  orientation?: ScrollAreaOrientation | undefined
+export type TScrollAreaProps = Omit<HTMLAttributes<HTMLDivElement>, 'className' | 'style'> & {
+  /** Axes that can scroll. Overflow on the other axis is clipped. Defaults to `vertical`. */
+  orientation?: TScrollAreaOrientation | undefined
   /**
    * Which custom scrollbar orientations to show. Defaults to `none`.
    * Orientation options are limited to the axes enabled by `orientation`.
    * `auto` shows those bars on hover or while scrolling; legacy `visible` shows
    * both enabled axes and `hidden` is equivalent to `none`.
-   * @default `'none'`
    */
-  scrollbar?: ScrollAreaScrollbar | undefined
+  scrollbar?: TScrollAreaScrollbar | undefined
   /**
    * Edge indicator for the sides that have hidden content in the scroll direction. Defaults to `none`.
-   * @default `'none'`
    */
-  edgeEffect?: ScrollAreaEdgeEffect | undefined
+  edgeEffect?: TScrollAreaEdgeEffect | undefined
   /**
-   * Length of the edge effect, such as `"24px"`. Defaults to `24px`, or `40px` for `blur`.
-   * @default `'24px'`
+   * Length of the edge effect, such as `"24px"`. Defaults to `24px`.
    */
   edgeEffectSize?: string | undefined
   /** Applied to the root wrapper. */
   className?: string | undefined
   /** Applied to the root wrapper. */
   style?: CSSProperties | undefined
-  /**
-   * The scrolling content.
-   */
   children?: ReactNode | undefined
 }
 
@@ -63,7 +46,7 @@ export type ScrollAreaProps = Omit<HTMLAttributes<HTMLDivElement>, 'className' |
  * All other HTML attributes and the ref apply to the viewport, which becomes
  * keyboard-focusable when content overflows.
  */
-export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function ScrollArea(
+export const ScrollArea = forwardRef<HTMLDivElement, TScrollAreaProps>(function ScrollArea(
   {
     orientation = 'vertical',
     scrollbar = 'none',
@@ -85,22 +68,7 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
   const showHorizontalScrollbar =
     horizontalAxis &&
     (scrollbarMode === 'horizontal' || scrollbarMode === 'both' || scrollbarMode === 'auto')
-  const resolvedEdgeEffect: ScrollAreaEdgeEffect = edgeEffect ?? 'none'
-
-  const viewport = useRef<HTMLDivElement>(null)
-  const setViewport = useCallback(
-    (element: HTMLDivElement | null) => {
-      viewport.current = element
-
-      if (typeof ref === 'function') {
-        ref(element)
-      } else if (ref) {
-        ref.current = element
-      }
-    },
-    [ref],
-  )
-  useScrollBlur(viewport, resolvedEdgeEffect === 'blur')
+  const resolvedEdgeEffect: TScrollAreaEdgeEffect = edgeEffect ?? 'none'
 
   const rootClassName = [
     'frontier-scroll-area',
@@ -114,16 +82,15 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
     ...style,
     ...(edgeEffectSize === undefined ? {} : { '--_scroll-area-edge-size': edgeEffectSize }),
   }
-  // An axis it does not scroll is left to what surrounds it, so the wheel still moves the page.
   const viewportStyle: CSSProperties = {
-    ...(verticalAxis ? {} : { overflowY: 'hidden', overscrollBehaviorY: 'auto' }),
-    ...(horizontalAxis ? {} : { overflowX: 'hidden', overscrollBehaviorX: 'auto' }),
+    ...(verticalAxis ? {} : { overflowY: 'hidden' }),
+    ...(horizontalAxis ? {} : { overflowX: 'hidden' }),
   }
 
   return (
     <BaseScrollArea.Root className={rootClassName} style={rootStyle}>
       <BaseScrollArea.Viewport
-        ref={setViewport}
+        ref={ref}
         className="frontier-scroll-area__viewport"
         style={viewportStyle}
         {...viewportProps}
@@ -160,6 +127,23 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
 
       {showVerticalScrollbar && showHorizontalScrollbar && (
         <BaseScrollArea.Corner className="frontier-scroll-area__corner" />
+      )}
+
+      {resolvedEdgeEffect === 'blur' && (
+        <>
+          {verticalAxis && (
+            <>
+              <div className="frontier-scroll-area__edge frontier-scroll-area__edge--top" />
+              <div className="frontier-scroll-area__edge frontier-scroll-area__edge--bottom" />
+            </>
+          )}
+          {horizontalAxis && (
+            <>
+              <div className="frontier-scroll-area__edge frontier-scroll-area__edge--start" />
+              <div className="frontier-scroll-area__edge frontier-scroll-area__edge--end" />
+            </>
+          )}
+        </>
       )}
     </BaseScrollArea.Root>
   )

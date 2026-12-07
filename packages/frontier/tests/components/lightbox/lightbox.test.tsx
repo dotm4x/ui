@@ -3,10 +3,14 @@ import userEvent from '@testing-library/user-event'
 import { type KeyboardEvent, useState } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { Lightbox, type LightboxProps } from '../../../source/components/lightbox/index.js'
+import {
+  Lightbox,
+  type TLightboxItem,
+  type TLightboxProps,
+} from '../../../source/components/lightbox/index.js'
 
 const gif = (colors: string): string => `data:image/gif;base64,${colors}`
-const items = [
+const items: readonly TLightboxItem[] = [
   {
     id: 'one',
     src: gif('R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='),
@@ -75,11 +79,11 @@ function installBrowserApis(): void {
   })
 }
 
-function renderLightbox(props: Partial<LightboxProps> = {}, content = <Lightbox.Content />) {
+function renderLightbox(props: Partial<TLightboxProps> = {}, content = <Lightbox.Content />) {
   return render(
-    <Lightbox {...props}>
+    <Lightbox items={items} {...props}>
       {items.map((item) => (
-        <Lightbox.Trigger key={item.id} caption={item.caption} value={item.id}>
+        <Lightbox.Trigger key={item.id} value={item.id}>
           <img alt={item.alt} src={item.src} />
         </Lightbox.Trigger>
       ))}
@@ -293,7 +297,7 @@ describe('Lightbox', () => {
 
   it('has no navigation or strip with a single picture', async () => {
     render(
-      <Lightbox>
+      <Lightbox items={items.slice(0, 1)}>
         <Lightbox.Trigger value="one">
           <img alt="First picture" src={items[0]?.src} />
         </Lightbox.Trigger>
@@ -316,12 +320,10 @@ describe('Lightbox', () => {
       return (
         <>
           <span data-testid="value">{value}</span>
-          <Lightbox value={value} onValueChange={setValue}>
-            {items.map((item) => (
-              <Lightbox.Trigger key={item.id} value={item.id}>
-                <img alt={item.alt} src={item.src} />
-              </Lightbox.Trigger>
-            ))}
+          <Lightbox items={items} value={value} onValueChange={setValue}>
+            <Lightbox.Trigger value="one">
+              <img alt="First picture" src={items[0]?.src} />
+            </Lightbox.Trigger>
             <Lightbox.Content />
           </Lightbox>
         </>
@@ -338,7 +340,11 @@ describe('Lightbox', () => {
   })
 
   it('opens at the picture that defaultValue names', async () => {
-    renderLightbox({ defaultOpen: true, defaultValue: 'three' })
+    render(
+      <Lightbox defaultOpen defaultValue="three" items={items}>
+        <Lightbox.Content />
+      </Lightbox>,
+    )
 
     await screen.findByRole('dialog')
 

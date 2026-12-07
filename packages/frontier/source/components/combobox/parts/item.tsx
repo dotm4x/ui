@@ -4,13 +4,13 @@ import { forwardRef } from 'react'
 import { Check } from '../../../icons/index.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import type {
-  ComboboxGroupLabelProps,
-  ComboboxGroupProps,
-  ComboboxItemProps,
-  ComboboxSeparatorProps,
+  TComboboxGroupLabelProps,
+  TComboboxGroupProps,
+  TComboboxItemProps,
+  TComboboxSeparatorProps,
 } from '../types.js'
 
-export const ComboboxItem = forwardRef<HTMLDivElement, ComboboxItemProps>(function ComboboxItem(
+export const ComboboxItem = forwardRef<HTMLDivElement, TComboboxItemProps>(function ComboboxItem(
   { className, children, ...props },
   ref,
 ) {
@@ -28,7 +28,7 @@ export const ComboboxItem = forwardRef<HTMLDivElement, ComboboxItemProps>(functi
   )
 })
 
-export const ComboboxGroup = forwardRef<HTMLDivElement, ComboboxGroupProps>(function ComboboxGroup(
+export const ComboboxGroup = forwardRef<HTMLDivElement, TComboboxGroupProps>(function ComboboxGroup(
   { className, ...props },
   ref,
 ) {
@@ -41,7 +41,7 @@ export const ComboboxGroup = forwardRef<HTMLDivElement, ComboboxGroupProps>(func
   )
 })
 
-export const ComboboxGroupLabel = forwardRef<HTMLDivElement, ComboboxGroupLabelProps>(
+export const ComboboxGroupLabel = forwardRef<HTMLDivElement, TComboboxGroupLabelProps>(
   function ComboboxGroupLabel({ className, ...props }, ref) {
     return (
       <BaseCombobox.GroupLabel
@@ -56,7 +56,7 @@ export const ComboboxGroupLabel = forwardRef<HTMLDivElement, ComboboxGroupLabelP
   },
 )
 
-export const ComboboxSeparator = forwardRef<HTMLDivElement, ComboboxSeparatorProps>(
+export const ComboboxSeparator = forwardRef<HTMLDivElement, TComboboxSeparatorProps>(
   function ComboboxSeparator({ className, ...props }, ref) {
     return (
       <BaseCombobox.Separator

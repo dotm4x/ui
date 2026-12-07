@@ -4,18 +4,27 @@ import RecordPlugin from 'wavesurfer.js/plugins/record'
 
 import { Check, Mic, MorphIcon, Pause, Trash } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
-import { useMessages } from '../../internal/i18n/messages.js'
 import { formatTime } from '../../internal/primitives/media/format.js'
 import { AudioPlayer } from '../audio-player/index.js'
 import { Button } from '../button/index.js'
 import { Tooltip } from '../tooltip/index.js'
 
-import { messages } from './messages.js'
-import type { VoiceRecorderProps } from './types.js'
+import type { TVoiceRecorderLabels, TVoiceRecorderProps } from './types.js'
 
 import './voice-recorder.css'
 
-interface Session {
+const defaultLabels: TVoiceRecorderLabels = {
+  cancel: 'Cancel recording',
+  discard: 'Delete recording',
+  error: 'The microphone could not be used. Check its permission.',
+  finish: 'Finish recording',
+  pause: 'Pause recording',
+  preview: 'Voice recording',
+  record: 'Record voice note',
+  resume: 'Resume recording',
+}
+
+interface TSession {
   record: ReturnType<typeof RecordPlugin.create>
   wave: WaveSurfer
   /** A cancelled recording is thrown away when the recorder hands it over. */
@@ -43,16 +52,16 @@ function measureDuration(event: SyntheticEvent<HTMLAudioElement>) {
  * Records a voice note with a live waveform, which can be paused, and plays it
  * back before it is used. It forwards its ref to the outer element.
  */
-export const VoiceRecorder = forwardRef<HTMLDivElement, VoiceRecorderProps>(function VoiceRecorder(
+export const VoiceRecorder = forwardRef<HTMLDivElement, TVoiceRecorderProps>(function VoiceRecorder(
   { className, disabled = false, labels, maxDuration, onDiscard, onRecordingComplete, ...props },
   ref,
 ) {
-  const text = useMessages(messages, labels)
+  const text = { ...defaultLabels, ...labels }
   const [status, setStatus] = useState<'idle' | 'recording' | 'paused' | 'error'>('idle')
   const [elapsed, setElapsed] = useState(0)
   const [recording, setRecording] = useState<string | null>(null)
   const container = useRef<HTMLDivElement>(null)
-  const session = useRef<Session | null>(null)
+  const session = useRef<TSession | null>(null)
   const seconds = useRef(0)
   const active = status === 'recording' || status === 'paused'
 
@@ -105,7 +114,7 @@ export const VoiceRecorder = forwardRef<HTMLDivElement, VoiceRecorderProps>(func
     const record = wave.registerPlugin(
       RecordPlugin.create({ scrollingWaveform: true, renderRecordedAudio: false }),
     )
-    const current: Session = { record, wave, cancelled: false }
+    const current: TSession = { record, wave, cancelled: false }
     session.current = current
     seconds.current = 0
     setElapsed(0)
@@ -158,7 +167,6 @@ export const VoiceRecorder = forwardRef<HTMLDivElement, VoiceRecorderProps>(func
             <AudioPlayer.Time />
             <Tooltip content={text.discard}>
               <Button
-                data-icon-press={undefined}
                 variant="ghost"
                 size="icon-small"
                 aria-label={text.discard}
@@ -178,7 +186,6 @@ export const VoiceRecorder = forwardRef<HTMLDivElement, VoiceRecorderProps>(func
           {active ? (
             <Tooltip content={text.cancel}>
               <Button
-                data-icon-press={undefined}
                 variant="ghost"
                 size="icon-small"
                 aria-label={text.cancel}

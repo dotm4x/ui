@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "panel-left-inactive",
-  "description": "A left panel that is off.",
-  "keywords": ["panel left inactive", "sidebar", "disabled"],
-  "categories": ["layout"],
-  "aliases": [],
-  "useCases": []
-}

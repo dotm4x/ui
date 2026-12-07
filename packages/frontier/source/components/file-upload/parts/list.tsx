@@ -11,39 +11,35 @@ import {
   X,
 } from '../../../icons/index.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
-import { useMessages } from '../../../internal/i18n/messages.js'
 import { AutoSize } from '../../../internal/primitives/auto-size/auto-size.js'
 import { durationBase, easingStandard } from '../../../styles/motion.js'
 import { Button } from '../../button/button.js'
 import { fileItemContext, useFileItem, useFileUploadContext } from '../context.js'
 import { formatFileSize } from '../helpers/validation.js'
 import { useObjectUrl } from '../hooks/use-object-url.js'
-import { messages } from '../messages.js'
 import type {
-  FileUploadClearProps,
-  FileUploadItemProps,
-  FileUploadListProps,
-  FileUploadNameProps,
-  FileUploadPreviewProps,
-  FileUploadRemoveProps,
-  FileUploadSizeProps,
+  TFileUploadClearProps,
+  TFileUploadItemProps,
+  TFileUploadListProps,
+  TFileUploadNameProps,
+  TFileUploadPreviewProps,
+  TFileUploadRemoveProps,
+  TFileUploadSizeProps,
 } from '../types.js'
 
 export function FileUploadList({
   children,
   className,
   ...props
-}: FileUploadListProps): ReactElement {
-  const text = useMessages(messages)
-
+}: TFileUploadListProps): ReactElement {
   const { select, files, full, multiple, mode, openPicker } = useFileUploadContext()
   const showAddTile = mode === 'media' && select && !(multiple && full)
-  let addLabel = text.addFile
+  let addLabel = 'Add file'
 
   if (multiple) {
-    addLabel = text.addFiles
+    addLabel = 'Add files'
   } else if (files.length > 0) {
-    addLabel = text.replaceFile
+    addLabel = 'Replace file'
   }
 
   return (
@@ -72,7 +68,7 @@ export function FileUploadItem({
   className,
   file,
   ...props
-}: FileUploadItemProps): ReactElement {
+}: TFileUploadItemProps): ReactElement {
   const reduceMotion = useReducedMotion()
 
   return (
@@ -120,7 +116,7 @@ function getFileIcon(file: File): ElementType {
   return FileIcon
 }
 
-export function FileUploadPreview({ className, ...props }: FileUploadPreviewProps): ReactElement {
+export function FileUploadPreview({ className, ...props }: TFileUploadPreviewProps): ReactElement {
   const file = useFileItem()
   const imageState = file.type.startsWith('image/')
   const imageUrl = useObjectUrl(imageState ? file : null)
@@ -145,7 +141,7 @@ export function FileUploadName({
   className,
   children,
   ...props
-}: FileUploadNameProps): ReactElement {
+}: TFileUploadNameProps): ReactElement {
   const file = useFileItem()
 
   return (
@@ -163,7 +159,7 @@ export function FileUploadSize({
   className,
   children,
   ...props
-}: FileUploadSizeProps): ReactElement {
+}: TFileUploadSizeProps): ReactElement {
   const file = useFileItem()
 
   return (
@@ -178,19 +174,17 @@ export function FileUploadRemove({
   className,
   onClick,
   ...props
-}: FileUploadRemoveProps): ReactElement {
-  const text = useMessages(messages)
+}: TFileUploadRemoveProps): ReactElement {
   const file = useFileItem()
   const { select, removeFile } = useFileUploadContext()
 
   return (
     <Button
-      data-icon-press={undefined}
       type="button"
       variant="ghost"
       size="icon-small"
       className={classNames('frontier-file-upload__remove', className)}
-      aria-label={text.remove(file.name)}
+      aria-label={`Remove ${file.name}`}
       disabled={!select}
       onClick={(event) => {
         onClick?.(event)
@@ -210,9 +204,7 @@ export function FileUploadClear({
   className,
   onClick,
   ...props
-}: FileUploadClearProps): ReactElement {
-  const text = useMessages(messages)
-
+}: TFileUploadClearProps): ReactElement {
   const { select, clearFiles, files } = useFileUploadContext()
 
   return (
@@ -230,7 +222,7 @@ export function FileUploadClear({
       }}
       {...props}
     >
-      {children ?? text.clearAll}
+      {children ?? 'Clear all'}
     </Button>
   )
 }

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "move",
-  "description": "Moves in any direction.",
-  "keywords": ["move", "drag", "position"],
-  "categories": ["actions"],
-  "aliases": [],
-  "useCases": []
-}

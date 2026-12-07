@@ -12,9 +12,9 @@ import { DropdownMenu } from '../../dropdown-menu/index.js'
 import { Toolbar } from '../../toolbar/index.js'
 import { useRichTextContext } from '../context.js'
 import { insertRule, insertTable, setBlock } from '../helpers/commands.js'
-import type { RichTextBlock } from '../types.js'
+import type { TRichTextBlock } from '../types.js'
 
-export const blocks: readonly RichTextBlock[] = [
+export const blocks: readonly TRichTextBlock[] = [
   'paragraph',
   'h1',
   'h2',
@@ -46,7 +46,7 @@ export function BlockType(): ReactElement {
         <DropdownMenu.RadioGroup
           value={selection.block}
           onValueChange={(block) => {
-            setBlock(editor, block as RichTextBlock, selection.block)
+            setBlock(editor, block as TRichTextBlock, selection.block)
           }}
         >
           {blocks.map((block) => (

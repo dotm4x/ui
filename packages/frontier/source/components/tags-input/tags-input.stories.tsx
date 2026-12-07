@@ -43,35 +43,35 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: StoryCase = {}
+export const Default: TStory = {}
 
-export const Limit: StoryCase = {
+export const Limit: TStory = {
   parameters: {
     docs: { description: { story: 'With `max`, text that does not fit stays in the field.' } },
   },
   args: { max: 3, description: 'Up to three topics.' },
 }
 
-export const Invalid: StoryCase = {
+export const Invalid: TStory = {
   parameters: { docs: { description: { story: 'The error marks the field as invalid.' } } },
   args: { defaultValue: [], error: 'Add at least one topic.' },
 }
 
-export const Controlled: StoryCase = {
+export const Controlled: TStory = {
   parameters: { docs: { description: { story: 'Pass `value` and `onValueChange`.' } } },
   render: () => <ControlledExample />,
 }
 
-export const Disabled: StoryCase = {
+export const Disabled: TStory = {
   parameters: {
     docs: { description: { story: 'A disabled field shows its tags and cannot change.' } },
   },
   args: { disabled: true },
 }
 
-export const ReadOnly: StoryCase = {
+export const ReadOnly: TStory = {
   parameters: {
     docs: { description: { story: 'A read-only field has no buttons to remove tags.' } },
   },

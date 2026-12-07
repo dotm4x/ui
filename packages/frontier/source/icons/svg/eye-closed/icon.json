@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "eye-closed",
-  "description": "A closed eye.",
-  "keywords": ["eye closed", "hide"],
-  "categories": ["content"],
-  "aliases": [],
-  "useCases": []
-}

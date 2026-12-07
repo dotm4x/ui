@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "calendar-x",
-  "description": "Cancels an event.",
-  "keywords": ["calendar x", "event"],
-  "categories": ["time"],
-  "aliases": [],
-  "useCases": []
-}

@@ -5,15 +5,15 @@ import { describe, expect, it, vi } from 'vitest'
 
 import {
   Accordion,
-  type AccordionMultipleProps,
-  type AccordionSingleProps,
+  type TAccordionMultipleProps,
+  type TAccordionSingleProps,
 } from '../../../source/components/accordion/index.js'
 import { assertDefined } from '../../../source/internal/helpers/assert-defined.js'
 
-type SingleOptions = Omit<AccordionSingleProps, 'type' | 'children'>
-type MultipleOptions = Omit<AccordionMultipleProps, 'type' | 'children'>
+type TSingleOptions = Omit<TAccordionSingleProps, 'type' | 'children'>
+type TMultipleOptions = Omit<TAccordionMultipleProps, 'type' | 'children'>
 
-function renderSingle(options: SingleOptions = {}) {
+function renderSingle(options: TSingleOptions = {}) {
   return render(
     <Accordion type="single" {...options}>
       <Accordion.Item value="shipping" title="Shipping">
@@ -29,7 +29,7 @@ function renderSingle(options: SingleOptions = {}) {
   )
 }
 
-function renderMultiple(options: MultipleOptions = {}) {
+function renderMultiple(options: TMultipleOptions = {}) {
   return render(
     <Accordion type="multiple" {...options}>
       <Accordion.Item value="shipping" title="Shipping">
@@ -426,8 +426,8 @@ describe('Accordion', () => {
     consoleError.mockRestore()
   })
 
-  it('exposes Accordion as the root component', () => {
-    expect(Accordion).toBe(Accordion)
+  it('exposes Accordion.Root as the root component', () => {
+    expect(Accordion.Root).toBe(Accordion)
   })
 
   // The icon styles read this to leave the chevron still on hover.

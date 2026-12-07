@@ -3,12 +3,12 @@ import userEvent from '@testing-library/user-event'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 
 import {
-  type Signature,
   SignaturePad,
   signatureToSvg,
+  type TSignature,
 } from '../../../source/components/signature-pad/index.js'
 
-const signature: Signature = [
+const signature: TSignature = [
   [
     [10, 10, 0.5],
     [60, 40, 0.5],
@@ -59,19 +59,6 @@ describe('SignaturePad', () => {
       key: 'z',
       ctrlKey: true,
     })
-
-    expect(screen.getByRole('img', { name: 'No signature yet' })).toBeInTheDocument()
-  })
-
-  it('takes the focus when drawing, so the keyboard can undo the stroke', () => {
-    render(<SignaturePad label="Signature" />)
-
-    draw()
-
-    const pad = screen.getByRole('group', { name: 'Signature' })
-    expect(pad).toHaveFocus()
-
-    fireEvent.keyDown(pad, { key: 'Z', metaKey: true })
 
     expect(screen.getByRole('img', { name: 'No signature yet' })).toBeInTheDocument()
   })

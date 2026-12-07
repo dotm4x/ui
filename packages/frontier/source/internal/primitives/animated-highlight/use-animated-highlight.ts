@@ -2,7 +2,7 @@ import type { RefObject } from 'react'
 import { useEffect } from 'react'
 
 /** Position, size, and corner radius of a highlight, relative to its container's padding box. */
-export interface HighlightBounds {
+export interface THighlightBounds {
   top: number
   left: number
   width: number
@@ -11,9 +11,9 @@ export interface HighlightBounds {
   radius: number
 }
 
-export interface HighlightUpdate {
+export interface THighlightUpdate {
   /** Measured target bounds. Kept while no target exists so the highlight can fade out in place. */
-  bounds: HighlightBounds | null
+  bounds: THighlightBounds | null
   /** Whether a valid target is currently highlighted. */
   targeted: boolean
   /**
@@ -35,7 +35,7 @@ const defaultSelector = '[data-highlighted]:not([data-disabled])'
 const defaultAttributes: readonly string[] = ['data-highlighted', 'data-disabled']
 
 /** Chooses which element the highlight follows. */
-export interface HighlightOptions {
+export interface THighlightOptions {
   /** Selects the target inside the container. Defaults to the item with `data-highlighted`. */
   selector?: string | undefined
   /** Attributes to watch, so a change of any of them moves the highlight. */
@@ -68,7 +68,10 @@ function resolveRadius(target: HTMLElement, width: number, height: number) {
  * stays correct while a popup is still scaling in. Scroll offsets of scrolled
  * ancestors between the target and the container are subtracted.
  */
-export function measureTarget(container: HTMLElement, target: HTMLElement): HighlightBounds | null {
+export function measureTarget(
+  container: HTMLElement,
+  target: HTMLElement,
+): THighlightBounds | null {
   let top = 0
   let left = 0
   let node: HTMLElement | null = target
@@ -101,7 +104,7 @@ export function measureTarget(container: HTMLElement, target: HTMLElement): High
   }
 }
 
-function isSameBounds(first: HighlightBounds | null, second: HighlightBounds | null): boolean {
+function isSameBounds(first: THighlightBounds | null, second: THighlightBounds | null): boolean {
   if (first === null || second === null) {
     return first === second
   }
@@ -126,8 +129,8 @@ function isSameBounds(first: HighlightBounds | null, second: HighlightBounds | n
  */
 export function useAnimatedHighlight(
   highlightRef: RefObject<HTMLElement | null>,
-  onUpdate: (update: HighlightUpdate) => void,
-  { selector = defaultSelector, attributes = defaultAttributes }: HighlightOptions = {},
+  onUpdate: (update: THighlightUpdate) => void,
+  { selector = defaultSelector, attributes = defaultAttributes }: THighlightOptions = {},
 ): void {
   const attributeKey = attributes.join(' ')
 
@@ -141,7 +144,7 @@ export function useAnimatedHighlight(
     let scrolling = false
     let settleTimer: number | null = null
     let lastTarget: HTMLElement | null = null
-    let lastBounds: HighlightBounds | null = null
+    let lastBounds: THighlightBounds | null = null
     let lastHasTarget = false
 
     const update = () => {

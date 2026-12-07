@@ -44,7 +44,7 @@
     box-sizing: border-box;
     padding: var(--frontier-spacing-2) var(--frontier-spacing-3);
     border: 0;
-    border-radius: var(--frontier-radius-full);
+    border-radius: var(--frontier-radius-sm);
     background: transparent;
     color: var(--frontier-color-text-muted);
     font: inherit;
@@ -94,12 +94,32 @@
 
   .frontier-navigation-menu__positioner {
     z-index: var(--frontier-layer-overlay);
+    transition:
+      top var(--frontier-duration-enter) var(--frontier-easing-spring),
+      left var(--frontier-duration-enter) var(--frontier-easing-spring),
+      right var(--frontier-duration-enter) var(--frontier-easing-spring),
+      bottom var(--frontier-duration-enter) var(--frontier-easing-spring);
   }
 
-  /* Rounded as the other popups, with the links one step inside sharing the center. */
-  .frontier-navigation-menu__popup.frontier-floating-surface {
-    border: var(--frontier-border-width-subtle) solid var(--frontier-color-border);
-    border-radius: calc(var(--frontier-radius-xl) + var(--frontier-spacing-2));
+  .frontier-navigation-menu__positioner[data-instant] {
+    transition: none;
+  }
+
+  .frontier-navigation-menu__popup {
+    box-sizing: border-box;
+    width: var(--popup-width);
+    height: var(--popup-height);
+    min-width: 0;
+    overflow: hidden;
+    transition:
+      opacity var(--frontier-duration-base) var(--frontier-easing-standard),
+      transform var(--frontier-duration-base) var(--frontier-easing-standard),
+      width var(--frontier-duration-enter) var(--frontier-easing-spring),
+      height var(--frontier-duration-enter) var(--frontier-easing-spring);
+  }
+
+  .frontier-navigation-menu__popup[data-instant] {
+    transition: none;
   }
 
   .frontier-navigation-menu__viewport {
@@ -109,38 +129,47 @@
   }
 
   .frontier-navigation-menu__content {
-    position: relative;
+    box-sizing: border-box;
+    width: 100%;
     padding: var(--frontier-spacing-2);
+    transition:
+      opacity var(--frontier-duration-medium) var(--frontier-easing-standard),
+      transform var(--frontier-duration-enter) var(--frontier-easing-spring);
   }
 
-  .frontier-navigation-menu__highlight {
-    border-radius: var(--frontier-radius-xl);
+  .frontier-navigation-menu__content[data-starting-style],
+  .frontier-navigation-menu__content[data-ending-style] {
+    opacity: 0;
   }
 
-  .frontier-navigation-menu__content .frontier-navigation-menu__link {
-    border-radius: var(--frontier-radius-xl);
+  .frontier-navigation-menu__content[data-ending-style] {
+    transition-duration: var(--frontier-duration-fast);
   }
 
-  .frontier-navigation-menu__content .frontier-navigation-menu__link[data-active] {
-    background: var(--frontier-color-surface-highlight);
+  .frontier-navigation-menu__content[data-activation-direction='left'][data-starting-style],
+  .frontier-navigation-menu__content[data-activation-direction='right'][data-ending-style] {
+    transform: translateX(calc(var(--frontier-spacing-4) * -1));
   }
 
-  /* The open one and the one under the pointer sit on a soft pill, as a selected tab does. */
-  .frontier-navigation-menu__list .frontier-navigation-menu__trigger:hover:not(:disabled),
-  .frontier-navigation-menu__list .frontier-navigation-menu__trigger[aria-expanded='true'],
-  .frontier-navigation-menu__list > li > .frontier-navigation-menu__link:hover {
-    background: var(--frontier-color-surface-highlight);
+  .frontier-navigation-menu__content[data-activation-direction='right'][data-starting-style],
+  .frontier-navigation-menu__content[data-activation-direction='left'][data-ending-style] {
+    transform: translateX(var(--frontier-spacing-4));
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .frontier-navigation-menu__trigger-icon {
+    .frontier-navigation-menu__trigger-icon,
+    .frontier-navigation-menu__positioner,
+    .frontier-navigation-menu__popup,
+    .frontier-navigation-menu__content {
       transition: none;
+      transform: none;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .frontier-navigation-menu__trigger,
-    .frontier-navigation-menu__link {
+    .frontier-navigation-menu__link,
+    .frontier-navigation-menu__content[data-ending-style] {
       transition: none;
     }
   }

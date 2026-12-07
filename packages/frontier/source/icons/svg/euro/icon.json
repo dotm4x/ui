@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "euro",
-  "description": "Euros.",
-  "keywords": ["euro", "currency"],
-  "categories": ["commerce"],
-  "aliases": [],
-  "useCases": []
-}

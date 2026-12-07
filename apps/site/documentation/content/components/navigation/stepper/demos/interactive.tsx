@@ -12,7 +12,7 @@ export default function Interactive() {
 
   return (
     <div style={{ display: 'grid', gap: '1.5rem' }}>
-      <Stepper value={step} onValueChange={setStep}>
+      <Stepper.Root value={step} onValueChange={setStep}>
         <Stepper.List aria-label="Account setup">
           <Stepper.Item value={1}>
             <Stepper.Indicator />
@@ -36,7 +36,7 @@ export default function Interactive() {
         <Stepper.Panel value={3} style={panel}>
           Check your details before you finish.
         </Stepper.Panel>
-      </Stepper>
+      </Stepper.Root>
       <div style={{ display: 'flex', justifyContent: 'space-between' }}>
         <Button
           variant="outline"

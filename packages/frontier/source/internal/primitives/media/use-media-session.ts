@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 
 import { useMediaStore } from './player.js'
 
-interface MediaSessionOptions {
+interface TMediaSessionOptions {
   seekSeconds: number
   artist?: string | undefined
   artwork?: string | undefined
@@ -22,7 +22,7 @@ export function useMediaSession({
   onPrevious,
   seekSeconds,
   title,
-}: MediaSessionOptions): void {
+}: TMediaSessionOptions): void {
   const started = useMediaStore((state) => state.started)
   const currentTime = useMediaStore((state) => state.currentTime)
   const play = useMediaStore((state) => state.play)

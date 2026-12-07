@@ -1,8 +1,8 @@
 import { createAnimatedIcon } from '../../create-animated-icon.js'
 import { ownMotion } from '../../svg/calendar-days/animation.js'
-import type { IconNode } from '../../types.js'
+import type { TIconNode } from '../../types.js'
 
-const iconNode: IconNode = [
+const iconNode: TIconNode = [
   ['rect', { x: 4, y: 5, width: 16, height: 16, rx: 3 }],
   ['path', { d: 'M8 3v4' }],
   ['path', { d: 'M16 3v4' }],

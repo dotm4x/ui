@@ -1,14 +1,13 @@
 'use client'
 
 import { catalog, relatedThemes } from '@frontier/themes/options'
-import { encodeTheme, type Mode, toCss } from '@frontier/themes/theme'
+import { encodeTheme, type TMode, toCss } from '@frontier/themes/theme'
 import { Badge, Button, CopyButton, SegmentedControl, SquarePen, Tabs } from '@rayscale/frontier'
 import { type ReactElement, useState } from 'react'
 
-import { HighlightedCode } from '#/components/documentation/highlighted-code.tsx'
-import { ThemeCard } from '#/components/theme-catalog/theme-catalog.tsx'
-import { Canvas } from '#/components/theme-editor/canvas.tsx'
-import { sitePath } from '#/site-path.ts'
+import { HighlightedCode } from '#/components/documentation/highlighted-code.js'
+import { ThemeCard } from '#/components/theme-catalog/theme-catalog.js'
+import { Canvas } from '#/components/theme-editor/canvas.js'
 
 import '#/components/theme-editor/theme-editor.css'
 import './theme-detail.css'
@@ -21,7 +20,7 @@ const views = [
 
 /** One theme of the catalogue: what it looks like, and its stylesheet. */
 export function ThemeDetail({ name }: { name: string }): ReactElement | null {
-  const [mode, setMode] = useState<Mode>('light')
+  const [mode, setMode] = useState<TMode>('light')
   const item = catalog.find(({ theme }) => theme.name === name)
 
   if (!item) {
@@ -34,7 +33,7 @@ export function ThemeDetail({ name }: { name: string }): ReactElement | null {
 
   return (
     <div className="theme-detail">
-      <a className="theme-detail__back" href={sitePath('/themes')}>
+      <a className="theme-detail__back" href="/themes">
         All themes
       </a>
       <header className="theme-detail__heading">
@@ -54,7 +53,7 @@ export function ThemeDetail({ name }: { name: string }): ReactElement | null {
             <a
               data-native
               aria-label={`Customize ${theme.name}`}
-              href={sitePath(`/themes/editor#theme=${encodeTheme(theme)}`)}
+              href={`/themes/editor#theme=${encodeTheme(theme)}`}
             >
               <SquarePen />
             </a>
@@ -74,21 +73,16 @@ export function ThemeDetail({ name }: { name: string }): ReactElement | null {
           </Tabs.List>
           <SegmentedControl
             aria-label="Preview mode"
-            size="small"
-            value={mode}
-            onValueChange={(next) => {
-              setMode(next)
-            }}
-          >
-            {[
+            options={[
               { label: 'Light', value: 'light' },
               { label: 'Dark', value: 'dark' },
-            ].map(({ label, ...option }) => (
-              <SegmentedControl.Item key={option.value} {...option}>
-                {label}
-              </SegmentedControl.Item>
-            ))}
-          </SegmentedControl>
+            ]}
+            size="small"
+            value={mode}
+            onChange={(next) => {
+              setMode(next)
+            }}
+          />
         </div>
         {views.map((view) => (
           <Tabs.Content key={view.value} value={view.value}>

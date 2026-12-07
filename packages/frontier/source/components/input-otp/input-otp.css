@@ -6,14 +6,12 @@
     align-items: center;
     gap: var(--frontier-spacing-2);
     width: fit-content;
-    max-width: 100%;
     color: var(--frontier-color-text);
     font-family: var(--frontier-font-family-mono);
   }
 
   .frontier-input-otp__group {
     display: flex;
-    min-width: 0;
     gap: var(--frontier-spacing-2);
   }
 
@@ -23,14 +21,12 @@
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    /* Shrinks, so a long code still fits a narrow screen. */
-    flex: 0 1 var(--_slot-size);
-    min-width: 0;
     width: var(--_slot-size);
-    aspect-ratio: 1;
-    border: var(--frontier-border-width) solid transparent;
-    border-radius: var(--frontier-radius-full);
-    background: color-mix(in srgb, var(--frontier-color-text) 7%, transparent);
+    height: var(--_slot-size);
+    border: var(--frontier-border-width) solid var(--frontier-color-border-strong);
+    border-radius: var(--frontier-radius-lg);
+    background: var(--frontier-color-surface);
+    box-shadow: var(--frontier-shadow-sm);
     font-size: var(--frontier-font-size-lg);
     font-weight: var(--frontier-font-weight-medium);
     line-height: var(--frontier-line-height-normal);
@@ -75,9 +71,13 @@
   }
 
   .frontier-field[data-disabled] .frontier-input-otp__slot {
-    border-color: transparent;
+    border-color: var(--frontier-color-border-disabled);
     background: var(--frontier-color-disabled);
     color: var(--frontier-color-on-disabled);
+  }
+
+  .frontier-field[data-readonly] .frontier-input-otp__slot {
+    background: var(--frontier-color-surface-sunken);
   }
 
   @keyframes frontier-input-otp-caret {

@@ -19,20 +19,20 @@ import { Sidebar } from './sidebar.js'
 
 const meta = {
   title: 'Components/Sidebar',
-  component: Sidebar,
+  component: Sidebar.Root,
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
   },
-} satisfies Meta<typeof Sidebar>
+} satisfies Meta<typeof Sidebar.Root>
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
 function SidebarExample({ defaultOpen = true }: { defaultOpen?: boolean }) {
   return (
-    <Sidebar defaultOpen={defaultOpen}>
+    <Sidebar.Root defaultOpen={defaultOpen}>
       <Sidebar.Header>
         <Sidebar.Brand icon={<Box aria-hidden="true" />}>One</Sidebar.Brand>
       </Sidebar.Header>
@@ -118,11 +118,11 @@ function SidebarExample({ defaultOpen = true }: { defaultOpen?: boolean }) {
           <p>Your workspace, at a glance.</p>
         </main>
       </Sidebar.Inset>
-    </Sidebar>
+    </Sidebar.Root>
   )
 }
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   render: () => <SidebarExample />,
   parameters: {
     docs: {
@@ -134,7 +134,7 @@ export const Default: StoryCase = {
   },
 }
 
-export const Collapsed: StoryCase = {
+export const Collapsed: TStory = {
   render: () => <SidebarExample defaultOpen={false} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)

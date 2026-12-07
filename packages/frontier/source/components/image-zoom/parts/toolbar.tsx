@@ -2,25 +2,21 @@ import { forwardRef, type ReactElement } from 'react'
 
 import { Minus, Plus, X } from '../../../icons/index.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
-import { useMessages } from '../../../internal/i18n/messages.js'
 import { Button } from '../../button/button.js'
 import { useImageZoomContext } from '../context.js'
-import { messages } from '../messages.js'
 import type {
-  ImageZoomButtonProps,
-  ImageZoomCaptionProps,
-  ImageZoomToolbarProps,
+  TImageZoomButtonProps,
+  TImageZoomCaptionProps,
+  TImageZoomToolbarProps,
 } from '../types.js'
 
 const zoomStep = 1.5
 
-export const ImageZoomToolbar = forwardRef<HTMLDivElement, ImageZoomToolbarProps>(
+export const ImageZoomToolbar = forwardRef<HTMLDivElement, TImageZoomToolbarProps>(
   function ImageZoomToolbar({ className, placement = 'top', ...props }, ref) {
-    const text = useMessages(messages)
-
     return (
       <div
-        aria-label={text.controls}
+        aria-label="Image controls"
         role="group"
         {...props}
         ref={ref}
@@ -39,14 +35,12 @@ export function ImageZoomZoomIn({
   disabled = false,
   onClick,
   ...props
-}: ImageZoomButtonProps): ReactElement {
-  const text = useMessages(messages)
-
+}: TImageZoomButtonProps): ReactElement {
   const { imageRef, maxZoom, zoom, zoomBy } = useImageZoomContext('ImageZoom.ZoomIn')
 
   return (
     <Button
-      aria-label={text.zoomIn}
+      aria-label="Zoom in"
       size="icon"
       variant="ghost"
       {...props}
@@ -72,14 +66,12 @@ export function ImageZoomZoomOut({
   disabled = false,
   onClick,
   ...props
-}: ImageZoomButtonProps): ReactElement {
-  const text = useMessages(messages)
-
+}: TImageZoomButtonProps): ReactElement {
   const { imageRef, zoom, zoomBy } = useImageZoomContext('ImageZoom.ZoomOut')
 
   return (
     <Button
-      aria-label={text.zoomOut}
+      aria-label="Zoom out"
       size="icon"
       variant="ghost"
       {...props}
@@ -101,15 +93,12 @@ export function ImageZoomZoomOut({
   )
 }
 
-export function ImageZoomClose({ onClick, ...props }: ImageZoomButtonProps): ReactElement {
-  const text = useMessages(messages)
-
+export function ImageZoomClose({ onClick, ...props }: TImageZoomButtonProps): ReactElement {
   const { requestOpenChange } = useImageZoomContext('ImageZoom.Close')
 
   return (
     <Button
-      data-icon-press={undefined}
-      aria-label={text.close}
+      aria-label="Close"
       size="icon"
       variant="ghost"
       {...props}
@@ -127,7 +116,7 @@ export function ImageZoomClose({ onClick, ...props }: ImageZoomButtonProps): Rea
   )
 }
 
-export const ImageZoomCaption = forwardRef<HTMLParagraphElement, ImageZoomCaptionProps>(
+export const ImageZoomCaption = forwardRef<HTMLParagraphElement, TImageZoomCaptionProps>(
   function ImageZoomCaption({ className, ...props }, ref) {
     return (
       <p

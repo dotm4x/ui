@@ -1,17 +1,14 @@
 import type { ReactElement } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
-import { useMessages } from '../../../internal/i18n/messages.js'
 import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
 import { usePaginationContext } from '../context.js'
 import { getPaginationRange } from '../helpers/range.js'
-import { messages } from '../messages.js'
-import type { PaginationItemsProps } from '../types.js'
+import type { TPaginationItemsProps } from '../types.js'
 
 import { PaginationControl } from './controls.js'
 
-export function PaginationItems({ className, ...props }: PaginationItemsProps): ReactElement {
-  const text = useMessages(messages)
+export function PaginationItems({ className, ...props }: TPaginationItemsProps): ReactElement {
   const { currentPage, pageCount, siblingCount, goToPage } = usePaginationContext('Items')
   const range = getPaginationRange(currentPage, pageCount, siblingCount)
 
@@ -31,7 +28,7 @@ export function PaginationItems({ className, ...props }: PaginationItemsProps): 
         return (
           <PaginationControl
             key={item.page}
-            aria-label={text.page(item.page)}
+            aria-label={`Page ${String(item.page)}`}
             aria-current={currentItem ? 'page' : undefined}
             data-highlighted={currentItem || undefined}
             className="frontier-pagination__page"

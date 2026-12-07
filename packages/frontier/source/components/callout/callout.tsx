@@ -7,22 +7,22 @@ import {
   CalloutRoot,
   CalloutTitle,
 } from './parts/sections.js'
-import type { CalloutProps } from './types.js'
+import type { TCalloutProps } from './types.js'
 
 import './callout.css'
 
 export type {
-  CalloutActionsProps,
-  CalloutContentProps,
-  CalloutIconProps,
-  CalloutProps,
-  CalloutRole,
-  CalloutTitleProps,
-  CalloutVariant,
+  TCalloutActionsProps,
+  TCalloutContentProps,
+  TCalloutIconProps,
+  TCalloutProps,
+  TCalloutRole,
+  TCalloutTitleProps,
+  TCalloutTone,
 } from './types.js'
 
-export interface CalloutComponent extends ForwardRefExoticComponent<
-  CalloutProps & RefAttributes<HTMLDivElement>
+export interface TCalloutComponent extends ForwardRefExoticComponent<
+  TCalloutProps & RefAttributes<HTMLDivElement>
 > {
   /** Renders the decorative icon that introduces the message. */
   Icon: typeof CalloutIcon
@@ -35,10 +35,10 @@ export interface CalloutComponent extends ForwardRefExoticComponent<
 }
 
 /**
- * Renders a persistent inline message with a semantic variant. Compose it with
+ * Renders a persistent inline message with a semantic tone. Compose it with
  * `Callout.Icon`, `Callout.Content`, `Callout.Title`, and `Callout.Actions`.
  */
-export const Callout: CalloutComponent = Object.assign(CalloutRoot, {
+export const Callout: TCalloutComponent = Object.assign(CalloutRoot, {
   Actions: CalloutActions,
   Content: CalloutContent,
   Icon: CalloutIcon,

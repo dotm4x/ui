@@ -54,9 +54,9 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: {
     docs: {
       description: { story: 'The buttons at the sides step the value. The arrow keys do too.' },
@@ -64,14 +64,14 @@ export const Default: StoryCase = {
   },
 }
 
-export const ButtonsAtTheEnd: StoryCase = {
+export const ButtonsAtTheEnd: TStory = {
   parameters: {
     docs: { description: { story: 'With `controls="end"`, both buttons follow the number.' } },
   },
   args: { controls: 'end' },
 }
 
-export const Currency: StoryCase = {
+export const Currency: TStory = {
   parameters: {
     docs: { description: { story: 'The `format` and the `locale` write the number as money.' } },
   },
@@ -84,7 +84,7 @@ export const Currency: StoryCase = {
   },
 }
 
-export const Percent: StoryCase = {
+export const Percent: TStory = {
   parameters: {
     docs: { description: { story: 'A percent is written from a number between 0 and 1.' } },
   },
@@ -98,7 +98,7 @@ export const Percent: StoryCase = {
   },
 }
 
-export const Limits: StoryCase = {
+export const Limits: TStory = {
   parameters: {
     docs: {
       description: {
@@ -109,14 +109,14 @@ export const Limits: StoryCase = {
   args: { min: 1, max: 6, defaultValue: 6, description: 'From 1 to 6 guests.' },
 }
 
-export const WithError: StoryCase = {
+export const WithError: TStory = {
   parameters: {
     docs: { description: { story: 'An `error` marks the field as invalid.' } },
   },
   args: { error: 'Choose at least one guest.', defaultValue: 0 },
 }
 
-export const Controlled: StoryCase = {
+export const Controlled: TStory = {
   parameters: {
     docs: {
       description: {
@@ -127,7 +127,7 @@ export const Controlled: StoryCase = {
   render: () => <ControlledExample />,
 }
 
-export const Disabled: StoryCase = {
+export const Disabled: TStory = {
   parameters: {
     docs: { description: { story: 'A disabled field shows its number and cannot change.' } },
   },

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "arrow-down-to-line",
-  "description": "Goes down to the end.",
-  "keywords": ["arrow down to line", "end"],
-  "categories": ["arrows"],
-  "aliases": [],
-  "useCases": []
-}

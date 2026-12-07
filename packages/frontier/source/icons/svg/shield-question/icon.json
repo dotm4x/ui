@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "shield-question",
-  "description": "Unknown safety.",
-  "keywords": ["shield question", "unknown"],
-  "categories": ["security"],
-  "aliases": ["shield-question-mark"],
-  "useCases": []
-}

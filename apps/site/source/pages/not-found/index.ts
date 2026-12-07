@@ -1,1 +1,1 @@
-export * from './not-found.tsx'
+export * from './not-found.js'

@@ -1,7 +1,6 @@
 ---
 title: Popover
 description: A small floating panel next to its trigger, for extra content that people can open and ignore.
-tags: [popup, floating, dropdown]
 ---
 
 ## Usage
@@ -26,26 +25,9 @@ export function Example() {
 
 Use a popover for content that belongs to one control, such as a short form, a set of options, or more detail. It does not block the page. For a choice people must make, use a [dialog](/documentation/components/dialog). For a hint of a few words, use a [tooltip](/documentation/components/tooltip).
 
-## Anatomy
-
-```tsx
-<Popover>
-  <Popover.Trigger />
-  <Popover.Content>
-    <Popover.Header>
-      <Popover.Title />
-      <Popover.Description />
-    </Popover.Header>
-    <Popover.Close />
-  </Popover.Content>
-</Popover>
-```
-
 ## Examples
 
 ### Default
-
-It opens next to the button that was pressed, and a press outside closes it.
 
 <Demo name="default" />
 
@@ -57,8 +39,6 @@ It opens next to the button that was pressed, and a press outside closes it.
 
 ### With a form
 
-A short form inside the panel.
-
 <Demo name="withForm" />
 
 ### Controlled
@@ -67,13 +47,18 @@ Pass `open` and `onOpenChange` to keep the open state in your component.
 
 <Demo name="controlled" />
 
-## Parts
+## API reference
 
 ### Popover
 
 Holds the open state and shares it with its parts. It renders no element of its own.
 
-<ApiProps of="Popover" />
+| Prop           | Type                      | Default | Description                                              |
+| -------------- | ------------------------- | ------- | -------------------------------------------------------- |
+| `open`         | `boolean`                 | —       | Whether the popover is open, in controlled mode.         |
+| `defaultOpen`  | `boolean`                 | `false` | Whether the popover starts open.                         |
+| `onOpenChange` | `(open: boolean) => void` | —       | Called with the requested state when it opens or closes. |
+| `children`     | `ReactNode`               | —       | The parts of the popover.                                |
 
 ### Popover.Trigger
 
@@ -83,7 +68,12 @@ Opens and closes the popover. Pass one element and it keeps its attributes and i
 
 Renders the floating panel. It accepts the attributes of a `<div>`.
 
-<ApiProps of="Popover.Content" />
+| Prop          | Type                                     | Default    | Description                                  |
+| ------------- | ---------------------------------------- | ---------- | -------------------------------------------- |
+| `side`        | `'top' \| 'right' \| 'bottom' \| 'left'` | `'bottom'` | Side of the trigger where the panel appears. |
+| `align`       | `'start' \| 'center' \| 'end'`           | `'center'` | Alignment along the chosen side.             |
+| `sideOffset`  | `number`                                 | `8`        | Distance from the trigger, in pixels.        |
+| `alignOffset` | `number`                                 | `0`        | Shift along the aligned edge, in pixels.     |
 
 ### Popover.Header
 
@@ -96,16 +86,6 @@ Render the title and the description, and link them to the popover for assistive
 ### Popover.Close
 
 Renders a button that closes the popover. It accepts the props of a button, and its type is always `button`.
-
-## Types
-
-<ApiTypes />
-
-## Keyboard
-
-| Key    | Action |
-| ------ | ------ |
-| Escape | Close  |
 
 ## Accessibility
 

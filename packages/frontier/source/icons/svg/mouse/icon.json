@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "mouse",
-  "description": "A computer mouse.",
-  "keywords": ["mouse", "scroll", "click"],
-  "categories": ["devices"],
-  "aliases": [],
-  "useCases": []
-}

@@ -1,7 +1,6 @@
 ---
 title: Signature pad
 description: A pad to sign on with a mouse, a finger, or a pen.
-tags: [draw, sign, autograph]
 ---
 
 ## Usage
@@ -18,8 +17,6 @@ export function Example() {
 
 ### Default
 
-People draw with whatever they have, and can clear the pad and try again.
-
 <Demo name="default" />
 
 ### Export
@@ -27,7 +24,7 @@ People draw with whatever they have, and can clear the pad and try again.
 The value is the list of strokes. Keep it to draw the signature again, or turn it into a picture.
 
 ```tsx
-const [signature, setSignature] = useState<Signature>([])
+const [signature, setSignature] = useState<TSignature>([])
 
 const svg = signatureToSvg(signature, { color: '#000000' })
 const png = await signatureToImage(signature)
@@ -36,35 +33,28 @@ const png = await signatureToImage(signature)
 With `name`, a form receives an SVG data URL in black, or an empty value. A hidden field is not
 checked by the browser, so check that it has a value before accepting it.
 
-### Controlled
-
-Keep the strokes in state to require a signature before going on.
-
-<Demo name="controlled" />
-
-### Stroke and states
-
-`strokeWidth` sets how thick the line is. `error` marks the pad as invalid.
-
-<Demo name="states" />
-
-## Parts
+## API reference
 
 ### SignaturePad
 
 It accepts the attributes of a `div`. `ref` is forwarded to the outer element.
 
-<ApiProps of="SignaturePad" />
-
-## Types
-
-<ApiTypes />
-
-## Keyboard
-
-| Key            | Action               |
-| -------------- | -------------------- |
-| Ctrl / Cmd + Z | Undo the last stroke |
+| Prop            | Type                           | Default       | Description                           |
+| --------------- | ------------------------------ | ------------- | ------------------------------------- |
+| `value`         | `TSignature`                   | —             | Strokes, in controlled mode.          |
+| `defaultValue`  | `TSignature`                   | `[]`          | Strokes to start with.                |
+| `onValueChange` | `(value: TSignature) => void`  | —             | Called after each change.             |
+| `label`         | `ReactNode`                    | —             | Name of the field.                    |
+| `description`   | `ReactNode`                    | —             | Help under the pad.                   |
+| `error`         | `ReactNode`                    | —             | Message that marks it invalid.        |
+| `invalid`       | `boolean`                      | `false`       | Marks it invalid without a message.   |
+| `disabled`      | `boolean`                      | `false`       | Turns the pad off.                    |
+| `readOnly`      | `boolean`                      | `false`       | Shows a signature without editing.    |
+| `name`          | `string`                       | —             | Name in a form.                       |
+| `form`          | `string`                       | —             | Id of its form.                       |
+| `placeholder`   | `string`                       | `'Sign here'` | Text on the empty pad.                |
+| `strokeWidth`   | `number`                       | `8`           | Thickness of the strokes.             |
+| `labels`        | `Partial<TSignaturePadLabels>` | —             | Translations of the accessible names. |
 
 ## Accessibility
 

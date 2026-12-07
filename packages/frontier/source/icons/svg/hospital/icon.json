@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "hospital",
-  "description": "A hospital.",
-  "keywords": ["hospital", "health"],
-  "categories": ["objects"],
-  "aliases": [],
-  "useCases": []
-}

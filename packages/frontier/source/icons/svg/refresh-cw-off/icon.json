@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "refresh-cw-off",
-  "description": "Refresh cw is off.",
-  "keywords": ["refresh cw off", "refresh cw", "off", "disabled"],
-  "categories": ["status"],
-  "aliases": [],
-  "useCases": []
-}

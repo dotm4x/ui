@@ -1,7 +1,7 @@
-import type { Rgb } from '@frontier/themes/theme'
+import type { TRgb } from '@frontier/themes/theme'
 
 /** Any CSS color as numbers, drawn by the browser itself, or nothing where it cannot draw. */
-export function toRgb(color: string): Rgb | undefined {
+export function toRgb(color: string): TRgb | undefined {
   // The page is also rendered while the site is built, where there is nothing to draw on.
   if (!color || typeof document === 'undefined') {
     return undefined

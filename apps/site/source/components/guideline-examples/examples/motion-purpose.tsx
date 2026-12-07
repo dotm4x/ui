@@ -1,7 +1,7 @@
 import { SegmentedControl } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import type { ExampleProps } from '../types.ts'
+import type { TExampleProps } from '../types.js'
 
 const options = [
   { label: 'Day', value: 'day' },
@@ -14,15 +14,9 @@ const keyframes = `
 @media (prefers-reduced-motion: reduce) { [style*='guideline-pulse'] { animation: none !important; } }
 `
 
-export default function MotionPurpose({ side }: ExampleProps): ReactElement {
+export default function MotionPurpose({ side }: TExampleProps): ReactElement {
   return side === 'do' ? (
-    <SegmentedControl label="Period" defaultValue="week">
-      {options.map(({ label, ...option }) => (
-        <SegmentedControl.Item key={option.value} {...option}>
-          {label}
-        </SegmentedControl.Item>
-      ))}
-    </SegmentedControl>
+    <SegmentedControl label="Period" options={options} defaultValue="week" />
   ) : (
     <>
       <style>{keyframes}</style>

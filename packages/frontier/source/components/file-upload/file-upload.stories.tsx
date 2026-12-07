@@ -22,9 +22,9 @@ const meta = {
     mode: 'dropzone',
   },
   decorators: [
-    (StoryCase) => (
+    (TStory) => (
       <div style={{ width: 480, maxWidth: '100%' }}>
-        <StoryCase />
+        <TStory />
       </div>
     ),
   ],
@@ -32,7 +32,7 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
 function DefaultFileUpload({
   mode,
@@ -69,7 +69,7 @@ function DefaultFileUpload({
       invalid={invalid}
       required={required}
       value={files}
-      onValueChange={setFiles}
+      onFilesChange={setFiles}
     >
       {mode === 'dropzone' || mode === 'media' ? <FileUpload.Dropzone /> : <FileUpload.Trigger />}
       <FileUpload.List>
@@ -88,7 +88,7 @@ function DefaultFileUpload({
   )
 }
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: {
     docs: {
       description: {
@@ -99,7 +99,7 @@ export const Default: StoryCase = {
   render: () => <DefaultFileUpload mode="dropzone" multiple accept="image/*,.pdf" maxFiles={5} />,
 }
 
-export const Variants: StoryCase = {
+export const Variants: TStory = {
   parameters: {
     docs: {
       description: {
@@ -117,7 +117,7 @@ export const Variants: StoryCase = {
   ),
 }
 
-export const Single: StoryCase = {
+export const Single: TStory = {
   parameters: {
     docs: {
       description: {
@@ -128,7 +128,7 @@ export const Single: StoryCase = {
   render: () => <DefaultFileUpload mode="dropzone" accept=".pdf" />,
 }
 
-export const SizeLimit: StoryCase = {
+export const SizeLimit: TStory = {
   parameters: {
     docs: {
       description: {
@@ -139,7 +139,7 @@ export const SizeLimit: StoryCase = {
   render: () => <DefaultFileUpload mode="dropzone" multiple maxFileSize={1024 * 1024} />,
 }
 
-export const Disabled: StoryCase = {
+export const Disabled: TStory = {
   parameters: {
     docs: {
       description: {
@@ -150,7 +150,7 @@ export const Disabled: StoryCase = {
   render: () => <DefaultFileUpload mode="dropzone" disabled />,
 }
 
-export const ReadOnly: StoryCase = {
+export const ReadOnly: TStory = {
   parameters: {
     docs: {
       description: {
@@ -162,7 +162,7 @@ export const ReadOnly: StoryCase = {
   render: () => <DefaultFileUpload mode="dropzone" readOnly />,
 }
 
-export const Invalid: StoryCase = {
+export const Invalid: TStory = {
   parameters: {
     docs: {
       description: {
@@ -176,7 +176,7 @@ export const Invalid: StoryCase = {
 function CustomContentFileUpload() {
   const [files, setFiles] = useState<File[]>([])
   return (
-    <FileUpload multiple value={files} onValueChange={setFiles}>
+    <FileUpload multiple value={files} onFilesChange={setFiles}>
       <FileUpload.Dropzone>
         <FileUpload.Title>Add your documents</FileUpload.Title>
         <FileUpload.Description>PDF files only</FileUpload.Description>
@@ -194,7 +194,7 @@ function CustomContentFileUpload() {
   )
 }
 
-export const CustomContent: StoryCase = {
+export const CustomContent: TStory = {
   parameters: {
     docs: {
       description: {
@@ -209,7 +209,7 @@ function ClearActionFileUpload() {
   const [files, setFiles] = useState<File[]>([])
   return (
     <div style={{ display: 'grid', gap: 12 }}>
-      <FileUpload multiple value={files} onValueChange={setFiles}>
+      <FileUpload multiple value={files} onFilesChange={setFiles}>
         <FileUpload.Trigger>Add files</FileUpload.Trigger>
         <FileUpload.List>
           {files.map((file) => (
@@ -234,7 +234,7 @@ function ClearActionFileUpload() {
   )
 }
 
-export const ClearAction: StoryCase = {
+export const ClearAction: TStory = {
   parameters: {
     docs: {
       description: {

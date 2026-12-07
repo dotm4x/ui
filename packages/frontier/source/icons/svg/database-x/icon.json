@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "database-x",
-  "description": "Clears data.",
-  "keywords": ["database x", "storage"],
-  "categories": ["development"],
-  "aliases": [],
-  "useCases": []
-}

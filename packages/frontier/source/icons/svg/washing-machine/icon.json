@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "washing-machine",
-  "description": "A washing machine.",
-  "keywords": ["washing machine", "laundry"],
-  "categories": ["objects"],
-  "aliases": [],
-  "useCases": []
-}

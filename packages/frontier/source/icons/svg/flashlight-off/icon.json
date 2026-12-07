@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "flashlight-off",
-  "description": "Flashlight is off.",
-  "keywords": ["flashlight off", "flashlight", "off", "disabled"],
-  "categories": ["status"],
-  "aliases": [],
-  "useCases": []
-}

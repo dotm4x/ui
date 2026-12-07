@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "square-power",
-  "description": "Power, in a square.",
-  "keywords": ["square power", "switch"],
-  "categories": ["actions"],
-  "aliases": ["power-square"],
-  "useCases": []
-}

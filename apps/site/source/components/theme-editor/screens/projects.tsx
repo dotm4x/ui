@@ -3,7 +3,7 @@
 import { Avatar, Badge, Bell, Button, Input, Plus, Progress, Search } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import { Panel } from './parts.tsx'
+import { Panel } from './parts.js'
 
 const sections = ['Projects', 'Deployments', 'Logs', 'Analytics', 'Domains', 'Integrations']
 

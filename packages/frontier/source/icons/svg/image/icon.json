@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "image",
-  "description": "A picture.",
-  "keywords": ["image", "photo", "picture"],
-  "categories": ["content"],
-  "aliases": [],
-  "useCases": []
-}

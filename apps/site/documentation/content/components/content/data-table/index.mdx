@@ -1,38 +1,30 @@
 ---
 title: Data table
 description: A table with sorting, filtering, row selection, column visibility, and pages.
-tags: [grid, rows, sort, filter, pagination]
 ---
 
 ## Usage
 
 ```tsx
 import { DataTable } from '@rayscale/frontier'
-import type { ColumnDef, DataTableFeatures } from '@rayscale/frontier'
+import type { ColumnDef, TDataTableFeatures } from '@rayscale/frontier'
 
-interface Person {
+interface TPerson {
   name: string
   role: string
 }
 
-const columns: ColumnDef<DataTableFeatures, Person>[] = [
+const columns: ColumnDef<TDataTableFeatures, TPerson>[] = [
   { accessorKey: 'name', header: 'Name' },
   { accessorKey: 'role', header: 'Role' },
 ]
 
-export function Example({ people }: { people: Person[] }) {
+export function Example({ people }: { people: TPerson[] }) {
   return <DataTable columns={columns} data={people} />
 }
 ```
 
 Use a data table for larger sets of data that people sort, filter, and page through. It is built on TanStack Table, so you describe the columns with its column definitions. For a small table that you lay out by hand, use a [table](/documentation/components/table).
-
-## Anatomy
-
-```tsx
-<DataTableColumnHeader />
-<DataTable />
-```
 
 ## Examples
 
@@ -44,57 +36,72 @@ Use `DataTableColumnHeader` as a header to make a column sortable.
 
 ### Filter and selection
 
-A filter by name, and rows that can be selected.
-
 <Demo name="filterAndSelection" />
 
 ### Minimal
-
-Only the table, without column visibility or pages.
 
 <Demo name="minimal" />
 
 ### Empty
 
-`emptyState` says why there are no rows.
-
 <Demo name="empty" />
 
-### Selection, pages, and toolbar
-
-`enableRowSelection` adds check boxes, `pageSize` and `pageSizeOptions` set the pages, `toolbar` adds your own controls, and `noResultsDescription` helps when the filter finds nothing.
-
-<Demo name="pagination" />
-
-## Parts
+## API reference
 
 ### DataTable
 
 Renders the toolbar, the table, and the pagination.
 
-<ApiProps of="DataTable" />
+| Prop                     | Type                          | Default                                | Description                                                       |
+| ------------------------ | ----------------------------- | -------------------------------------- | ----------------------------------------------------------------- |
+| `columns`                | `ColumnDef[]`                 | —                                      | Column definitions from TanStack Table.                           |
+| `data`                   | `TData[]`                     | —                                      | The rows.                                                         |
+| `filterColumn`           | `string`                      | —                                      | Column that the filter input searches. Omit it to hide the input. |
+| `filterPlaceholder`      | `string`                      | —                                      | Placeholder and accessible name of the filter input.              |
+| `enableRowSelection`     | `boolean`                     | `false`                                | Adds a checkbox column and enables row selection.                 |
+| `enableColumnVisibility` | `boolean`                     | `true`                                 | Shows the menu that hides and shows columns.                      |
+| `enablePagination`       | `boolean`                     | `true`                                 | Shows the pagination controls.                                    |
+| `pageSize`               | `number`                      | `10`                                   | Initial number of rows per page.                                  |
+| `pageSizeOptions`        | `number[]`                    | —                                      | Page sizes offered by the pagination control.                     |
+| `emptyState`             | `ReactNode`                   | —                                      | Replaces the default empty state.                                 |
+| `noResultsLabel`         | `string`                      | `'No results'`                         | Title of the default empty state.                                 |
+| `noResultsDescription`   | `string`                      | `'No rows match the current filters.'` | Text under that title.                                            |
+| `pageSizeLabel`          | `string`                      | `'Rows per page'`                      | Label of the page size control.                                   |
+| `getPageLabel`           | `(page, pageCount) => string` | —                                      | Text for the current page, as "Page 1 of 5".                      |
+| `getSelectionLabel`      | `(selected, total) => string` | —                                      | Text for the selected rows, shown with selection enabled.         |
+| `toolbar`                | `(table) => ReactNode`        | —                                      | Replaces the default toolbar.                                     |
 
 ### DataTableColumnHeader
 
 A header that sorts its column when pressed. Use it in the `header` of a column.
 
-<ApiProps of="DataTableColumnHeader" />
+| Prop     | Type     | Default | Description                          |
+| -------- | -------- | ------- | ------------------------------------ |
+| `column` | `Column` | —       | The column that the header controls. |
+| `title`  | `string` | —       | Visible label of the header.         |
 
 ### DataTableViewOptions
 
 A menu that hides and shows columns. Use it in a custom toolbar.
 
-<ApiProps of="DataTableViewOptions" />
+| Prop        | Type         | Default  | Description                           |
+| ----------- | ------------ | -------- | ------------------------------------- |
+| `table`     | `ReactTable` | —        | The table that `DataTable` creates.   |
+| `label`     | `string`     | `'View'` | Label of the trigger.                 |
+| `className` | `string`     | —        | Additional CSS class for the trigger. |
 
 ### DataTablePagination
 
 The page controls. Use it in a custom layout.
 
-<ApiProps of="DataTablePagination" />
-
-## Types
-
-<ApiTypes />
+| Prop                 | Type                          | Default                | Description                         |
+| -------------------- | ----------------------------- | ---------------------- | ----------------------------------- |
+| `table`              | `ReactTable`                  | —                      | The table that `DataTable` creates. |
+| `pageSizeOptions`    | `number[]`                    | 10, 20, 25, 30, 40, 50 | Page sizes that people can choose.  |
+| `showSelectionCount` | `boolean`                     | `true`                 | Shows how many rows are selected.   |
+| `pageSizeLabel`      | `string`                      | `'Rows per page'`      | Label of the page size control.     |
+| `getPageLabel`       | `(page, pageCount) => string` | —                      | Text for the current page.          |
+| `getSelectionLabel`  | `(selected, total) => string` | —                      | Text for the selected rows.         |
 
 ## Accessibility
 

@@ -13,14 +13,12 @@ import {
 } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
-import type { CssCustomProperties } from '../../../internal/helpers/css-custom-properties.js'
+import type { TCssCustomProperties } from '../../../internal/helpers/css-custom-properties.js'
 import { useMediaQuery } from '../../../internal/helpers/use-media-query.js'
-import { useMessages } from '../../../internal/i18n/messages.js'
 import { useImageZoomContext } from '../context.js'
 import { measureFlight, readMotion } from '../helpers/flight.js'
-import type { Size } from '../helpers/zoom.js'
-import { messages } from '../messages.js'
-import type { ImageZoomContentProps } from '../types.js'
+import type { TSize } from '../helpers/zoom.js'
+import type { TImageZoomContentProps } from '../types.js'
 
 import { ImageZoomClose, ImageZoomToolbar, ImageZoomZoomIn, ImageZoomZoomOut } from './toolbar.js'
 
@@ -42,7 +40,7 @@ function getSide(direction: 'forward' | 'backward' | undefined, pageOrder: 1 | -
   return direction === 'forward' ? 1 : -1
 }
 
-interface Drag {
+interface TDrag {
   moved: boolean
   readonly startX: number
   readonly startY: number
@@ -161,7 +159,7 @@ function FlightAnchor({
   return null
 }
 
-export const ImageZoomContent = forwardRef<HTMLDivElement, ImageZoomContentProps>(
+export const ImageZoomContent = forwardRef<HTMLDivElement, TImageZoomContentProps>(
   function ImageZoomContent(
     {
       alt,
@@ -180,8 +178,6 @@ export const ImageZoomContent = forwardRef<HTMLDivElement, ImageZoomContentProps
     },
     ref,
   ) {
-    const text = useMessages(messages)
-
     const {
       getDirection,
       getTrigger,
@@ -201,7 +197,7 @@ export const ImageZoomContent = forwardRef<HTMLDivElement, ImageZoomContentProps
     const previousValue = useRef<string | undefined>(undefined)
     const popupRef = useRef<HTMLDivElement | null>(null)
     const frameRef = useRef<HTMLDivElement | null>(null)
-    const dragRef = useRef<Drag | null>(null)
+    const dragRef = useRef<TDrag | null>(null)
     const wheelTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
     const [dragging, setDragging] = useState(false)
     const [wheeling, setWheeling] = useState(false)
@@ -236,7 +232,7 @@ export const ImageZoomContent = forwardRef<HTMLDivElement, ImageZoomContentProps
       [ref],
     )
 
-    function getSize(): Size {
+    function getSize(): TSize {
       const image = imageRef.current
 
       return { height: image?.offsetHeight ?? 0, width: image?.offsetWidth ?? 0 }
@@ -465,7 +461,7 @@ export const ImageZoomContent = forwardRef<HTMLDivElement, ImageZoomContentProps
     // image of the trigger, the trigger's image gives it.
     const triggerShape = source && source.width > 0 && src === undefined ? source : null
     const shape = shown.width > 0 ? shown : triggerShape
-    const customProperties: CssCustomProperties = {
+    const customProperties: TCssCustomProperties = {
       ...(shape ? { '--_natural-width': `${String(shape.width)}px` } : {}),
       ...(shape ? { '--_ratio': String(shape.width / shape.height) } : {}),
       ...(bottomSpace ? { '--_extra-block': `${String(bottomSpace)}px` } : {}),
@@ -477,7 +473,7 @@ export const ImageZoomContent = forwardRef<HTMLDivElement, ImageZoomContentProps
         <BaseDialog.Popup
           {...props}
           ref={attachPopup}
-          aria-label={label ?? (resolvedAlt || text.image)}
+          aria-label={label ?? (resolvedAlt || 'Image')}
           className={classNames('frontier-image-zoom', className)}
           data-zoomed={zoom.scale > 1 ? '' : undefined}
           finalFocus={getTrigger}

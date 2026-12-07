@@ -1,9 +1,9 @@
 import type { ReactElement } from 'react'
 
-import type { SegmentedControlOption } from '../types.js'
+import type { TSegmentedControlOption } from '../types.js'
 
-interface SegmentedControlOptionItemProps<TValue extends string> {
-  option: SegmentedControlOption<TValue>
+interface TSegmentedControlOptionItemProps<TValue extends string> {
+  option: TSegmentedControlOption<TValue>
   index: number
   controlId: string
   groupName: string
@@ -22,7 +22,7 @@ export function SegmentedControlOptionItem<TValue extends string>({
   disabled,
   onSelect,
   registerItem,
-}: SegmentedControlOptionItemProps<TValue>): ReactElement {
+}: TSegmentedControlOptionItemProps<TValue>): ReactElement {
   const selectedState = option.value === selectedValue
   const optionDisabled = disabled || Boolean(option.disabled)
   const optionId = `${controlId}-option-${String(index)}`

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "history",
-  "description": "Past activity.",
-  "keywords": ["history", "past", "recent"],
-  "categories": ["time"],
-  "aliases": [],
-  "useCases": []
-}

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "door-closed",
-  "description": "A closed door.",
-  "keywords": ["door closed", "closed"],
-  "categories": ["navigation"],
-  "aliases": [],
-  "useCases": []
-}

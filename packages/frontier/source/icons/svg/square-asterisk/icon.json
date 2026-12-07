@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "square-asterisk",
-  "description": "A required box.",
-  "keywords": ["square asterisk", "required"],
-  "categories": ["shapes"],
-  "aliases": ["asterisk-square"],
-  "useCases": []
-}

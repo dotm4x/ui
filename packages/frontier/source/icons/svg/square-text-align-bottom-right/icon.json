@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "square-text-align-bottom-right",
-  "description": "Text aligned bottom right.",
-  "keywords": ["square text align bottom right", "align"],
-  "categories": ["text"],
-  "aliases": [],
-  "useCases": []
-}

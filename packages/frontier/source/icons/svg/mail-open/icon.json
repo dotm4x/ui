@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "mail-open",
-  "description": "An opened email.",
-  "keywords": ["mail open", "email", "read"],
-  "categories": ["communication"],
-  "aliases": [],
-  "useCases": []
-}

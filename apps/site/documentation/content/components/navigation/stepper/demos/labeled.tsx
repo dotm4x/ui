@@ -2,7 +2,7 @@ import { Stepper } from '@rayscale/frontier'
 
 export default function Labeled() {
   return (
-    <Stepper defaultValue={2}>
+    <Stepper.Root defaultValue={2}>
       <Stepper.List aria-label="Checkout">
         <Stepper.Item value={1}>
           <Stepper.Indicator />
@@ -21,6 +21,6 @@ export default function Labeled() {
           <Stepper.Title>Review</Stepper.Title>
         </Stepper.Item>
       </Stepper.List>
-    </Stepper>
+    </Stepper.Root>
   )
 }

@@ -1,14 +1,17 @@
-import type { ReactElement } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 
 import { ChevronDown } from '../../../icons/index.js'
 import { MenuItem } from '../../../internal/primitives/menu/menu.js'
 import { DropdownMenu } from '../../dropdown-menu/dropdown-menu.js'
-import type { BreadcrumbDropdownItemProps, BreadcrumbDropdownProps } from '../types.js'
+import type { TBreadcrumbDropdownProps } from '../types.js'
 
-export function BreadcrumbDropdownItem({
+export function BreadcrumbMenuLink({
   href,
   children,
-}: BreadcrumbDropdownItemProps): ReactElement {
+}: {
+  href: string
+  children: ReactNode
+}): ReactElement {
   return (
     <MenuItem render={<a href={href} />} className="frontier-breadcrumb__menu-link">
       {children}
@@ -16,16 +19,22 @@ export function BreadcrumbDropdownItem({
   )
 }
 
-export function BreadcrumbDropdown({ label, children }: BreadcrumbDropdownProps): ReactElement {
+export function BreadcrumbDropdown({ label, items }: TBreadcrumbDropdownProps): ReactElement {
   return (
-    <DropdownMenu>
+    <DropdownMenu.Root>
       <DropdownMenu.Trigger>
-        <button type="button" className="frontier-breadcrumb__trigger" data-icon-press="">
+        <button type="button" className="frontier-breadcrumb__trigger">
           {label}
           <ChevronDown aria-hidden="true" />
         </button>
       </DropdownMenu.Trigger>
-      <DropdownMenu.Content align="start">{children}</DropdownMenu.Content>
-    </DropdownMenu>
+      <DropdownMenu.Content align="start">
+        {items.map((item) => (
+          <BreadcrumbMenuLink key={item.href} href={item.href}>
+            {item.label}
+          </BreadcrumbMenuLink>
+        ))}
+      </DropdownMenu.Content>
+    </DropdownMenu.Root>
   )
 }

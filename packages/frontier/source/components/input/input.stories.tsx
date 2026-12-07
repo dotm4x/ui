@@ -60,9 +60,9 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: {
     docs: {
       description: {
@@ -72,7 +72,7 @@ export const Default: StoryCase = {
   },
 }
 
-export const Icons: StoryCase = {
+export const Icons: TStory = {
   parameters: {
     docs: {
       description: {
@@ -89,7 +89,7 @@ export const Icons: StoryCase = {
   },
 }
 
-export const Clearable: StoryCase = {
+export const Clearable: TStory = {
   parameters: {
     docs: {
       description: {
@@ -100,7 +100,7 @@ export const Clearable: StoryCase = {
   render: () => <ClearableSearchExample />,
 }
 
-export const Invalid: StoryCase = {
+export const Invalid: TStory = {
   parameters: {
     docs: {
       description: {
@@ -117,7 +117,7 @@ export const Invalid: StoryCase = {
   },
 }
 
-export const Disabled: StoryCase = {
+export const Disabled: TStory = {
   parameters: {
     docs: {
       description: {
@@ -132,7 +132,7 @@ export const Disabled: StoryCase = {
   },
 }
 
-export const ReadOnly: StoryCase = {
+export const ReadOnly: TStory = {
   parameters: {
     docs: {
       description: {
@@ -148,7 +148,7 @@ export const ReadOnly: StoryCase = {
   },
 }
 
-export const Types: StoryCase = {
+export const Types: TStory = {
   parameters: {
     docs: {
       description: {
@@ -168,7 +168,7 @@ export const Types: StoryCase = {
   ),
 }
 
-export const File: StoryCase = {
+export const File: TStory = {
   parameters: {
     docs: {
       description: {
@@ -184,7 +184,7 @@ export const File: StoryCase = {
   },
 }
 
-export const States: StoryCase = {
+export const States: TStory = {
   parameters: {
     docs: {
       description: {

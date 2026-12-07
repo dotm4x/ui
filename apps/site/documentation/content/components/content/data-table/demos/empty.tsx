@@ -1,11 +1,11 @@
 import { DataTable } from '@rayscale/frontier'
-import type { ColumnDef, DataTableFeatures } from '@rayscale/frontier'
+import type { ColumnDef, TDataTableFeatures } from '@rayscale/frontier'
 
-interface Person {
+interface TPerson {
   name: string
 }
 
-const columns: ColumnDef<DataTableFeatures, Person>[] = [{ accessorKey: 'name', header: 'Name' }]
+const columns: ColumnDef<TDataTableFeatures, TPerson>[] = [{ accessorKey: 'name', header: 'Name' }]
 
 export default function Empty() {
   return (

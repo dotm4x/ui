@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 
 import generated from '../source/content.generated.json'
-import type { Content } from '../source/content.js'
+import type { TContent } from '../source/content.js'
 import { findComponent, findIcons, getGuideline, searchDocs } from '../source/queries.js'
 
-const content = generated satisfies Content
+const content = generated satisfies TContent
 
 describe('the content index', () => {
   it('holds the guidelines, the components with their demos, and the icons', () => {

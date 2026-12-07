@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "align-vertical-space-between",
-  "description": "Spaces vertically.",
-  "keywords": ["align vertical space between", "distribute"],
-  "categories": ["layout"],
-  "aliases": [],
-  "useCases": []
-}

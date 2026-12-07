@@ -12,9 +12,6 @@ import {
 } from 'react'
 
 import { ChevronLeft, ChevronRight } from '../../icons/index.js'
-import { isRightToLeft } from '../../internal/helpers/is-right-to-left.js'
-import { useLocale } from '../../internal/i18n/context.js'
-import { useMessages } from '../../internal/i18n/messages.js'
 import { AnimatedHighlight } from '../../internal/primitives/animated-highlight/animated-highlight.js'
 import { AutoSize } from '../../internal/primitives/auto-size/auto-size.js'
 import { Button } from '../button/button.js'
@@ -33,16 +30,13 @@ import {
 } from './helpers/date.js'
 import { daysPerWeek, getFocusDate, getWeekdays, getWeekOffset } from './helpers/grid.js'
 import { getCalendarRange } from './helpers/range.js'
-import { messages } from './messages.js'
 import { CalendarMonth } from './parts/month.js'
-import type { CalendarProps } from './types.js'
+import type { TCalendarProps } from './types.js'
 
 import './calendar.css'
 import '../../internal/styles/visually-hidden.css'
 
-export type { CalendarDayOfWeek, CalendarProps } from './types.js'
-
-import '../../internal/styles/mirrored.css'
+export type { TCalendarDayOfWeek, TCalendarProps } from './types.js'
 
 /**
  * Month grid for choosing one date. Supports controlled and uncontrolled
@@ -50,7 +44,7 @@ import '../../internal/styles/mirrored.css'
  * disabled dates. Use the arrow keys, Home, End, and Page Up/Down to move
  * focus between dates.
  */
-export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
+export const Calendar = forwardRef<HTMLDivElement, TCalendarProps>(function Calendar(
   {
     className,
     value,
@@ -64,17 +58,13 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
     disabled = false,
     isDateDisabled,
     weekStartsOn = 0,
-    locale: localeProp,
+    locale,
     rangeStart = null,
     rangeEnd = null,
     ...props
   },
   ref,
 ) {
-  const providedLocale = useLocale()
-  const locale = localeProp ?? providedLocale
-  const text = useMessages(messages)
-
   const reduceMotionState = useReducedMotion() ?? false
   const titleId = useId()
   const rootRef = useRef<HTMLDivElement | null>(null)
@@ -212,10 +202,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
     const weekOffset = getWeekOffset(date, weekStartsOn)
     let target: Date
 
-    const rtl = isRightToLeft(event.currentTarget)
-    const mirrored: { [key: string]: string } = { ArrowLeft: 'ArrowRight', ArrowRight: 'ArrowLeft' }
-
-    switch ((rtl ? mirrored[event.key] : undefined) ?? event.key) {
+    switch (event.key) {
       case 'ArrowLeft':
         target = addDays(date, -1)
         break
@@ -262,16 +249,13 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
         <Button
           variant="ghost"
           size="icon"
-          aria-label={text.previousMonth}
+          aria-label="Previous month"
           disabled={disabled || !goPrevious}
           onClick={() => {
             shiftMonth(-1)
           }}
         >
-          <ChevronLeft
-            className="frontier-mirrored frontier-calendar__nav-icon"
-            aria-hidden="true"
-          />
+          <ChevronLeft className="frontier-calendar__nav-icon" aria-hidden="true" />
         </Button>
         <AutoSize axis="horizontal" className="frontier-calendar__title-container">
           <span id={titleId} className="frontier-calendar__title" aria-live="polite">
@@ -281,16 +265,13 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
         <Button
           variant="ghost"
           size="icon"
-          aria-label={text.nextMonth}
+          aria-label="Next month"
           disabled={disabled || !goNext}
           onClick={() => {
             shiftMonth(1)
           }}
         >
-          <ChevronRight
-            className="frontier-mirrored frontier-calendar__nav-icon"
-            aria-hidden="true"
-          />
+          <ChevronRight className="frontier-calendar__nav-icon" aria-hidden="true" />
         </Button>
       </div>
 

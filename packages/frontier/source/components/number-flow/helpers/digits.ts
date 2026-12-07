@@ -1,4 +1,4 @@
-export type NumberFlowPiece =
+export type TNumberFlowPiece =
   | { kind: 'digit'; key: string; digit: number; glyphs: readonly string[] }
   | { kind: 'text'; key: string; text: string }
 
@@ -17,14 +17,14 @@ function isAnimatablePart(part: Intl.NumberFormatPart): boolean {
   return part.type === 'integer' || part.type === 'fraction'
 }
 
-function createTextPiece(part: Intl.NumberFormatPart, index: number): NumberFlowPiece {
+function createTextPiece(part: Intl.NumberFormatPart, index: number): TNumberFlowPiece {
   return { kind: 'text', key: `${part.type}-${String(index)}`, text: part.value }
 }
 
 export function createPieces(
   parts: readonly Intl.NumberFormatPart[],
   glyphs: readonly string[] | undefined,
-): NumberFlowPiece[] {
+): TNumberFlowPiece[] {
   const animate =
     glyphs !== undefined &&
     parts.every(
@@ -42,7 +42,7 @@ export function createPieces(
     0,
   )
 
-  const pieces: NumberFlowPiece[] = []
+  const pieces: TNumberFlowPiece[] = []
   let integerDigitsSeen = 0
   let fractionDigitsSeen = 0
 

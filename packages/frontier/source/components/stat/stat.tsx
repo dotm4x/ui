@@ -2,43 +2,25 @@ import { forwardRef, type HTMLAttributes } from 'react'
 
 import { ArrowDown, ArrowUp } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
-import { useLocale } from '../../internal/i18n/context.js'
 import { NumberFlow } from '../number-flow/index.js'
 
 import './stat.css'
 
-export type StatPartProps = HTMLAttributes<HTMLDivElement>
+export type TStatPartProps = HTMLAttributes<HTMLDivElement>
 
-export type StatValueProps = StatPartProps & {
+export type TStatValueProps = TStatPartProps & {
   /** A number, which rolls when it changes. Leave it out and pass children for anything else. */
   value?: number | undefined
-  /**
-   * How the number is written, as the options of `Intl.NumberFormat`.
-   * @default `percent`
-   */
   format?: Intl.NumberFormatOptions | undefined
-  /**
-   * Language the number is written in.
-   */
   locale?: string | undefined
 }
 
-export type StatChangeProps = StatPartProps & {
+export type TStatChangeProps = TStatPartProps & {
   /** How much it changed. With the default format `0.08` reads as `+8%`. */
   value: number
-  /**
-   * Which direction is good news. Defaults to `up`.
-   * @default `'up'`
-   */
+  /** Which direction is good news. Defaults to `up`. */
   goodWhen?: 'up' | 'down' | undefined
-  /**
-   * How the number is written, as the options of `Intl.NumberFormat`.
-   * @default `percent`
-   */
   format?: Intl.NumberFormatOptions | undefined
-  /**
-   * Language the number is written in.
-   */
   locale?: string | undefined
 }
 
@@ -49,7 +31,10 @@ const percent: Intl.NumberFormatOptions = {
 }
 
 function part(name: string) {
-  return forwardRef<HTMLDivElement, StatPartProps>(function StatPart({ className, ...props }, ref) {
+  return forwardRef<HTMLDivElement, TStatPartProps>(function StatPart(
+    { className, ...props },
+    ref,
+  ) {
     return <div {...props} ref={ref} className={classNames(name, className)} />
   })
 }
@@ -67,12 +52,10 @@ const Root = part('frontier-stat')
 const Label = part('frontier-stat__label')
 const Description = part('frontier-stat__description')
 
-const Value = forwardRef<HTMLDivElement, StatValueProps>(function StatValue(
-  { children, className, format, locale: localeProp, value, ...props },
+const Value = forwardRef<HTMLDivElement, TStatValueProps>(function StatValue(
+  { children, className, format, locale, value, ...props },
   ref,
 ) {
-  const provided = useLocale()
-  const locale = localeProp ?? provided
   return (
     <div {...props} ref={ref} className={classNames('frontier-stat__value', className)}>
       {value === undefined ? (
@@ -84,12 +67,10 @@ const Value = forwardRef<HTMLDivElement, StatValueProps>(function StatValue(
   )
 })
 
-const Change = forwardRef<HTMLDivElement, StatChangeProps>(function StatChange(
-  { children, className, format = percent, goodWhen = 'up', locale: localeProp, value, ...props },
+const Change = forwardRef<HTMLDivElement, TStatChangeProps>(function StatChange(
+  { children, className, format = percent, goodWhen = 'up', locale, value, ...props },
   ref,
 ) {
-  const provided = useLocale()
-  const locale = localeProp ?? provided
   const direction = getDirection(value)
   let tone = 'neutral'
 
@@ -114,9 +95,9 @@ const Change = forwardRef<HTMLDivElement, StatChangeProps>(function StatChange(
   )
 })
 
-type StatRootComponent = typeof Root
-
-export interface StatComponent extends StatRootComponent {
+export interface TStatComponent {
+  /** The card of one metric. */
+  Root: typeof Root
   /** Several metrics in as many columns as fit. */
   Group: typeof Group
   /** What is measured. */
@@ -130,10 +111,4 @@ export interface StatComponent extends StatRootComponent {
 }
 
 /** A metric with its label, figure, and change, for dashboards. */
-export const Stat: StatComponent = Object.assign(Root, {
-  Group,
-  Label,
-  Value,
-  Change,
-  Description,
-})
+export const Stat: TStatComponent = { Root, Group, Label, Value, Change, Description }

@@ -1,14 +1,14 @@
 import type { ComponentPropsWithoutRef, ReactElement } from 'react'
 
-type HeadingLevel = 'h2' | 'h3' | 'h4'
+type THeadingLevel = 'h2' | 'h3' | 'h4'
 
 /** Creates a heading that links to its own section when it has an id. */
-export function createHeading(Tag: HeadingLevel) {
+export function createHeading(Tag: THeadingLevel) {
   return function DocumentationHeading({
     children,
     id,
     ...props
-  }: ComponentPropsWithoutRef<HeadingLevel>): ReactElement {
+  }: ComponentPropsWithoutRef<THeadingLevel>): ReactElement {
     return (
       <Tag {...props} id={id} className="documentation-heading">
         {children}

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "ambulance",
-  "description": "An ambulance.",
-  "keywords": ["ambulance", "emergency"],
-  "categories": ["navigation"],
-  "aliases": [],
-  "useCases": []
-}

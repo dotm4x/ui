@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "map-pin-minus",
-  "description": "Removes a place.",
-  "keywords": ["map pin minus", "location"],
-  "categories": ["navigation"],
-  "aliases": [],
-  "useCases": []
-}

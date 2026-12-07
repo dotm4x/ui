@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "monitor-play",
-  "description": "Plays on a screen.",
-  "keywords": ["monitor play", "video"],
-  "categories": ["devices"],
-  "aliases": [],
-  "useCases": []
-}

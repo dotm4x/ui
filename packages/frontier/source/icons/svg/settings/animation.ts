@@ -1,6 +1,6 @@
-import type { IconOwnMotion } from '../../types.js'
+import type { TIconOwnMotion } from '../../types.js'
 
-export const ownMotion: IconOwnMotion = {
+export const ownMotion: TIconOwnMotion = {
   // The gear turns and the hub counts a notch.
   animation: [
     { parts: [0], keyframes: { transform: ['rotate(0deg)', 'rotate(180deg)'] } },

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "key",
-  "description": "A key.",
-  "keywords": ["key", "password", "access"],
-  "categories": ["security"],
-  "aliases": [],
-  "useCases": []
-}

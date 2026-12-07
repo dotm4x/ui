@@ -69,7 +69,7 @@ function ImageForm({ onDone }: { onDone: () => void }): ReactElement {
           <FileUpload
             accept="image/*"
             value={[]}
-            onValueChange={([file]) => {
+            onFilesChange={([file]) => {
               if (file) {
                 upload(file).catch(() => undefined)
               }

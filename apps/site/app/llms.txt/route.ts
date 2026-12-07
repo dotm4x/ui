@@ -1,6 +1,6 @@
-import { llmsIndex } from '#/documentation/llms.ts'
-import { loadDocumentation } from '#/documentation/pages.ts'
-import { siteUrl } from '#/documentation/site-url.ts'
+import { llmsIndex } from '#/documentation/llms.js'
+import { loadDocumentation } from '#/documentation/pages.js'
+import { siteUrl } from '#/documentation/site-url.js'
 
 export const dynamic = 'force-static'
 

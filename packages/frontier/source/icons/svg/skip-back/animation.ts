@@ -1,19 +1,25 @@
-import type { IconOwnMotion } from '../../types.js'
+import type { TIconOwnMotion } from '../../types.js'
 
-export const ownMotion: IconOwnMotion = {
+export const ownMotion: TIconOwnMotion = {
   // The triangle hits the bar.
   animation: [
     {
       parts: [0],
-      origin: '12px 12px',
-      keyframes: { transform: ['scale(1)', 'scale(0.94)', 'scale(1.03)', 'scale(1)'] },
-      duration: 0.7,
+      keyframes: {
+        transform: [
+          'translate(0px, 0px)',
+          'translate(3px, 0px)',
+          'translate(-3px, 0px)',
+          'translate(0px, 0px)',
+        ],
+      },
+      duration: 0.65,
     },
     {
       parts: [1],
-      origin: '12px 12px',
-      keyframes: { transform: ['scale(1)', 'scale(0.94)', 'scale(1.03)', 'scale(1)'] },
-      duration: 0.7,
+      keyframes: { transform: ['scaleY(1)', 'scaleY(0.65)', 'scaleY(1.15)', 'scaleY(1)'] },
+      delay: 0.35,
+      duration: 0.4,
     },
   ],
 }

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "clipboard-paste",
-  "description": "Pastes.",
-  "keywords": ["clipboard paste", "paste"],
-  "categories": ["files"],
-  "aliases": [],
-  "useCases": []
-}

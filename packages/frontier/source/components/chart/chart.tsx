@@ -7,33 +7,35 @@ import { ChartArea, ChartBar, ChartLine } from './parts/marks.js'
 import { ChartPlot } from './parts/plot.js'
 import { ChartRoot } from './parts/root.js'
 import { ChartTooltip } from './parts/tooltip.js'
-import type { ChartRootProps } from './types.js'
+import type { TChartRootProps } from './types.js'
 
 import './chart.css'
 
 export type {
-  ChartAreaProps,
-  ChartBarProps,
-  ChartConfig,
-  ChartCurve,
-  ChartDatum,
-  ChartGridProps,
-  ChartLegendProps,
-  ChartLineProps,
-  ChartMargin,
-  ChartPlotProps,
-  ChartRootProps,
-  ChartSeriesConfig,
-  ChartTooltipInfo,
-  ChartTooltipItem,
-  ChartTooltipProps,
-  ChartXAxisProps,
-  ChartYAxisProps,
+  TChartAreaProps,
+  TChartBarProps,
+  TChartConfig,
+  TChartCurve,
+  TChartDatum,
+  TChartGridProps,
+  TChartLegendProps,
+  TChartLineProps,
+  TChartMargin,
+  TChartPlotProps,
+  TChartRootProps,
+  TChartSeriesConfig,
+  TChartTooltipInfo,
+  TChartTooltipItem,
+  TChartTooltipProps,
+  TChartXAxisProps,
+  TChartYAxisProps,
 } from './types.js'
 
-export interface ChartComponent extends ForwardRefExoticComponent<
-  ChartRootProps & RefAttributes<HTMLDivElement>
+export interface TChartComponent extends ForwardRefExoticComponent<
+  TChartRootProps & RefAttributes<HTMLDivElement>
 > {
+  /** Holds the data and the series, and shares them with the parts of the chart. */
+  Root: typeof ChartRoot
   /** The drawing area. It measures its container, scales the data, and gives the marks their place. */
   Plot: typeof ChartPlot
   /** Grid lines behind the marks. */
@@ -56,10 +58,11 @@ export interface ChartComponent extends ForwardRefExoticComponent<
 
 /**
  * Charts a series of values for each position along an axis, as bars, lines, areas, or a mix of
- * them. Compose it with `Chart` and `Chart.Plot`, and add the axes, grid, marks, tooltip, and
+ * them. Compose it with `Chart.Root` and `Chart.Plot`, and add the axes, grid, marks, tooltip, and
  * legend you need.
  */
-export const Chart: ChartComponent = Object.assign(ChartRoot, {
+export const Chart: TChartComponent = Object.assign(ChartRoot, {
+  Root: ChartRoot,
   Plot: ChartPlot,
   Grid: ChartGrid,
   XAxis: ChartXAxis,

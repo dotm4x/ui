@@ -3,7 +3,7 @@ import { Timeline } from '@rayscale/frontier'
 export default function Default() {
   return (
     <Timeline aria-label="Order history">
-      <Timeline.Item variant="success">
+      <Timeline.Item tone="success">
         <Timeline.Indicator />
         <Timeline.Content>
           <Timeline.Title>Delivered</Timeline.Title>

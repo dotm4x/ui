@@ -2,20 +2,20 @@ import { Field, Fieldset } from '@rayscale/frontier'
 
 export default function Default() {
   return (
-    <Fieldset>
+    <Fieldset.Root>
       <Fieldset.Legend>Contact</Fieldset.Legend>
-      <Field>
+      <Field.Root>
         <Field.Label>Email</Field.Label>
         <Field.Box>
           <Field.Control type="email" />
         </Field.Box>
-      </Field>
-      <Field>
+      </Field.Root>
+      <Field.Root>
         <Field.Label>Phone</Field.Label>
         <Field.Box>
           <Field.Control type="tel" />
         </Field.Box>
-      </Field>
-    </Fieldset>
+      </Field.Root>
+    </Fieldset.Root>
   )
 }

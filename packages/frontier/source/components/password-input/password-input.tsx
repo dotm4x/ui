@@ -2,35 +2,20 @@ import { forwardRef, useId, useState } from 'react'
 
 import { Eye, EyeOff, MorphIcon } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
-import { useMessages } from '../../internal/i18n/messages.js'
 import { Button } from '../button/button.js'
-import { Input, type InputProps } from '../input/input.js'
-
-import { messages } from './messages.js'
+import { Input, type TInputProps } from '../input/input.js'
 
 import './password-input.css'
 
 /** Props for a field where people write a password, which they can show. */
-export type PasswordInputProps = Omit<
-  InputProps,
+export type TPasswordInputProps = Omit<
+  TInputProps,
   'trailingIcon' | 'trailingIconInteractive' | 'type'
 > & {
-  /**
-   * Name of the button while the password is shown. Defaults to `Hide password`, translated.
-   * @default The word for `'Hide password'` in the language
-   */
+  /** Name of the button while the password is shown. Defaults to `Hide password`. */
   hideLabel?: string | undefined
-  /**
-   * Name of the button while the password is hidden. Defaults to `Show password`, translated.
-   * @default The word for `'Show password'` in the language
-   */
+  /** Name of the button while the password is hidden. Defaults to `Show password`. */
   showLabel?: string | undefined
-} & {
-  /**
-   * What the browser fills the field with.
-   * @default `'current-password'`
-   */
-  autoComplete?: InputProps['autoComplete'] | undefined
 }
 
 /**
@@ -38,22 +23,18 @@ export type PasswordInputProps = Omit<
  * `autoComplete="new-password"` when people choose a new one, so that password managers offer one.
  * It forwards its ref to the native input.
  */
-export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
+export const PasswordInput = forwardRef<HTMLInputElement, TPasswordInputProps>(
   function PasswordInput(
     {
       autoComplete = 'current-password',
       className,
-      hideLabel: hideLabelProp,
+      hideLabel = 'Hide password',
       id,
-      showLabel: showLabelProp,
+      showLabel = 'Show password',
       ...props
     },
     ref,
   ) {
-    const text = useMessages(messages)
-    const hideLabel = hideLabelProp ?? text.hide
-    const showLabel = showLabelProp ?? text.show
-
     const generatedId = useId()
     const inputId = id ?? generatedId
     const [visible, setVisible] = useState(false)

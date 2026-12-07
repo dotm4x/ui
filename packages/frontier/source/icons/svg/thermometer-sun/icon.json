@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "thermometer-sun",
-  "description": "Heat.",
-  "keywords": ["thermometer sun", "heat", "weather"],
-  "categories": ["objects"],
-  "aliases": [],
-  "useCases": []
-}

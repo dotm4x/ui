@@ -1,6 +1,6 @@
-import type { BrandArtwork } from './artwork.js'
+import type { TBrandArtwork } from './artwork.js'
 
-export const visaArtwork: BrandArtwork = {
+export const visaArtwork: TBrandArtwork = {
   colorViewBox: '60 143 660 214',
   color: (_id) => (
     <>

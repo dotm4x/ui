@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "shield-user",
-  "description": "A protected account.",
-  "keywords": ["shield user", "admin"],
-  "categories": ["security"],
-  "aliases": [],
-  "useCases": []
-}

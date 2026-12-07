@@ -4,6 +4,6 @@
   "description": "Does it again.",
   "keywords": ["redo", "editor"],
   "categories": ["actions"],
-  "aliases": ["redo-2"],
+  "aliases": [],
   "useCases": ["does it again"]
 }

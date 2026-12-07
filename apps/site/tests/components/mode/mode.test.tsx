@@ -2,7 +2,7 @@ import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { ModeProvider, ModeToggle, useMode } from '../../../source/components/mode/index.ts'
+import { ModeProvider, ModeToggle, useMode } from '../../../source/components/mode/index.js'
 
 function stubSystem(dark: boolean): { change: (next: boolean) => void } {
   let matches = dark

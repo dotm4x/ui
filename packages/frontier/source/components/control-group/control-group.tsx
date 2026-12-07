@@ -2,19 +2,19 @@ import type { ForwardRefExoticComponent, RefAttributes } from 'react'
 
 import { ControlGroupRoot } from './parts/root.js'
 import { ControlGroupSeparator, ControlGroupText } from './parts/sections.js'
-import type { ControlGroupProps } from './types.js'
+import type { TControlGroupProps } from './types.js'
 
 import './control-group.css'
 
 export type {
-  ControlGroupOrientation,
-  ControlGroupProps,
-  ControlGroupSeparatorProps,
-  ControlGroupTextProps,
+  TControlGroupOrientation,
+  TControlGroupProps,
+  TControlGroupSeparatorProps,
+  TControlGroupTextProps,
 } from './types.js'
 
-export interface ControlGroupComponent extends ForwardRefExoticComponent<
-  ControlGroupProps & RefAttributes<HTMLDivElement>
+export interface TControlGroupComponent extends ForwardRefExoticComponent<
+  TControlGroupProps & RefAttributes<HTMLDivElement>
 > {
   /** Renders a divider between grouped controls. */
   Separator: typeof ControlGroupSeparator
@@ -23,7 +23,7 @@ export interface ControlGroupComponent extends ForwardRefExoticComponent<
 }
 
 /** Compound group for visually and semantically related actions and controls. */
-export const ControlGroup: ControlGroupComponent = Object.assign(ControlGroupRoot, {
+export const ControlGroup: TControlGroupComponent = Object.assign(ControlGroupRoot, {
   Separator: ControlGroupSeparator,
   Text: ControlGroupText,
 })

@@ -45,14 +45,9 @@ describe('ModelViewer', () => {
   it('offers its controls and variants once loaded', async () => {
     const user = userEvent.setup()
     const onLoad = vi.fn()
-    const onMaterialVariantChange = vi.fn()
+    const onVariantChange = vi.fn()
     render(
-      <ModelViewer
-        src="/shoe.glb"
-        alt="Shoe"
-        onLoad={onLoad}
-        onMaterialVariantChange={onMaterialVariantChange}
-      />,
+      <ModelViewer src="/shoe.glb" alt="Shoe" onLoad={onLoad} onVariantChange={onVariantChange} />,
     )
     const zoom = vi.fn()
     viewer().zoom = zoom
@@ -67,7 +62,7 @@ describe('ModelViewer', () => {
     await user.click(screen.getByRole('radio', { name: 'Blue' }))
 
     expect(zoom).toHaveBeenCalledWith(3)
-    expect(onMaterialVariantChange).toHaveBeenCalledWith('Blue')
+    expect(onVariantChange).toHaveBeenCalledWith('Blue')
     expect(viewer()).toHaveAttribute('variant-name', 'Blue')
   })
 

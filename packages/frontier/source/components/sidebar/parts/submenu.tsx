@@ -5,11 +5,11 @@ import { Button } from '../../button/button.js'
 import { Collapsible } from '../../collapsible/collapsible.js'
 import { Tooltip } from '../../tooltip/tooltip.js'
 import { useSidebarContext } from '../context.js'
-import type { SidebarSubmenuItemProps, SidebarSubmenuProps } from '../types.js'
+import type { TSidebarSubmenuItemProps, TSidebarSubmenuProps } from '../types.js'
 
 import { SidebarItem } from './menu.js'
 
-export const SidebarSubmenu = forwardRef<HTMLDivElement, SidebarSubmenuProps>(
+export const SidebarSubmenu = forwardRef<HTMLDivElement, TSidebarSubmenuProps>(
   function SidebarSubmenu(
     { label, icon, open, defaultOpen = false, onOpenChange, className, children, ...props },
     ref,
@@ -25,8 +25,9 @@ export const SidebarSubmenu = forwardRef<HTMLDivElement, SidebarSubmenuProps>(
     const submenuId = useId()
 
     const handleOpenChange = (nextOpen: boolean) => {
-      // Armed by the first press, so a submenu open from the start does not play on load.
-      setHasBeenOpened(true)
+      if (nextOpen) {
+        setHasBeenOpened(true)
+      }
 
       if (open === undefined) {
         setUncontrolledOpen(nextOpen)
@@ -64,7 +65,7 @@ export const SidebarSubmenu = forwardRef<HTMLDivElement, SidebarSubmenuProps>(
     )
 
     return (
-      <Collapsible
+      <Collapsible.Root
         {...props}
         ref={ref}
         open={openState}
@@ -73,7 +74,7 @@ export const SidebarSubmenu = forwardRef<HTMLDivElement, SidebarSubmenuProps>(
         className={['frontier-sidebar__submenu', className].filter(Boolean).join(' ')}
       >
         {!sidebarOpen && !mobile ? (
-          <Tooltip content={label} side="right">
+          <Tooltip content={label} placement="right">
             {trigger}
           </Tooltip>
         ) : (
@@ -82,12 +83,12 @@ export const SidebarSubmenu = forwardRef<HTMLDivElement, SidebarSubmenuProps>(
         <Collapsible.Content id={submenuId} className="frontier-sidebar__submenu-content">
           <ul className="frontier-sidebar__submenu-list">{children}</ul>
         </Collapsible.Content>
-      </Collapsible>
+      </Collapsible.Root>
     )
   },
 )
 
-export const SidebarSubmenuItem = forwardRef<HTMLElement, SidebarSubmenuItemProps>(
+export const SidebarSubmenuItem = forwardRef<HTMLElement, TSidebarSubmenuItemProps>(
   function SidebarSubmenuItem({ className, ...props }, ref) {
     return (
       <li className={['frontier-sidebar__submenu-item', className].filter(Boolean).join(' ')}>

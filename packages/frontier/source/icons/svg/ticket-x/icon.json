@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "ticket-x",
-  "description": "An invalid ticket.",
-  "keywords": ["ticket x", "event"],
-  "categories": ["commerce"],
-  "aliases": [],
-  "useCases": []
-}

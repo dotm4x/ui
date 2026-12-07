@@ -1,15 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { type ReactElement, useState } from 'react'
 
-import { Sortable, type SortableOrientation } from './sortable.js'
+import { Sortable, type TSortableOrientation } from './sortable.js'
 
-interface ExampleProps {
+interface TExampleProps {
   items: readonly string[]
   disabled?: boolean | undefined
-  orientation?: SortableOrientation | undefined
+  orientation?: TSortableOrientation | undefined
 }
 
-function Example({ disabled, items, orientation }: ExampleProps): ReactElement {
+function Example({ disabled, items, orientation }: TExampleProps): ReactElement {
   const [value, setValue] = useState<readonly string[]>(items)
 
   return (
@@ -53,12 +53,12 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: StoryCase = {}
+export const Default: TStory = {}
 
-export const Horizontal: StoryCase = {
+export const Horizontal: TStory = {
   args: { items: ['One', 'Two', 'Three'], orientation: 'horizontal' },
 }
 
-export const Disabled: StoryCase = { args: { disabled: true } }
+export const Disabled: TStory = { args: { disabled: true } }

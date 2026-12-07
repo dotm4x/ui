@@ -1,25 +1,20 @@
 @layer frontier {
   .frontier-rating {
-    /* The filled part. It is at least 3:1 on a surface in both modes. */
-    --_rating-color: light-dark(#b45309, #fbbf24);
-  }
-
-  .frontier-rating {
     display: inline-flex;
     align-items: center;
     gap: var(--frontier-spacing-1);
     vertical-align: middle;
   }
 
-  .frontier-rating--small {
+  .frontier-rating--sm {
     --_size: var(--frontier-spacing-4);
   }
 
-  .frontier-rating--medium {
+  .frontier-rating--md {
     --_size: var(--frontier-spacing-6);
   }
 
-  .frontier-rating--large {
+  .frontier-rating--lg {
     --_size: var(--frontier-spacing-8);
   }
 
@@ -52,7 +47,7 @@
   .frontier-rating__shape--filled {
     inline-size: var(--_fill);
     overflow: hidden;
-    color: var(--_rating-color);
+    color: var(--frontier-color-rating);
     transition: inline-size var(--frontier-duration-base) var(--frontier-easing-standard);
   }
 

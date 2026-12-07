@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "megaphone-off",
-  "description": "Megaphone is off.",
-  "keywords": ["megaphone off", "megaphone", "off", "disabled"],
-  "categories": ["status"],
-  "aliases": [],
-  "useCases": []
-}

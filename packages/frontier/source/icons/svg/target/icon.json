@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "target",
-  "description": "A target.",
-  "keywords": ["target", "goal", "aim"],
-  "categories": ["objects"],
-  "aliases": [],
-  "useCases": []
-}

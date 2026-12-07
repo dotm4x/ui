@@ -3,7 +3,7 @@ import { join } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
-import { toKebabCase } from '../../source/documentation/demos.ts'
+import { toKebabCase } from '../../source/documentation/demos.js'
 
 const root = join(process.cwd(), '../..')
 const componentsSource = join(root, 'packages/frontier/source/components')
@@ -42,37 +42,5 @@ describe('component documentation', () => {
     for (const name of names) {
       expect(existsSync(join(directory, 'demos', `${toKebabCase(name)}.tsx`))).toBe(true)
     }
-  })
-})
-
-describe('component demos', () => {
-  const pages = [...documentedPages()].map(([name, directory]) => ({
-    name,
-    directory,
-    markdown: readFileSync(join(directory, 'index.mdx'), 'utf8'),
-  }))
-
-  it('gives every component a default demo, which its preview draws', () => {
-    const without = pages.filter(
-      ({ directory, markdown }) =>
-        !existsSync(join(directory, 'demos/default.tsx')) ||
-        !markdown.includes('<Demo name="default" />'),
-    )
-
-    expect(without.map(({ name }) => name)).toEqual([])
-  })
-
-  it('says what every demo shows, in the text before it', () => {
-    const bare = pages.flatMap(({ name, markdown }) => {
-      const blocks = markdown.split(/\n\s*\n/).map((block) => block.trim())
-
-      return blocks.flatMap((block, index) =>
-        block.startsWith('<Demo ') && /^[#<]/.test(blocks[index - 1] ?? '#')
-          ? [`${name}: ${block}`]
-          : [],
-      )
-    })
-
-    expect(bare).toEqual([])
   })
 })

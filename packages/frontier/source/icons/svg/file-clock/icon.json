@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "file-clock",
-  "description": "A recent file.",
-  "keywords": ["file clock", "history"],
-  "categories": ["files"],
-  "aliases": [],
-  "useCases": []
-}

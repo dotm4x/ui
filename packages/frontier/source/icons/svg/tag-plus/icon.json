@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "tag-plus",
-  "description": "Adds a tag.",
-  "keywords": ["tag plus", "label"],
-  "categories": ["commerce"],
-  "aliases": [],
-  "useCases": []
-}

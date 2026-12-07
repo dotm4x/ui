@@ -12,13 +12,13 @@ export function tokenLabel(name: string): string {
     : words.charAt(0).toUpperCase() + words.slice(1)
 }
 
-export interface Range {
+export interface TRange {
   min: number
   max: number
   step: number
 }
 
-function byUnit(name: string, unit: string): Range {
+function byUnit(name: string, unit: string): TRange {
   if (unit === 'ms') {
     return { min: 0, max: 1600, step: 10 }
   }
@@ -39,7 +39,7 @@ function byUnit(name: string, unit: string): Range {
 }
 
 /** How far the slider of a number goes; a value typed beyond it stretches it. */
-export function rangeOf(name: string, unit: string, value: number): Range {
+export function rangeOf(name: string, unit: string, value: number): TRange {
   const range = byUnit(name, unit)
 
   return { ...range, max: Math.max(range.max, value) }

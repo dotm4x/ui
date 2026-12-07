@@ -1,17 +1,11 @@
-import { Button, Tour } from '@rayscale/frontier'
+import { Button, Tour, type TTourStep } from '@rayscale/frontier'
 import { useState } from 'react'
 
-const steps = (
-  <>
-    <Tour.Step title="Welcome">A short walk through these buttons.</Tour.Step>
-    <Tour.Step target="#demo-tour-create" title="Start something">
-      Make a project here.
-    </Tour.Step>
-    <Tour.Step target="#demo-tour-share" title="Share it">
-      Invite your team.
-    </Tour.Step>
-  </>
-)
+const steps: readonly TTourStep[] = [
+  { title: 'Welcome', description: 'A short walk through these buttons.' },
+  { target: '#demo-tour-create', title: 'Start something', description: 'Make a project here.' },
+  { target: '#demo-tour-share', title: 'Share it', description: 'Invite your team.' },
+]
 
 export default function Default() {
   const [open, setOpen] = useState(false)
@@ -31,9 +25,7 @@ export default function Default() {
       >
         Take the tour
       </Button>
-      <Tour open={open} onOpenChange={setOpen}>
-        {steps}
-      </Tour>
+      <Tour open={open} steps={steps} onOpenChange={setOpen} />
     </div>
   )
 }

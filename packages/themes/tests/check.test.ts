@@ -9,7 +9,7 @@ import {
   parseColor,
   reportMode,
   resolveValue,
-} from '../source/check.ts'
+} from '../source/check.js'
 
 const passingRoles: { [role: string]: string } = {
   background: '#ffffff',

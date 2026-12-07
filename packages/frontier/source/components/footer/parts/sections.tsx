@@ -1,15 +1,15 @@
 import { type ElementType, forwardRef } from 'react'
 
 import type {
-  FooterBottomProps,
-  FooterBrandProps,
-  FooterContentProps,
-  FooterHeadingProps,
-  FooterProps,
-  FooterSectionProps,
+  TFooterBottomProps,
+  TFooterBrandProps,
+  TFooterContentProps,
+  TFooterHeadingProps,
+  TFooterProps,
+  TFooterSectionProps,
 } from '../types.js'
 
-export const FooterRoot = forwardRef<HTMLElement, FooterProps>(function FooterRoot(
+export const FooterRoot = forwardRef<HTMLElement, TFooterProps>(function FooterRoot(
   { children, className, transparent = false, ...props },
   ref,
 ) {
@@ -24,7 +24,7 @@ export const FooterRoot = forwardRef<HTMLElement, FooterProps>(function FooterRo
   )
 })
 
-export const FooterContent = forwardRef<HTMLDivElement, FooterContentProps>(function FooterContent(
+export const FooterContent = forwardRef<HTMLDivElement, TFooterContentProps>(function FooterContent(
   { children, className, ...props },
   ref,
 ) {
@@ -37,7 +37,7 @@ export const FooterContent = forwardRef<HTMLDivElement, FooterContentProps>(func
   )
 })
 
-export const FooterBrand = forwardRef<HTMLDivElement, FooterBrandProps>(function FooterBrand(
+export const FooterBrand = forwardRef<HTMLDivElement, TFooterBrandProps>(function FooterBrand(
   { children, className, ...props },
   ref,
 ) {
@@ -50,7 +50,7 @@ export const FooterBrand = forwardRef<HTMLDivElement, FooterBrandProps>(function
   )
 })
 
-export const FooterSection = forwardRef<HTMLDivElement, FooterSectionProps>(function FooterSection(
+export const FooterSection = forwardRef<HTMLDivElement, TFooterSectionProps>(function FooterSection(
   { children, className, ...props },
   ref,
 ) {
@@ -63,7 +63,7 @@ export const FooterSection = forwardRef<HTMLDivElement, FooterSectionProps>(func
   )
 })
 
-export const FooterHeading = forwardRef<HTMLElement, FooterHeadingProps>(function FooterHeading(
+export const FooterHeading = forwardRef<HTMLElement, TFooterHeadingProps>(function FooterHeading(
   { as: Element = 'h2', children, className, ...props },
   ref,
 ) {
@@ -77,7 +77,7 @@ export const FooterHeading = forwardRef<HTMLElement, FooterHeadingProps>(functio
   )
 })
 
-export const FooterBottom = forwardRef<HTMLDivElement, FooterBottomProps>(function FooterBottom(
+export const FooterBottom = forwardRef<HTMLDivElement, TFooterBottomProps>(function FooterBottom(
   { children, className, ...props },
   ref,
 ) {

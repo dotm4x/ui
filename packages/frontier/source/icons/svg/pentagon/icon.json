@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "pentagon",
-  "description": "A pentagon.",
-  "keywords": ["pentagon", "shape"],
-  "categories": ["objects"],
-  "aliases": [],
-  "useCases": []
-}

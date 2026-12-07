@@ -12,41 +12,51 @@ import {
 import { Box, Maximize, Minus, MorphIcon, Plus, RotateCcw, X } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import { portalContainerContext } from '../../internal/helpers/portal-container.js'
-import { useMessages } from '../../internal/i18n/messages.js'
 import { Button } from '../button/index.js'
 import { Progress } from '../progress/index.js'
 import { SegmentedControl } from '../segmented-control/index.js'
 import { Tooltip } from '../tooltip/index.js'
 
-import { afterFrames, fly, getFlight, type PictureOptions, takePicture } from './helpers/flight.js'
-import { messages } from './messages.js'
+import { afterFrames, fly, getFlight, takePicture, type TPictureOptions } from './helpers/flight.js'
 import { Hotspot } from './parts/hotspot.js'
-import type { ModelViewerProps } from './types.js'
+import type { TModelViewerLabels, TModelViewerProps } from './types.js'
 
 import './model-viewer.css'
+
+const defaultLabels: TModelViewerLabels = {
+  ar: 'View in your space',
+  collapse: 'Close full view',
+  error: 'This model could not be shown.',
+  expand: 'Open full view',
+  loading: 'Loading the model',
+  reset: 'Reset the view',
+  variants: 'Variant',
+  zoomIn: 'Zoom in',
+  zoomOut: 'Zoom out',
+}
 
 const startOrbit = '0deg 75deg 105%'
 
 /** The parts of the `<model-viewer>` element that are used here. */
-interface ViewerElement extends HTMLElement {
+interface TViewerElement extends HTMLElement {
   cameraOrbit: string
   cameraTarget: string
   fieldOfView: string
   availableVariants?: string[]
   positionAndNormalFromPoint?: (x: number, y: number) => object | null
-  toBlob?: (options: PictureOptions) => Promise<Blob>
+  toBlob?: (options: TPictureOptions) => Promise<Blob>
   requestUpdate?: (name: string, previous: string) => void
   resetTurntableRotation?: () => void
   zoom?: (steps: number) => void
 }
 
-interface ControlProps {
+interface TControlProps {
   children: React.ReactNode
   label: string
   onClick: () => void
 }
 
-function Control({ children, label, onClick }: ControlProps): React.ReactElement {
+function Control({ children, label, onClick }: TControlProps): React.ReactElement {
   return (
     <Tooltip content={label}>
       <Button
@@ -62,7 +72,7 @@ function Control({ children, label, onClick }: ControlProps): React.ReactElement
   )
 }
 
-const Viewer = forwardRef<HTMLDivElement, ModelViewerProps>(function ModelViewer(
+const Viewer = forwardRef<HTMLDivElement, TModelViewerProps>(function ModelViewer(
   {
     alt,
     appearance = 'surface',
@@ -79,27 +89,24 @@ const Viewer = forwardRef<HTMLDivElement, ModelViewerProps>(function ModelViewer
     labels,
     onError,
     onLoad,
-    onMaterialVariantChange,
-    defaultMaterialVariant,
+    onVariantChange,
     poster,
     shadowIntensity = 1,
     src,
-    materialVariant,
+    variant,
     ...props
   },
   ref,
 ) {
-  const text = useMessages(messages, labels)
+  const text = { ...defaultLabels, ...labels }
   const plain = appearance === 'plain'
   const controls = controlsProp ?? !plain
   const expandOnClick = expandOnClickProp ?? plain
-  const [element, setElement] = useState<ViewerElement | null>(null)
+  const [element, setElement] = useState<TViewerElement | null>(null)
   const [dialog, setDialog] = useState<HTMLDialogElement | null>(null)
   const [state, setState] = useState({ src, progress: 0, status: 'loading' })
   const [variants, setVariants] = useState<readonly string[]>([])
-  const [uncontrolledVariant, setUncontrolledVariant] = useState<string | undefined>(
-    defaultMaterialVariant,
-  )
+  const [uncontrolledVariant, setUncontrolledVariant] = useState<string | undefined>(undefined)
   const [expanded, setExpanded] = useState(false)
   const callbacks = useRef({ onError, onLoad })
   const opener = useRef<Element | null>(null)
@@ -111,7 +118,7 @@ const Viewer = forwardRef<HTMLDivElement, ModelViewerProps>(function ModelViewer
   const [leaving, setLeaving] = useState(false)
   // A new model starts loading again.
   const model = state.src === src ? state : { src, progress: 0, status: 'loading' }
-  const selected = materialVariant ?? uncontrolledVariant ?? variants[0]
+  const selected = variant ?? uncontrolledVariant ?? variants[0]
   // In the page a plain viewer leaves the wheel to the page.
   const quiet = plain && !expanded
   const zoomLocked = disableZoom || quiet
@@ -158,7 +165,7 @@ const Viewer = forwardRef<HTMLDivElement, ModelViewerProps>(function ModelViewer
   }, [element, src])
 
   /** A picture of the model over it, which hides the viewer while it changes size. */
-  const cover = async (viewer: ViewerElement, stage: HTMLDialogElement) => {
+  const cover = async (viewer: TViewerElement, stage: HTMLDialogElement) => {
     const picture = await takePicture(viewer).catch(() => undefined)
 
     if (!picture) {
@@ -421,20 +428,13 @@ const Viewer = forwardRef<HTMLDivElement, ModelViewerProps>(function ModelViewer
               className="frontier-model-viewer__variants"
               aria-label={text.variants}
               size="small"
+              options={variants.map((name) => ({ value: name, label: name }))}
               value={selected ?? ''}
-              onValueChange={(next) => {
+              onChange={(next) => {
                 setUncontrolledVariant(next)
-                onMaterialVariantChange?.(next)
+                onVariantChange?.(next)
               }}
-            >
-              {variants
-                .map((name) => ({ value: name, label: name }))
-                .map(({ label, ...option }) => (
-                  <SegmentedControl.Item key={option.value} {...option}>
-                    {label}
-                  </SegmentedControl.Item>
-                ))}
-            </SegmentedControl>
+            />
           )}
           {expandOnClick && !controls && !expanded && model.status === 'ready' && (
             // The way to the full view for the keyboard, shown while it has focus.
@@ -483,8 +483,8 @@ const Viewer = forwardRef<HTMLDivElement, ModelViewerProps>(function ModelViewer
   )
 })
 
-export interface ModelViewerComponent extends ForwardRefExoticComponent<
-  ModelViewerProps & RefAttributes<HTMLDivElement>
+export interface TModelViewerComponent extends ForwardRefExoticComponent<
+  TModelViewerProps & RefAttributes<HTMLDivElement>
 > {
   /** A point on the model that people press to learn about it. */
   Hotspot: typeof Hotspot
@@ -495,4 +495,4 @@ export interface ModelViewerComponent extends ForwardRefExoticComponent<
  * variants, and AR. It loads `<model-viewer>` when first shown. It forwards its
  * ref to the outer element.
  */
-export const ModelViewer: ModelViewerComponent = Object.assign(Viewer, { Hotspot })
+export const ModelViewer: TModelViewerComponent = Object.assign(Viewer, { Hotspot })

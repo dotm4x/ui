@@ -1,66 +1,45 @@
 import type { HTMLAttributes } from 'react'
 
 /** Where the content is: its offset from the top left corner, in pixels, and its scale. */
-export interface CanvasView {
+export interface TCanvasView {
   x: number
   y: number
   zoom: number
 }
 
-/** Props of `InfiniteCanvas`. */
-export type InfiniteCanvasProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue'> & {
+/** Props of `InfiniteCanvas.Root`. */
+export type TInfiniteCanvasProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue'> & {
   /** The view, when the application holds it. */
-  view?: CanvasView | undefined
-  /**
-   * The first view. Defaults to the content at its size, in the corner.
-   * @default `{ x: 0, y: 0, zoom: 1 }`
-   */
-  defaultView?: CanvasView | undefined
+  view?: TCanvasView | undefined
+  /** The first view. Defaults to the content at its size, in the corner. */
+  defaultView?: TCanvasView | undefined
   /** Called with every new view. */
-  onViewChange?: ((view: CanvasView) => void) | undefined
-  /**
-   * Smallest scale. Defaults to `0.1`.
-   * @default `0.1`
-   */
+  onViewChange?: ((view: TCanvasView) => void) | undefined
+  /** Smallest scale. Defaults to `0.1`. */
   minZoom?: number | undefined
-  /**
-   * Largest scale. Defaults to `4`.
-   * @default `4`
-   */
+  /** Largest scale. Defaults to `4`. */
   maxZoom?: number | undefined
-  /**
-   * Starts with the whole width of the content on screen.
-   * @default `false`
-   */
+  /** Starts with the whole width of the content on screen. */
   fitOnMount?: boolean | undefined
 }
 
 /** Props of `InfiniteCanvas.Background`. */
-export type InfiniteCanvasBackgroundProps = HTMLAttributes<HTMLDivElement> & {
-  /**
-   * Pattern behind the content. Defaults to `dots`.
-   * @default `'dots'`
-   */
+export type TInfiniteCanvasBackgroundProps = HTMLAttributes<HTMLDivElement> & {
+  /** Pattern behind the content. Defaults to `dots`. */
   variant?: 'dots' | 'grid' | undefined
-  /**
-   * Distance between marks at 100%, in pixels. Defaults to `20`.
-   * @default `20`
-   */
+  /** Distance between marks at 100%, in pixels. Defaults to `20`. */
   gap?: number | undefined
 }
 
 /** Props of `InfiniteCanvas.Controls`. */
-export type InfiniteCanvasControlsProps = HTMLAttributes<HTMLDivElement> & {
-  /**
-   * Corner of the canvas. Defaults to `bottom-right`.
-   * @default `'bottom-right'`
-   */
+export type TInfiniteCanvasControlsProps = HTMLAttributes<HTMLDivElement> & {
+  /** Corner of the canvas. Defaults to `bottom-right`. */
   position?: 'bottom-left' | 'bottom-right' | 'top-left' | 'top-right' | undefined
 }
 
 /** What `useInfiniteCanvas` offers, to build controls of your own. */
-export interface InfiniteCanvasApi {
-  view: CanvasView
+export interface TInfiniteCanvasApi {
+  view: TCanvasView
   /** Scales around the middle of the canvas. */
   zoomTo: (zoom: number) => void
   zoomIn: () => void

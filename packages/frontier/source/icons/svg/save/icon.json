@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "save",
-  "description": "Saves.",
-  "keywords": ["save", "disk", "store"],
-  "categories": ["actions"],
-  "aliases": [],
-  "useCases": []
-}

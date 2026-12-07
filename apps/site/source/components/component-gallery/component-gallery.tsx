@@ -3,11 +3,11 @@ import { join } from 'node:path'
 
 import type { ReactElement } from 'react'
 
-import { createHeading } from '#/components/documentation/documentation-heading.tsx'
-import { contentDirectory } from '#/documentation/pages.ts'
-import type { DocumentationPage } from '#/documentation/types.ts'
+import { createHeading } from '#/components/documentation/documentation-heading.js'
+import { contentDirectory } from '#/documentation/pages.js'
+import type { TDocumentationPage } from '#/documentation/types.js'
 
-import { type ComponentCard, ComponentCards } from './component-cards.tsx'
+import { ComponentCards } from './component-cards.js'
 
 import './component-gallery.css'
 
@@ -26,65 +26,42 @@ function previewOf(directory: string): string | undefined {
   return files.includes('default.tsx') ? 'default.tsx' : files.sort()[0]
 }
 
-function cardOf(page: DocumentationPage): ComponentCard {
-  const directory = page.file.split('/').slice(0, -1).join('/')
-  const file = previewOf(directory)
-
-  return {
-    path: page.path,
-    title: page.frontmatter.title,
-    directory: file === undefined ? undefined : directory,
-    file,
-  }
-}
-
-/** Components as cards, each with a live miniature of itself. */
-export function ComponentList({
-  pages,
-  labelledBy,
-}: {
-  pages: readonly DocumentationPage[]
-  labelledBy?: string | undefined
-}): ReactElement {
-  return <ComponentCards cards={pages.map(cardOf)} labelledBy={labelledBy} />
-}
-
-/**
- * Every component, under the group it belongs to. On the page of a group, only the components of
- * that group, under the title of the page.
- */
+/** Every component with a live miniature of itself, under the group it belongs to. */
 export function ComponentGallery({
-  current,
   pages,
 }: {
-  current: DocumentationPage
-  pages: readonly DocumentationPage[]
+  pages: readonly TDocumentationPage[]
 }): ReactElement {
-  const componentsOf = (group: DocumentationPage): DocumentationPage[] => {
-    const place = `${group.file.split('/').slice(0, 2).join('/')}/`
-
-    return pages
-      .filter((page) => page.file.startsWith(place) && page.file.split('/').length === 4)
-      .sort((a, b) => a.frontmatter.title.localeCompare(b.frontmatter.title))
-  }
-
   const groups = pages
     .filter((page) => page.file.startsWith('components/') && page.file.split('/').length === 3)
     .sort((a, b) => (a.frontmatter.order ?? 999) - (b.frontmatter.order ?? 999))
 
-  if (groups.some((group) => group.path === current.path)) {
-    return <ComponentList pages={componentsOf(current)} />
-  }
-
   return (
     <>
       {groups.map((group) => {
+        const place = `${group.file.split('/').slice(0, 2).join('/')}/`
+        const components = pages
+          .filter((page) => page.file.startsWith(place) && page.file.split('/').length === 4)
+          .sort((a, b) => a.frontmatter.title.localeCompare(b.frontmatter.title))
         const id = group.file.split('/')[1]
 
         return (
           <section key={group.path} aria-labelledby={id}>
             <GroupHeading id={id}>{group.frontmatter.title}</GroupHeading>
-            <ComponentList pages={componentsOf(group)} labelledBy={id} />
+            <ComponentCards
+              cards={components.map((page) => {
+                const directory = page.file.split('/').slice(0, -1).join('/')
+                const file = previewOf(directory)
+
+                return {
+                  path: page.path,
+                  title: page.frontmatter.title,
+                  directory: file === undefined ? undefined : directory,
+                  file,
+                }
+              })}
+              labelledBy={id}
+            />
           </section>
         )
       })}

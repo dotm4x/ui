@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "file-lock",
-  "description": "A locked file.",
-  "keywords": ["file lock", "secure"],
-  "categories": ["files"],
-  "aliases": [],
-  "useCases": []
-}

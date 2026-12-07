@@ -9,11 +9,11 @@ import {
 import { classNames } from '../../internal/helpers/class-names.js'
 import { CursorCard } from '../cursor-card/cursor-card.js'
 
-import type { MagnifierProps } from './types.js'
+import type { TMagnifierProps } from './types.js'
 
 import './magnifier.css'
 
-export type { MagnifierProps } from './types.js'
+export type { TMagnifierProps } from './types.js'
 
 /**
  * Shows a lens that follows the pointer over an image and shows the part under it larger, so
@@ -28,7 +28,7 @@ export function Magnifier({
   size = 160,
   src,
   zoom = 2,
-}: MagnifierProps): ReactElement {
+}: TMagnifierProps): ReactElement {
   const child = Children.only(children)
 
   if (!isValidElement<ComponentPropsWithoutRef<'img'>>(child) || child.type !== 'img') {

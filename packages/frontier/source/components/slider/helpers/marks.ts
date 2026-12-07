@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 
-import type { SliderMark } from '../types.js'
+import type { TSliderMark } from '../types.js'
 
-interface ResolvedSliderMark {
+interface TResolvedSliderMark {
   value: number
   label?: ReactNode | undefined
 }
@@ -12,12 +12,12 @@ export function hasMarkLabel(label: ReactNode): boolean {
 }
 
 export function getSliderMarks(
-  marks: readonly SliderMark[],
+  marks: readonly TSliderMark[],
   markInterval: number | undefined,
   min: number,
   max: number,
-): ResolvedSliderMark[] {
-  const resolvedMarks = new Map<number, ResolvedSliderMark>()
+): TResolvedSliderMark[] {
+  const resolvedMarks = new Map<number, TResolvedSliderMark>()
 
   marks.forEach((mark) => {
     const value = typeof mark === 'number' ? mark : mark.value

@@ -3,14 +3,14 @@
 import { CodeBlock, useHighlightedCode } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-interface HighlightedCodeProps {
+interface THighlightedCodeProps {
   code: string
   language: string
   title?: string | undefined
 }
 
 /** A code block with syntax highlighting and a copy button. */
-export function HighlightedCode({ code, language, title }: HighlightedCodeProps): ReactElement {
+export function HighlightedCode({ code, language, title }: THighlightedCodeProps): ReactElement {
   const lines = useHighlightedCode(code, language)
 
   return (

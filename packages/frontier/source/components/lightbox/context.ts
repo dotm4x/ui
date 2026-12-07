@@ -1,24 +1,24 @@
 import { createContext, useContext } from 'react'
 
-import type { LightboxItem } from './types.js'
+import type { TLightboxItem } from './types.js'
 
-export interface LightboxContextValue {
+export interface TLightboxContextValue {
   readonly count: number
   /** Which way people went to reach the shown picture. */
   readonly direction: 'forward' | 'backward'
   readonly goTo: (index: number) => void
   readonly index: number
-  readonly item: LightboxItem | undefined
-  readonly items: readonly LightboxItem[]
+  readonly item: TLightboxItem | undefined
+  readonly items: readonly TLightboxItem[]
   readonly next: () => void
   readonly nextAvailable: boolean
   readonly previous: () => void
   readonly previousAvailable: boolean
 }
 
-export const lightboxContext = createContext<LightboxContextValue | null>(null)
+export const lightboxContext = createContext<TLightboxContextValue | null>(null)
 
-export function useLightboxContext(componentName: string): LightboxContextValue {
+export function useLightboxContext(componentName: string): TLightboxContextValue {
   const context = useContext(lightboxContext)
 
   if (!context) {

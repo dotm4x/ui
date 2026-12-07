@@ -1,7 +1,6 @@
 ---
 title: Empty
 description: Explains that a place has no content yet, and what people can do about it.
-tags: [empty state, no results, placeholder]
 ---
 
 ## Usage
@@ -23,52 +22,35 @@ export function Example() {
 
 Use an empty state where a list, a table, or a page has nothing to show. Say why it is empty, and offer the next step when there is one. For a search with no matches, say so and suggest how to widen it.
 
-## Anatomy
-
-```tsx
-<Empty>
-  <Empty.Header>
-    <Empty.Media />
-    <Empty.Title />
-    <Empty.Description />
-  </Empty.Header>
-  <Empty.Content />
-</Empty>
-```
-
 ## Examples
 
 ### Default
-
-Say why there is nothing here, and offer the one action that would change it.
 
 <Demo name="default" />
 
 ### Variants
 
-`variant` changes how the media is framed.
-
 <Demo name="variants" />
 
 ### Sizes
-
-`size` fits it to the room it has.
 
 <Demo name="sizes" />
 
 ### Without actions
 
-When there is nothing to do, it only explains.
-
 <Demo name="noActions" />
 
-## Parts
+## API reference
 
 ### Empty
 
-Renders a `<div>` that holds the parts. It forwards its ref and the attributes of a `<div>`. The table lists the props `Empty` adds.
+Renders a `<div>` that holds the parts. `Empty.Root` is the same component. It forwards its ref and the attributes of a `<div>`. The table lists the props `Empty` adds.
 
-<ApiProps of="Empty" />
+| Prop       | Type                                   | Default     | Description                                   |
+| ---------- | -------------------------------------- | ----------- | --------------------------------------------- |
+| `variant`  | `'default' \| 'outline' \| 'surface'`  | `'default'` | Visual appearance. The default has no border. |
+| `size`     | `'compact' \| 'default' \| 'spacious'` | `'default'` | Density of the layout.                        |
+| `children` | `ReactNode`                            | —           | The parts of the empty state.                 |
 
 ### Empty.Header
 
@@ -78,27 +60,29 @@ Groups the media, the title, and the description. It renders a `<div>` and accep
 
 Holds an icon or another visual, such as an illustration. It renders a `<div>` and accepts its attributes.
 
-<ApiProps of="Empty.Media" />
+| Prop      | Type                  | Default     | Description                                 |
+| --------- | --------------------- | ----------- | ------------------------------------------- |
+| `variant` | `'default' \| 'icon'` | `'default'` | Use `icon` to place an icon in a container. |
 
 ### Empty.Title
 
 Renders the title.
 
-<ApiProps of="Empty.Title" />
+| Prop | Type                                                   | Default | Description              |
+| ---- | ------------------------------------------------------ | ------- | ------------------------ |
+| `as` | `'h2' \| 'h3' \| 'h4' \| 'h5' \| 'h6' \| 'p' \| 'div'` | `'h3'`  | Element that it renders. |
 
 ### Empty.Description
 
 Renders the description. It can hold inline links.
 
-<ApiProps of="Empty.Description" />
+| Prop | Type           | Default | Description                                           |
+| ---- | -------------- | ------- | ----------------------------------------------------- |
+| `as` | `'p' \| 'div'` | `'p'`   | Element that it renders. Use `div` for block content. |
 
 ### Empty.Content
 
 Holds the actions or other content under the header. It renders a `<div>` and accepts its attributes.
-
-## Types
-
-<ApiTypes />
 
 ## Accessibility
 

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "id-card",
-  "description": "An ID card.",
-  "keywords": ["id card", "identity"],
-  "categories": ["account"],
-  "aliases": [],
-  "useCases": []
-}

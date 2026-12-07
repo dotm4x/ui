@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "shield-check",
-  "description": "Protection confirmed.",
-  "keywords": ["shield check", "verified", "safe"],
-  "categories": ["security"],
-  "aliases": [],
-  "useCases": []
-}

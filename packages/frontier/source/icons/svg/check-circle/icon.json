@@ -4,6 +4,6 @@
   "description": "Confirms that something succeeded or is complete.",
   "keywords": ["check", "success", "done"],
   "categories": ["status"],
-  "aliases": ["circle-check"],
+  "aliases": [],
   "useCases": ["success message"]
 }

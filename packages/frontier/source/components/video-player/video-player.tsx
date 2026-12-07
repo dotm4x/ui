@@ -20,11 +20,11 @@ import {
 } from './parts/controls.js'
 import { Media } from './parts/media.js'
 import { Overlay } from './parts/overlay.js'
-import type { VideoPlayerProps, VideoPlayerRootProps } from './types.js'
+import type { TVideoPlayerProps, TVideoPlayerRootProps } from './types.js'
 
 import './video-player.css'
 
-function Root(props: VideoPlayerRootProps) {
+function Root(props: TVideoPlayerRootProps) {
   return <MediaRoot {...props} kind="video" />
 }
 
@@ -38,7 +38,7 @@ function VideoPlayerDefault({
   preload,
   src,
   ...props
-}: VideoPlayerProps) {
+}: TVideoPlayerProps) {
   return (
     <Root {...props}>
       <Media
@@ -76,7 +76,7 @@ function VideoPlayerDefault({
   )
 }
 
-export interface VideoPlayerComponent extends React.FC<VideoPlayerProps> {
+export interface TVideoPlayerComponent extends React.FC<TVideoPlayerProps> {
   /** Holds the player's state, keyboard keys, and the system's media controls. */
   Root: typeof Root
   /** The `<video>` element. Put `<track>` elements inside it. */
@@ -118,7 +118,7 @@ export interface VideoPlayerComponent extends React.FC<VideoPlayerProps> {
  * picture, full screen, and casting. Use it as is, or compose your own from its
  * parts.
  */
-export const VideoPlayer: VideoPlayerComponent = Object.assign(VideoPlayerDefault, {
+export const VideoPlayer: TVideoPlayerComponent = Object.assign(VideoPlayerDefault, {
   Root,
   Media,
   Overlay,

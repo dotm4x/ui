@@ -4,10 +4,7 @@ import { classNames } from '../../internal/helpers/class-names.js'
 
 import './form.css'
 
-export type FormProps = Omit<ComponentProps<'form'>, 'className'> & {
-  /**
-   * Additional class of the element.
-   */
+export type TFormProps = Omit<ComponentProps<'form'>, 'className'> & {
   className?: string | undefined
 }
 
@@ -16,7 +13,7 @@ export type FormProps = Omit<ComponentProps<'form'>, 'className'> & {
  * default behavior; events are not intercepted, so consumers handle `onSubmit`
  * and call `preventDefault` when they need to.
  */
-export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
+export const Form = forwardRef<HTMLFormElement, TFormProps>(function Form(
   { className, ...props },
   ref,
 ) {

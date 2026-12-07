@@ -11,7 +11,7 @@ function BasicContextMenu(props: {
   onOpenChange?: (open: boolean) => void
 }) {
   return (
-    <ContextMenu onOpenChange={props.onOpenChange}>
+    <ContextMenu.Root onOpenChange={props.onOpenChange}>
       <ContextMenu.Trigger>
         <p>Workspace surface</p>
       </ContextMenu.Trigger>
@@ -29,7 +29,7 @@ function BasicContextMenu(props: {
         <ContextMenu.Separator />
         <ContextMenu.Item onClick={props.onSelect}>Duplicate</ContextMenu.Item>
       </ContextMenu.Content>
-    </ContextMenu>
+    </ContextMenu.Root>
   )
 }
 
@@ -46,7 +46,7 @@ function ControlledContextMenu({ onOpenChange }: { onOpenChange: (open: boolean)
       >
         Open externally
       </button>
-      <ContextMenu
+      <ContextMenu.Root
         open={open}
         onOpenChange={(nextOpen) => {
           setOpen(nextOpen)
@@ -59,7 +59,7 @@ function ControlledContextMenu({ onOpenChange }: { onOpenChange: (open: boolean)
         <ContextMenu.Content>
           <ContextMenu.Item>Rename</ContextMenu.Item>
         </ContextMenu.Content>
-      </ContextMenu>
+      </ContextMenu.Root>
     </>
   )
 }
@@ -69,7 +69,7 @@ function CheckableContextMenu() {
   const [density, setDensity] = useState('comfortable')
 
   return (
-    <ContextMenu>
+    <ContextMenu.Root>
       <ContextMenu.Trigger>
         <p>Editor surface</p>
       </ContextMenu.Trigger>
@@ -88,7 +88,7 @@ function CheckableContextMenu() {
           </ContextMenu.Content>
         </ContextMenu.Submenu>
       </ContextMenu.Content>
-    </ContextMenu>
+    </ContextMenu.Root>
   )
 }
 

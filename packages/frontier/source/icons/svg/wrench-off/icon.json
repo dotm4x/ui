@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "wrench-off",
-  "description": "Wrench is off.",
-  "keywords": ["wrench off", "wrench", "off", "disabled"],
-  "categories": ["status"],
-  "aliases": [],
-  "useCases": []
-}

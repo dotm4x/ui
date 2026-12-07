@@ -3,7 +3,7 @@
 import { Tabs } from '@rayscale/frontier'
 import { lazy, type ReactElement, Suspense, useMemo } from 'react'
 
-import { HighlightedCode } from './highlighted-code.tsx'
+import { HighlightedCode } from './highlighted-code.js'
 
 /** The tabs of a demo: the live example and its source. The example loads in the browser. */
 export function DemoView({

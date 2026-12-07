@@ -10,15 +10,15 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-interface Swatch {
+interface TSwatch {
   label: string
   token: string
   text?: string
 }
 
-const surfaces: Swatch[] = [
+const surfaces: TSwatch[] = [
   { label: 'Background', token: '--frontier-color-background' },
   { label: 'Surface', token: '--frontier-color-surface' },
   { label: 'Raised', token: '--frontier-color-surface-raised' },
@@ -29,7 +29,7 @@ const surfaces: Swatch[] = [
   { label: 'Highlight', token: '--frontier-color-surface-highlight' },
 ]
 
-const fills: Swatch[] = [
+const fills: TSwatch[] = [
   {
     label: 'Primary',
     token: '--frontier-color-primary',
@@ -67,14 +67,14 @@ const fills: Swatch[] = [
   },
 ]
 
-const tones: Swatch[] = [
+const tones: TSwatch[] = [
   { label: 'Danger', token: '--frontier-color-danger-subtle', text: '--frontier-color-danger' },
   { label: 'Success', token: '--frontier-color-success-subtle', text: '--frontier-color-success' },
   { label: 'Warning', token: '--frontier-color-warning-subtle', text: '--frontier-color-warning' },
   { label: 'Information', token: '--frontier-color-info-subtle', text: '--frontier-color-info' },
 ]
 
-const textRoles: Swatch[] = [
+const textRoles: TSwatch[] = [
   { label: 'Text', token: '--frontier-color-text' },
   { label: 'Text muted', token: '--frontier-color-text-muted' },
   { label: 'Text subtle', token: '--frontier-color-text-subtle' },
@@ -133,7 +133,7 @@ function Section(props: { title: string; children: ReactElement | ReactElement[]
   )
 }
 
-function Swatches(props: { items: Swatch[] }): ReactElement {
+function Swatches(props: { items: TSwatch[] }): ReactElement {
   return (
     <div style={gridStyle}>
       {props.items.map((item) => (
@@ -168,7 +168,7 @@ function Labeled(props: { token: string; children: ReactElement }): ReactElement
   )
 }
 
-export const Tokens: StoryCase = {
+export const Tokens: TStory = {
   parameters: {
     docs: {
       description: {

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "lightbulb-off",
-  "description": "Ideas off.",
-  "keywords": ["lightbulb off", "disabled"],
-  "categories": ["objects"],
-  "aliases": [],
-  "useCases": []
-}

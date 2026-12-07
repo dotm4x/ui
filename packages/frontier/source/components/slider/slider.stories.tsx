@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 
-import { Slider, type SliderProps } from './slider.js'
+import { Slider, type TSliderProps } from './slider.js'
 
 const meta = {
   parameters: {
@@ -14,19 +14,19 @@ const meta = {
     label: 'Volume',
   },
   decorators: [
-    (StoryCase) => (
+    (TStory) => (
       <div style={{ width: 320 }}>
-        <StoryCase />
+        <TStory />
       </div>
     ),
   ],
-} satisfies Meta<SliderProps>
+} satisfies Meta<TSliderProps>
 
 export default meta
 
-type StoryCase = StoryObj<SliderProps>
+type TStory = StoryObj<TSliderProps>
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: {
     docs: {
       description: {
@@ -39,7 +39,7 @@ export const Default: StoryCase = {
   },
 }
 
-export const Controlled: StoryCase = {
+export const Controlled: TStory = {
   parameters: {
     docs: {
       description: {
@@ -70,7 +70,7 @@ function ControlledSlider() {
   )
 }
 
-export const CustomRange: StoryCase = {
+export const CustomRange: TStory = {
   parameters: {
     docs: {
       description: {
@@ -89,7 +89,7 @@ export const CustomRange: StoryCase = {
   },
 }
 
-export const RangeSelection: StoryCase = {
+export const RangeSelection: TStory = {
   parameters: {
     docs: {
       description: {
@@ -106,7 +106,7 @@ export const RangeSelection: StoryCase = {
   },
 }
 
-export const Marked: StoryCase = {
+export const Marked: TStory = {
   parameters: {
     docs: {
       description: {
@@ -126,7 +126,7 @@ export const Marked: StoryCase = {
   },
 }
 
-export const Vertical: StoryCase = {
+export const Vertical: TStory = {
   parameters: {
     docs: {
       description: {
@@ -143,7 +143,7 @@ export const Vertical: StoryCase = {
   },
 }
 
-export const ReadOnly: StoryCase = {
+export const ReadOnly: TStory = {
   parameters: {
     docs: {
       description: {
@@ -162,7 +162,7 @@ export const ReadOnly: StoryCase = {
   },
 }
 
-export const Disabled: StoryCase = {
+export const Disabled: TStory = {
   parameters: {
     docs: {
       description: {
@@ -178,7 +178,7 @@ export const Disabled: StoryCase = {
   },
 }
 
-export const FixedRange: StoryCase = {
+export const FixedRange: TStory = {
   parameters: {
     docs: {
       description: {

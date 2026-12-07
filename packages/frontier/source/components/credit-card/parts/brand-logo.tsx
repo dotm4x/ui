@@ -1,7 +1,7 @@
 import { type ReactElement, type SVGProps, useId } from 'react'
 
 import { amexArtwork } from '../brands/amex.js'
-import type { BrandArtwork } from '../brands/artwork.js'
+import type { TBrandArtwork } from '../brands/artwork.js'
 import { dinersArtwork } from '../brands/diners.js'
 import { discoverArtwork } from '../brands/discover.js'
 import { jcbArtwork } from '../brands/jcb.js'
@@ -9,10 +9,10 @@ import { maestroArtwork } from '../brands/maestro.js'
 import { mastercardArtwork } from '../brands/mastercard.js'
 import { unionpayArtwork } from '../brands/unionpay.js'
 import { visaArtwork } from '../brands/visa.js'
-import type { CreditCardBrand } from '../types.js'
+import type { TCreditCardBrand } from '../types.js'
 
-interface BrandLogoProps {
-  brand: CreditCardBrand
+interface TBrandLogoProps {
+  brand: TCreditCardBrand
   monochrome: boolean
 }
 
@@ -25,7 +25,7 @@ const artwork = {
   unionpay: unionpayArtwork,
   diners: dinersArtwork,
   maestro: maestroArtwork,
-} as const satisfies { [TBrand in Exclude<CreditCardBrand, 'generic'>]: BrandArtwork }
+} as const satisfies { [TBrand in Exclude<TCreditCardBrand, 'generic'>]: TBrandArtwork }
 
 function Svg({ children, ...props }: SVGProps<SVGSVGElement>): ReactElement {
   return (
@@ -35,7 +35,7 @@ function Svg({ children, ...props }: SVGProps<SVGSVGElement>): ReactElement {
   )
 }
 
-export function BrandLogo({ brand, monochrome }: BrandLogoProps): ReactElement {
+export function BrandLogo({ brand, monochrome }: TBrandLogoProps): ReactElement {
   const id = useId().replaceAll(':', '')
 
   if (brand === 'generic') {

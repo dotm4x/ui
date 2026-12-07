@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "panel-right-close",
-  "description": "Closes a right panel.",
-  "keywords": ["panel right close", "sidebar"],
-  "categories": ["layout"],
-  "aliases": [],
-  "useCases": []
-}

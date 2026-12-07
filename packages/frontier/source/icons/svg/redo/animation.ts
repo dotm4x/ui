@@ -1,19 +1,22 @@
-import type { IconOwnMotion } from '../../types.js'
+import type { TIconOwnMotion } from '../../types.js'
 
-export const ownMotion: IconOwnMotion = {
+export const ownMotion: TIconOwnMotion = {
   // The arrow pushes forward and its tail follows.
   animation: [
     {
       parts: [0],
-      origin: '12px 12px',
-      keyframes: { transform: ['rotate(0deg)', 'rotate(-30deg)', 'rotate(8deg)', 'rotate(0deg)'] },
-      duration: 0.7,
+      keyframes: {
+        transform: ['translate(0px, 0px)', 'translate(3.5px, 0px)', 'translate(0px, 0px)'],
+      },
+      duration: 0.65,
     },
     {
       parts: [1],
-      origin: '12px 12px',
-      keyframes: { transform: ['rotate(0deg)', 'rotate(-30deg)', 'rotate(8deg)', 'rotate(0deg)'] },
-      duration: 0.7,
+      keyframes: {
+        transform: ['translate(0px, 0px)', 'translate(2px, 0px)', 'translate(0px, 0px)'],
+      },
+      duration: 0.65,
+      delay: 0.12,
     },
   ],
 }

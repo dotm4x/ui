@@ -8,7 +8,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Geist is the typeface of the system. The system font is the fallback while it loads.',
+          'Outfit is the typeface of the system. The system font is the fallback while it loads.',
       },
     },
   },
@@ -16,9 +16,9 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-interface Feature {
+interface TFeature {
   label: string
   tag: string
   sample: string
@@ -35,7 +35,7 @@ const weights = [
   { label: 'Bold', value: 700 },
 ] as const
 
-const features: Feature[] = [
+const features: TFeature[] = [
   { label: 'Tabular figures', tag: 'tnum', sample: '1111 8888 0000', settings: "'tnum'" },
   { label: 'Proportional figures', tag: 'pnum', sample: '1111 8888 0000', settings: "'pnum'" },
   { label: 'Fractions', tag: 'frac', sample: '1/2 3/4 7/8', settings: "'frac'" },
@@ -89,7 +89,7 @@ function Section(props: { title: string; children: ReactElement | ReactElement[]
   )
 }
 
-export const Specimen: StoryCase = {
+export const Specimen: TStory = {
   parameters: {
     docs: {
       description: {
@@ -135,12 +135,12 @@ export const Specimen: StoryCase = {
   ),
 }
 
-export const Features: StoryCase = {
+export const Features: TStory = {
   parameters: {
     docs: {
       description: {
         story:
-          'Shows the OpenType features of Geist: tabular and proportional figures, and fractions.',
+          'Shows the OpenType features of Outfit: tabular and proportional figures, and fractions.',
       },
     },
   },
@@ -169,11 +169,11 @@ export const Features: StoryCase = {
   ),
 }
 
-export const Glyphs: StoryCase = {
+export const Glyphs: TStory = {
   parameters: {
     docs: {
       description: {
-        story: 'Shows the characters of Geist: Basic Latin, Latin-1, and Latin Extended-A.',
+        story: 'Shows the characters of Outfit: Basic Latin, Latin-1, and Latin Extended-A.',
       },
     },
   },

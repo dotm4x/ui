@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "squircle",
-  "description": "A squircle.",
-  "keywords": ["squircle", "shape"],
-  "categories": ["shapes"],
-  "aliases": [],
-  "useCases": []
-}

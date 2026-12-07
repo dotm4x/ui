@@ -1,7 +1,6 @@
 ---
 title: Color swatch
 description: A small circle that shows a color.
-tags: [color, palette, preview]
 ---
 
 ## Usage
@@ -14,15 +13,13 @@ export function Example() {
 }
 ```
 
-A color swatch shows a color so people can see it, in a table, a list, a tag, or a trigger. It does not let people change the color. To let them choose one, use the [color panel](/documentation/components/color-panel).
+A color swatch shows a color so people can see it, in a table, a list, a tag, or a trigger. It does not let people change the color. To let them choose one, use the [color picker](/documentation/components/color-picker).
 
 The `color` can be any CSS color. A color that is see-through shows a checkerboard behind it, so the transparency is visible.
 
 ## Examples
 
 ### Default
-
-Pass any CSS color to `color`. On its own it is a sample to look at, so say its name in text when the color matters.
 
 <Demo name="default" />
 
@@ -40,17 +37,19 @@ A swatch is always a circle, so a row of them reads as a set.
 
 ### Transparent
 
-A color with transparency, shown over a pattern.
-
 <Demo name="transparent" />
 
-## Parts
+## API reference
 
 ### ColorSwatch
 
 Renders a `<span>` with `role="img"`. It forwards its ref and the attributes of a `span`, except `children`.
 
-<ApiProps of="ColorSwatch" />
+| Prop    | Type                   | Default     | Description                          |
+| ------- | ---------------------- | ----------- | ------------------------------------ |
+| `color` | `string`               | —           | The color to show, as any CSS color. |
+| `label` | `string`               | The `color` | Name read out for the color.         |
+| `size`  | `'sm' \| 'md' \| 'lg'` | `'md'`      | Size of the swatch.                  |
 
 ## Accessibility
 

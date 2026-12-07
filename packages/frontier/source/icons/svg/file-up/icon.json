@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "file-up",
-  "description": "Sends a file up.",
-  "keywords": ["file up", "upload"],
-  "categories": ["files"],
-  "aliases": [],
-  "useCases": []
-}

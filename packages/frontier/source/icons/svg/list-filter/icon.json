@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "list-filter",
-  "description": "Filters a list.",
-  "keywords": ["list filter", "filter", "sort"],
-  "categories": ["formatting"],
-  "aliases": [],
-  "useCases": []
-}

@@ -7,14 +7,14 @@ import { defineExtension } from 'lexical'
 import { forwardRef, type ReactElement, type ReactNode, useId, useState } from 'react'
 
 import { classNames } from '../../internal/helpers/class-names.js'
-import type { CssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
+import type { TCssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
 import { Field } from '../field/field.js'
 
 import { writeText } from './helpers/editor.js'
 import { MentionNode } from './helpers/mention-node.js'
 import { MentionSync } from './parts/sync.js'
 import { MentionTypeahead } from './parts/typeahead.js'
-import type { MentionsInputProps } from './types.js'
+import type { TMentionsInputProps } from './types.js'
 
 import '../../internal/styles/chip.css'
 import '../../internal/styles/floating-surface.css'
@@ -23,11 +23,11 @@ import '../../internal/styles/visually-hidden.css'
 import './mentions-input.css'
 
 export type {
-  MentionDetails,
-  MentionItem,
-  MentionsInputProps,
-  MentionTrigger,
-  MentionValue,
+  TMentionDetails,
+  TMentionItem,
+  TMentionsInputProps,
+  TMentionTrigger,
+  TMentionValue,
 } from './types.js'
 
 function MentionLabel({ children, id }: { children: ReactNode; id: string }): ReactElement {
@@ -51,7 +51,7 @@ function MentionLabel({ children, id }: { children: ReactNode; id: string }): Re
  * character is, and undo brings it back. The value is plain text, with the chips written as their
  * text. It forwards its ref to the editable element. It is built on Lexical.
  */
-export const MentionsInput = forwardRef<HTMLDivElement, MentionsInputProps>(function MentionsInput(
+export const MentionsInput = forwardRef<HTMLDivElement, TMentionsInputProps>(function MentionsInput(
   {
     'aria-label': ariaLabel,
     className,
@@ -107,10 +107,10 @@ export const MentionsInput = forwardRef<HTMLDivElement, MentionsInputProps>(func
   })
   const [text, setText] = useState(initial.text)
   const describedBy = [description && descriptionId, error && errorId].filter(Boolean).join(' ')
-  const customProperties: CssCustomProperties = { '--_rows': String(singleLine ? 1 : rows) }
+  const customProperties: TCssCustomProperties = { '--_rows': String(singleLine ? 1 : rows) }
 
   return (
-    <Field
+    <Field.Root
       data-invalid={invalidState || undefined}
       data-readonly={readOnly ? true : undefined}
       disabled={disabled}
@@ -167,6 +167,6 @@ export const MentionsInput = forwardRef<HTMLDivElement, MentionsInputProps>(func
         </Field.Error>
       )}
       {name !== undefined && <input name={name} type="hidden" value={text} />}
-    </Field>
+    </Field.Root>
   )
 })

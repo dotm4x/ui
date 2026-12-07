@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "voicemail",
-  "description": "A voicemail.",
-  "keywords": ["voicemail", "message"],
-  "categories": ["communication"],
-  "aliases": [],
-  "useCases": []
-}

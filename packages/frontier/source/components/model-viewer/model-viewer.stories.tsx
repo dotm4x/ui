@@ -32,22 +32,22 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: {
     docs: { description: { story: 'Drag to turn it; the wheel or two fingers zoom.' } },
   },
 }
 
-export const Variants: StoryCase = {
+export const Variants: TStory = {
   args: { src: shoe, alt: 'A sneaker', autoRotate: true, ar: false },
   parameters: {
     docs: { description: { story: 'The materials that the model brings, to pick from.' } },
   },
 }
 
-export const Hotspots: StoryCase = {
+export const Hotspots: TStory = {
   parameters: {
     docs: { description: { story: 'Points on the model that explain it.' } },
   },
@@ -63,7 +63,7 @@ export const Hotspots: StoryCase = {
   ),
 }
 
-export const Showcase: StoryCase = {
+export const Showcase: TStory = {
   args: { src: shoe, alt: 'A sneaker', appearance: 'plain', autoRotate: true, ar: false },
   parameters: {
     docs: {

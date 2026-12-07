@@ -4,19 +4,18 @@ import { forwardRef, Fragment } from 'react'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
 import { FloatingPopup } from '../../../internal/primitives/floating-popup/floating-popup.js'
-import { StaggerOptions } from '../../../internal/primitives/stagger-options/stagger-options.js'
 import { isOptionGroup } from '../helpers/items.js'
 import type {
-  ComboboxContentProps,
-  ComboboxEmptyProps,
-  ComboboxListProps,
-  ComboboxOption,
-  ComboboxOptionGroup,
+  TComboboxContentProps,
+  TComboboxEmptyProps,
+  TComboboxListProps,
+  TComboboxOption,
+  TComboboxOptionGroup,
 } from '../types.js'
 
 import { ComboboxItem } from './item.js'
 
-export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
+export const ComboboxContent = forwardRef<HTMLDivElement, TComboboxContentProps>(
   function ComboboxContent(
     {
       side = 'bottom',
@@ -45,7 +44,6 @@ export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
           ),
           children: (
             <>
-              <StaggerOptions />
               <AnimatedHighlight />
               {children}
             </>
@@ -56,13 +54,13 @@ export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
   },
 )
 
-export const ComboboxList = forwardRef<HTMLDivElement, ComboboxListProps>(function ComboboxList(
+export const ComboboxList = forwardRef<HTMLDivElement, TComboboxListProps>(function ComboboxList(
   { className, children, ...props },
   ref,
 ) {
   const renderOption =
     children ??
-    ((option: ComboboxOption) => (
+    ((option: TComboboxOption) => (
       <ComboboxItem value={option.value} disabled={option.disabled}>
         {option.label}
       </ComboboxItem>
@@ -74,7 +72,7 @@ export const ComboboxList = forwardRef<HTMLDivElement, ComboboxListProps>(functi
       className={classNames('frontier-combobox__list frontier-option-list', className)}
       {...props}
     >
-      {(entry: ComboboxOption | ComboboxOptionGroup, index: number) =>
+      {(entry: TComboboxOption | TComboboxOptionGroup, index: number) =>
         isOptionGroup(entry) ? (
           <BaseCombobox.Group
             key={entry.label}
@@ -85,7 +83,7 @@ export const ComboboxList = forwardRef<HTMLDivElement, ComboboxListProps>(functi
               {entry.label}
             </BaseCombobox.GroupLabel>
             <BaseCombobox.Collection>
-              {(option: ComboboxOption, optionIndex: number) => (
+              {(option: TComboboxOption, optionIndex: number) => (
                 <Fragment key={option.value}>{renderOption(option, optionIndex)}</Fragment>
               )}
             </BaseCombobox.Collection>
@@ -98,7 +96,7 @@ export const ComboboxList = forwardRef<HTMLDivElement, ComboboxListProps>(functi
   )
 })
 
-export const ComboboxEmpty = forwardRef<HTMLDivElement, ComboboxEmptyProps>(function ComboboxEmpty(
+export const ComboboxEmpty = forwardRef<HTMLDivElement, TComboboxEmptyProps>(function ComboboxEmpty(
   { className, ...props },
   ref,
 ) {

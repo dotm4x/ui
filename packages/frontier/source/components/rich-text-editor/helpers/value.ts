@@ -8,7 +8,7 @@ import {
   type LexicalEditor,
 } from 'lexical'
 
-import type { RichTextFormat } from '../types.js'
+import type { TRichTextFormat } from '../types.js'
 
 import { transformers } from './transformers.js'
 
@@ -24,7 +24,7 @@ function $isEmpty(): boolean {
 }
 
 /** The document as text in a format. An empty document is an empty string, except as JSON. */
-export function readValue(editor: LexicalEditor, format: RichTextFormat): string {
+export function readValue(editor: LexicalEditor, format: TRichTextFormat): string {
   if (format === 'json') {
     return JSON.stringify(editor.getEditorState().toJSON())
   }
@@ -43,7 +43,7 @@ export function readValue(editor: LexicalEditor, format: RichTextFormat): string
 /** Replaces the document with Markdown or HTML. It runs inside an update. */
 export function $writeText(
   editor: LexicalEditor,
-  format: Exclude<RichTextFormat, 'json'>,
+  format: Exclude<TRichTextFormat, 'json'>,
   value: string,
 ): void {
   const root = $getRoot()

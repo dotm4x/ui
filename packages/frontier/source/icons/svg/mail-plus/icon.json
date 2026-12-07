@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "mail-plus",
-  "description": "Writes a new email.",
-  "keywords": ["mail plus", "email"],
-  "categories": ["communication"],
-  "aliases": [],
-  "useCases": []
-}

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "circle-divide",
-  "description": "A divide circle.",
-  "keywords": ["circle divide", "math"],
-  "categories": ["shapes"],
-  "aliases": ["divide-circle"],
-  "useCases": []
-}

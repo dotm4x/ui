@@ -4,6 +4,6 @@
   "description": "Reverts the last change.",
   "keywords": ["undo", "back", "revert"],
   "categories": ["actions"],
-  "aliases": ["undo-2"],
+  "aliases": [],
   "useCases": ["undo a stroke"]
 }

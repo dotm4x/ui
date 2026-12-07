@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "stamp",
-  "description": "A stamp.",
-  "keywords": ["stamp", "seal"],
-  "categories": ["objects"],
-  "aliases": [],
-  "useCases": []
-}

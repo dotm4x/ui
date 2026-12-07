@@ -7,7 +7,7 @@ import {
   indexOrder,
   remarkGuideline,
   rewriteGuidelineLink,
-} from '../../source/documentation/guidelines.ts'
+} from '../../source/documentation/guidelines.js'
 
 describe('guidelines', () => {
   describe('title and description', () => {

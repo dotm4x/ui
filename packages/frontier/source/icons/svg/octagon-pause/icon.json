@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "octagon-pause",
-  "description": "A paused state.",
-  "keywords": ["octagon pause", "pause"],
-  "categories": ["status"],
-  "aliases": ["pause-octagon"],
-  "useCases": []
-}

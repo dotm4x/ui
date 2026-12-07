@@ -4,7 +4,7 @@ import { contrast } from '@frontier/themes/theme'
 import { Button, Check, Popover, TriangleAlert } from '@rayscale/frontier'
 import { memo, type ReactElement } from 'react'
 
-import { toRgb } from './colors.ts'
+import { toRgb } from './colors.js'
 
 const pairs: readonly [string, string, string, number][] = [
   ['Text on surface', '--frontier-color-text', '--frontier-color-surface', 4.5],

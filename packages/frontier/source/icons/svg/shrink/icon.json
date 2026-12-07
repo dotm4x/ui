@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "shrink",
-  "description": "Draws in from the corners.",
-  "keywords": ["shrink", "reduce"],
-  "categories": ["actions"],
-  "aliases": [],
-  "useCases": []
-}

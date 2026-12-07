@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "panel-top-close",
-  "description": "Closes a top panel.",
-  "keywords": ["panel top close", "sidebar"],
-  "categories": ["layout"],
-  "aliases": [],
-  "useCases": []
-}

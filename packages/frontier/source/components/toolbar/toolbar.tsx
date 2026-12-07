@@ -12,98 +12,34 @@ import { Button } from '../button/button.js'
 
 import './toolbar.css'
 
-type WithClassName<TProps> = Omit<TProps, 'className'> & {
-  /**
-   * Additional class of the element.
-   */
-  className?: string | undefined
-}
+type TWithClassName<TProps> = Omit<TProps, 'className'> & { className?: string | undefined }
 
 /** Props for the toolbar. Give it a name with `aria-label` or `aria-labelledby`. */
-type ToolbarPropsBase = WithClassName<ComponentPropsWithoutRef<typeof BaseToolbar.Root>>
-
-/** Props of the part, with what the base gives it. */
-export type ToolbarProps = ToolbarPropsBase & {
-  /**
-   * Which way the controls run.
-   * @default `'horizontal'`
-   */
-  orientation?: ToolbarPropsBase['orientation'] | undefined
-  /**
-   * Keeps every control from being used.
-   * @default `false`
-   */
-  disabled?: ToolbarPropsBase['disabled'] | undefined
-  /**
-   * Whether the arrows go from the last control to the first.
-   * @default `true`
-   */
-  loopFocus?: ToolbarPropsBase['loopFocus'] | undefined
-}
+export type TToolbarProps = TWithClassName<ComponentPropsWithoutRef<typeof BaseToolbar.Root>>
 
 /** Props for a button of the toolbar. `render` puts another control in its place. */
-type ToolbarButtonPropsBase = WithClassName<ComponentPropsWithoutRef<typeof BaseToolbar.Button>>
-
-/** Props of the part, with what the base gives it. */
-export type ToolbarButtonProps = ToolbarButtonPropsBase & {
-  /**
-   * Another control in its place.
-   * @default a small ghost `Button`
-   */
-  render?: ToolbarButtonPropsBase['render'] | undefined
-  /**
-   * Keeps it from being used.
-   * @default `false`
-   */
-  disabled?: ToolbarButtonPropsBase['disabled'] | undefined
-  /**
-   * Whether it keeps the focus while disabled.
-   * @default `true`
-   */
-  focusableWhenDisabled?: ToolbarButtonPropsBase['focusableWhenDisabled'] | undefined
-  /**
-   * Whether what is rendered is a native button.
-   */
-  nativeButton?: ToolbarButtonPropsBase['nativeButton'] | undefined
-}
+export type TToolbarButtonProps = TWithClassName<
+  ComponentPropsWithoutRef<typeof BaseToolbar.Button>
+>
 
 /** Props for a field or a checkbox that takes part in the arrow key navigation. */
-type ToolbarInputPropsBase = WithClassName<ComponentPropsWithoutRef<typeof BaseToolbar.Input>>
-
-/** Props of the part, with what the base gives it. */
-export type ToolbarInputProps = ToolbarInputPropsBase & {
-  /**
-   * Another control in its place.
-   * @default a small ghost `Button`
-   */
-  render?: ToolbarInputPropsBase['render'] | undefined
-  /**
-   * Keeps it from being used.
-   * @default `false`
-   */
-  disabled?: ToolbarInputPropsBase['disabled'] | undefined
-  /**
-   * Whether it keeps the focus while disabled.
-   * @default `true`
-   */
-  focusableWhenDisabled?: ToolbarInputPropsBase['focusableWhenDisabled'] | undefined
-}
+export type TToolbarInputProps = TWithClassName<ComponentPropsWithoutRef<typeof BaseToolbar.Input>>
 
 /** Props for a link of the toolbar. */
-export type ToolbarLinkProps = WithClassName<ComponentPropsWithoutRef<typeof BaseToolbar.Link>>
+export type TToolbarLinkProps = TWithClassName<ComponentPropsWithoutRef<typeof BaseToolbar.Link>>
 
 /** Props for a group of related items. */
-export type ToolbarGroupProps = WithClassName<ComponentPropsWithoutRef<typeof BaseToolbar.Group>>
+export type TToolbarGroupProps = TWithClassName<ComponentPropsWithoutRef<typeof BaseToolbar.Group>>
 
 /** Props for the line between groups. */
-export type ToolbarSeparatorProps = WithClassName<
+export type TToolbarSeparatorProps = TWithClassName<
   ComponentPropsWithoutRef<typeof BaseToolbar.Separator>
 >
 
 /** Props for the holder of a control that uses the arrow keys itself. */
-export type ToolbarWidgetProps = HTMLAttributes<HTMLDivElement>
+export type TToolbarWidgetProps = HTMLAttributes<HTMLDivElement>
 
-const ToolbarRoot = forwardRef<HTMLDivElement, ToolbarProps>(function Toolbar(
+const ToolbarRoot = forwardRef<HTMLDivElement, TToolbarProps>(function Toolbar(
   { className, ...props },
   ref,
 ) {
@@ -112,7 +48,7 @@ const ToolbarRoot = forwardRef<HTMLDivElement, ToolbarProps>(function Toolbar(
   )
 })
 
-const ToolbarButton = forwardRef<HTMLButtonElement, ToolbarButtonProps>(function ToolbarButton(
+const ToolbarButton = forwardRef<HTMLButtonElement, TToolbarButtonProps>(function ToolbarButton(
   { className, render = <Button size="small" variant="ghost" />, ...props },
   ref,
 ) {
@@ -126,7 +62,7 @@ const ToolbarButton = forwardRef<HTMLButtonElement, ToolbarButtonProps>(function
   )
 })
 
-const ToolbarInput = forwardRef<HTMLInputElement, ToolbarInputProps>(function ToolbarInput(
+const ToolbarInput = forwardRef<HTMLInputElement, TToolbarInputProps>(function ToolbarInput(
   { className, ...props },
   ref,
 ) {
@@ -139,7 +75,7 @@ const ToolbarInput = forwardRef<HTMLInputElement, ToolbarInputProps>(function To
   )
 })
 
-const ToolbarLink = forwardRef<HTMLAnchorElement, ToolbarLinkProps>(function ToolbarLink(
+const ToolbarLink = forwardRef<HTMLAnchorElement, TToolbarLinkProps>(function ToolbarLink(
   { className, ...props },
   ref,
 ) {
@@ -152,7 +88,7 @@ const ToolbarLink = forwardRef<HTMLAnchorElement, ToolbarLinkProps>(function Too
   )
 })
 
-const ToolbarGroup = forwardRef<HTMLDivElement, ToolbarGroupProps>(function ToolbarGroup(
+const ToolbarGroup = forwardRef<HTMLDivElement, TToolbarGroupProps>(function ToolbarGroup(
   { className, ...props },
   ref,
 ) {
@@ -165,7 +101,7 @@ const ToolbarGroup = forwardRef<HTMLDivElement, ToolbarGroupProps>(function Tool
   )
 })
 
-const ToolbarSeparator = forwardRef<HTMLDivElement, ToolbarSeparatorProps>(
+const ToolbarSeparator = forwardRef<HTMLDivElement, TToolbarSeparatorProps>(
   function ToolbarSeparator({ className, ...props }, ref) {
     return (
       <BaseToolbar.Separator
@@ -179,7 +115,7 @@ const ToolbarSeparator = forwardRef<HTMLDivElement, ToolbarSeparatorProps>(
 
 const ownKeys = new Set(['ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'End', 'Home'])
 
-const ToolbarWidget = forwardRef<HTMLDivElement, ToolbarWidgetProps>(function ToolbarWidget(
+const ToolbarWidget = forwardRef<HTMLDivElement, TToolbarWidgetProps>(function ToolbarWidget(
   { className, onKeyDown, ...props },
   ref,
 ) {
@@ -200,10 +136,9 @@ const ToolbarWidget = forwardRef<HTMLDivElement, ToolbarWidgetProps>(function To
   )
 })
 
-type ToolbarRootComponent = ForwardRefExoticComponent<ToolbarProps & RefAttributes<HTMLDivElement>>
-
-/** The toolbar and its parts. */
-export interface ToolbarComponent extends ToolbarRootComponent {
+type TToolbarComponent = ForwardRefExoticComponent<
+  TToolbarProps & RefAttributes<HTMLDivElement>
+> & {
   Button: typeof ToolbarButton
   Group: typeof ToolbarGroup
   Input: typeof ToolbarInput
@@ -219,7 +154,7 @@ export interface ToolbarComponent extends ToolbarRootComponent {
  * switch; and `Widget` holds a control that uses the arrow keys, such as a slider. It is built on
  * Base UI.
  */
-export const Toolbar: ToolbarComponent = Object.assign(ToolbarRoot, {
+export const Toolbar: TToolbarComponent = Object.assign(ToolbarRoot, {
   Button: ToolbarButton,
   Group: ToolbarGroup,
   Input: ToolbarInput,

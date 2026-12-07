@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "book-plus",
-  "description": "Adds a book.",
-  "keywords": ["book plus", "library"],
-  "categories": ["content"],
-  "aliases": [],
-  "useCases": []
-}

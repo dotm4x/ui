@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "square-pause",
-  "description": "Pauses, in a square.",
-  "keywords": ["square pause", "halt"],
-  "categories": ["actions"],
-  "aliases": [],
-  "useCases": []
-}

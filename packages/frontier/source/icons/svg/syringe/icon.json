@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "syringe",
-  "description": "An injection.",
-  "keywords": ["syringe", "vaccine"],
-  "categories": ["objects"],
-  "aliases": [],
-  "useCases": []
-}

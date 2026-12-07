@@ -7,22 +7,24 @@ import {
   InputGroupText,
   InputGroupTextarea,
 } from './parts/sections.js'
-import type { InputGroupRootProps } from './types.js'
+import type { TInputGroupRootProps } from './types.js'
 
 import './input-group.css'
 
 export type {
-  InputGroupAddonProps,
-  InputGroupAlign,
-  InputGroupInputProps,
-  InputGroupRootProps,
-  InputGroupTextareaProps,
-  InputGroupTextProps,
+  TInputGroupAddonProps,
+  TInputGroupAlign,
+  TInputGroupInputProps,
+  TInputGroupRootProps,
+  TInputGroupTextareaProps,
+  TInputGroupTextProps,
 } from './types.js'
 
-export interface InputGroupComponent extends ForwardRefExoticComponent<
-  InputGroupRootProps & RefAttributes<HTMLDivElement>
+export interface TInputGroupComponent extends ForwardRefExoticComponent<
+  TInputGroupRootProps & RefAttributes<HTMLDivElement>
 > {
+  /** One bordered box that holds a field and its controls, with an optional label, description, and error. */
+  Root: typeof InputGroupRoot
   /** The single-line field of the group. */
   Input: typeof InputGroupInput
   /** The multi-line field of the group. */
@@ -38,7 +40,8 @@ export interface InputGroupComponent extends ForwardRefExoticComponent<
  * a search field with a button beside it. Compose it with `InputGroup.Input` or
  * `InputGroup.Textarea` and any number of `InputGroup.Addon`.
  */
-export const InputGroup: InputGroupComponent = Object.assign(InputGroupRoot, {
+export const InputGroup: TInputGroupComponent = Object.assign(InputGroupRoot, {
+  Root: InputGroupRoot,
   Input: InputGroupInput,
   Textarea: InputGroupTextarea,
   Addon: InputGroupAddon,

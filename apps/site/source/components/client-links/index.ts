@@ -1,1 +1,1 @@
-export * from './client-links.tsx'
+export * from './client-links.js'

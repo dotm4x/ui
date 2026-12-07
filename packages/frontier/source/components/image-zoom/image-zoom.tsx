@@ -10,21 +10,23 @@ import {
   ImageZoomZoomOut,
 } from './parts/toolbar.js'
 import { ImageZoomTrigger } from './parts/trigger.js'
-import type { ImageZoomProps } from './types.js'
+import type { TImageZoomProps } from './types.js'
 
 import '../../internal/styles/floating-surface.css'
 import './image-zoom.css'
 
 export type {
-  ImageZoomButtonProps,
-  ImageZoomCaptionProps,
-  ImageZoomContentProps,
-  ImageZoomProps,
-  ImageZoomToolbarProps,
-  ImageZoomTriggerProps,
+  TImageZoomButtonProps,
+  TImageZoomCaptionProps,
+  TImageZoomContentProps,
+  TImageZoomProps,
+  TImageZoomToolbarProps,
+  TImageZoomTriggerProps,
 } from './types.js'
 
-export interface ImageZoomComponent extends FC<ImageZoomProps> {
+export interface TImageZoomComponent extends FC<TImageZoomProps> {
+  /** Holds the open state and the zoom, and shares them with the parts. It renders no element. */
+  Root: typeof ImageZoomRoot
   /** The image that people press to see it larger. It takes one `img` as its child. */
   Trigger: typeof ImageZoomTrigger
   /** The enlarged image over a blurred background, and what goes over it. */
@@ -48,7 +50,8 @@ export interface ImageZoomComponent extends FC<ImageZoomProps> {
  * `ImageZoom.Content`, and add `ImageZoom.Toolbar` with your own actions, or `ImageZoom.Caption`.
  * It is built on a modal dialog.
  */
-export const ImageZoom: ImageZoomComponent = Object.assign(ImageZoomRoot, {
+export const ImageZoom: TImageZoomComponent = Object.assign(ImageZoomRoot, {
+  Root: ImageZoomRoot,
   Trigger: ImageZoomTrigger,
   Content: ImageZoomContent,
   Toolbar: ImageZoomToolbar,

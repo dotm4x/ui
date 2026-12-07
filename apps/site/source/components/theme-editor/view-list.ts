@@ -1,5 +1,5 @@
 /** A block of a thumbnail on a 12 by 8 grid: column, row, width, height, and what paints it. */
-export type Block = readonly [number, number, number, number, ('accent' | 'soft')?]
+export type TBlock = readonly [number, number, number, number, ('accent' | 'soft')?]
 
 export const views = [
   {
@@ -120,7 +120,7 @@ export const views = [
   value: string
   label: string
   about: string
-  blocks: readonly Block[]
+  blocks: readonly TBlock[]
 }[]
 
-export type View = (typeof views)[number]['value']
+export type TView = (typeof views)[number]['value']

@@ -1,11 +1,11 @@
 ---
 title: Icons
-description: One set, drawn to work together.
+description: A set of icons that share one grid, one stroke, and one way to use them.
 order: 30
 icon: shapes
 ---
 
-Single-color icons on a shared grid, legible at small sizes. Import the ones you use.
+Icons are simple, single-color pictograms drawn on a shared grid. They carry meaning quickly and stay legible at small sizes. Every icon is a React component exported from the package.
 
 ## Usage
 
@@ -65,11 +65,10 @@ and call `play` when something happens. `play` resolves when the animation ends.
 ### Turning into another icon
 
 `MorphIcon` shows the icon given to `icon`, and turns it into the next one when it changes. `Play`,
-`Pause`, `Stop`, `X`, `Menu`, `Check`, `Copy`, `Plus`, `Minus`, the arrows, and the chevrons have
-a shape drawn for it. Any other pair is compared as it changes: the same drawing rotated turns,
-close drawings change shape, and the rest swap, the new icon coming in and playing its animation.
-Media players, `CopyButton`, `PasswordInput`, `VoiceRecorder`, `ModelViewer`, and sorted data
-table columns use it.
+`Pause`, `Stop`, `X`, `Menu`, `Check`, `Copy`, `Plus`, `Minus`, the arrows, and the chevrons change
+shape between any two of them. Other pairs fade, and the new icon plays its animation. Media
+players, `CopyButton`, `PasswordInput`, `VoiceRecorder`, `ModelViewer`, and sorted data table
+columns use it.
 
 <Demo name="morph" />
 
@@ -102,7 +101,7 @@ Mark any other element with `data-icon-trigger` to let it start the movement of 
 
 | Prop       | Type                                                                                                   | Default                  | Description                                                                  |
 | ---------- | ------------------------------------------------------------------------------------------------------ | ------------------------ | ---------------------------------------------------------------------------- |
-| `iconNode` | `IconNode`                                                                                             | —                        | The shapes to draw on the 24-unit grid.                                      |
+| `iconNode` | `TIconNode`                                                                                            | —                        | The shapes to draw on the 24-unit grid.                                      |
 | `size`     | `number \| string`                                                                                     | `24`                     | Width and height in pixels or as a length.                                   |
 | `motion`   | `'nudge-up' \| 'nudge-right' \| 'nudge-down' \| 'nudge-left' \| 'turn' \| 'draw' \| 'ring' \| 'sweep'` | the movement of the icon | The kind of movement. Built-in icons choose their own.                       |
 | `animate`  | `boolean`                                                                                              | —                        | Plays the movement while `true`, and once when the icon appears with it set. |

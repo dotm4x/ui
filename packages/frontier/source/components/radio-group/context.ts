@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react'
 
-export interface RadioGroupContextValue {
+export interface TRadioGroupContextValue {
   name: string
   selectedValue: string | undefined
   disabled: boolean
@@ -8,9 +8,9 @@ export interface RadioGroupContextValue {
   onSelect: (value: string) => void
 }
 
-export const radioGroupContext = createContext<RadioGroupContextValue | null>(null)
+export const radioGroupContext = createContext<TRadioGroupContextValue | null>(null)
 
-export function useRadioGroupContext(componentName: string): RadioGroupContextValue {
+export function useRadioGroupContext(componentName: string): TRadioGroupContextValue {
   const context = useContext(radioGroupContext)
 
   if (!context) {

@@ -1,5 +1,5 @@
 /** Metadata declared at the top of a documentation page. */
-export interface DocumentationFrontmatter {
+export interface TDocumentationFrontmatter {
   /** Page title and sidebar label. */
   title: string
   /** Short summary shown under the title and in metadata. */
@@ -10,19 +10,17 @@ export interface DocumentationFrontmatter {
   icon?: string | undefined
   /** Maturity of what the page documents. */
   status?: 'draft' | 'beta' | 'stable' | undefined
-  /** Words people may search for, shown under the title. */
-  tags?: string[] | undefined
   /** Whether the page appears in the sidebar. Defaults to `true`. */
   sidebar?: boolean | undefined
 }
 
 /** A documentation page as the build lists it. */
-export interface DocumentationPage {
+export interface TDocumentationPage {
   /** URL path of the page, such as `/documentation/components/button`. */
   path: string
   /** Content file, relative to the content directory, such as `components/button/index.mdx`. */
   file: string
-  frontmatter: DocumentationFrontmatter
+  frontmatter: TDocumentationFrontmatter
   /**
    * Where the page sits in the sidebar, when its address is shorter than that: a component keeps
    * its group there, as in `/documentation/components/actions/button`.
@@ -31,25 +29,25 @@ export interface DocumentationPage {
 }
 
 /** A node of the navigation tree. */
-export interface DocumentationNavigationNode {
+export interface TDocumentationNavigationNode {
   /** Stable identifier. It is the page path, or `<path>#overview` for an overview leaf. */
   id: string
   label: string
   /** Destination. Folders without a page of their own have none. */
   href?: string | undefined
   icon?: string | undefined
-  status?: DocumentationFrontmatter['status']
-  children?: DocumentationNavigationNode[] | undefined
+  status?: TDocumentationFrontmatter['status']
+  children?: TDocumentationNavigationNode[] | undefined
 }
 
 /** One entry of a breadcrumb trail. */
-export interface DocumentationBreadcrumb {
+export interface TDocumentationBreadcrumb {
   label: string
   href: string
 }
 
 /** A neighbouring page in reading order. */
-export interface DocumentationNeighbour {
+export interface TDocumentationNeighbour {
   label: string
   href: string
 }

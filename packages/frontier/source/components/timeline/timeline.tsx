@@ -9,26 +9,28 @@ import {
   TimelineTime,
   TimelineTitle,
 } from './parts/sections.js'
-import type { TimelineProps } from './types.js'
+import type { TTimelineProps } from './types.js'
 
 import './timeline.css'
 
 export type {
-  TimelineContentProps,
-  TimelineDescriptionProps,
-  TimelineIndicatorProps,
-  TimelineItemProps,
-  TimelineOrientation,
-  TimelineProps,
-  TimelineTimeProps,
-  TimelineTitleProps,
-  TimelineVariant,
+  TTimelineContentProps,
+  TTimelineDescriptionProps,
+  TTimelineIndicatorProps,
+  TTimelineItemProps,
+  TTimelineOrientation,
+  TTimelineProps,
+  TTimelineTimeProps,
+  TTimelineTitleProps,
+  TTimelineTone,
 } from './types.js'
 
-export interface TimelineComponent extends ForwardRefExoticComponent<
-  TimelineProps & RefAttributes<HTMLOListElement>
+export interface TTimelineComponent extends ForwardRefExoticComponent<
+  TTimelineProps & RefAttributes<HTMLOListElement>
 > {
-  /** One event. Its `variant` sets the color of its indicator. */
+  /** The ordered list of events. It is the timeline itself. */
+  Root: typeof TimelineRoot
+  /** One event. Its `tone` sets the color of its indicator. */
   Item: typeof TimelineItem
   /** The mark of an event: a dot, or a circle around the icon you pass. */
   Indicator: typeof TimelineIndicator
@@ -47,7 +49,8 @@ export interface TimelineComponent extends ForwardRefExoticComponent<
  * order or the activity on a project. Compose it with `Timeline.Item`, `Timeline.Indicator`, and
  * `Timeline.Content`, and add `Timeline.Title`, `Timeline.Time`, and `Timeline.Description`.
  */
-export const Timeline: TimelineComponent = Object.assign(TimelineRoot, {
+export const Timeline: TTimelineComponent = Object.assign(TimelineRoot, {
+  Root: TimelineRoot,
   Item: TimelineItem,
   Indicator: TimelineIndicator,
   Content: TimelineContent,

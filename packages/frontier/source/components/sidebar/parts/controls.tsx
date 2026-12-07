@@ -1,30 +1,27 @@
 import { forwardRef } from 'react'
 
 import { PanelLeft } from '../../../icons/index.js'
-import { useMessages } from '../../../internal/i18n/messages.js'
 import { Button } from '../../button/button.js'
 import { useSidebarContext } from '../context.js'
-import { messages } from '../messages.js'
-import type { SidebarRailProps, SidebarTriggerProps } from '../types.js'
+import type { TSidebarRailProps, TSidebarTriggerProps } from '../types.js'
 
-function resolveTriggerName(mobile: boolean, mobileOpen: boolean, open: boolean) {
+function resolveTriggerName(mobile: boolean, mobileOpen: boolean, open: boolean): string {
   if (mobile) {
-    return mobileOpen ? 'close' : 'open'
+    return mobileOpen ? 'Close sidebar' : 'Open sidebar'
   }
 
-  return open ? 'collapse' : 'expand'
+  return open ? 'Collapse sidebar' : 'Expand sidebar'
 }
 
-export const SidebarTrigger = forwardRef<HTMLButtonElement, SidebarTriggerProps>(
+export const SidebarTrigger = forwardRef<HTMLButtonElement, TSidebarTriggerProps>(
   function SidebarTrigger(
     { 'aria-label': accessibleName, onClick, className, children, ...props },
     ref,
   ) {
-    const text = useMessages(messages)
     const { open, mobile, mobileOpen, sidebarId, toggleSidebar } =
       useSidebarContext('Sidebar.Trigger')
     const expanded = mobile ? mobileOpen : open
-    const defaultName = text[resolveTriggerName(mobile, mobileOpen, open)]
+    const defaultName = resolveTriggerName(mobile, mobileOpen, open)
 
     return (
       <Button
@@ -50,13 +47,10 @@ export const SidebarTrigger = forwardRef<HTMLButtonElement, SidebarTriggerProps>
   },
 )
 
-export const SidebarRail = forwardRef<HTMLButtonElement, SidebarRailProps>(function SidebarRail(
-  { 'aria-label': accessibleNameProp, onClick, className, ...props },
+export const SidebarRail = forwardRef<HTMLButtonElement, TSidebarRailProps>(function SidebarRail(
+  { 'aria-label': accessibleName = 'Toggle sidebar', onClick, className, ...props },
   ref,
 ) {
-  const text = useMessages(messages)
-  const accessibleName = accessibleNameProp ?? text.toggle
-
   const { open, mobile, mobileOpen, sidebarId, toggleSidebar } = useSidebarContext('Sidebar.Rail')
 
   return (

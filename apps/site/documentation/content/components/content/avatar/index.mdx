@@ -1,7 +1,6 @@
 ---
 title: Avatar
-description: Identifies a person or an account with an image, a character of its own, or initials.
-tags: [user, profile, picture, character]
+description: Identifies a person or an account with an image, initials, or a placeholder.
 ---
 
 ## Usage
@@ -21,21 +20,6 @@ export function Example() {
 
 An avatar shows the image once it has loaded. Until then, and when the image fails, it shows the fallback, so the space never looks empty. With no children, it shows a placeholder person.
 
-## Try a character
-
-<AvatarEditor />
-
-## Anatomy
-
-```tsx
-<Avatar>
-  <Avatar.Fallback />
-  <Avatar.Badge />
-  <Avatar.Character />
-  <Avatar.Image />
-</Avatar>
-```
-
 ## Examples
 
 ### Placeholder
@@ -52,8 +36,6 @@ Use `Avatar.Fallback` for initials or any short content.
 
 ### Sizes
 
-`size` goes from small to extra large.
-
 <Demo name="sizes" />
 
 ### When the image fails
@@ -62,51 +44,16 @@ If the image cannot load, the fallback stays visible.
 
 <Demo name="brokenImage" />
 
-### Characters
-
-<Callout title="Experimental">
-  Characters may change in any release: their shapes, colors, accessories, expressions, and props.
-  The same seed can draw a different character after an update, so keep a picture of it if a
-  person's avatar must stay as it is.
-</Callout>
-
-`Avatar.Character` draws a character of its own in place of a fallback: the same text always gives the same one. No theme changes it. Pass `aria-label` and `role="img"` to name it.
-
-<Demo name="characters" />
-
-### Expressions and accessories
-
-An expression is a function that returns where things go and how they move; an accessory is a component that draws on the anchors it is given. A seed never adds one: a character wears only what you pass. Write your own the same way as the ones included, and gather your shapes with `defineCast`, or give your own `colors` there; without it every seed gets a color of its own. With reduced motion, the pose stays and the movement stops.
-
-<Demo name="expressions" />
-
-### Looking and reacting
-
-`lookAt` makes the eyes follow the pointer (`'pointer'`), the pointer once near (`'hover'`), or an element given by its ref. `on` names the expression to wear under the pointer and after a press; nothing reacts unless you ask. A character is not a button: put it inside one when a press should do something.
-
-<Demo name="reactions" />
-
-### Badges
-
-`Avatar.Badge` puts a [`Badge`](/documentation/components/badge) on a corner: a point for a state, or a number for notifications. Give it an `aria-label` that says what it means.
-
-<Demo name="badges" />
-
-### Notifications
-
-Show the badge only while there is something to say, and cap long counts.
-
-<Demo name="notifications" />
-
-## Parts
-
-What an avatar is made of, and the props of each.
+## API reference
 
 ### Avatar
 
 Renders a `<span>` and forwards its attributes. Compose `Avatar.Image`, `Avatar.Fallback`, or both as its children. The table lists the props `Avatar` adds.
 
-<ApiProps of="Avatar" />
+| Prop       | Type                                              | Default    | Description                                               |
+| ---------- | ------------------------------------------------- | ---------- | --------------------------------------------------------- |
+| `size`     | `'small' \| 'medium' \| 'large' \| 'extra-large'` | `'medium'` | Size of the avatar, shared by the image and the fallback. |
+| `children` | `ReactNode`                                       | —          | `Avatar.Image`, `Avatar.Fallback`, or both.               |
 
 ### Avatar.Image
 
@@ -116,23 +63,9 @@ Renders an `<img>` and forwards its attributes. The image stays hidden until it 
 
 Renders a `<span>` with content that shows until the current image has loaded, and again if it fails.
 
-<ApiProps of="Avatar.Fallback" />
-
-### Avatar.Character
-
-A `<span>` with the character, shown while there is no image.
-
-<ApiProps of="Avatar.Character" />
-
-### Avatar.Badge
-
-<ApiProps of="Avatar.Badge" />
-
-## Types
-
-The types the tables above name, and the ones they use.
-
-<ApiTypes />
+| Prop       | Type        | Default | Description                               |
+| ---------- | ----------- | ------- | ----------------------------------------- |
+| `children` | `ReactNode` | —       | Text, an icon, or other fallback content. |
 
 ## Accessibility
 

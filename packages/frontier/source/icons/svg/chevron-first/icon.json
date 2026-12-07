@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "chevron-first",
-  "description": "Goes to the first.",
-  "keywords": ["chevron first", "start"],
-  "categories": ["arrows"],
-  "aliases": [],
-  "useCases": []
-}

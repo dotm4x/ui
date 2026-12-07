@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "shuffle",
-  "description": "Mixes the order.",
-  "keywords": ["shuffle", "random"],
-  "categories": ["actions"],
-  "aliases": [],
-  "useCases": []
-}

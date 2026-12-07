@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "sticky-note-check",
-  "description": "A done note.",
-  "keywords": ["sticky note check", "memo"],
-  "categories": ["content"],
-  "aliases": [],
-  "useCases": []
-}

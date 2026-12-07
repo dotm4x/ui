@@ -8,7 +8,7 @@ import {
   useState,
 } from 'react'
 
-import type { CssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
+import type { TCssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
 import { Skeleton } from '../skeleton/skeleton.js'
 import { Toolbar } from '../toolbar/toolbar.js'
 
@@ -36,7 +36,7 @@ function findCurrent(viewport: HTMLElement): number {
   return Math.max(sections.filter((section) => section.offsetTop <= scrollTop + 1).length - 1, 0)
 }
 
-interface CategoriesProps {
+interface TCategoriesProps {
   /** Keeps the tabs still, as while a search mixes the categories. */
   disabled: boolean
   label: string
@@ -47,7 +47,7 @@ interface CategoriesProps {
  * A tab for each category of the list. A press scrolls to it, and the mark under the tabs follows
  * the category in view.
  */
-export function Categories({ disabled, label, viewportRef }: CategoriesProps): ReactElement {
+export function Categories({ disabled, label, viewportRef }: TCategoriesProps): ReactElement {
   const reduceMotion = useReducedMotion()
   const [names, setNames] = useState<readonly string[]>([])
   const [current, setCurrent] = useState(0)
@@ -141,7 +141,7 @@ export function Categories({ disabled, label, viewportRef }: CategoriesProps): R
     )
   }
 
-  const inlineStyle: CssCustomProperties = {
+  const inlineStyle: TCssCustomProperties = {
     '--_emoji-grid-category': String(current),
     '--_emoji-grid-categories': String(names.length),
   }

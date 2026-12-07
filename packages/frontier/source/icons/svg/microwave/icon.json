@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "microwave",
-  "description": "A microwave.",
-  "keywords": ["microwave", "kitchen"],
-  "categories": ["objects"],
-  "aliases": [],
-  "useCases": []
-}

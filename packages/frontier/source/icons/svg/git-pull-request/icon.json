@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "git-pull-request",
-  "description": "Asks to merge.",
-  "keywords": ["git pull request", "review"],
-  "categories": ["development"],
-  "aliases": [],
-  "useCases": []
-}

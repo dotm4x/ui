@@ -1,84 +1,59 @@
 import { Drawer as BaseDrawer } from '@base-ui/react/drawer'
-import { forwardRef } from 'react'
+import type { ReactElement } from 'react'
 
 import { withConsumerClick } from '../../../internal/helpers/with-consumer-click.js'
 import { Button } from '../../button/button.js'
 import { useSheetContext } from '../context.js'
 import type {
-  SheetCloseProps,
-  SheetDescriptionProps,
-  SheetFooterProps,
-  SheetHeaderProps,
-  SheetTitleProps,
+  TSheetCloseProps,
+  TSheetDescriptionProps,
+  TSheetFooterProps,
+  TSheetHeaderProps,
+  TSheetTitleProps,
 } from '../types.js'
 
-export const SheetHeader = forwardRef<HTMLDivElement, SheetHeaderProps>(function SheetHeader(
-  { className, ...props },
-  ref,
-) {
+export function SheetHeader({ className, ...props }: TSheetHeaderProps): ReactElement {
   return (
-    <div
-      ref={ref}
-      {...props}
-      className={['frontier-sheet__header', className].filter(Boolean).join(' ')}
-    />
+    <div {...props} className={['frontier-sheet__header', className].filter(Boolean).join(' ')} />
   )
-})
+}
 
-export const SheetTitle = forwardRef<HTMLHeadingElement, SheetTitleProps>(function SheetTitle(
-  { className, ...props },
-  ref,
-) {
+export function SheetTitle({ className, ...props }: TSheetTitleProps): ReactElement {
   useSheetContext('Sheet.Title')
 
   return (
     <BaseDrawer.Title
-      ref={ref}
       {...props}
       className={['frontier-sheet__title', className].filter(Boolean).join(' ')}
     />
   )
-})
+}
 
-export const SheetDescription = forwardRef<HTMLParagraphElement, SheetDescriptionProps>(
-  function SheetDescription({ className, ...props }, ref) {
-    useSheetContext('Sheet.Description')
+export function SheetDescription({ className, ...props }: TSheetDescriptionProps): ReactElement {
+  useSheetContext('Sheet.Description')
 
-    return (
-      <BaseDrawer.Description
-        ref={ref}
-        {...props}
-        className={['frontier-sheet__description', className].filter(Boolean).join(' ')}
-      />
-    )
-  },
-)
-
-export const SheetFooter = forwardRef<HTMLDivElement, SheetFooterProps>(function SheetFooter(
-  { className, ...props },
-  ref,
-) {
   return (
-    <div
-      ref={ref}
+    <BaseDrawer.Description
       {...props}
-      className={['frontier-sheet__footer', className].filter(Boolean).join(' ')}
+      className={['frontier-sheet__description', className].filter(Boolean).join(' ')}
     />
   )
-})
+}
 
-export const SheetClose = forwardRef<HTMLButtonElement, SheetCloseProps>(function SheetClose(
-  { onClick, ...props },
-  ref,
-) {
+export function SheetFooter({ className, ...props }: TSheetFooterProps): ReactElement {
+  return (
+    <div {...props} className={['frontier-sheet__footer', className].filter(Boolean).join(' ')} />
+  )
+}
+
+export function SheetClose({ onClick, ...props }: TSheetCloseProps): ReactElement {
   useSheetContext('Sheet.Close')
 
   return (
     <BaseDrawer.Close
-      ref={ref}
       render={
         <Button variant="outline" {...props} type="button" onClick={withConsumerClick(onClick)} />
       }
     />
   )
-})
+}

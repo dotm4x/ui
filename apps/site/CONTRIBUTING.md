@@ -19,7 +19,7 @@ apps/site/
 │   ├── layout/              # layouts shared by routes
 │   └── pages/               # one folder per screen: home, covers, not found
 ├── app/                     # the routes: layouts, pages, and metadata
-└── next.config.ts           # static export
+└── next.config.ts           # static export and the `.js` extension alias
 ```
 
 Import across the source with the `#/` alias, for example `#/documentation/navigation.js`.
@@ -76,27 +76,21 @@ on the server; the interactive parts run in the browser too.
 - Put one demo per file in `<page>/demos/`, named in kebab-case, such as `with-icon.tsx`, with
   a default export.
 - Reference it by its camelCase name: `<Demo name="withIcon" />`.
-- Every component page has a `default` demo, which its preview draws, and says what each demo
-  shows in a sentence before it. A test checks both.
 - Demos use the real components. They are checked like any other source.
 - A demo is a client component loaded in the browser, so it may use hooks. Do not add a
   `'use client'` line: the file is shown as written in the Code tab.
 
 ### Component pages
 
-Every component page follows the same order: `## Usage`, `## Examples`, `## Parts`, `## Types`
-when its props name any, and `## Accessibility`.
+Every component page follows the same order: `## Usage`, `## Examples`, `## API reference`, and
+`## Accessibility`.
 
-The site adds `## Installation` above the page and `## More like this` below it, so a page writes
-neither, and no list of related pages. A component kept out of the package entry is named, with the
-packages it needs, in `source/documentation/component-pages.ts`.
-
-- Give `## Parts` one `###` subsection per exported part, written as a dotted path: `### Button`,
-  `### Table.Row`. Say what it renders and which native attributes it takes.
-- Do not write the props by hand: `<ApiProps of="Table.Row" />` reads them from the library, and
-  `<ApiTypes />` under `## Types` shows the types they name.
-- Show the fields of a data type where the page talks about it with `<ApiType name="TourStep" />`.
-- A prop is documented where it is declared, with a JSDoc comment and, when it has one, `@default`.
+- Give the API reference one `###` subsection per exported icon, written as a dotted path:
+  `### Button`, `### Table.Row`.
+- List the props a part declares in a `Prop | Type | Default | Description` table, in the order of
+  its props type. Summarize inherited attributes in one sentence.
+- Defaults come from the implementation, not from the prose of its comments.
+- Write resolved types, not internal alias names such as `TButtonProps`.
 
 ## Styles
 

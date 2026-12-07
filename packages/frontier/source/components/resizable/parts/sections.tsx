@@ -4,9 +4,9 @@ import { Group, Panel, Separator } from 'react-resizable-panels'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { omitUndefined } from '../../../internal/helpers/omit-undefined.js'
 import { toLayoutSize } from '../helpers/size.js'
-import type { ResizableHandleProps, ResizablePanelProps, ResizableRootProps } from '../types.js'
+import type { TResizableHandleProps, TResizablePanelProps, TResizableRootProps } from '../types.js'
 
-export const ResizableRoot = forwardRef<HTMLDivElement, ResizableRootProps>(function ResizableRoot(
+export const ResizableRoot = forwardRef<HTMLDivElement, TResizableRootProps>(function ResizableRoot(
   { className, defaultLayout, onLayoutChange, orientation = 'horizontal', ...props },
   ref,
 ) {
@@ -24,7 +24,7 @@ export const ResizableRoot = forwardRef<HTMLDivElement, ResizableRootProps>(func
   )
 })
 
-export const ResizablePanel = forwardRef<HTMLDivElement, ResizablePanelProps>(
+export const ResizablePanel = forwardRef<HTMLDivElement, TResizablePanelProps>(
   function ResizablePanel(
     { className, collapsedSize, defaultSize, maxSize, minSize, onResize, ...props },
     ref,
@@ -48,7 +48,7 @@ export const ResizablePanel = forwardRef<HTMLDivElement, ResizablePanelProps>(
   },
 )
 
-export const ResizableHandle = forwardRef<HTMLDivElement, ResizableHandleProps>(
+export const ResizableHandle = forwardRef<HTMLDivElement, TResizableHandleProps>(
   function ResizableHandle({ className, grip = false, children, ...props }, ref) {
     return (
       <Separator

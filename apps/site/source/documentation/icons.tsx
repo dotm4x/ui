@@ -1,32 +1,27 @@
 'use client'
 
 import {
-  Accessibility,
   Bell,
   Book,
-  Bot,
   CheckCircle,
   Clock,
   Compass,
   Download,
   FileText,
   Home,
-  type IconComponent,
   Layers,
-  LayoutDashboard,
   LayoutGrid,
   Palette,
   Pointer,
   Shapes,
   SquarePen,
+  type TIconComponent,
 } from '@rayscale/frontier'
 import type { ReactNode } from 'react'
 
-const sidebarIcons: { [name: string]: IconComponent | undefined } = {
-  accessibility: Accessibility,
+const sidebarIcons: { [name: string]: TIconComponent | undefined } = {
   bell: Bell,
   book: Book,
-  bot: Bot,
   'check-circle': CheckCircle,
   clock: Clock,
   compass: Compass,
@@ -35,7 +30,6 @@ const sidebarIcons: { [name: string]: IconComponent | undefined } = {
   home: Home,
   layers: Layers,
   'layout-grid': LayoutGrid,
-  'layout-dashboard': LayoutDashboard,
   palette: Palette,
   pointer: Pointer,
   shapes: Shapes,

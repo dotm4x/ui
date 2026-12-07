@@ -1,13 +1,13 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 
 /** A numeric value or multiple values for a multi-thumb slider. */
-export type SliderValue = number | readonly number[]
+export type TSliderValue = number | readonly number[]
 
 /** A decorative tick on the slider track. Marks do not change step behavior. */
-export type SliderMark = number | { value: number; label?: ReactNode }
+export type TSliderMark = number | { value: number; label?: ReactNode }
 
 /** Props for a single-value or range slider. */
-export type SliderProps = Omit<
+export type TSliderProps = Omit<
   ComponentPropsWithoutRef<'div'>,
   | 'aria-orientation'
   | 'aria-valuemax'
@@ -20,11 +20,8 @@ export type SliderProps = Omit<
   /** Helper text associated with the slider for assistive technologies. */
   description?: ReactNode | undefined
   /** TValue selected initially when the slider is uncontrolled. */
-  defaultValue?: SliderValue | undefined
-  /**
-   * Disables interaction with the slider. Defaults to `false`.
-   * @default `false`
-   */
+  defaultValue?: TSliderValue | undefined
+  /** Disables interaction with the slider. Defaults to `false`. */
   disabled?: boolean | undefined
   /** Message associated with an invalid slider. */
   error?: ReactNode | undefined
@@ -36,85 +33,46 @@ export type SliderProps = Omit<
   formatValue?: ((value: number) => string) | undefined
   /** Visible label associated with the slider. */
   label?: ReactNode | undefined
-  /**
-   * Maximum allowed value. Defaults to `100`.
-   * @default `100`
-   */
+  /** Maximum allowed value. Defaults to `100`. */
   max?: number | undefined
-  /**
-   * Minimum allowed value. Defaults to `0`.
-   * @default `0`
-   */
+  /** Minimum allowed value. Defaults to `0`. */
   min?: number | undefined
-  /**
-   * Minimum distance between range thumbs, in steps. Defaults to `0`.
-   * @default `0`
-   */
+  /** Minimum distance between range thumbs, in steps. Defaults to `0`. */
   minStepsBetweenValues?: number | undefined
-  /**
-   * Visible marks. A numeric mark is displayed without a label.
-   * @default `[]`
-   */
-  marks?: readonly SliderMark[] | undefined
+  /** Visible marks. A numeric mark is displayed without a label. */
+  marks?: readonly TSliderMark[] | undefined
   /** Adds marks at this interval, including the minimum and maximum. */
   markInterval?: number | undefined
   /** Form name used when the slider is submitted. */
   name?: string | undefined
   /** Called with the new numeric value or range when the slider changes. */
-  onValueChange?: ((value: SliderValue) => void) | undefined
+  onValueChange?: ((value: TSliderValue) => void) | undefined
   /** Called when the value is committed after an interaction. */
-  onValueCommitted?: ((value: SliderValue) => void) | undefined
-  /**
-   * Horizontal by default; vertical sliders are supported.
-   * @default `'horizontal'`
-   */
+  onValueCommitted?: ((value: TSliderValue) => void) | undefined
+  /** Horizontal by default; vertical sliders are supported. */
   orientation?: 'horizontal' | 'vertical' | undefined
-  /**
-   * Disables interaction without removing the current value from forms.
-   * @default `false`
-   */
+  /** Disables interaction without removing the current value from forms. */
   readOnly?: boolean | undefined
-  /**
-   * Marks the slider as required for assistive technology.
-   * @default `false`
-   */
+  /** Marks the slider as required for assistive technology. */
   required?: boolean | undefined
-  /**
-   * Distance between selectable values. Defaults to `1`.
-   * @default `1`
-   */
+  /** Distance between selectable values. Defaults to `1`. */
   step?: number | undefined
-  /**
-   * Displays the current value beside the label. Defaults to `false`.
-   * @default `false`
-   */
+  /** Displays the current value beside the label. Defaults to `false`. */
   showValue?: boolean | undefined
   /** Thumb labels, in value order, for range sliders. */
   thumbLabels?: readonly string[] | undefined
-  /**
-   * How thumbs align at the endpoints. Defaults to `center`.
-   * @default `'center'`
-   */
+  /** How thumbs align at the endpoints. Defaults to `center`. */
   thumbAlignment?: 'center' | 'edge' | 'edge-client-only' | undefined
-  /**
-   * How range thumbs behave when they collide. Defaults to `push`.
-   * @default `'push'`
-   */
+  /** How range thumbs behave when they collide. Defaults to `push`. */
   thumbCollisionBehavior?: 'push' | 'swap' | 'none' | undefined
   /** Locale passed to `Intl.NumberFormat`. */
   locale?: Intl.LocalesArgument | undefined
-  /**
-   * Larger keyboard increment. Defaults to `10`.
-   * @default `10`
-   */
+  /** Larger keyboard increment. Defaults to `10`. */
   largeStep?: number | undefined
   /** End of an already loaded range, such as buffered media, drawn from the start of the track. */
   buffered?: number | undefined
-  /**
-   * Marks the slider as invalid even when no error is displayed.
-   * @default `false`
-   */
+  /** Marks the slider as invalid even when no error is displayed. */
   invalid?: boolean | undefined
   /** Current value when the slider is controlled. */
-  value?: SliderValue | undefined
+  value?: TSliderValue | undefined
 }

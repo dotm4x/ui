@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "flip-vertical",
-  "description": "Flips upside down.",
-  "keywords": ["flip vertical", "mirror"],
-  "categories": ["actions"],
-  "aliases": [],
-  "useCases": []
-}

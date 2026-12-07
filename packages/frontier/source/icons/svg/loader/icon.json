@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "loader",
-  "description": "Loading.",
-  "keywords": ["loader", "spinner", "wait"],
-  "categories": ["actions"],
-  "aliases": [],
-  "useCases": []
-}

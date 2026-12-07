@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "shield-minus",
-  "description": "Removes protection.",
-  "keywords": ["shield minus", "protect"],
-  "categories": ["security"],
-  "aliases": [],
-  "useCases": []
-}

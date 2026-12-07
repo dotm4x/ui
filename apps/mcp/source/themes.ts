@@ -20,9 +20,9 @@ import {
   withAccent,
   withAnswer,
 } from '@frontier/themes/options'
-import { encodeTheme, fromCss, type Theme, toCss, toThemeName } from '@frontier/themes/theme'
+import { encodeTheme, fromCss, toCss, toThemeName, type TTheme } from '@frontier/themes/theme'
 
-export interface ThemeRequest {
+export interface TThemeRequest {
   name: string
   accent?: string | undefined
   font?: string | undefined
@@ -32,7 +32,7 @@ export interface ThemeRequest {
   motion?: string | undefined
 }
 
-export interface ThemeResult {
+export interface TThemeResult {
   css: string
   /** Opens the theme in the editor of the site. */
   preview: string
@@ -65,7 +65,7 @@ export function checkTheme(css: string, tokens: string): string[] {
   return problems
 }
 
-function result(theme: Theme, tokens: string, siteUrl: string): ThemeResult {
+function result(theme: TTheme, tokens: string, siteUrl: string): TThemeResult {
   const css = toCss(theme)
 
   return {
@@ -75,13 +75,13 @@ function result(theme: Theme, tokens: string, siteUrl: string): ThemeResult {
   }
 }
 
-export function getTheme(name: string, tokens: string, siteUrl: string): ThemeResult | undefined {
+export function getTheme(name: string, tokens: string, siteUrl: string): TThemeResult | undefined {
   const found = catalog.find(({ theme }) => theme.name === name)
 
   return found && result(found.theme, tokens, siteUrl)
 }
 
-function accentOf(wanted: string): Pick<Theme, 'dark' | 'light'> {
+function accentOf(wanted: string): Pick<TTheme, 'dark' | 'light'> {
   const named = accents.find((item) => item.name.toLowerCase() === wanted.toLowerCase())
 
   if (named) {
@@ -97,7 +97,7 @@ function accentOf(wanted: string): Pick<Theme, 'dark' | 'light'> {
   return customAccent(wanted)
 }
 
-function typefaceOf(theme: Theme, wanted: string): Theme {
+function typefaceOf(theme: TTheme, wanted: string): TTheme {
   if (typefaces.options.some((option) => option.value === wanted)) {
     return withAnswer(theme, typefaces, wanted)
   }
@@ -119,8 +119,8 @@ function typefaceOf(theme: Theme, wanted: string): Theme {
   }
 }
 
-export function createTheme(request: ThemeRequest, tokens: string, siteUrl: string): ThemeResult {
-  let theme: Theme = { name: toThemeName(request.name), light: {}, dark: {}, shared: {} }
+export function createTheme(request: TThemeRequest, tokens: string, siteUrl: string): TThemeResult {
+  let theme: TTheme = { name: toThemeName(request.name), light: {}, dark: {}, shared: {} }
 
   if (request.accent) {
     theme = withAccent(theme, accentOf(request.accent))

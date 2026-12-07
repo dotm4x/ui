@@ -13,17 +13,17 @@ import { classNames } from '../../../internal/helpers/class-names.js'
 import { omitUndefined } from '../../../internal/helpers/omit-undefined.js'
 import { chartPlotContext, useChart } from '../context.js'
 import { readValue } from '../helpers/series.js'
-import type { ChartMargin, ChartPlotProps } from '../types.js'
+import type { TChartMargin, TChartPlotProps } from '../types.js'
 
 import '../../../internal/styles/visually-hidden.css'
 
-const defaultMargin: ChartMargin = { bottom: 32, left: 48, right: 12, top: 12 }
+const defaultMargin: TChartMargin = { bottom: 32, left: 48, right: 12, top: 12 }
 
 function isNumber(value: number | null): value is number {
   return value !== null
 }
 
-export const ChartPlot = forwardRef<HTMLDivElement, ChartPlotProps>(function ChartPlot(
+export const ChartPlot = forwardRef<HTMLDivElement, TChartPlotProps>(function ChartPlot(
   {
     'aria-label': ariaLabel,
     children,

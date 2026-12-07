@@ -3,7 +3,7 @@
 import { Button, Calendar, Chart, Input, Switch } from '@rayscale/frontier'
 import { type ReactElement, useState } from 'react'
 
-import { money, Panel } from './parts.tsx'
+import { money, Panel } from './parts.js'
 
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug']
 const revenue = [8200, 9100, 8800, 8500, 8300, 8900, 9300, 15231]
@@ -35,7 +35,7 @@ function Figure({
       <span className="screen-muted">{label}</span>
       <strong className="screen-figure">{value}</strong>
       <small className="screen-muted">{change}</small>
-      <Chart data={trend} xKey="month" config={{ [dataKey]: { label } }}>
+      <Chart.Root data={trend} xKey="month" config={{ [dataKey]: { label } }}>
         <Chart.Plot
           aria-label={`${label} by month`}
           height={80}
@@ -44,7 +44,7 @@ function Figure({
           {area ? <Chart.Area dataKey={dataKey} /> : <Chart.Line dataKey={dataKey} />}
           <Chart.Tooltip />
         </Chart.Plot>
-      </Chart>
+      </Chart.Root>
     </Panel>
   )
 }
@@ -102,11 +102,11 @@ export function Cards(): ReactElement {
             +
           </Button>
         </div>
-        <Chart data={minutes} xKey="day" config={{ calories: { label: 'Calories' } }}>
+        <Chart.Root data={minutes} xKey="day" config={{ calories: { label: 'Calories' } }}>
           <Chart.Plot aria-label="Calories by day" height={90}>
             <Chart.Bar dataKey="calories" />
           </Chart.Plot>
-        </Chart>
+        </Chart.Root>
         <Button variant="secondary">Set goal</Button>
       </Panel>
       <Panel>

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "receipt-russian-ruble",
-  "description": "A russian ruble receipt.",
-  "keywords": ["receipt russian ruble", "bill", "currency"],
-  "categories": ["commerce"],
-  "aliases": [],
-  "useCases": []
-}

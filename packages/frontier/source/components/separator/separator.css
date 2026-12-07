@@ -13,12 +13,4 @@
     block-size: 100%;
     inline-size: var(--_separator-thickness, var(--frontier-border-width));
   }
-
-  .frontier-separator--subtle {
-    --_separator-color: var(--frontier-color-border-subtle);
-  }
-
-  .frontier-separator--strong {
-    --_separator-color: var(--frontier-color-border-strong);
-  }
 }

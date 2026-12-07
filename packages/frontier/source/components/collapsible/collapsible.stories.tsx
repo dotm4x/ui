@@ -16,9 +16,9 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: {
     docs: {
       description: {
@@ -36,7 +36,7 @@ export const Default: StoryCase = {
   ),
 }
 
-export const Expanded: StoryCase = {
+export const Expanded: TStory = {
   parameters: {
     docs: {
       description: {
@@ -54,7 +54,7 @@ export const Expanded: StoryCase = {
   ),
 }
 
-export const Text: StoryCase = {
+export const Text: TStory = {
   parameters: {
     docs: {
       description: {
@@ -72,7 +72,7 @@ export const Text: StoryCase = {
   ),
 }
 
-export const CustomTrigger: StoryCase = {
+export const CustomTrigger: TStory = {
   parameters: {
     docs: {
       description: {
@@ -93,7 +93,7 @@ export const CustomTrigger: StoryCase = {
   ),
 }
 
-export const Controlled: StoryCase = {
+export const Controlled: TStory = {
   parameters: {
     docs: {
       description: {
@@ -118,7 +118,7 @@ export const Controlled: StoryCase = {
   },
 }
 
-export const LongText: StoryCase = {
+export const LongText: TStory = {
   parameters: {
     docs: {
       description: {
@@ -141,7 +141,7 @@ export const LongText: StoryCase = {
             place any amount of material inside the content region without constraining its height.
           </p>
           <p>
-            Layout, spacing, and borders are left to the consumer, which keeps the base component
+            TLayout, spacing, and borders are left to the consumer, which keeps the base component
             visually neutral and composable across different surfaces.
           </p>
         </div>
@@ -150,7 +150,7 @@ export const LongText: StoryCase = {
   ),
 }
 
-export const Multiple: StoryCase = {
+export const Multiple: TStory = {
   parameters: {
     docs: {
       description: {
@@ -182,7 +182,7 @@ export const Multiple: StoryCase = {
   ),
 }
 
-export const Nested: StoryCase = {
+export const Nested: TStory = {
   parameters: {
     docs: {
       description: {
@@ -213,7 +213,7 @@ export const Nested: StoryCase = {
   ),
 }
 
-export const Disabled: StoryCase = {
+export const Disabled: TStory = {
   parameters: {
     docs: {
       description: {

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "barcode",
-  "description": "A barcode.",
-  "keywords": ["barcode", "scan", "product"],
-  "categories": ["commerce"],
-  "aliases": [],
-  "useCases": []
-}

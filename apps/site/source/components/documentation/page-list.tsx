@@ -3,15 +3,14 @@
 import { Card } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import { renderSidebarIcon } from '#/documentation/icons.tsx'
-import type { DocumentationPage } from '#/documentation/types.ts'
-import { sitePath } from '#/site-path.ts'
+import { renderSidebarIcon } from '#/documentation/icons.js'
+import type { TDocumentationPage } from '#/documentation/types.js'
 
-import { createHeading } from './documentation-heading.tsx'
+import { createHeading } from './documentation-heading.js'
 
 const GroupHeading = createHeading('h2')
 
-function byOrder(a: DocumentationPage, b: DocumentationPage): number {
+function byOrder(a: TDocumentationPage, b: TDocumentationPage): number {
   return (
     (a.frontmatter.order ?? Number.POSITIVE_INFINITY) -
       (b.frontmatter.order ?? Number.POSITIVE_INFINITY) ||
@@ -20,12 +19,12 @@ function byOrder(a: DocumentationPage, b: DocumentationPage): number {
 }
 
 /** Where a page sits among the others, which for a component is inside its group. */
-function placeOf(page: DocumentationPage): string {
+function placeOf(page: TDocumentationPage): string {
   return page.treePath ?? page.path
 }
 
 /** The pages directly under a place that appear in the documentation, in reading order. */
-function childrenOf(place: string, pages: readonly DocumentationPage[]): DocumentationPage[] {
+function childrenOf(place: string, pages: readonly TDocumentationPage[]): TDocumentationPage[] {
   const depth = place.split('/').length + 1
 
   return pages
@@ -38,7 +37,7 @@ function childrenOf(place: string, pages: readonly DocumentationPage[]): Documen
     .sort(byOrder)
 }
 
-function PageCards({ pages }: { pages: readonly DocumentationPage[] }): ReactElement {
+function PageCards({ pages }: { pages: readonly TDocumentationPage[] }): ReactElement {
   return (
     <ul className="documentation-page-list">
       {pages.map((page) => (
@@ -46,7 +45,7 @@ function PageCards({ pages }: { pages: readonly DocumentationPage[] }): ReactEle
           <Card as="article" className="documentation-page-list__card">
             <Card.Header>
               <Card.Title as="h3">
-                <a href={sitePath(page.path)}>{page.frontmatter.title}</a>
+                <a href={page.path}>{page.frontmatter.title}</a>
               </Card.Title>
               {page.frontmatter.description ? (
                 <Card.Description>{page.frontmatter.description}</Card.Description>
@@ -68,8 +67,8 @@ export function PageList({
   current,
   pages,
 }: {
-  current: DocumentationPage
-  pages: readonly DocumentationPage[]
+  current: TDocumentationPage
+  pages: readonly TDocumentationPage[]
 }): ReactElement {
   const children = childrenOf(placeOf(current), pages)
   const groups = children
@@ -86,7 +85,7 @@ export function PageList({
         return (
           <section key={page.path} className="documentation-page-list__group" aria-labelledby={id}>
             <GroupHeading id={id}>
-              <a className="documentation-page-list__group-link" href={sitePath(page.path)}>
+              <a className="documentation-page-list__group-link" href={page.path}>
                 {renderSidebarIcon(page.frontmatter.icon)}
                 {page.frontmatter.title}
               </a>

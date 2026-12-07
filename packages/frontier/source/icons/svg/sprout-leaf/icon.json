@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "sprout-leaf",
-  "description": "New growth.",
-  "keywords": ["sprout leaf", "seedling", "grow"],
-  "categories": ["objects"],
-  "aliases": ["sprout"],
-  "useCases": []
-}

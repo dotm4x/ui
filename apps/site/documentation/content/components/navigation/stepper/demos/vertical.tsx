@@ -8,7 +8,7 @@ const panel = {
 
 export default function Vertical() {
   return (
-    <Stepper orientation="vertical" defaultValue={3}>
+    <Stepper.Root orientation="vertical" defaultValue={3}>
       <Stepper.List aria-label="Order status">
         <Stepper.Item value={1}>
           <Stepper.Indicator />
@@ -34,6 +34,6 @@ export default function Vertical() {
       <Stepper.Panel value={3} style={panel}>
         Your order is on its way to you.
       </Stepper.Panel>
-    </Stepper>
+    </Stepper.Root>
   )
 }

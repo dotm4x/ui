@@ -3,7 +3,7 @@
 import { Badge, Button, Chart, Plus, SegmentedControl } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import { money, Panel } from './parts.tsx'
+import { money, Panel } from './parts.js'
 
 const figures = [
   ['Revenue', money(48250), '+12.5%', 'Up this month'],
@@ -64,19 +64,18 @@ export function Dashboard(): ReactElement {
         <Panel>
           <div className="screen-bar">
             <strong>Total visitors</strong>
-            <SegmentedControl aria-label="Period" defaultValue="quarter" size="small">
-              {[
+            <SegmentedControl
+              aria-label="Period"
+              defaultValue="quarter"
+              options={[
                 { label: '3 months', value: 'quarter' },
                 { label: '30 days', value: 'month' },
                 { label: '7 days', value: 'week' },
-              ].map(({ label, ...option }) => (
-                <SegmentedControl.Item key={option.value} {...option}>
-                  {label}
-                </SegmentedControl.Item>
-              ))}
-            </SegmentedControl>
+              ]}
+              size="small"
+            />
           </div>
-          <Chart
+          <Chart.Root
             data={visitors}
             xKey="week"
             config={{ desktop: { label: 'Desktop' }, mobile: { label: 'Mobile' } }}
@@ -88,7 +87,7 @@ export function Dashboard(): ReactElement {
               <Chart.Area dataKey="mobile" />
               <Chart.Tooltip />
             </Chart.Plot>
-          </Chart>
+          </Chart.Root>
         </Panel>
         <Panel className="screen-scroll">
           <table className="screen-table">

@@ -1,7 +1,7 @@
-import type { ImageCropArea } from './area.js'
+import type { TImageCropArea } from './area.js'
 
 /** How the cut picture is written. */
-export interface CropImageOptions {
+export interface TCropImageOptions {
   /** Quality from 0 to 1, for JPEG and WebP. */
   quality?: number | undefined
   /** Media type of the file. Defaults to `image/png`. */
@@ -23,8 +23,8 @@ async function load(source: string): Promise<HTMLImageElement> {
 /** Cuts an area out of a picture, as reported by `ImageCropper`, and returns it as a file. */
 export async function cropImage(
   source: HTMLImageElement | string,
-  area: ImageCropArea,
-  { quality, type = 'image/png', width = area.width }: CropImageOptions = {},
+  area: TImageCropArea,
+  { quality, type = 'image/png', width = area.width }: TCropImageOptions = {},
 ): Promise<Blob> {
   const image = typeof source === 'string' ? await load(source) : source
   const canvas = document.createElement('canvas')

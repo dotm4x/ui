@@ -5,14 +5,14 @@ import { classNames } from '../../../internal/helpers/class-names.js'
 import { useMediaContext } from '../../../internal/primitives/media/context.js'
 import {
   ControlButton,
-  type MediaControlProps,
+  type TMediaControlProps,
 } from '../../../internal/primitives/media/controls.js'
 import { formatTime } from '../../../internal/primitives/media/format.js'
 import { Button } from '../../button/index.js'
 import { usePlaylist } from '../context.js'
 
 /** Shown only when there is more than one track. */
-export function PreviousButton({ className }: MediaControlProps): ReactElement | null {
+export function PreviousButton({ className }: TMediaControlProps): ReactElement | null {
   const { labels } = useMediaContext()
   const { index, select, tracks } = usePlaylist()
 
@@ -30,7 +30,7 @@ export function PreviousButton({ className }: MediaControlProps): ReactElement |
 }
 
 /** Shown only when there is more than one track. */
-export function NextButton({ className }: MediaControlProps): ReactElement | null {
+export function NextButton({ className }: TMediaControlProps): ReactElement | null {
   const { labels } = useMediaContext()
   const { index, select, tracks } = usePlaylist()
 
@@ -47,7 +47,7 @@ export function NextButton({ className }: MediaControlProps): ReactElement | nul
   ) : null
 }
 
-export function Playlist({ className }: MediaControlProps): ReactElement | null {
+export function Playlist({ className }: TMediaControlProps): ReactElement | null {
   const { labels } = useMediaContext()
   const { index, select, tracks } = usePlaylist()
 

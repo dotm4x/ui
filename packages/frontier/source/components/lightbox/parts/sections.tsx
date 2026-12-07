@@ -3,33 +3,27 @@ import { forwardRef, type ReactElement, useEffect, useRef } from 'react'
 import { ChevronLeft, ChevronRight } from '../../../icons/index.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { useMediaQuery } from '../../../internal/helpers/use-media-query.js'
-import { useMessages } from '../../../internal/i18n/messages.js'
 import { Button } from '../../button/button.js'
 import { useLightboxContext } from '../context.js'
-import { messages } from '../messages.js'
 import type {
-  LightboxButtonProps,
-  LightboxCaptionProps,
-  LightboxCounterProps,
-  LightboxFooterProps,
-  LightboxThumbnailsProps,
+  TLightboxButtonProps,
+  TLightboxCaptionProps,
+  TLightboxCounterProps,
+  TLightboxFooterProps,
+  TLightboxThumbnailsProps,
 } from '../types.js'
-
-import '../../../internal/styles/mirrored.css'
 
 export function LightboxPrevious({
   className,
   disabled = false,
   onClick,
   ...props
-}: LightboxButtonProps): ReactElement {
-  const text = useMessages(messages)
-
+}: TLightboxButtonProps): ReactElement {
   const { previous, previousAvailable } = useLightboxContext('Lightbox.Previous')
 
   return (
     <Button
-      aria-label={text.previous}
+      aria-label="Previous image"
       size="icon"
       variant="ghost"
       {...props}
@@ -49,7 +43,7 @@ export function LightboxPrevious({
         }
       }}
     >
-      <ChevronLeft className="frontier-mirrored" aria-hidden="true" />
+      <ChevronLeft aria-hidden="true" />
     </Button>
   )
 }
@@ -59,14 +53,12 @@ export function LightboxNext({
   disabled = false,
   onClick,
   ...props
-}: LightboxButtonProps): ReactElement {
-  const text = useMessages(messages)
-
+}: TLightboxButtonProps): ReactElement {
   const { next, nextAvailable } = useLightboxContext('Lightbox.Next')
 
   return (
     <Button
-      aria-label={text.next}
+      aria-label="Next image"
       size="icon"
       variant="ghost"
       {...props}
@@ -86,12 +78,12 @@ export function LightboxNext({
         }
       }}
     >
-      <ChevronRight className="frontier-mirrored" aria-hidden="true" />
+      <ChevronRight aria-hidden="true" />
     </Button>
   )
 }
 
-export const LightboxCounter = forwardRef<HTMLSpanElement, LightboxCounterProps>(
+export const LightboxCounter = forwardRef<HTMLSpanElement, TLightboxCounterProps>(
   function LightboxCounter({ className, ...props }, ref) {
     const { count, index } = useLightboxContext('Lightbox.Counter')
 
@@ -108,7 +100,7 @@ export const LightboxCounter = forwardRef<HTMLSpanElement, LightboxCounterProps>
   },
 )
 
-export const LightboxFooter = forwardRef<HTMLDivElement, LightboxFooterProps>(
+export const LightboxFooter = forwardRef<HTMLDivElement, TLightboxFooterProps>(
   function LightboxFooter({ className, ...props }, ref) {
     return (
       <div {...props} ref={ref} className={classNames('frontier-lightbox__footer', className)} />
@@ -116,7 +108,7 @@ export const LightboxFooter = forwardRef<HTMLDivElement, LightboxFooterProps>(
   },
 )
 
-export const LightboxCaption = forwardRef<HTMLParagraphElement, LightboxCaptionProps>(
+export const LightboxCaption = forwardRef<HTMLParagraphElement, TLightboxCaptionProps>(
   function LightboxCaption({ className, ...props }, ref) {
     const { item } = useLightboxContext('Lightbox.Caption')
 
@@ -136,10 +128,8 @@ export const LightboxCaption = forwardRef<HTMLParagraphElement, LightboxCaptionP
   },
 )
 
-export const LightboxThumbnails = forwardRef<HTMLDivElement, LightboxThumbnailsProps>(
+export const LightboxThumbnails = forwardRef<HTMLDivElement, TLightboxThumbnailsProps>(
   function LightboxThumbnails({ className, ...props }, ref) {
-    const text = useMessages(messages)
-
     const { goTo, index, items } = useLightboxContext('Lightbox.Thumbnails')
     const currentRef = useRef<HTMLButtonElement | null>(null)
     const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
@@ -155,7 +145,7 @@ export const LightboxThumbnails = forwardRef<HTMLDivElement, LightboxThumbnailsP
 
     return (
       <div
-        aria-label={text.thumbnails}
+        aria-label="Thumbnails"
         role="group"
         {...props}
         ref={ref}

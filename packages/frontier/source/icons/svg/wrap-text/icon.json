@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "wrap-text",
-  "description": "Wraps a line.",
-  "keywords": ["wrap text", "text"],
-  "categories": ["formatting"],
-  "aliases": [],
-  "useCases": []
-}

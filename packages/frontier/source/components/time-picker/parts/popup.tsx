@@ -1,32 +1,17 @@
 import type { ReactElement } from 'react'
 
-import { useMessages } from '../../../internal/i18n/messages.js'
-import { Button } from '../../button/button.js'
+import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
 import { Popover } from '../../popover/popover.js'
-import { formatDisplay } from '../helpers/format.js'
-import {
-  firstEnabledHour,
-  hours12,
-  hours24,
-  inRange,
-  pad,
-  parseTime,
-  periodHours,
-  to12,
-} from '../helpers/time.js'
-import type { TimePickerState } from '../hooks/use-time-picker.js'
-import { messages } from '../messages.js'
+import { firstEnabledHour, hours12, hours24, pad, periodHours, to12 } from '../helpers/time.js'
+import type { TTimePickerState } from '../hooks/use-time-picker.js'
 
 import { TimeColumn, TimeOption } from './columns.js'
 
-interface TimePickerPopupProps {
-  picker: TimePickerState
-  presets: readonly string[]
+interface TTimePickerPopupProps {
+  picker: TTimePickerState
 }
 
-export function TimePickerPopup({ picker, presets }: TimePickerPopupProps): ReactElement {
-  const text = useMessages(messages)
-
+export function TimePickerPopup({ picker }: TTimePickerPopupProps): ReactElement {
   const {
     format,
     constraints,
@@ -41,7 +26,6 @@ export function TimePickerPopup({ picker, presets }: TimePickerPopupProps): Reac
     selectHour12,
     selectMinute,
     selectPeriod,
-    selectTime,
     isHourEnabled,
     isHour12Enabled,
     isMinuteEnabled,
@@ -57,13 +41,10 @@ export function TimePickerPopup({ picker, presets }: TimePickerPopupProps): Reac
   })
 
   return (
-    <Popover.Content
-      aria-label={text.chooseTime}
-      align="start"
-      className="frontier-time-picker__popup"
-    >
+    <Popover.Content aria-label="Choose time" align="start" className="frontier-time-picker__popup">
       <div className="frontier-time-picker__panel">
-        <TimeColumn legend={text.hour}>
+        <AnimatedHighlight followTargetShape />
+        <TimeColumn legend="Hour">
           {format === '24h'
             ? hours24.map((hour) => (
                 <TimeOption
@@ -94,7 +75,7 @@ export function TimePickerPopup({ picker, presets }: TimePickerPopupProps): Reac
                 />
               ))}
         </TimeColumn>
-        <TimeColumn legend={text.minute}>
+        <TimeColumn legend="Minute">
           {minuteChoices.map((minute) => (
             <TimeOption
               key={minute}
@@ -128,39 +109,6 @@ export function TimePickerPopup({ picker, presets }: TimePickerPopupProps): Reac
             ))}
           </TimeColumn>
         )}
-      </div>
-      <div className="frontier-time-picker__footer">
-        {presets.map((preset) => {
-          const time = parseTime(preset)
-
-          return (
-            <Button
-              key={preset}
-              disabled={time === undefined || !inRange(constraints, time)}
-              size="small"
-              variant="ghost"
-              onClick={() => {
-                if (time !== undefined) {
-                  selectTime(time)
-                }
-              }}
-            >
-              {time === undefined ? preset : formatDisplay(time, format, dayPeriods)}
-            </Button>
-          )
-        })}
-        <Button
-          className="frontier-time-picker__now"
-          size="small"
-          variant="outline"
-          onClick={() => {
-            const now = new Date()
-            const minutes = now.getHours() * 60 + now.getMinutes()
-            selectTime(minutes - (minutes % constraints.step))
-          }}
-        >
-          {text.now}
-        </Button>
       </div>
     </Popover.Content>
   )

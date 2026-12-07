@@ -2,33 +2,22 @@ import type { HTMLMotionProps } from 'motion/react'
 import type { ReactNode } from 'react'
 
 /** Visual appearance of the button. */
-export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'
+export type TButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'
 
 /** Available button sizes, including icon-only sizes. */
-export type ButtonSize = 'small' | 'medium' | 'large' | 'icon' | 'icon-small' | 'icon-large'
+export type TButtonSize = 'small' | 'medium' | 'large' | 'icon' | 'icon-small' | 'icon-large'
 
 /** Props for {@link Button}, including Motion props. */
-export type ButtonProps = Omit<HTMLMotionProps<'button'>, 'disabled' | 'children'> & {
+export type TButtonProps = Omit<HTMLMotionProps<'button'>, 'disabled' | 'children'> & {
+  [key: string]: unknown
   /** Button content. Icon-only buttons need an accessible name. */
   children?: ReactNode | undefined
-  /**
-   * Visual appearance. Defaults to `primary`.
-   * @default `'primary'`
-   */
-  variant?: ButtonVariant | undefined
-  /**
-   * Button size. Defaults to `medium`.
-   * @default `'medium'`
-   */
-  size?: ButtonSize | undefined
-  /**
-   * Disables the button and its interaction animations. Defaults to `false`.
-   * @default `false`
-   */
+  /** Visual appearance. Defaults to `primary`. */
+  variant?: TButtonVariant | undefined
+  /** Button size. Defaults to `medium`. */
+  size?: TButtonSize | undefined
+  /** Disables the button and its interaction animations. Defaults to `false`. */
   disabled?: boolean | undefined
-  /**
-   * When true, renders the child element with button styles and interactions instead of a button element.
-   * @default `false`
-   */
+  /** When true, renders the child element with button styles and interactions instead of a button element. */
   asChild?: boolean | undefined
 }

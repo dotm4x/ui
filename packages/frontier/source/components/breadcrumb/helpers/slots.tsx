@@ -2,19 +2,17 @@ import { type ComponentType, isValidElement, type ReactNode } from 'react'
 
 import { ChevronRight } from '../../../icons/index.js'
 import { DropdownMenu } from '../../dropdown-menu/dropdown-menu.js'
-import { BreadcrumbDropdown, BreadcrumbDropdownItem } from '../parts/dropdown.js'
+import { BreadcrumbDropdown, BreadcrumbMenuLink } from '../parts/dropdown.js'
 import { BreadcrumbItem } from '../parts/item.js'
-import type { BreadcrumbDropdownProps, BreadcrumbItemProps } from '../types.js'
-
-import '../../../internal/styles/mirrored.css'
+import type { TBreadcrumbDropdownProps, TBreadcrumbItemProps } from '../types.js'
 
 export const minVisibleItems = 3
 
-export const defaultSeparator = <ChevronRight className="frontier-mirrored" aria-hidden="true" />
+export const defaultSeparator = <ChevronRight aria-hidden="true" />
 
 /** Renders one hidden entry as a menu row. Unknown children are skipped. */
 export function renderHiddenEntry(entry: ReactNode): ReactNode {
-  if (isValidElement<BreadcrumbItemProps>(entry) && entry.type === BreadcrumbItem) {
+  if (isValidElement<TBreadcrumbItemProps>(entry) && entry.type === BreadcrumbItem) {
     const { href, current, children } = entry.props
 
     if (href === undefined || current) {
@@ -26,19 +24,23 @@ export function renderHiddenEntry(entry: ReactNode): ReactNode {
     }
 
     return (
-      <BreadcrumbDropdownItem key={entry.key} href={href}>
+      <BreadcrumbMenuLink key={entry.key} href={href}>
         {children}
-      </BreadcrumbDropdownItem>
+      </BreadcrumbMenuLink>
     )
   }
 
-  if (isValidElement<BreadcrumbDropdownProps>(entry) && entry.type === BreadcrumbDropdown) {
-    const { label, children } = entry.props
+  if (isValidElement<TBreadcrumbDropdownProps>(entry) && entry.type === BreadcrumbDropdown) {
+    const { label, items } = entry.props
 
     return (
       <DropdownMenu.Group key={entry.key}>
         <DropdownMenu.GroupLabel>{label}</DropdownMenu.GroupLabel>
-        {children}
+        {items.map((item) => (
+          <BreadcrumbMenuLink key={item.href} href={item.href}>
+            {item.label}
+          </BreadcrumbMenuLink>
+        ))}
       </DropdownMenu.Group>
     )
   }

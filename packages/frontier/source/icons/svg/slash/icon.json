@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "slash",
-  "description": "A slash.",
-  "keywords": ["slash", "divider"],
-  "categories": ["shapes"],
-  "aliases": [],
-  "useCases": []
-}

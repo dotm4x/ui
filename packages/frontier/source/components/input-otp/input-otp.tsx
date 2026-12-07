@@ -8,7 +8,7 @@ import { Field } from '../field/field.js'
 import './input-otp.css'
 
 /** Props for a one-time code input with an optional label, description, and error. */
-export type InputOTPProps = Omit<
+export type TInputOTPProps = Omit<
   ComponentPropsWithoutRef<'input'>,
   'children' | 'maxLength' | 'minLength' | 'onChange' | 'pattern' | 'size' | 'type' | 'value'
 > & {
@@ -21,35 +21,20 @@ export type InputOTPProps = Omit<
    * `length`; otherwise the characters are shown as one group.
    */
   groups?: readonly number[] | undefined
-  /**
-   * Marks the input as invalid even when no error is displayed.
-   * @default `false`
-   */
+  /** Marks the input as invalid even when no error is displayed. */
   invalid?: boolean | undefined
   /** Visible label associated with the input. */
   label?: ReactNode | undefined
-  /**
-   * Number of characters in the code. Defaults to 6.
-   * @default `6`
-   */
+  /** Number of characters in the code. Defaults to 6. */
   length?: number | undefined
   /** Called when the code changes, with the characters entered so far. */
   onValueChange?: ((value: string) => void) | undefined
   /** Called once every character has been entered, with the complete code. */
   onComplete?: ((value: string) => void) | undefined
-  /**
-   * Regular expression source that every accepted character sequence must match. Defaults to digits only.
-   * @default `'^\\d+$'`
-   */
+  /** Regular expression source that every accepted character sequence must match. Defaults to digits only. */
   pattern?: string | undefined
   /** Controlled code. Pair it with `onValueChange`. */
   value?: string | undefined
-} & {
-  /**
-   * Keyboard shown on touch devices.
-   * @default `'numeric'`
-   */
-  inputMode?: ComponentPropsWithoutRef<'input'>['inputMode'] | undefined
 }
 
 function resolveGroups(length: number, groups: readonly number[] | undefined): readonly number[] {
@@ -64,7 +49,7 @@ function resolveGroups(length: number, groups: readonly number[] | undefined): r
  * Renders a one-time code as a row of single-character slots over one native input, so typing,
  * pasting, autofill, and password managers keep working. Forwards its ref to the native input.
  */
-export const InputOTP = forwardRef<HTMLInputElement, InputOTPProps>(function InputOTP(
+export const InputOTP = forwardRef<HTMLInputElement, TInputOTPProps>(function InputOTP(
   {
     className,
     description,
@@ -106,7 +91,7 @@ export const InputOTP = forwardRef<HTMLInputElement, InputOTPProps>(function Inp
   const resolvedGroups = resolveGroups(length, groups)
 
   return (
-    <Field
+    <Field.Root
       data-invalid={invalidState || undefined}
       data-readonly={readOnly ? true : undefined}
       disabled={disabled}
@@ -158,6 +143,6 @@ export const InputOTP = forwardRef<HTMLInputElement, InputOTPProps>(function Inp
           {error}
         </Field.Error>
       )}
-    </Field>
+    </Field.Root>
   )
 })

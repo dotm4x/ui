@@ -4,25 +4,25 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 
 import { DataTableColumnHeader } from '../../../source/components/data-table/data-table-column-header.js'
-import type { DataTableFeatures } from '../../../source/components/data-table/features.js'
+import type { TDataTableFeatures } from '../../../source/components/data-table/features.js'
 import { DataTable } from '../../../source/components/data-table/index.js'
 import { assertDefined } from '../../../source/internal/helpers/assert-defined.js'
 
-interface Payment {
+interface TPayment {
   id: string
   email: string
   amount: number
   status: 'pending' | 'processing' | 'success' | 'failed'
 }
 
-const payments: Payment[] = Array.from({ length: 12 }, (_, index) => ({
+const payments: TPayment[] = Array.from({ length: 12 }, (_, index) => ({
   id: `payment-${String(index + 1)}`,
   email: `user${String(index + 1).padStart(2, '0')}@example.com`,
   amount: 100 + index * 10,
   status: (['pending', 'success', 'failed'] as const)[index % 3] ?? 'pending',
 }))
 
-const columns: ColumnDef<DataTableFeatures, Payment>[] = [
+const columns: ColumnDef<TDataTableFeatures, TPayment>[] = [
   {
     accessorKey: 'email',
     filterFn: 'includesString',

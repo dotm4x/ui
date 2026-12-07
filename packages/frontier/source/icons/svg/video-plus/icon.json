@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "video-plus",
-  "description": "Adds a video.",
-  "keywords": ["video plus", "camera"],
-  "categories": ["devices"],
-  "aliases": [],
-  "useCases": []
-}

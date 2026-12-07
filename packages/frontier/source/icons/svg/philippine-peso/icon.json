@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "philippine-peso",
-  "description": "The philippine peso symbol.",
-  "keywords": ["philippine peso", "currency", "money", "philippine peso"],
-  "categories": ["commerce"],
-  "aliases": [],
-  "useCases": []
-}

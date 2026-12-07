@@ -10,9 +10,9 @@ const meta = {
     layout: 'centered',
   },
   decorators: [
-    (StoryCase) => (
+    (TStory) => (
       <div style={{ width: 640 }}>
-        <StoryCase />
+        <TStory />
       </div>
     ),
   ],
@@ -30,27 +30,27 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: { docs: { description: { story: 'Shows the default example of the pager.' } } },
 }
 
-export const PreviousOnly: StoryCase = {
+export const PreviousOnly: TStory = {
   parameters: { docs: { description: { story: 'Shows the previous only example of the pager.' } } },
   args: {
     next: undefined,
   },
 }
 
-export const NextOnly: StoryCase = {
+export const NextOnly: TStory = {
   parameters: { docs: { description: { story: 'Shows the next only example of the pager.' } } },
   args: {
     previous: undefined,
   },
 }
 
-export const CustomLabels: StoryCase = {
+export const CustomLabels: TStory = {
   parameters: { docs: { description: { story: 'Shows the custom labels example of the pager.' } } },
   args: {
     previousLabel: 'Anterior',

@@ -13,12 +13,10 @@ import {
 } from 'react'
 
 import { classNames } from '../../internal/helpers/class-names.js'
-import { useMessages } from '../../internal/i18n/messages.js'
 
 import { infiniteCanvasContext } from './context.js'
 import { clamp, fitWidth, zoomAround } from './helpers/view.js'
-import { messages } from './messages.js'
-import type { CanvasView, InfiniteCanvasProps } from './types.js'
+import type { TCanvasView, TInfiniteCanvasProps } from './types.js'
 
 const step = 1.25
 const arrowStep = 40
@@ -54,7 +52,7 @@ function scrolls(target: EventTarget | null, canvas: Element, x: number, y: numb
   return false
 }
 
-export const InfiniteCanvasRoot = forwardRef<HTMLDivElement, InfiniteCanvasProps>(
+export const InfiniteCanvasRoot = forwardRef<HTMLDivElement, TInfiniteCanvasProps>(
   function InfiniteCanvasRoot(
     {
       view: controlled,
@@ -75,8 +73,6 @@ export const InfiniteCanvasRoot = forwardRef<HTMLDivElement, InfiniteCanvasProps
     },
     ref,
   ) {
-    const text = useMessages(messages)
-
     const canvas = useRef<HTMLDivElement>(null)
     const content = useRef<HTMLDivElement>(null)
     const [own, setOwn] = useState(defaultView)
@@ -100,7 +96,7 @@ export const InfiniteCanvasRoot = forwardRef<HTMLDivElement, InfiniteCanvasProps
     }
 
     const change = useCallback(
-      (next: CanvasView) => {
+      (next: TCanvasView) => {
         latest.current = next
         setOwn(next)
         onViewChange?.(next)
@@ -320,7 +316,7 @@ export const InfiniteCanvasRoot = forwardRef<HTMLDivElement, InfiniteCanvasProps
         }}
       >
         <div
-          aria-label={text.canvas}
+          aria-label="Canvas"
           role="application"
           tabIndex={0}
           {...props}

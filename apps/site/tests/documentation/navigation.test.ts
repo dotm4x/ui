@@ -5,17 +5,17 @@ import {
   getBreadcrumbs,
   getNeighbours,
   listNavigationLeaves,
-} from '../../source/documentation/navigation.ts'
-import type { DocumentationPage } from '../../source/documentation/types.ts'
+} from '../../source/documentation/navigation.js'
+import type { TDocumentationPage } from '../../source/documentation/types.js'
 
-function page(path: string, title: string, order?: number, extra: object = {}): DocumentationPage {
+function page(path: string, title: string, order?: number, extra: object = {}): TDocumentationPage {
   const file =
     path === '/documentation' ? 'index.mdx' : `${path.replace('/documentation/', '')}/index.mdx`
 
   return { path, file, frontmatter: { title, order, ...extra } }
 }
 
-const pages: DocumentationPage[] = [
+const pages: TDocumentationPage[] = [
   page('/documentation', 'Introduction', 0),
   page('/documentation/installation', 'Installation', 10),
   page('/documentation/components', 'Components', 20),

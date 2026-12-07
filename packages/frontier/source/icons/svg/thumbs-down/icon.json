@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "thumbs-down",
-  "description": "Rejects.",
-  "keywords": ["thumbs down", "dislike"],
-  "categories": ["status"],
-  "aliases": [],
-  "useCases": []
-}

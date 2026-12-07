@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "alarm-clock-check",
-  "description": "An alarm that is set.",
-  "keywords": ["alarm clock check", "alarm", "reminder"],
-  "categories": ["time"],
-  "aliases": ["alarm-check"],
-  "useCases": []
-}

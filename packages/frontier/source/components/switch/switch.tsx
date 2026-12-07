@@ -10,26 +10,21 @@ import {
   useState,
 } from 'react'
 
-import { isRightToLeft } from '../../internal/helpers/is-right-to-left.js'
-
 import './switch.css'
 
 /** Props for a checkbox exposed with switch semantics. */
-export type SwitchProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & {
+export type TSwitchProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & {
   /** Helper text associated with the switch for assistive technologies. */
   description?: ReactNode | undefined
   /** Error message associated with the switch and announced politely. */
   error?: ReactNode | undefined
-  /**
-   * Marks the switch as invalid even when no error is displayed.
-   * @default `false`
-   */
+  /** Marks the switch as invalid even when no error is displayed. */
   invalid?: boolean | undefined
   /** Visible label associated with the switch. */
   label?: ReactNode | undefined
 }
 
-interface DragState {
+interface TDragState {
   pointerId: number
   startX: number
   startOffset: number
@@ -44,7 +39,7 @@ const dragThreshold = 3
  * Renders a native checkbox with `role="switch"` and optional label,
  * description, and error. Forwards its ref to the native input.
  */
-export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
+export const Switch = forwardRef<HTMLInputElement, TSwitchProps>(function Switch(
   {
     'aria-describedby': ariaDescribedBy,
     'aria-errormessage': ariaErrorMessage,
@@ -61,7 +56,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
 ) {
   const inputRef = useRef<HTMLInputElement | null>(null)
   const controlRef = useRef<HTMLSpanElement>(null)
-  const dragRef = useRef<DragState | null>(null)
+  const dragRef = useRef<TDragState | null>(null)
   const suppressClickRef = useRef(false)
   const [dragging, setIsDragging] = useState(false)
   const setInputRef = useCallback(
@@ -138,8 +133,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
       return
     }
 
-    const side = isRightToLeft(event.currentTarget) ? -1 : 1
-    const deltaX = (event.clientX - drag.startX) * side
+    const deltaX = event.clientX - drag.startX
 
     if (!drag.moved && Math.abs(deltaX) < dragThreshold) {
       return

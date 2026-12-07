@@ -17,7 +17,7 @@ function WizardExample() {
 
   return (
     <div style={{ display: 'grid', gap: '24px' }}>
-      <Stepper value={step} onValueChange={setStep}>
+      <Stepper.Root value={step} onValueChange={setStep}>
         <Stepper.List aria-label="Account setup">
           <Stepper.Item value={1}>
             <Stepper.Indicator />
@@ -41,7 +41,7 @@ function WizardExample() {
         <Stepper.Panel value={3} style={panelStyle}>
           Check your details before you finish.
         </Stepper.Panel>
-      </Stepper>
+      </Stepper.Root>
       <div style={{ display: 'flex', gap: '8px', justifyContent: 'space-between' }}>
         <Button
           variant="outline"
@@ -107,9 +107,9 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: {
     docs: {
       description: {
@@ -118,7 +118,7 @@ export const Default: StoryCase = {
     },
   },
   render: (args) => (
-    <Stepper {...args}>
+    <Stepper.Root {...args}>
       <Stepper.List aria-label="Account setup">
         {[1, 2, 3, 4].map((value) => (
           <Stepper.Item key={value} value={value}>
@@ -142,11 +142,11 @@ export const Default: StoryCase = {
         <strong>Review</strong>
         <div>Check your details before you finish.</div>
       </Stepper.Panel>
-    </Stepper>
+    </Stepper.Root>
   ),
 }
 
-export const Labeled: StoryCase = {
+export const Labeled: TStory = {
   parameters: {
     docs: {
       description: {
@@ -155,7 +155,7 @@ export const Labeled: StoryCase = {
     },
   },
   render: (args) => (
-    <Stepper {...args}>
+    <Stepper.Root {...args}>
       <Stepper.List aria-label="Checkout">
         {['Cart', 'Shipping', 'Payment', 'Review'].map((title, index) => (
           <Stepper.Item key={title} value={index + 1}>
@@ -164,11 +164,11 @@ export const Labeled: StoryCase = {
           </Stepper.Item>
         ))}
       </Stepper.List>
-    </Stepper>
+    </Stepper.Root>
   ),
 }
 
-export const Icons: StoryCase = {
+export const Icons: TStory = {
   parameters: {
     docs: {
       description: {
@@ -181,7 +181,7 @@ export const Icons: StoryCase = {
     defaultValue: 2,
   },
   render: (args) => (
-    <Stepper {...args}>
+    <Stepper.Root {...args}>
       <Stepper.List aria-label="Account setup">
         <Stepper.Item value={1}>
           <Stepper.Indicator>
@@ -208,11 +208,11 @@ export const Icons: StoryCase = {
           <Stepper.Title>Done</Stepper.Title>
         </Stepper.Item>
       </Stepper.List>
-    </Stepper>
+    </Stepper.Root>
   ),
 }
 
-export const Vertical: StoryCase = {
+export const Vertical: TStory = {
   parameters: {
     docs: {
       description: {
@@ -226,7 +226,7 @@ export const Vertical: StoryCase = {
     defaultValue: 3,
   },
   render: (args) => (
-    <Stepper {...args}>
+    <Stepper.Root {...args}>
       <Stepper.List aria-label="Order status">
         <Stepper.Item value={1}>
           <Stepper.Indicator />
@@ -253,11 +253,11 @@ export const Vertical: StoryCase = {
         <strong>Shipped</strong>
         <div>Your order is on its way to you.</div>
       </Stepper.Panel>
-    </Stepper>
+    </Stepper.Root>
   ),
 }
 
-export const Interactive: StoryCase = {
+export const Interactive: TStory = {
   parameters: {
     docs: {
       description: {

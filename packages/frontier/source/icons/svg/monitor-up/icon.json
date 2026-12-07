@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "monitor-up",
-  "description": "Sends from a screen.",
-  "keywords": ["monitor up", "display"],
-  "categories": ["devices"],
-  "aliases": [],
-  "useCases": []
-}

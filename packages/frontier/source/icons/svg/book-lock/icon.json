@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "book-lock",
-  "description": "A locked book.",
-  "keywords": ["book lock", "private"],
-  "categories": ["content"],
-  "aliases": [],
-  "useCases": []
-}

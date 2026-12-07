@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "align-start-vertical",
-  "description": "Aligns to the left.",
-  "keywords": ["align start vertical", "distribute"],
-  "categories": ["layout"],
-  "aliases": [],
-  "useCases": []
-}

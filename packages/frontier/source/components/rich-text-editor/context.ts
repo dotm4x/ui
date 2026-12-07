@@ -1,14 +1,14 @@
 import type { LexicalEditor } from 'lexical'
 import { createContext, useContext } from 'react'
 
-import type { SelectionState } from './helpers/selection.js'
-import type { RichTextEditorLabels, RichTextEditorProps, RichTextFormat } from './types.js'
+import type { TSelectionState } from './helpers/selection.js'
+import type { TRichTextEditorLabels, TRichTextEditorProps, TRichTextFormat } from './types.js'
 
-export interface RichTextContextValue {
+export interface TRichTextContextValue {
   editor: LexicalEditor
-  format: RichTextFormat
-  labels: RichTextEditorLabels
-  selection: SelectionState
+  format: TRichTextFormat
+  labels: TRichTextEditorLabels
+  selection: TSelectionState
   /** Whether there is a change to take back, or to make again. */
   history: { undo: boolean; redo: boolean }
   /** The document in the chosen format. */
@@ -19,7 +19,7 @@ export interface RichTextContextValue {
   source: boolean
   toggleSource: () => void
   changeSource: (text: string) => void
-  onImageUpload: RichTextEditorProps['onImageUpload']
+  onImageUpload: TRichTextEditorProps['onImageUpload']
   placeholder: string
   /** What ties the editing area to its label and messages. */
   field: {
@@ -31,9 +31,9 @@ export interface RichTextContextValue {
   }
 }
 
-export const richTextContext = createContext<RichTextContextValue | null>(null)
+export const richTextContext = createContext<TRichTextContextValue | null>(null)
 
-export function useRichTextContext(): RichTextContextValue {
+export function useRichTextContext(): TRichTextContextValue {
   const context = useContext(richTextContext)
 
   if (!context) {

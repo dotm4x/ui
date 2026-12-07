@@ -4,16 +4,16 @@ import { useState } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import {
-  type DateRange,
   DateRangePicker,
-  type DateRangePickerProps,
+  type TDateRange,
+  type TDateRangePickerProps,
 } from '../../../source/components/date-range-picker/index.js'
 import { assertDefined } from '../../../source/internal/helpers/assert-defined.js'
 
 const mediumEn = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' })
 const fullEn = new Intl.DateTimeFormat('en-US', { dateStyle: 'full' })
 
-function renderPicker(props: Partial<DateRangePickerProps> = {}) {
+function renderPicker(props: Partial<TDateRangePickerProps> = {}) {
   return render(<DateRangePicker locale="en-US" aria-label="Travel dates" {...props} />)
 }
 
@@ -272,7 +272,7 @@ describe('DateRangePicker', () => {
       const user = userEvent.setup()
 
       function Controlled() {
-        const [range, setRange] = useState<DateRange>({
+        const [range, setRange] = useState<TDateRange>({
           start: null,
           end: null,
         })

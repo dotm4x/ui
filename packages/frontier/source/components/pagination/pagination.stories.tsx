@@ -52,9 +52,9 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: {
     docs: {
       description: {
@@ -64,7 +64,7 @@ export const Default: StoryCase = {
   },
 }
 
-export const Short: StoryCase = {
+export const Short: TStory = {
   parameters: {
     docs: {
       description: {
@@ -77,7 +77,7 @@ export const Short: StoryCase = {
   },
 }
 
-export const Long: StoryCase = {
+export const Long: TStory = {
   parameters: {
     docs: {
       description: {
@@ -91,7 +91,7 @@ export const Long: StoryCase = {
   },
 }
 
-export const Edges: StoryCase = {
+export const Edges: TStory = {
   parameters: {
     docs: {
       description: {
@@ -106,7 +106,7 @@ export const Edges: StoryCase = {
   },
 }
 
-export const Small: StoryCase = {
+export const Small: TStory = {
   parameters: {
     docs: {
       description: {
@@ -121,7 +121,7 @@ export const Small: StoryCase = {
   },
 }
 
-export const Disabled: StoryCase = {
+export const Disabled: TStory = {
   parameters: {
     docs: {
       description: {
@@ -137,7 +137,7 @@ export const Disabled: StoryCase = {
   },
 }
 
-export const Composed: StoryCase = {
+export const Composed: TStory = {
   parameters: {
     docs: {
       description: {
@@ -148,7 +148,7 @@ export const Composed: StoryCase = {
   render: () => <ComposedPagination />,
 }
 
-export const Footer: StoryCase = {
+export const Footer: TStory = {
   parameters: {
     docs: {
       description: {

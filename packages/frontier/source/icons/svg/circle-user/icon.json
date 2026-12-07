@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "circle-user",
-  "description": "A person in a circle.",
-  "keywords": ["circle user", "avatar", "account"],
-  "categories": ["people"],
-  "aliases": ["user-circle", "user-circle-2"],
-  "useCases": []
-}

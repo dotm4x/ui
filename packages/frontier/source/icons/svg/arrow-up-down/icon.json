@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "arrow-up-down",
-  "description": "Goes up and down.",
-  "keywords": ["arrow up down", "sort", "swap"],
-  "categories": ["arrows"],
-  "aliases": ["arrow-down-up"],
-  "useCases": []
-}

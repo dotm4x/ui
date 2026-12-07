@@ -20,13 +20,13 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: { docs: { description: { story: 'Click the name to change it.' } } },
 }
 
-export const Heading: StoryCase = {
+export const Heading: TStory = {
   parameters: { docs: { description: { story: 'It takes the typography around it.' } } },
   render: (args) => (
     <h2 style={{ margin: 0, fontFamily: 'var(--frontier-font-family)' }}>
@@ -35,14 +35,14 @@ export const Heading: StoryCase = {
   ),
 }
 
-export const Validation: StoryCase = {
+export const Validation: TStory = {
   args: {
     validate: (value) => (value.trim() ? undefined : 'Write a name.'),
   },
   parameters: { docs: { description: { story: 'An empty name cannot be saved.' } } },
 }
 
-export const Multiline: StoryCase = {
+export const Multiline: TStory = {
   args: { label: 'Notes', defaultValue: '', multiline: true, placeholder: 'Add notes' },
   parameters: {
     docs: { description: { story: 'Several lines, saved with Ctrl or Command and Enter.' } },

@@ -3,7 +3,7 @@ import { Button, ControlGroup, Select } from '@rayscale/frontier'
 export default function WithSelect() {
   return (
     <ControlGroup aria-label="Filter">
-      <Select defaultValue="all">
+      <Select.Root defaultValue="all">
         <Select.Trigger aria-label="Category">
           <Select.Value placeholder="Category" />
           <Select.Icon />
@@ -14,7 +14,7 @@ export default function WithSelect() {
             <Select.Item value="shared">Shared</Select.Item>
           </Select.List>
         </Select.Content>
-      </Select>
+      </Select.Root>
       <Button variant="outline">Apply</Button>
     </ControlGroup>
   )

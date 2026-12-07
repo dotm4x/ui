@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "heart-crack",
-  "description": "A broken heart.",
-  "keywords": ["heart crack", "broken"],
-  "categories": ["status"],
-  "aliases": [],
-  "useCases": []
-}

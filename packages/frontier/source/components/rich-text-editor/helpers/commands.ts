@@ -22,7 +22,7 @@ import {
   type RangeSelection,
 } from 'lexical'
 
-import type { RichTextBlock } from '../types.js'
+import type { TRichTextBlock } from '../types.js'
 
 import { $createImageNode } from './image-node.js'
 
@@ -50,9 +50,9 @@ const listCommands = {
   number: INSERT_ORDERED_LIST_COMMAND,
 }
 
-type PlainBlock = Exclude<RichTextBlock, 'bullet' | 'check' | 'number'>
+type TPlainBlock = Exclude<TRichTextBlock, 'bullet' | 'check' | 'number'>
 
-const blockNodes: { [block in PlainBlock]: () => ElementNode } = {
+const blockNodes: { [block in TPlainBlock]: () => ElementNode } = {
   paragraph: () => $createParagraphNode(),
   h1: () => $createHeadingNode('h1'),
   h2: () => $createHeadingNode('h2'),
@@ -64,8 +64,8 @@ const blockNodes: { [block in PlainBlock]: () => ElementNode } = {
 /** Turns the selected blocks into another kind. `current` is the kind they are now. */
 export function setBlock(
   editor: LexicalEditor,
-  block: RichTextBlock,
-  current: RichTextBlock,
+  block: TRichTextBlock,
+  current: TRichTextBlock,
 ): void {
   // A selection must exist before a list command can act on it.
   updateSelection(editor, () => undefined)
@@ -128,7 +128,7 @@ export function setColor(
 }
 
 /** Leaves the selected text plain: no marks, colors, or alignment. */
-export function clearFormatting(editor: LexicalEditor, current: RichTextBlock): void {
+export function clearFormatting(editor: LexicalEditor, current: TRichTextBlock): void {
   setBlock(editor, 'paragraph', current)
   updateSelection(editor, (selection) => {
     // Splitting first keeps the text beside the selection as it is.

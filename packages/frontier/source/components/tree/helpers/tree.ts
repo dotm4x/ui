@@ -1,8 +1,8 @@
-import type { TreeNode } from '../types.js'
+import type { TTreeNode } from '../types.js'
 
 /** Returns the labels that lead to the active node, from the root down. */
-export function getAncestorIds(items: TreeNode[], activeId: string): string[] {
-  function walk(nodes: TreeNode[], ancestors: string[]): string[] | null {
+export function getAncestorIds(items: TTreeNode[], activeId: string): string[] {
+  function walk(nodes: TTreeNode[], ancestors: string[]): string[] | null {
     for (const node of nodes) {
       if (node.id === activeId) {
         return ancestors
@@ -24,12 +24,12 @@ export function getAncestorIds(items: TreeNode[], activeId: string): string[] {
 }
 
 /** Returns the first node id in document order. */
-export function findFirstId(items: TreeNode[]): string | undefined {
+export function findFirstId(items: TTreeNode[]): string | undefined {
   return items[0]?.id
 }
 
 /** Returns the plain text used for typeahead and tooltips. */
-export function getNodeText(node: TreeNode): string {
+export function getNodeText(node: TTreeNode): string {
   if (node.textValue) {
     return node.textValue
   }

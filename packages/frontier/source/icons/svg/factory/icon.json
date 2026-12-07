@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "factory",
-  "description": "A factory.",
-  "keywords": ["factory", "industry"],
-  "categories": ["objects"],
-  "aliases": [],
-  "useCases": []
-}

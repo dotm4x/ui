@@ -2,12 +2,10 @@ import { Drawer as BaseDrawer } from '@base-ui/react/drawer'
 import { Children, forwardRef, isValidElement, type ReactNode, useLayoutEffect } from 'react'
 
 import { X } from '../../../icons/index.js'
-import { useMessages } from '../../../internal/i18n/messages.js'
 import { Button } from '../../button/button.js'
 import { useSheetContext } from '../context.js'
 import { useSheetPopupRegistration } from '../hooks/use-sheet-stack.js'
-import { messages } from '../messages.js'
-import type { SheetContentProps } from '../types.js'
+import type { TSheetContentProps } from '../types.js'
 
 import { SheetFooter, SheetHeader } from './sections.js'
 
@@ -33,7 +31,7 @@ function partitionSheetChildren(children: ReactNode) {
   return { headers, body, footers }
 }
 
-export const SheetContent = forwardRef<HTMLDivElement, SheetContentProps>(function SheetContent(
+export const SheetContent = forwardRef<HTMLDivElement, TSheetContentProps>(function SheetContent(
   {
     size = 'medium',
     showCloseButton = true,
@@ -44,8 +42,6 @@ export const SheetContent = forwardRef<HTMLDivElement, SheetContentProps>(functi
   },
   ref,
 ) {
-  const text = useMessages(messages)
-
   const { closeOnBackdropClickRef, side, stackEntry } = useSheetContext('Sheet.Content')
   useLayoutEffect(() => {
     closeOnBackdropClickRef.current = closeOnBackdropClick
@@ -67,11 +63,10 @@ export const SheetContent = forwardRef<HTMLDivElement, SheetContentProps>(functi
     <BaseDrawer.Close
       render={
         <Button
-          data-icon-press={undefined}
           variant="ghost"
           size="icon"
           className="frontier-sheet__close-button"
-          aria-label={text.close}
+          aria-label="Close sheet"
         />
       }
     >

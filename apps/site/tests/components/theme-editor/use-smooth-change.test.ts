@@ -1,7 +1,7 @@
 import { renderHook } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 
-import { useSmoothChange } from '../../../source/components/theme-editor/use-smooth-change.ts'
+import { useSmoothChange } from '../../../source/components/theme-editor/use-smooth-change.js'
 
 afterEach(() => {
   vi.useRealTimers()

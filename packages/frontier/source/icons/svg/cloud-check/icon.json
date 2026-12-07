@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "cloud-check",
-  "description": "Synced.",
-  "keywords": ["cloud check", "sync"],
-  "categories": ["objects"],
-  "aliases": [],
-  "useCases": []
-}

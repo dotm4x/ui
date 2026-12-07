@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "plane",
-  "description": "A flight.",
-  "keywords": ["plane", "travel"],
-  "categories": ["navigation"],
-  "aliases": [],
-  "useCases": []
-}

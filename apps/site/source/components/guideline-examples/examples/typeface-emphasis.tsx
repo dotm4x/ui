@@ -1,8 +1,8 @@
 import type { ReactElement } from 'react'
 
-import type { ExampleProps } from '../types.ts'
+import type { TExampleProps } from '../types.js'
 
-export default function TypefaceEmphasis({ side }: ExampleProps): ReactElement {
+export default function TypefaceEmphasis({ side }: TExampleProps): ReactElement {
   return (
     <p style={{ margin: 0 }}>
       Delete only the{' '}

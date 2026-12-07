@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "merge",
-  "description": "Joins into one.",
-  "keywords": ["merge", "join"],
-  "categories": ["actions"],
-  "aliases": [],
-  "useCases": []
-}

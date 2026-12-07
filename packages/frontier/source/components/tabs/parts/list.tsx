@@ -11,19 +11,17 @@ import {
   useState,
 } from 'react'
 
-import { holdInside } from '../../../internal/helpers/hold-inside.js'
-import { readScale } from '../../../internal/helpers/read-scale.js'
 import {
-  type SelectorBounds,
-  type SelectorDragItem,
+  type TSelectorBounds,
+  type TSelectorDragItem,
   useSelectorDrag,
 } from '../../../internal/helpers/use-selector-drag.js'
-import { springSelector } from '../../../styles/motion.js'
+import { springLayout } from '../../../styles/motion.js'
 import { tabsPanelContext } from '../context.js'
-import type { TabsListProps } from '../types.js'
+import type { TTabsListProps } from '../types.js'
 
-function resolveIndicatorTransition(still: boolean, dragging: boolean) {
-  if (still) {
+function resolveIndicatorTransition(reduceMotion: boolean | null, dragging: boolean) {
+  if (reduceMotion) {
     return { duration: 0 }
   }
 
@@ -31,15 +29,15 @@ function resolveIndicatorTransition(still: boolean, dragging: boolean) {
     return {
       left: { duration: 0 },
       top: { duration: 0 },
-      width: springSelector,
-      height: springSelector,
+      width: springLayout,
+      height: springLayout,
     }
   }
 
-  return springSelector
+  return springLayout
 }
 
-export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(function TabsList(
+export const TabsList = forwardRef<HTMLDivElement, TTabsListProps>(function TabsList(
   {
     children,
     className,
@@ -53,12 +51,9 @@ export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(function TabsL
   ref,
 ) {
   const listRef = useRef<HTMLDivElement | null>(null)
-  const [indicatorBounds, setIndicatorBounds] = useState<SelectorBounds | null>(null)
+  const [indicatorBounds, setIndicatorBounds] = useState<TSelectorBounds | null>(null)
   const [verticalState, setIsVertical] = useState(false)
   const reduceMotion = useReducedMotion()
-  // The indicator travels only for the person. What moves it before they touch the control, such
-  // as styles or fonts arriving late, or a stored value read after loading, places it at once.
-  const [engaged, setEngaged] = useState(false)
 
   const getItems = useCallback(() => {
     const list = listRef.current
@@ -67,7 +62,7 @@ export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(function TabsL
     }
 
     return Array.from(list.querySelectorAll<HTMLElement>('[role="tab"][data-selector-value]')).map<
-      SelectorDragItem<string>
+      TSelectorDragItem<string>
     >((tab) => ({
       value: tab.dataset.selectorValue ?? '',
       disabled: tab.getAttribute('aria-disabled') === 'true',
@@ -86,7 +81,7 @@ export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(function TabsL
   }, [])
 
   const getItemBounds = useCallback(
-    (value: string): SelectorBounds | null => {
+    (value: string): TSelectorBounds | null => {
       const list = listRef.current
       const tab = getItemElement(value)
       if (!list || !tab) {
@@ -94,13 +89,12 @@ export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(function TabsL
       }
 
       const listRect = list.getBoundingClientRect()
-      const scale = readScale(list)
       const tabRect = tab.getBoundingClientRect()
       return {
-        left: (tabRect.left - listRect.left) / scale - list.clientLeft + list.scrollLeft,
-        width: tabRect.width / scale,
-        top: (tabRect.top - listRect.top) / scale - list.clientTop,
-        height: tabRect.height / scale,
+        left: tabRect.left - listRect.left - list.clientLeft,
+        width: tabRect.width,
+        top: tabRect.top - listRect.top - list.clientTop,
+        height: tabRect.height,
       }
     },
     [getItemElement],
@@ -124,14 +118,13 @@ export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(function TabsL
 
     const listRect = list.getBoundingClientRect()
     const tabRect = activeTab.getBoundingClientRect()
-    const scale = readScale(list)
     const vertical = list.closest('.frontier-tabs')?.getAttribute('data-orientation') === 'vertical'
     setIsVertical(vertical)
     setIndicatorBounds({
-      left: (tabRect.left - listRect.left) / scale - list.clientLeft + list.scrollLeft,
-      width: tabRect.width / scale,
-      top: (tabRect.top - listRect.top) / scale - list.clientTop,
-      height: tabRect.height / scale,
+      left: tabRect.left - listRect.left - list.clientLeft,
+      width: tabRect.width,
+      top: tabRect.top - listRect.top - list.clientTop,
+      height: tabRect.height,
     })
   }, [])
 
@@ -163,23 +156,6 @@ export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(function TabsL
     },
     [ref],
   )
-
-  // A selected tab that is cut off by the edge of the list is scrolled into it.
-  useLayoutEffect(() => {
-    const list = listRef.current
-    const tab = list?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')
-    if (!list || !tab) {
-      return
-    }
-
-    const listRect = list.getBoundingClientRect()
-    const tabRect = tab.getBoundingClientRect()
-    const past =
-      Math.min(0, tabRect.left - listRect.left) || Math.max(0, tabRect.right - listRect.right)
-    if (past !== 0) {
-      list.scrollLeft += past
-    }
-  }, [selectedValue])
 
   useLayoutEffect(() => {
     const list = listRef.current
@@ -218,12 +194,6 @@ export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(function TabsL
       activateOnFocus
       className={['frontier-tabs__list', className].filter(Boolean).join(' ')}
       data-dragging={drag.dragging || undefined}
-      onPointerDownCapture={() => {
-        setEngaged(true)
-      }}
-      onKeyDownCapture={() => {
-        setEngaged(true)
-      }}
       onPointerDown={(event: ReactPointerEvent<HTMLDivElement>) => {
         onPointerDown?.(event)
         drag.onPointerDown(event)
@@ -248,18 +218,10 @@ export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(function TabsL
       {children}
       {indicatorBounds && (
         <motion.span
-          // A hidden one measures nothing. A new element once shown appears in place, instead of
-          // travelling there from the start.
-          key={indicatorBounds.width > 0 ? 'placed' : 'unplaced'}
           className="frontier-tabs__indicator"
           data-orientation={verticalState ? 'vertical' : 'horizontal'}
           aria-hidden="true"
           initial={false}
-          // Only a drag moves it at once. While it springs, the cap would pull it back from here.
-          style={holdInside(
-            verticalState || !drag.dragging ? 0 : (listRef.current?.scrollWidth ?? 0),
-            indicatorBounds.left,
-          )}
           animate={
             verticalState
               ? {
@@ -271,7 +233,7 @@ export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(function TabsL
                   width: indicatorBounds.width,
                 }
           }
-          transition={resolveIndicatorTransition(!engaged || Boolean(reduceMotion), drag.dragging)}
+          transition={resolveIndicatorTransition(reduceMotion, drag.dragging)}
         />
       )}
     </BaseTabs.List>

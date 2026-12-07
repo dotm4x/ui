@@ -1,8 +1,8 @@
 import { readdir, readFile } from 'node:fs/promises'
 import { join, relative, sep } from 'node:path'
 
-import { guidelineDescription, guidelineRoute, guidelineTitle, indexOrder } from '../guidelines.ts'
-import type { DocumentationFrontmatter, DocumentationPage } from '../types.ts'
+import { guidelineDescription, guidelineRoute, guidelineTitle, indexOrder } from '../guidelines.js'
+import type { TDocumentationFrontmatter, TDocumentationPage } from '../types.js'
 
 /** Files of the guidelines folder that are instructions for agents, not guidelines. */
 const ignoredFiles = new Set(['AGENTS.md', 'CLAUDE.md'])
@@ -61,7 +61,7 @@ function orderOf(
 export async function scanGuidelines(
   directory: string,
   contentDirectory: string,
-): Promise<DocumentationPage[]> {
+): Promise<TDocumentationPage[]> {
   const files = await listGuidelines(directory)
   const sources = new Map(
     await Promise.all(
@@ -71,12 +71,12 @@ export async function scanGuidelines(
   const rootIndex = indexOrder(sources.get(rootFile) ?? '')
 
   return files
-    .map((file): DocumentationPage => {
+    .map((file): TDocumentationPage => {
       const source = sources.get(file) ?? ''
       const name = file.split('/').at(-1) ?? file
       const order = orderOf(file, sources, rootIndex)
       const description = guidelineDescription(source)
-      const frontmatter: DocumentationFrontmatter = {
+      const frontmatter: TDocumentationFrontmatter = {
         title:
           file === rootFile ? rootTitle : (guidelineTitle(source) ?? name.replace(/\.md$/, '')),
       }

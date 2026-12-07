@@ -2,32 +2,19 @@ import { forwardRef, useEffect, useId, useRef, useState } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { useMediaQuery } from '../../../internal/helpers/use-media-query.js'
-import { useMessages } from '../../../internal/i18n/messages.js'
 import { NavigationMenu } from '../../navigation-menu/index.js'
 import { useHeaderContext } from '../context.js'
-import { messages } from '../messages.js'
-import type { HeaderNavigationMenuProps } from '../types.js'
+import type { THeaderNavigationMenuProps } from '../types.js'
 
 import { HeaderMenuButton } from './menu-button.js'
 
 const compactQuery = '(max-width: 48rem)'
 
-export const HeaderNavigationMenu = forwardRef<HTMLElement, HeaderNavigationMenuProps>(
+export const HeaderNavigationMenu = forwardRef<HTMLElement, THeaderNavigationMenuProps>(
   function HeaderNavigationMenu(
-    {
-      label,
-      toggleLabel: toggleLabelProp,
-      compact: compactProp,
-      className,
-      children,
-      onClick,
-      ...props
-    },
+    { label, toggleLabel = 'Menu', compact: compactProp, className, children, onClick, ...props },
     ref,
   ) {
-    const text = useMessages(messages)
-    const toggleLabel = toggleLabelProp ?? text.menu
-
     const viewportCompact = useMediaQuery(compactQuery)
     const compact = compactProp ?? viewportCompact
     const header = useHeaderContext()

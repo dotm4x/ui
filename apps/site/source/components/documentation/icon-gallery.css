@@ -31,23 +31,47 @@
     font-size: var(--frontier-font-size-sm);
   }
 
-  /* A catalog card holds a small icon over its name, both in the middle. The two classes outrank
-     the card of the grid and the links of the documentation. */
-  .icon-gallery .icon-gallery__item {
-    justify-items: center;
-    align-content: center;
+  .icon-gallery__grid {
+    display: grid;
     gap: var(--frontier-spacing-2);
-    padding: var(--frontier-spacing-4) var(--frontier-spacing-2);
-    border-color: var(--frontier-color-border);
-    border-width: var(--frontier-border-width-subtle);
-    color: var(--frontier-color-text);
-    text-align: center;
-    text-decoration: none;
+    grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  .icon-gallery .icon-gallery__item > * {
-    justify-self: center;
-    margin: 0;
+  .icon-gallery__item {
+    color: inherit;
+    text-decoration: none;
+    display: grid;
+    justify-items: center;
+    gap: var(--frontier-spacing-2);
+    box-sizing: border-box;
+    inline-size: 100%;
+    padding: var(--frontier-spacing-4) var(--frontier-spacing-2);
+    border: var(--frontier-border-width-subtle) solid var(--frontier-color-border);
+    border-radius: var(--frontier-radius-md);
+    background: transparent;
+    color: var(--frontier-color-text);
+    font: inherit;
+    font-size: var(--frontier-font-size-xs);
+    cursor: pointer;
+    transition:
+      background-color var(--frontier-duration-fast) var(--frontier-easing-standard),
+      border-color var(--frontier-duration-fast) var(--frontier-easing-standard);
+  }
+
+  .icon-gallery__item:hover {
+    background: var(--frontier-color-surface-hover);
+  }
+
+  .icon-gallery__item[aria-pressed='true'] {
+    border-color: var(--frontier-color-text);
+  }
+
+  .icon-gallery__item:focus-visible {
+    outline: var(--frontier-focus-width) solid var(--frontier-color-focus);
+    outline-offset: var(--frontier-focus-offset);
   }
 
   .icon-gallery__detail {
@@ -89,6 +113,12 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--frontier-spacing-2);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .icon-gallery__item {
+      transition: none;
+    }
   }
 
   .icon-gallery__body {

@@ -1,13 +1,13 @@
-export type TabId = 'colors' | 'effects' | 'layout' | 'typography'
+export type TTabId = 'colors' | 'effects' | 'layout' | 'typography'
 
-export interface TokenGroup {
+export interface TTokenGroup {
   id: string
   title: string
   names: readonly string[]
 }
 
 // First match wins, so a name lands in exactly one group.
-const rules: readonly [TabId, string, RegExp][] = [
+const rules: readonly [TTabId, string, RegExp][] = [
   ['colors', 'Primary', /color-(?:on-)?primary/],
   ['colors', 'Secondary', /color-(?:on-)?secondary/],
   ['colors', 'Surfaces', /color-(?:surface|background)/],
@@ -34,9 +34,9 @@ const rules: readonly [TabId, string, RegExp][] = [
 /** The variables of one tab, by group, narrowed to the names that hold the query. */
 export function groupTokens(
   names: readonly string[],
-  tab: TabId,
+  tab: TTabId,
   query = '',
-): readonly TokenGroup[] {
+): readonly TTokenGroup[] {
   const wanted = query.trim().toLowerCase()
   const owner = (name: string) => rules.findIndex(([, , match]) => match.test(name))
 
@@ -51,7 +51,7 @@ export function groupTokens(
     .map(({ id, title, names: held }) => ({ id, title, names: held }))
 }
 
-const tabTitles: readonly [TabId, string][] = [
+const tabTitles: readonly [TTabId, string][] = [
   ['colors', 'Colors'],
   ['typography', 'Typography'],
   ['layout', 'Layout'],
@@ -59,7 +59,7 @@ const tabTitles: readonly [TabId, string][] = [
 ]
 
 /** The matches of every tab, each group saying where it comes from. */
-export function searchTokens(names: readonly string[], query: string): readonly TokenGroup[] {
+export function searchTokens(names: readonly string[], query: string): readonly TTokenGroup[] {
   return tabTitles.flatMap(([tab, tabTitle]) =>
     groupTokens(names, tab, query).map((group) => ({
       ...group,

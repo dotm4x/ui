@@ -1,7 +1,6 @@
 ---
 title: Emoji picker
 description: A button that opens a panel to choose one emoji.
-tags: [emoji, reaction]
 ---
 
 ## Usage
@@ -20,36 +19,26 @@ An emoji picker is a button that shows the chosen emoji and opens an [emoji grid
 
 ### Default
 
-The panel lets people search by name or browse, and closes once an emoji is chosen.
-
 <Demo name="default" />
 
-### Skin tone and recent emojis
-
-`defaultSkinTone` sets the tone of hands and faces, `recentEmojis` puts the ones used lately first, `columns` sets the width of the grid, and `locale` the language of the names.
-
-<Demo name="preferences" />
-
-## Parts
+## API reference
 
 ### EmojiPicker
 
 It accepts the attributes of a `button`, and these props. `ref` is forwarded to the button.
 
-<ApiProps of="EmojiPicker" />
+| Prop            | Type                      | Default              | Description                       |
+| --------------- | ------------------------- | -------------------- | --------------------------------- |
+| `value`         | `string \| null`          | —                    | Chosen emoji in controlled mode.  |
+| `defaultValue`  | `string`                  | —                    | Emoji at the start.               |
+| `onValueChange` | `(emoji: string) => void` | —                    | Called with the chosen emoji.     |
+| `open`          | `boolean`                 | —                    | Open state in controlled mode.    |
+| `defaultOpen`   | `boolean`                 | `false`              | Starts open.                      |
+| `onOpenChange`  | `(open: boolean) => void` | —                    | Called when it opens or closes.   |
+| `placeholder`   | `string`                  | `'Choose an emoji'`  | Name of the button and the panel. |
+| `children`      | `ReactNode`               | The emoji, or a face | What the button shows.            |
 
 It also takes `columns`, `locale`, `labels`, `skinTone`, `defaultSkinTone`, `onSkinToneChange`, `recentEmojis`, `onEmojiSelect`, `emojiDataUrl`, `emojiVersion`, and `resolveEmojiData`, as the emoji grid does. The skin tone lasts while the panel is closed.
-
-## Types
-
-<ApiTypes />
-
-## Keyboard
-
-| Key          | Action                            |
-| ------------ | --------------------------------- |
-| Enter, Space | Open the panel                    |
-| Escape       | Close it and return to the button |
 
 ## Accessibility
 

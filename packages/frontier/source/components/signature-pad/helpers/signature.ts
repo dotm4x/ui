@@ -1,11 +1,11 @@
 import { getStroke } from 'perfect-freehand'
 
-import type { Signature, SignatureImageOptions, SignatureStroke } from '../types.js'
+import type { TSignature, TSignatureImageOptions, TSignatureStroke } from '../types.js'
 
 export const padSize = { width: 600, height: 200 }
 
 /** The outline of a stroke as an SVG path. */
-export function getStrokePath(stroke: SignatureStroke, strokeWidth: number): string {
+export function getStrokePath(stroke: TSignatureStroke, strokeWidth: number): string {
   const first = stroke[0]
   const outline = getStroke(
     stroke.map(([x, y, pressure]) => [x, y, pressure]),
@@ -35,8 +35,8 @@ export function getStrokePath(stroke: SignatureStroke, strokeWidth: number): str
 
 /** The signature as a standalone SVG document, with no background. */
 export function signatureToSvg(
-  signature: Signature,
-  { color = '#000000', strokeWidth = 8 }: SignatureImageOptions = {},
+  signature: TSignature,
+  { color = '#000000', strokeWidth = 8 }: TSignatureImageOptions = {},
 ): string {
   const { width, height } = padSize
   const paths = signature
@@ -50,12 +50,12 @@ export function signatureToSvg(
 
 /** The signature as a PNG with a transparent background, twice the pad's size by default. */
 export function signatureToImage(
-  signature: Signature,
+  signature: TSignature,
   {
     color = '#000000',
     scale = 2,
     strokeWidth = 8,
-  }: SignatureImageOptions & { scale?: number | undefined } = {},
+  }: TSignatureImageOptions & { scale?: number | undefined } = {},
 ): Promise<Blob> {
   const canvas = document.createElement('canvas')
   canvas.width = padSize.width * scale

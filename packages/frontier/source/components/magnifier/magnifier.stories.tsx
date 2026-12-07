@@ -58,9 +58,9 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: {
     docs: {
       description: {
@@ -71,14 +71,14 @@ export const Default: StoryCase = {
   },
 }
 
-export const Square: StoryCase = {
+export const Square: TStory = {
   parameters: {
     docs: { description: { story: 'The lens can be a rounded square, and any size.' } },
   },
   args: { shape: 'square', size: 200, zoom: 3 },
 }
 
-export const SharperSource: StoryCase = {
+export const SharperSource: TStory = {
   parameters: {
     docs: {
       description: {

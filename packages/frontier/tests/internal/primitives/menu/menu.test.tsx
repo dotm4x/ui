@@ -18,12 +18,12 @@ import {
   MenuTrigger,
 } from '../../../../source/internal/primitives/menu/menu.js'
 
-interface RootMenuProps {
+interface TRootMenuProps {
   onSelect?: () => void
   onOpenChange?: (open: boolean) => void
 }
 
-function RootMenu({ onSelect, onOpenChange }: RootMenuProps) {
+function RootMenu({ onSelect, onOpenChange }: TRootMenuProps) {
   return (
     <MenuRoot {...omitUndefined({ onOpenChange })}>
       <MenuTrigger render={<button type="button">Actions</button>} />
@@ -42,13 +42,13 @@ function RootMenu({ onSelect, onOpenChange }: RootMenuProps) {
   )
 }
 
-interface SubmenuMenuProps {
+interface TSubmenuMenuProps {
   onSubmenuOpenChange?: (open: boolean) => void
   submenuDisabled?: boolean
   side?: 'left' | 'right'
 }
 
-function SubmenuMenu({ onSubmenuOpenChange, submenuDisabled = false, side }: SubmenuMenuProps) {
+function SubmenuMenu({ onSubmenuOpenChange, submenuDisabled = false, side }: TSubmenuMenuProps) {
   return (
     <MenuRoot>
       <MenuTrigger render={<button type="button">Actions</button>} />

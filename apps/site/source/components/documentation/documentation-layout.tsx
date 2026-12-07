@@ -1,12 +1,12 @@
 import type { ReactElement, ReactNode } from 'react'
 
-import { SiteHeader } from '#/components/site-header/index.ts'
-import { loadDocumentation } from '#/documentation/pages.ts'
-import { searchGroups } from '#/documentation/search-entries.ts'
+import { SiteHeader } from '#/components/site-header/index.js'
+import { loadDocumentation } from '#/documentation/pages.js'
+import { searchGroups } from '#/documentation/search-entries.js'
 
-import { DocumentationBreadcrumbs } from './documentation-breadcrumbs.tsx'
-import { DocumentationNav, DocumentationNavSheet } from './documentation-nav.tsx'
-import { DocumentationProvider } from './documentation-provider.tsx'
+import { DocumentationBreadcrumbs } from './documentation-breadcrumbs.js'
+import { DocumentationNav, DocumentationNavSheet } from './documentation-nav.js'
+import { DocumentationProvider } from './documentation-provider.js'
 
 import './documentation.css'
 

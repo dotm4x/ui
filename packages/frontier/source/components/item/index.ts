@@ -1,8 +1,8 @@
 export { Item } from './item.js'
 export type {
-  ItemComponent,
-  ItemGroupProps,
-  ItemPartProps,
-  ItemRootProps,
-  ItemVariant,
+  TItemComponent,
+  TItemGroupProps,
+  TItemPartProps,
+  TItemRootProps,
+  TItemVariant,
 } from './item.js'

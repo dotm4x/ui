@@ -24,9 +24,9 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: {
     docs: {
       description: {
@@ -39,7 +39,7 @@ export const Default: StoryCase = {
   },
 }
 
-export const Horizontal: StoryCase = {
+export const Horizontal: TStory = {
   parameters: {
     docs: {
       description: {
@@ -61,7 +61,7 @@ export const Horizontal: StoryCase = {
   ),
 }
 
-export const Vertical: StoryCase = {
+export const Vertical: TStory = {
   parameters: {
     docs: {
       description: {
@@ -83,7 +83,7 @@ export const Vertical: StoryCase = {
   ),
 }
 
-export const Controlled: StoryCase = {
+export const Controlled: TStory = {
   parameters: {
     docs: {
       description: {
@@ -109,7 +109,7 @@ function ControlledRadioGroup() {
   )
 }
 
-export const Selection: StoryCase = {
+export const Selection: TStory = {
   parameters: {
     docs: {
       description: {
@@ -129,7 +129,7 @@ export const Selection: StoryCase = {
   ),
 }
 
-export const DisabledOption: StoryCase = {
+export const DisabledOption: TStory = {
   parameters: {
     docs: {
       description: {
@@ -150,7 +150,7 @@ export const DisabledOption: StoryCase = {
   ),
 }
 
-export const Disabled: StoryCase = {
+export const Disabled: TStory = {
   parameters: {
     docs: {
       description: {
@@ -171,7 +171,7 @@ export const Disabled: StoryCase = {
   ),
 }
 
-export const Descriptions: StoryCase = {
+export const Descriptions: TStory = {
   parameters: {
     docs: {
       description: {
@@ -205,7 +205,7 @@ export const Descriptions: StoryCase = {
   ),
 }
 
-export const Required: StoryCase = {
+export const Required: TStory = {
   parameters: {
     docs: {
       description: {
@@ -233,7 +233,7 @@ export const Required: StoryCase = {
   ),
 }
 
-export const Sizes: StoryCase = {
+export const Sizes: TStory = {
   parameters: {
     docs: {
       description: {

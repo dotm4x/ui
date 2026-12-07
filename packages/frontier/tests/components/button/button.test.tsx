@@ -1,6 +1,5 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { createRef } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
 import { Button } from '../../../source/components/button/index.js'
@@ -132,14 +131,5 @@ describe('Button', () => {
 
     expect(screen.getByRole('button', { name: 'Save' })).toHaveAttribute('data-icon-press')
     expect(screen.getByRole('link', { name: 'Docs' })).toHaveAttribute('data-icon-press')
-  })
-})
-
-describe('Button ref', () => {
-  it('reaches the button, or the child it renders as', () => {
-    const button = createRef<HTMLButtonElement>()
-    render(<Button ref={button}>Save</Button>)
-
-    expect(button.current).toBe(screen.getByRole('button', { name: 'Save' }))
   })
 })

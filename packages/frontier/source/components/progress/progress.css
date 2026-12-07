@@ -158,17 +158,4 @@
       animation: none;
     }
   }
-
-  .frontier-progress--success {
-    --_progress-color: var(--frontier-color-success);
-  }
-
-  .frontier-progress--danger {
-    --_progress-color: var(--frontier-color-danger);
-  }
-
-  /* The bar fills from where reading starts. */
-  .frontier-progress--linear:dir(rtl) {
-    scale: -1 1;
-  }
 }

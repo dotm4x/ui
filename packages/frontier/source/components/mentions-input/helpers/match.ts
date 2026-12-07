@@ -1,7 +1,7 @@
-import type { MentionItem, MentionTrigger } from '../types.js'
+import type { TMentionItem, TMentionTrigger } from '../types.js'
 
 /** The trigger that people are typing after, and what they typed since. */
-export interface MentionMatch {
+export interface TMentionMatch {
   /** Where the trigger starts in the text. */
   readonly start: number
   /** What people typed after the trigger. */
@@ -16,8 +16,8 @@ const whitespace = /\s/
 export function findMention(
   value: string,
   caret: number,
-  triggers: readonly MentionTrigger[],
-): MentionMatch | null {
+  triggers: readonly TMentionTrigger[],
+): TMentionMatch | null {
   let start = caret
   while (start > 0 && !whitespace.test(value.charAt(start - 1))) {
     start -= 1
@@ -38,7 +38,7 @@ export function findMention(
   return { start, query: word.slice(trigger.char.length), triggerIndex }
 }
 
-export function isSameMatch(first: MentionMatch | null, second: MentionMatch | null): boolean {
+export function isSameMatch(first: TMentionMatch | null, second: TMentionMatch | null): boolean {
   return (
     first?.start === second?.start &&
     first?.query === second?.query &&
@@ -47,21 +47,21 @@ export function isSameMatch(first: MentionMatch | null, second: MentionMatch | n
 }
 
 /** The items that match what people typed. */
-export function filterItems(trigger: MentionTrigger, query: string): readonly MentionItem[] {
+export function filterItems(trigger: TMentionTrigger, query: string): readonly TMentionItem[] {
   if (trigger.filter === false) {
     return trigger.items
   }
 
   const matches =
     trigger.filter ??
-    ((item: MentionItem, text: string) => item.label.toLowerCase().includes(text.toLowerCase()))
+    ((item: TMentionItem, text: string) => item.label.toLowerCase().includes(text.toLowerCase()))
 
   return trigger.items.filter((item) => matches(item, query))
 }
 
 /** The position of the next item that people can choose, going around the list. */
 export function getNextIndex(
-  items: readonly MentionItem[],
+  items: readonly TMentionItem[],
   from: number,
   direction: 1 | -1,
 ): number {

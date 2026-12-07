@@ -3,7 +3,7 @@ import { join } from 'node:path'
 
 import { parse } from 'yaml'
 
-import type { DocumentationFrontmatter, DocumentationPage } from '../types.ts'
+import type { TDocumentationFrontmatter, TDocumentationPage } from '../types.js'
 
 const pageFile = 'index.mdx'
 const ignoredFolders = new Set(['assets', 'demos', 'node_modules'])
@@ -26,7 +26,7 @@ export function pagePathFromFile(file: string): string {
 }
 
 /** Reads and validates the frontmatter block at the top of a page. */
-export function parseFrontmatter(source: string, file: string): DocumentationFrontmatter {
+export function parseFrontmatter(source: string, file: string): TDocumentationFrontmatter {
   const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(source)
 
   if (!match?.[1]) {
@@ -45,7 +45,7 @@ export function parseFrontmatter(source: string, file: string): DocumentationFro
     throw new Error(`${file}: the frontmatter needs a title.`)
   }
 
-  const frontmatter: DocumentationFrontmatter = { title: record.title }
+  const frontmatter: TDocumentationFrontmatter = { title: record.title }
 
   if (typeof record.description === 'string') {
     frontmatter.description = record.description
@@ -64,15 +64,7 @@ export function parseFrontmatter(source: string, file: string): DocumentationFro
       throw new Error(`${file}: the status must be draft, beta, or stable.`)
     }
 
-    frontmatter.status = record.status as NonNullable<DocumentationFrontmatter['status']>
-  }
-
-  if (record.tags !== undefined) {
-    if (!Array.isArray(record.tags) || !record.tags.every((tag) => typeof tag === 'string')) {
-      throw new Error(`${file}: the tags must be a list of words.`)
-    }
-
-    frontmatter.tags = record.tags
+    frontmatter.status = record.status as NonNullable<TDocumentationFrontmatter['status']>
   }
 
   if (typeof record.sidebar === 'boolean') {
@@ -85,7 +77,7 @@ export function parseFrontmatter(source: string, file: string): DocumentationFro
 async function collect(
   directory: string,
   prefix: string,
-  pages: DocumentationPage[],
+  pages: TDocumentationPage[],
 ): Promise<void> {
   const entries = await readdir(directory, { withFileTypes: true })
 
@@ -111,8 +103,8 @@ async function collect(
 }
 
 /** Lists the pages under a content directory, sorted by path. */
-export async function scanDocumentationContent(directory: string): Promise<DocumentationPage[]> {
-  const pages: DocumentationPage[] = []
+export async function scanDocumentationContent(directory: string): Promise<TDocumentationPage[]> {
+  const pages: TDocumentationPage[] = []
 
   await collect(directory, '', pages)
 

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "monitor-x",
-  "description": "A screen that was closed.",
-  "keywords": ["monitor x", "display"],
-  "categories": ["devices"],
-  "aliases": [],
-  "useCases": []
-}

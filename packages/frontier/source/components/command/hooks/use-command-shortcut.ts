@@ -2,8 +2,8 @@ import { useEffect, useRef } from 'react'
 
 import {
   matchesShortcut,
-  type ShortcutRegistration,
   shortcutRegistrations,
+  type TShortcutRegistration,
 } from '../helpers/shortcut.js'
 
 /**
@@ -23,7 +23,7 @@ export function useCommandShortcut(shortcut: string | null, onTrigger: () => voi
       return undefined
     }
 
-    const registration: ShortcutRegistration = { shortcut }
+    const registration: TShortcutRegistration = { shortcut }
     shortcutRegistrations.push(registration)
 
     const handleKeyDown = (event: KeyboardEvent) => {

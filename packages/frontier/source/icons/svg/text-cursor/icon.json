@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "text-cursor",
-  "description": "A text cursor.",
-  "keywords": ["text cursor", "caret", "input"],
-  "categories": ["text"],
-  "aliases": [],
-  "useCases": []
-}

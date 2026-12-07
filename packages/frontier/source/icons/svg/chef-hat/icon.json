@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "chef-hat",
-  "description": "A chef hat.",
-  "keywords": ["chef hat", "kitchen"],
-  "categories": ["objects"],
-  "aliases": [],
-  "useCases": []
-}

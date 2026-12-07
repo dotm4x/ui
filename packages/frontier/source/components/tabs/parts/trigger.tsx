@@ -1,11 +1,11 @@
 import { Tabs as BaseTabs } from '@base-ui/react/tabs'
 import { forwardRef } from 'react'
 
-import type { TabsTriggerProps } from '../types.js'
+import type { TTabsTriggerProps } from '../types.js'
 
 import { useRoundTrigger } from './use-round-trigger.js'
 
-export const TabsTrigger = forwardRef<HTMLElement, TabsTriggerProps>(function TabsTrigger(
+export const TabsTrigger = forwardRef<HTMLElement, TTabsTriggerProps>(function TabsTrigger(
   { children, className, type = 'button', ...props },
   ref,
 ) {
@@ -13,7 +13,6 @@ export const TabsTrigger = forwardRef<HTMLElement, TabsTriggerProps>(function Ta
 
   return (
     <BaseTabs.Tab
-      data-icon-press=""
       {...props}
       ref={ref}
       type={type}

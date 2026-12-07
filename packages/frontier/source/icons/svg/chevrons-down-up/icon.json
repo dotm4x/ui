@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "chevrons-down-up",
-  "description": "Folds in.",
-  "keywords": ["chevrons down up", "collapse"],
-  "categories": ["arrows"],
-  "aliases": [],
-  "useCases": []
-}

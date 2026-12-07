@@ -4,6 +4,6 @@
   "description": "Represents a person or an account.",
   "keywords": ["user", "person", "account"],
   "categories": ["people"],
-  "aliases": ["user-2"],
+  "aliases": [],
   "useCases": ["profile", "avatar fallback"]
 }

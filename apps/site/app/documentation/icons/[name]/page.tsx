@@ -3,9 +3,9 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import type { ReactElement } from 'react'
 
-import { IconPage } from '#/components/documentation/icon-page.tsx'
+import { IconPage } from '#/components/documentation/icon-page.js'
 
-interface Props {
+interface TProps {
   params: Promise<{ name: string }>
 }
 
@@ -17,7 +17,7 @@ export function generateStaticParams(): { name: string }[] {
   return iconMetadata.map(({ name }) => ({ name }))
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: TProps): Promise<Metadata> {
   const { name } = await params
   const metadata = iconMetadataByName[name]
 
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: metadata.component, description: metadata.description }
 }
 
-export default async function Page({ params }: Props): Promise<ReactElement> {
+export default async function Page({ params }: TProps): Promise<ReactElement> {
   const { name } = await params
   const metadata = iconMetadataByName[name]
 

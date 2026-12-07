@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { Button } from '../button/button.js'
 import { Select } from '../select/select.js'
 
-import { createToastController, toast, type ToastPosition, ToastProvider } from './toast.js'
+import { createToastController, toast, ToastProvider, type TToastPosition } from './toast.js'
 
 const meta = {
   parameters: {
@@ -17,10 +17,10 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
 function ToastExamples() {
-  const [position, setPosition] = useState<ToastPosition>('bottom-right')
+  const [position, setPosition] = useState<TToastPosition>('bottom-right')
   const [variant, setVariant] = useState<string>('default')
 
   const handleSendToast = () => {
@@ -28,8 +28,8 @@ function ToastExamples() {
       case 'success':
         toast.success('Changes saved successfully.')
         break
-      case 'danger':
-        toast.danger('Could not save changes.')
+      case 'error':
+        toast.error('Could not save changes.')
         break
       case 'warning':
         toast.warning('Your session is about to expire.')
@@ -54,11 +54,11 @@ function ToastExamples() {
         }}
       >
         <div style={{ width: '100%', display: 'grid', gap: '1rem' }}>
-          <Select
+          <Select.Root
             value={position}
             onValueChange={(val) => {
               if (val) {
-                setPosition(val as ToastPosition)
+                setPosition(val as TToastPosition)
               }
             }}
           >
@@ -77,9 +77,9 @@ function ToastExamples() {
                 <Select.Item value="bottom-right">Bottom Right</Select.Item>
               </Select.List>
             </Select.Content>
-          </Select>
+          </Select.Root>
 
-          <Select
+          <Select.Root
             value={variant}
             onValueChange={(val) => {
               if (val) {
@@ -101,7 +101,7 @@ function ToastExamples() {
                 <Select.Item value="info">Info</Select.Item>
               </Select.List>
             </Select.Content>
-          </Select>
+          </Select.Root>
         </div>
 
         <div
@@ -168,7 +168,7 @@ function MultipleRootsExample() {
   )
 }
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: {
     docs: {
       description: {
@@ -180,7 +180,7 @@ export const Default: StoryCase = {
   render: () => <ToastExamples />,
 }
 
-export const MultipleRoots: StoryCase = {
+export const MultipleRoots: TStory = {
   parameters: {
     docs: {
       description: {
@@ -191,7 +191,7 @@ export const MultipleRoots: StoryCase = {
   render: () => <MultipleRootsExample />,
 }
 
-export const Configuration: StoryCase = {
+export const Configuration: TStory = {
   parameters: {
     docs: {
       description: {

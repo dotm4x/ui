@@ -4,14 +4,14 @@ import { Button } from '../../button/button.js'
 import { Tooltip } from '../../tooltip/tooltip.js'
 import { useSidebarContext } from '../context.js'
 import type {
-  SidebarItemProps,
-  SidebarMenuActionProps,
-  SidebarMenuBadgeProps,
-  SidebarMenuItemProps,
-  SidebarMenuProps,
+  TSidebarItemProps,
+  TSidebarMenuActionProps,
+  TSidebarMenuBadgeProps,
+  TSidebarMenuItemProps,
+  TSidebarMenuProps,
 } from '../types.js'
 
-export const SidebarMenu = forwardRef<HTMLUListElement, SidebarMenuProps>(function SidebarMenu(
+export const SidebarMenu = forwardRef<HTMLUListElement, TSidebarMenuProps>(function SidebarMenu(
   { className, ...props },
   ref,
 ) {
@@ -24,7 +24,7 @@ export const SidebarMenu = forwardRef<HTMLUListElement, SidebarMenuProps>(functi
   )
 })
 
-export const SidebarMenuItem = forwardRef<HTMLLIElement, SidebarMenuItemProps>(
+export const SidebarMenuItem = forwardRef<HTMLLIElement, TSidebarMenuItemProps>(
   function SidebarMenuItem({ className, ...props }, ref) {
     return (
       <li
@@ -36,7 +36,7 @@ export const SidebarMenuItem = forwardRef<HTMLLIElement, SidebarMenuItemProps>(
   },
 )
 
-export const SidebarItem = forwardRef<HTMLElement, SidebarItemProps>(function SidebarItem(
+export const SidebarItem = forwardRef<HTMLElement, TSidebarItemProps>(function SidebarItem(
   {
     href,
     icon,
@@ -122,7 +122,7 @@ export const SidebarItem = forwardRef<HTMLElement, SidebarItemProps>(function Si
   )
 
   return label ? (
-    <Tooltip content={label} side="right" disabled={open || mobile}>
+    <Tooltip content={label} placement="right" disabled={open || mobile}>
       {item}
     </Tooltip>
   ) : (
@@ -130,7 +130,7 @@ export const SidebarItem = forwardRef<HTMLElement, SidebarItemProps>(function Si
   )
 })
 
-export const SidebarMenuAction = forwardRef<HTMLButtonElement, SidebarMenuActionProps>(
+export const SidebarMenuAction = forwardRef<HTMLButtonElement, TSidebarMenuActionProps>(
   function SidebarMenuAction({ className, ...props }, ref) {
     return (
       <Button
@@ -145,7 +145,7 @@ export const SidebarMenuAction = forwardRef<HTMLButtonElement, SidebarMenuAction
   },
 )
 
-export const SidebarMenuBadge = forwardRef<HTMLSpanElement, SidebarMenuBadgeProps>(
+export const SidebarMenuBadge = forwardRef<HTMLSpanElement, TSidebarMenuBadgeProps>(
   function SidebarMenuBadge({ className, ...props }, ref) {
     return (
       <span

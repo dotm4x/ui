@@ -7,7 +7,7 @@ import { formatTime } from '../../../internal/primitives/media/format.js'
 import { useMediaStore } from '../../../internal/primitives/media/player.js'
 import { TimeSlider } from '../../../internal/primitives/media/time-slider.js'
 import { usePlaylist } from '../context.js'
-import type { AudioPlayerWaveformProps } from '../types.js'
+import type { TAudioPlayerWaveformProps } from '../types.js'
 
 /**
  * The shape of the audio, where a click, a drag, or the arrow keys seek. It
@@ -18,7 +18,7 @@ export function Waveform({
   className,
   height = 56,
   peaks,
-}: AudioPlayerWaveformProps): ReactElement {
+}: TAudioPlayerWaveformProps): ReactElement {
   const { labels, mediaElement, seekSeconds } = useMediaContext()
   const { index, tracks } = usePlaylist()
   const track = tracks[index]

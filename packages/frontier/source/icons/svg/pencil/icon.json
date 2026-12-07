@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "pencil",
-  "description": "Edits.",
-  "keywords": ["pencil", "edit", "write"],
-  "categories": ["actions"],
-  "aliases": ["edit", "edit-2", "edit-3"],
-  "useCases": []
-}

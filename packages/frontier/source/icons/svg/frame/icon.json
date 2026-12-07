@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "frame",
-  "description": "A frame.",
-  "keywords": ["frame", "crop", "layout"],
-  "categories": ["layout"],
-  "aliases": [],
-  "useCases": []
-}

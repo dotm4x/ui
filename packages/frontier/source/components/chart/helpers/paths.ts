@@ -1,8 +1,8 @@
 import { area, curveLinear, curveMonotoneX, curveStep, line } from 'd3-shape'
 
-import type { ChartCurve } from '../types.js'
+import type { TChartCurve } from '../types.js'
 
-export interface ChartPoint {
+export interface TChartPoint {
   readonly value: number | null
   readonly x: number
 }
@@ -15,12 +15,12 @@ const curves = {
 
 /** The path of a line through the points, with a gap wherever a point has no value. */
 export function buildLinePath(
-  points: readonly ChartPoint[],
+  points: readonly TChartPoint[],
   toY: (value: number) => number,
-  curve: ChartCurve,
+  curve: TChartCurve,
 ): string {
   return (
-    line<ChartPoint>()
+    line<TChartPoint>()
       .defined((point) => point.value !== null)
       .x((point) => point.x)
       .y((point) => toY(point.value ?? 0))
@@ -30,13 +30,13 @@ export function buildLinePath(
 
 /** The path of the region between a line through the points and a baseline. */
 export function buildAreaPath(
-  points: readonly ChartPoint[],
+  points: readonly TChartPoint[],
   toY: (value: number) => number,
   baseline: number,
-  curve: ChartCurve,
+  curve: TChartCurve,
 ): string {
   return (
-    area<ChartPoint>()
+    area<TChartPoint>()
       .defined((point) => point.value !== null)
       .x((point) => point.x)
       .y0(baseline)

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "layout-dashboard",
-  "description": "A dashboard.",
-  "keywords": ["layout dashboard", "overview", "widgets"],
-  "categories": ["layout"],
-  "aliases": [],
-  "useCases": []
-}

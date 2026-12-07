@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "layout-list",
-  "description": "A list layout.",
-  "keywords": ["layout list", "view"],
-  "categories": ["layout"],
-  "aliases": [],
-  "useCases": []
-}

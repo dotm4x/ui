@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "star-half",
-  "description": "Half a rating.",
-  "keywords": ["star half", "rating"],
-  "categories": ["status"],
-  "aliases": [],
-  "useCases": []
-}

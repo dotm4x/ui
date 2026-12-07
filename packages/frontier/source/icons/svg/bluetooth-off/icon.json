@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "bluetooth-off",
-  "description": "Bluetooth off.",
-  "keywords": ["bluetooth off", "wireless"],
-  "categories": ["devices"],
-  "aliases": [],
-  "useCases": []
-}

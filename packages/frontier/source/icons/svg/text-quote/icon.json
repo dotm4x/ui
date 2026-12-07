@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "text-quote",
-  "description": "A quotation.",
-  "keywords": ["text quote", "blockquote"],
-  "categories": ["text"],
-  "aliases": [],
-  "useCases": []
-}

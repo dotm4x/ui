@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "shield-lock",
-  "description": "A locked shield.",
-  "keywords": ["shield lock", "secure"],
-  "categories": ["security"],
-  "aliases": [],
-  "useCases": []
-}

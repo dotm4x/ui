@@ -3,8 +3,8 @@ import { expect, it } from 'vitest'
 import {
   groupTokens,
   searchTokens,
-  type TabId,
-} from '../../../source/components/theme-editor/token-groups.ts'
+  type TTabId,
+} from '../../../source/components/theme-editor/token-groups.js'
 
 const names = [
   '--frontier-color-primary',
@@ -15,7 +15,7 @@ const names = [
   '--frontier-blur-medium',
   '--frontier-something-new',
 ]
-const tabs: TabId[] = ['colors', 'typography', 'layout', 'effects']
+const tabs: TTabId[] = ['colors', 'typography', 'layout', 'effects']
 
 it('puts every variable in exactly one tab', () => {
   const placed = tabs.flatMap((tab) => groupTokens(names, tab).flatMap((group) => group.names))

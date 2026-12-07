@@ -1,19 +1,11 @@
 'use client'
 
 import {
-  type ButtonHTMLAttributes,
-  Children,
-  cloneElement,
   createContext,
   type CSSProperties,
-  type FocusEvent,
   forwardRef,
   type ForwardRefExoticComponent,
   type KeyboardEvent,
-  type MouseEvent,
-  type PointerEvent,
-  type ReactElement,
-  type Ref,
   type RefAttributes,
   useContext,
   useId,
@@ -23,18 +15,18 @@ import {
 import { classNames } from '../../internal/helpers/class-names.js'
 import { AnimatedHighlight } from '../../internal/primitives/animated-highlight/animated-highlight.js'
 
-import type { ChoiceGridItemProps, ChoiceGridPartProps, ChoiceGridProps } from './types.js'
+import type { TChoiceGridItemProps, TChoiceGridPartProps, TChoiceGridProps } from './types.js'
 
 import './choice-grid.css'
 
-interface ChoiceGridContext {
+interface TChoiceGridContext {
   value: string | undefined
   highlighted: string | undefined
   choose: (value: string) => void
   highlight: (value: string) => void
 }
 
-const choiceGridContext = createContext<ChoiceGridContext | null>(null)
+const choiceGridContext = createContext<TChoiceGridContext | null>(null)
 
 /** Where an arrow, Home, or End leads from one item, on a grid of that many columns. */
 function target(key: string, index: number, count: number, columns: number): number | undefined {
@@ -50,7 +42,7 @@ function target(key: string, index: number, count: number, columns: number): num
   return moves[key]
 }
 
-const ChoiceGridRoot = forwardRef<HTMLDivElement, ChoiceGridProps>(function ChoiceGrid(
+const ChoiceGridRoot = forwardRef<HTMLDivElement, TChoiceGridProps>(function ChoiceGrid(
   {
     value: controlled,
     defaultValue,
@@ -135,8 +127,8 @@ const ChoiceGridRoot = forwardRef<HTMLDivElement, ChoiceGridProps>(function Choi
   )
 })
 
-const Item = forwardRef<HTMLButtonElement, ChoiceGridItemProps>(function ChoiceGridItem(
-  { value = '', href, asChild, className, children, onClick, onFocus, onPointerEnter, ...props },
+const Item = forwardRef<HTMLButtonElement, TChoiceGridItemProps>(function ChoiceGridItem(
+  { value = '', href, className, children, onClick, onFocus, onPointerEnter, ...props },
   ref,
 ) {
   const grid = useContext(choiceGridContext)
@@ -144,36 +136,6 @@ const Item = forwardRef<HTMLButtonElement, ChoiceGridItemProps>(function ChoiceG
 
   if (!grid) {
     throw new Error('ChoiceGrid.Item must be inside ChoiceGrid')
-  }
-
-  if (asChild) {
-    // The card is the child itself, so that a router's link keeps its own way of going there.
-    const child = Children.only(children) as ReactElement<
-      ButtonHTMLAttributes<HTMLButtonElement> & { ref?: Ref<HTMLButtonElement> }
-    >
-
-    return cloneElement(child, {
-      ...props,
-      ...child.props,
-      ref: ref ?? child.props.ref,
-      className: classNames('frontier-choice-grid__item', className, child.props.className),
-      'data-choice': '',
-      'data-highlighted': grid.highlighted === id ? '' : undefined,
-      onClick: (event: MouseEvent<HTMLButtonElement>) => {
-        child.props.onClick?.(event)
-        onClick?.(event)
-      },
-      onFocus: (event: FocusEvent<HTMLButtonElement>) => {
-        child.props.onFocus?.(event)
-        onFocus?.(event)
-        grid.highlight(id)
-      },
-      onPointerEnter: (event: PointerEvent<HTMLButtonElement>) => {
-        child.props.onPointerEnter?.(event)
-        onPointerEnter?.(event)
-        grid.highlight(id)
-      },
-    } as Partial<ButtonHTMLAttributes<HTMLButtonElement>>)
   }
 
   if (href !== undefined) {
@@ -231,7 +193,7 @@ const Item = forwardRef<HTMLButtonElement, ChoiceGridItemProps>(function ChoiceG
 
 // Spans, because a button only holds phrasing content.
 const part = (name: string, displayName: string) => {
-  const Part = forwardRef<HTMLSpanElement, ChoiceGridPartProps>(function Part(
+  const Part = forwardRef<HTMLSpanElement, TChoiceGridPartProps>(function Part(
     { className, ...props },
     ref,
   ) {
@@ -248,8 +210,8 @@ const part = (name: string, displayName: string) => {
   return Part
 }
 
-export interface ChoiceGridComponent extends ForwardRefExoticComponent<
-  ChoiceGridProps & RefAttributes<HTMLDivElement>
+export interface TChoiceGridComponent extends ForwardRefExoticComponent<
+  TChoiceGridProps & RefAttributes<HTMLDivElement>
 > {
   /** One option: a button that holds its picture and its words, or a link when it has `href`. */
   Item: typeof Item
@@ -262,7 +224,7 @@ export interface ChoiceGridComponent extends ForwardRefExoticComponent<
 }
 
 /** Cards to choose one of, by looking: a highlight glides to the one under the pointer or focus. */
-export const ChoiceGrid: ChoiceGridComponent = Object.assign(ChoiceGridRoot, {
+export const ChoiceGrid: TChoiceGridComponent = Object.assign(ChoiceGridRoot, {
   Item,
   Media: part('media', 'ChoiceGrid.Media'),
   Title: part('title', 'ChoiceGrid.Title'),

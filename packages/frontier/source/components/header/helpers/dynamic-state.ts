@@ -1,4 +1,4 @@
-import type { DynamicHeaderState, ScrollTracker } from '../types.js'
+import type { TDynamicHeaderState, TScrollTracker } from '../types.js'
 
 /** Scroll offset at which a dynamic header stops being attached to the top. */
 export const scrollThreshold = 80
@@ -15,11 +15,11 @@ const revealDistance = 16
  * the header.
  */
 export function reduceDynamicHeaderState(
-  state: DynamicHeaderState,
+  state: TDynamicHeaderState,
   scrollY: number,
-  tracker: ScrollTracker,
+  tracker: TScrollTracker,
   hide: boolean,
-): DynamicHeaderState {
+): TDynamicHeaderState {
   const next = resolveNextState(state, scrollY, tracker, hide)
   if (next !== state) {
     tracker.distance = 0
@@ -29,11 +29,11 @@ export function reduceDynamicHeaderState(
 }
 
 function resolveNextState(
-  state: DynamicHeaderState,
+  state: TDynamicHeaderState,
   scrollY: number,
-  tracker: ScrollTracker,
+  tracker: TScrollTracker,
   hide: boolean,
-): DynamicHeaderState {
+): TDynamicHeaderState {
   const delta = scrollY - tracker.lastY
   tracker.lastY = scrollY
 

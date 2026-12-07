@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "cloud-off",
-  "description": "No cloud.",
-  "keywords": ["cloud off", "offline"],
-  "categories": ["objects"],
-  "aliases": [],
-  "useCases": []
-}

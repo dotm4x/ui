@@ -1,5 +1,3 @@
-import { readDuration } from '../../../internal/helpers/read-duration.js'
-
 /**
  * The transform that puts something drawn in `to` over `from`. `aspect` is the
  * shape of the model: the viewer fits that shape inside its box, so it grows with
@@ -34,12 +32,12 @@ export async function fly(
   }
 
   const style = getComputedStyle(element)
-  const duration = readDuration(style.getPropertyValue(`--frontier-duration-${motion}`))
+  const duration = Number.parseFloat(style.getPropertyValue(`--frontier-duration-${motion}`))
   const easing = style.getPropertyValue('--frontier-easing-emphasized-decelerate').trim()
   const animation = element.animate(
     frames.map((transform) => ({ transform })),
     {
-      duration: duration ?? 0,
+      duration: Number.isFinite(duration) ? duration : 0,
       easing: easing || 'ease',
       fill: motion === 'exit' ? 'forwards' : 'none',
     },
@@ -69,7 +67,7 @@ export function afterFrames(count: number): Promise<void> {
   })
 }
 
-export interface PictureOptions {
+export interface TPictureOptions {
   idealAspect: boolean
   mimeType: string
   qualityArgument: number
@@ -80,7 +78,7 @@ export interface PictureOptions {
  * be drawn, or nothing if the viewer cannot make one.
  */
 export async function takePicture(viewer: {
-  toBlob?: ((options: PictureOptions) => Promise<Blob>) | undefined
+  toBlob?: ((options: TPictureOptions) => Promise<Blob>) | undefined
 }): Promise<HTMLImageElement | undefined> {
   const blob = await viewer.toBlob?.({
     idealAspect: true,

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "book-open",
-  "description": "An open book.",
-  "keywords": ["book open", "read", "docs"],
-  "categories": ["content"],
-  "aliases": [],
-  "useCases": []
-}

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "zap-off",
-  "description": "Power off.",
-  "keywords": ["zap off", "disabled"],
-  "categories": ["status"],
-  "aliases": [],
-  "useCases": []
-}

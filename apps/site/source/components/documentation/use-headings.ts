@@ -2,12 +2,12 @@ import { type RefObject, useEffect, useMemo, useState } from 'react'
 
 import {
   collectHeadings,
-  type Heading,
-  type HeadingBranch,
   nestHeadings,
-} from '#/documentation/headings.ts'
+  type THeading,
+  type THeadingBranch,
+} from '#/documentation/headings.js'
 
-function sameHeadings(a: Heading[], b: Heading[]): boolean {
+function sameHeadings(a: THeading[], b: THeading[]): boolean {
   return a.length === b.length && a.every((heading, index) => heading.id === b[index]?.id)
 }
 
@@ -15,8 +15,8 @@ function sameHeadings(a: Heading[], b: Heading[]): boolean {
  * Lists the headings of the rendered content. The content loads lazily, so the
  * list updates whenever the content changes.
  */
-export function useHeadings(content: RefObject<HTMLElement | null>): HeadingBranch[] {
-  const [headings, setHeadings] = useState<Heading[]>([])
+export function useHeadings(content: RefObject<HTMLElement | null>): THeadingBranch[] {
+  const [headings, setHeadings] = useState<THeading[]>([])
 
   useEffect(() => {
     const element = content.current

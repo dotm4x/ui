@@ -1,1 +1,1 @@
-export { TokenReference } from './token-reference.tsx'
+export { TokenReference } from './token-reference.js'

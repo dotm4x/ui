@@ -4,22 +4,29 @@ import { type ReactElement, useState } from 'react'
 import { Button } from '../button/button.js'
 import { Input } from '../input/input.js'
 
-import { Tour } from './tour.js'
+import { Tour, type TTourStep } from './tour.js'
 
-const steps = (
-  <>
-    <Tour.Step title="Welcome">A short walk through this page. It takes a minute.</Tour.Step>
-    <Tour.Step target="#tour-search" title="Find anything">
-      Search by name, tag, or person.
-    </Tour.Step>
-    <Tour.Step side="right" target="#tour-create" title="Start something">
-      Make a new project here.
-    </Tour.Step>
-    <Tour.Step align="end" side="top" target="#tour-help" title="Ask for help">
-      You can see this tour again from here.
-    </Tour.Step>
-  </>
-)
+const steps: readonly TTourStep[] = [
+  { title: 'Welcome', description: 'A short walk through this page. It takes a minute.' },
+  {
+    target: '#tour-search',
+    title: 'Find anything',
+    description: 'Search by name, tag, or person.',
+  },
+  {
+    target: '#tour-create',
+    title: 'Start something',
+    description: 'Make a new project here.',
+    side: 'right',
+  },
+  {
+    target: '#tour-help',
+    title: 'Ask for help',
+    description: 'You can see this tour again from here.',
+    side: 'top',
+    align: 'end',
+  },
+]
 
 function Example(): ReactElement {
   const [open, setOpen] = useState(false)
@@ -40,9 +47,7 @@ function Example(): ReactElement {
       >
         Take the tour
       </Button>
-      <Tour open={open} onOpenChange={setOpen}>
-        {steps}
-      </Tour>
+      <Tour open={open} steps={steps} onOpenChange={setOpen} />
     </div>
   )
 }
@@ -59,11 +64,11 @@ const meta = {
       },
     },
   },
-  args: { children: steps },
+  args: { steps },
 } satisfies Meta<typeof Tour>
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: StoryCase = { render: () => <Example /> }
+export const Default: TStory = { render: () => <Example /> }

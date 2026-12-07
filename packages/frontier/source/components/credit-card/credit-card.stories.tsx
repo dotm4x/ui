@@ -57,9 +57,9 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: {
     docs: {
       description: { story: 'Shows a masked Visa card, with the network read from the number.' },
@@ -67,42 +67,42 @@ export const Default: StoryCase = {
   },
 }
 
-export const Mastercard: StoryCase = {
+export const Mastercard: TStory = {
   args: { number: '5555 5555 5555 4444' },
   parameters: {
     docs: { description: { story: 'Shows the Mastercard logo, read from the number.' } },
   },
 }
 
-export const Accent: StoryCase = {
+export const Accent: TStory = {
   args: { accent: '#5b3fc4', number: '5555 5555 5555 4444' },
   parameters: {
     docs: { description: { story: 'Tints the card with any color through `accent`.' } },
   },
 }
 
-export const Inverse: StoryCase = {
+export const Inverse: TStory = {
   args: { variant: 'inverse' },
   parameters: {
     docs: { description: { story: 'Flips the card against the theme, dark in light mode.' } },
   },
 }
 
-export const Subtle: StoryCase = {
+export const Subtle: TStory = {
   args: { variant: 'subtle' },
   parameters: {
     docs: { description: { story: 'Uses the surface color with a border for a quiet card.' } },
   },
 }
 
-export const Monochrome: StoryCase = {
+export const Monochrome: TStory = {
   args: { monochrome: true },
   parameters: {
     docs: { description: { story: 'Draws the network logo in the text color.' } },
   },
 }
 
-export const Unmasked: StoryCase = {
+export const Unmasked: TStory = {
   args: { masked: false },
   parameters: {
     docs: {
@@ -111,7 +111,7 @@ export const Unmasked: StoryCase = {
   },
 }
 
-export const Networks: StoryCase = {
+export const Networks: TStory = {
   render: (args) => (
     <div style={{ display: 'grid', gap: '1rem', gridTemplateColumns: 'repeat(2, max-content)' }}>
       <CreditCard {...args} size="small" brand="visa" />
@@ -129,7 +129,7 @@ export const Networks: StoryCase = {
   },
 }
 
-export const Sizes: StoryCase = {
+export const Sizes: TStory = {
   render: (args) => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'center' }}>
       <CreditCard {...args} size="small" />
@@ -142,7 +142,7 @@ export const Sizes: StoryCase = {
   },
 }
 
-export const CustomLogo: StoryCase = {
+export const CustomLogo: TStory = {
   args: {
     logo: <strong>Local Pay</strong>,
   },

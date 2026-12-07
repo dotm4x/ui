@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "folder-check",
-  "description": "A checked folder.",
-  "keywords": ["folder check", "directory"],
-  "categories": ["files"],
-  "aliases": [],
-  "useCases": []
-}

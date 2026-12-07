@@ -15,14 +15,14 @@ const data = [
 function renderChart(
   marks: React.ReactNode,
   props: Partial<Parameters<typeof Chart.Plot>[0]> = {},
-  rootProps: Partial<Parameters<typeof Chart>[0]> = {},
+  rootProps: Partial<Parameters<typeof Chart.Root>[0]> = {},
 ) {
   return render(
-    <Chart data={data} xKey="day" {...rootProps}>
+    <Chart.Root data={data} xKey="day" {...rootProps}>
       <Chart.Plot aria-label="Visits by day" width={400} height={200} {...props}>
         {marks}
       </Chart.Plot>
-    </Chart>,
+    </Chart.Root>,
   )
 }
 
@@ -77,13 +77,13 @@ describe('Chart', () => {
 
   it('lists every series in the legend with its color', () => {
     const { container } = render(
-      <Chart
+      <Chart.Root
         data={data}
         xKey="day"
         config={{ visits: { label: 'Visits' }, goal: { label: 'Goal', color: 'red' } }}
       >
         <Chart.Legend />
-      </Chart>,
+      </Chart.Root>,
     )
 
     const items = container.querySelectorAll<HTMLElement>('.frontier-chart__legend-item')
@@ -145,11 +145,11 @@ describe('Chart', () => {
       visits: index,
     }))
     const { container } = render(
-      <Chart data={many} xKey="day">
+      <Chart.Root data={many} xKey="day">
         <Chart.Plot aria-label="Many" width={140} height={120}>
           <Chart.XAxis />
         </Chart.Plot>
-      </Chart>,
+      </Chart.Root>,
     )
 
     expect(container.querySelectorAll('.frontier-chart__axis--x text').length).toBeLessThan(12)
@@ -185,11 +185,11 @@ describe('Chart', () => {
     expect(horizontal).toBeGreaterThan(1)
 
     rerender(
-      <Chart data={data} xKey="day">
+      <Chart.Root data={data} xKey="day">
         <Chart.Plot aria-label="Visits by day" width={400} height={200}>
           <Chart.Grid vertical />
         </Chart.Plot>
-      </Chart>,
+      </Chart.Root>,
     )
 
     expect(container.querySelectorAll('.frontier-chart__grid line')).toHaveLength(horizontal + 4)
@@ -270,7 +270,7 @@ describe('Chart', () => {
 
   it('renders without data', () => {
     const { container } = render(
-      <Chart data={[]} xKey="day">
+      <Chart.Root data={[]} xKey="day">
         <Chart.Plot aria-label="Empty" width={400} height={200}>
           <Chart.Grid />
           <Chart.XAxis />
@@ -279,7 +279,7 @@ describe('Chart', () => {
           <Chart.Line dataKey="visits" />
           <Chart.Area dataKey="visits" />
         </Chart.Plot>
-      </Chart>,
+      </Chart.Root>,
     )
 
     expect(screen.getByRole('img', { name: 'Empty' })).toBeInTheDocument()
@@ -290,9 +290,9 @@ describe('Chart', () => {
     const rootRef = createRef<HTMLDivElement>()
     const plotRef = createRef<HTMLDivElement>()
     render(
-      <Chart ref={rootRef} data={data} xKey="day" className="custom" data-testid="root">
+      <Chart.Root ref={rootRef} data={data} xKey="day" className="custom" data-testid="root">
         <Chart.Plot ref={plotRef} aria-label="Visits" width={400} data-testid="plot" />
-      </Chart>,
+      </Chart.Root>,
     )
 
     expect(rootRef.current).toBe(screen.getByTestId('root'))
@@ -303,12 +303,12 @@ describe('Chart', () => {
   it('requires its parts to be inside the right parent', () => {
     vi.spyOn(console, 'error').mockImplementation(() => undefined)
 
-    expect(() => render(<Chart.Plot aria-label="x" />)).toThrow('inside Chart')
+    expect(() => render(<Chart.Plot aria-label="x" />)).toThrow('inside Chart.Root')
     expect(() =>
       render(
-        <Chart data={data} xKey="day">
+        <Chart.Root data={data} xKey="day">
           <Chart.Grid />
-        </Chart>,
+        </Chart.Root>,
       ),
     ).toThrow('inside Chart.Plot')
 

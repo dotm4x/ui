@@ -3,11 +3,11 @@ import { join } from 'node:path'
 
 import type { ReactElement } from 'react'
 
-import { demoLocation } from '#/documentation/demos.ts'
-import { contentDirectory } from '#/documentation/pages.ts'
-import type { DocumentationPage } from '#/documentation/types.ts'
+import { demoLocation } from '#/documentation/demos.js'
+import { contentDirectory } from '#/documentation/pages.js'
+import type { TDocumentationPage } from '#/documentation/types.js'
 
-import { DemoView } from './demo-view.tsx'
+import { DemoView } from './demo-view.js'
 
 /**
  * A live example with its source. `name` is the camelCase name of a file in the page's `demos`
@@ -17,7 +17,7 @@ export async function Demo({
   page,
   name,
 }: {
-  page: DocumentationPage
+  page: TDocumentationPage
   name: string
 }): Promise<ReactElement> {
   const { directory, file } = demoLocation(page, name)

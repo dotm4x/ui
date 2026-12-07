@@ -2,10 +2,10 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
-type ThemeMode = 'light' | 'dark'
+type TThemeMode = 'light' | 'dark'
 
 /** The result of one contrast requirement in one mode. */
-export interface Check {
+export interface TCheck {
   /** Role of the foreground color, without the `--frontier-color-` prefix. */
   foreground: string
   /** Role of the background color, without the `--frontier-color-` prefix. */
@@ -18,21 +18,21 @@ export interface Check {
 }
 
 /** The color roles of a mode, resolved, and how they measure up. */
-export interface ModeReport {
+export interface TModeReport {
   colors: { [role: string]: string }
-  checks: Check[]
+  checks: TCheck[]
 }
 
 const rolePrefix = '--frontier-color-'
 
 /** One rule of a stylesheet: its selectors and the custom properties it declares. */
-export interface Block {
+export interface TBlock {
   selectors: string[]
   declarations: { [property: string]: string }
 }
 
 /** The custom properties that a stylesheet declares, grouped by where they apply. */
-export interface Collected {
+export interface TCollected {
   /** Declared for every mode: the palette, or the values of a theme before its dark overrides. */
   shared: { [property: string]: string }
   /** Declared only for the light mode. */
@@ -41,7 +41,7 @@ export interface Collected {
   dark: { [property: string]: string }
 }
 
-interface Color {
+interface TColor {
   r: number
   g: number
   b: number
@@ -77,12 +77,12 @@ export const contrastRequirements: readonly (readonly [string, string, number])[
 ]
 
 /** Reads the rules of a stylesheet that declare custom properties. Comments are ignored. */
-export function parseBlocks(css: string): Block[] {
+export function parseBlocks(css: string): TBlock[] {
   // An import is not part of the selector that follows it, and would get that block skipped.
   const source = css
     .replaceAll(/\/\*[\s\S]*?\*\//g, '')
     .replaceAll(/@import\s+(?:url\([^)]*\)|'[^']*'|"[^"]*")[^;]*;/g, '')
-  const blocks: Block[] = []
+  const blocks: TBlock[] = []
 
   for (const match of source.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
     const selectorText = match[1]?.trim()
@@ -121,7 +121,7 @@ export function parseBlocks(css: string): Block[] {
   return blocks
 }
 
-function groupOf(block: Block): keyof Collected {
+function groupOf(block: TBlock): keyof TCollected {
   if (block.selectors.some((selector) => selector.includes("[data-mode='dark']"))) {
     return 'dark'
   }
@@ -134,8 +134,8 @@ function groupOf(block: Block): keyof Collected {
 }
 
 /** Groups the declarations of blocks by the mode they apply to, keeping their order. */
-export function collect(blocks: readonly Block[]): Collected {
-  const collected: Collected = { shared: {}, light: {}, dark: {} }
+export function collect(blocks: readonly TBlock[]): TCollected {
+  const collected: TCollected = { shared: {}, light: {}, dark: {} }
 
   for (const block of blocks) {
     Object.assign(collected[groupOf(block)], block.declarations)
@@ -165,7 +165,7 @@ export function resolveValue(
   })
 }
 
-const named: { [name: string]: Color } = {
+const named: { [name: string]: TColor } = {
   white: { r: 255, g: 255, b: 255, a: 1 },
   black: { r: 0, g: 0, b: 0, a: 1 },
   transparent: { r: 0, g: 0, b: 0, a: 0 },
@@ -194,7 +194,7 @@ function splitArguments(text: string): string[] {
 }
 
 /** Mixes two colors as `color-mix(in srgb, …)` does, with premultiplied alpha. */
-function mixColors(inside: string): Color | undefined {
+function mixColors(inside: string): TColor | undefined {
   const [space, ...sides] = splitArguments(inside)
 
   if (space !== 'in srgb' || sides.length !== 2) {
@@ -237,7 +237,7 @@ function mixColors(inside: string): Color | undefined {
 }
 
 /** Reads a hex, `rgb()`, `rgba()`, or `color-mix(in srgb, …)` color. */
-export function parseColor(value: string): Color {
+export function parseColor(value: string): TColor {
   const text = value.trim().toLowerCase()
   const hex = /^#([0-9a-f]{3,8})$/.exec(text)?.[1]
 
@@ -272,7 +272,7 @@ export function parseColor(value: string): Color {
   throw new Error(`Cannot read the color ${value}.`)
 }
 
-function over(top: Color, bottom: Color): Color {
+function over(top: TColor, bottom: TColor): TColor {
   const a = top.a + bottom.a * (1 - top.a)
 
   if (a === 0) {
@@ -292,7 +292,7 @@ function channelLuminance(value: number): number {
 }
 
 /** The relative luminance of an opaque color, as WCAG defines it. */
-export function luminance(color: Color): number {
+export function luminance(color: TColor): number {
   return (
     0.2126 * channelLuminance(color.r) +
     0.7152 * channelLuminance(color.g) +
@@ -301,7 +301,7 @@ export function luminance(color: Color): number {
 }
 
 /** The WCAG contrast ratio of a foreground over a background, from 1 to 21. */
-export function contrastRatio(foreground: Color, background: Color): number {
+export function contrastRatio(foreground: TColor, background: TColor): number {
   const first = luminance(over(foreground, background))
   const second = luminance(background)
   const lighter = Math.max(first, second)
@@ -312,9 +312,9 @@ export function contrastRatio(foreground: Color, background: Color): number {
 
 /** The custom properties that apply in a mode: the base theme, then the theme over it. */
 export function modeVariables(
-  mode: ThemeMode,
-  base: Collected,
-  theme?: Collected,
+  mode: TThemeMode,
+  base: TCollected,
+  theme?: TCollected,
 ): { [property: string]: string } {
   const variables = { ...base.shared, ...base[mode] }
 
@@ -326,7 +326,7 @@ export function modeVariables(
 }
 
 /** Resolves the color roles of a mode and measures every contrast requirement. */
-export function reportMode(variables: { [property: string]: string }): ModeReport {
+export function reportMode(variables: { [property: string]: string }): TModeReport {
   const colors: { [role: string]: string } = {}
 
   for (const [property, value] of Object.entries(variables)) {
@@ -336,7 +336,7 @@ export function reportMode(variables: { [property: string]: string }): ModeRepor
   }
 
   const background = parseColor(colors.background ?? '')
-  const checks: Check[] = contrastRequirements.map(([foreground, behind, minimum]) => {
+  const checks: TCheck[] = contrastRequirements.map(([foreground, behind, minimum]) => {
     const foregroundValue = colors[foreground]
     const behindValue = colors[behind]
 
@@ -365,7 +365,7 @@ export function reportMode(variables: { [property: string]: string }): ModeRepor
  * Lists the color roles that a theme changes in one mode only, or that the system does not have. A
  * role it leaves out of both modes is inherited from the default theme.
  */
-export function findRoleProblems(base: Collected, theme: Collected): string[] {
+export function findRoleProblems(base: TCollected, theme: TCollected): string[] {
   const roles = Object.keys(base.light).filter((property) => property.startsWith(rolePrefix))
   const light = new Set(Object.keys({ ...theme.shared, ...theme.light }))
   const dark = new Set(Object.keys(theme.dark))
@@ -388,7 +388,7 @@ export function findRoleProblems(base: Collected, theme: Collected): string[] {
   return problems
 }
 
-function readBase(): Collected {
+function readBase(): TCollected {
   // Found when asked for, not on import: the MCP server imports the checks where there are no files.
   const packages = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..')
   const tokensRoot = join(packages, 'frontier', 'source', 'styles', 'tokens')
@@ -400,13 +400,13 @@ function readBase(): Collected {
   return collect(blocks)
 }
 
-interface Target {
+interface TTarget {
   name: string
   stylesheet: string
 }
 
 /** The stylesheets named on the command line. A theme is named after its file. */
-function findTargets(args: readonly string[]): Target[] {
+function findTargets(args: readonly string[]): TTarget[] {
   return args.map((file) => {
     const stylesheet = resolve(file)
 
@@ -419,7 +419,7 @@ function describeError(error: unknown): string {
 }
 
 /** Lists what is wrong with a theme: the roles it changes in one mode only, and the contrasts it misses. */
-function checkTarget({ stylesheet }: Target, base: Collected): string[] {
+function checkTarget({ stylesheet }: TTarget, base: TCollected): string[] {
   const problems: string[] = []
   const theme = collect(parseBlocks(readFileSync(stylesheet, 'utf8')))
 

@@ -1,14 +1,12 @@
 import { Autocomplete as BaseAutocomplete } from '@base-ui/react/autocomplete'
 import { type ReactElement, useCallback, useMemo, useState } from 'react'
 
-import { useMessages } from '../../../internal/i18n/messages.js'
 import { AutoSize } from '../../../internal/primitives/auto-size/auto-size.js'
 import { Dialog } from '../../dialog/dialog.js'
-import { commandContext, type CommandContextValue } from '../context.js'
+import { commandContext, type TCommandContextValue } from '../context.js'
 import { isGroupedCommandList, matchesCommandQuery } from '../helpers/filter.js'
 import { useCommandShortcut } from '../hooks/use-command-shortcut.js'
-import { messages } from '../messages.js'
-import type { CommandDialogProps, CommandRootProps } from '../types.js'
+import type { TCommandDialogProps, TCommandRootProps } from '../types.js'
 
 import { CommandEmpty } from './group.js'
 import { CommandInput } from './input.js'
@@ -17,11 +15,10 @@ import { CommandList } from './list.js'
 export function CommandRoot({
   items,
   filter = matchesCommandQuery,
-  limit,
   onItemSelect,
   children,
-}: CommandRootProps): ReactElement {
-  const contextValue = useMemo<CommandContextValue>(
+}: TCommandRootProps): ReactElement {
+  const contextValue = useMemo<TCommandContextValue>(
     () => ({
       selectItem: (item) => {
         onItemSelect?.()
@@ -46,13 +43,12 @@ export function CommandRoot({
     </AutoSize>
   )
 
-  // The list is always on show. Otherwise it counts as closed until typed in, and nothing highlights.
   const root = isGroupedCommandList(items) ? (
-    <BaseAutocomplete.Root open inline items={items} filter={filter} limit={limit}>
+    <BaseAutocomplete.Root items={items} filter={filter}>
       {content}
     </BaseAutocomplete.Root>
   ) : (
-    <BaseAutocomplete.Root open inline items={items} filter={filter} limit={limit}>
+    <BaseAutocomplete.Root items={items} filter={filter}>
       {content}
     </BaseAutocomplete.Root>
   )
@@ -69,16 +65,12 @@ export function CommandDialog({
   defaultOpen = false,
   onOpenChange,
   shortcut = 'Mod+K',
-  label: labelProp,
+  label = 'Command palette',
   size = 'medium',
   items,
   filter,
-  limit,
   children,
-}: CommandDialogProps): ReactElement {
-  const text = useMessages(messages)
-  const label = labelProp ?? text.palette
-
+}: TCommandDialogProps): ReactElement {
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen)
   const controlled = open !== undefined
   const openState = open ?? uncontrolledOpen
@@ -110,7 +102,7 @@ export function CommandDialog({
         aria-label={label}
         className="frontier-command__dialog"
       >
-        <CommandRoot items={items} filter={filter} limit={limit} onItemSelect={closePalette}>
+        <CommandRoot items={items} filter={filter} onItemSelect={closePalette}>
           {children}
         </CommandRoot>
       </Dialog.Content>

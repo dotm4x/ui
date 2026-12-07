@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "japanese-yen",
-  "description": "Yen.",
-  "keywords": ["japanese yen", "currency"],
-  "categories": ["commerce"],
-  "aliases": [],
-  "useCases": []
-}

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "message-circle-heart",
-  "description": "A loved chat.",
-  "keywords": ["message circle heart", "chat"],
-  "categories": ["communication"],
-  "aliases": [],
-  "useCases": []
-}

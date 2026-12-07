@@ -1,8 +1,8 @@
 import { createAnimatedIcon } from '../../create-animated-icon.js'
 import { ownMotion } from '../../svg/redo/animation.js'
-import type { IconNode } from '../../types.js'
+import type { TIconNode } from '../../types.js'
 
-const iconNode: IconNode = [
+const iconNode: TIconNode = [
   ['path', { d: 'm15 14 5-5-5-5' }],
   ['path', { d: 'M20 9H9.500a5.500 5.500 0 0 0 0 11H13' }],
 ]

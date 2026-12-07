@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "map-pin-check",
-  "description": "A confirmed place.",
-  "keywords": ["map pin check", "location"],
-  "categories": ["navigation"],
-  "aliases": [],
-  "useCases": []
-}

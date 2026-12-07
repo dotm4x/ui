@@ -1,9 +1,9 @@
 import { AsYouType, getCountries, getCountryCallingCode } from 'libphonenumber-js'
 
-import type { PhoneCountry } from '../types.js'
+import type { TPhoneCountry } from '../types.js'
 
-export interface PhoneState {
-  country: PhoneCountry
+export interface TPhoneState {
+  country: TPhoneCountry
   /** What the field shows. */
   text: string
   /** The E.164 number, or empty. */
@@ -11,7 +11,7 @@ export interface PhoneState {
 }
 
 /** The flag emoji of a country: its two letters as regional indicators. */
-export function getFlag(country: PhoneCountry): string {
+export function getFlag(country: TPhoneCountry): string {
   // Country codes are two ASCII letters.
   return String.fromCodePoint(127397 + country.charCodeAt(0), 127397 + country.charCodeAt(1))
 }
@@ -20,7 +20,7 @@ export function getFlag(country: PhoneCountry): string {
  * Reads what was typed. A leading `+` writes the whole international number and
  * picks its country; anything else is a national number of the selected one.
  */
-export function readPhone(typed: string, country: PhoneCountry): PhoneState {
+export function readPhone(typed: string, country: TPhoneCountry): TPhoneState {
   const international = typed.trimStart().startsWith('+')
   const digits = typed.replace(/\D/g, '')
 
@@ -39,7 +39,7 @@ export function readPhone(typed: string, country: PhoneCountry): PhoneState {
 }
 
 /** What the field shows for an E.164 number, keeping the country when it shares the code. */
-export function showPhone(value: string, country: PhoneCountry): PhoneState {
+export function showPhone(value: string, country: TPhoneCountry): TPhoneState {
   if (!value) {
     return { country, text: '', value: '' }
   }

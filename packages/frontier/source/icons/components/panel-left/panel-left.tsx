@@ -1,8 +1,8 @@
 import { createAnimatedIcon } from '../../create-animated-icon.js'
 import { ownMotion } from '../../svg/panel-left/animation.js'
-import type { IconNode } from '../../types.js'
+import type { TIconNode } from '../../types.js'
 
-const iconNode: IconNode = [
+const iconNode: TIconNode = [
   ['rect', { x: 3, y: 4, width: 18, height: 16, rx: 2 }],
   ['path', { d: 'M9 4v16' }],
 ]

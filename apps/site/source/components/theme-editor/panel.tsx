@@ -3,19 +3,19 @@
 import {
   accents,
   answerOf,
-  type Choice,
   corners,
   customAccent,
   density,
   motion,
   shadows,
+  type TChoice,
   withAccent,
   withAnswer,
 } from '@frontier/themes/options'
-import type { Mode, Theme } from '@frontier/themes/theme'
+import type { TMode, TTheme } from '@frontier/themes/theme'
 import {
   Button,
-  ColorPanel,
+  ColorPicker,
   Input,
   Plus,
   Popover,
@@ -26,12 +26,12 @@ import {
 } from '@rayscale/frontier'
 import { type ReactElement, type ReactNode, useState } from 'react'
 
-import type { Token } from '#/components/token-reference/tokens.ts'
+import type { TToken } from '#/components/token-reference/tokens.js'
 
-import { FontPicker } from './font-picker.tsx'
-import { LiveColorPicker } from './live-color-picker.tsx'
-import { groupTokens, searchTokens } from './token-groups.ts'
-import { Variables } from './variables.tsx'
+import { FontPicker } from './font-picker.js'
+import { LiveColorPicker } from './live-color-picker.js'
+import { groupTokens, searchTokens } from './token-groups.js'
+import { Variables } from './variables.js'
 
 function Section({ title, children }: { title: string; children: ReactNode }): ReactElement {
   return (
@@ -52,11 +52,11 @@ export function Panel({
   valueOf,
   onSet,
 }: {
-  theme: Theme
-  onChange: (theme: Theme) => void
-  mode: Mode
+  theme: TTheme
+  onChange: (theme: TTheme) => void
+  mode: TMode
   onPreview: (values: { [token: string]: string }) => void
-  tokens: readonly Token[]
+  tokens: readonly TToken[]
   valueOf: (token: string) => string
   onSet: (token: string, value: string | undefined) => void
 }): ReactElement {
@@ -70,24 +70,17 @@ export function Panel({
     (item) => item.colors.light['--frontier-color-primary'] === primary,
   )?.name
 
-  const segmented = (choice: Choice) => (
+  const segmented = (choice: TChoice) => (
     <Section title={choice.label}>
       <SegmentedControl
         aria-label={choice.label}
+        options={choice.options.map(({ label, value }) => ({ label, value }))}
         size="small"
         value={answerOf(theme, choice) ?? ''}
-        onValueChange={(value) => {
+        onChange={(value) => {
           onChange(withAnswer(theme, choice, value))
         }}
-      >
-        {choice.options
-          .map(({ label, value }) => ({ label, value }))
-          .map(({ label, ...option }) => (
-            <SegmentedControl.Item key={option.value} {...option}>
-              {label}
-            </SegmentedControl.Item>
-          ))}
-      </SegmentedControl>
+      />
     </Section>
   )
 
@@ -117,7 +110,7 @@ export function Panel({
             <div className="theme-editor__tab">
               <Section title="Accent">
                 <div className="theme-editor__accents">
-                  <ColorPanel.Swatches
+                  <ColorPicker.Swatches
                     className="theme-editor__swatches"
                     colors={accents.map((item) => item.swatch)}
                     format="hex"
@@ -159,9 +152,9 @@ export function Panel({
                         }}
                       >
                         <div className="theme-editor__picker">
-                          <ColorPanel.Area />
-                          <ColorPanel.Slider channel="hue" />
-                          <ColorPanel.Input label="Accent color" />
+                          <ColorPicker.Area />
+                          <ColorPicker.Slider channel="hue" />
+                          <ColorPicker.Input label="Accent color" />
                         </div>
                       </LiveColorPicker>
                     </Popover.Content>

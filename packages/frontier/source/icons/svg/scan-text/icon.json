@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "scan-text",
-  "description": "Scans text.",
-  "keywords": ["scan text", "ocr"],
-  "categories": ["actions"],
-  "aliases": [],
-  "useCases": []
-}

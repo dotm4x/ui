@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "maximize-2",
-  "description": "Expands.",
-  "keywords": ["maximize 2", "fullscreen"],
-  "categories": ["actions"],
-  "aliases": [],
-  "useCases": []
-}

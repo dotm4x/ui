@@ -1,10 +1,10 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
-import { ChoiceGrid, type ChoiceGridProps } from '../../../source/components/choice-grid/index.js'
+import { ChoiceGrid, type TChoiceGridProps } from '../../../source/components/choice-grid/index.js'
 
-const setup = (props: ChoiceGridProps = {}) => {
+const setup = (props: TChoiceGridProps = {}) => {
   render(
     <ChoiceGrid aria-label="Views" {...props}>
       {['Cards', 'Pricing', 'Store'].map((name) => (
@@ -101,26 +101,5 @@ describe('ChoiceGrid links', () => {
     await user.hover(link)
 
     expect(link.parentElement).toHaveAttribute('data-highlighted')
-  })
-
-  it('makes the only child the card with asChild', () => {
-    const press = vi.fn()
-    render(
-      <ChoiceGrid aria-label="Icons">
-        <ChoiceGrid.Item asChild onClick={press}>
-          <a className="own" href="#activity">
-            activity
-          </a>
-        </ChoiceGrid.Item>
-      </ChoiceGrid>,
-    )
-    const link = screen.getByRole('link', { name: 'activity' })
-
-    expect(link).toHaveClass('frontier-choice-grid__item', 'own')
-    expect(link).not.toHaveAttribute('aria-pressed')
-    fireEvent.pointerEnter(link)
-    expect(link).toHaveAttribute('data-highlighted')
-    fireEvent.click(link)
-    expect(press).toHaveBeenCalledOnce()
   })
 })

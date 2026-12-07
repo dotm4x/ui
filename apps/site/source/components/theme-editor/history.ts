@@ -1,24 +1,24 @@
-import type { Theme } from '@frontier/themes/theme'
+import type { TTheme } from '@frontier/themes/theme'
 
-export interface History {
-  past: readonly Theme[]
-  present: Theme
-  future: readonly Theme[]
+export interface THistory {
+  past: readonly TTheme[]
+  present: TTheme
+  future: readonly TTheme[]
   /** When the last change was made, so that a drag counts as one step. */
   at: number
 }
 
-export type HistoryAction =
-  { type: 'change'; theme: Theme; at: number } | { type: 'redo' } | { type: 'undo' }
+export type THistoryAction =
+  { type: 'change'; theme: TTheme; at: number } | { type: 'redo' } | { type: 'undo' }
 
 const together = 400
 const kept = 100
 
-export function startHistory(theme: Theme): History {
+export function startHistory(theme: TTheme): THistory {
   return { past: [], present: theme, future: [], at: 0 }
 }
 
-export function historyReducer(history: History, action: HistoryAction): History {
+export function historyReducer(history: THistory, action: THistoryAction): THistory {
   if (action.type === 'undo') {
     const previous = history.past.at(-1)
 

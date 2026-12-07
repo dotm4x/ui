@@ -11,7 +11,7 @@ import {
 
 import { isSafeImage } from './safe-url.js'
 
-export type SerializedImageNode = Spread<{ alt: string; src: string }, SerializedLexicalNode>
+export type TSerializedImageNode = Spread<{ alt: string; src: string }, SerializedLexicalNode>
 
 function createImage(src: string, alt: string): HTMLImageElement {
   const image = document.createElement('img')
@@ -44,7 +44,7 @@ export class ImageNode extends DecoratorNode<null> {
     return new ImageNode(node.source, node.description, node.__key)
   }
 
-  public static override importJSON(serialized: SerializedImageNode): ImageNode {
+  public static override importJSON(serialized: TSerializedImageNode): ImageNode {
     return $createImageNode(serialized.src, serialized.alt)
   }
 
@@ -63,7 +63,7 @@ export class ImageNode extends DecoratorNode<null> {
     }
   }
 
-  public override exportJSON(): SerializedImageNode {
+  public override exportJSON(): TSerializedImageNode {
     return { ...super.exportJSON(), alt: this.description, src: this.source }
   }
 

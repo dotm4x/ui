@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "chevrons-right-left",
-  "description": "Narrows.",
-  "keywords": ["chevrons right left", "collapse"],
-  "categories": ["arrows"],
-  "aliases": [],
-  "useCases": []
-}

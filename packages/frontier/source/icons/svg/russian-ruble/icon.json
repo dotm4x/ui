@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "russian-ruble",
-  "description": "The russian ruble symbol.",
-  "keywords": ["russian ruble", "currency", "money", "russian ruble"],
-  "categories": ["commerce"],
-  "aliases": [],
-  "useCases": []
-}

@@ -1,7 +1,6 @@
 ---
 title: Tooltip
 description: Adds a short hint to an element when someone hovers or focuses it.
-tags: [hint, help, popup]
 ---
 
 ## Usage
@@ -22,15 +21,7 @@ Wrap one element in a tooltip to describe it in a few words. The hint appears on
 
 ## Examples
 
-### Group
-
-Inside a `TooltipGroup` the tooltips share one popup, which travels from one button to the next and changes into its text.
-
-<Demo name="group" />
-
 ### Default
-
-Use it for a hint that is helpful but not required, since touch screens may not show it.
 
 <Demo name="default" />
 
@@ -46,23 +37,28 @@ The tooltip flips and shifts to stay inside the viewport.
 
 <Demo name="placement" />
 
-### Disabled
+### Delay
 
-A disabled tooltip never shows.
+<Demo name="delay" />
+
+### Disabled
 
 <Demo name="disabled" />
 
-## Parts
+## API reference
 
 ### Tooltip
 
 Wraps its child in a `<span>` and shows the hint in a popup rendered in a portal. The popup is linked to the child with `aria-describedby`.
 
-<ApiProps of="Tooltip" />
-
-## Types
-
-<ApiTypes />
+| Prop        | Type                                     | Default | Description                                                                   |
+| ----------- | ---------------------------------------- | ------- | ----------------------------------------------------------------------------- |
+| `children`  | `ReactElement`                           | —       | The single element that triggers the tooltip. It receives `aria-describedby`. |
+| `content`   | `string`                                 | —       | Text shown in the tooltip.                                                    |
+| `className` | `string`                                 | —       | Extra class for the wrapper of the trigger.                                   |
+| `delay`     | `number`                                 | `350`   | Time before the tooltip shows, in milliseconds.                               |
+| `disabled`  | `boolean`                                | `false` | Stops the tooltip from showing.                                               |
+| `placement` | `'top' \| 'right' \| 'bottom' \| 'left'` | `'top'` | Preferred side of the trigger. It changes sides when there is no room.        |
 
 ## Accessibility
 

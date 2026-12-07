@@ -1,16 +1,16 @@
-import type { MentionTrigger, MentionValue } from '../types.js'
+import type { TMentionTrigger, TMentionValue } from '../types.js'
 
 /** A piece of a line: plain text, or the text of an item, which is shown as a chip. */
-export type Segment = { readonly text: string } & (
-  { readonly mention: MentionValue } | { readonly mention?: undefined }
+export type TSegment = { readonly text: string } & (
+  { readonly mention: TMentionValue } | { readonly mention?: undefined }
 )
 
 const boundary = /[\s.,;:!?)\]]/
 
 /** The text that a chip of an item has. */
 export function getMentionText(
-  trigger: MentionTrigger,
-  item: MentionTrigger['items'][number],
+  trigger: TMentionTrigger,
+  item: TMentionTrigger['items'][number],
 ): string {
   return item.insert ?? `${trigger.char}${item.label}`
 }
@@ -21,9 +21,9 @@ export function getMentionText(
  */
 export function parseLine(
   line: string,
-  triggers: readonly MentionTrigger[],
+  triggers: readonly TMentionTrigger[],
   startsText: boolean,
-): readonly Segment[] {
+): readonly TSegment[] {
   const candidates = triggers
     .flatMap((trigger) =>
       trigger.items.map((item) => ({
@@ -32,7 +32,7 @@ export function parseLine(
       })),
     )
     .sort((first, second) => second.mention.text.length - first.mention.text.length)
-  const segments: Segment[] = []
+  const segments: TSegment[] = []
   let plain = ''
   let position = 0
 

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "badge-alert",
-  "description": "A badge that needs attention.",
-  "keywords": ["badge alert", "seal"],
-  "categories": ["status"],
-  "aliases": ["badge-exclamation-point"],
-  "useCases": []
-}

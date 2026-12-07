@@ -1,7 +1,6 @@
 ---
 title: Item
 description: A row with media, a title, a description, and actions.
-tags: [row, list, entry]
 ---
 
 ## Usage
@@ -12,79 +11,40 @@ import { Item } from '@rayscale/frontier'
 export function Example() {
   return (
     <Item.Group>
-      <Item render={<a href="/settings" />}>
+      <Item.Root render={<a href="/settings" />}>
         <Item.Content>
           <Item.Title>Settings</Item.Title>
           <Item.Description>Theme and language</Item.Description>
         </Item.Content>
-      </Item>
+      </Item.Root>
     </Item.Group>
   )
 }
-```
-
-## Anatomy
-
-```tsx
-<Item>
-  <Item.Media />
-  <Item.Content>
-    <Item.Title />
-    <Item.Description />
-  </Item.Content>
-  <Item.Actions />
-</Item>
 ```
 
 ## Examples
 
 ### Default
 
-Combine the media, content, and actions parts to build a row, and leave out the ones it does not need.
-
 <Demo name="default" />
 
-### Variants and size
+## API reference
 
-`variant` draws the edge or the fill, `size` tightens the row, and `render` turns the whole row into a link.
+| Part               | Description                                         |
+| ------------------ | --------------------------------------------------- |
+| `Item.Group`       | A list of items; plain ones are separated by lines. |
+| `Item.Root`        | One row.                                            |
+| `Item.Media`       | An icon, an avatar, or an image.                    |
+| `Item.Content`     | The title and description.                          |
+| `Item.Title`       | Name, on one line.                                  |
+| `Item.Description` | Detail under the title.                             |
+| `Item.Actions`     | Controls at the end.                                |
 
-<Demo name="variants" />
-
-## Parts
-
-### Item.Group
-
-A list of items; plain ones are separated by lines.
-
-### Item
-
-One row.
-
-<ApiProps of="Item" />
-
-### Item.Media
-
-An icon, an avatar, or an image.
-
-### Item.Content
-
-The title and description.
-
-### Item.Title
-
-Name, on one line.
-
-### Item.Description
-
-Detail under the title.
-
-### Item.Actions
-
-Controls at the end.
-
-## Types
-
-<ApiTypes />
+| Prop of `Item.Root` | Type                              | Default    | Description                         |
+| ------------------- | --------------------------------- | ---------- | ----------------------------------- |
+| `variant`           | `'plain' \| 'outline' \| 'muted'` | `'plain'`  | Look.                               |
+| `size`              | `'small' \| 'medium'`             | `'medium'` | Spacing.                            |
+| `render`            | `ReactElement`                    | —          | A link or button to render instead. |
 
 ## Accessibility
 

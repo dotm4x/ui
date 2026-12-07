@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import {
   InfiniteCanvas,
-  type InfiniteCanvasProps,
+  type TInfiniteCanvasProps,
   useInfiniteCanvas,
 } from '../../../source/components/infinite-canvas/index.js'
 
@@ -14,15 +14,15 @@ function Position() {
   return <output>{`${String(view.x)},${String(view.y)},${view.zoom.toFixed(2)}`}</output>
 }
 
-const setup = (props: InfiniteCanvasProps = {}) => {
+const setup = (props: TInfiniteCanvasProps = {}) => {
   render(
-    <InfiniteCanvas {...props}>
+    <InfiniteCanvas.Root {...props}>
       <InfiniteCanvas.Content>
         <input aria-label="Name" />
       </InfiniteCanvas.Content>
       <InfiniteCanvas.Controls />
       <Position />
-    </InfiniteCanvas>,
+    </InfiniteCanvas.Root>,
   )
 
   return {

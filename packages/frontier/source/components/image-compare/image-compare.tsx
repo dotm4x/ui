@@ -9,11 +9,8 @@ import {
 
 import { ChevronLeft, ChevronRight } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
-import type { CssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
+import type { TCssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
 import { getPressMoveProps } from '../../internal/helpers/press-move.js'
-import { useMessages } from '../../internal/i18n/messages.js'
-
-import { messages } from './messages.js'
 
 import './image-compare.css'
 
@@ -21,10 +18,10 @@ import './image-compare.css'
  * Axis along which the divider moves: `horizontal` has `before` on the left of an upright line, and
  * `vertical` has it above a flat one.
  */
-export type ImageCompareOrientation = 'horizontal' | 'vertical'
+export type TImageCompareOrientation = 'horizontal' | 'vertical'
 
 /** Props for two pictures laid over each other, with a divider that people drag. */
-export type ImageCompareProps = Omit<
+export type TImageCompareProps = Omit<
   HTMLAttributes<HTMLDivElement>,
   'children' | 'defaultValue' | 'onChange'
 > & {
@@ -32,33 +29,18 @@ export type ImageCompareProps = Omit<
   after: ReactNode
   /** What shows before the divider, laid over `after` and cut to its size. */
   before: ReactNode
-  /**
-   * Where the divider starts, from 0 to 100, in uncontrolled mode.
-   * @default `50`
-   */
+  /** Where the divider starts, from 0 to 100, in uncontrolled mode. */
   defaultPosition?: number | undefined
-  /**
-   * Keeps the divider where it is.
-   * @default `false`
-   */
+  /** Keeps the divider where it is. */
   disabled?: boolean | undefined
-  /**
-   * Writes the position for screen readers. Defaults to `50% before`.
-   * @default `'50% before'`
-   */
+  /** Writes the position for screen readers. Defaults to `50% before`. */
   getValueText?: ((position: number) => string) | undefined
-  /**
-   * Name of the divider for screen readers.
-   * @default The word for `'Comparison'` in the language
-   */
+  /** Name of the divider for screen readers. */
   label?: string | undefined
   /** Called with the position every time people move the divider. */
   onPositionChange?: ((position: number) => void) | undefined
-  /**
-   * Axis along which the divider moves. Defaults to `horizontal`.
-   * @default `'horizontal'`
-   */
-  orientation?: ImageCompareOrientation | undefined
+  /** Axis along which the divider moves. Defaults to `horizontal`. */
+  orientation?: TImageCompareOrientation | undefined
   /** Where the divider is, from 0 to 100, in controlled mode. */
   position?: number | undefined
 }
@@ -76,7 +58,7 @@ function clamp(position: number): number {
  * it, press anywhere on the picture, or move it with the arrow keys. It forwards its ref to the
  * outer element. It is built on the Base UI slider.
  */
-export const ImageCompare = forwardRef<HTMLDivElement, ImageCompareProps>(function ImageCompare(
+export const ImageCompare = forwardRef<HTMLDivElement, TImageCompareProps>(function ImageCompare(
   {
     after,
     before,
@@ -84,7 +66,7 @@ export const ImageCompare = forwardRef<HTMLDivElement, ImageCompareProps>(functi
     defaultPosition = 50,
     disabled = false,
     getValueText = getDefaultValueText,
-    label: labelProp,
+    label = 'Comparison',
     onPositionChange,
     orientation = 'horizontal',
     position,
@@ -93,15 +75,12 @@ export const ImageCompare = forwardRef<HTMLDivElement, ImageCompareProps>(functi
   },
   ref,
 ) {
-  const text = useMessages(messages)
-  const label = labelProp ?? text.comparison
-
   const [internal, setInternal] = useState(defaultPosition)
   const current = clamp(position ?? internal)
   const vertical = orientation === 'vertical'
   // The vertical slider counts from the bottom, and the position counts from the top.
   const flip = (value: number): number => (vertical ? 100 - value : value)
-  const inlineStyle: CSSProperties & CssCustomProperties = {
+  const inlineStyle: CSSProperties & TCssCustomProperties = {
     ...style,
     '--_image-compare-position': `${String(current)}%`,
   }

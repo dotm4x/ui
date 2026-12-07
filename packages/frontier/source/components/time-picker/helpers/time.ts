@@ -1,4 +1,4 @@
-import type { Period, TimeConstraints } from '../types.js'
+import type { TPeriod, TTimeConstraints } from '../types.js'
 
 export const hours24 = Array.from({ length: 24 }, (_, hour) => hour)
 export const hours12 = Array.from({ length: 12 }, (_, index) => index + 1)
@@ -34,15 +34,15 @@ export function to12(hour: number): number {
 }
 
 /** Converts a 1 to 12 hour and period to a 24-hour value. */
-export function to24(hour12: number, period: Period): number {
+export function to24(hour12: number, period: TPeriod): number {
   return (hour12 % 12) + (period === 'pm' ? 12 : 0)
 }
 
-export function periodOf(hour: number): Period {
+export function periodOf(hour: number): TPeriod {
   return hour < 12 ? 'am' : 'pm'
 }
 
-export function periodHours(period: Period): number[] {
+export function periodHours(period: TPeriod): number[] {
   return period === 'am' ? hours24.slice(0, 12) : hours24.slice(12, 24)
 }
 
@@ -50,16 +50,16 @@ export function minuteGrid(step: number): number[] {
   return Array.from({ length: 60 / step }, (_, index) => index * step)
 }
 
-export function inRange({ min, max }: TimeConstraints, dayMinutes: number): boolean {
+export function inRange({ min, max }: TTimeConstraints, dayMinutes: number): boolean {
   return (min === undefined || dayMinutes >= min) && (max === undefined || dayMinutes <= max)
 }
 
-export function isHourEnabled(constraints: TimeConstraints, hour: number): boolean {
+export function isHourEnabled(constraints: TTimeConstraints, hour: number): boolean {
   return minuteGrid(constraints.step).some((minute) => inRange(constraints, hour * 60 + minute))
 }
 
 export function isMinuteEnabled(
-  constraints: TimeConstraints,
+  constraints: TTimeConstraints,
   hour: number | undefined,
   minute: number,
 ): boolean {
@@ -74,7 +74,7 @@ export function resolveConstraints(
   step: number,
   minTime: string | undefined,
   maxTime: string | undefined,
-): TimeConstraints {
+): TTimeConstraints {
   if (!Number.isInteger(step) || step < 1 || 60 % step !== 0) {
     throw new RangeError(
       `TimePicker minuteStep must be a whole number that divides 60, received ${String(step)}.`,
@@ -90,7 +90,7 @@ export function resolveConstraints(
     )
   }
 
-  const constraints: TimeConstraints = { step, min, max }
+  const constraints: TTimeConstraints = { step, min, max }
 
   if (!hours24.some((hour) => isHourEnabled(constraints, hour))) {
     throw new RangeError('TimePicker minTime, maxTime, and minuteStep leave no selectable time.')
@@ -101,7 +101,7 @@ export function resolveConstraints(
 
 /** Keeps the current minute when it is still allowed. Otherwise uses the first allowed minute of the hour. */
 export function pickDayMinutes(
-  constraints: TimeConstraints,
+  constraints: TTimeConstraints,
   hour: number,
   minute: number | undefined,
 ): number | undefined {
@@ -117,7 +117,7 @@ export function pickDayMinutes(
 }
 
 export function firstEnabledHour(
-  constraints: TimeConstraints,
+  constraints: TTimeConstraints,
   hours: number[],
 ): number | undefined {
   return hours.find((hour) => isHourEnabled(constraints, hour))

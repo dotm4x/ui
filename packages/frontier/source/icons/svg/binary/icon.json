@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "binary",
-  "description": "Binary.",
-  "keywords": ["binary", "data"],
-  "categories": ["code"],
-  "aliases": [],
-  "useCases": []
-}

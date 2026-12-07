@@ -27,9 +27,9 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: {
     docs: {
       description: {
@@ -58,7 +58,7 @@ export const Default: StoryCase = {
   ),
 }
 
-export const Sizes: StoryCase = {
+export const Sizes: TStory = {
   parameters: {
     docs: {
       description: {
@@ -85,16 +85,16 @@ export const Sizes: StoryCase = {
   ),
 }
 
-export const Spacing: StoryCase = {
+export const Spacing: TStory = {
   parameters: {
     docs: {
       description: {
-        story: 'Avatar groups support their overlap.',
+        story: 'Avatar groups support custom overlap spacing between avatars.',
       },
     },
   },
   render: () => (
-    <AvatarGroup>
+    <AvatarGroup spacing={16}>
       <Avatar>
         <Avatar.Fallback>MX</Avatar.Fallback>
       </Avatar>
@@ -108,7 +108,7 @@ export const Spacing: StoryCase = {
   ),
 }
 
-export const Vertical: StoryCase = {
+export const Vertical: TStory = {
   parameters: {
     docs: {
       description: {
@@ -117,7 +117,7 @@ export const Vertical: StoryCase = {
     },
   },
   render: () => (
-    <AvatarGroup orientation="vertical">
+    <AvatarGroup orientation="vertical" spacing={12}>
       {['MX', 'AL', 'SR'].map((initials) => (
         <Avatar key={initials}>
           <Avatar.Fallback>{initials}</Avatar.Fallback>
@@ -127,7 +127,7 @@ export const Vertical: StoryCase = {
   ),
 }
 
-export const Overflow: StoryCase = {
+export const Overflow: TStory = {
   parameters: {
     docs: {
       description: {
@@ -146,7 +146,7 @@ export const Overflow: StoryCase = {
   ),
 }
 
-export const Interactive: StoryCase = {
+export const Interactive: TStory = {
   parameters: {
     docs: {
       description: {
@@ -156,14 +156,14 @@ export const Interactive: StoryCase = {
   },
   render: () => (
     <AvatarGroup size="large">
-      <Tooltip content="Open Max's profile" side="bottom">
+      <Tooltip content="Open Max's profile" placement="bottom">
         <a href="#max-profile" aria-label="MX Max Perez profile">
           <Avatar>
             <Avatar.Fallback>MX</Avatar.Fallback>
           </Avatar>
         </a>
       </Tooltip>
-      <Tooltip content="Open Alex's profile" side="bottom">
+      <Tooltip content="Open Alex's profile" placement="bottom">
         <a href="#alex-profile" aria-label="AL Alex Lee profile">
           <Avatar>
             <Avatar.Fallback>AL</Avatar.Fallback>
@@ -177,7 +177,7 @@ export const Interactive: StoryCase = {
   ),
 }
 
-export const Limited: StoryCase = {
+export const Limited: TStory = {
   parameters: {
     docs: {
       description: {
@@ -209,7 +209,7 @@ export const Limited: StoryCase = {
   ),
 }
 
-export const Large: StoryCase = {
+export const Large: TStory = {
   parameters: {
     docs: {
       description: {

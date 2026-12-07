@@ -10,12 +10,12 @@ import { type ReactElement, useCallback, useRef } from 'react'
 
 import { durationFast, springHighlight } from '../../../styles/motion.js'
 
-import { type HighlightUpdate, useAnimatedHighlight } from './use-animated-highlight.js'
+import { type THighlightUpdate, useAnimatedHighlight } from './use-animated-highlight.js'
 
 import './animated-highlight.css'
 
 /** Props for {@link AnimatedHighlight}. */
-export interface AnimatedHighlightProps {
+export interface TAnimatedHighlightProps {
   /** Extra class for component-specific shape, such as corner radii. */
   className?: string | undefined
   /**
@@ -39,7 +39,7 @@ export function AnimatedHighlight({
   className,
   followTargetShape = false,
   selector,
-}: AnimatedHighlightProps): ReactElement {
+}: TAnimatedHighlightProps): ReactElement {
   const ref = useRef<HTMLDivElement>(null)
   const prefersReducedMotion = useReducedMotion() ?? false
   const x = useMotionValue(0)
@@ -51,7 +51,7 @@ export function AnimatedHighlight({
   const borderRadius = useTransform(radius, (value) => `${String(value)}px`)
 
   const handleUpdate = useCallback(
-    ({ bounds, targeted, skipAnimation }: HighlightUpdate) => {
+    ({ bounds, targeted, skipAnimation }: THighlightUpdate) => {
       const instant = prefersReducedMotion || skipAnimation
       const apply = (value: MotionValue<number>, to: number) => {
         if (instant) {

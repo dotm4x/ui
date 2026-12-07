@@ -2,15 +2,13 @@ import { Autocomplete as BaseAutocomplete } from '@base-ui/react/autocomplete'
 import { forwardRef, Fragment } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
-import { useMessages } from '../../../internal/i18n/messages.js'
 import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
 import { Shortcut } from '../../shortcut/shortcut.js'
 import { useCommandContext } from '../context.js'
 import { isCommandGroup } from '../helpers/filter.js'
-import { messages } from '../messages.js'
-import type { CommandGroup, CommandItem, CommandItemProps, CommandListProps } from '../types.js'
+import type { TCommandGroup, TCommandItem, TCommandItemProps, TCommandListProps } from '../types.js'
 
-export const CommandItemPart = forwardRef<HTMLDivElement, CommandItemProps>(
+export const CommandItemPart = forwardRef<HTMLDivElement, TCommandItemProps>(
   function CommandItemPart({ item, className, ...props }, ref) {
     const { selectItem } = useCommandContext('Command.Item')
 
@@ -48,24 +46,22 @@ export const CommandItemPart = forwardRef<HTMLDivElement, CommandItemProps>(
   },
 )
 
-export const CommandList = forwardRef<HTMLDivElement, CommandListProps>(function CommandList(
+export const CommandList = forwardRef<HTMLDivElement, TCommandListProps>(function CommandList(
   { className, children, ...props },
   ref,
 ) {
-  const text = useMessages(messages)
-
-  const renderItem = children ?? ((item: CommandItem) => <CommandItemPart item={item} />)
+  const renderItem = children ?? ((item: TCommandItem) => <CommandItemPart item={item} />)
 
   return (
     <div className="frontier-command__list-frame">
       <AnimatedHighlight />
       <BaseAutocomplete.List
         ref={ref}
-        aria-label={text.commands}
+        aria-label="Commands"
         className={classNames('frontier-command__list', className)}
         {...props}
       >
-        {(entry: CommandItem | CommandGroup, index: number) =>
+        {(entry: TCommandItem | TCommandGroup, index: number) =>
           isCommandGroup(entry) ? (
             <BaseAutocomplete.Group
               key={entry.label}
@@ -76,7 +72,7 @@ export const CommandList = forwardRef<HTMLDivElement, CommandListProps>(function
                 {entry.label}
               </BaseAutocomplete.GroupLabel>
               <BaseAutocomplete.Collection>
-                {(item: CommandItem, itemIndex: number) => (
+                {(item: TCommandItem, itemIndex: number) => (
                   <Fragment key={item.value}>{renderItem(item, itemIndex)}</Fragment>
                 )}
               </BaseAutocomplete.Collection>

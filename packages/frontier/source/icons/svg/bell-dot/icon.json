@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "bell-dot",
-  "description": "An unread notification.",
-  "keywords": ["bell dot", "unread"],
-  "categories": ["status"],
-  "aliases": [],
-  "useCases": []
-}

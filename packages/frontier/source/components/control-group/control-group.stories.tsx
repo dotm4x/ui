@@ -26,9 +26,9 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: {
     docs: { description: { story: 'Shows the default example of the control group.' } },
   },
@@ -41,7 +41,7 @@ export const Default: StoryCase = {
   ),
 }
 
-export const Vertical: StoryCase = {
+export const Vertical: TStory = {
   parameters: {
     docs: { description: { story: 'Shows the vertical example of the control group.' } },
   },
@@ -68,7 +68,7 @@ export const Vertical: StoryCase = {
   },
 }
 
-export const Nested: StoryCase = {
+export const Nested: TStory = {
   parameters: {
     docs: { description: { story: 'Shows the nested example of the control group.' } },
   },
@@ -84,7 +84,7 @@ export const Nested: StoryCase = {
   ),
 }
 
-export const InputComposition: StoryCase = {
+export const InputComposition: TStory = {
   parameters: {
     docs: { description: { story: 'Shows the input composition example of the control group.' } },
   },
@@ -111,13 +111,13 @@ export const InputComposition: StoryCase = {
   },
 }
 
-export const SelectComposition: StoryCase = {
+export const SelectComposition: TStory = {
   parameters: {
     docs: { description: { story: 'Shows the select composition example of the control group.' } },
   },
   render: () => (
     <ControlGroup aria-label="Filter controls">
-      <Select defaultValue="all">
+      <Select.Root defaultValue="all">
         <Select.Trigger aria-label="Category">
           <Select.Value placeholder="Category" />
           <Select.Icon />
@@ -129,7 +129,7 @@ export const SelectComposition: StoryCase = {
             <Select.Item value="private">Private</Select.Item>
           </Select.List>
         </Select.Content>
-      </Select>
+      </Select.Root>
       <Button variant="outline">Apply</Button>
     </ControlGroup>
   ),
@@ -144,7 +144,7 @@ export const SelectComposition: StoryCase = {
   },
 }
 
-export const FieldAndSelectComposition: StoryCase = {
+export const FieldAndSelectComposition: TStory = {
   parameters: {
     docs: {
       description: {
@@ -155,7 +155,7 @@ export const FieldAndSelectComposition: StoryCase = {
   render: () => (
     <ControlGroup aria-label="Search and filter">
       <Input aria-label="Search notes" placeholder="Search notes" />
-      <Select defaultValue="all">
+      <Select.Root defaultValue="all">
         <Select.Trigger aria-label="Category">
           <Select.Value placeholder="Category" />
           <Select.Icon />
@@ -167,7 +167,7 @@ export const FieldAndSelectComposition: StoryCase = {
             <Select.Item value="private">Private</Select.Item>
           </Select.List>
         </Select.Content>
-      </Select>
+      </Select.Root>
     </ControlGroup>
   ),
   play: async ({ canvasElement }) => {
@@ -186,7 +186,7 @@ export const FieldAndSelectComposition: StoryCase = {
   },
 }
 
-export const SplitButton: StoryCase = {
+export const SplitButton: TStory = {
   parameters: {
     docs: { description: { story: 'Shows the split button example of the control group.' } },
   },
@@ -194,18 +194,18 @@ export const SplitButton: StoryCase = {
     <ControlGroup aria-label="Save actions">
       <Button>Save</Button>
       <ControlGroup.Separator />
-      <DropdownMenu>
+      <DropdownMenu.Root>
         <DropdownMenu.Trigger>More save options</DropdownMenu.Trigger>
         <DropdownMenu.Content>
           <DropdownMenu.Item>Save as a copy</DropdownMenu.Item>
           <DropdownMenu.Item>Save and close</DropdownMenu.Item>
         </DropdownMenu.Content>
-      </DropdownMenu>
+      </DropdownMenu.Root>
     </ControlGroup>
   ),
 }
 
-export const PopoverComposition: StoryCase = {
+export const PopoverComposition: TStory = {
   parameters: {
     docs: { description: { story: 'Shows the popover composition example of the control group.' } },
   },
@@ -225,7 +225,7 @@ export const PopoverComposition: StoryCase = {
   ),
 }
 
-export const DisabledControls: StoryCase = {
+export const DisabledControls: TStory = {
   parameters: {
     docs: { description: { story: 'Shows the disabled controls example of the control group.' } },
   },

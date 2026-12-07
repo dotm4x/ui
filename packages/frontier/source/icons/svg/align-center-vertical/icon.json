@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "align-center-vertical",
-  "description": "Centers.",
-  "keywords": ["align center vertical", "distribute"],
-  "categories": ["layout"],
-  "aliases": [],
-  "useCases": []
-}

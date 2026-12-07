@@ -5,11 +5,11 @@ const tones = ['neutral', 'info', 'success', 'warning', 'danger'] as const
 export default function Tones() {
   return (
     <Timeline aria-label="Tones">
-      {tones.map((variant) => (
-        <Timeline.Item key={variant} variant={variant}>
+      {tones.map((tone) => (
+        <Timeline.Item key={tone} tone={tone}>
           <Timeline.Indicator />
           <Timeline.Content>
-            <Timeline.Title>{variant}</Timeline.Title>
+            <Timeline.Title>{tone}</Timeline.Title>
           </Timeline.Content>
         </Timeline.Item>
       ))}

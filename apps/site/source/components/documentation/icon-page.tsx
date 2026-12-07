@@ -1,13 +1,14 @@
 'use client'
 
 import {
-  type AnimatedIconComponent,
   Badge,
   Button,
   CopyButton,
   Disclosure,
   Play,
   SegmentedControl,
+  type TAnimatedIconComponent,
+  type TSegmentedControlOption,
   useIconAnimation,
 } from '@rayscale/frontier'
 import Link from 'next/link'
@@ -21,19 +22,19 @@ import {
   toJsxUsage,
   toPlaySnippet,
   toSvgMarkup,
-} from '#/documentation/icon-catalog.ts'
+} from '#/documentation/icon-catalog.js'
 
-import { HighlightedCode } from './highlighted-code.tsx'
+import { HighlightedCode } from './highlighted-code.js'
 
 import './icon-page.css'
 
 const colors = ['default', 'muted', 'success', 'danger'] as const
 const sizes = ['16', '24', '32', '48'] as const
 
-type Color = (typeof colors)[number]
-type Size = (typeof sizes)[number]
+type TColor = (typeof colors)[number]
+type TSize = (typeof sizes)[number]
 
-const colorLabels: { [color in Color]: string } = {
+const colorLabels: { [color in TColor]: string } = {
   default: 'Default',
   muted: 'Muted',
   success: 'Success',
@@ -42,11 +43,11 @@ const colorLabels: { [color in Color]: string } = {
 
 const sizeOptions = sizes.map(
   (size) => ({ label: size, value: size }) as const,
-) satisfies readonly { value: Size; label: string }[]
+) satisfies readonly TSegmentedControlOption<TSize>[]
 
 const colorOptions = colors.map(
   (color) => ({ label: colorLabels[color], value: color }) as const,
-) satisfies readonly { value: Color; label: string }[]
+) satisfies readonly TSegmentedControlOption<TColor>[]
 
 export interface IconPageProps {
   /** Kebab-case icon name from the route. */
@@ -56,8 +57,8 @@ export interface IconPageProps {
 /** Interactive preview, copy actions, and metadata for one icon. */
 export function IconPage({ name }: IconPageProps): ReactElement | null {
   const entry = iconCatalogByName.get(name)
-  const [size, setSize] = useState<Size>('24')
-  const [color, setColor] = useState<Color>('default')
+  const [size, setSize] = useState<TSize>('24')
+  const [color, setColor] = useState<TColor>('default')
 
   const terms = useMemo(() => {
     if (!entry) {
@@ -82,7 +83,7 @@ export function IconPage({ name }: IconPageProps): ReactElement | null {
   }
 
   const animation = useIconAnimation()
-  const Current = entry.iconComponent as AnimatedIconComponent
+  const Current = entry.iconComponent as TAnimatedIconComponent
 
   return (
     <div className="icon-page">
@@ -97,20 +98,20 @@ export function IconPage({ name }: IconPageProps): ReactElement | null {
       </div>
 
       <div className="icon-page__controls">
-        <SegmentedControl label="Size" onValueChange={setSize} size="small" value={size}>
-          {sizeOptions.map(({ label, ...option }) => (
-            <SegmentedControl.Item key={option.value} {...option}>
-              {label}
-            </SegmentedControl.Item>
-          ))}
-        </SegmentedControl>
-        <SegmentedControl label="Color" onValueChange={setColor} size="small" value={color}>
-          {colorOptions.map(({ label, ...option }) => (
-            <SegmentedControl.Item key={option.value} {...option}>
-              {label}
-            </SegmentedControl.Item>
-          ))}
-        </SegmentedControl>
+        <SegmentedControl
+          label="Size"
+          onChange={setSize}
+          options={sizeOptions}
+          size="small"
+          value={size}
+        />
+        <SegmentedControl
+          label="Color"
+          onChange={setColor}
+          options={colorOptions}
+          size="small"
+          value={color}
+        />
       </div>
 
       <div className="icon-page__actions">

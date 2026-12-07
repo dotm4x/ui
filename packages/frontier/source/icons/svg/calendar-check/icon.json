@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "calendar-check",
-  "description": "A confirmed date.",
-  "keywords": ["calendar check", "done"],
-  "categories": ["time"],
-  "aliases": [],
-  "useCases": []
-}

@@ -1,1 +1,1 @@
-export * from './documentation-layout.tsx'
+export * from './documentation-layout.js'
