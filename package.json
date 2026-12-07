@@ -10,9 +10,9 @@
   },
   "scripts": {
     "build": "pnpm -r --if-present build",
-    "lint": "pnpm build && eslint .",
-    "lint:fix": "pnpm build && eslint . --fix",
-    "lint:files": "eslint",
+    "lint": "pnpm build && oxlint",
+    "lint:fix": "pnpm build && oxlint --fix",
+    "lint:files": "oxlint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "format:files": "prettier --write",
@@ -29,7 +29,7 @@
   "lint-staged": {
     "*.{js,jsx,cjs,mjs,ts,tsx,cts,mts}": [
       "prettier --write",
-      "eslint --fix -c eslint.staged.config.mjs --no-warn-ignored"
+      "oxlint --fix --no-error-on-unmatched-pattern"
     ],
     "*.{json,jsonc,md,yml,yaml,css}": "prettier --write"
   },
@@ -48,6 +48,9 @@
     "globals": "^17.14.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.0",
+    "oxlint": "^1.96.0",
+    "oxlint-plugin-eslint": "1.96.0",
+    "oxlint-tsgolint": "^7.0.2009",
     "prettier": "^3.9.10",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.72.1"

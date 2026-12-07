@@ -22,7 +22,7 @@ scripts. Add or update tests for behavior changes and cover relevant edge cases.
 
 `pnpm lint` builds workspace projects first so their dependencies and types resolve on a fresh
 checkout, while `pnpm lint:files` checks files without building. `pnpm format` formats the
-workspace and `pnpm lint:fix` applies available ESLint fixes. Review automated changes before
+workspace and `pnpm lint:fix` applies available Oxlint fixes. Review automated changes before
 submitting them. To check specific files, pass paths to `pnpm format:files <paths>` and
 `pnpm lint:files <paths>`.
 
@@ -48,18 +48,18 @@ submitting them. To check specific files, pass paths to `pnpm format:files <path
 - Document public behavior, parameters, return values, and relevant edge cases. Keep comments
   useful and avoid duplicating inherited documentation.
 
-[eslint.config.mjs](./eslint.config.mjs) is the authoritative source for lint rules and
+[.oxlintrc.json](./.oxlintrc.json) is the authoritative source for lint rules and
 [.prettierrc.json](./.prettierrc.json) for formatting. Prettier owns token-level formatting;
-ESLint enforces structure and quality, and its stylistic rules only manage blank lines, so the
-two tools never format the same text. Do not add ESLint rules that duplicate Prettier. Omit
+Oxlint enforces structure and quality, and its stylistic rules only manage blank lines, so the
+two tools never format the same text. Do not add lint rules that duplicate Prettier. Omit
 optional semicolons in JavaScript and TypeScript; Prettier retains them where needed for correct
 parsing. `TODO` and `FIXME` comments are reported as warnings, so use them deliberately.
 
 ## Code organization
 
-The conventions below are enforced by ESLint and applied with `pnpm lint:fix`. `.editorconfig`
+The conventions below are enforced by Oxlint and applied with `pnpm lint:fix`. `.editorconfig`
 mirrors the formatting settings for editors, and the checked-in VS Code settings format with
-Prettier and apply ESLint fixes on save.
+Prettier and apply Oxlint fixes on save.
 
 ### Imports and exports
 
