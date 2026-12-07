@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, it } from 'vitest'
 
@@ -9,7 +9,9 @@ it('writes the code of what is chosen', async () => {
   const { container } = render(<AvatarEditor />)
   const code = () => container.querySelector('.avatar-editor__code')?.textContent
 
-  await user.click(screen.getByRole('button', { name: 'Crown' }))
+  await user.click(screen.getByRole('button', { name: 'Accessories' }))
+  await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Crown' }))
+  await user.keyboard('{Escape}')
   await user.clear(screen.getByRole('textbox', { name: 'Name' }))
   await user.type(screen.getByRole('textbox', { name: 'Name' }), 'ana')
 
