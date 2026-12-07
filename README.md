@@ -23,13 +23,22 @@ Accessible components and icons with considered defaults. Start with a design th
 - **Icons that move.** Every icon has its own animation, and can turn into another.
 - **Ready for your assistant.** An [MCP server](https://rayscale.online/frontier/documentation/agents) lets it read the documentation, build themes, and review what it wrote.
 
+<p align="center">
+  <img src=".github/demo.gif" width="504" alt="Tabs, a switch, a select and icon buttons used with a pointer and the keyboard while the theme changes" />
+</p>
+
+## Requirements
+
+- React and React DOM 19.
+- A bundler that handles CSS imports, such as the one in Vite or Next.js. The package ships ES modules.
+
 ## Installation
 
 ```sh
 npm install @rayscale/frontier
 ```
 
-Then import the styles once and use any component. It works with React 19.
+Then import the styles once and use any component.
 
 ```tsx
 import { Button, Check } from '@rayscale/frontier'
@@ -43,6 +52,57 @@ export function Example() {
   )
 }
 ```
+
+## Themes
+
+A theme is a stylesheet in your project that sets only the tokens it changes. A color it changes is set for light and dark.
+
+```css
+/* acme-theme.css */
+[data-theme='acme'] {
+  --frontier-radius-md: 0.25rem;
+  --frontier-color-primary: #6d28d9;
+  --frontier-color-primary-hover: color-mix(in srgb, #6d28d9, black 12%);
+  --frontier-color-primary-active: color-mix(in srgb, #6d28d9, black 24%);
+  --frontier-color-on-primary: #ffffff;
+  --frontier-color-focus: #6d28d9;
+}
+
+[data-theme='acme'][data-mode='dark'] {
+  --frontier-color-primary: #b794ff;
+  --frontier-color-primary-hover: color-mix(in srgb, #b794ff, white 12%);
+  --frontier-color-primary-active: color-mix(in srgb, #b794ff, white 24%);
+  --frontier-color-on-primary: #170b2e;
+  --frontier-color-focus: #b794ff;
+}
+```
+
+Import it after the styles of the package:
+
+```tsx
+import '@rayscale/frontier/styles.css'
+import './acme-theme.css'
+```
+
+Then name it on the root element, or on any region:
+
+```html
+<html data-theme="acme" data-mode="light"></html>
+```
+
+The [editor](https://rayscale.online/frontier/themes/editor) writes this file for you, and the [catalogue](https://rayscale.online/frontier/themes) has themes ready to copy.
+
+## Components
+
+| Category                                                                           | Some of what is in it                                            |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| [Actions](https://rayscale.online/frontier/documentation/components/actions)       | Button, copy button, toolbar                                     |
+| [Fields](https://rayscale.online/frontier/documentation/components/fields)         | Input, date picker, file upload, rich text editor, signature pad |
+| [Selection](https://rayscale.online/frontier/documentation/components/selection)   | Select, checkbox, switch, slider, calendar                       |
+| [Navigation](https://rayscale.online/frontier/documentation/components/navigation) | Tabs, sidebar, breadcrumb, pagination, tree                      |
+| [Overlays](https://rayscale.online/frontier/documentation/components/overlays)     | Dialog, popover, dropdown menu, tooltip, command                 |
+| [Feedback](https://rayscale.online/frontier/documentation/components/feedback)     | Toast, banner, progress, spinner, empty                          |
+| [Content](https://rayscale.online/frontier/documentation/components/content)       | Card, data table, chart, carousel, video player                  |
 
 ## Use it with your assistant
 
