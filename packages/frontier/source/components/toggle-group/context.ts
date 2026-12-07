@@ -1,15 +1,15 @@
 import { createContext, useContext } from 'react'
 
-import type { TToggleSize, TToggleVariant } from '../toggle/toggle.js'
+import type { ToggleSize, ToggleVariant } from '../toggle/toggle.js'
 
-export interface TToggleGroupStyleContextValue {
-  variant: TToggleVariant
-  size: TToggleSize
+export interface ToggleGroupStyleContextValue {
+  variant: ToggleVariant
+  size: ToggleSize
 }
 
-export const toggleGroupStyleContext = createContext<TToggleGroupStyleContextValue | null>(null)
+export const toggleGroupStyleContext = createContext<ToggleGroupStyleContextValue | null>(null)
 
-export function useToggleGroupStyleContext(componentName: string): TToggleGroupStyleContextValue {
+export function useToggleGroupStyleContext(componentName: string): ToggleGroupStyleContextValue {
   const context = useContext(toggleGroupStyleContext)
 
   if (!context) {

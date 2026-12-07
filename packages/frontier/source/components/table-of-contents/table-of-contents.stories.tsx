@@ -13,9 +13,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const RightSide: TStory = {
+export const RightSide: StoryCase = {
   render: () => (
     <div
       style={{
@@ -54,7 +54,7 @@ export const RightSide: TStory = {
         </section>
       </article>
 
-      <TableOfContents.Root side="right" style={{ position: 'sticky', top: '1.5rem' }}>
+      <TableOfContents side="right" style={{ position: 'sticky', top: '1.5rem' }}>
         <TableOfContents.Header>On this page</TableOfContents.Header>
         <TableOfContents.List>
           <TableOfContents.Item href="#principles" label="Principles">
@@ -66,7 +66,7 @@ export const RightSide: TStory = {
           <TableOfContents.Item href="#accessibility" label="Accessibility" />
           <TableOfContents.Item href="#motion" label="Motion" />
         </TableOfContents.List>
-      </TableOfContents.Root>
+      </TableOfContents>
     </div>
   ),
   parameters: {
@@ -78,7 +78,7 @@ export const RightSide: TStory = {
   },
 }
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -95,7 +95,7 @@ export const Default: TStory = {
         alignItems: 'start',
       }}
     >
-      <TableOfContents.Root style={{ position: 'sticky', top: '1.5rem' }}>
+      <TableOfContents style={{ position: 'sticky', top: '1.5rem' }}>
         <TableOfContents.Header>On this page</TableOfContents.Header>
         <TableOfContents.List>
           <TableOfContents.Item href="#principles" label="Principles">
@@ -107,7 +107,7 @@ export const Default: TStory = {
           <TableOfContents.Item href="#accessibility" label="Accessibility" />
           <TableOfContents.Item href="#motion" label="Motion" />
         </TableOfContents.List>
-      </TableOfContents.Root>
+      </TableOfContents>
 
       <article
         style={{

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "calendar-arrow-right",
+  "description": "Moves an event later.",
+  "keywords": ["calendar arrow right", "reschedule"],
+  "categories": ["time"],
+  "aliases": [],
+  "useCases": []
+}

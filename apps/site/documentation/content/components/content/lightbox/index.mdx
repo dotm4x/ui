@@ -1,6 +1,7 @@
 ---
 title: Lightbox
 description: Shows a gallery one picture at a time over a blurred page, with zoom, next and previous, and a strip of small pictures.
+tags: [gallery, photos, fullscreen, modal]
 ---
 
 ## Usage
@@ -8,19 +9,15 @@ description: Shows a gallery one picture at a time over a blurred page, with zoo
 ```tsx
 import { Lightbox } from '@rayscale/frontier'
 
-const photos = [
-  { id: 'mountains', src: '/photos/mountains.jpg', alt: 'Mountains', caption: 'Blue mountains.' },
-  { id: 'sunset', src: '/photos/sunset.jpg', alt: 'Sunset' },
-]
-
 export function Example() {
   return (
-    <Lightbox items={photos}>
-      {photos.map((photo) => (
-        <Lightbox.Trigger key={photo.id} value={photo.id}>
-          <img src={`/thumbs/${photo.id}.jpg`} alt={photo.alt} />
-        </Lightbox.Trigger>
-      ))}
+    <Lightbox>
+      <Lightbox.Trigger value="mountains" src="/photos/mountains.jpg" caption="Blue mountains.">
+        <img src="/thumbs/mountains.jpg" alt="Mountains" />
+      </Lightbox.Trigger>
+      <Lightbox.Trigger value="sunset" src="/photos/sunset.jpg">
+        <img src="/thumbs/sunset.jpg" alt="Sunset" />
+      </Lightbox.Trigger>
       <Lightbox.Content />
     </Lightbox>
   )
@@ -31,7 +28,24 @@ A lightbox shows a gallery of pictures one at a time, large, over the page. Pres
 
 It is built on [image zoom](/documentation/components/image-zoom), so a picture zooms, drags, and closes the same way, and it is a modal dialog: the focus stays inside, Escape closes it, and the page behind it cannot be used.
 
-You give it the `items`, in the order people go through them, and place a `Lightbox.Trigger` for each one wherever you want, such as in a grid or a row. The trigger and the item share an `id`. The small images can be any size or shape: only the enlarged picture needs to show the whole of it.
+Place a `Lightbox.Trigger` for each picture wherever you want, such as in a grid or a row. Each one declares its picture, and people go through them in the order they appear on the page. The small images can be any size or shape: only the enlarged picture needs to show the whole of it.
+
+## Anatomy
+
+```tsx
+<Lightbox>
+  <Lightbox.Content>
+    <Lightbox.Toolbar>
+      <Lightbox.Counter />
+      <Lightbox.ZoomOut />
+      <Lightbox.ZoomIn />
+      <Lightbox.Close />
+    </Lightbox.Toolbar>
+    <Lightbox.Previous />
+    <Lightbox.Next />
+  </Lightbox.Content>
+</Lightbox>
+```
 
 ## Examples
 
@@ -59,57 +73,53 @@ Pass `value` and `onValueChange` to keep the shown picture in the page. Pass `op
 
 <Demo name="controlled" />
 
-## API reference
+## Parts
 
 ### Lightbox
 
 Holds the pictures and which one is shown, and shares them with the parts. It renders no element.
 
-| Prop            | Type                      | Default       | Description                                                              |
-| --------------- | ------------------------- | ------------- | ------------------------------------------------------------------------ |
-| `items`         | `TLightboxItem[]`         | —             | The pictures, in the order people go through them.                       |
-| `value`         | `string`                  | —             | The `id` of the shown picture, in controlled mode.                       |
-| `defaultValue`  | `string`                  | The first one | The `id` of the picture shown at the start.                              |
-| `onValueChange` | `(value: string) => void` | —             | Called with the `id` of the picture that becomes the shown one.          |
-| `open`          | `boolean`                 | —             | Open state, in controlled mode.                                          |
-| `defaultOpen`   | `boolean`                 | `false`       | Open state at the start, in uncontrolled mode.                           |
-| `onOpenChange`  | `(open: boolean) => void` | —             | Called when the lightbox opens or closes.                                |
-| `loop`          | `boolean`                 | `false`       | Goes from the last picture to the first, and from the first to the last. |
-| `maxZoom`       | `number`                  | `4`           | The highest zoom, as a multiple of the size a picture has when it opens. |
-
-### Item
-
-| Property    | Type        | Description                                                                |
-| ----------- | ----------- | -------------------------------------------------------------------------- |
-| `id`        | `string`    | Tells the picture apart. It is the `value` of the trigger that opens it.   |
-| `src`       | `string`    | Source of the picture when it is enlarged.                                 |
-| `alt`       | `string`    | Text that describes the picture. It names the dialog and the strip button. |
-| `caption`   | `ReactNode` | Text shown with the picture when it is enlarged.                           |
-| `thumbnail` | `string`    | Source of the small picture in the strip. Defaults to `src`.               |
+<ApiProps of="Lightbox" />
 
 ### Lightbox.Trigger
 
-The small image that opens a picture. Its child must be one `img`, and its `value` the `id` of an item. It renders a button, whose name is the `alt` of the image. It takes `className`.
+The small image that opens a picture. Its child must be one `img`: the picture takes its `alt`, and its source too when there is no `src`. It renders a button, whose name is that `alt`.
+
+<ApiProps of="Lightbox.Trigger" />
 
 ### Lightbox.Content
 
 Renders the dialog: the picture over a blurred background and the controls. It takes the props of [`ImageZoom.Content`](/documentation/components/image-zoom), except those about the source, and `thumbnails`.
 
-| Prop         | Type      | Default | Description                                                            |
-| ------------ | --------- | ------- | ---------------------------------------------------------------------- |
-| `thumbnails` | `boolean` | `true`  | Shows the strip of small pictures, when the default controls are used. |
+<ApiProps of="Lightbox.Content" />
 
-### Parts for the content
+### Lightbox.Toolbar
 
-| Part                                                    | What it is                                                                                      |
-| ------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `Lightbox.Toolbar`                                      | A bar over the picture that holds actions. Its `placement` is `top` or `bottom`.                |
-| `Lightbox.ZoomIn`, `Lightbox.ZoomOut`, `Lightbox.Close` | Buttons for the toolbar. They are the ones of image zoom.                                       |
-| `Lightbox.Counter`                                      | Says which picture is shown, such as "3 of 12".                                                 |
-| `Lightbox.Previous`, `Lightbox.Next`                    | Buttons at the sides of the picture. They are disabled at the ends, unless it loops.            |
-| `Lightbox.Footer`                                       | The area under the picture that holds the caption and the strip.                                |
-| `Lightbox.Caption`                                      | The caption of the shown picture. It shows nothing when it has none.                            |
-| `Lightbox.Thumbnails`                                   | The strip of small pictures. The shown one is marked, and the strip scrolls to keep it in view. |
+A bar over the picture that holds actions. Its `placement` is `top` or `bottom`.
+
+### Lightbox.ZoomIn, Lightbox.ZoomOut, Lightbox.Close
+
+Buttons for the toolbar. They are the ones of image zoom.
+
+### Lightbox.Counter
+
+Says which picture is shown, such as "3 of 12".
+
+### Lightbox.Previous, Lightbox.Next
+
+Buttons at the sides of the picture. They are disabled at the ends, unless it loops.
+
+### Lightbox.Footer
+
+The area under the picture that holds the caption and the strip.
+
+### Lightbox.Caption
+
+The caption of the shown picture. It shows nothing when it has none.
+
+### Lightbox.Thumbnails
+
+The strip of small pictures. The shown one is marked, and the strip scrolls to keep it in view.
 
 ## Keyboard
 

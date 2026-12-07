@@ -1,6 +1,7 @@
 ---
 title: Sidebar
 description: A side navigation with groups of links that collapses to icons, and becomes a sheet on small screens.
+tags: [drawer, side nav, menu]
 ---
 
 ## Usage
@@ -33,9 +34,52 @@ export function Example() {
 
 Use a sidebar for an application with many destinations, where the navigation stays beside the content. It expands to show labels, collapses to icons, and on small screens it becomes a sheet. Put the page content in `Sidebar.Inset`, so it sits beside the sidebar. For navigation inside a page, use a [table of contents](/documentation/components/table-of-contents).
 
+## Anatomy
+
+```tsx
+<Sidebar>
+  <Sidebar.Header>
+    <Sidebar.Brand />
+  </Sidebar.Header>
+  <Sidebar.Content>
+    <Sidebar.Group>
+      <Sidebar.GroupLabel />
+      <Sidebar.GroupContent>
+        <Sidebar.Menu>
+          <Sidebar.MenuItem>
+            <Sidebar.Item />
+          </Sidebar.MenuItem>
+        </Sidebar.Menu>
+      </Sidebar.GroupContent>
+    </Sidebar.Group>
+    <Sidebar.Menu>
+      <Sidebar.MenuItem>
+        <Sidebar.Item />
+        <Sidebar.MenuBadge />
+        <Sidebar.Submenu>
+          <Sidebar.SubmenuItem />
+        </Sidebar.Submenu>
+      </Sidebar.MenuItem>
+    </Sidebar.Menu>
+    <Sidebar.Tree />
+  </Sidebar.Content>
+  <Sidebar.Footer>
+    <Sidebar.Menu>
+      <Sidebar.MenuItem>
+        <Sidebar.Item />
+      </Sidebar.MenuItem>
+    </Sidebar.Menu>
+    <Sidebar.Trigger />
+  </Sidebar.Footer>
+  <Sidebar.Inset />
+</Sidebar>
+```
+
 ## Examples
 
 ### Default
+
+The button at the bottom folds it down to icons and opens it again, and the page takes the space left.
 
 <Demo name="default" />
 
@@ -57,24 +101,21 @@ Use a sidebar for an application with many destinations, where the navigation st
 
 <Demo name="tree" />
 
-## API reference
+### Controlled and tooltips
+
+`open` and `onOpenChange` keep the state in the page, `keyboardShortcut` changes the key used with Ctrl or Cmd, and `tooltip` names an item while only icons show.
+
+<Demo name="controlled" />
+
+## Parts
 
 ### Sidebar
 
-Renders the navigation landmark and the layout around the content. `Sidebar.Root` is the same component. It accepts the attributes of a `<div>`.
+Renders the navigation landmark and the layout around the content. `Sidebar` is the same component. It accepts the attributes of a `<div>`.
 
-| Prop               | Type                      | Default     | Description                                                                         |
-| ------------------ | ------------------------- | ----------- | ----------------------------------------------------------------------------------- |
-| `open`             | `boolean`                 | —           | Whether the sidebar is expanded on large screens, in controlled mode.               |
-| `defaultOpen`      | `boolean`                 | `true`      | Whether it starts expanded, in uncontrolled mode.                                   |
-| `onOpenChange`     | `(open: boolean) => void` | —           | Called when expanding or collapsing is requested.                                   |
-| `width`            | `number \| string`        | `'16rem'`   | Width when expanded.                                                                |
-| `collapsedWidth`   | `number \| string`        | `'3rem'`    | Width when collapsed to icons.                                                      |
-| `mobileWidth`      | `number \| string`        | `'18rem'`   | Width of the sheet on small screens.                                                |
-| `keyboardShortcut` | `string \| false`         | `'b'`       | Key that toggles the sidebar with the modifier key. `false` turns the shortcut off. |
-| `animateOnHover`   | `boolean`                 | `true`      | Uses one sliding surface to highlight the item under the pointer.                   |
-| `label`            | `string`                  | `'Sidebar'` | Accessible name of the navigation landmark.                                         |
-| `children`         | `ReactNode`               | —           | The sections of the sidebar and an optional `Sidebar.Inset`.                        |
+<ApiProps of="Sidebar" />
+
+The sidebar is as tall as the window. Pass `contained` to make it take the height of its parent.
 
 ### Sidebar.Header, Sidebar.Content, Sidebar.Footer
 
@@ -84,9 +125,7 @@ Pin a header, the scrollable content, and a footer. Each one renders a `<div>` a
 
 Renders the brand name.
 
-| Prop   | Type        | Default | Description                                           |
-| ------ | ----------- | ------- | ----------------------------------------------------- |
-| `icon` | `ReactNode` | —       | Mark shown beside the name, and alone when collapsed. |
+<ApiProps of="Sidebar.Brand" />
 
 ### Sidebar.Group, Sidebar.GroupLabel, Sidebar.GroupContent
 
@@ -96,9 +135,13 @@ Group related items under a heading. They accept the attributes of their element
 
 Render an icon-only button beside a group heading or an item. They accept the props of a [button](/documentation/components/button), except `variant` and `size`.
 
-| Prop         | Type     | Default | Description                              |
-| ------------ | -------- | ------- | ---------------------------------------- |
-| `aria-label` | `string` | —       | Accessible name of the action. Required. |
+`Sidebar.GroupAction`
+
+<ApiProps of="Sidebar.GroupAction" />
+
+`Sidebar.MenuAction`
+
+<ApiProps of="Sidebar.MenuAction" />
 
 ### Sidebar.Menu, Sidebar.MenuItem
 
@@ -108,18 +151,7 @@ Render a list of items and one entry of it. They accept the attributes of a `<ul
 
 Renders a link when it has `href`, and a button when it does not.
 
-| Prop       | Type                              | Default    | Description                                             |
-| ---------- | --------------------------------- | ---------- | ------------------------------------------------------- |
-| `href`     | `string`                          | —          | Destination. Without it, the item is a button.          |
-| `icon`     | `ReactNode`                       | —          | Mark shown before the label.                            |
-| `active`   | `boolean`                         | `false`    | Marks the item as the current page.                     |
-| `tooltip`  | `string`                          | label      | Text shown when the sidebar is collapsed.               |
-| `label`    | `string`                          | —          | Accessible name, required when the content is not text. |
-| `disabled` | `boolean`                         | `false`    | Prevents activation.                                    |
-| `target`   | `string`                          | —          | Link target, when `href` is set.                        |
-| `rel`      | `string`                          | —          | Link relationship, when `href` is set.                  |
-| `type`     | `'button' \| 'submit' \| 'reset'` | `'button'` | Button type, when `href` is not set.                    |
-| `onClick`  | `MouseEventHandler`               | —          | Called when the item is activated.                      |
+<ApiProps of="Sidebar.Item" />
 
 ### Sidebar.MenuBadge
 
@@ -129,13 +161,7 @@ Renders a count or a status beside an item. It accepts the attributes of a `<spa
 
 Renders a group of links that opens in place.
 
-| Prop           | Type                      | Default | Description                             |
-| -------------- | ------------------------- | ------- | --------------------------------------- |
-| `label`        | `string`                  | —       | Visible label and name of the button.   |
-| `icon`         | `ReactNode`               | —       | Mark shown before the label.            |
-| `open`         | `boolean`                 | —       | Whether it is open, in controlled mode. |
-| `defaultOpen`  | `boolean`                 | `false` | Whether it starts open.                 |
-| `onOpenChange` | `(open: boolean) => void` | —       | Called when it opens or closes.         |
+<ApiProps of="Sidebar.Submenu" />
 
 ### Sidebar.SubmenuItem
 
@@ -156,6 +182,12 @@ Renders a narrow strip at the edge of the sidebar that toggles it. It accepts th
 ### Sidebar.Inset
 
 Holds the main content next to the sidebar. It renders a `<div>` and accepts its attributes.
+
+## Keyboard
+
+| Key            | Action                                                  |
+| -------------- | ------------------------------------------------------- |
+| Ctrl / Cmd + B | Open or collapse; `keyboardShortcut` changes the letter |
 
 ## Accessibility
 

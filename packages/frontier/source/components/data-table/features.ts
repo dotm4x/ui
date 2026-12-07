@@ -30,4 +30,4 @@ export const dataTableFeatures = tableFeatures({
   sortFns: { alphanumeric: sortFn_alphanumeric, text: sortFn_text },
 })
 
-export type TDataTableFeatures = typeof dataTableFeatures
+export type DataTableFeatures = typeof dataTableFeatures

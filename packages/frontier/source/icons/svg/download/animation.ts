@@ -1,6 +1,6 @@
-import type { TIconOwnMotion } from '../../types.js'
+import type { IconOwnMotion } from '../../types.js'
 
-export const ownMotion: TIconOwnMotion = {
+export const ownMotion: IconOwnMotion = {
   // The arrow drops out of sight, falls again from above, and the tray takes the blow.
   animation: [
     {

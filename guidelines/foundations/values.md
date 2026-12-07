@@ -240,7 +240,7 @@ A movement returns to rest in the Exit duration.
 
 | Token  | Value                                                      |
 | ------ | ---------------------------------------------------------- |
-| Family | Outfit, with the system font and a sans-serif fallback     |
+| Family | Geist, with the system font and a sans-serif fallback      |
 | Mono   | Geist Mono, with the system monospace font as the fallback |
 
 ### Sizes

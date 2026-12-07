@@ -20,7 +20,7 @@ const money = (value: number) => `$${value.toLocaleString()}`
 
 export default function Lines() {
   return (
-    <Chart.Root
+    <Chart
       data={data}
       xKey="month"
       config={{ revenue: { label: 'Revenue' }, costs: { label: 'Costs' } }}
@@ -34,6 +34,6 @@ export default function Lines() {
         <Chart.Line dataKey="costs" dots />
         <Chart.Tooltip valueFormat={money} />
       </Chart.Plot>
-    </Chart.Root>
+    </Chart>
   )
 }

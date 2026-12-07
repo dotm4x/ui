@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "briefcase",
+  "description": "Work.",
+  "keywords": ["briefcase", "job", "work"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": []
+}

@@ -7,7 +7,7 @@ import { InfiniteCanvas, useInfiniteCanvas } from './index.js'
 
 const meta = {
   title: 'Components/InfiniteCanvas',
-  component: InfiniteCanvas.Root,
+  component: InfiniteCanvas,
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
@@ -17,15 +17,15 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof InfiniteCanvas.Root>
+} satisfies Meta<typeof InfiniteCanvas>
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
 const size = { width: '40rem', height: '24rem' }
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -34,7 +34,7 @@ export const Default: TStory = {
     },
   },
   render: () => (
-    <InfiniteCanvas.Root style={size}>
+    <InfiniteCanvas style={size}>
       <InfiniteCanvas.Background />
       <InfiniteCanvas.Content>
         <Card style={{ padding: '2rem' }}>
@@ -42,7 +42,7 @@ export const Default: TStory = {
         </Card>
       </InfiniteCanvas.Content>
       <InfiniteCanvas.Controls />
-    </InfiniteCanvas.Root>
+    </InfiniteCanvas>
   ),
 }
 
@@ -56,14 +56,14 @@ function Center() {
   )
 }
 
-export const OwnControls: TStory = {
+export const OwnControls: StoryCase = {
   parameters: {
     docs: {
       description: { story: 'A grid, and a button of your own that uses the hook.' },
     },
   },
   render: () => (
-    <InfiniteCanvas.Root fitOnMount style={size}>
+    <InfiniteCanvas fitOnMount style={size}>
       <InfiniteCanvas.Background variant="grid" />
       <InfiniteCanvas.Content>
         <Card style={{ padding: '2rem', width: '60rem' }}>A wide board</Card>
@@ -71,6 +71,6 @@ export const OwnControls: TStory = {
       <InfiniteCanvas.Controls position="top-left">
         <Center />
       </InfiniteCanvas.Controls>
-    </InfiniteCanvas.Root>
+    </InfiniteCanvas>
   ),
 }

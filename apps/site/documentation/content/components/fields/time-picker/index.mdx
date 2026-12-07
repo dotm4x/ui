@@ -1,6 +1,7 @@
 ---
 title: Time picker
 description: A field that opens a list of hours and minutes so people can choose a time.
+tags: [time, hour, clock, field]
 ---
 
 ## Usage
@@ -18,6 +19,8 @@ Use a time picker to choose a time of day inside a form. Values are strings in t
 ## Examples
 
 ### Default
+
+The list offers the hours and minutes to choose from, so there is no format to remember.
 
 <Demo name="default" />
 
@@ -45,28 +48,31 @@ Pass `value` and `onValueChange` to keep the time in your component.
 
 <Demo name="controlled" />
 
-## API reference
+### Language and states
+
+`placeholder` and `locale` adapt the words, and `readOnly` and `disabled` stop the changes.
+
+<Demo name="states" />
+
+## Parts
 
 ### TimePicker
 
-Renders a `<button>` that opens the list of times. It forwards its ref and the attributes of a button, except `defaultValue`, `type`, and `value`.
+Renders a field people can type in, with a button that opens the columns of times. It forwards its ref and attributes to the `<input>`, except `defaultValue`, `type`, and `value`.
 
-| Prop            | Type                      | Default            | Description                                                                      |
-| --------------- | ------------------------- | ------------------ | -------------------------------------------------------------------------------- |
-| `value`         | `string \| null`          | —                  | Selected time as `HH:mm`, in controlled mode. `null` shows the placeholder.      |
-| `defaultValue`  | `string \| null`          | `null`             | Time selected at the start, in uncontrolled mode.                                |
-| `onValueChange` | `(time: string) => void`  | —                  | Called with the chosen time as `HH:mm`.                                          |
-| `open`          | `boolean`                 | —                  | Whether the popup is open, in controlled mode.                                   |
-| `defaultOpen`   | `boolean`                 | `false`            | Whether the popup starts open.                                                   |
-| `onOpenChange`  | `(open: boolean) => void` | —                  | Called when the popup opens or closes.                                           |
-| `disabled`      | `boolean`                 | `false`            | Disables the button, so the popup cannot open.                                   |
-| `readOnly`      | `boolean`                 | `false`            | Shows the time without letting people change it.                                 |
-| `placeholder`   | `string`                  | `'Select a time'`  | Text shown while no time is selected.                                            |
-| `format`        | `'12h' \| '24h'`          | `'24h'`            | Display format of the hours.                                                     |
-| `minuteStep`    | `number`                  | `1`                | Interval between the minutes offered. It must be a whole number that divides 60. |
-| `minTime`       | `string`                  | —                  | Earliest time that can be chosen, as `HH:mm`.                                    |
-| `maxTime`       | `string`                  | —                  | Latest time that can be chosen, as `HH:mm`. It cannot be earlier than `minTime`. |
-| `locale`        | `string`                  | locale of the user | Locale of the AM and PM labels.                                                  |
+<ApiProps of="TimePicker" />
+
+## Types
+
+<ApiTypes />
+
+## Keyboard
+
+| Key      | Action                        |
+| -------- | ----------------------------- |
+| Enter    | Take the typed time           |
+| Up, Down | Step the time by `minuteStep` |
+| Escape   | Close it                      |
 
 ## Accessibility
 
@@ -75,7 +81,7 @@ Renders a `<button>` that opens the list of times. It forwards its ref and the a
   a label, so people know which time they are choosing.
 </Callout>
 
-- The button shows the chosen time as text, so the value is read with the name.
+- The field holds the chosen time as text, and a named button opens the popup.
 - Times outside `minTime` and `maxTime` cannot be chosen.
 - A disabled or read-only picker cannot open its popup.
 - Ranges that cross midnight are not supported. Use two pickers for them.

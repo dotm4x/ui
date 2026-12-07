@@ -1,6 +1,7 @@
 ---
 title: Scroll area
 description: A region of content that scrolls, with optional scrollbars and edge effects.
+tags: [scrollbar, overflow]
 ---
 
 ## Usage
@@ -23,6 +24,8 @@ Use a scroll area for a region with its own scroll inside a page, such as a list
 
 ### Default
 
+The region needs a fixed height to scroll in. Its content stays reachable with the wheel, touch, and the keyboard.
+
 <Demo name="default" />
 
 ### Scrollbar
@@ -39,23 +42,21 @@ An edge effect shows that more content waits past a side.
 
 ### Horizontal
 
+`orientation="horizontal"` scrolls sideways, with a scrollbar when needed.
+
 <Demo name="horizontal" />
 
-## API reference
+## Parts
 
 ### ScrollArea
 
 Renders a wrapper with a scrollable viewport. It forwards its ref to the viewport. `className` and `style` go to the wrapper, and every other attribute of a `<div>` goes to the viewport.
 
-| Prop             | Type                                                       | Default      | Description                                                  |
-| ---------------- | ---------------------------------------------------------- | ------------ | ------------------------------------------------------------ |
-| `orientation`    | `'vertical' \| 'horizontal' \| 'both'`                     | `'vertical'` | Axes that can scroll. Overflow on the other axis is clipped. |
-| `scrollbar`      | `'none' \| 'vertical' \| 'horizontal' \| 'both' \| 'auto'` | `'none'`     | Which custom scrollbars to show.                             |
-| `edgeEffect`     | `'none' \| 'fade' \| 'blur'`                               | `'none'`     | Effect on the sides that have hidden content.                |
-| `edgeEffectSize` | `string`                                                   | `'24px'`     | Length of the edge effect, as CSS.                           |
-| `className`      | `string`                                                   | —            | Additional CSS class for the wrapper.                        |
-| `style`          | `CSSProperties`                                            | —            | Inline style for the wrapper.                                |
-| `children`       | `ReactNode`                                                | —            | The scrolling content.                                       |
+<ApiProps of="ScrollArea" />
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

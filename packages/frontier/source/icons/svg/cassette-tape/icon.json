@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "cassette-tape",
+  "description": "A cassette.",
+  "keywords": ["cassette tape", "tape", "music"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": []
+}

@@ -12,7 +12,7 @@ const data = [
 
 export default function CustomTooltip() {
   return (
-    <Chart.Root data={data} xKey="day" config={{ visits: { label: 'Visits' } }}>
+    <Chart data={data} xKey="day" config={{ visits: { label: 'Visits' } }}>
       <Chart.Plot aria-label="Visits by day of the week">
         <Chart.Grid />
         <Chart.XAxis />
@@ -29,6 +29,6 @@ export default function CustomTooltip() {
           )}
         </Chart.Tooltip>
       </Chart.Plot>
-    </Chart.Root>
+    </Chart>
   )
 }

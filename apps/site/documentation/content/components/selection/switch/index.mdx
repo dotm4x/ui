@@ -1,6 +1,7 @@
 ---
 title: Switch
 description: Turns one setting on or off, and the change applies at once.
+tags: [toggle, on off, boolean]
 ---
 
 ## Usage
@@ -18,6 +19,8 @@ Use a switch for a setting that takes effect as soon as it changes, because the 
 ## Examples
 
 ### Default
+
+The change takes effect as soon as it is flipped, with no button to save it.
 
 <Demo name="default" />
 
@@ -41,6 +44,8 @@ Pass `checked` and `onChange` to keep the state in your component.
 
 ### Disabled
 
+Disabled, on or off.
+
 <Demo name="disabled" />
 
 ### With an error
@@ -49,18 +54,19 @@ An error is shown under the switch, marks it invalid, and is announced when it a
 
 <Demo name="error" />
 
-## API reference
+## Parts
 
 ### Switch
 
 Renders a native `<input type="checkbox" role="switch">` with an optional label, description, and error. It forwards its ref and the attributes of the input, except `type`. The table lists the props `Switch` adds.
 
-| Prop          | Type        | Default | Description                                                                 |
-| ------------- | ----------- | ------- | --------------------------------------------------------------------------- |
-| `description` | `ReactNode` | —       | Helper text associated with the switch for assistive technology.            |
-| `error`       | `ReactNode` | —       | Error message associated with the switch. It also marks the switch invalid. |
-| `invalid`     | `boolean`   | `false` | Marks the switch as invalid even when no error is shown.                    |
-| `label`       | `ReactNode` | —       | Visible label associated with the switch.                                   |
+<ApiProps of="Switch" />
+
+## Keyboard
+
+| Key   | Action                    |
+| ----- | ------------------------- |
+| Space | Change the focused option |
 
 ## Accessibility
 

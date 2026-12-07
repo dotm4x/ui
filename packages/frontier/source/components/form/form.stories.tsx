@@ -45,9 +45,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -57,7 +57,7 @@ export const Default: TStory = {
   },
 }
 
-export const Submit: TStory = {
+export const Submit: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -74,7 +74,7 @@ export const Submit: TStory = {
   ),
 }
 
-export const Groups: TStory = {
+export const Groups: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -85,7 +85,7 @@ export const Groups: TStory = {
   render: () => (
     <SubmitDemo>
       <Input label="Name" name="name" />
-      <Fieldset.Root>
+      <Fieldset>
         <Fieldset.Legend>Preferences</Fieldset.Legend>
         <CheckboxGroup label="Topics" defaultValue={['news']}>
           <CheckboxGroup.Item name="topics" value="news" label="News" />
@@ -95,13 +95,13 @@ export const Groups: TStory = {
           <RadioGroupItem value="daily" label="Daily" />
           <RadioGroupItem value="weekly" label="Weekly" />
         </RadioGroup>
-      </Fieldset.Root>
+      </Fieldset>
       <Button type="submit">Save</Button>
     </SubmitDemo>
   ),
 }
 
-export const Reset: TStory = {
+export const Reset: StoryCase = {
   parameters: {
     docs: {
       description: {

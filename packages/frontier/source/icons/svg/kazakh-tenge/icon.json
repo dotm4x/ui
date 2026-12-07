@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "kazakh-tenge",
+  "description": "The kazakh tenge symbol.",
+  "keywords": ["kazakh tenge", "currency", "money", "kazakh tenge"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": []
+}

@@ -15,9 +15,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -26,7 +26,7 @@ export const Default: TStory = {
     },
   },
   render: () => (
-    <DropdownMenu.Root>
+    <DropdownMenu>
       <DropdownMenu.Trigger>Actions</DropdownMenu.Trigger>
       <DropdownMenu.Content>
         <DropdownMenu.Item>Rename</DropdownMenu.Item>
@@ -34,11 +34,11 @@ export const Default: TStory = {
         <DropdownMenu.Separator />
         <DropdownMenu.Item>Archive</DropdownMenu.Item>
       </DropdownMenu.Content>
-    </DropdownMenu.Root>
+    </DropdownMenu>
   ),
 }
 
-export const Groups: TStory = {
+export const Groups: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -47,7 +47,7 @@ export const Groups: TStory = {
     },
   },
   render: () => (
-    <DropdownMenu.Root>
+    <DropdownMenu>
       <DropdownMenu.Trigger>File</DropdownMenu.Trigger>
       <DropdownMenu.Content>
         <DropdownMenu.Group>
@@ -69,51 +69,51 @@ export const Groups: TStory = {
           <DropdownMenu.Item disabled>Delete permanently</DropdownMenu.Item>
         </DropdownMenu.Group>
       </DropdownMenu.Content>
-    </DropdownMenu.Root>
+    </DropdownMenu>
   ),
 }
 
-export const Placements: TStory = {
+export const Placements: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the placements example of the dropdown menu.' } },
   },
   render: () => (
     <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-      <DropdownMenu.Root>
+      <DropdownMenu>
         <DropdownMenu.Trigger>Bottom start</DropdownMenu.Trigger>
         <DropdownMenu.Content side="bottom" align="start">
           <DropdownMenu.Item>Rename</DropdownMenu.Item>
           <DropdownMenu.Item>Duplicate</DropdownMenu.Item>
         </DropdownMenu.Content>
-      </DropdownMenu.Root>
-      <DropdownMenu.Root>
+      </DropdownMenu>
+      <DropdownMenu>
         <DropdownMenu.Trigger>Top end</DropdownMenu.Trigger>
         <DropdownMenu.Content side="top" align="end">
           <DropdownMenu.Item>Rename</DropdownMenu.Item>
           <DropdownMenu.Item>Duplicate</DropdownMenu.Item>
         </DropdownMenu.Content>
-      </DropdownMenu.Root>
+      </DropdownMenu>
     </div>
   ),
 }
 
-export const CustomTrigger: TStory = {
+export const CustomTrigger: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the custom trigger example of the dropdown menu.' } },
   },
   render: () => (
-    <DropdownMenu.Root>
+    <DropdownMenu>
       <DropdownMenu.Trigger>
         <button type="button">Plain button trigger</button>
       </DropdownMenu.Trigger>
       <DropdownMenu.Content>
         <DropdownMenu.Item>Rename</DropdownMenu.Item>
       </DropdownMenu.Content>
-    </DropdownMenu.Root>
+    </DropdownMenu>
   ),
 }
 
-export const Submenu: TStory = {
+export const Submenu: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -122,7 +122,7 @@ export const Submenu: TStory = {
     },
   },
   render: () => (
-    <DropdownMenu.Root>
+    <DropdownMenu>
       <DropdownMenu.Trigger>Note</DropdownMenu.Trigger>
       <DropdownMenu.Content>
         <DropdownMenu.Item>Rename</DropdownMenu.Item>
@@ -156,11 +156,11 @@ export const Submenu: TStory = {
           </DropdownMenu.Content>
         </DropdownMenu.Submenu>
       </DropdownMenu.Content>
-    </DropdownMenu.Root>
+    </DropdownMenu>
   ),
 }
 
-export const Nested: TStory = {
+export const Nested: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -169,7 +169,7 @@ export const Nested: TStory = {
     },
   },
   render: () => (
-    <DropdownMenu.Root>
+    <DropdownMenu>
       <DropdownMenu.Trigger>Workspace</DropdownMenu.Trigger>
       <DropdownMenu.Content>
         <DropdownMenu.Submenu>
@@ -187,11 +187,11 @@ export const Nested: TStory = {
         </DropdownMenu.Submenu>
         <DropdownMenu.Item>Settings</DropdownMenu.Item>
       </DropdownMenu.Content>
-    </DropdownMenu.Root>
+    </DropdownMenu>
   ),
 }
 
-export const LeftSubmenu: TStory = {
+export const LeftSubmenu: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -200,7 +200,7 @@ export const LeftSubmenu: TStory = {
     },
   },
   render: () => (
-    <DropdownMenu.Root>
+    <DropdownMenu>
       <DropdownMenu.Trigger>Sort</DropdownMenu.Trigger>
       <DropdownMenu.Content align="end">
         <DropdownMenu.Submenu>
@@ -211,11 +211,11 @@ export const LeftSubmenu: TStory = {
           </DropdownMenu.Content>
         </DropdownMenu.Submenu>
       </DropdownMenu.Content>
-    </DropdownMenu.Root>
+    </DropdownMenu>
   ),
 }
 
-export const Checkbox: TStory = {
+export const Checkbox: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -224,7 +224,7 @@ export const Checkbox: TStory = {
     },
   },
   render: () => (
-    <DropdownMenu.Root>
+    <DropdownMenu>
       <DropdownMenu.Trigger>View</DropdownMenu.Trigger>
       <DropdownMenu.Content>
         <DropdownMenu.Group>
@@ -238,11 +238,11 @@ export const Checkbox: TStory = {
           <DropdownMenu.CheckboxItem disabled>Developer tools</DropdownMenu.CheckboxItem>
         </DropdownMenu.Group>
       </DropdownMenu.Content>
-    </DropdownMenu.Root>
+    </DropdownMenu>
   ),
 }
 
-export const Radio: TStory = {
+export const Radio: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -251,7 +251,7 @@ export const Radio: TStory = {
     },
   },
   render: () => (
-    <DropdownMenu.Root>
+    <DropdownMenu>
       <DropdownMenu.Trigger>Sort</DropdownMenu.Trigger>
       <DropdownMenu.Content>
         <DropdownMenu.Group>
@@ -271,11 +271,11 @@ export const Radio: TStory = {
           </DropdownMenu.RadioGroup>
         </DropdownMenu.Group>
       </DropdownMenu.Content>
-    </DropdownMenu.Root>
+    </DropdownMenu>
   ),
 }
 
-export const Mixed: TStory = {
+export const Mixed: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -284,7 +284,7 @@ export const Mixed: TStory = {
     },
   },
   render: () => (
-    <DropdownMenu.Root>
+    <DropdownMenu>
       <DropdownMenu.Trigger>Format</DropdownMenu.Trigger>
       <DropdownMenu.Content>
         <DropdownMenu.CheckboxItem defaultChecked>Bold</DropdownMenu.CheckboxItem>
@@ -301,6 +301,6 @@ export const Mixed: TStory = {
           </DropdownMenu.Content>
         </DropdownMenu.Submenu>
       </DropdownMenu.Content>
-    </DropdownMenu.Root>
+    </DropdownMenu>
   ),
 }

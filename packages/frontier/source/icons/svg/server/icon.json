@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "server",
+  "description": "A server.",
+  "keywords": ["server", "host", "backend"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": []
+}

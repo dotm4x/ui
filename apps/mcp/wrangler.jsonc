@@ -4,6 +4,22 @@
   "main": "source/index.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
-  // Change it when the site is deployed.
-  "vars": { "siteUrl": "http://localhost:3000" },
+  // A plain deploy goes to workers.dev only, to be looked at before it takes the domain.
+  "workers_dev": true,
+  "vars": { "siteUrl": "https://rayscale.online/frontier", "mcpPath": "/mcp" },
+  "ratelimits": [
+    { "name": "limiter", "namespace_id": "1001", "simple": { "limit": 120, "period": 60 } },
+  ],
+  // `wrangler deploy --env production` takes the route on the domain. Nothing here is inherited.
+  "env": {
+    "production": {
+      "name": "frontier-mcp",
+      "workers_dev": false,
+      "routes": [{ "pattern": "rayscale.online/frontier/mcp", "zone_name": "rayscale.online" }],
+      "vars": { "siteUrl": "https://rayscale.online/frontier", "mcpPath": "/frontier/mcp" },
+      "ratelimits": [
+        { "name": "limiter", "namespace_id": "1001", "simple": { "limit": 120, "period": 60 } },
+      ],
+    },
+  },
 }

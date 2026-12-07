@@ -1,26 +1,19 @@
-import type { TIconOwnMotion } from '../../types.js'
+import type { IconOwnMotion } from '../../types.js'
 
-export const ownMotion: TIconOwnMotion = {
+export const ownMotion: IconOwnMotion = {
   // The box hops and its lid follows.
   animation: [
     {
-      keyframes: {
-        transform: [
-          'translate(0px, 0px)',
-          'translate(0px, -2.5px)',
-          'translate(0px, 0.5px)',
-          'translate(0px, 0px)',
-        ],
-      },
-      duration: 0.6,
+      parts: [0],
+      origin: '12px 12px',
+      keyframes: { transform: ['scale(1)', 'scale(0.92)', 'scale(1.04)', 'scale(1)'] },
+      duration: 0.7,
     },
     {
-      parts: [1],
-      keyframes: {
-        transform: ['translate(0px, 0px)', 'translate(0px, -2px)', 'translate(0px, 0px)'],
-      },
-      delay: 0.35,
-      duration: 0.45,
+      parts: [1, 2],
+      origin: '12px 12px',
+      keyframes: { transform: ['scale(1)', 'scale(0.92)', 'scale(1.04)', 'scale(1)'] },
+      duration: 0.7,
     },
   ],
 }

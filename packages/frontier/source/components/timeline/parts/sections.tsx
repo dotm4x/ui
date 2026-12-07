@@ -2,16 +2,16 @@ import { type ElementType, forwardRef } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
 import type {
-  TTimelineContentProps,
-  TTimelineDescriptionProps,
-  TTimelineIndicatorProps,
-  TTimelineItemProps,
-  TTimelineProps,
-  TTimelineTimeProps,
-  TTimelineTitleProps,
+  TimelineContentProps,
+  TimelineDescriptionProps,
+  TimelineIndicatorProps,
+  TimelineItemProps,
+  TimelineProps,
+  TimelineTimeProps,
+  TimelineTitleProps,
 } from '../types.js'
 
-export const TimelineRoot = forwardRef<HTMLOListElement, TTimelineProps>(function TimelineRoot(
+export const TimelineRoot = forwardRef<HTMLOListElement, TimelineProps>(function TimelineRoot(
   { className, orientation = 'vertical', ...props },
   ref,
 ) {
@@ -25,8 +25,8 @@ export const TimelineRoot = forwardRef<HTMLOListElement, TTimelineProps>(functio
   )
 })
 
-export const TimelineItem = forwardRef<HTMLLIElement, TTimelineItemProps>(function TimelineItem(
-  { className, tone = 'neutral', ...props },
+export const TimelineItem = forwardRef<HTMLLIElement, TimelineItemProps>(function TimelineItem(
+  { className, variant = 'neutral', ...props },
   ref,
 ) {
   return (
@@ -34,12 +34,12 @@ export const TimelineItem = forwardRef<HTMLLIElement, TTimelineItemProps>(functi
       {...props}
       ref={ref}
       className={classNames('frontier-timeline__item', className)}
-      data-tone={tone}
+      data-variant={variant}
     />
   )
 })
 
-export const TimelineIndicator = forwardRef<HTMLSpanElement, TTimelineIndicatorProps>(
+export const TimelineIndicator = forwardRef<HTMLSpanElement, TimelineIndicatorProps>(
   function TimelineIndicator({ className, ...props }, ref) {
     return (
       <span
@@ -52,7 +52,7 @@ export const TimelineIndicator = forwardRef<HTMLSpanElement, TTimelineIndicatorP
   },
 )
 
-export const TimelineContent = forwardRef<HTMLDivElement, TTimelineContentProps>(
+export const TimelineContent = forwardRef<HTMLDivElement, TimelineContentProps>(
   function TimelineContent({ className, ...props }, ref) {
     return (
       <div {...props} ref={ref} className={classNames('frontier-timeline__content', className)} />
@@ -60,7 +60,7 @@ export const TimelineContent = forwardRef<HTMLDivElement, TTimelineContentProps>
   },
 )
 
-export const TimelineTitle = forwardRef<HTMLElement, TTimelineTitleProps>(function TimelineTitle(
+export const TimelineTitle = forwardRef<HTMLElement, TimelineTitleProps>(function TimelineTitle(
   { as: Element = 'p', className, ...props },
   ref,
 ) {
@@ -71,14 +71,14 @@ export const TimelineTitle = forwardRef<HTMLElement, TTimelineTitleProps>(functi
   )
 })
 
-export const TimelineTime = forwardRef<HTMLTimeElement, TTimelineTimeProps>(function TimelineTime(
+export const TimelineTime = forwardRef<HTMLTimeElement, TimelineTimeProps>(function TimelineTime(
   { className, ...props },
   ref,
 ) {
   return <time {...props} ref={ref} className={classNames('frontier-timeline__time', className)} />
 })
 
-export const TimelineDescription = forwardRef<HTMLParagraphElement, TTimelineDescriptionProps>(
+export const TimelineDescription = forwardRef<HTMLParagraphElement, TimelineDescriptionProps>(
   function TimelineDescription({ className, ...props }, ref) {
     return (
       <p {...props} ref={ref} className={classNames('frontier-timeline__description', className)} />

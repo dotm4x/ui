@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "cloud-alert",
+  "description": "A cloud problem.",
+  "keywords": ["cloud alert", "error"],
+  "categories": ["objects"],
+  "aliases": ["cloud-exclamation-point"],
+  "useCases": []
+}

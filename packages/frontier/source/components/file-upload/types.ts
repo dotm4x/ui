@@ -1,23 +1,29 @@
 import type { HTMLMotionProps } from 'motion/react'
 import type { ComponentProps } from 'react'
 
-import type { TButtonProps } from '../button/button.js'
+import type { ButtonProps } from '../button/button.js'
 
-import type { TFileUploadRejection } from './helpers/validation.js'
+import type { FileUploadRejection } from './helpers/validation.js'
 
 /** Presentation of the file upload. Behavior is identical across modes. */
-export type TFileUploadMode = 'dropzone' | 'compact' | 'inline' | 'media'
+export type FileUploadMode = 'dropzone' | 'compact' | 'inline' | 'media'
 
 /** Props for {@link FileUpload.Root}, in addition to native `div` attributes. */
-export type TFileUploadRootProps = Omit<
+export type FileUploadRootProps = Omit<
   ComponentProps<'div'>,
   'defaultValue' | 'onChange' | 'onDragEnter' | 'onDragLeave' | 'onDragOver' | 'onDrop'
 > & {
-  /** Presentation mode. Defaults to `dropzone`. */
-  mode?: TFileUploadMode | undefined
+  /**
+   * Presentation mode. Defaults to `dropzone`.
+   * @default `'dropzone'`
+   */
+  mode?: FileUploadMode | undefined
   /** Accepted MIME types, wildcards (`image/*`), and extensions (`.pdf`). */
   accept?: string | undefined
-  /** Allows selecting more than one file. Defaults to `false`. */
+  /**
+   * Allows selecting more than one file. Defaults to `false`.
+   * @default `false`
+   */
   multiple?: boolean | undefined
   /** Maximum number of files when `multiple` is set. */
   maxFiles?: number | undefined
@@ -30,16 +36,28 @@ export type TFileUploadRootProps = Omit<
   /** Initially selected files for uncontrolled usage. */
   defaultValue?: File[] | undefined
   /** Called with the complete next selection whenever it changes. */
-  onFilesChange?: ((files: File[]) => void) | undefined
+  onValueChange?: ((files: File[]) => void) | undefined
   /** Called with the rejected files and their reasons after a selection attempt. */
-  onFilesRejected?: ((rejections: TFileUploadRejection[]) => void) | undefined
-  /** Prevents selection and removal. */
+  onFilesRejected?: ((rejections: FileUploadRejection[]) => void) | undefined
+  /**
+   * Prevents selection and removal.
+   * @default `false`
+   */
   disabled?: boolean | undefined
-  /** Prevents selection and removal while keeping the files visible. */
+  /**
+   * Prevents selection and removal while keeping the files visible.
+   * @default `false`
+   */
   readOnly?: boolean | undefined
-  /** Marks the native input as required. */
+  /**
+   * Marks the native input as required.
+   * @default `false`
+   */
   required?: boolean | undefined
-  /** Marks the component as invalid for styling. Pair with an error message. */
+  /**
+   * Marks the component as invalid for styling. Pair with an error message.
+   * @default `false`
+   */
   invalid?: boolean | undefined
   /** Name of the native file input, used in form submission. */
   name?: string | undefined
@@ -48,37 +66,37 @@ export type TFileUploadRootProps = Omit<
 }
 
 /** Props for {@link FileUpload.Dropzone}. */
-export type TFileUploadDropzoneProps = Omit<ComponentProps<'div'>, 'onClick'>
+export type FileUploadDropzoneProps = Omit<ComponentProps<'div'>, 'onClick'>
 
 /** Props for {@link FileUpload.Icon}. */
-export type TFileUploadIconProps = ComponentProps<'span'>
+export type FileUploadIconProps = ComponentProps<'span'>
 
 /** Props for {@link FileUpload.Trigger}, in addition to Button props. */
-export type TFileUploadTriggerProps = TButtonProps
+export type FileUploadTriggerProps = ButtonProps
 
 /** Props for {@link FileUpload.List}, in addition to native `ul` attributes. */
-export type TFileUploadListProps = ComponentProps<'ul'>
+export type FileUploadListProps = ComponentProps<'ul'>
 
 /** Props for {@link FileUpload.Item}. */
-export type TFileUploadItemProps = HTMLMotionProps<'li'> & {
+export type FileUploadItemProps = HTMLMotionProps<'li'> & {
   /** The selected file this item displays. */
   file: File
 }
 
 /** Props for {@link FileUpload.Preview}. */
-export type TFileUploadPreviewProps = ComponentProps<'span'>
+export type FileUploadPreviewProps = ComponentProps<'span'>
 
 /** Props for {@link FileUpload.Name}. */
-export type TFileUploadNameProps = ComponentProps<'span'>
+export type FileUploadNameProps = ComponentProps<'span'>
 
 /** Props for {@link FileUpload.Size}. */
-export type TFileUploadSizeProps = ComponentProps<'span'>
+export type FileUploadSizeProps = ComponentProps<'span'>
 
 /** Props for {@link FileUpload.Remove}, in addition to Button props. */
-export type TFileUploadRemoveProps = TButtonProps
+export type FileUploadRemoveProps = ButtonProps
 
 /** Props for {@link FileUpload.Clear}, in addition to Button props. */
-export type TFileUploadClearProps = TButtonProps
+export type FileUploadClearProps = ButtonProps
 
 /** Props for {@link FileUpload.Rejections}, in addition to native `div` attributes. */
-export type TFileUploadRejectionsProps = ComponentProps<'div'>
+export type FileUploadRejectionsProps = ComponentProps<'div'>

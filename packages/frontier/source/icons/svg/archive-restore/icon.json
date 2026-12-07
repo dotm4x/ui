@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "archive-restore",
+  "description": "Brings back an archive.",
+  "keywords": ["archive restore", "unarchive"],
+  "categories": ["files"],
+  "aliases": ["archive-arrow-up"],
+  "useCases": []
+}

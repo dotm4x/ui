@@ -2,31 +2,46 @@ import { type ButtonHTMLAttributes, forwardRef, useId, useMemo, useState } from 
 
 import { CalendarDays as CalendarIcon } from '../../icons/index.js'
 import { resolveLabelledBy } from '../../internal/helpers/resolve-labelled-by.js'
+import { useLocale } from '../../internal/i18n/context.js'
+import { useMessages } from '../../internal/i18n/messages.js'
 import { Calendar } from '../calendar/calendar.js'
+import { Field } from '../field/field.js'
 import { Popover } from '../popover/popover.js'
 
-import './date-picker.css'
+import { messages } from './messages.js'
 
 /** Props for {@link DatePicker}, in addition to native `button` attributes. */
-export type TDatePickerProps = Omit<
+export type DatePickerProps = Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
   'defaultValue' | 'type' | 'value'
 > & {
   /** Selected date for controlled use. `null` means no date is selected. Omit it to let the picker manage its own selection. */
   value?: Date | null | undefined
-  /** Selected date when uncontrolled. Defaults to no selection. */
+  /**
+   * Selected date when uncontrolled. Defaults to no selection.
+   * @default `null`
+   */
   defaultValue?: Date | null | undefined
   /** Called with the newly selected date. Not called when the selected date is chosen again. */
   onValueChange?: ((date: Date) => void) | undefined
   /** Controlled open state of the calendar popup. Omit it to let the picker manage its own state. */
   open?: boolean | undefined
-  /** Initial open state when uncontrolled. Defaults to `false`. */
+  /**
+   * Initial open state when uncontrolled. Defaults to `false`.
+   * @default `false`
+   */
   defaultOpen?: boolean | undefined
   /** Called with the requested open state when the calendar opens or closes. */
   onOpenChange?: ((open: boolean) => void) | undefined
-  /** Prevents interaction. The trigger is disabled and the calendar cannot open. */
+  /**
+   * Prevents interaction. The trigger is disabled and the calendar cannot open.
+   * @default `false`
+   */
   disabled?: boolean | undefined
-  /** Shows the selected date without allowing a change. The calendar cannot open. */
+  /**
+   * Shows the selected date without allowing a change. The calendar cannot open.
+   * @default `false`
+   */
   readOnly?: boolean | undefined
   /** Earliest selectable date. Only its calendar day is used. */
   minDate?: Date | undefined
@@ -34,11 +49,20 @@ export type TDatePickerProps = Omit<
   maxDate?: Date | undefined
   /** Returns `true` for dates that cannot be selected. */
   isDateDisabled?: ((date: Date) => boolean) | undefined
-  /** Text shown in the trigger when no date is selected. Defaults to `Select a date`. */
+  /**
+   * Text shown in the trigger when no date is selected. Defaults to `Select a date`, translated.
+   * @default The word for `'Select a date'` in the language
+   */
   placeholder?: string | undefined
-  /** BCP 47 locale used to format the selected date and the calendar. Defaults to the runtime locale. */
+  /**
+   * BCP 47 locale used to format the selected date and the calendar. Defaults to the runtime locale.
+   * @default locale of the user
+   */
   locale?: string | undefined
-  /** Formats the selected date for the trigger. Replaces the default locale-aware format. */
+  /**
+   * Formats the selected date for the trigger. Replaces the default locale-aware format.
+   * @default locale format
+   */
   formatDate?: ((date: Date) => string) | undefined
 }
 
@@ -46,7 +70,7 @@ export type TDatePickerProps = Omit<
  * A date field that opens a {@link Calendar} in a {@link Popover}. Selecting an
  * enabled date updates the value, reports it, and closes the calendar.
  */
-export const DatePicker = forwardRef<HTMLButtonElement, TDatePickerProps>(function DatePicker(
+export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(function DatePicker(
   {
     value: valueProp,
     defaultValue = null,
@@ -59,8 +83,8 @@ export const DatePicker = forwardRef<HTMLButtonElement, TDatePickerProps>(functi
     minDate,
     maxDate,
     isDateDisabled,
-    placeholder = 'Select a date',
-    locale,
+    placeholder: placeholderProp,
+    locale: localeProp,
     formatDate,
     className,
     'aria-label': ariaLabel,
@@ -69,6 +93,11 @@ export const DatePicker = forwardRef<HTMLButtonElement, TDatePickerProps>(functi
   },
   ref,
 ) {
+  const providedLocale = useLocale()
+  const locale = localeProp ?? providedLocale
+  const text = useMessages(messages)
+  const placeholder = placeholderProp ?? text.selectDate
+
   const labelId = useId()
   const valueId = useId()
   const [internalValue, setInternalValue] = useState(defaultValue)
@@ -118,28 +147,32 @@ export const DatePicker = forwardRef<HTMLButtonElement, TDatePickerProps>(functi
       )}
       <Popover open={openState} onOpenChange={setOpen}>
         <Popover.Trigger>
-          <button
-            {...props}
+          <Field.Box
             ref={ref}
-            type="button"
-            disabled={disabled}
             className={classes}
-            aria-labelledby={labelledBy}
-            data-readonly={readOnly || undefined}
+            render={
+              <button
+                {...props}
+                disabled={disabled}
+                aria-labelledby={labelledBy}
+                data-readonly={readOnly || undefined}
+                type="button"
+              />
+            }
           >
-            <span className="frontier-date-picker__icon" aria-hidden="true">
+            <span className="frontier-field__icon frontier-date-picker__icon" aria-hidden="true">
               <CalendarIcon />
             </span>
             <span
               id={valueId}
-              className="frontier-date-picker__value"
+              className="frontier-field__value frontier-date-picker__value"
               data-placeholder={value ? undefined : ''}
             >
               {displayText}
             </span>
-          </button>
+          </Field.Box>
         </Popover.Trigger>
-        <Popover.Content aria-label="Choose date" align="start">
+        <Popover.Content aria-label={text.chooseDate} align="start">
           <Calendar
             value={value}
             onValueChange={handleSelect}

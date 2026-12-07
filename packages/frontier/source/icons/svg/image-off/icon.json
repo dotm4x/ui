@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "image-off",
+  "description": "No picture.",
+  "keywords": ["image off", "missing"],
+  "categories": ["content"],
+  "aliases": [],
+  "useCases": []
+}

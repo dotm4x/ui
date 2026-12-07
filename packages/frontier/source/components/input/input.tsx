@@ -4,22 +4,31 @@ import { omitUndefined } from '../../internal/helpers/omit-undefined.js'
 import { Field } from '../field/field.js'
 
 /** Props for an input with an optional label, description, error, and adornments. */
-export type TInputProps = InputHTMLAttributes<HTMLInputElement> & {
+export type InputProps = InputHTMLAttributes<HTMLInputElement> & {
   /** Helper text associated with the input for assistive technologies. */
   description?: ReactNode | undefined
   /** Error message associated with the input; also marks it as invalid. */
   error?: ReactNode | undefined
-  /** Marks the input as invalid even when no error is displayed. */
+  /**
+   * Marks the input as invalid even when no error is displayed.
+   * @default `false`
+   */
   invalid?: boolean | undefined
   /** Visible label associated with the native input. */
   label?: ReactNode | undefined
   /** Decorative or interactive content displayed before the value. */
   leadingIcon?: ReactNode | undefined
-  /** Prevents assistive technologies from hiding the leading adornment. */
+  /**
+   * Prevents assistive technologies from hiding the leading adornment.
+   * @default `false`
+   */
   leadingIconInteractive?: boolean | undefined
   /** Decorative or interactive content displayed after the value. */
   trailingIcon?: ReactNode | undefined
-  /** Prevents assistive technologies from hiding the trailing adornment. */
+  /**
+   * Prevents assistive technologies from hiding the trailing adornment.
+   * @default `false`
+   */
   trailingIconInteractive?: boolean | undefined
 }
 
@@ -27,7 +36,7 @@ export type TInputProps = InputHTMLAttributes<HTMLInputElement> & {
  * Renders a native input with optional label, description, error, and leading
  * or trailing content. Forwards its ref to the native input.
  */
-export const Input = forwardRef<HTMLInputElement, TInputProps>(function Input(
+export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   {
     className,
     description,
@@ -59,7 +68,7 @@ export const Input = forwardRef<HTMLInputElement, TInputProps>(function Input(
   const invalidAttribute = invalid || Boolean(error) ? true : ariaInvalid
 
   return (
-    <Field.Root
+    <Field
       data-invalid={invalidState || undefined}
       data-readonly={props.readOnly ? true : undefined}
       disabled={props.disabled}
@@ -99,6 +108,6 @@ export const Input = forwardRef<HTMLInputElement, TInputProps>(function Input(
           {error}
         </Field.Error>
       )}
-    </Field.Root>
+    </Field>
   )
 })

@@ -26,24 +26,26 @@ import {
 } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
+import { useMessages } from '../../../internal/i18n/messages.js'
 import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
 import { FloatingPopup } from '../../../internal/primitives/floating-popup/floating-popup.js'
-import { filterItems, findMention, getNextIndex, type TMentionMatch } from '../helpers/match.js'
+import { filterItems, findMention, getNextIndex, type MentionMatch } from '../helpers/match.js'
 import { createMentionNode, MentionNode } from '../helpers/mention-node.js'
 import { getMentionText } from '../helpers/parse.js'
-import type { TMentionItem, TMentionsInputProps, TMentionTrigger } from '../types.js'
+import { messages } from '../messages.js'
+import type { MentionItem, MentionsInputProps, MentionTrigger } from '../types.js'
 
 /** The trigger that people are typing after, and where it is in the editor. */
-interface TTracked {
+interface Tracked {
   readonly end: number
-  readonly match: TMentionMatch
+  readonly match: MentionMatch
   readonly nodeKey: string
   /** Where the trigger starts inside its text node. */
   readonly start: number
 }
 
 /** Finds the trigger before the cursor. Call it inside a read of the editor. */
-function readTracked(triggers: readonly TMentionTrigger[]): TTracked | null {
+function readTracked(triggers: readonly MentionTrigger[]): Tracked | null {
   const selection = $getSelection()
   if (!$isRangeSelection(selection) || !selection.isCollapsed()) {
     return null
@@ -73,7 +75,7 @@ function readTracked(triggers: readonly TMentionTrigger[]): TTracked | null {
   return { end: offset, match, nodeKey: node.getKey(), start: match.start - before.length }
 }
 
-function isSameTracked(first: TTracked | null, second: TTracked | null): boolean {
+function isSameTracked(first: Tracked | null, second: Tracked | null): boolean {
   return (
     first?.nodeKey === second?.nodeKey &&
     first?.start === second?.start &&
@@ -87,13 +89,15 @@ export function MentionTypeahead({
   onQueryChange,
   onSelect,
   triggers,
-}: Pick<TMentionsInputProps, 'onQueryChange' | 'onSelect' | 'triggers'>): ReactElement {
+}: Pick<MentionsInputProps, 'onQueryChange' | 'onSelect' | 'triggers'>): ReactElement {
+  const text = useMessages(messages)
+
   const [editor] = useLexicalComposerContext()
   const listId = useId()
-  const [tracked, setTracked] = useState<TTracked | null>(null)
+  const [tracked, setTracked] = useState<Tracked | null>(null)
   const [activeIndex, setActiveIndex] = useState(0)
   const [dismissed, setDismissed] = useState<string | null>(null)
-  const trackedRef = useRef<TTracked | null>(null)
+  const trackedRef = useRef<Tracked | null>(null)
 
   const trigger = tracked ? triggers[tracked.match.triggerIndex] : undefined
   const items = useMemo(
@@ -180,7 +184,7 @@ export function MentionTypeahead({
     }
   }, [editor, tracked])
 
-  function choose(item: TMentionItem): void {
+  function choose(item: MentionItem): void {
     if (!tracked || !trigger || item.disabled === true) {
       return
     }
@@ -318,7 +322,7 @@ export function MentionTypeahead({
               <>
                 <AnimatedHighlight />
                 <ul
-                  aria-label={shown.label ?? 'Suggestions'}
+                  aria-label={shown.label ?? text.suggestions}
                   className="frontier-mentions-input__list frontier-option-list"
                   id={listId}
                   role="listbox"

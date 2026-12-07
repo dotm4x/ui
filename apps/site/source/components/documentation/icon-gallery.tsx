@@ -1,20 +1,16 @@
 'use client'
 
-import { Badge, ControlGroup, Input, Select } from '@rayscale/frontier'
+import { Badge, ChoiceGrid, ControlGroup, Input, Select } from '@rayscale/frontier'
 import Link from 'next/link'
 import { type ReactElement, useMemo, useState } from 'react'
 
-import {
-  iconCatalog,
-  iconCategories,
-  type TIconCatalogEntry,
-} from '#/documentation/icon-catalog.js'
+import { iconCatalog, type IconCatalogEntry, iconCategories } from '#/documentation/icon-catalog.ts'
 
-import { HighlightedCode } from './highlighted-code.js'
+import { HighlightedCode } from './highlighted-code.tsx'
 
 import './icon-gallery.css'
 
-function IconDetail({ entry }: { entry: TIconCatalogEntry }): ReactElement {
+function IconDetail({ entry }: { entry: IconCatalogEntry }): ReactElement {
   const Current = entry.iconComponent
 
   return (
@@ -67,7 +63,8 @@ export default function IconGallery({
     })
   }, [category, query])
 
-  const selected = iconCatalog.find((entry) => entry.name === selectedName)
+  // A search that leaves the chosen icon out moves the choice to the first one found.
+  const selected = filtered.find((entry) => entry.name === selectedName) ?? filtered[0]
 
   return (
     <div className="icon-gallery" data-layout={layout}>
@@ -82,7 +79,7 @@ export default function IconGallery({
             type="search"
             value={query}
           />
-          <Select.Root
+          <Select
             onValueChange={(value) => {
               setCategory(value ?? 'all')
             }}
@@ -101,7 +98,7 @@ export default function IconGallery({
                 ))}
               </Select.List>
             </Select.Content>
-          </Select.Root>
+          </Select>
         </ControlGroup>
         <p className="icon-gallery__count" role="status" aria-live="polite">
           {filtered.length} of {iconCatalog.length} icons
@@ -110,43 +107,42 @@ export default function IconGallery({
 
       <div className="icon-gallery__body">
         {filtered.length > 0 ? (
-          <ul className="icon-gallery__grid">
+          <ChoiceGrid
+            aria-label="Icons"
+            className="icon-gallery__grid"
+            minItemWidth="7rem"
+            onValueChange={setSelectedName}
+            value={layout === 'split' ? selected?.name : undefined}
+          >
             {filtered.map((entry) => {
               const Current = entry.iconComponent
               const content = (
                 <>
-                  <Current aria-hidden="true" size={20} />
+                  <ChoiceGrid.Media>
+                    <Current aria-hidden="true" size={20} />
+                  </ChoiceGrid.Media>
                   <span className="icon-gallery__label">{entry.name}</span>
                 </>
               )
 
-              return (
-                <li key={entry.name}>
-                  {layout === 'split' ? (
-                    <button
-                      type="button"
-                      className="icon-gallery__item"
-                      aria-pressed={entry.name === selectedName}
-                      title={entry.description}
-                      onClick={() => {
-                        setSelectedName(entry.name)
-                      }}
-                    >
-                      {content}
-                    </button>
-                  ) : (
-                    <Link
-                      className="icon-gallery__item"
-                      href={`/documentation/icons/${entry.name}`}
-                      title={entry.description}
-                    >
-                      {content}
-                    </Link>
-                  )}
-                </li>
+              return layout === 'split' ? (
+                <ChoiceGrid.Item
+                  className="icon-gallery__item"
+                  key={entry.name}
+                  title={entry.description}
+                  value={entry.name}
+                >
+                  {content}
+                </ChoiceGrid.Item>
+              ) : (
+                <ChoiceGrid.Item asChild className="icon-gallery__item" key={entry.name}>
+                  <Link href={`/documentation/icons/${entry.name}`} title={entry.description}>
+                    {content}
+                  </Link>
+                </ChoiceGrid.Item>
               )
             })}
-          </ul>
+          </ChoiceGrid>
         ) : (
           <p className="icon-gallery__count">No icons match the current search.</p>
         )}

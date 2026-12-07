@@ -10,12 +10,12 @@ import {
 import './field.css'
 
 export type {
-  TFieldBoxProps,
-  TFieldControlProps,
-  TFieldDescriptionProps,
-  TFieldErrorProps,
-  TFieldLabelProps,
-  TFieldRootProps,
+  FieldBoxProps,
+  FieldControlProps,
+  FieldDescriptionProps,
+  FieldErrorProps,
+  FieldLabelProps,
+  FieldRootProps,
 } from './types.js'
 
 /**
@@ -23,11 +23,21 @@ export type {
  * Built on Base UI Field; use `Field.Control` for the control or pass any
  * Base UI or One input to it with `render`.
  */
-export const Field = {
-  Root: FieldRoot,
+type FieldRootComponent = typeof FieldRoot
+
+/** The Field and its parts. */
+export interface FieldComponent extends FieldRootComponent {
+  Label: typeof FieldLabel
+  Box: typeof FieldBox
+  Control: typeof FieldControl
+  Description: typeof FieldDescription
+  Error: typeof FieldError
+}
+
+export const Field: FieldComponent = Object.assign(FieldRoot, {
   Label: FieldLabel,
   Box: FieldBox,
   Control: FieldControl,
   Description: FieldDescription,
   Error: FieldError,
-}
+})

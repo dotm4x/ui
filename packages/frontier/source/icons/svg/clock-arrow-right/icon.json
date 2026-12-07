@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "clock-arrow-right",
+  "description": "Moves a time right.",
+  "keywords": ["clock arrow right", "reschedule"],
+  "categories": ["time"],
+  "aliases": [],
+  "useCases": []
+}

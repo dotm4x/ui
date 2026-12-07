@@ -1,6 +1,7 @@
 ---
 title: Segmented control
 description: Shows a few related options side by side so people choose one of them.
+tags: [switcher, single choice]
 ---
 
 ## Usage
@@ -8,26 +9,38 @@ description: Shows a few related options side by side so people choose one of th
 ```tsx
 import { SegmentedControl } from '@rayscale/frontier'
 
-const options = [
-  { label: 'Day', value: 'day' },
-  { label: 'Week', value: 'week' },
-  { label: 'Month', value: 'month' },
-]
-
 export function Example() {
-  return <SegmentedControl label="Period" options={options} defaultValue="week" />
+  return (
+    <SegmentedControl label="Period" defaultValue="week">
+      <SegmentedControl.Item value="day">Day</SegmentedControl.Item>
+      <SegmentedControl.Item value="week">Week</SegmentedControl.Item>
+      <SegmentedControl.Item value="month">Month</SegmentedControl.Item>
+    </SegmentedControl>
+  )
 }
 ```
 
 Use a segmented control to switch between a few options that change how the same content is shown, such as a period or a view. It holds one value at a time and applies it at once. To move between separate areas of content, use [tabs](/documentation/components/tabs).
 
+## Anatomy
+
+```tsx
+<SegmentedControl>
+  <SegmentedControl.Item />
+</SegmentedControl>
+```
+
 ## Examples
 
 ### Default
 
+The highlight slides to the chosen option, and people can also drag it there.
+
 <Demo name="default" />
 
 ### Sizes
+
+`size` makes it small, medium, or large.
 
 <Demo name="sizes" />
 
@@ -39,7 +52,7 @@ An option can carry an icon next to its label.
 
 ### Controlled
 
-Pass `value` and `onChange` to keep the selection in your component. The control is generic, so the callback receives the union of your option values.
+Pass `value` and `onValueChange` to keep the selection in your component. The control is generic, so the callback receives the union of your option values.
 
 <Demo name="controlled" />
 
@@ -49,32 +62,30 @@ Disable the whole control, or only one option.
 
 <Demo name="disabled" />
 
-## API reference
+## Parts
 
 ### SegmentedControl
 
 Renders a group of native radio options. It forwards its ref and the attributes of a `<div>`, except `onChange` and `defaultValue`. The table lists the props `SegmentedControl` adds.
 
-| Prop           | Type                             | Default    | Description                                                 |
-| -------------- | -------------------------------- | ---------- | ----------------------------------------------------------- |
-| `options`      | `readonly Option[]`              | —          | The options of the group. See the fields below.             |
-| `value`        | `string`                         | —          | Selected value, in controlled mode.                         |
-| `defaultValue` | `string`                         | —          | Value selected at the start, in uncontrolled mode.          |
-| `onChange`     | `(value: string) => void`        | —          | Called with the selected value when the selection changes.  |
-| `disabled`     | `boolean`                        | `false`    | Disables every option.                                      |
-| `size`         | `'small' \| 'medium' \| 'large'` | `'medium'` | Size of the control.                                        |
-| `name`         | `string`                         | —          | Name shared by the radio inputs when the form is submitted. |
-| `label`        | `ReactNode`                      | —          | Visible label of the group, shown above the control.        |
+<ApiProps of="SegmentedControl" />
 
-Each option has these fields.
+### SegmentedControl.Item
 
-| Field        | Type        | Default | Description                                       |
-| ------------ | ----------- | ------- | ------------------------------------------------- |
-| `label`      | `ReactNode` | —       | Visible content of the option.                    |
-| `value`      | `string`    | —       | Unique value of the option.                       |
-| `disabled`   | `boolean`   | `false` | Prevents the option from being chosen.            |
-| `icon`       | `ReactNode` | —       | Icon shown next to the label.                     |
-| `aria-label` | `string`    | —       | Accessible name of the option, when it needs one. |
+One option. Place the items directly inside the control, or in a list: the control draws them.
+
+<ApiProps of="SegmentedControl.Item" />
+
+## Types
+
+<ApiTypes />
+
+## Keyboard
+
+| Key        | Action               |
+| ---------- | -------------------- |
+| Arrow keys | Move the selection   |
+| Home, End  | First or last option |
 
 ## Accessibility
 

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "music",
+  "description": "Music.",
+  "keywords": ["music", "song"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": []
+}

@@ -21,19 +21,19 @@
     line-height: var(--frontier-line-height-relaxed);
   }
 
-  .frontier-callout[data-tone='success'] {
+  .frontier-callout[data-variant='success'] {
     --_callout-accent: var(--frontier-color-success);
     --_callout-background: var(--frontier-color-success-subtle);
     --_callout-border: var(--frontier-color-success-border);
   }
 
-  .frontier-callout[data-tone='warning'] {
+  .frontier-callout[data-variant='warning'] {
     --_callout-accent: var(--frontier-color-warning);
     --_callout-background: var(--frontier-color-warning-subtle);
     --_callout-border: var(--frontier-color-warning-border);
   }
 
-  .frontier-callout[data-tone='danger'] {
+  .frontier-callout[data-variant='danger'] {
     --_callout-accent: var(--frontier-color-danger);
     --_callout-background: var(--frontier-color-danger-subtle);
     --_callout-border: var(--frontier-color-danger-border);

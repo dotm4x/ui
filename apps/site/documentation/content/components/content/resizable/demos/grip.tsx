@@ -1,6 +1,7 @@
 import { Resizable } from '@rayscale/frontier'
 
 const frame = {
+  width: '100%',
   height: '14rem',
   border: 'var(--frontier-border-width) solid var(--frontier-color-border)',
   borderRadius: 'var(--frontier-radius-lg)',
@@ -18,7 +19,7 @@ const content = {
 export default function Grip() {
   return (
     <div style={frame}>
-      <Resizable.Root>
+      <Resizable>
         <Resizable.Panel defaultSize={50} minSize={20}>
           <div style={content}>One</div>
         </Resizable.Panel>
@@ -26,7 +27,7 @@ export default function Grip() {
         <Resizable.Panel defaultSize={50} minSize={20}>
           <div style={content}>Two</div>
         </Resizable.Panel>
-      </Resizable.Root>
+      </Resizable>
     </div>
   )
 }

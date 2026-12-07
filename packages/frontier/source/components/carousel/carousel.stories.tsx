@@ -32,7 +32,7 @@ function ControlledExample() {
 
   return (
     <div style={{ display: 'grid', gap: '16px' }}>
-      <Carousel.Root aria-label="Photos" index={index} onIndexChange={setIndex}>
+      <Carousel aria-label="Photos" index={index} onIndexChange={setIndex}>
         <Carousel.Content>
           {slides.map((name, position) => (
             <Carousel.Item
@@ -44,7 +44,7 @@ function ControlledExample() {
           ))}
         </Carousel.Content>
         <Carousel.Dots />
-      </Carousel.Root>
+      </Carousel>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <span>
           Slide {index + 1} of {slides.length}
@@ -103,9 +103,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -115,7 +115,7 @@ export const Default: TStory = {
     },
   },
   render: (args) => (
-    <Carousel.Root {...args}>
+    <Carousel {...args}>
       <Carousel.Content>
         {slides.map((name, position) => (
           <Carousel.Item
@@ -128,11 +128,11 @@ export const Default: TStory = {
       </Carousel.Content>
       <Carousel.Previous />
       <Carousel.Next />
-    </Carousel.Root>
+    </Carousel>
   ),
 }
 
-export const Dots: TStory = {
+export const Dots: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -141,7 +141,7 @@ export const Dots: TStory = {
     },
   },
   render: (args) => (
-    <Carousel.Root {...args}>
+    <Carousel {...args}>
       <Carousel.Content>
         {slides.map((name, position) => (
           <Carousel.Item
@@ -155,11 +155,11 @@ export const Dots: TStory = {
       <Carousel.Previous />
       <Carousel.Next />
       <Carousel.Dots />
-    </Carousel.Root>
+    </Carousel>
   ),
 }
 
-export const SeveralSlides: TStory = {
+export const SeveralSlides: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -172,7 +172,7 @@ export const SeveralSlides: TStory = {
     slidesPerView: 2.5,
   },
   render: (args) => (
-    <Carousel.Root {...args}>
+    <Carousel {...args}>
       <Carousel.Content>
         {slides.map((name, position) => (
           <Carousel.Item
@@ -185,11 +185,11 @@ export const SeveralSlides: TStory = {
       </Carousel.Content>
       <Carousel.Previous />
       <Carousel.Next />
-    </Carousel.Root>
+    </Carousel>
   ),
 }
 
-export const Loop: TStory = {
+export const Loop: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -201,7 +201,7 @@ export const Loop: TStory = {
     loop: true,
   },
   render: (args) => (
-    <Carousel.Root {...args}>
+    <Carousel {...args}>
       <Carousel.Content>
         {slides.map((name, position) => (
           <Carousel.Item
@@ -215,11 +215,11 @@ export const Loop: TStory = {
       <Carousel.Previous />
       <Carousel.Next />
       <Carousel.Dots />
-    </Carousel.Root>
+    </Carousel>
   ),
 }
 
-export const Vertical: TStory = {
+export const Vertical: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -232,7 +232,7 @@ export const Vertical: TStory = {
     orientation: 'vertical',
   },
   render: (args) => (
-    <Carousel.Root {...args} style={{ height: '11rem' }}>
+    <Carousel {...args} style={{ height: '11rem' }}>
       <Carousel.Content>
         {slides.map((name, position) => (
           <Carousel.Item
@@ -245,11 +245,11 @@ export const Vertical: TStory = {
       </Carousel.Content>
       <Carousel.Previous />
       <Carousel.Next />
-    </Carousel.Root>
+    </Carousel>
   ),
 }
 
-export const Controlled: TStory = {
+export const Controlled: StoryCase = {
   parameters: {
     docs: {
       description: {

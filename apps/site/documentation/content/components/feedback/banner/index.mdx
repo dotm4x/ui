@@ -1,6 +1,7 @@
 ---
 title: Banner
 description: A message across the top of a page.
+tags: [alert, announcement, notice]
 ---
 
 ## Usage
@@ -21,25 +22,33 @@ export function Example() {
 
 ### Default
 
+Keep it to one short message about the whole page, and let people dismiss it when it is not essential.
+
 <Demo name="default" />
 
-## API reference
+### Tones and icon
+
+`variant` sets the tone, and `icon` adds a picture beside the message.
+
+<Demo name="tones" />
+
+### Controlled dismissal
+
+With `open` and `onOpenChange` you remember that it was closed. `dismissLabel` names the close button.
+
+<Demo name="controlled" />
+
+## Parts
 
 It accepts the attributes of a `div`. `ref` is forwarded to the bar.
 
-| Prop           | Type                                                        | Default     | Description                       |
-| -------------- | ----------------------------------------------------------- | ----------- | --------------------------------- |
-| `tone`         | `'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'neutral'` | What the message means.           |
-| `icon`         | `ReactNode`                                                 | —           | Icon before the message.          |
-| `actions`      | `ReactNode`                                                 | —           | A link or button.                 |
-| `dismissible`  | `boolean`                                                   | `false`     | Adds a close button.              |
-| `open`         | `boolean`                                                   | —           | Whether it shows, controlled.     |
-| `defaultOpen`  | `boolean`                                                   | `true`      | Whether it shows at first.        |
-| `onOpenChange` | `(open: boolean) => void`                                   | —           | Called when people close it.      |
-| `sticky`       | `boolean`                                                   | `false`     | Stays at the top while scrolling. |
-| `dismissLabel` | `string`                                                    | `'Dismiss'` | Name of the close button.         |
+<ApiProps of="Banner" />
 
 It does not remember that it was closed. Save that in `onOpenChange` and pass `open`.
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

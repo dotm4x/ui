@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "phone",
+  "description": "A phone.",
+  "keywords": ["phone", "call"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": []
+}

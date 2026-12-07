@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "letter-spacing",
+  "description": "Spaces letters.",
+  "keywords": ["letter spacing", "tracking"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": []
+}

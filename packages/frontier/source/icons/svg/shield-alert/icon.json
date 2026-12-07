@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "shield-alert",
+  "description": "A security warning.",
+  "keywords": ["shield alert", "warning", "risk"],
+  "categories": ["security"],
+  "aliases": ["shield-exclamation-point"],
+  "useCases": []
+}

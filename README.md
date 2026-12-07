@@ -1,115 +1,121 @@
 # Frontier
 
-**A design language for the web.**
+![Frontier: change the look, keep the behavior](apps/site/app/opengraph-image.png)
 
-Frontier is a theme-first design language and the React implementation that follows it: the language says how an interface behaves, and a theme says how it looks. It brings together guidelines, design tokens, components, icons, and a typeface, so an interface can be built from one set of rules.
+**Change the look. Keep the behavior.**
 
-The guidelines state design intent. The packages implement it and do not extend it.
+[![npm](https://img.shields.io/npm/v/@rayscale/frontier?style=flat-square)](https://www.npmjs.com/package/@rayscale/frontier)
+[![npm downloads](https://img.shields.io/npm/dm/@rayscale/frontier?style=flat-square)](https://www.npmjs.com/package/@rayscale/frontier)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](./LICENSE)
 
-## Contents
+[Documentation](https://rayscale.online/frontier) · [Components](https://rayscale.online/frontier/documentation/components) · [Icons](https://rayscale.online/frontier/documentation/icons) · [Themes](https://rayscale.online/frontier/themes) · [Agents](https://rayscale.online/frontier/documentation/agents)
 
-- [Design language](#design-language)
-- [Packages](#packages)
-- [Getting started](#getting-started)
-- [Workspace](#workspace)
-- [Storybook](#storybook)
-- [Scripts](#scripts)
-- [Tooling](#tooling)
-- [Development](#development)
-- [Guidelines](#guidelines)
-- [License](#license)
-
-## Design language
-
-The design language defines the principles and foundations behind everything in the workspace, which every theme keeps. It is built around five layers:
-
-- **Principles** — The values behind every decision.
-- **Foundations** — Color, typeface, spacing, shape, elevation, focus, motion, and accessibility.
-- **Patterns** — Shared approaches to interaction, selection, loading, and interface states.
-- **Components** — Reusable interaction primitives that finished widgets are composed from.
-- **Content** — The voice and writing rules for everything the interface says.
-
-The layers are described in [guidelines/](./guidelines/README.md).
-
-## Packages
-
-Workspace projects live under `apps/` and `packages/`.
-
-- **[@rayscale/frontier](./packages/frontier/README.md)** — The React implementation of the design language: components, icons, and design tokens.
-- **[@frontier/site](./apps/site/README.md)** — The documentation and marketing site, built with Next.js and React.
-
-## Getting started
-
-The workspace requires Node.js 22 or newer and the pnpm version declared in [package.json](./package.json). See [Corepack](https://pnpm.io/installation#using-corepack) for managing pnpm.
-
-```sh
-pnpm install
-pnpm build
-pnpm test
-```
-
-## Workspace
-
-Each project keeps its own dependencies, scripts, tests, and TypeScript configuration next to its `package.json`.
-
-TypeScript sources live under `source/`, tests sit beside the source files they cover, and build output goes to `dist/`.
-
-## Storybook
-
-Storybook renders the styles and the components.
-
-```sh
-pnpm storybook
-```
-
-Use the theme control in the toolbar to preview both themes. `pnpm storybook:build` produces a static build under `packages/frontier/storybook-static/`.
-
-## Scripts
-
-| Script                 | Description                                          |
-| ---------------------- | ---------------------------------------------------- |
-| `pnpm build`           | Builds every workspace project.                      |
-| `pnpm test`            | Runs every workspace project's tests.                |
-| `pnpm typecheck`       | Type-checks every workspace project.                 |
-| `pnpm site`            | Starts the development server of the site.           |
-| `pnpm storybook`       | Starts the Storybook development server.             |
-| `pnpm storybook:build` | Builds the static Storybook site.                    |
-| `pnpm lint`            | Builds the workspace, then lints every file.         |
-| `pnpm lint:fix`        | Applies available ESLint fixes.                      |
-| `pnpm lint:files`      | Lints specific files without building the workspace. |
-| `pnpm format`          | Formats the workspace with Prettier.                 |
-| `pnpm format:check`    | Verifies formatting without writing changes.         |
-| `pnpm format:files`    | Formats specific files with Prettier.                |
-
-## Tooling
-
-- **pnpm** — Manages the workspace and its dependencies.
-- **ESLint** — Enforces structure and code quality. Its configuration is the authoritative source of the rules.
-- **Prettier** — Owns token-level formatting.
-- **Storybook** — Documents the styles and components.
-- **Vitest** — Runs the tests.
-- **Commitlint, lint-staged, and Husky** — Check commit messages and staged files from the Git hooks.
-- **GitHub Actions** — Runs formatting, lint, type-check, tests, and builds on every push and pull request.
-
-See [CONTRIBUTING.md](./CONTRIBUTING.md) for the workspace conventions.
-
-## Development
+Accessible components and icons with considered defaults. Start with a design that works, and make it your own.
 
 > [!WARNING]
-> The project is under active development. It is in alpha, and components, tokens, and APIs are evolving.
->
-> More information will be added as the project progresses.
+> Frontier is in alpha. Components, tokens, and APIs are still changing.
 
-## Guidelines
+## Why Frontier
 
-Explore the [design guidelines](./guidelines/README.md) for the principles, foundations, patterns, and conventions that define the system.
+- **Themes, not forks.** Pick one from the [catalogue](https://rayscale.online/frontier/themes) or make your own in the editor. Each has a light and a dark mode.
+- **Behavior that holds.** Keyboard, focus, motion, and accessibility follow the same [guidelines](./guidelines/README.md) in every theme.
+- **From buttons to editors.** Everyday controls, and also the hard ones: rich text, video, signatures, 3D models.
+- **Icons that move.** Every icon has its own animation, and can turn into another.
+- **Ready for your assistant.** An [MCP server](https://rayscale.online/frontier/documentation/agents) lets it read the documentation, build themes, and review what it wrote.
 
-- [Principles](./guidelines/principles/README.md)
-- [Foundations](./guidelines/foundations/README.md)
-- [Patterns](./guidelines/patterns/README.md)
-- [Components](./guidelines/components/README.md)
-- [Content](./guidelines/content/README.md)
+<p align="center">
+  <img src=".github/demo.gif" width="100%" alt="Cards built with Frontier used with a pointer while the theme changes: a chart, switches, a calendar, sliders, a sign-in form, plans and sharing" />
+</p>
+
+## Requirements
+
+- React and React DOM 19.
+- A bundler that handles CSS imports, such as the one in Vite or Next.js. The package ships ES modules.
+
+## Installation
+
+```sh
+npm install @rayscale/frontier
+```
+
+Then import the styles once and use any component.
+
+```tsx
+import { Button, Check } from '@rayscale/frontier'
+import '@rayscale/frontier/styles.css'
+
+export function Example() {
+  return (
+    <Button>
+      <Check /> Save
+    </Button>
+  )
+}
+```
+
+## Themes
+
+A theme is a stylesheet in your project that sets only the tokens it changes. A color it changes is set for light and dark.
+
+```css
+/* acme-theme.css */
+[data-theme='acme'] {
+  --frontier-radius-md: 0.25rem;
+  --frontier-color-primary: #6d28d9;
+  --frontier-color-primary-hover: color-mix(in srgb, #6d28d9, black 12%);
+  --frontier-color-primary-active: color-mix(in srgb, #6d28d9, black 24%);
+  --frontier-color-on-primary: #ffffff;
+  --frontier-color-focus: #6d28d9;
+}
+
+[data-theme='acme'][data-mode='dark'] {
+  --frontier-color-primary: #b794ff;
+  --frontier-color-primary-hover: color-mix(in srgb, #b794ff, white 12%);
+  --frontier-color-primary-active: color-mix(in srgb, #b794ff, white 24%);
+  --frontier-color-on-primary: #170b2e;
+  --frontier-color-focus: #b794ff;
+}
+```
+
+Import it after the styles of the package:
+
+```tsx
+import '@rayscale/frontier/styles.css'
+import './acme-theme.css'
+```
+
+Then name it on the root element, or on any region:
+
+```html
+<html data-theme="acme" data-mode="light"></html>
+```
+
+The [editor](https://rayscale.online/frontier/themes/editor) writes this file for you, and the [catalogue](https://rayscale.online/frontier/themes) has themes ready to copy.
+
+## Components
+
+| Category                                                                           | Some of what is in it                                            |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| [Actions](https://rayscale.online/frontier/documentation/components/actions)       | Button, copy button, toolbar                                     |
+| [Fields](https://rayscale.online/frontier/documentation/components/fields)         | Input, date picker, file upload, rich text editor, signature pad |
+| [Selection](https://rayscale.online/frontier/documentation/components/selection)   | Select, checkbox, switch, slider, calendar                       |
+| [Navigation](https://rayscale.online/frontier/documentation/components/navigation) | Tabs, sidebar, breadcrumb, pagination, tree                      |
+| [Overlays](https://rayscale.online/frontier/documentation/components/overlays)     | Dialog, popover, dropdown menu, tooltip, command                 |
+| [Feedback](https://rayscale.online/frontier/documentation/components/feedback)     | Toast, banner, progress, spinner, empty                          |
+| [Content](https://rayscale.online/frontier/documentation/components/content)       | Card, data table, chart, carousel, video player                  |
+
+## Use it with your assistant
+
+```sh
+claude mcp add --transport http frontier https://rayscale.online/frontier/mcp
+```
+
+[Other assistants](https://rayscale.online/frontier/documentation/agents) take the same address.
+
+## Contributing
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md) to set up the project and send changes.
 
 ## License
 
-Frontier is licensed under the [MIT License](./LICENSE).
+[MIT](./LICENSE)

@@ -1,6 +1,7 @@
 ---
 title: Image compare
 description: Two pictures of the same thing, laid over each other, with a divider that people drag.
+tags: [before after, slider, diff]
 ---
 
 ## Usage
@@ -26,6 +27,8 @@ Use pictures of the same shape. `after` gives the component its size, and `befor
 
 ### Default
 
+Both pictures share one frame, so give them the same size and framing. The divider also moves with the arrow keys.
+
 <Demo name="default" />
 
 ### Vertical
@@ -36,25 +39,29 @@ Use pictures of the same shape. `after` gives the component its size, and `befor
 
 ### Controlled
 
+Your code holds the position of the divider.
+
 <Demo name="controlled" />
 
-## API reference
+## Parts
 
 ### ImageCompare
 
 It accepts the attributes of a `div`. `ref` is forwarded to the outer element.
 
-| Prop               | Type                           | Default        | Description                                      |
-| ------------------ | ------------------------------ | -------------- | ------------------------------------------------ |
-| `before`           | `ReactNode`                    | —              | What shows before the divider.                   |
-| `after`            | `ReactNode`                    | —              | What shows after the divider; it gives the size. |
-| `orientation`      | `'horizontal' \| 'vertical'`   | `'horizontal'` | Axis along which the divider moves.              |
-| `position`         | `number`                       | —              | Divider from 0 to 100, in controlled mode.       |
-| `defaultPosition`  | `number`                       | `50`           | Where the divider starts.                        |
-| `onPositionChange` | `(position: number) => void`   | —              | Called when people move the divider.             |
-| `disabled`         | `boolean`                      | `false`        | Keeps the divider where it is.                   |
-| `label`            | `string`                       | `'Comparison'` | Name of the divider for screen readers.          |
-| `getValueText`     | `(position: number) => string` | `'50% before'` | Writes the position for screen readers.          |
+<ApiProps of="ImageCompare" />
+
+## Types
+
+<ApiTypes />
+
+## Keyboard
+
+| Key                | Action           |
+| ------------------ | ---------------- |
+| Arrow keys         | Move the divider |
+| Page Up, Page Down | Move it further  |
+| Home, End          | Go to the ends   |
 
 ## Accessibility
 

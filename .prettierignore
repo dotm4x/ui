@@ -10,3 +10,4 @@ pnpm-lock.yaml
 **/source/icons/metadata.generated.ts
 packages/themes/source/google-fonts.json
 apps/mcp/source/content.generated.json
+apps/site/.assets/

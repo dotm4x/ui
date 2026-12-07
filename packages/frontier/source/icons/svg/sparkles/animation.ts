@@ -1,6 +1,6 @@
-import type { TIconOwnMotion } from '../../types.js'
+import type { IconOwnMotion } from '../../types.js'
 
-export const ownMotion: TIconOwnMotion = {
+export const ownMotion: IconOwnMotion = {
   // The big spark turns and the small one twinkles.
   animation: [
     {

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "clipboard-x",
+  "description": "Clears the clipboard.",
+  "keywords": ["clipboard x", "paste"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": []
+}

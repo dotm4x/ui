@@ -1,6 +1,7 @@
 ---
 title: Choice grid
 description: Cards to choose one of, by looking.
+tags: [tiles, options, picker]
 ---
 
 ## Usage
@@ -25,34 +26,50 @@ export function Example() {
 
 A choice grid offers options that are easier to tell apart by their picture, such as templates, themes, or layouts. For options that are only words, use a [radio group](/documentation/components/radio-group).
 
+## Anatomy
+
+```tsx
+<ChoiceGrid>
+  <ChoiceGrid.Item>
+    <ChoiceGrid.Media />
+    <ChoiceGrid.Title />
+  </ChoiceGrid.Item>
+</ChoiceGrid>
+```
+
 ## Examples
 
 ### Default
 
+Each card shows what it means, so people compare the options before choosing one.
+
 <Demo name="default" />
+
+### Controlled
+
+`value` and `onValueChange` keep the choice in the page, and `minItemWidth` sets how narrow a tile can get.
+
+<Demo name="controlled" />
 
 ## Keyboard
 
 `Tab` reaches the chosen item, the arrows, `Home`, and `End` move around the grid, and `Enter` or `Space` chooses. Moving does not choose, so choosing can close a dialog.
 
-## API reference
+## Parts
 
 ### ChoiceGrid
 
 Renders a `<div>` with the role `group` and takes its attributes. Name it with `aria-label` or `aria-labelledby`.
 
-| Prop            | Type                      | Default   | Description                                            |
-| --------------- | ------------------------- | --------- | ------------------------------------------------------ |
-| `value`         | `string`                  | —         | The chosen item, in controlled mode.                   |
-| `defaultValue`  | `string`                  | —         | The item chosen at first.                              |
-| `onValueChange` | `(value: string) => void` | —         | Called when an item is pressed.                        |
-| `minItemWidth`  | `string`                  | `'11rem'` | Columns are added while each stays at least this wide. |
+<ApiProps of="ChoiceGrid" />
 
 ### ChoiceGrid.Item
 
 A button with `aria-pressed`. It takes a `value` and the attributes of a button.
 
 With `href` it is a link instead, for cards that lead somewhere: it has no chosen state, `Tab` reaches each one, and `aria-label` names it.
+
+With `asChild` the only child is the card itself, such as the link of a router, which keeps its own way of going there.
 
 ### ChoiceGrid.Media, ChoiceGrid.Title, ChoiceGrid.Description
 

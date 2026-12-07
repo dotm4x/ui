@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "navigation-arrow",
+  "description": "Heading.",
+  "keywords": ["navigation arrow", "gps"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": []
+}

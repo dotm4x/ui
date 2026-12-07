@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { type ReactElement, type ReactNode, useState } from 'react'
 
-import { Calendar, type TCalendarProps } from './calendar.js'
+import { Calendar, type CalendarProps } from './calendar.js'
 
 const meta = {
   title: 'Components/Calendar',
@@ -21,9 +21,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -33,7 +33,7 @@ export const Default: TStory = {
   },
 }
 
-export const Selection: TStory = {
+export const Selection: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -46,7 +46,7 @@ export const Selection: TStory = {
   },
 }
 
-export const MondayStart: TStory = {
+export const MondayStart: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -60,7 +60,7 @@ export const MondayStart: TStory = {
   },
 }
 
-export const Spanish: TStory = {
+export const Spanish: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -75,7 +75,7 @@ export const Spanish: TStory = {
   },
 }
 
-export const Limits: TStory = {
+export const Limits: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -90,7 +90,7 @@ export const Limits: TStory = {
   },
 }
 
-export const DisabledDates: TStory = {
+export const DisabledDates: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -104,7 +104,7 @@ export const DisabledDates: TStory = {
   },
 }
 
-export const Disabled: TStory = {
+export const Disabled: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -118,7 +118,7 @@ export const Disabled: TStory = {
   },
 }
 
-export const Controlled: TStory = {
+export const Controlled: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -129,7 +129,7 @@ export const Controlled: TStory = {
   render: (args) => <ControlledCalendar {...args} />,
 }
 
-export const Booking: TStory = {
+export const Booking: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -152,7 +152,7 @@ export const Booking: TStory = {
   },
 }
 
-export const Multiple: TStory = {
+export const Multiple: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -172,7 +172,7 @@ export const Multiple: TStory = {
   ),
 }
 
-function ControlledCalendar(props: TCalendarProps) {
+function ControlledCalendar(props: CalendarProps) {
   const [value, setValue] = useState<Date | null>(new Date(2025, 2, 14))
   const [month, setMonth] = useState(new Date(2025, 2, 1))
 

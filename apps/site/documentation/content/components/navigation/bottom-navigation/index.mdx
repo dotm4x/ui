@@ -1,6 +1,7 @@
 ---
 title: Bottom navigation
 description: A floating bar of destinations at the bottom of the screen.
+tags: [tab bar, mobile, dock]
 ---
 
 ## Usage
@@ -26,9 +27,24 @@ export function Example() {
 
 A bottom navigation holds the few main places of an app where a thumb reaches them. Use it for three to five destinations. A round accessory beside it holds one action, such as creating something. Leave room under the page so the bar never covers the end of it.
 
+## Anatomy
+
+```tsx
+<BottomNavigation>
+  <BottomNavigation.List>
+    <BottomNavigation.Item />
+  </BottomNavigation.List>
+  <BottomNavigation.Accessory />
+  <BottomNavigation.Panel />
+  <BottomNavigation.Search />
+</BottomNavigation>
+```
+
 ## Examples
 
 ### Default
+
+The highlight moves to the chosen destination, and people can also drag it across the bar.
 
 <Demo name="default" />
 
@@ -38,21 +54,31 @@ With `scrollBehavior`, the bar shrinks to its icons or leaves while the page goe
 
 <Demo name="scroll" />
 
-## API reference
+### Badges
+
+A `badge` counts what waits at a destination. `badgeLabel` says what a screen reader reads for it.
+
+<Demo name="badges" />
+
+### With a panel
+
+`BottomNavigation.Panel` holds content of your own, such as a player. It floats above the bar, and as the page goes down it joins the bar beside the current destination.
+
+<Demo name="panel" />
+
+### With a search
+
+`BottomNavigation.Search` is a button apart from the destinations that opens into a field. Its close button, Escape, or a press on the current destination closes it.
+
+<Demo name="search" />
+
+## Parts
 
 ### BottomNavigation
 
 Renders a `<nav>` and takes its attributes. Name it with `aria-label`.
 
-| Prop              | Type                                | Default    | Description                                       |
-| ----------------- | ----------------------------------- | ---------- | ------------------------------------------------- |
-| `value`           | `string`                            | —          | The current item, in controlled mode.             |
-| `defaultValue`    | `string`                            | —          | The current item at first.                        |
-| `onValueChange`   | `(value: string) => void`           | —          | Called when an item is pressed.                   |
-| `labels`          | `'below' \| 'beside' \| 'none'`     | `'below'`  | `beside` shows only the current label.            |
-| `scrollBehavior`  | `'none' \| 'minimize' \| 'hide'`    | `'none'`   | What the bar does while going down.               |
-| `scrollContainer` | `RefObject<HTMLElement \| null>`    | The window | The box whose scroll it follows.                  |
-| `placement`       | `'fixed' \| 'absolute' \| 'static'` | `'fixed'`  | Over the window, over its parent, or in the flow. |
+<ApiProps of="BottomNavigation" />
 
 ### BottomNavigation.List
 
@@ -60,8 +86,20 @@ The floating group, a `<ul>`.
 
 ### BottomNavigation.Item
 
-A button, or a link with `href`. It takes a `value`, an `icon`, and its label as children. The current one has `aria-current="page"`.
+A button, or a link with `href`. It takes a `value`, an `icon`, and its label as children. The current one has `aria-current="page"`. `badge` and `badgeLabel` add a count.
 
 ### BottomNavigation.Accessory
 
 A round button beside the list. Name it with `aria-label`.
+
+### BottomNavigation.Panel
+
+A `<div>` above the bar for your own content.
+
+### BottomNavigation.Search
+
+Takes the attributes of an `input`, and `onSearch`, called with the words when they are sent. Name it with `aria-label`.
+
+## Types
+
+<ApiTypes />

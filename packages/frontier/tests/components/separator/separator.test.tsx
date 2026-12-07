@@ -64,45 +64,6 @@ describe('Separator', () => {
     expect(separator).toBeEmptyDOMElement()
   })
 
-  it('applies a numeric thickness as pixels', () => {
-    const separator = renderSeparator({ thickness: 4 })
-
-    expect(separator.style.getPropertyValue('--_separator-thickness')).toBe('4px')
-  })
-
-  it('passes a string thickness through as CSS', () => {
-    const separator = renderSeparator({ thickness: '0.25rem' })
-
-    expect(separator.style.getPropertyValue('--_separator-thickness')).toBe('0.25rem')
-  })
-
-  it('leaves thickness to the stylesheet default when not provided', () => {
-    const separator = renderSeparator()
-
-    expect(separator.style.getPropertyValue('--_separator-thickness')).toBe('')
-  })
-
-  it.each([
-    ['subtle', 'var(--frontier-color-border-subtle)'],
-    ['default', 'var(--frontier-color-border)'],
-    ['strong', 'var(--frontier-color-border-strong)'],
-  ] as const)('maps the %s color token to its border token', (color, expected) => {
-    const separator = renderSeparator({ color })
-
-    expect(separator.style.getPropertyValue('--_separator-color')).toBe(expected)
-  })
-
-  it('passes a custom color through as CSS', () => {
-    const separator = renderSeparator({
-      color: 'var(--frontier-color-primary)',
-    })
-
-    expect(separator.style.getPropertyValue('--_separator-color')).toBe(
-      'var(--frontier-color-primary)',
-    )
-    expect(separator).not.toHaveAttribute('color')
-  })
-
   it('merges custom class names and forwards HTML attributes', () => {
     const separator = renderSeparator({
       className: 'custom-divider',
@@ -113,16 +74,6 @@ describe('Separator', () => {
     expect(separator).toHaveClass('frontier-separator', 'custom-divider')
     expect(separator).toHaveAttribute('id', 'section-divider')
     expect(separator).toHaveAttribute('title', 'Section divider')
-  })
-
-  it('merges custom inline styles with the component variables', () => {
-    const separator = renderSeparator({
-      style: { marginBlock: '1rem' },
-      thickness: 2,
-    })
-
-    expect(separator.style.marginBlock).toBe('1rem')
-    expect(separator.style.getPropertyValue('--_separator-thickness')).toBe('2px')
   })
 
   it('renders inside a flex layout as a direct flex item', () => {
@@ -140,5 +91,13 @@ describe('Separator', () => {
 
   it('is exported from the package entry point', () => {
     expect(PublicSeparator).toBe(Separator)
+  })
+})
+
+describe('Separator variant', () => {
+  it('names how visible the line is in its class', () => {
+    render(<Separator variant="strong" />)
+
+    expect(screen.getByRole('separator')).toHaveClass('frontier-separator--strong')
   })
 })

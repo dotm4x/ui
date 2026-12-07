@@ -1,44 +1,60 @@
 import { motion } from 'motion/react'
-import { type ForwardedRef, forwardRef, type KeyboardEvent, type ReactNode, type Ref } from 'react'
+import {
+  type ForwardedRef,
+  forwardRef,
+  type KeyboardEvent,
+  type ReactNode,
+  type Ref,
+  useMemo,
+  useState,
+} from 'react'
 
+import { holdInside } from '../../internal/helpers/hold-inside.js'
 import { selectEdgeRadioOnKeyDown } from '../../internal/helpers/radio-edge-keys.js'
-import { springLayout } from '../../styles/motion.js'
+import { springSelector } from '../../styles/motion.js'
 
-function resolveIndicatorTransition(reduceMotion: boolean | null, dragging: boolean) {
-  if (reduceMotion) {
+function resolveIndicatorTransition(still: boolean, dragging: boolean) {
+  if (still) {
     return { duration: 0 }
   }
 
   if (dragging) {
-    return { left: { duration: 0 }, width: springLayout }
+    return { left: { duration: 0 }, width: springSelector }
   }
 
-  return springLayout
+  return springSelector
 }
 
 import { useSegmentedControl } from './hooks/use-segmented-control.js'
+import { readOptions, SegmentedControlItem } from './parts/item.js'
 import { SegmentedControlOptionItem } from './parts/option.js'
-import type { TSegmentedControlProps } from './types.js'
+import type { SegmentedControlProps } from './types.js'
 
 import './segmented-control.css'
 
 export type {
-  TSegmentedControlOption,
-  TSegmentedControlProps,
-  TSegmentedControlSize,
+  SegmentedControlItemProps,
+  SegmentedControlProps,
+  SegmentedControlSize,
 } from './types.js'
 
-type TSegmentedControlComponent = <TValue extends string = string>(
-  props: TSegmentedControlProps<TValue> & { ref?: Ref<HTMLDivElement> },
-) => ReactNode
+type SegmentedControlComponent = (<TValue extends string = string>(
+  props: SegmentedControlProps<TValue> & {
+    /**
+     * The element, once it is on the page.
+     */
+    ref?: Ref<HTMLDivElement>
+  },
+) => ReactNode) & {
+  /** One option of the control. */
+  Item: typeof SegmentedControlItem
+}
 
 /**
  * Renders a single-selection radio group with controlled and uncontrolled modes.
  * Supports dragging the selection indicator with a mouse or touch input.
  */
-export const SegmentedControl: TSegmentedControlComponent = forwardRef(function SegmentedControl<
-  TValue extends string = string,
->(
+const SegmentedControlRoot = forwardRef(function SegmentedControl<TValue extends string = string>(
   {
     'aria-describedby': ariaDescribedBy,
     'aria-label': ariaLabel,
@@ -49,18 +65,21 @@ export const SegmentedControl: TSegmentedControlComponent = forwardRef(function 
     id,
     label,
     name,
-    onChange,
+    onValueChange,
     onKeyDown,
-    options,
+    children,
     size = 'medium',
     value,
     ...props
-  }: TSegmentedControlProps<TValue>,
+  }: SegmentedControlProps<TValue>,
   ref: ForwardedRef<HTMLDivElement>,
 ) {
+  // Stable while the children are: the indicator measures again whenever the options change.
+  const options = useMemo(() => readOptions<TValue>(children), [children])
   const {
     controlId,
     groupName,
+    containerRef,
     setContainerRef,
     selectedValue,
     selectedOption,
@@ -76,9 +95,13 @@ export const SegmentedControl: TSegmentedControlComponent = forwardRef(function 
     disabled,
     id,
     name,
-    onChange,
+    onValueChange,
     forwardedRef: ref,
   })
+
+  // The indicator travels only for the person. What moves it before they touch the control, such
+  // as styles or fonts arriving late, or a stored value read after loading, places it at once.
+  const [engaged, setEngaged] = useState(false)
 
   const labelId = label ? `${controlId}-label` : undefined
   const resolvedAriaLabelledBy = ariaLabelledBy ?? labelId
@@ -99,6 +122,12 @@ export const SegmentedControl: TSegmentedControlComponent = forwardRef(function 
       aria-disabled={disabled || undefined}
       data-disabled={disabled || undefined}
       data-dragging={drag.dragging || undefined}
+      onPointerDownCapture={() => {
+        setEngaged(true)
+      }}
+      onKeyDownCapture={() => {
+        setEngaged(true)
+      }}
       onPointerDown={drag.onPointerDown}
       onPointerMove={drag.onPointerMove}
       onPointerUp={drag.onPointerUp}
@@ -113,15 +142,23 @@ export const SegmentedControl: TSegmentedControlComponent = forwardRef(function 
     >
       {selectedOption && indicatorBounds && (
         <motion.span
+          // A hidden one measures nothing. A new element once shown appears in place, instead of
+          // travelling there from the start.
+          key={indicatorBounds.width > 0 ? 'placed' : 'unplaced'}
           className="frontier-segmented-control__indicator"
           data-disabled={disabled || (selectedOption.disabled ?? false) || undefined}
           aria-hidden="true"
           initial={false}
+          // Only a drag moves it at once. While it springs, the cap would pull it back from here.
+          style={holdInside(
+            drag.dragging ? (containerRef.current?.clientWidth ?? 0) : 0,
+            indicatorBounds.left,
+          )}
           animate={{
             left: indicatorBounds.left,
             width: indicatorBounds.width,
           }}
-          transition={resolveIndicatorTransition(reduceMotion, drag.dragging)}
+          transition={resolveIndicatorTransition(!engaged || Boolean(reduceMotion), drag.dragging)}
         />
       )}
 
@@ -153,4 +190,9 @@ export const SegmentedControl: TSegmentedControlComponent = forwardRef(function 
   }
 
   return controlContent
-}) as unknown as TSegmentedControlComponent
+})
+
+/** A single choice among a few options, shown side by side. */
+export const SegmentedControl = Object.assign(SegmentedControlRoot, {
+  Item: SegmentedControlItem,
+}) as unknown as SegmentedControlComponent

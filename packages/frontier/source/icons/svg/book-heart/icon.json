@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "book-heart",
+  "description": "A favorite book.",
+  "keywords": ["book heart", "love"],
+  "categories": ["content"],
+  "aliases": [],
+  "useCases": []
+}

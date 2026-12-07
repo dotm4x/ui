@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 
-import { demoLocation, toKebabCase } from '../../source/documentation/demos.js'
-import type { TDocumentationPage } from '../../source/documentation/types.js'
+import { demoLocation, toKebabCase } from '../../source/documentation/demos.ts'
+import type { DocumentationPage } from '../../source/documentation/types.ts'
 
-function page(file: string): TDocumentationPage {
+function page(file: string): DocumentationPage {
   return { path: '/documentation/x', file, frontmatter: { title: 'X' } }
 }
 

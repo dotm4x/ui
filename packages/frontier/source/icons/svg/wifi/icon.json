@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "wifi",
+  "description": "A wireless network.",
+  "keywords": ["wifi", "network", "signal"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": []
+}

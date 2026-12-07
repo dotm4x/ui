@@ -27,15 +27,15 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: { description: { story: 'The browser asks for the microphone on the first press.' } },
   },
 }
 
-export const Limited: TStory = {
+export const Limited: StoryCase = {
   args: { maxDuration: 10 },
   parameters: { docs: { description: { story: 'It finishes on its own after ten seconds.' } } },
 }

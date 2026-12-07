@@ -10,14 +10,14 @@ import {
 import { withConsumerClick } from '../../../internal/helpers/with-consumer-click.js'
 import { Button } from '../../button/button.js'
 import { dialogContext, useDialogContext } from '../context.js'
-import type { TDialogProps, TDialogTriggerProps } from '../types.js'
+import type { DialogProps, DialogTriggerProps } from '../types.js'
 
 export function DialogRoot({
   open,
   defaultOpen = false,
   onOpenChange,
   children,
-}: TDialogProps): ReactElement {
+}: DialogProps): ReactElement {
   const closeOnBackdropClickRef = useRef(true)
 
   const handleOpenChange = (
@@ -42,7 +42,7 @@ export function DialogRoot({
   )
 }
 
-export function DialogTrigger({ children }: TDialogTriggerProps): ReactElement {
+export function DialogTrigger({ children }: DialogTriggerProps): ReactElement {
   useDialogContext('Dialog.Trigger')
 
   const trigger: ReactElement<{ onClick?: MouseEventHandler<HTMLElement> }> = isValidElement<{

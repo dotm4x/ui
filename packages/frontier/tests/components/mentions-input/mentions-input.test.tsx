@@ -11,30 +11,30 @@ import { createRef, useState } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import {
+  type MentionDetails,
+  type MentionItem,
   MentionsInput,
-  type TMentionDetails,
-  type TMentionItem,
-  type TMentionsInputProps,
-  type TMentionTrigger,
+  type MentionsInputProps,
+  type MentionTrigger,
 } from '../../../source/components/mentions-input/index.js'
 
-const people: readonly TMentionItem[] = [
+const people: readonly MentionItem[] = [
   { id: 'ana', label: 'Ana', description: 'ana@example.com', insert: '@ana' },
   { id: 'ben', label: 'Ben' },
   { id: 'bea', label: 'Bea', disabled: true },
 ]
 
-const commands: readonly TMentionItem[] = [
+const commands: readonly MentionItem[] = [
   { id: 'clear', label: 'clear' },
   { id: 'help', label: 'help', insert: '/help --all' },
 ]
 
-const triggers: readonly TMentionTrigger[] = [
+const triggers: readonly MentionTrigger[] = [
   { char: '@', items: people, label: 'People' },
   { char: '/', items: commands, atStart: true, label: 'Commands' },
 ]
 
-function renderMentions(props: Partial<TMentionsInputProps> = {}) {
+function renderMentions(props: Partial<MentionsInputProps> = {}) {
   return render(<MentionsInput label="Message" triggers={triggers} {...props} />)
 }
 
@@ -203,7 +203,7 @@ describe('MentionsInput', () => {
   it('turns the chosen item into a chip, and reports the text and the chips', async () => {
     const user = userEvent.setup()
     const onSelect = vi.fn()
-    const onValueChange = vi.fn<(value: string, details: TMentionDetails) => void>()
+    const onValueChange = vi.fn<(value: string, details: MentionDetails) => void>()
     renderMentions({ onSelect, onValueChange })
 
     await type('hi @an')

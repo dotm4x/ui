@@ -1,9 +1,9 @@
 import { Collapsible as BaseCollapsible } from '@base-ui/react/collapsible'
 import { forwardRef } from 'react'
 
-import type { TCollapsibleTriggerProps } from '../types.js'
+import type { CollapsibleTriggerProps } from '../types.js'
 
-export const CollapsibleTrigger = forwardRef<HTMLButtonElement, TCollapsibleTriggerProps>(
+export const CollapsibleTrigger = forwardRef<HTMLButtonElement, CollapsibleTriggerProps>(
   function CollapsibleTrigger({ className, type = 'button', ...props }, ref) {
     const classes = ['frontier-collapsible__trigger', className].filter(Boolean).join(' ')
 

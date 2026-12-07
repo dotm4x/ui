@@ -14,10 +14,10 @@ const meta = {
     layout: 'centered',
   },
   decorators: [
-    (TStory) => (
+    (StoryCase) => (
       <div style={{ minHeight: 320, display: 'flex', alignItems: 'end' }}>
         <div style={{ inlineSize: '100%' }}>
-          <TStory />
+          <StoryCase />
         </div>
       </div>
     ),
@@ -79,9 +79,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -98,7 +98,7 @@ export const Default: TStory = {
   ),
 }
 
-export const Full: TStory = {
+export const Full: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -108,7 +108,7 @@ export const Full: TStory = {
   },
 }
 
-export const Social: TStory = {
+export const Social: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -153,7 +153,7 @@ export const Social: TStory = {
   ),
 }
 
-export const Custom: TStory = {
+export const Custom: StoryCase = {
   parameters: {
     docs: {
       description: {

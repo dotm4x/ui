@@ -1,23 +1,29 @@
 import type { AnchorHTMLAttributes, HTMLAttributes, ReactNode } from 'react'
 
 /** Supported placement of the table of contents relative to its content. */
-export type TTableOfContentsSide = 'left' | 'right'
+export type TableOfContentsSide = 'left' | 'right'
 
-/** Props for the navigation landmark rendered by {@link TableOfContents.Root}. */
-export type TTableOfContentsRootProps = HTMLAttributes<HTMLElement> & {
+/** Props for the navigation landmark rendered by {@link TableOfContents}. */
+export type TableOfContentsRootProps = HTMLAttributes<HTMLElement> & {
+  /**
+   * The header and the list.
+   */
   children?: ReactNode | undefined
-  /** Side on which the table of contents is placed. Defaults to `left`. */
-  side?: TTableOfContentsSide | undefined
+  /**
+   * Side on which the table of contents is placed. Defaults to `left`.
+   * @default `'left'`
+   */
+  side?: TableOfContentsSide | undefined
 }
 
 /** Props for `TableOfContents.Header`, rendered as a level-two heading. */
-export type TTableOfContentsHeaderProps = HTMLAttributes<HTMLHeadingElement>
+export type TableOfContentsHeaderProps = HTMLAttributes<HTMLHeadingElement>
 
 /** Props for `TableOfContents.List`, rendered as a list of items. */
-export type TTableOfContentsListProps = HTMLAttributes<HTMLUListElement>
+export type TableOfContentsListProps = HTMLAttributes<HTMLUListElement>
 
 /** Props for `TableOfContents.Item`, including its link label and nested list. */
-export type TTableOfContentsItemProps = Omit<
+export type TableOfContentsItemProps = Omit<
   AnchorHTMLAttributes<HTMLAnchorElement>,
   'children' | 'href'
 > & {

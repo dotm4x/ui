@@ -1,6 +1,7 @@
 ---
 title: Separator
 description: A line that divides content into groups.
+tags: [divider, line, rule]
 ---
 
 ## Usage
@@ -19,33 +20,33 @@ Use a separator to divide related content into groups, such as the sections of a
 
 ### Default
 
+Placed between two blocks, it draws a horizontal rule that takes the width of its container.
+
 <Demo name="default" />
 
 ### Vertical
+
+`orientation="vertical"` divides content in a row.
 
 <Demo name="vertical" />
 
 ### Colors
 
+`color` sets how visible the line is.
+
 <Demo name="colors" />
 
-### Thickness
-
-<Demo name="thickness" />
-
-## API reference
+## Parts
 
 ### Separator
 
 Renders a `<div>` with the line. It accepts the attributes of a `<div>`, except `children`. The table lists the props `Separator` adds.
 
-| Prop          | Type                                       | Default          | Description                                                               |
-| ------------- | ------------------------------------------ | ---------------- | ------------------------------------------------------------------------- |
-| `orientation` | `'horizontal' \| 'vertical'`               | `'horizontal'`   | Direction of the line.                                                    |
-| `decorative`  | `boolean`                                  | `false`          | Removes the separator from the accessibility tree when it is only visual. |
-| `color`       | `'subtle' \| 'default' \| 'strong'` or CSS | the border color | A border color name, or any CSS color.                                    |
-| `thickness`   | `number \| string`                         | the border width | Thickness. A number is pixels, and any other string is used as CSS.       |
-| `className`   | `string`                                   | —                | Additional CSS class.                                                     |
+<ApiProps of="Separator" />
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

@@ -3,9 +3,11 @@
 import { ChoiceGrid } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import { ComponentPreview } from './component-preview.js'
+import { sitePath } from '#/site-path.ts'
 
-export interface TComponentCard {
+import { ComponentPreview } from './component-preview.tsx'
+
+export interface ComponentCard {
   path: string
   title: string
   directory: string | undefined
@@ -17,13 +19,13 @@ export function ComponentCards({
   cards,
   labelledBy,
 }: {
-  cards: readonly TComponentCard[]
+  cards: readonly ComponentCard[]
   labelledBy: string | undefined
 }): ReactElement {
   return (
     <ChoiceGrid aria-labelledby={labelledBy} className="component-gallery" minItemWidth="14rem">
       {cards.map(({ path, title, directory, file }) => (
-        <ChoiceGrid.Item key={path} aria-label={title} href={path}>
+        <ChoiceGrid.Item key={path} aria-label={title} href={sitePath(path)}>
           <ComponentPreview directory={directory} file={file} />
           <ChoiceGrid.Title>{title}</ChoiceGrid.Title>
         </ChoiceGrid.Item>

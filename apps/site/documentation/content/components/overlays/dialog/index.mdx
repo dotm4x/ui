@@ -1,6 +1,7 @@
 ---
 title: Dialog
 description: A window above the page that asks for a decision or a short piece of input, and blocks the rest of the page until it closes.
+tags: [modal, popup, window]
 ---
 
 ## Usage
@@ -28,13 +29,34 @@ export function Example() {
 
 Use a dialog when people must answer before they continue, such as confirming a destructive action or filling a short form. Keep the content short, and give it a clear title. For extra content that people can ignore, use a [popover](/documentation/components/popover). For a panel that holds a longer task, use a [sheet](/documentation/components/sheet).
 
+## Anatomy
+
+```tsx
+<Dialog>
+  <Dialog.Trigger />
+  <Dialog.Content>
+    <Dialog.Header>
+      <Dialog.Title />
+      <Dialog.Description />
+    </Dialog.Header>
+    <Dialog.Footer>
+      <Dialog.Close />
+    </Dialog.Footer>
+  </Dialog.Content>
+</Dialog>
+```
+
 ## Examples
 
 ### Default
 
+The page behind cannot be used while it is open. Escape closes it and gives the focus back.
+
 <Demo name="default" />
 
 ### Sizes
+
+`size` sets how wide it is.
 
 <Demo name="sizes" />
 
@@ -50,18 +72,13 @@ Hide the close button and ignore presses on the backdrop, so the footer buttons 
 
 <Demo name="requiredChoice" />
 
-## API reference
+## Parts
 
 ### Dialog
 
 Holds the open state and shares it with its parts. It renders no element of its own.
 
-| Prop           | Type                      | Default | Description                                              |
-| -------------- | ------------------------- | ------- | -------------------------------------------------------- |
-| `open`         | `boolean`                 | —       | Whether the dialog is open, in controlled mode.          |
-| `defaultOpen`  | `boolean`                 | `false` | Whether the dialog starts open.                          |
-| `onOpenChange` | `(open: boolean) => void` | —       | Called with the requested state when it opens or closes. |
-| `children`     | `ReactNode`               | —       | The parts of the dialog.                                 |
+<ApiProps of="Dialog" />
 
 ### Dialog.Trigger
 
@@ -71,12 +88,7 @@ Opens the dialog. Pass one element and it keeps its attributes and its `onClick`
 
 Renders the window and the backdrop behind it. It accepts the attributes of a `<div>`.
 
-| Prop                   | Type                                                            | Default                    | Description                                             |
-| ---------------------- | --------------------------------------------------------------- | -------------------------- | ------------------------------------------------------- |
-| `size`                 | `'small' \| 'medium' \| 'large'`                                | `'medium'`                 | Width of the dialog.                                    |
-| `showCloseButton`      | `boolean`                                                       | `true`                     | Shows a close button in the corner.                     |
-| `closeOnBackdropClick` | `boolean`                                                       | `true`                     | Closes the dialog when the backdrop is pressed.         |
-| `initialFocus`         | `RefObject<HTMLElement \| null> \| (() => HTMLElement \| null)` | First thing people can use | The element that takes the focus when the dialog opens. |
+<ApiProps of="Dialog.Content" />
 
 ### Dialog.Header, Dialog.Footer
 
@@ -89,6 +101,17 @@ Render the title and the description, and name the dialog for assistive technolo
 ### Dialog.Close
 
 Renders a button that closes the dialog. It accepts the props of a button, and its type is always `button`.
+
+## Types
+
+<ApiTypes />
+
+## Keyboard
+
+| Key    | Action                  |
+| ------ | ----------------------- |
+| Escape | Close                   |
+| Tab    | Moves inside the dialog |
 
 ## Accessibility
 

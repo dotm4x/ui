@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "clipboard-check",
+  "description": "Copied or done.",
+  "keywords": ["clipboard check", "done", "copy"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": []
+}

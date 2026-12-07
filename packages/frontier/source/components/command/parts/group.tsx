@@ -2,17 +2,22 @@ import { Autocomplete as BaseAutocomplete } from '@base-ui/react/autocomplete'
 import { forwardRef } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
+import { useMessages } from '../../../internal/i18n/messages.js'
+import { messages } from '../messages.js'
 import type {
-  TCommandEmptyProps,
-  TCommandGroupLabelProps,
-  TCommandGroupProps,
-  TCommandSeparatorProps,
+  CommandEmptyProps,
+  CommandGroupLabelProps,
+  CommandGroupProps,
+  CommandSeparatorProps,
 } from '../types.js'
 
-export const CommandEmpty = forwardRef<HTMLDivElement, TCommandEmptyProps>(function CommandEmpty(
-  { className, children = 'No results found', ...props },
+export const CommandEmpty = forwardRef<HTMLDivElement, CommandEmptyProps>(function CommandEmpty(
+  { className, children: childrenProp, ...props },
   ref,
 ) {
+  const text = useMessages(messages)
+  const children = childrenProp ?? text.noResults
+
   return (
     <BaseAutocomplete.Empty
       ref={ref}
@@ -24,7 +29,7 @@ export const CommandEmpty = forwardRef<HTMLDivElement, TCommandEmptyProps>(funct
   )
 })
 
-export const CommandGroupPart = forwardRef<HTMLDivElement, TCommandGroupProps>(
+export const CommandGroupPart = forwardRef<HTMLDivElement, CommandGroupProps>(
   function CommandGroupPart({ className, ...props }, ref) {
     return (
       <BaseAutocomplete.Group
@@ -36,7 +41,7 @@ export const CommandGroupPart = forwardRef<HTMLDivElement, TCommandGroupProps>(
   },
 )
 
-export const CommandGroupLabel = forwardRef<HTMLDivElement, TCommandGroupLabelProps>(
+export const CommandGroupLabel = forwardRef<HTMLDivElement, CommandGroupLabelProps>(
   function CommandGroupLabel({ className, ...props }, ref) {
     return (
       <BaseAutocomplete.GroupLabel
@@ -48,7 +53,7 @@ export const CommandGroupLabel = forwardRef<HTMLDivElement, TCommandGroupLabelPr
   },
 )
 
-export const CommandSeparator = forwardRef<HTMLDivElement, TCommandSeparatorProps>(
+export const CommandSeparator = forwardRef<HTMLDivElement, CommandSeparatorProps>(
   function CommandSeparator({ className, ...props }, ref) {
     return (
       <BaseAutocomplete.Separator

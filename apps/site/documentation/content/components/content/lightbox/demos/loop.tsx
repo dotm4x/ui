@@ -63,7 +63,13 @@ function Grid() {
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', maxWidth: '30rem' }}>
       {photos.map((photo) => (
-        <Lightbox.Trigger key={photo.id} value={photo.id}>
+        <Lightbox.Trigger
+          key={photo.id}
+          caption={photo.caption}
+          src={photo.src}
+          thumbnail={photo.thumbnail}
+          value={photo.id}
+        >
           <img alt={photo.alt} src={photo.thumbnail} style={thumbnail} />
         </Lightbox.Trigger>
       ))}
@@ -73,7 +79,7 @@ function Grid() {
 
 export default function Loop() {
   return (
-    <Lightbox loop items={photos}>
+    <Lightbox loop>
       <Grid />
       <Lightbox.Content />
     </Lightbox>

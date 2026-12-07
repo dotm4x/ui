@@ -16,9 +16,9 @@ import {
   to24,
   toValue,
 } from '../helpers/time.js'
-import type { TDayPeriodLabels, TPeriod, TTimeConstraints, TTimePickerFormat } from '../types.js'
+import type { DayPeriodLabels, Period, TimeConstraints, TimePickerFormat } from '../types.js'
 
-interface TUseTimePickerOptions {
+interface UseTimePickerOptions {
   value: string | null | undefined
   defaultValue: string | null
   onValueChange: ((time: string) => void) | undefined
@@ -28,7 +28,7 @@ interface TUseTimePickerOptions {
   disabled: boolean
   readOnly: boolean
   placeholder: string
-  format: TTimePickerFormat
+  format: TimePickerFormat
   minuteStep: number
   minTime: string | undefined
   maxTime: string | undefined
@@ -50,18 +50,18 @@ export function useTimePicker({
   minTime,
   maxTime,
   locale,
-}: TUseTimePickerOptions): {
+}: UseTimePickerOptions): {
   valueId: string
   groupId: string
   openState: boolean
   setOpen: (nextOpen: boolean) => void
-  format: TTimePickerFormat
-  constraints: TTimeConstraints
-  dayPeriods: TDayPeriodLabels
+  format: TimePickerFormat
+  constraints: TimeConstraints
+  dayPeriods: DayPeriodLabels
   selected: number | undefined
   selectedHour: number | undefined
   selectedMinute: number | undefined
-  selectedPeriod: TPeriod | undefined
+  selectedPeriod: Period | undefined
   displayText: string
   minuteChoices: number[]
   hovered: string | null
@@ -69,7 +69,9 @@ export function useTimePicker({
   selectHour: (hour: number) => void
   selectHour12: (hour12: number) => void
   selectMinute: (minute: number) => void
-  selectPeriod: (period: TPeriod) => void
+  selectPeriod: (period: Period) => void
+  /** Chooses a time of the day, when the limits allow it. */
+  selectTime: (dayMinutes: number) => void
   isHourEnabled: (hour: number) => boolean
   isHour12Enabled: (hour12: number) => boolean
   isMinuteEnabled: (minute: number) => boolean
@@ -151,7 +153,7 @@ export function useTimePicker({
     }
   }
 
-  const selectPeriod = (period: TPeriod) => {
+  const selectPeriod = (period: Period) => {
     const preferred =
       selectedHour === undefined ? undefined : (selectedHour % 12) + (period === 'pm' ? 12 : 0)
     const hour =
@@ -194,6 +196,11 @@ export function useTimePicker({
     selectHour12,
     selectMinute,
     selectPeriod,
+    selectTime: (dayMinutes: number) => {
+      if (interactive && inRange(constraints, dayMinutes)) {
+        commit(dayMinutes)
+      }
+    },
     isHourEnabled: (hour: number) => isHourEnabled(constraints, hour),
     isHour12Enabled,
     isMinuteEnabled: (minute: number) => isMinuteEnabled(constraints, selectedHour, minute),
@@ -203,4 +210,4 @@ export function useTimePicker({
   }
 }
 
-export type TTimePickerState = ReturnType<typeof useTimePicker>
+export type TimePickerState = ReturnType<typeof useTimePicker>

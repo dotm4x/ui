@@ -1,6 +1,7 @@
 ---
 title: Toast
 description: A short message that appears over the page and goes away on its own.
+tags: [notification, snackbar, message]
 ---
 
 ## Usage
@@ -24,13 +25,19 @@ Render one `ToastProvider` for the app, then call `toast` from anywhere to show 
 
 ### Default
 
+Call `toast` from anywhere, and render one `ToastProvider` for the messages to appear in.
+
 <Demo name="default" />
 
 ### Variants
 
+One button for each kind of message.
+
 <Demo name="variants" />
 
 ### With an action
+
+A message with something to do about it, such as undo.
 
 <Demo name="withAction" />
 
@@ -42,54 +49,35 @@ Render one `ToastProvider` for the app, then call `toast` from anywhere to show 
 
 ### Position
 
+`position` sets where messages appear.
+
 <Demo name="position" />
 
-## API reference
+## Parts
 
 ### ToastProvider
 
 Renders the regions where toasts appear. Render it once, near the root of the app.
 
-| Prop              | Type                                                                                              | Default          | Description                                                                    |
-| ----------------- | ------------------------------------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------ |
-| `position`        | `'top-left' \| 'top-center' \| 'top-right' \| 'bottom-left' \| 'bottom-center' \| 'bottom-right'` | `'bottom-right'` | Where toasts appear.                                                           |
-| `defaultDuration` | `number`                                                                                          | `5000`           | How long a toast stays, in milliseconds.                                       |
-| `maxToasts`       | `number`                                                                                          | `5`              | The most toasts shown at once.                                                 |
-| `controller`      | `ToastController`                                                                                 | the shared one   | A controller made with `createToastController`, for an isolated set of toasts. |
-| `children`        | `ReactNode`                                                                                       | —                | Content rendered with the provider.                                            |
+<ApiProps of="ToastProvider" />
 
 ### toast
 
 Shows a toast and returns its id. Pass a string, or an object with the options below. It also has these methods.
 
-| Method                             | Description                                                                   |
-| ---------------------------------- | ----------------------------------------------------------------------------- |
-| `toast.success(message)`           | Shows a toast with the success variant.                                       |
-| `toast.error(message)`             | Shows a toast with the error variant.                                         |
-| `toast.warning(message)`           | Shows a toast with the warning variant.                                       |
-| `toast.info(message)`              | Shows a toast with the info variant.                                          |
-| `toast.loading(message)`           | Shows a toast for something in progress.                                      |
-| `toast.custom(render, options)`    | Shows your own content. `render` receives the id of the toast.                |
-| `toast.promise(promise, messages)` | Shows `loading`, then `success` or `error`, and returns the original promise. |
-| `toast.update(id, options)`        | Changes a toast that is showing.                                              |
-| `toast.dismiss(id)`                | Closes one toast, or all of them when no id is given.                         |
+<ApiType name="ToastApi" />
 
 ### Toast options
 
-| Option        | Type                                                       | Default                 | Description                                                          |
-| ------------- | ---------------------------------------------------------- | ----------------------- | -------------------------------------------------------------------- |
-| `title`       | `ReactNode`                                                | —                       | Main text.                                                           |
-| `description` | `ReactNode`                                                | —                       | Secondary text.                                                      |
-| `variant`     | `'default' \| 'success' \| 'error' \| 'warning' \| 'info'` | `'default'`             | Meaning of the message.                                              |
-| `duration`    | `number`                                                   | the provider's duration | How long it stays, in milliseconds. `0` keeps it until it is closed. |
-| `icon`        | `ReactNode \| null`                                        | the icon of the variant | Icon shown before the text. `null` hides it.                         |
-| `action`      | `{ label: string; onClick: () => void }`                   | —                       | A button shown in the toast.                                         |
-| `id`          | `string`                                                   | generated               | Identifies the toast, so it can be updated or closed.                |
-| `className`   | `string`                                                   | —                       | Additional CSS class.                                                |
+<ApiType name="ToastOptions" />
 
 ### createToastController
 
 Returns a controller with its own `toast`. Pass it to a `ToastProvider` to keep a set of toasts apart from the shared one.
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

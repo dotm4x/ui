@@ -1,1 +1,1 @@
-export { Changelog } from './changelog.js'
+export { Changelog } from './changelog.tsx'

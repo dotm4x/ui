@@ -1,2 +1,2 @@
 export { PhoneInput } from './phone-input.js'
-export type { TPhoneCountry, TPhoneDetails, TPhoneInputLabels, TPhoneInputProps } from './types.js'
+export type { PhoneCountry, PhoneDetails, PhoneInputLabels, PhoneInputProps } from './types.js'

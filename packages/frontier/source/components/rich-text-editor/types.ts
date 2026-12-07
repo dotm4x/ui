@@ -1,21 +1,21 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 
 /** How the editor reads and reports its document. */
-export type TRichTextFormat = 'html' | 'json' | 'markdown'
+export type RichTextFormat = 'html' | 'json' | 'markdown'
 
 /** The kind of a block of text. */
-export type TRichTextBlock =
+export type RichTextBlock =
   'bullet' | 'check' | 'code' | 'h1' | 'h2' | 'h3' | 'number' | 'paragraph' | 'quote'
 
-export type TRichTextMark = 'bold' | 'code' | 'italic' | 'strikethrough' | 'underline'
+export type RichTextMark = 'bold' | 'code' | 'italic' | 'strikethrough' | 'underline'
 
-export type TRichTextAlign = 'center' | 'left' | 'right'
+export type RichTextAlign = 'center' | 'left' | 'right'
 
 /** Every text the editor shows, so that it can be translated. */
-export interface TRichTextEditorLabels {
-  align: { [align in TRichTextAlign]: string }
+export interface RichTextEditorLabels {
+  align: { [align in RichTextAlign]: string }
   apply: string
-  blocks: { [block in TRichTextBlock]: string }
+  blocks: { [block in RichTextBlock]: string }
   blockType: string
   characters: (count: number) => string
   clear: string
@@ -32,7 +32,7 @@ export interface TRichTextEditorLabels {
   insertRow: string
   link: string
   linkUrl: string
-  marks: { [mark in TRichTextMark]: string }
+  marks: { [mark in RichTextMark]: string }
   noCommands: string
   redo: string
   removeColor: string
@@ -51,12 +51,15 @@ export interface TRichTextEditorLabels {
   words: (count: number) => string
 }
 
-export type TRichTextEditorProps = Omit<
+export type RichTextEditorProps = Omit<
   HTMLAttributes<HTMLDivElement>,
   'defaultValue' | 'onChange'
 > & {
-  /** The format of `value`, `defaultValue`, and `onValueChange`. Defaults to `markdown`. */
-  format?: TRichTextFormat | undefined
+  /**
+   * The format of `value`, `defaultValue`, and `onValueChange`. Defaults to `markdown`.
+   * @default `'markdown'`
+   */
+  format?: RichTextFormat | undefined
   /** The document, for controlled usage. */
   value?: string | undefined
   /** The first document, for uncontrolled usage. */
@@ -65,12 +68,30 @@ export type TRichTextEditorProps = Omit<
   onValueChange?: ((value: string) => void) | undefined
   /** Text shown while the document is empty. */
   placeholder?: string | undefined
+  /**
+   * Visible name of the field.
+   */
   label?: ReactNode | undefined
+  /**
+   * Help shown with the field.
+   */
   description?: ReactNode | undefined
   /** Error message; also marks the editor as invalid. */
   error?: ReactNode | undefined
+  /**
+   * Marks the value as wrong.
+   * @default `false`
+   */
   invalid?: boolean | undefined
+  /**
+   * Keeps it from being used.
+   * @default `false`
+   */
   disabled?: boolean | undefined
+  /**
+   * Shows the value without letting it change.
+   * @default `false`
+   */
   readOnly?: boolean | undefined
   /** Field name used when the document is submitted with a form. */
   name?: string | undefined
@@ -79,17 +100,23 @@ export type TRichTextEditorProps = Omit<
    * without it, only addresses.
    */
   onImageUpload?: ((file: File) => Promise<string>) | undefined
-  labels?: Partial<TRichTextEditorLabels> | undefined
+  /**
+   * Words of the controls, to translate them.
+   */
+  labels?: Partial<RichTextEditorLabels> | undefined
   /** The parts of the editor. The toolbar, content, footer, and menus by default. */
   children?: ReactNode | undefined
 }
 
 /** Props of the parts that take only a class name. */
-export interface TRichTextPartProps {
+export interface RichTextPartProps {
+  /**
+   * Additional class of the element.
+   */
   className?: string | undefined
 }
 
-export type TRichTextToolbarProps = TRichTextPartProps & {
+export type RichTextToolbarProps = RichTextPartProps & {
   /** The controls, in order. Every control the format supports by default. */
   children?: ReactNode | undefined
 }

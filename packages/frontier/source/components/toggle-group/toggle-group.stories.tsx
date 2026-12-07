@@ -15,9 +15,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   args: {
     type: 'single',
   },
@@ -46,7 +46,7 @@ export const Default: TStory = {
   ),
 }
 
-export const Multiple: TStory = {
+export const Multiple: StoryCase = {
   args: {
     type: 'multiple',
   },
@@ -75,7 +75,7 @@ export const Multiple: TStory = {
   ),
 }
 
-export const VariantsAndSizes: TStory = {
+export const VariantsAndSizes: StoryCase = {
   args: {
     type: 'multiple',
   },
@@ -105,7 +105,7 @@ export const VariantsAndSizes: TStory = {
   ),
 }
 
-export const Vertical: TStory = {
+export const Vertical: StoryCase = {
   args: {
     type: 'multiple',
     orientation: 'vertical',
@@ -135,7 +135,7 @@ export const Vertical: TStory = {
   ),
 }
 
-export const Disabled: TStory = {
+export const Disabled: StoryCase = {
   args: {
     type: 'multiple',
     disabled: true,

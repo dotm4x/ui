@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "gift",
+  "description": "A present.",
+  "keywords": ["gift", "present", "reward"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": []
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "copy-x",
+  "description": "A copy that failed.",
+  "keywords": ["copy x", "duplicate"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": []
+}

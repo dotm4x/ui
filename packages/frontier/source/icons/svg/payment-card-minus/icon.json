@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "payment-card-minus",
+  "description": "Removes a card.",
+  "keywords": ["payment card minus", "payment"],
+  "categories": ["commerce"],
+  "aliases": ["credit-card-minus"],
+  "useCases": []
+}

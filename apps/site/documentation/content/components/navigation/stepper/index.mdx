@@ -1,6 +1,7 @@
 ---
 title: Stepper
 description: The steps of a process, and where someone is in them.
+tags: [wizard, steps, progress]
 ---
 
 ## Usage
@@ -10,7 +11,7 @@ import { Stepper } from '@rayscale/frontier'
 
 export function Example() {
   return (
-    <Stepper.Root defaultValue={2}>
+    <Stepper defaultValue={2}>
       <Stepper.List aria-label="Checkout">
         <Stepper.Item value={1}>
           <Stepper.Indicator />
@@ -21,7 +22,7 @@ export function Example() {
           <Stepper.Title>Shipping</Stepper.Title>
         </Stepper.Item>
       </Stepper.List>
-    </Stepper.Root>
+    </Stepper>
   )
 }
 ```
@@ -29,6 +30,21 @@ export function Example() {
 A stepper shows the steps of a process that has an order, such as a checkout, a setup, or the status of an order. Steps before the current one are completed, the current one is marked, and the rest are upcoming. Number the steps from 1 with `value`, and set the current one on the root.
 
 By default a stepper only shows progress. The page decides when to move on, for example with a Next button. Pass `onValueChange` to let people select a step themselves.
+
+## Anatomy
+
+```tsx
+<Stepper>
+  <Stepper.List>
+    <Stepper.Item>
+      <Stepper.Indicator />
+      <Stepper.Title />
+      <Stepper.Description />
+    </Stepper.Item>
+  </Stepper.List>
+  <Stepper.Panel />
+</Stepper>
+```
 
 ## Examples
 
@@ -62,19 +78,13 @@ Pass `value` and `onValueChange` to control the stepper from the page. The steps
 
 <Demo name="interactive" />
 
-## API reference
+## Parts
 
-### Stepper.Root
+### Stepper
 
 Renders a `<div>` that holds the steps and the content of the current step. It forwards its ref and the attributes of a `div`, except `defaultValue`.
 
-| Prop             | Type                         | Default        | Description                                                                         |
-| ---------------- | ---------------------------- | -------------- | ----------------------------------------------------------------------------------- |
-| `completedLabel` | `string`                     | `'Completed'`  | Text read before a completed step so people who cannot see its mark hear its state. |
-| `defaultValue`   | `number`                     | `1`            | Step that is current at the start, in uncontrolled mode.                            |
-| `onValueChange`  | `(value: number) => void`    | —              | Called with the step a person chose. Passing it makes the steps selectable.         |
-| `orientation`    | `'horizontal' \| 'vertical'` | `'horizontal'` | Direction in which the steps are laid out.                                          |
-| `value`          | `number`                     | —              | Step that is current, in controlled mode. A value past the last step completes all. |
+<ApiProps of="Stepper" />
 
 ### Stepper.List
 
@@ -84,10 +94,7 @@ Renders the ordered list, an `<ol>`, that holds the steps. It forwards its ref a
 
 Renders one step, an `<li>`, with the line that joins it to the next. Its state follows from its `value` and the current step. It forwards its ref and the attributes of an `li`, except `value`.
 
-| Prop       | Type      | Default | Description                             |
-| ---------- | --------- | ------- | --------------------------------------- |
-| `value`    | `number`  | —       | Number of the step, starting at 1.      |
-| `disabled` | `boolean` | `false` | Prevents this step from being selected. |
+<ApiProps of="Stepper.Item" />
 
 ### Stepper.Indicator
 
@@ -105,9 +112,11 @@ Renders supporting text under the name of a step. It forwards its ref and the at
 
 Renders the content that belongs to one step. It is hidden while that step is not current, and it stays mounted so what people typed in it is kept. It forwards its ref and the attributes of a `div`.
 
-| Prop    | Type     | Default | Description                                 |
-| ------- | -------- | ------- | ------------------------------------------- |
-| `value` | `number` | —       | Number of the step this content belongs to. |
+<ApiProps of="Stepper.Panel" />
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

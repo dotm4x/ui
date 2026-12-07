@@ -3,13 +3,13 @@ import { forwardRef, type HTMLAttributes } from 'react'
 import './shortcut.css'
 
 /** Props for {@link Shortcut}, in addition to native `kbd` attributes. */
-export type TShortcutProps = HTMLAttributes<HTMLElement>
+export type ShortcutProps = HTMLAttributes<HTMLElement>
 
 /**
  * Renders a single keyboard key. Compose multiple `Shortcut` elements to show
  * a keyboard shortcut.
  */
-export const Shortcut = forwardRef<HTMLElement, TShortcutProps>(function Shortcut(
+export const Shortcut = forwardRef<HTMLElement, ShortcutProps>(function Shortcut(
   { className, ...props },
   ref,
 ) {

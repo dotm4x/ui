@@ -9,6 +9,15 @@
     border: var(--frontier-border-width-subtle) solid var(--frontier-color-border-subtle);
   }
 
+  /* The corners of the popup and of what sits one step inside it share a center. */
+  .frontier-option-popup.frontier-floating-surface {
+    border-radius: calc(var(--frontier-radius-xl) + var(--frontier-spacing-1));
+  }
+
+  .frontier-option-popup .frontier-animated-highlight {
+    border-radius: var(--frontier-radius-xl);
+  }
+
   .frontier-option-list {
     position: relative;
     display: flex;
@@ -23,19 +32,32 @@
   }
 
   .frontier-option {
+    box-sizing: border-box;
     position: relative;
     display: flex;
     align-items: center;
     gap: var(--frontier-spacing-2);
     min-height: var(--frontier-item-height);
-    padding: var(--frontier-spacing-2) var(--frontier-spacing-3);
-    border-radius: var(--frontier-radius-md);
+    padding: var(--frontier-spacing-1) var(--frontier-spacing-3);
+    border-radius: var(--frontier-radius-xl);
     color: var(--frontier-color-text);
-    font-size: var(--frontier-font-size-md);
+    font-size: var(--frontier-font-size-control);
     line-height: var(--frontier-line-height-tight);
     cursor: pointer;
     user-select: none;
     overflow-wrap: anywhere;
+  }
+
+  /* The box is there almost at once, and its rows bring the fade (see StaggerOptions). */
+  .frontier-option-popup.frontier-floating-surface {
+    transition:
+      opacity var(--frontier-duration-fast) var(--frontier-easing-standard),
+      transform var(--frontier-duration-medium) var(--frontier-easing-spring);
+  }
+
+  .frontier-option-popup.frontier-floating-surface[data-starting-style],
+  .frontier-option-popup.frontier-floating-surface[data-ending-style] {
+    transform: scale(0.93);
   }
 
   .frontier-option[data-disabled] {
@@ -54,6 +76,22 @@
     align-items: center;
     justify-content: center;
     color: var(--frontier-color-primary);
+    transition-property: opacity, scale;
+    transition-duration: var(--frontier-duration-medium);
+    transition-timing-function: var(--frontier-easing-spring);
+  }
+
+  .frontier-option__indicator[data-starting-style],
+  .frontier-option__indicator[data-ending-style] {
+    opacity: 0;
+    scale: 0.5;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .frontier-option-popup.frontier-floating-surface,
+    .frontier-option__indicator {
+      transition: none;
+    }
   }
 
   .frontier-option-group {

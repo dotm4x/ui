@@ -1,6 +1,7 @@
 ---
 title: Password input
 description: An input for a password, with a button that shows and hides it.
+tags: [secret, login, show password]
 ---
 
 ## Usage
@@ -19,6 +20,8 @@ A password input is an [input](/documentation/components/input) that hides what 
 
 ### Default
 
+The text is hidden until people ask to see it, which helps them check what they typed.
+
 <Demo name="default" />
 
 ### New password
@@ -27,17 +30,13 @@ Pass `autoComplete="new-password"` where people choose a password, so that passw
 
 <Demo name="newPassword" />
 
-## API reference
+## Parts
 
 ### PasswordInput
 
 It takes the props of `Input`, except `type`, `trailingIcon`, and `trailingIconInteractive`. `ref` is forwarded to the native input.
 
-| Prop           | Type     | Default              | Description                                      |
-| -------------- | -------- | -------------------- | ------------------------------------------------ |
-| `autoComplete` | `string` | `'current-password'` | What the browser fills the field with.           |
-| `showLabel`    | `string` | `'Show password'`    | Name of the button while the password is hidden. |
-| `hideLabel`    | `string` | `'Hide password'`    | Name of the button while the password is shown.  |
+<ApiProps of="PasswordInput" />
 
 ## Accessibility
 

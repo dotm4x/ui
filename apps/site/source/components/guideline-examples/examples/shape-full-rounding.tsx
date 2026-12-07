@@ -1,9 +1,9 @@
 import { Avatar, Badge, Switch } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import type { TExampleProps } from '../types.js'
+import type { ExampleProps } from '../types.ts'
 
-export default function ShapeFullRounding({ side }: TExampleProps): ReactElement {
+export default function ShapeFullRounding({ side }: ExampleProps): ReactElement {
   return side === 'do' ? (
     <>
       <Badge>New</Badge>

@@ -3,17 +3,17 @@ import userEvent from '@testing-library/user-event'
 import type { ReactElement } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
-import type { TDocumentationPage } from '#/documentation/types.js'
+import type { DocumentationPage } from '#/documentation/types.ts'
 
 import {
   DocumentationNav,
   DocumentationNavSheet,
-} from '../../../source/components/documentation/documentation-nav.js'
-import { DocumentationProvider } from '../../../source/components/documentation/documentation-provider.js'
+} from '../../../source/components/documentation/documentation-nav.tsx'
+import { DocumentationProvider } from '../../../source/components/documentation/documentation-provider.tsx'
 
 vi.mock('next/navigation', () => ({ usePathname: () => '/documentation' }))
 
-const pages: TDocumentationPage[] = [
+const pages: DocumentationPage[] = [
   { path: '/documentation', file: 'index.mdx', frontmatter: { title: 'Introduction', order: 1 } },
   {
     path: '/documentation/installation',

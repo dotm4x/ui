@@ -1,1 +1,1 @@
-export { ComponentGallery } from './component-gallery.js'
+export { ComponentGallery, ComponentList } from './component-gallery.tsx'

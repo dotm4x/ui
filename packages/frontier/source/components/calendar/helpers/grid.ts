@@ -1,9 +1,9 @@
-import type { TCalendarDayOfWeek } from '../types.js'
+import type { CalendarDayOfWeek } from '../types.js'
 
 import { addDays, clampDate, isSameMonth, startOfMonth } from './date.js'
 
-export interface TCalendarWeekday {
-  key: TCalendarDayOfWeek
+export interface CalendarWeekday {
+  key: CalendarDayOfWeek
   short: string
   long: string
 }
@@ -12,12 +12,12 @@ export const daysPerWeek = 7
 const weeksPerMonth = 6
 const referenceSunday = new Date(2024, 0, 7)
 
-export function getWeekOffset(date: Date, weekStartsOn: TCalendarDayOfWeek): number {
+export function getWeekOffset(date: Date, weekStartsOn: CalendarDayOfWeek): number {
   return (date.getDay() - weekStartsOn + daysPerWeek) % daysPerWeek
 }
 
 /** Always six weeks, so the grid height does not change between months. */
-export function getWeeks(month: Date, weekStartsOn: TCalendarDayOfWeek): Date[][] {
+export function getWeeks(month: Date, weekStartsOn: CalendarDayOfWeek): Date[][] {
   const firstDay = startOfMonth(month)
   const gridStart = addDays(firstDay, -getWeekOffset(firstDay, weekStartsOn))
   const days = Array.from({ length: weeksPerMonth * daysPerWeek }, (_, index) =>
@@ -30,9 +30,9 @@ export function getWeeks(month: Date, weekStartsOn: TCalendarDayOfWeek): Date[][
 }
 
 export function getWeekdays(
-  weekStartsOn: TCalendarDayOfWeek,
+  weekStartsOn: CalendarDayOfWeek,
   locale: string | undefined,
-): TCalendarWeekday[] {
+): CalendarWeekday[] {
   const shortFormat = new Intl.DateTimeFormat(locale, { weekday: 'short' })
   const longFormat = new Intl.DateTimeFormat(locale, { weekday: 'long' })
 
@@ -40,7 +40,7 @@ export function getWeekdays(
     const day = addDays(referenceSunday, (weekStartsOn + index) % daysPerWeek)
 
     return {
-      key: day.getDay() as TCalendarDayOfWeek,
+      key: day.getDay() as CalendarDayOfWeek,
       short: shortFormat.format(day),
       long: longFormat.format(day),
     }

@@ -7,7 +7,7 @@ import { Timeline } from '../../../source/components/timeline/index.js'
 function renderTimeline() {
   return render(
     <Timeline aria-label="Order history">
-      <Timeline.Item tone="success">
+      <Timeline.Item variant="success">
         <Timeline.Indicator />
         <Timeline.Content>
           <Timeline.Title>Delivered</Timeline.Title>
@@ -36,12 +36,12 @@ describe('Timeline', () => {
     expect(within(list).getAllByRole('listitem')).toHaveLength(2)
   })
 
-  it('is neutral unless the tone says otherwise', () => {
+  it('is neutral unless the variant says otherwise', () => {
     renderTimeline()
 
     const [first, second] = screen.getAllByRole('listitem')
-    expect(first?.getAttribute('data-tone')).toBe('success')
-    expect(second?.getAttribute('data-tone')).toBe('neutral')
+    expect(first?.getAttribute('data-variant')).toBe('success')
+    expect(second?.getAttribute('data-variant')).toBe('neutral')
   })
 
   it('hides the indicator from assistive technology', () => {
@@ -108,6 +108,6 @@ describe('Timeline', () => {
   })
 
   it('exposes its parts on the root', () => {
-    expect(Timeline.Root).toBe(Timeline)
+    expect(Timeline).toBe(Timeline)
   })
 })

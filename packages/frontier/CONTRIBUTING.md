@@ -79,15 +79,24 @@ Use a namespace API when a component has meaningful public parts:
   hovering a part shows what it is for. A comment on the part function is not what a consumer sees.
 
   ```ts
-  export interface TFieldComponent {
+  export interface FieldComponent {
     /** Groups one field's parts and shares its ids and accessible relationships. */
     Root: typeof FieldRoot
     /** Renders the control's label with the required marker. */
     Label: typeof FieldLabel
   }
 
-  export const Field: TFieldComponent = { Root: FieldRoot, Label: FieldLabel }
+  export const Field: FieldComponent = { Root: FieldRoot, Label: FieldLabel }
   ```
+
+### Lists and fields
+
+- Compose lists with parts (`SegmentedControl.Item`, `Tour.Step`), not with an array prop. Array
+  props are for data, such as a chart's rows or the options a field filters by typing.
+- Name what sits in the page after what it is, and the field that opens it in a popup `*Picker`:
+  `Calendar` and `DatePicker`, `ColorPanel` and `ColorPicker`, `ChoiceGrid` and `ChoicePicker`.
+- A field that opens a popup is `Field.Box` rendered as a `button`. Do not copy the field styles.
+- A picker that takes one value closes on the choice. When it stays open, it offers a Done button.
 
 ### Interaction primitives
 
@@ -153,7 +162,7 @@ Follow the workspace naming rules. Package-specific names follow the same conven
 - Files and directories: kebab-case (`radio-group/`, `radio-group.tsx`).
 - React components and namespaces: PascalCase.
 - Variables, functions, hooks, and parameters: camelCase.
-- Named types and interfaces: `T`-prefixed PascalCase (`TButtonProps`, `TDialogState`).
+- Named types and interfaces: PascalCase with no prefix (`ButtonProps`, `DialogState`).
 - Generic parameters: `T`-prefixed PascalCase (`TValue`, `TElement`, `TResult`).
 - Tests and stories: `{component}.test.tsx` and `{component}.stories.tsx`.
 - CSS classes: BEM-inspired with the `frontier-` prefix (`frontier-button`,
@@ -180,6 +189,9 @@ Follow the workspace naming rules. Package-specific names follow the same conven
 
 ## Styles and tokens
 
+The one exception is the character of `Avatar` (`components/avatar/character/`): it is somebody's
+identity, so its colors, shapes, and timings are fixed on purpose and no theme changes them.
+
 The styles in `source/styles/` implement the guidelines and are the only source of values.
 
 - Reuse tokens for color, spacing, typeface, radii, borders, focus, controls, icons, layering,
@@ -204,6 +216,13 @@ The styles in `source/styles/` implement the guidelines and are the only source 
 - Wrap every transition and animation in a `prefers-reduced-motion: reduce` fallback that keeps the
   final state and the information it carries. Do not remove state feedback under reduced motion.
 
+### Current and hovered
+
+- Only hover and highlight paint a background. The current or chosen item is marked without one:
+  text weight and the sliding marker (`internal/primitives/current-rail`) or a ring.
+- `AnimatedHighlight` goes inside the element that scrolls, so it moves and clips with its items.
+- Do not add scroll snapping to lists that people scroll with a wheel.
+
 ### CSS
 
 - Style with component classes and stylesheets. Do not add Tailwind or another utility framework.
@@ -224,6 +243,11 @@ the component that first needed them.
 - Add an icon as `source/icons/svg/{name}/icon.svg` plus an `icon.json` that satisfies
   `source/icons/metadata.schema.json`. That pair is the only source: the React components, the
   barrel, and the metadata module are generated from it.
+- Every icon is a micro-interaction: its parts move, each doing what it is. The head of an arrow
+  leads its shaft, a lock drops its shackle, a mark (plus, minus, check, cross) answers inside its
+  frame. Moving only the whole icon is for an icon of a single shape; split a shape that has two
+  things to say. An object that only reads as one, such as an hourglass turning over or a hammer swinging, moves whole;
+  list it in the test, which fails when any other icon of several shapes moves only as one.
 - Every icon has an animation of its own, in an `animation.ts` beside its SVG that exports
   `ownMotion`. Its tracks move shapes by their order in the generated component, which groups them
   by element, keep the icon whole (no
@@ -241,6 +265,12 @@ the component that first needed them.
 - Icons are decorative: they are hidden from assistive technology, and the control that contains one
   carries the accessible name.
 - Add an icon only when no existing icon carries the meaning.
+  A second name for one drawing goes in `aliases`, not in a copy.
+- Draw families from the same pieces, so that they match: circles of radius 9, boxes from 3 to 21
+  with corners of 2, arrow heads of 4, and the same plus, minus, cross, and check in every frame.
+  A slash from 4,4 to 20,20 turns something off.
+- An icon name must not be a component name: `payment-card` and `table-grid`, not `credit-card`
+  and `table`.
 
 ## Stories
 
@@ -297,9 +327,9 @@ const meta = {
   },
 } satisfies Meta<typeof Button>
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -351,6 +381,16 @@ mode control.
 
 For behavior jsdom cannot represent, verify it in Storybook. Do not add a second browser automation
 framework; use the configured Storybook setup when a browser test project exists.
+
+## Languages and reading direction
+
+- Every built-in text lives in the component's `messages.ts`, in all the languages of
+  `internal/i18n/messages.ts`, and is read with `useMessages`. Never write English in the markup.
+- A text prop wins over the translation. A text with data is a function, and a count uses `plural`.
+- A `locale` prop falls back to the one of `LocaleProvider`.
+- Use logical CSS properties. What cannot be logical gets a `:dir(rtl)` rule.
+- An icon that points along the reading direction takes `frontier-mirrored`, and arrow keys swap
+  with `isRightToLeft`.
 
 ## Accessibility
 

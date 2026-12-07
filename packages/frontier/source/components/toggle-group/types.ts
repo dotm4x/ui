@@ -1,29 +1,41 @@
 import type { ButtonHTMLAttributes, HTMLAttributes } from 'react'
 
-import type { TToggleSize, TToggleVariant } from '../toggle/toggle.js'
+import type { ToggleSize, ToggleVariant } from '../toggle/toggle.js'
 
 /** Selection mode for a toggle group. */
-export type TToggleGroupType = 'single' | 'multiple'
+export type ToggleGroupType = 'single' | 'multiple'
 
 /** Direction in which the toggle items are laid out. */
-export type TToggleGroupOrientation = 'horizontal' | 'vertical'
+export type ToggleGroupOrientation = 'horizontal' | 'vertical'
 
-type TToggleGroupBaseProps = Omit<
+type ToggleGroupBaseProps = Omit<
   HTMLAttributes<HTMLDivElement>,
   'defaultValue' | 'onChange' | 'value'
 > & {
-  /** Disables every item in the group. Defaults to `false`. */
+  /**
+   * Disables every item in the group. Defaults to `false`.
+   * @default `false`
+   */
   disabled?: boolean | undefined
-  /** TLayout direction. Defaults to `horizontal`. */
-  orientation?: TToggleGroupOrientation | undefined
-  /** Visual appearance inherited by each item. Defaults to `default`. */
-  variant?: TToggleVariant | undefined
-  /** Visual size inherited by each item. Defaults to `medium`. */
-  size?: TToggleSize | undefined
+  /**
+   * Layout direction. Defaults to `horizontal`.
+   * @default `'horizontal'`
+   */
+  orientation?: ToggleGroupOrientation | undefined
+  /**
+   * Visual appearance inherited by each item. Defaults to `default`.
+   * @default `'default'`
+   */
+  variant?: ToggleVariant | undefined
+  /**
+   * Visual size inherited by each item. Defaults to `medium`.
+   * @default `'medium'`
+   */
+  size?: ToggleSize | undefined
 }
 
 /** Props for a single-selection toggle group. */
-export type TToggleGroupSingleProps = TToggleGroupBaseProps & {
+export type ToggleGroupSingleProps = ToggleGroupBaseProps & {
   /** Enables exclusive single selection. */
   type: 'single'
   /** Selected non-empty item value, or `null` for no selection. */
@@ -35,7 +47,7 @@ export type TToggleGroupSingleProps = TToggleGroupBaseProps & {
 }
 
 /** Props for a multiple-selection toggle group. */
-export type TToggleGroupMultipleProps = TToggleGroupBaseProps & {
+export type ToggleGroupMultipleProps = ToggleGroupBaseProps & {
   /** Enables independent multiple selection. */
   type: 'multiple'
   /** Selected non-empty item values in controlled mode. */
@@ -47,10 +59,10 @@ export type TToggleGroupMultipleProps = TToggleGroupBaseProps & {
 }
 
 /** Props for a single- or multiple-selection toggle group. */
-export type TToggleGroupProps = TToggleGroupSingleProps | TToggleGroupMultipleProps
+export type ToggleGroupProps = ToggleGroupSingleProps | ToggleGroupMultipleProps
 
 /** Props for an individual toggle button within a `ToggleGroup`. */
-export type TToggleGroupItemProps = Omit<
+export type ToggleGroupItemProps = Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
   'aria-pressed' | 'value'
 > & {

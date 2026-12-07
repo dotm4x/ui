@@ -1,6 +1,6 @@
-import type { TIconOwnMotion } from '../../types.js'
+import type { IconOwnMotion } from '../../types.js'
 
-export const ownMotion: TIconOwnMotion = {
+export const ownMotion: IconOwnMotion = {
   // The signal leaves wave after wave.
   animation: [
     { parts: [2], keyframes: { opacity: [1, 0, 1] }, duration: 0.4 },

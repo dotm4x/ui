@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "route-off",
+  "description": "Route is off.",
+  "keywords": ["route off", "route", "off", "disabled"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": []
+}

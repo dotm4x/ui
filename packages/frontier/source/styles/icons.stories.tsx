@@ -18,7 +18,7 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
 const rowStyle: CSSProperties = {
   display: 'flex',
@@ -59,7 +59,7 @@ const iconSet = [
   { Icon: X, name: 'x' },
 ]
 
-export const icons: TStory = {
+export const icons: StoryCase = {
   parameters: {
     docs: {
       description: {

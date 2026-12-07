@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react'
+import { createRef } from 'react'
 import { describe, expect, it } from 'vitest'
 
 import { Field } from '../../../source/components/field/index.js'
@@ -6,10 +7,10 @@ import { Field } from '../../../source/components/field/index.js'
 describe('Field', () => {
   it('labels a control placed inside the field', () => {
     render(
-      <Field.Root>
+      <Field>
         <Field.Label>Email</Field.Label>
         <Field.Control />
-      </Field.Root>,
+      </Field>,
     )
 
     expect(screen.getByLabelText('Email')).toBeInstanceOf(HTMLInputElement)
@@ -17,11 +18,11 @@ describe('Field', () => {
 
   it('describes the control with its description', () => {
     render(
-      <Field.Root>
+      <Field>
         <Field.Label>Email</Field.Label>
         <Field.Control />
         <Field.Description>We never share it</Field.Description>
-      </Field.Root>,
+      </Field>,
     )
 
     expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAccessibleDescription(
@@ -31,11 +32,11 @@ describe('Field', () => {
 
   it('describes the control with an error that is always shown when matched', () => {
     render(
-      <Field.Root invalid>
+      <Field invalid>
         <Field.Label>Email</Field.Label>
         <Field.Control />
         <Field.Error match>Enter an email address</Field.Error>
-      </Field.Root>,
+      </Field>,
     )
 
     const control = screen.getByRole('textbox', { name: 'Email' })
@@ -45,9 +46,9 @@ describe('Field', () => {
 
   it('marks the root as invalid when the field is invalid', () => {
     render(
-      <Field.Root className="custom-field" data-testid="field" invalid>
+      <Field className="custom-field" data-testid="field" invalid>
         <Field.Control aria-label="Email" />
-      </Field.Root>,
+      </Field>,
     )
 
     expect(screen.getByTestId('field')).toHaveAttribute('data-invalid')
@@ -56,12 +57,25 @@ describe('Field', () => {
 
   it('disables the control when the field is disabled', () => {
     render(
-      <Field.Root disabled>
+      <Field disabled>
         <Field.Label>Email</Field.Label>
         <Field.Control />
-      </Field.Root>,
+      </Field>,
     )
 
     expect(screen.getByRole('textbox', { name: 'Email' })).toBeDisabled()
+  })
+
+  it('draws the box as the element given to render, keeping its ref', () => {
+    const ref = createRef<HTMLElement>()
+    render(
+      <Field.Box ref={ref} className="own" render={<button type="button" />}>
+        Pick
+      </Field.Box>,
+    )
+
+    const button = screen.getByRole('button', { name: 'Pick' })
+    expect(button).toHaveClass('frontier-field__box', 'own')
+    expect(ref.current).toBe(button)
   })
 })

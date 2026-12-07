@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "qr-matrix",
+  "description": "A QR code.",
+  "keywords": ["qr matrix", "scan"],
+  "categories": ["commerce"],
+  "aliases": ["qr-code"],
+  "useCases": []
+}

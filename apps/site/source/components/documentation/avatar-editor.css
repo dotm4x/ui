@@ -1,0 +1,97 @@
+@layer frontier {
+  .avatar-editor {
+    margin-block: var(--frontier-spacing-4);
+    overflow: hidden;
+    border: var(--frontier-border-width-subtle) solid var(--frontier-color-border);
+    border-radius: var(--frontier-radius-2xl);
+    background: var(--frontier-color-surface);
+  }
+
+  .avatar-editor__stage {
+    padding: var(--frontier-spacing-3);
+    background: var(--frontier-color-surface-sunken);
+  }
+
+  .avatar-editor__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--frontier-spacing-2);
+  }
+
+  .avatar-editor__tools {
+    display: flex;
+    gap: var(--frontier-spacing-2);
+  }
+
+  .avatar-editor__pane {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: var(--frontier-spacing-4);
+    min-block-size: 13rem;
+    min-inline-size: 0;
+  }
+
+  .avatar-editor__code {
+    justify-items: stretch;
+  }
+
+  .avatar-editor .avatar-editor__preview {
+    inline-size: 7rem;
+    block-size: 7rem;
+  }
+
+  .avatar-editor__name {
+    inline-size: min(100%, 14rem);
+  }
+
+  .avatar-editor__name input {
+    text-align: center;
+    font-weight: var(--frontier-font-weight-medium);
+  }
+
+  .avatar-editor__controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+    align-items: start;
+    gap: var(--frontier-spacing-3);
+    padding: var(--frontier-spacing-4);
+  }
+
+  .avatar-editor__field {
+    display: grid;
+    justify-items: start;
+    gap: var(--frontier-spacing-1);
+    font-size: var(--frontier-font-size-sm);
+  }
+
+  .avatar-editor__field > :first-child {
+    justify-self: stretch;
+  }
+
+  .avatar-editor__choice {
+    inline-size: 4rem;
+    block-size: 4rem;
+  }
+
+  .frontier-choice-picker__preview .avatar-editor__choice {
+    inline-size: var(--frontier-spacing-8);
+    block-size: var(--frontier-spacing-8);
+  }
+
+  .avatar-editor__switches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--frontier-spacing-3) var(--frontier-spacing-6);
+    padding: var(--frontier-spacing-3) var(--frontier-spacing-4);
+    border-block-start: var(--frontier-border-width-subtle) solid var(--frontier-color-border);
+  }
+
+  .avatar-editor__switch {
+    display: flex;
+    align-items: center;
+    gap: var(--frontier-spacing-2);
+    font-size: var(--frontier-font-size-sm);
+  }
+}

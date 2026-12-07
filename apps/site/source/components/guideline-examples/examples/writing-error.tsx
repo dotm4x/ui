@@ -1,11 +1,11 @@
 import { Field } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import type { TExampleProps } from '../types.js'
+import type { ExampleProps } from '../types.ts'
 
-export default function WritingError({ side }: TExampleProps): ReactElement {
+export default function WritingError({ side }: ExampleProps): ReactElement {
   return (
-    <Field.Root invalid>
+    <Field invalid>
       <Field.Label>Attachment</Field.Label>
       <Field.Box>
         <Field.Control defaultValue="video.mov" />
@@ -13,6 +13,6 @@ export default function WritingError({ side }: TExampleProps): ReactElement {
       <Field.Error match>
         {side === 'do' ? 'The file is larger than 10 MB. Choose a smaller file.' : 'Invalid input.'}
       </Field.Error>
-    </Field.Root>
+    </Field>
   )
 }

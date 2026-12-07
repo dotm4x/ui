@@ -1,16 +1,16 @@
 /** How an enlarged image is scaled and moved. The offset is in pixels from where it rests centered. */
-export interface TZoom {
+export interface Zoom {
   readonly scale: number
   readonly x: number
   readonly y: number
 }
 
-export interface TSize {
+export interface Size {
   readonly height: number
   readonly width: number
 }
 
-export const restingZoom: TZoom = { scale: 1, x: 0, y: 0 }
+export const restingZoom: Zoom = { scale: 1, x: 0, y: 0 }
 
 function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value))
@@ -22,7 +22,7 @@ function getLimit(scale: number, length: number): number {
 }
 
 /** Keeps the image inside the limits for its scale. */
-export function clampZoom(zoom: TZoom, size: TSize, maxZoom: number): TZoom {
+export function clampZoom(zoom: Zoom, size: Size, maxZoom: number): Zoom {
   const scale = clamp(zoom.scale, 1, maxZoom)
   const limitX = getLimit(scale, size.width)
   const limitY = getLimit(scale, size.height)
@@ -37,12 +37,12 @@ export function clampZoom(zoom: TZoom, size: TSize, maxZoom: number): TZoom {
  * measured in pixels from the center of the image.
  */
 export function zoomAround(
-  zoom: TZoom,
+  zoom: Zoom,
   nextScale: number,
   cursor: { x: number; y: number },
-  size: TSize,
+  size: Size,
   maxZoom: number,
-): TZoom {
+): Zoom {
   const scale = clamp(nextScale, 1, maxZoom)
   const ratio = scale / zoom.scale
 

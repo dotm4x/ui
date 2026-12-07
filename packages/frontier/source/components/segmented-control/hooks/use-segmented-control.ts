@@ -9,20 +9,21 @@ import {
   useState,
 } from 'react'
 
+import { readScale } from '../../../internal/helpers/read-scale.js'
 import {
-  type TSelectorBounds,
+  type SelectorBounds,
   useSelectorDrag,
 } from '../../../internal/helpers/use-selector-drag.js'
-import type { TSegmentedControlOption } from '../types.js'
+import type { SegmentedControlOption } from '../types.js'
 
-interface TUseSegmentedControlOptions<TValue extends string> {
-  options: readonly TSegmentedControlOption<TValue>[]
+interface UseSegmentedControlOptions<TValue extends string> {
+  options: readonly SegmentedControlOption<TValue>[]
   value: TValue | undefined
   defaultValue: TValue | undefined
   disabled: boolean
   id: string | undefined
   name: string | undefined
-  onChange: ((value: TValue) => void) | undefined
+  onValueChange: ((value: TValue) => void) | undefined
   forwardedRef: ForwardedRef<HTMLDivElement>
 }
 
@@ -33,16 +34,16 @@ export function useSegmentedControl<TValue extends string>({
   disabled,
   id,
   name,
-  onChange,
+  onValueChange,
   forwardedRef,
-}: TUseSegmentedControlOptions<TValue>): {
+}: UseSegmentedControlOptions<TValue>): {
   controlId: string
   groupName: string
   containerRef: React.RefObject<HTMLDivElement | null>
   setContainerRef: (element: HTMLDivElement | null) => void
   selectedValue: TValue | undefined
-  selectedOption: TSegmentedControlOption<TValue> | undefined
-  indicatorBounds: TSelectorBounds | null
+  selectedOption: SegmentedControlOption<TValue> | undefined
+  indicatorBounds: SelectorBounds | null
   drag: {
     dragging: boolean
     onPointerDown: (event: React.PointerEvent<HTMLDivElement>) => void
@@ -63,7 +64,7 @@ export function useSegmentedControl<TValue extends string>({
   const reduceMotion = useReducedMotion()
 
   const [uncontrolledValue, setUncontrolledValue] = useState<TValue | undefined>(defaultValue)
-  const [indicatorBounds, setIndicatorBounds] = useState<TSelectorBounds | null>(null)
+  const [indicatorBounds, setIndicatorBounds] = useState<SelectorBounds | null>(null)
 
   const controlled = value !== undefined
   const selectedValue = controlled ? value : uncontrolledValue
@@ -94,7 +95,7 @@ export function useSegmentedControl<TValue extends string>({
       setUncontrolledValue(optionValue)
     }
 
-    onChange?.(optionValue)
+    onValueChange?.(optionValue)
   }
 
   const getItemBounds = useCallback(
@@ -107,6 +108,7 @@ export function useSegmentedControl<TValue extends string>({
       }
 
       const containerRect = container.getBoundingClientRect()
+      const scale = readScale(container)
       const itemRect = item.getBoundingClientRect()
       const containerStyle = getComputedStyle(container)
       const paddingLeft = Number.parseFloat(containerStyle.paddingLeft) || 0
@@ -114,12 +116,14 @@ export function useSegmentedControl<TValue extends string>({
       const first = options[0]?.value === optionValue
       const last = options[options.length - 1]?.value === optionValue
 
-      const extendLeft = first ? paddingLeft : 0
-      const extendRight = last ? paddingRight : 0
+      // A hidden item has no padding to reach into, and must measure nothing at all.
+      const shown = itemRect.width > 0
+      const extendLeft = shown && first ? paddingLeft : 0
+      const extendRight = shown && last ? paddingRight : 0
 
       return {
-        left: itemRect.left - containerRect.left - container.clientLeft - extendLeft,
-        width: itemRect.width + extendLeft + extendRight,
+        left: (itemRect.left - containerRect.left) / scale - container.clientLeft - extendLeft,
+        width: itemRect.width / scale + extendLeft + extendRight,
       }
     },
     [options],

@@ -1,47 +1,34 @@
 import { EmojiPicker as Frimousse } from 'frimousse'
-import { forwardRef, useRef, useState } from 'react'
+import { forwardRef, useMemo, useRef, useState } from 'react'
 
 import { Search } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
-import type { TCssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
+import type { CssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
 import { omitUndefined } from '../../internal/helpers/omit-undefined.js'
+import { useLocale } from '../../internal/i18n/context.js'
+import { languageOf, useMessages } from '../../internal/i18n/messages.js'
 import { AnimatedHighlight } from '../../internal/primitives/animated-highlight/animated-highlight.js'
 import { useHighlightTarget } from '../../internal/primitives/animated-highlight/use-highlight-target.js'
 import { Skeleton } from '../skeleton/skeleton.js'
 
 import { Categories } from './categories.js'
+import { arabicEmojiResolver } from './helpers/arabic-emoji.js'
+import { emojiLocale } from './helpers/emoji-locale.js'
+import { messages } from './messages.js'
 import { listComponents } from './parts.js'
 import { SkinTone } from './skin-tone.js'
-import type { TEmojiGridLabels, TEmojiGridProps, TEmojiSkinTone } from './types.js'
+import type { EmojiGridProps, EmojiSkinTone } from './types.js'
 
 import '../../internal/styles/visually-hidden.css'
 import './emoji-grid.css'
 
 export type {
-  TEmoji,
-  TEmojiDataResolver,
-  TEmojiGridLabels,
-  TEmojiGridProps,
-  TEmojiSkinTone,
+  Emoji,
+  EmojiGridLabels,
+  EmojiGridProps,
+  EmojiResolver,
+  EmojiSkinTone,
 } from './types.js'
-
-const defaultLabels: TEmojiGridLabels = {
-  categories: 'Categories',
-  empty: 'No emoji found',
-  loading: 'Loading emoji',
-  preview: 'Choose an emoji',
-  recent: 'Recent',
-  search: 'Search emoji',
-  skinTone: 'Skin tone',
-  tones: {
-    none: 'Default',
-    light: 'Light',
-    'medium-light': 'Medium light',
-    medium: 'Medium',
-    'medium-dark': 'Medium dark',
-    dark: 'Dark',
-  },
-}
 
 /** Rows of placeholders that fill the view while the emoji arrive. */
 const loadingRows = 7
@@ -52,7 +39,7 @@ const placeholderSize = 'var(--frontier-spacing-6)'
  * pointer or the arrow keys, and the skin tone. The emoji data is downloaded when it first shows.
  * It forwards its ref to the outer element. It is built on Frimousse.
  */
-export const EmojiGrid = forwardRef<HTMLDivElement, TEmojiGridProps>(function EmojiGrid(
+export const EmojiGrid = forwardRef<HTMLDivElement, EmojiGridProps>(function EmojiGrid(
   {
     className,
     columns = 9,
@@ -60,7 +47,7 @@ export const EmojiGrid = forwardRef<HTMLDivElement, TEmojiGridProps>(function Em
     emojiDataUrl,
     emojiVersion,
     labels,
-    locale = 'en',
+    locale: localeProp,
     onEmojiSelect,
     onSkinToneChange,
     recentEmojis = [],
@@ -71,6 +58,13 @@ export const EmojiGrid = forwardRef<HTMLDivElement, TEmojiGridProps>(function Em
   },
   ref,
 ) {
+  const provided = useLocale()
+  const locale = localeProp ?? provided ?? 'en'
+  const arabic = languageOf(locale) === 'ar'
+  const resolver = useMemo(
+    () => resolveEmojiData ?? (arabic ? arabicEmojiResolver(emojiDataUrl) : undefined),
+    [arabic, emojiDataUrl, resolveEmojiData],
+  )
   const [internalTone, setInternalTone] = useState(defaultSkinTone)
   const [query, setQuery] = useState('')
   const viewportRef = useRef<HTMLDivElement>(null)
@@ -82,13 +76,13 @@ export const EmojiGrid = forwardRef<HTMLDivElement, TEmojiGridProps>(function Em
     selector: '.frontier-emoji-grid__emoji',
   })
   const tone = skinTone ?? internalTone
-  const texts = { ...defaultLabels, ...labels }
-  const inlineStyle: TCssCustomProperties = {
+  const texts = useMessages(messages, labels)
+  const inlineStyle: CssCustomProperties = {
     '--_emoji-grid-columns': String(columns),
   }
   const recent = query === '' ? [...new Set(recentEmojis)].slice(0, columns) : []
 
-  function changeTone(next: TEmojiSkinTone): void {
+  function changeTone(next: EmojiSkinTone): void {
     if (skinTone === undefined) {
       setInternalTone(next)
     }
@@ -99,11 +93,11 @@ export const EmojiGrid = forwardRef<HTMLDivElement, TEmojiGridProps>(function Em
   return (
     <Frimousse.Root
       {...props}
-      {...omitUndefined({ emojiVersion, resolveEmojiData, emojibaseUrl: emojiDataUrl })}
+      {...omitUndefined({ emojiVersion, resolveEmojiData: resolver, emojibaseUrl: emojiDataUrl })}
       ref={ref}
       className={classNames('frontier-emoji-grid', className)}
       columns={columns}
-      locale={locale}
+      locale={arabic ? 'ar' : emojiLocale(locale)}
       skinTone={tone}
       style={{ ...inlineStyle, ...style }}
       onEmojiSelect={(emoji) => onEmojiSelect?.(emoji)}

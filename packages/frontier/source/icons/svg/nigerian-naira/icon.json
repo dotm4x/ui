@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "nigerian-naira",
+  "description": "The nigerian naira symbol.",
+  "keywords": ["nigerian naira", "currency", "money", "nigerian naira"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": []
+}

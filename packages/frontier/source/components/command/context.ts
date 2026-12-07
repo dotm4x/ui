@@ -1,14 +1,14 @@
 import { createContext, useContext } from 'react'
 
-import type { TCommandItem } from './types.js'
+import type { CommandItem } from './types.js'
 
-export interface TCommandContextValue {
-  selectItem: (item: TCommandItem) => void
+export interface CommandContextValue {
+  selectItem: (item: CommandItem) => void
 }
 
-export const commandContext = createContext<TCommandContextValue | null>(null)
+export const commandContext = createContext<CommandContextValue | null>(null)
 
-export function useCommandContext(componentName: string): TCommandContextValue {
+export function useCommandContext(componentName: string): CommandContextValue {
   const context = useContext(commandContext)
 
   if (!context) {

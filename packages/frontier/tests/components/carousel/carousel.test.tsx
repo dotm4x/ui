@@ -91,11 +91,11 @@ afterEach(() => {
 })
 
 function renderCarousel(
-  props: Partial<Parameters<typeof Carousel.Root>[0]> = {},
+  props: Partial<Parameters<typeof Carousel>[0]> = {},
   extra: ReactNode = null,
 ) {
   return render(
-    <Carousel.Root aria-label="Photos" {...props}>
+    <Carousel aria-label="Photos" {...props}>
       <Carousel.Content>
         {['One', 'Two', 'Three', 'Four'].map((name, index) => (
           <Carousel.Item key={name} aria-label={`${String(index + 1)} of 4`}>
@@ -107,7 +107,7 @@ function renderCarousel(
       <Carousel.Next />
       <Carousel.Dots />
       {extra}
-    </Carousel.Root>,
+    </Carousel>,
   )
 }
 
@@ -202,7 +202,7 @@ describe('Carousel', () => {
   it('jumps to a slide from its dot and lets the dot labels be changed', async () => {
     const user = userEvent.setup()
     render(
-      <Carousel.Root aria-label="Photos">
+      <Carousel aria-label="Photos">
         <Carousel.Content>
           <Carousel.Item>One</Carousel.Item>
           <Carousel.Item>Two</Carousel.Item>
@@ -211,7 +211,7 @@ describe('Carousel', () => {
         <Carousel.Dots
           getLabel={(index, count) => `Photo ${String(index + 1)} of ${String(count)}`}
         />
-      </Carousel.Root>,
+      </Carousel>,
     )
 
     const third = await screen.findByRole('button', { name: 'Photo 3 of 3' })
@@ -286,14 +286,14 @@ describe('Carousel', () => {
 
   it('follows a controlled index', async () => {
     const { rerender } = render(
-      <Carousel.Root aria-label="Photos" index={0}>
+      <Carousel aria-label="Photos" index={0}>
         <Carousel.Content>
           <Carousel.Item>One</Carousel.Item>
           <Carousel.Item>Two</Carousel.Item>
           <Carousel.Item>Three</Carousel.Item>
         </Carousel.Content>
         <Carousel.Dots />
-      </Carousel.Root>,
+      </Carousel>,
     )
 
     await waitFor(() => {
@@ -301,14 +301,14 @@ describe('Carousel', () => {
     })
 
     rerender(
-      <Carousel.Root aria-label="Photos" index={2}>
+      <Carousel aria-label="Photos" index={2}>
         <Carousel.Content>
           <Carousel.Item>One</Carousel.Item>
           <Carousel.Item>Two</Carousel.Item>
           <Carousel.Item>Three</Carousel.Item>
         </Carousel.Content>
         <Carousel.Dots />
-      </Carousel.Root>,
+      </Carousel>,
     )
 
     await waitFor(() => {
@@ -320,7 +320,7 @@ describe('Carousel', () => {
     const user = userEvent.setup()
     const onIndexChange = vi.fn()
     render(
-      <Carousel.Root aria-label="Photos" onIndexChange={onIndexChange}>
+      <Carousel aria-label="Photos" onIndexChange={onIndexChange}>
         <Carousel.Content>
           <Carousel.Item>One</Carousel.Item>
           <Carousel.Item>Two</Carousel.Item>
@@ -330,7 +330,7 @@ describe('Carousel', () => {
             event.preventDefault()
           }}
         />
-      </Carousel.Root>,
+      </Carousel>,
     )
 
     const next = screen.getByRole('button', { name: 'Next slide' })
@@ -344,13 +344,13 @@ describe('Carousel', () => {
 
   it('lets the button names and appearance be changed', () => {
     render(
-      <Carousel.Root aria-label="Photos">
+      <Carousel aria-label="Photos">
         <Carousel.Content>
           <Carousel.Item>One</Carousel.Item>
         </Carousel.Content>
         <Carousel.Previous aria-label="Foto anterior" variant="ghost" />
         <Carousel.Next aria-label="Foto siguiente" variant="secondary" />
-      </Carousel.Root>,
+      </Carousel>,
     )
 
     expect(screen.getByRole('button', { name: 'Foto anterior' })).toHaveClass(
@@ -374,13 +374,13 @@ describe('Carousel', () => {
     const contentRef = createRef<HTMLDivElement>()
     const itemRef = createRef<HTMLDivElement>()
     render(
-      <Carousel.Root ref={rootRef} aria-label="Photos" className="custom" data-testid="root">
+      <Carousel ref={rootRef} aria-label="Photos" className="custom" data-testid="root">
         <Carousel.Content ref={contentRef} data-testid="content">
           <Carousel.Item ref={itemRef} data-testid="item">
             One
           </Carousel.Item>
         </Carousel.Content>
-      </Carousel.Root>,
+      </Carousel>,
     )
 
     expect(rootRef.current).toBe(screen.getByTestId('root'))
@@ -393,6 +393,6 @@ describe('Carousel', () => {
   it('requires its parts to be inside a carousel', () => {
     vi.spyOn(console, 'error').mockImplementation(() => undefined)
 
-    expect(() => render(<Carousel.Content />)).toThrow('inside Carousel.Root')
+    expect(() => render(<Carousel.Content />)).toThrow('inside Carousel')
   })
 })

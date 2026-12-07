@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "panel-top-open",
+  "description": "Opens a top panel.",
+  "keywords": ["panel top open", "sidebar"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": []
+}

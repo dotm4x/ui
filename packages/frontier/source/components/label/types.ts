@@ -1,3 +1,3 @@
 import type { LabelHTMLAttributes } from 'react'
 
-export type TLabelProps = LabelHTMLAttributes<HTMLLabelElement>
+export type LabelProps = LabelHTMLAttributes<HTMLLabelElement>

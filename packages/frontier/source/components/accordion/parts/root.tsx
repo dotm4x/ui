@@ -2,9 +2,9 @@ import { Accordion as BaseAccordion } from '@base-ui/react/accordion'
 import { type KeyboardEvent, type ReactElement, useRef } from 'react'
 
 import { toExpandedValues } from '../helpers/state.js'
-import type { TAccordionProps } from '../types.js'
+import type { AccordionProps } from '../types.js'
 
-export function AccordionRoot(props: TAccordionProps): ReactElement {
+export function AccordionRoot(props: AccordionProps): ReactElement {
   const { children, className, disabled = false } = props
   const rootRef = useRef<HTMLDivElement>(null)
   const classes = ['frontier-accordion', className].filter(Boolean).join(' ')

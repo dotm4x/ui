@@ -5,6 +5,9 @@ import { fileURLToPath } from 'node:url'
 
 import { iconMetadata } from '../../../packages/frontier/source/icons/metadata.generated.ts'
 
+import { extractApi } from './extract-api.mjs'
+import { readBlocks, readChanges, renderPage } from './render.mjs'
+
 const root = fileURLToPath(new URL('../../..', import.meta.url))
 const guidelinesRoot = join(root, 'guidelines')
 const pagesRoot = join(root, 'apps/site/documentation/content')
@@ -41,6 +44,9 @@ function parsePage(source) {
   return { meta, body: body.trim() }
 }
 
+const libraryRoot = join(root, 'packages/frontier')
+const changes = readChanges(root)
+const api = extractApi(libraryRoot)
 const pages = []
 const components = []
 
@@ -51,7 +57,8 @@ for (const file of files(pagesRoot).filter((name) => name.endsWith('.mdx'))) {
     path,
     title: meta.title ?? path,
     description: meta.description ?? '',
-    body,
+    // The server reads text: demos, the changelog, and other tags become what they show.
+    body: renderPage(body, join(pagesRoot, path), changes, api.components, api.types),
   }
   const [, group, name] = /^components\/([^/]+)\/([^/]+)$/.exec(path) ?? []
 
@@ -91,7 +98,17 @@ const { version } = JSON.parse(readFileSync(join(root, 'packages/frontier/packag
 
 writeFileSync(
   new URL('../source/content.generated.json', import.meta.url),
-  JSON.stringify({ guidelines, pages, components, icons, tokens, version }),
+  JSON.stringify({
+    guidelines,
+    pages,
+    components,
+    icons,
+    tokens,
+    version,
+    changes,
+    blocks: readBlocks(join(root, 'apps/site/source/pages/home/blocks.tsx')),
+    api,
+  }),
 )
 console.log(
   `${guidelines.length} guidelines, ${pages.length} pages, ${components.length} components, ${icons.length} icons`,

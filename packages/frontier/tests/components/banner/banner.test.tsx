@@ -5,15 +5,15 @@ import { describe, expect, it, vi } from 'vitest'
 import { Banner } from '../../../source/components/banner/index.js'
 
 describe('Banner', () => {
-  it('is an announcement with its message, tone, and actions', () => {
+  it('is an announcement with its message, variant, and actions', () => {
     render(
-      <Banner tone="warning" actions={<a href="/upgrade">Upgrade</a>}>
+      <Banner variant="warning" actions={<a href="/upgrade">Upgrade</a>}>
         Your trial ends soon.
       </Banner>,
     )
 
     expect(screen.getByRole('region', { name: 'Announcement' })).toHaveAttribute(
-      'data-tone',
+      'data-variant',
       'warning',
     )
     expect(screen.getByRole('link', { name: 'Upgrade' })).toBeInTheDocument()

@@ -4,18 +4,18 @@ import { Check } from '../../../icons/index.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { stepperItemContext, useStepperContext, useStepperItem } from '../context.js'
 import type {
-  TStepperDescriptionProps,
-  TStepperIndicatorProps,
-  TStepperItemProps,
-  TStepperListProps,
-  TStepperPanelProps,
-  TStepperStatus,
-  TStepperTitleProps,
+  StepperDescriptionProps,
+  StepperIndicatorProps,
+  StepperItemProps,
+  StepperListProps,
+  StepperPanelProps,
+  StepperStatus,
+  StepperTitleProps,
 } from '../types.js'
 
 import '../../../internal/styles/visually-hidden.css'
 
-function getStatus(value: number, current: number): TStepperStatus {
+function getStatus(value: number, current: number): StepperStatus {
   if (value < current) {
     return 'completed'
   }
@@ -23,14 +23,14 @@ function getStatus(value: number, current: number): TStepperStatus {
   return value === current ? 'current' : 'upcoming'
 }
 
-export const StepperList = forwardRef<HTMLOListElement, TStepperListProps>(function StepperList(
+export const StepperList = forwardRef<HTMLOListElement, StepperListProps>(function StepperList(
   { className, ...props },
   ref,
 ) {
   return <ol {...props} ref={ref} className={classNames('frontier-stepper__list', className)} />
 })
 
-export const StepperItem = forwardRef<HTMLLIElement, TStepperItemProps>(function StepperItem(
+export const StepperItem = forwardRef<HTMLLIElement, StepperItemProps>(function StepperItem(
   { children, className, disabled = false, value, ...props },
   ref,
 ) {
@@ -73,7 +73,7 @@ export const StepperItem = forwardRef<HTMLLIElement, TStepperItemProps>(function
   )
 })
 
-export const StepperIndicator = forwardRef<HTMLSpanElement, TStepperIndicatorProps>(
+export const StepperIndicator = forwardRef<HTMLSpanElement, StepperIndicatorProps>(
   function StepperIndicator({ children, className, ...props }, ref) {
     const item = useStepperItem()
     // The check draws itself as the step is completed.
@@ -92,14 +92,14 @@ export const StepperIndicator = forwardRef<HTMLSpanElement, TStepperIndicatorPro
   },
 )
 
-export const StepperTitle = forwardRef<HTMLSpanElement, TStepperTitleProps>(function StepperTitle(
+export const StepperTitle = forwardRef<HTMLSpanElement, StepperTitleProps>(function StepperTitle(
   { className, ...props },
   ref,
 ) {
   return <span {...props} ref={ref} className={classNames('frontier-stepper__title', className)} />
 })
 
-export const StepperDescription = forwardRef<HTMLSpanElement, TStepperDescriptionProps>(
+export const StepperDescription = forwardRef<HTMLSpanElement, StepperDescriptionProps>(
   function StepperDescription({ className, ...props }, ref) {
     return (
       <span
@@ -111,7 +111,7 @@ export const StepperDescription = forwardRef<HTMLSpanElement, TStepperDescriptio
   },
 )
 
-export const StepperPanel = forwardRef<HTMLDivElement, TStepperPanelProps>(function StepperPanel(
+export const StepperPanel = forwardRef<HTMLDivElement, StepperPanelProps>(function StepperPanel(
   { className, value, ...props },
   ref,
 ) {

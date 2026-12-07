@@ -11,8 +11,8 @@ import {
   shuffled,
   withAccent,
   withAnswer,
-} from '../source/options.js'
-import { emptyTheme, fromCss, toCss } from '../source/theme.js'
+} from '../source/options.ts'
+import { emptyTheme, fromCss, toCss } from '../source/theme.ts'
 
 describe('theme editor choices', () => {
   it('answers a choice and says which answer a theme holds', () => {

@@ -2,9 +2,11 @@ import { forwardRef } from 'react'
 
 import { ChevronLeft, ChevronRight } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
+import { useMessages } from '../../internal/i18n/messages.js'
 import { Card } from '../card/card.js'
 
-import type { TPagerItem, TPagerProps } from './types.js'
+import { messages } from './messages.js'
+import type { PagerItem, PagerProps } from './types.js'
 
 import './pager.css'
 
@@ -15,7 +17,7 @@ function PagerLink({
 }: {
   direction: 'previous' | 'next'
   directionLabel: string
-  item: TPagerItem
+  item: PagerItem
 }) {
   const nextState = direction === 'next'
 
@@ -24,9 +26,9 @@ function PagerLink({
       <Card className="frontier-pager__card">
         <Card.Header>
           <span className="frontier-pager__direction">
-            {nextState ? null : <ChevronLeft aria-hidden="true" />}
+            {nextState ? null : <ChevronLeft className="frontier-mirrored" aria-hidden="true" />}
             {directionLabel}
-            {nextState ? <ChevronRight aria-hidden="true" /> : null}
+            {nextState ? <ChevronRight className="frontier-mirrored" aria-hidden="true" /> : null}
           </span>
           <Card.Title as="p" className="frontier-pager__title">
             {item.label}
@@ -41,18 +43,23 @@ function PagerLink({
  * Links to the previous and next destinations. It is designed for sequential
  * navigation such as documentation, not for numeric pagination.
  */
-export const Pager = forwardRef<HTMLElement, TPagerProps>(function Pager(
+export const Pager = forwardRef<HTMLElement, PagerProps>(function Pager(
   {
     previous,
     next,
-    previousLabel = 'Previous',
-    nextLabel = 'Next',
-    label = 'Pagination',
+    previousLabel: previousLabelProp,
+    nextLabel: nextLabelProp,
+    label: labelProp,
     className,
     ...props
   },
   ref,
 ) {
+  const text = useMessages(messages)
+  const previousLabel = previousLabelProp ?? text.previous
+  const nextLabel = nextLabelProp ?? text.next
+  const label = labelProp ?? text.pagination
+
   if (!previous && !next) {
     return null
   }
@@ -72,4 +79,6 @@ export const Pager = forwardRef<HTMLElement, TPagerProps>(function Pager(
   )
 })
 
-export type { TPagerItem, TPagerProps } from './types.js'
+export type { PagerItem, PagerProps } from './types.js'
+
+import '../../internal/styles/mirrored.css'

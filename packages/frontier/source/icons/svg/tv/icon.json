@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "tv",
+  "description": "A television.",
+  "keywords": ["tv", "television"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": []
+}

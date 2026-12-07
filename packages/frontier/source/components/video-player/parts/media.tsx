@@ -2,9 +2,9 @@ import { Video } from '@videojs/react/video'
 import { forwardRef, useCallback } from 'react'
 
 import { useMediaContext } from '../../../internal/primitives/media/context.js'
-import type { TVideoPlayerMediaProps } from '../types.js'
+import type { VideoPlayerMediaProps } from '../types.js'
 
-export const Media = forwardRef<HTMLVideoElement, TVideoPlayerMediaProps>(
+export const Media = forwardRef<HTMLVideoElement, VideoPlayerMediaProps>(
   function Media(props, ref) {
     const { setMediaElement } = useMediaContext()
     const attach = useCallback(

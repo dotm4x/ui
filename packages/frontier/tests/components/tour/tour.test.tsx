@@ -2,13 +2,15 @@ import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { Tour, type TTourStep } from '../../../source/components/tour/index.js'
+import { Tour } from '../../../source/components/tour/index.js'
 
-const steps: readonly TTourStep[] = [
-  { title: 'Welcome', description: 'A short walk.' },
-  { target: '#search', title: 'Search' },
-  { target: '#missing', title: 'Settings' },
-]
+const steps = (
+  <>
+    <Tour.Step title="Welcome">A short walk.</Tour.Step>
+    <Tour.Step target="#search" title="Search" />
+    <Tour.Step target="#missing" title="Settings" />
+  </>
+)
 
 function getDialog(name: string): HTMLElement {
   return screen.getByRole('dialog', { name })
@@ -30,7 +32,11 @@ describe('Tour', () => {
   it('walks forward and back, and finishes on the last step', async () => {
     const onFinish = vi.fn()
     const onOpenChange = vi.fn()
-    render(<Tour defaultOpen steps={steps} onFinish={onFinish} onOpenChange={onOpenChange} />)
+    render(
+      <Tour defaultOpen onFinish={onFinish} onOpenChange={onOpenChange}>
+        {steps}
+      </Tour>,
+    )
 
     expect(getDialog('Welcome').textContent).toContain('Step 1 of 3')
     expect(screen.queryByRole('button', { name: 'Back' })).toBeNull()
@@ -61,7 +67,9 @@ describe('Tour', () => {
     render(
       <>
         <input aria-label="Find" id="search" />
-        <Tour defaultOpen defaultStep={1} steps={steps} />
+        <Tour defaultOpen defaultStep={1}>
+          {steps}
+        </Tour>
       </>,
     )
     const light = document.querySelector<HTMLElement>('.frontier-tour__spotlight')
@@ -80,7 +88,11 @@ describe('Tour', () => {
 
   it('lets the card of a step leave before the next one comes in', async () => {
     const onStepChange = vi.fn()
-    render(<Tour defaultOpen steps={steps} onStepChange={onStepChange} />)
+    render(
+      <Tour defaultOpen onStepChange={onStepChange}>
+        {steps}
+      </Tour>,
+    )
 
     await press('Next')
     expect(getDialog('Welcome').className).toContain('frontier-tour--leaving')
@@ -96,7 +108,11 @@ describe('Tour', () => {
   it('closes with Skip or Escape, but not with a press outside', async () => {
     const user = userEvent.setup()
     const onOpenChange = vi.fn()
-    const { rerender } = render(<Tour open steps={steps} onOpenChange={onOpenChange} />)
+    const { rerender } = render(
+      <Tour open onOpenChange={onOpenChange}>
+        {steps}
+      </Tour>,
+    )
 
     await user.click(document.body)
     expect(onOpenChange).not.toHaveBeenCalled()
@@ -107,7 +123,11 @@ describe('Tour', () => {
     await press('Skip tour')
     expect(onOpenChange).toHaveBeenCalledTimes(2)
 
-    rerender(<Tour open={false} steps={steps} onOpenChange={onOpenChange} />)
+    rerender(
+      <Tour open={false} onOpenChange={onOpenChange}>
+        {steps}
+      </Tour>,
+    )
     await waitFor(() => {
       expect(screen.queryByRole('dialog')).toBeNull()
     })
@@ -116,13 +136,9 @@ describe('Tour', () => {
   it('follows a controlled step, and takes other texts', async () => {
     const onStepChange = vi.fn()
     render(
-      <Tour
-        open
-        labels={{ next: 'Siguiente' }}
-        step={0}
-        steps={steps}
-        onStepChange={onStepChange}
-      />,
+      <Tour open labels={{ next: 'Siguiente' }} step={0} onStepChange={onStepChange}>
+        {steps}
+      </Tour>,
     )
 
     await press('Siguiente')
@@ -132,7 +148,7 @@ describe('Tour', () => {
   })
 
   it('renders nothing without steps', () => {
-    render(<Tour open steps={[]} />)
+    render(<Tour open />)
 
     expect(screen.queryByRole('dialog')).toBeNull()
   })

@@ -1,18 +1,39 @@
 import { forwardRef } from 'react'
 
+import { CurrentRail } from '../../../internal/primitives/current-rail/current-rail.js'
 import { Button } from '../../button/button.js'
 import type {
-  TSidebarBrandProps,
-  TSidebarContentProps,
-  TSidebarFooterProps,
-  TSidebarGroupActionProps,
-  TSidebarGroupContentProps,
-  TSidebarGroupLabelProps,
-  TSidebarGroupProps,
-  TSidebarHeaderProps,
+  SidebarBrandProps,
+  SidebarContentProps,
+  SidebarFooterProps,
+  SidebarGroupActionProps,
+  SidebarGroupContentProps,
+  SidebarGroupLabelProps,
+  SidebarGroupProps,
+  SidebarHeaderProps,
 } from '../types.js'
 
-export const SidebarHeader = forwardRef<HTMLDivElement, TSidebarHeaderProps>(function SidebarHeader(
+const currentItemSelector =
+  '.frontier-sidebar__item[data-active="true"], .frontier-sidebar__item[aria-current="page"]'
+
+/** Inside a closed submenu, the marker stays on the outermost trigger that can be seen. */
+function visibleRow(row: HTMLElement): HTMLElement {
+  let visible = row
+  let submenu = row.closest('.frontier-sidebar__submenu')
+
+  while (submenu) {
+    const trigger = submenu.querySelector<HTMLElement>('.frontier-sidebar__submenu-trigger')
+    if (trigger?.getAttribute('aria-expanded') === 'false') {
+      visible = trigger
+    }
+
+    submenu = submenu.parentElement?.closest('.frontier-sidebar__submenu') ?? null
+  }
+
+  return visible
+}
+
+export const SidebarHeader = forwardRef<HTMLDivElement, SidebarHeaderProps>(function SidebarHeader(
   { className, ...props },
   ref,
 ) {
@@ -25,7 +46,7 @@ export const SidebarHeader = forwardRef<HTMLDivElement, TSidebarHeaderProps>(fun
   )
 })
 
-export const SidebarBrand = forwardRef<HTMLDivElement, TSidebarBrandProps>(function SidebarBrand(
+export const SidebarBrand = forwardRef<HTMLDivElement, SidebarBrandProps>(function SidebarBrand(
   { icon, children, className, ...props },
   ref,
 ) {
@@ -47,19 +68,22 @@ export const SidebarBrand = forwardRef<HTMLDivElement, TSidebarBrandProps>(funct
   )
 })
 
-export const SidebarContent = forwardRef<HTMLDivElement, TSidebarContentProps>(
-  function SidebarContent({ className, ...props }, ref) {
+export const SidebarContent = forwardRef<HTMLDivElement, SidebarContentProps>(
+  function SidebarContent({ children, className, ...props }, ref) {
     return (
       <div
         {...props}
         ref={ref}
         className={['frontier-sidebar__content', className].filter(Boolean).join(' ')}
-      />
+      >
+        {children}
+        <CurrentRail resolve={visibleRow} selector={currentItemSelector} />
+      </div>
     )
   },
 )
 
-export const SidebarGroup = forwardRef<HTMLElement, TSidebarGroupProps>(function SidebarGroup(
+export const SidebarGroup = forwardRef<HTMLElement, SidebarGroupProps>(function SidebarGroup(
   { className, ...props },
   ref,
 ) {
@@ -72,7 +96,7 @@ export const SidebarGroup = forwardRef<HTMLElement, TSidebarGroupProps>(function
   )
 })
 
-export const SidebarGroupLabel = forwardRef<HTMLHeadingElement, TSidebarGroupLabelProps>(
+export const SidebarGroupLabel = forwardRef<HTMLHeadingElement, SidebarGroupLabelProps>(
   function SidebarGroupLabel({ className, ...props }, ref) {
     return (
       <h2
@@ -85,7 +109,7 @@ export const SidebarGroupLabel = forwardRef<HTMLHeadingElement, TSidebarGroupLab
   },
 )
 
-export const SidebarGroupAction = forwardRef<HTMLButtonElement, TSidebarGroupActionProps>(
+export const SidebarGroupAction = forwardRef<HTMLButtonElement, SidebarGroupActionProps>(
   function SidebarGroupAction({ className, ...props }, ref) {
     return (
       <Button
@@ -100,7 +124,7 @@ export const SidebarGroupAction = forwardRef<HTMLButtonElement, TSidebarGroupAct
   },
 )
 
-export const SidebarGroupContent = forwardRef<HTMLDivElement, TSidebarGroupContentProps>(
+export const SidebarGroupContent = forwardRef<HTMLDivElement, SidebarGroupContentProps>(
   function SidebarGroupContent({ className, ...props }, ref) {
     return (
       <div
@@ -112,7 +136,7 @@ export const SidebarGroupContent = forwardRef<HTMLDivElement, TSidebarGroupConte
   },
 )
 
-export const SidebarFooter = forwardRef<HTMLDivElement, TSidebarFooterProps>(function SidebarFooter(
+export const SidebarFooter = forwardRef<HTMLDivElement, SidebarFooterProps>(function SidebarFooter(
   { className, ...props },
   ref,
 ) {

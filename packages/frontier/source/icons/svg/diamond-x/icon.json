@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "diamond-x",
+  "description": "Closes in a diamond.",
+  "keywords": ["diamond x", "close"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": []
+}

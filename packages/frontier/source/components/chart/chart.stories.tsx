@@ -52,7 +52,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Charts a series of values for each position along an axis, as bars, lines, areas, or a mix of them. Compose it with `Chart.Root` and `Chart.Plot`, then add the axes, grid, marks, tooltip, and legend you need. The tooltip is a cursor card that follows the cursor across the plot, and every chart also offers its data as a table for assistive technology.',
+          'Charts a series of values for each position along an axis, as bars, lines, areas, or a mix of them. Compose it with `Chart` and `Chart.Plot`, then add the axes, grid, marks, tooltip, and legend you need. The tooltip is a cursor card that follows the cursor across the plot, and every chart also offers its data as a table for assistive technology.',
       },
     },
   },
@@ -76,9 +76,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Bars: TStory = {
+export const Bars: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -87,7 +87,7 @@ export const Bars: TStory = {
     },
   },
   render: () => (
-    <Chart.Root data={visits} xKey="day" config={{ visits: config.visits }}>
+    <Chart data={visits} xKey="day" config={{ visits: config.visits }}>
       <Chart.Legend />
       <Chart.Plot aria-label="Visits by day of the week">
         <Chart.Grid />
@@ -96,11 +96,11 @@ export const Bars: TStory = {
         <Chart.Bar dataKey="visits" />
         <Chart.Tooltip />
       </Chart.Plot>
-    </Chart.Root>
+    </Chart>
   ),
 }
 
-export const GroupedBars: TStory = {
+export const GroupedBars: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -110,11 +110,7 @@ export const GroupedBars: TStory = {
     },
   },
   render: () => (
-    <Chart.Root
-      data={visits}
-      xKey="day"
-      config={{ visits: config.visits, signups: config.signups }}
-    >
+    <Chart data={visits} xKey="day" config={{ visits: config.visits, signups: config.signups }}>
       <Chart.Legend />
       <Chart.Plot aria-label="Visits and sign-ups by day of the week">
         <Chart.Grid />
@@ -124,11 +120,11 @@ export const GroupedBars: TStory = {
         <Chart.Bar dataKey="signups" />
         <Chart.Tooltip />
       </Chart.Plot>
-    </Chart.Root>
+    </Chart>
   ),
 }
 
-export const Lines: TStory = {
+export const Lines: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -138,7 +134,7 @@ export const Lines: TStory = {
     },
   },
   render: () => (
-    <Chart.Root
+    <Chart
       data={months}
       xKey="month"
       config={{ revenue: { label: 'Revenue' }, costs: { label: 'Costs' } }}
@@ -152,11 +148,11 @@ export const Lines: TStory = {
         <Chart.Line dataKey="costs" dots />
         <Chart.Tooltip valueFormat={money} />
       </Chart.Plot>
-    </Chart.Root>
+    </Chart>
   ),
 }
 
-export const Areas: TStory = {
+export const Areas: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -165,7 +161,7 @@ export const Areas: TStory = {
     },
   },
   render: () => (
-    <Chart.Root data={months} xKey="month" config={{ revenue: { label: 'Revenue' } }}>
+    <Chart data={months} xKey="month" config={{ revenue: { label: 'Revenue' } }}>
       <Chart.Plot aria-label="Revenue by month">
         <Chart.Grid />
         <Chart.XAxis />
@@ -173,11 +169,11 @@ export const Areas: TStory = {
         <Chart.Area dataKey="revenue" />
         <Chart.Tooltip valueFormat={money} />
       </Chart.Plot>
-    </Chart.Root>
+    </Chart>
   ),
 }
 
-export const Mixed: TStory = {
+export const Mixed: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -186,7 +182,7 @@ export const Mixed: TStory = {
     },
   },
   render: () => (
-    <Chart.Root data={visits} xKey="day" config={{ visits: config.visits, goal: config.goal }}>
+    <Chart data={visits} xKey="day" config={{ visits: config.visits, goal: config.goal }}>
       <Chart.Legend />
       <Chart.Plot aria-label="Visits against the goal by day of the week">
         <Chart.Grid />
@@ -196,11 +192,11 @@ export const Mixed: TStory = {
         <Chart.Line dataKey="goal" curve="step" />
         <Chart.Tooltip />
       </Chart.Plot>
-    </Chart.Root>
+    </Chart>
   ),
 }
 
-export const Negative: TStory = {
+export const Negative: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -209,7 +205,7 @@ export const Negative: TStory = {
     },
   },
   render: () => (
-    <Chart.Root data={balance} xKey="quarter" config={{ profit: { label: 'Profit' } }}>
+    <Chart data={balance} xKey="quarter" config={{ profit: { label: 'Profit' } }}>
       <Chart.Plot aria-label="Profit by quarter">
         <Chart.Grid />
         <Chart.XAxis />
@@ -217,11 +213,11 @@ export const Negative: TStory = {
         <Chart.Bar dataKey="profit" />
         <Chart.Tooltip />
       </Chart.Plot>
-    </Chart.Root>
+    </Chart>
   ),
 }
 
-export const Curves: TStory = {
+export const Curves: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -231,7 +227,7 @@ export const Curves: TStory = {
     },
   },
   render: () => (
-    <Chart.Root data={visits} xKey="day" config={config}>
+    <Chart data={visits} xKey="day" config={config}>
       <Chart.Legend />
       <Chart.Plot aria-label="The same data with three curves">
         <Chart.Grid />
@@ -242,11 +238,11 @@ export const Curves: TStory = {
         <Chart.Line dataKey="signups" curve="step" />
         <Chart.Tooltip />
       </Chart.Plot>
-    </Chart.Root>
+    </Chart>
   ),
 }
 
-export const CustomTooltip: TStory = {
+export const CustomTooltip: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -256,7 +252,7 @@ export const CustomTooltip: TStory = {
     },
   },
   render: () => (
-    <Chart.Root data={visits} xKey="day" config={{ visits: config.visits }}>
+    <Chart data={visits} xKey="day" config={{ visits: config.visits }}>
       <Chart.Plot aria-label="Visits by day of the week">
         <Chart.Grid />
         <Chart.XAxis />
@@ -273,11 +269,11 @@ export const CustomTooltip: TStory = {
           )}
         </Chart.Tooltip>
       </Chart.Plot>
-    </Chart.Root>
+    </Chart>
   ),
 }
 
-export const Sparkline: TStory = {
+export const Sparkline: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -288,7 +284,7 @@ export const Sparkline: TStory = {
   },
   render: () => (
     <div style={{ width: '12rem' }}>
-      <Chart.Root data={months} xKey="month" config={{ revenue: { label: 'Revenue' } }}>
+      <Chart data={months} xKey="month" config={{ revenue: { label: 'Revenue' } }}>
         <Chart.Plot
           aria-label="Revenue trend for the year"
           height={48}
@@ -297,7 +293,7 @@ export const Sparkline: TStory = {
           <Chart.Line dataKey="revenue" />
           <Chart.Tooltip />
         </Chart.Plot>
-      </Chart.Root>
+      </Chart>
     </div>
   ),
 }

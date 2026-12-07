@@ -36,27 +36,14 @@ describe('Meter', () => {
 
     expect(screen.getByRole('meter').getAttribute('aria-valuenow')).toBe('100')
   })
+})
 
-  it('takes token names and CSS values, and forwards the ref and the class name', () => {
+describe('Meter variant', () => {
+  it('names what the amount means, and forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
-    render(
-      <Meter
-        ref={ref}
-        aria-label="Load"
-        className="extra"
-        color="danger"
-        thickness={6}
-        trackColor="#eee"
-        value={1}
-      />,
-    )
+    render(<Meter ref={ref} aria-label="Load" className="extra" value={1} variant="danger" />)
 
     expect(ref.current).toBe(screen.getByRole('meter'))
-    expect(ref.current?.className).toContain('extra')
-    expect(ref.current?.style.getPropertyValue('--_meter-color')).toBe(
-      'var(--frontier-color-danger)',
-    )
-    expect(ref.current?.style.getPropertyValue('--_meter-thickness')).toBe('6px')
-    expect(ref.current?.style.getPropertyValue('--_meter-track-color')).toBe('#eee')
+    expect(ref.current).toHaveClass('frontier-meter--danger', 'extra')
   })
 })

@@ -1,6 +1,7 @@
 ---
 title: Alert dialog
 description: Asks people to confirm something before it happens, and does not let them dismiss it by accident.
+tags: [confirm, modal, destructive]
 ---
 
 ## Usage
@@ -41,6 +42,8 @@ Use a dialog when people can fill in a form or leave without answering. Use an a
 
 ### Default
 
+It takes the focus and waits for an answer: only its own buttons close it, so nothing is confirmed by accident.
+
 <Demo name="default" />
 
 ### Destructive
@@ -55,7 +58,7 @@ The action closes the dialog when it is pressed. Call `preventDefault` in its `o
 
 <Demo name="slowAction" />
 
-## API reference
+## Parts
 
 ### AlertDialog
 
@@ -80,6 +83,13 @@ A button that closes the dialog without doing anything. It takes the props of a 
 ### AlertDialog.Action
 
 A button that confirms. It takes the props of a button, with `variant` `primary` by default. It closes the dialog, unless its `onClick` calls `preventDefault`.
+
+## Keyboard
+
+| Key    | Action                  |
+| ------ | ----------------------- |
+| Escape | Cancel                  |
+| Tab    | Moves inside the dialog |
 
 ## Accessibility
 

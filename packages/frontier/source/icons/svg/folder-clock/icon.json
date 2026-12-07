@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "folder-clock",
+  "description": "A recent folder.",
+  "keywords": ["folder clock", "history"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": []
+}

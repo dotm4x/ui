@@ -12,7 +12,7 @@ import { Button } from '../../button/button.js'
 import { sheetContext, useSheetContext } from '../context.js'
 import { swipeDirectionBySide } from '../helpers/swipe.js'
 import { useSheetStack } from '../hooks/use-sheet-stack.js'
-import type { TSheetProps, TSheetTriggerProps } from '../types.js'
+import type { SheetProps, SheetTriggerProps } from '../types.js'
 
 export function SheetRoot({
   open,
@@ -20,7 +20,7 @@ export function SheetRoot({
   onOpenChange,
   side = 'right',
   children,
-}: TSheetProps): ReactElement {
+}: SheetProps): ReactElement {
   const actionsRef = useRef<BaseDrawer.Root.Actions | null>(null)
   const { closeOnBackdropClickRef, stackEntry } = useSheetStack(actionsRef)
 
@@ -52,7 +52,7 @@ export function SheetRoot({
   )
 }
 
-export function SheetTrigger({ children }: TSheetTriggerProps): ReactElement {
+export function SheetTrigger({ children }: SheetTriggerProps): ReactElement {
   useSheetContext('Sheet.Trigger')
 
   const trigger: ReactElement<{ onClick?: MouseEventHandler<HTMLElement> }> = isValidElement<{

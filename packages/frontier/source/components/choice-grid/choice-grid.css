@@ -14,21 +14,50 @@
     gap: var(--frontier-spacing-1);
     min-inline-size: 0;
     padding: var(--frontier-spacing-2);
-    border: var(--frontier-border-width) solid transparent;
-    border-radius: var(--frontier-radius-lg);
+    border: var(--frontier-border-width-subtle) solid var(--frontier-color-border);
+    border-radius: calc(var(--frontier-radius-xl) + var(--frontier-spacing-1));
     background: none;
     color: var(--frontier-color-text);
     font: inherit;
     text-align: start;
     cursor: pointer;
+    text-decoration: none;
   }
 
-  /* Over the cards, and only a line: the highlight under them keeps its own surface. */
+  /* The fill behind the chosen card, which travels to the next one chosen. */
   .frontier-choice-grid > .frontier-choice-grid__ring {
-    z-index: 2;
+    background: color-mix(in srgb, var(--frontier-color-text) 9%, transparent);
+  }
+
+  .frontier-choice-grid__item[aria-pressed='true'] {
+    border-color: transparent;
+  }
+
+  /* A check in the corner. A list draws its own, at the end of the row. */
+  .frontier-choice-grid__item[aria-pressed='true']:not(.frontier-choice-list__item)::before,
+  .frontier-choice-grid__item[aria-pressed='true']:not(.frontier-choice-list__item)::after {
+    content: '';
+    position: absolute;
+    inset-block-start: var(--frontier-spacing-2);
+    inset-inline-end: var(--frontier-spacing-2);
+  }
+
+  .frontier-choice-grid__item[aria-pressed='true']:not(.frontier-choice-list__item)::before {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    border-radius: var(--frontier-radius-full);
+    background: var(--frontier-color-primary);
+  }
+
+  .frontier-choice-grid__item[aria-pressed='true']:not(.frontier-choice-list__item)::after {
     box-sizing: border-box;
-    border: var(--frontier-border-width) solid var(--frontier-color-primary);
-    background: none;
+    inline-size: 0.3rem;
+    block-size: 0.55rem;
+    margin-block-start: 0.2rem;
+    margin-inline-end: 0.42rem;
+    border: solid var(--frontier-color-on-primary);
+    border-width: 0 1.5px 1.5px 0;
+    rotate: 45deg;
   }
 
   /* High contrast may drop the ring's line, so the card keeps a border of its own there. */

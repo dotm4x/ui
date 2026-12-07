@@ -54,9 +54,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: { story: 'The buttons at the sides step the value. The arrow keys do too.' },
@@ -64,14 +64,14 @@ export const Default: TStory = {
   },
 }
 
-export const ButtonsAtTheEnd: TStory = {
+export const ButtonsAtTheEnd: StoryCase = {
   parameters: {
     docs: { description: { story: 'With `controls="end"`, both buttons follow the number.' } },
   },
   args: { controls: 'end' },
 }
 
-export const Currency: TStory = {
+export const Currency: StoryCase = {
   parameters: {
     docs: { description: { story: 'The `format` and the `locale` write the number as money.' } },
   },
@@ -84,7 +84,7 @@ export const Currency: TStory = {
   },
 }
 
-export const Percent: TStory = {
+export const Percent: StoryCase = {
   parameters: {
     docs: { description: { story: 'A percent is written from a number between 0 and 1.' } },
   },
@@ -98,7 +98,7 @@ export const Percent: TStory = {
   },
 }
 
-export const Limits: TStory = {
+export const Limits: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -109,14 +109,14 @@ export const Limits: TStory = {
   args: { min: 1, max: 6, defaultValue: 6, description: 'From 1 to 6 guests.' },
 }
 
-export const WithError: TStory = {
+export const WithError: StoryCase = {
   parameters: {
     docs: { description: { story: 'An `error` marks the field as invalid.' } },
   },
   args: { error: 'Choose at least one guest.', defaultValue: 0 },
 }
 
-export const Controlled: TStory = {
+export const Controlled: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -127,7 +127,7 @@ export const Controlled: TStory = {
   render: () => <ControlledExample />,
 }
 
-export const Disabled: TStory = {
+export const Disabled: StoryCase = {
   parameters: {
     docs: { description: { story: 'A disabled field shows its number and cannot change.' } },
   },

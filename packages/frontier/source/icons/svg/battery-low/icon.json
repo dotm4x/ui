@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "battery-low",
+  "description": "Little charge.",
+  "keywords": ["battery low", "power"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": []
+}

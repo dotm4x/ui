@@ -19,29 +19,29 @@ import {
 } from './parts/list.js'
 import { FileUploadRejections } from './parts/rejections.js'
 import { FileUploadRoot } from './parts/root.js'
-import type { TFileUploadRootProps } from './types.js'
+import type { FileUploadRootProps } from './types.js'
 
 import './file-upload.css'
 
-export type { TFileUploadRejection, TFileUploadRejectionCode } from './helpers/validation.js'
+export type { FileUploadRejection, FileUploadRejectionCode } from './helpers/validation.js'
 export type {
-  TFileUploadClearProps,
-  TFileUploadDropzoneProps,
-  TFileUploadIconProps,
-  TFileUploadItemProps,
-  TFileUploadListProps,
-  TFileUploadMode,
-  TFileUploadNameProps,
-  TFileUploadPreviewProps,
-  TFileUploadRejectionsProps,
-  TFileUploadRemoveProps,
-  TFileUploadRootProps,
-  TFileUploadSizeProps,
-  TFileUploadTriggerProps,
+  FileUploadClearProps,
+  FileUploadDropzoneProps,
+  FileUploadIconProps,
+  FileUploadItemProps,
+  FileUploadListProps,
+  FileUploadMode,
+  FileUploadNameProps,
+  FileUploadPreviewProps,
+  FileUploadRejectionsProps,
+  FileUploadRemoveProps,
+  FileUploadRootProps,
+  FileUploadSizeProps,
+  FileUploadTriggerProps,
 } from './types.js'
 
-export interface TFileUploadComponent extends ForwardRefExoticComponent<
-  TFileUploadRootProps & RefAttributes<HTMLDivElement>
+export interface FileUploadComponent extends ForwardRefExoticComponent<
+  FileUploadRootProps & RefAttributes<HTMLDivElement>
 > {
   /** Renders the drag-and-drop zone that accepts files. */
   Dropzone: typeof FileUploadDropzone
@@ -73,7 +73,7 @@ export interface TFileUploadComponent extends ForwardRefExoticComponent<
   Rejections: typeof FileUploadRejections
 }
 
-export const FileUpload: TFileUploadComponent = Object.assign(FileUploadRoot, {
+export const FileUpload: FileUploadComponent = Object.assign(FileUploadRoot, {
   Dropzone: FileUploadDropzone,
   Icon: FileUploadIcon,
   Title: FileUploadTitle,

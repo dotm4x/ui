@@ -3,9 +3,9 @@ import { forwardRef } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { FloatingPopup } from '../../../internal/primitives/floating-popup/floating-popup.js'
-import type { THoverCardContentProps } from '../types.js'
+import type { HoverCardContentProps } from '../types.js'
 
-export const HoverCardContent = forwardRef<HTMLDivElement, THoverCardContentProps>(
+export const HoverCardContent = forwardRef<HTMLDivElement, HoverCardContentProps>(
   function HoverCardContent(
     {
       align = 'center',

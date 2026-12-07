@@ -1,9 +1,9 @@
 import { Button } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import type { TExampleProps } from '../types.js'
+import type { ExampleProps } from '../types.ts'
 
-export default function ColorsPrimaryRole({ side }: TExampleProps): ReactElement {
+export default function ColorsPrimaryRole({ side }: ExampleProps): ReactElement {
   return side === 'do' ? (
     <>
       <Button>Save</Button>

@@ -1,40 +1,58 @@
 import { Popover as BasePopover } from '@base-ui/react/popover'
 import { useReducedMotion } from 'motion/react'
-import { type ReactElement, type ReactNode, useEffect, useRef, useState } from 'react'
+import {
+  Children,
+  Fragment,
+  isValidElement,
+  type ReactElement,
+  type ReactNode,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 
 import { classNames } from '../../internal/helpers/class-names.js'
-import type { TCssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
+import type { CssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
+import { useMessages } from '../../internal/i18n/messages.js'
 import {
+  type FloatingAlign,
   FloatingPopup,
-  type TFloatingAlign,
-  type TFloatingSide,
+  type FloatingSide,
 } from '../../internal/primitives/floating-popup/floating-popup.js'
 import { Button } from '../button/button.js'
 
-import { type TTourTarget, useStepTarget } from './hooks/use-step-target.js'
+import { type TourTarget, useStepTarget } from './hooks/use-step-target.js'
+import { messages } from './messages.js'
 
 import '../../internal/styles/floating-surface.css'
 import '../../internal/styles/visually-hidden.css'
 import './tour.css'
 
-export type { TTourTarget } from './hooks/use-step-target.js'
+export type { TourTarget } from './hooks/use-step-target.js'
 
-/** One stop of a tour. */
-export interface TTourStep {
+/** Props for `Tour.Step`, one stop of a tour. */
+export interface TourStepProps {
   /** Heading of the card. */
   title: ReactNode
-  /** How the card lines up with the element. Defaults to `center`. */
-  align?: TFloatingAlign | undefined
+  /**
+   * How the card lines up with the element. Defaults to `center`.
+   * @default `'center'`
+   */
+  align?: FloatingAlign | undefined
   /** What the step explains. */
-  description?: ReactNode | undefined
-  /** Side of the element where the card goes. Defaults to `bottom`. */
-  side?: TFloatingSide | undefined
+  children?: ReactNode | undefined
+  /**
+   * Side of the element where the card goes. Defaults to `bottom`.
+   * @default `'bottom'`
+   */
+  side?: FloatingSide | undefined
   /** The element to light up. Without one, the card goes in the middle of the screen. */
-  target?: TTourTarget | undefined
+  target?: TourTarget | undefined
 }
 
 /** Texts of the card, to write it in another language. */
-export interface TTourLabels {
+export interface TourLabels {
   back: string
   finish: string
   next: string
@@ -43,16 +61,26 @@ export interface TTourLabels {
 }
 
 /** Props for a guided tour of the page. */
-export interface TTourProps {
-  /** The stops, in order. */
-  steps: readonly TTourStep[]
+export interface TourProps {
+  /** The stops in order, as `Tour.Step` elements, directly or in a list. */
+  children?: ReactNode | undefined
   /** Class of the card. */
   className?: string | undefined
-  /** Whether the tour starts open, in uncontrolled mode. */
+  /**
+   * Whether the tour starts open, in uncontrolled mode.
+   * @default `false`
+   */
   defaultOpen?: boolean | undefined
-  /** Step where the tour starts, from 0, in uncontrolled mode. */
+  /**
+   * Step where the tour starts, from 0, in uncontrolled mode.
+   * @default `0`
+   */
   defaultStep?: number | undefined
-  labels?: Partial<TTourLabels> | undefined
+  /**
+   * `back`, `next`, `finish`, `skip`, and `progress`.
+   * @default In English
+   */
+  labels?: Partial<TourLabels> | undefined
   /** Called when people leave the last step with its button. */
   onFinish?: (() => void) | undefined
   /** Called when the tour asks to open or to close. */
@@ -61,18 +89,33 @@ export interface TTourProps {
   onStepChange?: ((step: number) => void) | undefined
   /** Whether the tour is open, in controlled mode. */
   open?: boolean | undefined
-  /** Room in pixels between the element and the edge of the light. Defaults to `8`. */
+  /**
+   * Room in pixels between the element and the edge of the light. Defaults to `8`.
+   * @default `8`
+   */
   spotlightPadding?: number | undefined
   /** Current step, from 0, in controlled mode. */
   step?: number | undefined
 }
 
-const defaultLabels: TTourLabels = {
-  back: 'Back',
-  finish: 'Done',
-  next: 'Next',
-  progress: (step, total) => `Step ${String(step)} of ${String(total)}`,
-  skip: 'Skip tour',
+/** One stop of the tour. The tour reads its props and draws it. */
+function TourStep(_props: TourStepProps): null {
+  return null
+}
+
+/** The stops that the `Step` children declare, also inside lists and fragments. */
+function readSteps(children: ReactNode): TourStepProps[] {
+  return Children.toArray(children).flatMap((child) => {
+    if (!isValidElement<TourStepProps>(child)) {
+      return []
+    }
+
+    if (child.type === Fragment) {
+      return readSteps(child.props.children)
+    }
+
+    return child.type === TourStep ? [child.props] : []
+  })
 }
 
 /** Space between the light and the card. */
@@ -86,7 +129,7 @@ const cardExit = 240
  * step and shows a card beside it. They go on and back with its buttons, and leave with Skip or
  * Escape. While it is open, the rest of the page cannot be used.
  */
-export function Tour({
+function TourRoot({
   className,
   defaultOpen = false,
   defaultStep = 0,
@@ -97,8 +140,9 @@ export function Tour({
   open,
   spotlightPadding = 8,
   step,
-  steps,
-}: TTourProps): ReactElement | null {
+  children,
+}: TourProps): ReactElement | null {
+  const steps = useMemo(() => readSteps(children), [children])
   const [internalOpen, setInternalOpen] = useState(defaultOpen)
   const [internalStep, setInternalStep] = useState(defaultStep)
   const nextRef = useRef<HTMLButtonElement>(null)
@@ -106,7 +150,7 @@ export function Tour({
   const current = steps[index]
   const shown = (open ?? internalOpen) && current !== undefined
   const { box, element } = useStepTarget(current?.target, shown)
-  const texts = { ...defaultLabels, ...labels }
+  const texts = useMessages(messages, labels)
   const reduceMotion = useReducedMotion()
   // The card stays on its step and by its element while it leaves, then comes in at the new one.
   const [card, setCard] = useState({ element, index })
@@ -168,7 +212,7 @@ export function Tour({
     onStepChange?.(next)
   }
 
-  const light: TCssCustomProperties = box
+  const light: CssCustomProperties = box
     ? {
         '--_tour-x': `${String(box.x - spotlightPadding)}px`,
         '--_tour-y': `${String(box.y - spotlightPadding)}px`,
@@ -231,9 +275,9 @@ export function Tour({
                   <BasePopover.Title className="frontier-tour__title">
                     {cardStep.title}
                   </BasePopover.Title>
-                  {cardStep.description && (
+                  {cardStep.children && (
                     <BasePopover.Description className="frontier-tour__description">
-                      {cardStep.description}
+                      {cardStep.children}
                     </BasePopover.Description>
                   )}
                 </div>
@@ -296,3 +340,9 @@ export function Tour({
     </BasePopover.Root>
   )
 }
+
+/** A guided walk through the page: it lights up one element at a time and explains it. */
+export const Tour = Object.assign(TourRoot, {
+  /** One stop of the tour. */
+  Step: TourStep,
+})

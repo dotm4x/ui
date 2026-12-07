@@ -3,9 +3,9 @@ import { forwardRef, useId } from 'react'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { Field } from '../../field/field.js'
 import { inputGroupContext } from '../context.js'
-import type { TInputGroupRootProps } from '../types.js'
+import type { InputGroupRootProps } from '../types.js'
 
-export const InputGroupRoot = forwardRef<HTMLDivElement, TInputGroupRootProps>(
+export const InputGroupRoot = forwardRef<HTMLDivElement, InputGroupRootProps>(
   function InputGroupRoot(
     {
       children,
@@ -36,7 +36,7 @@ export const InputGroupRoot = forwardRef<HTMLDivElement, TInputGroupRootProps>(
           readOnly,
         }}
       >
-        <Field.Root
+        <Field
           data-invalid={invalidState || undefined}
           data-readonly={readOnly || undefined}
           disabled={disabled}
@@ -52,7 +52,7 @@ export const InputGroupRoot = forwardRef<HTMLDivElement, TInputGroupRootProps>(
               {error}
             </Field.Error>
           )}
-        </Field.Root>
+        </Field>
       </inputGroupContext.Provider>
     )
   },

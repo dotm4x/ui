@@ -1,12 +1,12 @@
 import { createContext, type RefObject, useContext } from 'react'
 
-export interface TDialogContextValue {
+export interface DialogContextValue {
   closeOnBackdropClickRef: RefObject<boolean>
 }
 
-export const dialogContext = createContext<TDialogContextValue | null>(null)
+export const dialogContext = createContext<DialogContextValue | null>(null)
 
-export function useDialogContext(componentName: string): TDialogContextValue {
+export function useDialogContext(componentName: string): DialogContextValue {
   const context = useContext(dialogContext)
 
   if (!context) {

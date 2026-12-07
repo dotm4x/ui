@@ -1,7 +1,10 @@
 import type { ComponentProps } from 'react'
 
-export type TFieldsetRootProps = Omit<ComponentProps<'fieldset'>, 'className'> & {
+export type FieldsetRootProps = Omit<ComponentProps<'fieldset'>, 'className'> & {
+  /**
+   * Additional class of the element.
+   */
   className?: string | undefined
 }
 
-export type TFieldsetLegendProps = ComponentProps<'legend'>
+export type FieldsetLegendProps = ComponentProps<'legend'>

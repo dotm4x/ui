@@ -3,31 +3,31 @@ import { forwardRef, type ReactElement, useRef } from 'react'
 import { Dialog } from '../dialog/dialog.js'
 
 import type {
-  TAlertDialogActionProps,
-  TAlertDialogCancelProps,
-  TAlertDialogContentProps,
-  TAlertDialogProps,
+  AlertDialogActionProps,
+  AlertDialogCancelProps,
+  AlertDialogContentProps,
+  AlertDialogProps,
 } from './types.js'
 
 export type {
-  TAlertDialogActionProps,
-  TAlertDialogCancelProps,
-  TAlertDialogContentProps,
-  TAlertDialogDescriptionProps,
-  TAlertDialogFooterProps,
-  TAlertDialogHeaderProps,
-  TAlertDialogProps,
-  TAlertDialogTitleProps,
-  TAlertDialogTriggerProps,
+  AlertDialogActionProps,
+  AlertDialogCancelProps,
+  AlertDialogContentProps,
+  AlertDialogDescriptionProps,
+  AlertDialogFooterProps,
+  AlertDialogHeaderProps,
+  AlertDialogProps,
+  AlertDialogTitleProps,
+  AlertDialogTriggerProps,
 } from './types.js'
 
 const cancelAttribute = 'data-frontier-alert-dialog-cancel'
 
-function AlertDialogRoot(props: TAlertDialogProps): ReactElement {
+function AlertDialogRoot(props: AlertDialogProps): ReactElement {
   return <Dialog {...props} />
 }
 
-const AlertDialogContent = forwardRef<HTMLDivElement, TAlertDialogContentProps>(
+const AlertDialogContent = forwardRef<HTMLDivElement, AlertDialogContentProps>(
   function AlertDialogContent({ size = 'small', ...props }, ref) {
     const popupRef = useRef<HTMLDivElement | null>(null)
 
@@ -56,19 +56,19 @@ const AlertDialogContent = forwardRef<HTMLDivElement, TAlertDialogContentProps>(
   },
 )
 
-function AlertDialogCancel(props: TAlertDialogCancelProps): ReactElement {
+function AlertDialogCancel(props: AlertDialogCancelProps): ReactElement {
   return <Dialog.Close {...{ [cancelAttribute]: '' }} {...props} />
 }
 
 function AlertDialogAction({
   variant = 'primary',
   ...props
-}: TAlertDialogActionProps): ReactElement {
+}: AlertDialogActionProps): ReactElement {
   return <Dialog.Close {...props} variant={variant} />
 }
 
-export interface TAlertDialogComponent {
-  (props: TAlertDialogProps): ReactElement
+export interface AlertDialogComponent {
+  (props: AlertDialogProps): ReactElement
   /** Renders the element that opens the dialog. */
   Trigger: typeof Dialog.Trigger
   /** Renders the dialog. People cannot dismiss it by pressing outside it. */
@@ -93,7 +93,7 @@ export interface TAlertDialogComponent {
  * `AlertDialog.Header`, `AlertDialog.Title`, `AlertDialog.Description`, `AlertDialog.Footer`,
  * `AlertDialog.Cancel`, and `AlertDialog.Action`. It is built on `Dialog`.
  */
-export const AlertDialog: TAlertDialogComponent = Object.assign(AlertDialogRoot, {
+export const AlertDialog: AlertDialogComponent = Object.assign(AlertDialogRoot, {
   Trigger: Dialog.Trigger,
   Content: AlertDialogContent,
   Header: Dialog.Header,

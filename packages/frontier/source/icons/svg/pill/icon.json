@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "pill",
+  "description": "A pill.",
+  "keywords": ["pill", "medicine"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": []
+}

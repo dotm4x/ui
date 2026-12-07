@@ -4,6 +4,6 @@
   "description": "Edits content.",
   "keywords": ["edit", "pen", "write"],
   "categories": ["actions"],
-  "aliases": [],
+  "aliases": ["pen-box", "pen-square"],
   "useCases": ["edit item"]
 }

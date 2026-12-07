@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "flask-conical-off",
+  "description": "Flask conical is off.",
+  "keywords": ["flask conical off", "flask conical", "off", "disabled"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": []
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "text-cursor-input",
+  "description": "A text field.",
+  "keywords": ["text cursor input", "input"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": []
+}

@@ -29,9 +29,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   render: (args) => (
     <Toolbar {...args}>
       <ToggleGroup aria-label="Style" size="small" type="multiple">
@@ -65,7 +65,7 @@ export const Default: TStory = {
   ),
 }
 
-export const SelectionControls: TStory = {
+export const SelectionControls: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -80,15 +80,16 @@ export const SelectionControls: TStory = {
       <Toolbar.Input render={<Switch label="Preview" />} />
       <Toolbar.Separator />
       <Toolbar.Widget>
-        <SegmentedControl
-          aria-label="Zoom"
-          defaultValue="fit"
-          options={[
+        <SegmentedControl aria-label="Zoom" defaultValue="fit" size="small">
+          {[
             { label: 'Fit', value: 'fit' },
             { label: 'Full', value: 'full' },
-          ]}
-          size="small"
-        />
+          ].map(({ label, ...option }) => (
+            <SegmentedControl.Item key={option.value} {...option}>
+              {label}
+            </SegmentedControl.Item>
+          ))}
+        </SegmentedControl>
       </Toolbar.Widget>
       <Toolbar.Separator />
       <Toolbar.Widget style={{ inlineSize: '8rem' }}>
@@ -101,7 +102,7 @@ export const SelectionControls: TStory = {
   ),
 }
 
-export const Vertical: TStory = {
+export const Vertical: StoryCase = {
   render: (args) => (
     <Toolbar {...args} aria-label="Drawing" orientation="vertical">
       <Toolbar.Button>Select</Toolbar.Button>
@@ -112,7 +113,7 @@ export const Vertical: TStory = {
   ),
 }
 
-export const Disabled: TStory = {
+export const Disabled: StoryCase = {
   args: { disabled: true },
   render: (args) => (
     <Toolbar {...args}>

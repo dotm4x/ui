@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "circle-letter-e",
+  "description": "The letter E in a circle.",
+  "keywords": ["circle letter e", "letter e", "E", "alphabet"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": []
+}

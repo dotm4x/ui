@@ -1,7 +1,7 @@
 'use client'
 
-import { catalog, findThemes, type TCatalogTheme } from '@frontier/themes/options'
-import { encodeTheme, type TMode, toCss } from '@frontier/themes/theme'
+import { catalog, type CatalogTheme, findThemes } from '@frontier/themes/options'
+import { encodeTheme, type Mode, toCss } from '@frontier/themes/theme'
 import {
   Badge,
   Button,
@@ -15,12 +15,14 @@ import {
 } from '@rayscale/frontier'
 import { type ReactElement, useState } from 'react'
 
+import { sitePath } from '#/site-path.ts'
+
 import './theme-catalog.css'
 
 const tags = [...new Set(catalog.flatMap((item) => item.tags))].sort()
 
 /** A few real components wearing the theme. A picture: nothing in it can be reached. */
-function Preview({ item, mode }: { item: TCatalogTheme; mode: TMode }): ReactElement {
+function Preview({ item, mode }: { item: CatalogTheme; mode: Mode }): ReactElement {
   const { theme } = item
 
   return (
@@ -50,20 +52,20 @@ function Preview({ item, mode }: { item: TCatalogTheme; mode: TMode }): ReactEle
 }
 
 /** One theme in a list: its picture, what it is, and what to do with it. */
-export function ThemeCard({ item, mode }: { item: TCatalogTheme; mode: TMode }): ReactElement {
+export function ThemeCard({ item, mode }: { item: CatalogTheme; mode: Mode }): ReactElement {
   return (
     <li className="theme-catalog__item">
       <a
         aria-hidden="true"
         className="theme-catalog__cover"
-        href={`/themes/${item.theme.name}`}
+        href={sitePath(`/themes/${item.theme.name}`)}
         tabIndex={-1}
       >
         <Preview item={item} mode={mode} />
       </a>
       <div className="theme-catalog__about">
         <h2>
-          <a href={`/themes/${item.theme.name}`}>{item.theme.name}</a>
+          <a href={sitePath(`/themes/${item.theme.name}`)}>{item.theme.name}</a>
         </h2>
         <p>{item.description}</p>
         <div className="theme-catalog__row">
@@ -78,7 +80,7 @@ export function ThemeCard({ item, mode }: { item: TCatalogTheme; mode: TMode }):
             <a
               data-native
               aria-label={`Customize ${item.theme.name}`}
-              href={`/themes/editor#theme=${encodeTheme(item.theme)}`}
+              href={sitePath(`/themes/editor#theme=${encodeTheme(item.theme)}`)}
             >
               <SquarePen />
             </a>
@@ -97,7 +99,7 @@ export function ThemeCard({ item, mode }: { item: TCatalogTheme; mode: TMode }):
 export function ThemeCatalog(): ReactElement {
   const [query, setQuery] = useState('')
   const [tag, setTag] = useState<string | null>(null)
-  const [mode, setMode] = useState<TMode>('light')
+  const [mode, setMode] = useState<Mode>('light')
   const found = findThemes(query, tag)
 
   return (
@@ -108,7 +110,7 @@ export function ThemeCatalog(): ReactElement {
           <p>A theme changes colors, type, corners, and motion. The components stay the same.</p>
         </div>
         <Button asChild>
-          <a data-native href="/themes/editor">
+          <a data-native href={sitePath('/themes/editor')}>
             Make your own
           </a>
         </Button>
@@ -129,16 +131,21 @@ export function ThemeCatalog(): ReactElement {
         <SegmentedControl
           aria-label="Preview mode"
           className="theme-catalog__mode"
-          options={[
-            { label: 'Light', value: 'light' },
-            { label: 'Dark', value: 'dark' },
-          ]}
           size="small"
           value={mode}
-          onChange={(next) => {
+          onValueChange={(next) => {
             setMode(next)
           }}
-        />
+        >
+          {[
+            { label: 'Light', value: 'light' },
+            { label: 'Dark', value: 'dark' },
+          ].map(({ label, ...option }) => (
+            <SegmentedControl.Item key={option.value} {...option}>
+              {label}
+            </SegmentedControl.Item>
+          ))}
+        </SegmentedControl>
       </div>
 
       <Tabs

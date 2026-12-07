@@ -8,22 +8,22 @@ import {
   CardRoot,
   CardTitle,
 } from './parts/sections.js'
-import type { TCardProps } from './types.js'
+import type { CardProps } from './types.js'
 
 import './card.css'
 
 export type {
-  TCardContentProps,
-  TCardDescriptionProps,
-  TCardFooterProps,
-  TCardHeaderProps,
-  TCardPadding,
-  TCardProps,
-  TCardTitleProps,
+  CardContentProps,
+  CardDescriptionProps,
+  CardFooterProps,
+  CardHeaderProps,
+  CardPadding,
+  CardProps,
+  CardTitleProps,
 } from './types.js'
 
-export interface TCardComponent extends ForwardRefExoticComponent<
-  TCardProps & RefAttributes<HTMLElement>
+export interface CardComponent extends ForwardRefExoticComponent<
+  CardProps & RefAttributes<HTMLElement>
 > {
   /** Renders the header region of a card. */
   Header: typeof CardHeader
@@ -42,7 +42,7 @@ export interface TCardComponent extends ForwardRefExoticComponent<
  * with `Card.Header`, `Card.Title`, `Card.Description`, `Card.Content`, and
  * `Card.Footer`.
  */
-export const Card: TCardComponent = Object.assign(CardRoot, {
+export const Card: CardComponent = Object.assign(CardRoot, {
   Header: CardHeader,
   Title: CardTitle,
   Description: CardDescription,

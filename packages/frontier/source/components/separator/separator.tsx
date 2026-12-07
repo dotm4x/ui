@@ -1,49 +1,35 @@
-import type { CSSProperties, ReactElement } from 'react'
+import { forwardRef } from 'react'
 
-import type { TCssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
-
-import { resolveColor, resolveThickness } from './helpers/resolve.js'
-import type { TSeparatorProps } from './types.js'
+import type { SeparatorProps } from './types.js'
 
 import './separator.css'
 
-export type { TSeparatorColor, TSeparatorOrientation, TSeparatorProps } from './types.js'
+export type { SeparatorOrientation, SeparatorProps, SeparatorVariant } from './types.js'
 
 /**
  * Renders a thin line that divides content. It stretches across its container
  * on the cross axis, so a vertical separator needs a container with a height.
  */
-export function Separator({
-  className,
-  color,
-  decorative = false,
-  orientation = 'horizontal',
-  style,
-  thickness,
-  ...props
-}: TSeparatorProps): ReactElement {
-  const inlineStyle: CSSProperties & TCssCustomProperties = { ...style }
-  const resolvedThickness = resolveThickness(thickness)
-  if (resolvedThickness !== undefined) {
-    inlineStyle['--_separator-thickness'] = resolvedThickness
-  }
-
-  const resolvedColor = resolveColor(color)
-  if (resolvedColor !== undefined) {
-    inlineStyle['--_separator-color'] = resolvedColor
-  }
-
-  const classes = ['frontier-separator', `frontier-separator--${orientation}`, className]
+export const Separator = forwardRef<HTMLDivElement, SeparatorProps>(function Separator(
+  { className, decorative = false, orientation = 'horizontal', variant = 'default', ...props },
+  ref,
+) {
+  const classes = [
+    'frontier-separator',
+    `frontier-separator--${orientation}`,
+    `frontier-separator--${variant}`,
+    className,
+  ]
     .filter(Boolean)
     .join(' ')
 
   return (
     <div
+      ref={ref}
       {...props}
       className={classes}
-      style={inlineStyle}
       role={decorative ? 'none' : 'separator'}
       aria-orientation={decorative ? undefined : orientation}
     />
   )
-}
+})

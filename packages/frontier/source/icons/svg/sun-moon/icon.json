@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "sun-moon",
+  "description": "Day and night.",
+  "keywords": ["sun moon", "theme"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": []
+}

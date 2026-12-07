@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest'
 
 import {
   getPaginationRange,
-  type TPaginationRangeItem,
+  type PaginationRangeItem,
 } from '../../../source/components/pagination/helpers/range.js'
 
-function labels(items: TPaginationRangeItem[]) {
+function labels(items: PaginationRangeItem[]) {
   return items.map((item) => (item.type === 'page' ? item.page : '…'))
 }
 

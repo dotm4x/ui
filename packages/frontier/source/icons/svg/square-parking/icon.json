@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-parking",
+  "description": "Parking, in a square.",
+  "keywords": ["square parking", "car"],
+  "categories": ["navigation"],
+  "aliases": ["parking-square"],
+  "useCases": []
+}

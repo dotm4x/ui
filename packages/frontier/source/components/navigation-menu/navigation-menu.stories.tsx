@@ -16,9 +16,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -48,7 +48,7 @@ export const Default: TStory = {
   ),
 }
 
-export const Dropdowns: TStory = {
+export const Dropdowns: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -98,7 +98,7 @@ export const Dropdowns: TStory = {
   ),
 }
 
-export const Rich: TStory = {
+export const Rich: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -162,14 +162,14 @@ function ControlledNavigation() {
   )
 }
 
-export const Controlled: TStory = {
+export const Controlled: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the controlled example of the navigation menu.' } },
   },
   render: () => <ControlledNavigation />,
 }
 
-export const Narrow: TStory = {
+export const Narrow: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the narrow example of the navigation menu.' } },
   },
@@ -199,7 +199,7 @@ export const Narrow: TStory = {
   ),
 }
 
-export const CustomDropdownContent: TStory = {
+export const CustomDropdownContent: StoryCase = {
   parameters: {
     docs: {
       description: { story: 'Shows the custom dropdown content example of the navigation menu.' },
@@ -238,7 +238,7 @@ export const CustomDropdownContent: TStory = {
   ),
 }
 
-export const CustomPanelContent: TStory = {
+export const CustomPanelContent: StoryCase = {
   parameters: {
     docs: {
       description: { story: 'Shows the custom panel content example of the navigation menu.' },
@@ -280,7 +280,7 @@ export const CustomPanelContent: TStory = {
   ),
 }
 
-export const GroupedColumns: TStory = {
+export const GroupedColumns: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the grouped columns example of the navigation menu.' } },
   },
@@ -317,7 +317,7 @@ export const GroupedColumns: TStory = {
   ),
 }
 
-export const DifferentPanelDimensions: TStory = {
+export const DifferentPanelDimensions: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -378,7 +378,7 @@ export const DifferentPanelDimensions: TStory = {
   ),
 }
 
-export const KeyboardNavigation: TStory = {
+export const KeyboardNavigation: StoryCase = {
   parameters: {
     docs: {
       description: { story: 'Shows the keyboard navigation example of the navigation menu.' },
@@ -417,7 +417,7 @@ export const KeyboardNavigation: TStory = {
   ),
 }
 
-export const Stacked: TStory = {
+export const Stacked: StoryCase = {
   parameters: {
     docs: {
       description: {

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "corner-down-left",
+  "description": "Turns a corner.",
+  "keywords": ["corner down left", "return", "turn"],
+  "categories": ["arrows"],
+  "aliases": [],
+  "useCases": []
+}

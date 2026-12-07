@@ -5,7 +5,6 @@ import { Download } from '../../icons/index.js'
 import { Button } from '../button/button.js'
 
 import { Lightbox } from './lightbox.js'
-import type { TLightboxItem } from './types.js'
 
 /** Draws a picture with a gradient and a grid of squares, so zooming in shows detail. */
 function makePicture(
@@ -35,7 +34,7 @@ const palette: readonly (readonly [string, string, string])[] = [
   ['#9333ea', '#db2777', 'Dusk'],
 ]
 
-const photos: readonly TLightboxItem[] = palette.map(([from, to, name], index) => ({
+const photos = palette.map(([from, to, name], index) => ({
   id: name.toLowerCase(),
   src: makePicture(from, to, index % 3 === 2 ? 1000 : 1600, index % 3 === 2 ? 1400 : 1000, name),
   thumbnail: makePicture(from, to, 320, 200, name),
@@ -55,7 +54,13 @@ function Grid() {
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', maxWidth: '30rem' }}>
       {photos.map((photo) => (
-        <Lightbox.Trigger key={photo.id} value={photo.id}>
+        <Lightbox.Trigger
+          key={photo.id}
+          caption={photo.caption}
+          src={photo.src}
+          thumbnail={photo.thumbnail}
+          value={photo.id}
+        >
           <img alt={photo.alt} src={photo.thumbnail} style={thumbnail} />
         </Lightbox.Trigger>
       ))}
@@ -69,7 +74,7 @@ function ControlledExample() {
   return (
     <div style={{ display: 'grid', gap: '1rem', justifyItems: 'start' }}>
       <span>Shown picture: {value}</span>
-      <Lightbox items={photos} value={value} onValueChange={setValue}>
+      <Lightbox value={value} onValueChange={setValue}>
         <Grid />
         <Lightbox.Content />
       </Lightbox>
@@ -90,11 +95,7 @@ const meta = {
       },
     },
   },
-  args: {
-    items: photos,
-  },
   argTypes: {
-    items: { control: false },
     loop: { control: 'boolean' },
     maxZoom: { control: { type: 'number', min: 1, max: 8 } },
     open: { control: false },
@@ -104,9 +105,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -123,7 +124,7 @@ export const Default: TStory = {
   ),
 }
 
-export const Loop: TStory = {
+export const Loop: StoryCase = {
   parameters: {
     docs: {
       description: { story: 'With `loop`, the last picture goes on to the first.' },
@@ -138,7 +139,7 @@ export const Loop: TStory = {
   ),
 }
 
-export const CustomControls: TStory = {
+export const CustomControls: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -167,7 +168,7 @@ export const CustomControls: TStory = {
   ),
 }
 
-export const Controlled: TStory = {
+export const Controlled: StoryCase = {
   parameters: {
     docs: {
       description: {

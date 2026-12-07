@@ -1,34 +1,34 @@
 import { createContext, useContext } from 'react'
 
-import type { TNavigationMenuLayout } from './types.js'
+import type { NavigationMenuLayout } from './types.js'
 
-export interface TNavigationMenuContext {
-  layout: TNavigationMenuLayout
+export interface NavigationMenuContext {
+  layout: NavigationMenuLayout
   value: string | null
   setValue: (value: string | null) => void
 }
 
-export interface TNavigationMenuItemContext {
+export interface NavigationMenuItemContext {
   value: string
   open: boolean
   triggerId: string
   panelId: string
 }
 
-const defaultContext: TNavigationMenuContext = {
+const defaultContext: NavigationMenuContext = {
   layout: 'inline',
   value: null,
   setValue: () => undefined,
 }
 
-export const navigationMenuContext = createContext<TNavigationMenuContext>(defaultContext)
+export const navigationMenuContext = createContext<NavigationMenuContext>(defaultContext)
 
-export const navigationMenuItemContext = createContext<TNavigationMenuItemContext | null>(null)
+export const navigationMenuItemContext = createContext<NavigationMenuItemContext | null>(null)
 
-export function useNavigationMenuContext(): TNavigationMenuContext {
+export function useNavigationMenuContext(): NavigationMenuContext {
   return useContext(navigationMenuContext)
 }
 
-export function useNavigationMenuItemContext(): TNavigationMenuItemContext | null {
+export function useNavigationMenuItemContext(): NavigationMenuItemContext | null {
   return useContext(navigationMenuItemContext)
 }

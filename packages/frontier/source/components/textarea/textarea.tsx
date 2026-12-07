@@ -7,26 +7,41 @@ import { Field } from '../field/field.js'
 import './textarea.css'
 
 /** Props for a multi-line text input with an optional label, description, and error. */
-export type TTextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
-  /** Grows and shrinks the field with its content instead of scrolling. Needs `field-sizing` support. */
+export type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
+  /**
+   * Grows and shrinks the field with its content instead of scrolling. Needs `field-sizing` support.
+   * @default `false`
+   */
   autoSize?: boolean | undefined
   /** Helper text associated with the textarea for assistive technologies. */
   description?: ReactNode | undefined
   /** Error message associated with the textarea; also marks it as invalid. */
   error?: ReactNode | undefined
-  /** Marks the textarea as invalid even when no error is displayed. */
+  /**
+   * Marks the textarea as invalid even when no error is displayed.
+   * @default `false`
+   */
   invalid?: boolean | undefined
   /** Visible label associated with the native textarea. */
   label?: ReactNode | undefined
-  /** Whether people can drag the corner to change the height. Defaults to `vertical`. */
+  /**
+   * Whether people can drag the corner to change the height. Defaults to `vertical`.
+   * @default `'vertical'`
+   */
   resize?: 'none' | 'vertical' | undefined
+} & {
+  /**
+   * Number of lines shown before the text scrolls.
+   * @default `3`
+   */
+  rows?: TextareaHTMLAttributes<HTMLTextAreaElement>['rows'] | undefined
 }
 
 /**
  * Renders a native textarea with an optional label, description, and error.
  * Forwards its ref to the native textarea.
  */
-export const Textarea = forwardRef<HTMLTextAreaElement, TTextareaProps>(function Textarea(
+export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(
   {
     autoSize = false,
     className,
@@ -57,7 +72,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TTextareaProps>(function
   const invalidAttribute = invalid || Boolean(error) ? true : ariaInvalid
 
   return (
-    <Field.Root
+    <Field
       data-invalid={invalidState || undefined}
       data-readonly={props.readOnly ? true : undefined}
       disabled={props.disabled}
@@ -88,6 +103,6 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TTextareaProps>(function
           {error}
         </Field.Error>
       )}
-    </Field.Root>
+    </Field>
   )
 })

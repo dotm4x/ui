@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "screen-share-off",
+  "description": "Screen share is off.",
+  "keywords": ["screen share off", "screen share", "off", "disabled"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": []
+}

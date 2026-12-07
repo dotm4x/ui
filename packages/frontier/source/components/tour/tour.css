@@ -71,7 +71,8 @@
   .frontier-tour.frontier-floating-surface {
     transition:
       opacity var(--frontier-duration-enter) var(--frontier-easing-spring),
-      transform var(--frontier-duration-enter) var(--frontier-easing-spring);
+      transform var(--frontier-duration-enter) var(--frontier-easing-spring),
+      filter var(--frontier-duration-enter) var(--frontier-easing-spring);
   }
 
   .frontier-tour.frontier-floating-surface:is(
@@ -80,6 +81,7 @@
       .frontier-tour--leaving
     ) {
     opacity: 0;
+    filter: blur(var(--frontier-blur-subtle));
     transform: scale(0.9);
   }
 

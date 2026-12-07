@@ -3,7 +3,7 @@ import { forwardRef, useMemo } from 'react'
 import { classNames } from '../../internal/helpers/class-names.js'
 
 import { getQRCodeShapes } from './helpers/shapes.js'
-import type { TQRCodeProps } from './types.js'
+import type { QRCodeProps } from './types.js'
 
 import './qr-code.css'
 
@@ -12,7 +12,7 @@ import './qr-code.css'
  * logo. It stays dark on white in both modes, which scanners read best. It
  * throws when the value is too long for a code. It forwards its ref to the SVG.
  */
-export const QRCode = forwardRef<SVGSVGElement, TQRCodeProps>(function QRCode(
+export const QRCode = forwardRef<SVGSVGElement, QRCodeProps>(function QRCode(
   {
     background = 'var(--frontier-white)',
     className,

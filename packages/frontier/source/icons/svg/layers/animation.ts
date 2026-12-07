@@ -1,27 +1,19 @@
-import type { TIconOwnMotion } from '../../types.js'
+import type { IconOwnMotion } from '../../types.js'
 
-export const ownMotion: TIconOwnMotion = {
+export const ownMotion: IconOwnMotion = {
   // The layers spread apart and stack again.
   animation: [
     {
       parts: [0],
-      keyframes: {
-        transform: ['translate(0px, 0px)', 'translate(0px, -2.5px)', 'translate(0px, 0px)'],
-      },
-      duration: 0.75,
+      origin: '12px 12px',
+      keyframes: { transform: ['scale(1)', 'scale(0.94)', 'scale(1.03)', 'scale(1)'] },
+      duration: 0.7,
     },
     {
-      parts: [2],
-      keyframes: {
-        transform: ['translate(0px, 0px)', 'translate(0px, 2.5px)', 'translate(0px, 0px)'],
-      },
-      duration: 0.75,
-    },
-    {
-      parts: [1],
-      keyframes: { transform: ['scale(1)', 'scale(0.94)', 'scale(1)'] },
-      delay: 0.2,
-      duration: 0.45,
+      parts: [1, 2],
+      origin: '12px 12px',
+      keyframes: { transform: ['scale(1)', 'scale(0.94)', 'scale(1.03)', 'scale(1)'] },
+      duration: 0.7,
     },
   ],
 }

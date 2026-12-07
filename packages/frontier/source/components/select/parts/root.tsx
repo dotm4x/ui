@@ -1,7 +1,7 @@
 import { Select as BaseSelect } from '@base-ui/react/select'
 import { Children, isValidElement, type ReactElement, type ReactNode } from 'react'
 
-import type { TSelectProps } from '../types.js'
+import type { SelectProps } from '../types.js'
 
 import { SelectItem } from './item.js'
 
@@ -41,7 +41,7 @@ export function SelectRoot({
   required,
   name,
   children,
-}: TSelectProps): ReactElement {
+}: SelectProps): ReactElement {
   return (
     <BaseSelect.Root
       value={value}

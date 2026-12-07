@@ -560,7 +560,7 @@ describe('Tabs controlled state integration', () => {
   })
 })
 
-interface TRecordedAnimation {
+interface RecordedAnimation {
   target: unknown
   keyframes: { [key: string]: unknown }
   stop: ReturnType<typeof vi.fn>
@@ -569,7 +569,7 @@ interface TRecordedAnimation {
 }
 
 describe('Tabs transition lifecycle', () => {
-  const recordedAnimations: TRecordedAnimation[] = []
+  const recordedAnimations: RecordedAnimation[] = []
 
   beforeEach(() => {
     recordedAnimations.length = 0
@@ -578,7 +578,7 @@ describe('Tabs transition lifecycle', () => {
       keyframes: { [key: string]: unknown },
     ) => {
       let onFinished: (() => void) | undefined
-      const recorded: TRecordedAnimation = {
+      const recorded: RecordedAnimation = {
         target,
         keyframes,
         stop: vi.fn(),

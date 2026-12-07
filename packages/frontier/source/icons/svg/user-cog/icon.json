@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "user-cog",
+  "description": "Settings of a person.",
+  "keywords": ["user cog", "preferences"],
+  "categories": ["account"],
+  "aliases": ["user-cog-2"],
+  "useCases": []
+}

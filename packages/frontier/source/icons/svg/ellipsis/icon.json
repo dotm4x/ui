@@ -4,6 +4,6 @@
   "description": "Shows that more options are available.",
   "keywords": ["ellipsis", "more", "dots"],
   "categories": ["ui"],
-  "aliases": [],
+  "aliases": ["more-horizontal"],
   "useCases": ["more actions"]
 }

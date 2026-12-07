@@ -49,17 +49,17 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {}
+export const Default: StoryCase = {}
 
-export const Vertical: TStory = {
+export const Vertical: StoryCase = {
   parameters: {
     docs: { description: { story: 'The line lies flat and moves up and down.' } },
   },
   args: { orientation: 'vertical' },
 }
 
-export const Controlled: TStory = { render: () => <ControlledExample /> }
+export const Controlled: StoryCase = { render: () => <ControlledExample /> }
 
-export const Disabled: TStory = { args: { defaultPosition: 70, disabled: true } }
+export const Disabled: StoryCase = { args: { defaultPosition: 70, disabled: true } }

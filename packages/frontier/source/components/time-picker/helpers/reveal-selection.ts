@@ -1,8 +1,29 @@
-/** Scrolls a column so its selected option is visible when the popup opens. */
-export function revealSelection(list: HTMLDivElement | null): void {
-  const checked = list?.querySelector('input:checked')?.closest('label')
+import { type RefObject, useEffect, useRef } from 'react'
 
-  if (list && checked) {
-    list.scrollTop = checked.offsetTop - list.clientHeight / 2 + checked.offsetHeight / 2
-  }
+/**
+ * Keeps the selected option of a column in its middle: when the popup opens, and when the time is
+ * changed from outside the column, such as by a shortcut.
+ */
+export function useRevealSelection(): RefObject<HTMLDivElement | null> {
+  const list = useRef<HTMLDivElement | null>(null)
+  const shown = useRef<Element | null>(null)
+
+  useEffect(() => {
+    // The popup is measured once it is on screen.
+    const frame = requestAnimationFrame(() => {
+      const checked = list.current?.querySelector('input:checked')?.closest('label')
+
+      if (list.current && checked && checked !== shown.current) {
+        shown.current = checked
+        list.current.scrollTop =
+          checked.offsetTop - (list.current.clientHeight - checked.offsetHeight) / 2
+      }
+    })
+
+    return () => {
+      cancelAnimationFrame(frame)
+    }
+  })
+
+  return list
 }

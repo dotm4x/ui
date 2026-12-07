@@ -1,6 +1,7 @@
 ---
 title: Audio player
 description: Plays audio with a waveform, speeds, a playlist, and the system's media controls.
+tags: [media, music, sound, playlist]
 ---
 
 ## Usage
@@ -16,6 +17,8 @@ export function Example() {
 ## Examples
 
 ### Default
+
+Give it a `src`, and a `title` and `artist` to show what is playing. They also reach the media controls of the system.
 
 <Demo name="default" />
 
@@ -34,6 +37,8 @@ track's `duration`, for long files.
 ```tsx
 <AudioPlayer peaks={peaks} src="/long-episode.mp3" />
 ```
+
+`AudioPlayer.Waveform` takes a `height` in pixels.
 
 ### Composition
 
@@ -54,27 +59,24 @@ A control of your own reads the state with `useMediaPlayer`, one value at a time
 const paused = useMediaPlayer((state) => state.paused)
 ```
 
-## API reference
+## Parts
 
 ### AudioPlayer
 
-| Prop                 | Type                          | Default      | Description                                       |
-| -------------------- | ----------------------------- | ------------ | ------------------------------------------------- |
-| `src`                | `string`                      | —            | Address of the audio. Leave it out with `tracks`. |
-| `tracks`             | `TAudioTrack[]`               | —            | The playlist.                                     |
-| `trackIndex`         | `number`                      | —            | Current track, in controlled mode.                |
-| `defaultTrackIndex`  | `number`                      | `0`          | First track.                                      |
-| `onTrackIndexChange` | `(index: number) => void`     | —            | Called when the track changes.                    |
-| `title`              | `string`                      | —            | Name of what plays, and of the player.            |
-| `artist`             | `string`                      | —            | Author.                                           |
-| `artwork`            | `string`                      | —            | Cover image.                                      |
-| `variant`            | `'waveform' \| 'bar'`         | `'waveform'` | How progress is drawn.                            |
-| `peaks`              | `number[][]`                  | —            | Precomputed waveform.                             |
-| `seekSeconds`        | `number`                      | `10`         | Seconds that the seek buttons and keys move.      |
-| `playbackRates`      | `number[]`                    | —            | Speeds in the menu.                               |
-| `labels`             | `Partial<TMediaPlayerLabels>` | —            | Translations of the accessible names.             |
+<ApiProps of="AudioPlayer" />
 
 `autoPlay`, `loop`, `preload`, and `crossOrigin` go to the `<audio>` element.
+
+## Types
+
+<ApiTypes />
+
+## Keyboard
+
+| Key               | Action               |
+| ----------------- | -------------------- |
+| Space, K          | Play or pause        |
+| Left, Right, J, L | Skip back or forward |
 
 ## Accessibility
 

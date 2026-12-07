@@ -4,13 +4,13 @@ import { forwardRef } from 'react'
 import { Check } from '../../../icons/index.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import type {
-  TSelectGroupLabelProps,
-  TSelectGroupProps,
-  TSelectItemProps,
-  TSelectSeparatorProps,
+  SelectGroupLabelProps,
+  SelectGroupProps,
+  SelectItemProps,
+  SelectSeparatorProps,
 } from '../types.js'
 
-export const SelectItem = forwardRef<HTMLDivElement, TSelectItemProps>(function SelectItem(
+export const SelectItem = forwardRef<HTMLDivElement, SelectItemProps>(function SelectItem(
   { className, children, ...props },
   ref,
 ) {
@@ -30,7 +30,7 @@ export const SelectItem = forwardRef<HTMLDivElement, TSelectItemProps>(function 
   )
 })
 
-export const SelectGroup = forwardRef<HTMLDivElement, TSelectGroupProps>(function SelectGroup(
+export const SelectGroup = forwardRef<HTMLDivElement, SelectGroupProps>(function SelectGroup(
   { className, ...props },
   ref,
 ) {
@@ -43,7 +43,7 @@ export const SelectGroup = forwardRef<HTMLDivElement, TSelectGroupProps>(functio
   )
 })
 
-export const SelectGroupLabel = forwardRef<HTMLDivElement, TSelectGroupLabelProps>(
+export const SelectGroupLabel = forwardRef<HTMLDivElement, SelectGroupLabelProps>(
   function SelectGroupLabel({ className, ...props }, ref) {
     return (
       <BaseSelect.GroupLabel
@@ -58,7 +58,7 @@ export const SelectGroupLabel = forwardRef<HTMLDivElement, TSelectGroupLabelProp
   },
 )
 
-export const SelectSeparator = forwardRef<HTMLDivElement, TSelectSeparatorProps>(
+export const SelectSeparator = forwardRef<HTMLDivElement, SelectSeparatorProps>(
   function SelectSeparator({ className, ...props }, ref) {
     return (
       <BaseSelect.Separator

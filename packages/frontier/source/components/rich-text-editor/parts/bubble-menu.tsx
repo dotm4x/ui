@@ -7,20 +7,20 @@ import {
   Bold,
   Code,
   Hyperlink,
+  type IconComponent,
   Italic,
   Strikethrough,
-  type TIconComponent,
 } from '../../../icons/index.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { FloatingPopup } from '../../../internal/primitives/floating-popup/floating-popup.js'
 import { Toolbar } from '../../toolbar/index.js'
 import { useRichTextContext } from '../context.js'
-import type { TRichTextMark, TRichTextPartProps } from '../types.js'
+import type { RichTextMark, RichTextPartProps } from '../types.js'
 
 import { Control, keepSelection } from './control.js'
 import { LinkForm } from './link.js'
 
-const bubbleMarks: readonly [TRichTextMark, TIconComponent][] = [
+const bubbleMarks: readonly [RichTextMark, IconComponent][] = [
   ['bold', Bold],
   ['italic', Italic],
   ['strikethrough', Strikethrough],
@@ -48,7 +48,7 @@ function getSelectedArea(element: HTMLElement | null): DOMRect | undefined {
 }
 
 /** The marks and the link, beside the text people select. */
-export function BubbleMenu({ className }: TRichTextPartProps): ReactElement | null {
+export function BubbleMenu({ className }: RichTextPartProps): ReactElement | null {
   const { editable, editor, labels, selection, source } = useRichTextContext()
   const [area, setArea] = useState<DOMRect | undefined>(undefined)
   const [linking, setLinking] = useState(false)

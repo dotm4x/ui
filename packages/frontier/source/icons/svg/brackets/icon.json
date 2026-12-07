@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "brackets",
+  "description": "Brackets.",
+  "keywords": ["brackets", "array"],
+  "categories": ["code"],
+  "aliases": [],
+  "useCases": []
+}

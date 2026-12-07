@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "layers-minus",
+  "description": "Removes a layer.",
+  "keywords": ["layers minus", "stack"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": []
+}

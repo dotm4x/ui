@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactElement } from 'react'
 
-import type { TCssCustomProperties } from '../../../internal/helpers/css-custom-properties.js'
+import type { CssCustomProperties } from '../../../internal/helpers/css-custom-properties.js'
 
 export function NumberFlowDigit({
   digit,
@@ -9,7 +9,7 @@ export function NumberFlowDigit({
   digit: number
   glyphs: readonly string[]
 }): ReactElement {
-  const style: CSSProperties & TCssCustomProperties = {
+  const style: CSSProperties & CssCustomProperties = {
     '--_number-flow-digit': String(digit),
   }
 

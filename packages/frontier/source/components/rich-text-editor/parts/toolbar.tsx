@@ -3,7 +3,7 @@ import type { ReactElement } from 'react'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { Toolbar as ToolbarPrimitive } from '../../toolbar/index.js'
 import { useRichTextContext } from '../context.js'
-import type { TRichTextToolbarProps } from '../types.js'
+import type { RichTextToolbarProps } from '../types.js'
 
 import { Color } from './color.js'
 import { keepSelection } from './control.js'
@@ -12,7 +12,7 @@ import { Image } from './image.js'
 import { Link } from './link.js'
 import { BlockType, Insert } from './menus.js'
 
-export function Toolbar({ children, className }: TRichTextToolbarProps): ReactElement {
+export function Toolbar({ children, className }: RichTextToolbarProps): ReactElement {
   const { format, labels } = useRichTextContext()
 
   return (

@@ -6,19 +6,27 @@ import {
   type RefAttributes,
   useContext,
   useEffect,
+  useImperativeHandle,
+  useRef,
   useState,
 } from 'react'
 
+import { Search as SearchIcon, X } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
+import { useMessages } from '../../internal/i18n/messages.js'
 
 import { bottomNavigationContext } from './context.js'
 import { BottomNavigationList } from './list.js'
+import { messages } from './messages.js'
 import type {
-  TBottomNavigationAccessoryProps,
-  TBottomNavigationItemProps,
-  TBottomNavigationProps,
+  BottomNavigationAccessoryProps,
+  BottomNavigationItemProps,
+  BottomNavigationPanelProps,
+  BottomNavigationProps,
+  BottomNavigationSearchProps,
 } from './types.js'
 
+import '../../internal/styles/visually-hidden.css'
 import './bottom-navigation.css'
 
 /** How far the scroll has to go one way, in pixels, before the bar answers. */
@@ -30,7 +38,7 @@ const inAccessory = (target: EventTarget) =>
 /** Whether the person is going down the page. Going up, or being near the top, says no. */
 function useScrollingDown(
   enabled: boolean,
-  container: TBottomNavigationProps['scrollContainer'],
+  container: BottomNavigationProps['scrollContainer'],
 ): [boolean, (down: boolean) => void] {
   const [down, setDown] = useState(false)
 
@@ -67,7 +75,7 @@ function useScrollingDown(
   return [enabled && down, setDown]
 }
 
-const Root = forwardRef<HTMLElement, TBottomNavigationProps>(function BottomNavigation(
+const Root = forwardRef<HTMLElement, BottomNavigationProps>(function BottomNavigation(
   {
     value: controlled,
     defaultValue,
@@ -75,6 +83,8 @@ const Root = forwardRef<HTMLElement, TBottomNavigationProps>(function BottomNavi
     labels = 'below',
     scrollBehavior = 'none',
     scrollContainer,
+    searchOpen: controlledSearch,
+    onSearchOpenChange,
     placement = 'fixed',
     className,
     onFocus,
@@ -85,6 +95,8 @@ const Root = forwardRef<HTMLElement, TBottomNavigationProps>(function BottomNavi
 ) {
   const [own, setOwn] = useState(defaultValue)
   const [down, setDown] = useScrollingDown(scrollBehavior !== 'none', scrollContainer)
+  const [ownSearch, setOwnSearch] = useState(false)
+  const searchOpen = controlledSearch ?? ownSearch
 
   return (
     <bottomNavigationContext.Provider
@@ -93,6 +105,13 @@ const Root = forwardRef<HTMLElement, TBottomNavigationProps>(function BottomNavi
         choose: (next) => {
           setOwn(next)
           onValueChange?.(next)
+        },
+        searchOpen,
+        setSearchOpen: (open) => {
+          if (open !== searchOpen) {
+            setOwnSearch(open)
+            onSearchOpenChange?.(open)
+          }
         },
       }}
     >
@@ -107,10 +126,19 @@ const Root = forwardRef<HTMLElement, TBottomNavigationProps>(function BottomNavi
         )}
         data-hidden={down && scrollBehavior === 'hide' ? '' : undefined}
         data-minimized={down && scrollBehavior === 'minimize' ? '' : undefined}
+        data-searching={searchOpen ? '' : undefined}
         // A press on a destination grows the bar back, and so does reaching it with the keyboard.
         // The accessory leaves it as it is: its action does not change where the person is.
         onClick={(event) => {
           onClick?.(event)
+
+          // A press on the current destination is taken by its drag, so the bar hears it here.
+          if ((event.target as Element).closest('.frontier-bottom-navigation__list')) {
+            if (searchOpen) {
+              setOwnSearch(false)
+              onSearchOpenChange?.(false)
+            }
+          }
 
           if (!inAccessory(event.target)) {
             setDown(false)
@@ -128,8 +156,8 @@ const Root = forwardRef<HTMLElement, TBottomNavigationProps>(function BottomNavi
   )
 })
 
-const Item = forwardRef<HTMLElement, TBottomNavigationItemProps>(function BottomNavigationItem(
-  { value, icon, children, href, className, onClick, ...props },
+const Item = forwardRef<HTMLElement, BottomNavigationItemProps>(function BottomNavigationItem(
+  { value, icon, badge, badgeLabel, children, href, className, onClick, ...props },
   ref,
 ) {
   const bar = useContext(bottomNavigationContext)
@@ -161,14 +189,18 @@ const Item = forwardRef<HTMLElement, TBottomNavigationItemProps>(function Bottom
       >
         <span aria-hidden="true" className="frontier-bottom-navigation__icon">
           {icon}
+          {Boolean(badge) && <span className="frontier-bottom-navigation__badge">{badge}</span>}
         </span>
         <span className="frontier-bottom-navigation__label">{children}</span>
+        {Boolean(badge) && (
+          <span className="frontier-visually-hidden">, {badgeLabel ?? badge}</span>
+        )}
       </Element>
     </li>
   )
 })
 
-const Accessory = forwardRef<HTMLButtonElement, TBottomNavigationAccessoryProps>(
+const Accessory = forwardRef<HTMLButtonElement, BottomNavigationAccessoryProps>(
   function BottomNavigationAccessory({ className, type = 'button', ...props }, ref) {
     return (
       <button
@@ -182,8 +214,115 @@ const Accessory = forwardRef<HTMLButtonElement, TBottomNavigationAccessoryProps>
   },
 )
 
-export interface TBottomNavigationComponent extends ForwardRefExoticComponent<
-  TBottomNavigationProps & RefAttributes<HTMLElement>
+const Panel = forwardRef<HTMLDivElement, BottomNavigationPanelProps>(function BottomNavigationPanel(
+  { className, ...props },
+  ref,
+) {
+  return (
+    <div
+      {...props}
+      ref={ref}
+      className={classNames('frontier-bottom-navigation__panel', className)}
+    />
+  )
+})
+
+const Search = forwardRef<HTMLInputElement, BottomNavigationSearchProps>(
+  function BottomNavigationSearch(
+    { 'aria-label': label, className, closeLabel: closeLabelProp, onKeyDown, onSearch, ...props },
+    ref,
+  ) {
+    const text = useMessages(messages)
+    const closeLabel = closeLabelProp ?? text.closeSearch
+
+    const bar = useContext(bottomNavigationContext)
+    const input = useRef<HTMLInputElement>(null)
+    const button = useRef<HTMLButtonElement>(null)
+    const returnFocus = useRef(false)
+    const open = bar?.searchOpen ?? false
+    useImperativeHandle<HTMLInputElement | null, HTMLInputElement | null>(ref, () => input.current)
+
+    useEffect(() => {
+      if (open) {
+        input.current?.focus()
+      } else if (returnFocus.current) {
+        returnFocus.current = false
+        button.current?.focus()
+      }
+    }, [open])
+
+    if (!bar) {
+      throw new Error('BottomNavigation.Search must be inside BottomNavigation')
+    }
+
+    const close = () => {
+      returnFocus.current = true
+      bar.setSearchOpen(false)
+    }
+
+    // One surface for both, so that it can ease from a button into a field and back.
+    return (
+      <form
+        className={classNames('frontier-bottom-navigation__search', className)}
+        data-open={open ? '' : undefined}
+        role="search"
+        onSubmit={(event) => {
+          event.preventDefault()
+          onSearch?.(input.current?.value ?? '')
+        }}
+      >
+        {open ? (
+          <>
+            <span aria-hidden="true" className="frontier-bottom-navigation__icon">
+              <SearchIcon />
+            </span>
+            <input
+              placeholder={label}
+              {...props}
+              ref={input}
+              aria-label={label}
+              className="frontier-bottom-navigation__search-input"
+              type="search"
+              onKeyDown={(event) => {
+                onKeyDown?.(event)
+
+                if (event.key === 'Escape' && !event.defaultPrevented) {
+                  event.preventDefault()
+                  close()
+                }
+              }}
+            />
+            <button
+              aria-label={closeLabel}
+              className="frontier-bottom-navigation__search-close"
+              type="button"
+              onClick={close}
+            >
+              <X />
+            </button>
+          </>
+        ) : (
+          <button
+            ref={button}
+            aria-expanded={false}
+            aria-label={label}
+            className="frontier-bottom-navigation__search-trigger"
+            data-icon-press=""
+            type="button"
+            onClick={() => {
+              bar.setSearchOpen(true)
+            }}
+          >
+            <SearchIcon />
+          </button>
+        )}
+      </form>
+    )
+  },
+)
+
+export interface BottomNavigationComponent extends ForwardRefExoticComponent<
+  BottomNavigationProps & RefAttributes<HTMLElement>
 > {
   /** The floating group of destinations. */
   List: typeof BottomNavigationList
@@ -191,11 +330,17 @@ export interface TBottomNavigationComponent extends ForwardRefExoticComponent<
   Item: typeof Item
   /** A round action beside the list. */
   Accessory: typeof Accessory
+  /** Content of your own above the bar, such as a player. It joins the bar when it minimizes. */
+  Panel: typeof Panel
+  /** A round button apart from the list that opens into a search field. */
+  Search: typeof Search
 }
 
 /** A floating bar of destinations at the bottom of the screen. */
-export const BottomNavigation: TBottomNavigationComponent = Object.assign(Root, {
+export const BottomNavigation: BottomNavigationComponent = Object.assign(Root, {
   List: BottomNavigationList,
   Item,
   Accessory,
+  Panel,
+  Search,
 })

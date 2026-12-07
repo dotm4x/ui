@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "message-square-x",
+  "description": "Deletes a message.",
+  "keywords": ["message square x", "chat", "comment"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": []
+}

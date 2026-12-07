@@ -7,15 +7,10 @@ export default function Selection() {
       <Toolbar.Input render={<Switch label="Preview" />} />
       <Toolbar.Separator />
       <Toolbar.Widget>
-        <SegmentedControl
-          aria-label="Zoom"
-          defaultValue="fit"
-          options={[
-            { label: 'Fit', value: 'fit' },
-            { label: 'Full', value: 'full' },
-          ]}
-          size="small"
-        />
+        <SegmentedControl aria-label="Zoom" defaultValue="fit" size="small">
+          <SegmentedControl.Item value="fit">Fit</SegmentedControl.Item>
+          <SegmentedControl.Item value="full">Full</SegmentedControl.Item>
+        </SegmentedControl>
       </Toolbar.Widget>
     </Toolbar>
   )

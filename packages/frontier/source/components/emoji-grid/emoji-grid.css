@@ -1,6 +1,6 @@
 @layer frontier {
   .frontier-emoji-grid {
-    --_emoji-grid-cell: var(--frontier-control-size-small);
+    --_emoji-grid-cell: 2rem;
 
     box-sizing: content-box;
     display: flex;
@@ -175,7 +175,6 @@
     overflow: hidden auto;
     overscroll-behavior: contain;
     outline: none;
-    scrollbar-width: thin;
   }
 
   .frontier-emoji-grid__list {

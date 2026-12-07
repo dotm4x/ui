@@ -13,14 +13,15 @@ import {
 } from 'react'
 
 import { classNames } from '../../internal/helpers/class-names.js'
+import { isRightToLeft } from '../../internal/helpers/is-right-to-left.js'
 import { AnimatedHighlight } from '../../internal/primitives/animated-highlight/animated-highlight.js'
 import { useHighlightTarget } from '../../internal/primitives/animated-highlight/use-highlight-target.js'
+import { CurrentRail } from '../../internal/primitives/current-rail/current-rail.js'
 
-import { treeContext, treeHighlightContext, type TTreeContextValue } from './context.js'
+import { treeContext, type TreeContextValue, treeHighlightContext } from './context.js'
 import { findFirstId, getAncestorIds } from './helpers/tree.js'
-import { TreeCurrentRail } from './parts/current-rail.js'
 import { TreeItem } from './parts/item.js'
-import type { TTreeProps } from './types.js'
+import type { TreeProps } from './types.js'
 
 import './tree.css'
 
@@ -37,7 +38,7 @@ function scheduleFocus(callback: () => void) {
  * keyboard navigation, and typeahead. It uses the same visual language as
  * `Sidebar`, but can be used anywhere.
  */
-export const Tree = forwardRef<HTMLUListElement, TTreeProps>(function Tree(
+export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(
   {
     items,
     activeId,
@@ -93,11 +94,6 @@ export const Tree = forwardRef<HTMLUListElement, TTreeProps>(function Tree(
 
     return ancestors.find((id) => !expandedSet.has(id)) ?? activeId
   }, [activeId, compact, expandedSet, items])
-  const [indicatorReady, setIndicatorReady] = useState(false)
-
-  useEffect(() => {
-    setIndicatorReady(true)
-  }, [])
 
   const [focusId, setFocusId] = useState<string | null>(activeId ?? findFirstId(items) ?? null)
   const firstId = findFirstId(items)
@@ -250,7 +246,15 @@ export const Tree = forwardRef<HTMLUListElement, TTreeProps>(function Tree(
       const rows = getVisibleRows()
       const index = rows.indexOf(row)
 
-      switch (event.key) {
+      // Right opens and Left closes, and the other way round from right to left.
+      const mirrored: { [key: string]: string } = {
+        ArrowLeft: 'ArrowRight',
+        ArrowRight: 'ArrowLeft',
+      }
+      const key =
+        (isRightToLeft(event.currentTarget) ? mirrored[event.key] : undefined) ?? event.key
+
+      switch (key) {
         case 'ArrowDown':
           event.preventDefault()
           focusRow(rows[Math.min(index + 1, rows.length - 1)]?.dataset.treeId)
@@ -335,7 +339,7 @@ export const Tree = forwardRef<HTMLUListElement, TTreeProps>(function Tree(
     [focusRow, getVisibleRows, onKeyDown],
   )
 
-  const context = useMemo<TTreeContextValue>(
+  const context = useMemo<TreeContextValue>(
     () => ({
       activeId,
       currentId,
@@ -368,13 +372,15 @@ export const Tree = forwardRef<HTMLUListElement, TTreeProps>(function Tree(
       <div
         ref={rootRef}
         className="frontier-tree-root"
-        data-current-indicator={indicatorReady ? '' : undefined}
         onPointerOver={handlePointerOver}
         onPointerLeave={handlePointerLeave}
         onFocusCapture={handleFocusCapture}
         onBlurCapture={handleBlurCapture}
       >
-        <TreeCurrentRail />
+        <CurrentRail
+          className="frontier-tree__rail"
+          selector="[data-current]:not([data-disabled])"
+        />
         {highlightEnabled ? (
           <AnimatedHighlight className="frontier-tree__highlight" followTargetShape />
         ) : null}
@@ -394,4 +400,4 @@ export const Tree = forwardRef<HTMLUListElement, TTreeProps>(function Tree(
   )
 })
 
-export type { TTreeNode, TTreeProps } from './types.js'
+export type { TreeNode, TreeProps } from './types.js'

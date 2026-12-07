@@ -1,19 +1,29 @@
-import { type ReactElement, useMemo, useState } from 'react'
+import {
+  isValidElement,
+  type ReactElement,
+  useContext,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 
 import { ImageZoom } from '../../image-zoom/image-zoom.js'
-import { lightboxContext, type TLightboxContextValue } from '../context.js'
-import type { TLightboxProps, TLightboxTriggerProps } from '../types.js'
+import { lightboxContext, type LightboxContextValue } from '../context.js'
+import { registerContext, usePictures } from '../hooks.js'
+import type { LightboxProps, LightboxTriggerProps } from '../types.js'
 
 export function LightboxRoot({
   children,
   defaultValue,
-  items,
   loop = false,
   onValueChange,
   value,
   ...props
-}: TLightboxProps): ReactElement {
-  const [internalValue, setInternalValue] = useState(defaultValue ?? items[0]?.id)
+}: LightboxProps): ReactElement {
+  const [items, register] = usePictures()
+  // Without one, the first picture is shown.
+  const [internalValue, setInternalValue] = useState(defaultValue)
   const currentId = value ?? internalValue
   const count = items.length
   const index = Math.max(
@@ -24,14 +34,14 @@ export function LightboxRoot({
   // Which way people went to the shown picture. The buttons say it themselves, because going
   // round from the last picture to the first is still going forward. Otherwise the order says it.
   const [travel, setTravel] = useState<{
-    direction: TLightboxContextValue['direction']
+    direction: LightboxContextValue['direction']
     index: number
   }>({ direction: 'forward', index })
   if (travel.index !== index) {
     setTravel({ direction: index > travel.index ? 'forward' : 'backward', index })
   }
 
-  const contextValue = useMemo<TLightboxContextValue>(() => {
+  const contextValue = useMemo<LightboxContextValue>(() => {
     const select = (id: string): void => {
       if (value === undefined) {
         setInternalValue(id)
@@ -71,35 +81,62 @@ export function LightboxRoot({
 
   return (
     <lightboxContext.Provider value={contextValue}>
-      <ImageZoom
-        {...props}
-        value={items[index]?.id}
-        onValueChange={(id) => {
-          const item = items.find((candidate) => candidate.id === id)
+      <registerContext.Provider value={register}>
+        <ImageZoom
+          {...props}
+          value={items[index]?.id}
+          onValueChange={(id) => {
+            const item = items.find((candidate) => candidate.id === id)
+            if (item) {
+              if (value === undefined) {
+                setInternalValue(item.id)
+              }
 
-          if (item) {
-            if (value === undefined) {
-              setInternalValue(item.id)
+              onValueChange?.(item.id)
             }
-
-            onValueChange?.(item.id)
-          }
-        }}
-      >
-        {children}
-      </ImageZoom>
+          }}
+        >
+          {children}
+        </ImageZoom>
+      </registerContext.Provider>
     </lightboxContext.Provider>
   )
 }
 
 export function LightboxTrigger({
+  alt,
+  caption,
   children,
   className,
+  src,
+  thumbnail,
   value,
-}: TLightboxTriggerProps): ReactElement {
+}: LightboxTriggerProps): ReactElement {
+  const register = useContext(registerContext)
+  const marker = useRef<HTMLSpanElement>(null)
+  const image = isValidElement<{ src?: string; alt?: string }>(children) ? children.props : {}
+  const full = src ?? image.src ?? ''
+  const text = alt ?? image.alt ?? ''
+
+  if (!register) {
+    throw new Error('Lightbox.Trigger must be used within Lightbox.')
+  }
+
+  useLayoutEffect(
+    () =>
+      marker.current
+        ? register(marker.current, { id: value, src: full, alt: text, caption, thumbnail })
+        : undefined,
+    [caption, full, register, text, thumbnail, value],
+  )
+
   return (
-    <ImageZoom.Trigger {...(className === undefined ? {} : { className })} value={value}>
-      {children}
-    </ImageZoom.Trigger>
+    <>
+      {/* Marks the place of the picture among the others. */}
+      <span ref={marker} hidden />
+      <ImageZoom.Trigger {...(className === undefined ? {} : { className })} value={value}>
+        {children}
+      </ImageZoom.Trigger>
+    </>
   )
 }

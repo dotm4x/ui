@@ -1,11 +1,11 @@
 import { Callout, Check } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import type { TExampleProps } from '../types.js'
+import type { ExampleProps } from '../types.ts'
 
-export default function WritingConfirmation({ side }: TExampleProps): ReactElement {
+export default function WritingConfirmation({ side }: ExampleProps): ReactElement {
   return (
-    <Callout tone="success">
+    <Callout variant="success">
       <Callout.Icon>
         <Check />
       </Callout.Icon>

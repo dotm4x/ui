@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "sticky-note-off",
+  "description": "Sticky note is off.",
+  "keywords": ["sticky note off", "sticky note", "off", "disabled"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": []
+}

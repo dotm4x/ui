@@ -2,39 +2,45 @@ import { type ElementType, forwardRef } from 'react'
 
 import { X } from '../../../icons/index.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
+import { useMessages } from '../../../internal/i18n/messages.js'
 import { Button } from '../../button/button.js'
+import { messages } from '../messages.js'
 import type {
-  TCalloutActionsProps,
-  TCalloutContentProps,
-  TCalloutIconProps,
-  TCalloutProps,
-  TCalloutTitleProps,
+  CalloutActionsProps,
+  CalloutContentProps,
+  CalloutIconProps,
+  CalloutProps,
+  CalloutTitleProps,
 } from '../types.js'
 
-export const CalloutRoot = forwardRef<HTMLDivElement, TCalloutProps>(function CalloutRoot(
+export const CalloutRoot = forwardRef<HTMLDivElement, CalloutProps>(function CalloutRoot(
   {
     children,
     className,
-    dismissLabel = 'Dismiss',
+    dismissLabel: dismissLabelProp,
     onDismiss,
     role = 'note',
-    tone = 'info',
+    variant = 'info',
     ...props
   },
   ref,
 ) {
+  const text = useMessages(messages)
+  const dismissLabel = dismissLabelProp ?? text.dismiss
+
   return (
     <div
       ref={ref}
       role={role}
       data-dismissible={onDismiss ? '' : undefined}
-      data-tone={tone}
+      data-variant={variant}
       className={classNames('frontier-callout', className)}
       {...props}
     >
       {children}
       {onDismiss && (
         <Button
+          data-icon-press={undefined}
           aria-label={dismissLabel}
           className="frontier-callout__dismiss"
           size="icon-small"
@@ -48,7 +54,7 @@ export const CalloutRoot = forwardRef<HTMLDivElement, TCalloutProps>(function Ca
   )
 })
 
-export const CalloutIcon = forwardRef<HTMLSpanElement, TCalloutIconProps>(function CalloutIcon(
+export const CalloutIcon = forwardRef<HTMLSpanElement, CalloutIconProps>(function CalloutIcon(
   { children, className, ...props },
   ref,
 ) {
@@ -64,7 +70,7 @@ export const CalloutIcon = forwardRef<HTMLSpanElement, TCalloutIconProps>(functi
   )
 })
 
-export const CalloutContent = forwardRef<HTMLDivElement, TCalloutContentProps>(
+export const CalloutContent = forwardRef<HTMLDivElement, CalloutContentProps>(
   function CalloutContent({ children, className, ...props }, ref) {
     return (
       <div ref={ref} className={classNames('frontier-callout__content', className)} {...props}>
@@ -74,7 +80,7 @@ export const CalloutContent = forwardRef<HTMLDivElement, TCalloutContentProps>(
   },
 )
 
-export const CalloutTitle = forwardRef<HTMLElement, TCalloutTitleProps>(function CalloutTitle(
+export const CalloutTitle = forwardRef<HTMLElement, CalloutTitleProps>(function CalloutTitle(
   { as: Element = 'p', children, className, ...props },
   ref,
 ) {
@@ -87,7 +93,7 @@ export const CalloutTitle = forwardRef<HTMLElement, TCalloutTitleProps>(function
   )
 })
 
-export const CalloutActions = forwardRef<HTMLDivElement, TCalloutActionsProps>(
+export const CalloutActions = forwardRef<HTMLDivElement, CalloutActionsProps>(
   function CalloutActions({ children, className, ...props }, ref) {
     return (
       <div ref={ref} className={classNames('frontier-callout__actions', className)} {...props}>

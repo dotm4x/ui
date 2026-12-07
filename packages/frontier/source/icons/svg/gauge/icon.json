@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "gauge",
+  "description": "A gauge.",
+  "keywords": ["gauge", "speed", "meter"],
+  "categories": ["charts"],
+  "aliases": [],
+  "useCases": []
+}

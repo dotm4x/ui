@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "network",
+  "description": "A network.",
+  "keywords": ["network", "nodes", "tree"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": []
+}

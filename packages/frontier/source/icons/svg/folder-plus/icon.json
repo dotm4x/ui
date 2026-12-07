@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "folder-plus",
+  "description": "Adds a folder.",
+  "keywords": ["folder plus", "directory"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": []
+}

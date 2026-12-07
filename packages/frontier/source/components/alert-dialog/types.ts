@@ -1,46 +1,46 @@
 import type {
-  TDialogCloseProps,
-  TDialogContentProps,
-  TDialogDescriptionProps,
-  TDialogFooterProps,
-  TDialogHeaderProps,
-  TDialogProps,
-  TDialogTitleProps,
-  TDialogTriggerProps,
+  DialogCloseProps,
+  DialogContentProps,
+  DialogDescriptionProps,
+  DialogFooterProps,
+  DialogHeaderProps,
+  DialogProps,
+  DialogTitleProps,
+  DialogTriggerProps,
 } from '../dialog/dialog.js'
 
 /** Props for the {@link AlertDialog} root component. */
-export type TAlertDialogProps = TDialogProps
+export type AlertDialogProps = DialogProps
 
 /** Props for `AlertDialog.Trigger`. */
-export type TAlertDialogTriggerProps = TDialogTriggerProps
+export type AlertDialogTriggerProps = DialogTriggerProps
 
 /**
  * Props for `AlertDialog.Content`. People cannot close the dialog by pressing the backdrop or with
  * a close button, so those props are not here: they decide with the cancel or the action.
  */
-export type TAlertDialogContentProps = Omit<
-  TDialogContentProps,
+export type AlertDialogContentProps = Omit<
+  DialogContentProps,
   'closeOnBackdropClick' | 'initialFocus' | 'role' | 'showCloseButton'
 >
 
 /** Props for `AlertDialog.Header`. */
-export type TAlertDialogHeaderProps = TDialogHeaderProps
+export type AlertDialogHeaderProps = DialogHeaderProps
 
 /** Props for `AlertDialog.Title`. */
-export type TAlertDialogTitleProps = TDialogTitleProps
+export type AlertDialogTitleProps = DialogTitleProps
 
 /** Props for `AlertDialog.Description`. */
-export type TAlertDialogDescriptionProps = TDialogDescriptionProps
+export type AlertDialogDescriptionProps = DialogDescriptionProps
 
 /** Props for `AlertDialog.Footer`. */
-export type TAlertDialogFooterProps = TDialogFooterProps
+export type AlertDialogFooterProps = DialogFooterProps
 
 /** Props for `AlertDialog.Cancel`. It is a button, so it takes the props of a button. */
-export type TAlertDialogCancelProps = TDialogCloseProps
+export type AlertDialogCancelProps = DialogCloseProps
 
 /**
  * Props for `AlertDialog.Action`. It is a button, so it takes the props of a button. Its `variant`
  * defaults to `primary`; use `danger` when the action destroys something.
  */
-export type TAlertDialogActionProps = TDialogCloseProps
+export type AlertDialogActionProps = DialogCloseProps

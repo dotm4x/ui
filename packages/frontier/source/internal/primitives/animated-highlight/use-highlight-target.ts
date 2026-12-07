@@ -9,7 +9,7 @@ import {
 
 import { findHighlightTarget } from './find-highlight-target.js'
 
-interface TUseHighlightTargetOptions {
+interface UseHighlightTargetOptions {
   enabled: boolean
   containerRef: RefObject<HTMLElement | null>
   selector: string
@@ -35,7 +35,7 @@ export function useHighlightTarget({
   enabled,
   containerRef,
   selector,
-}: TUseHighlightTargetOptions): {
+}: UseHighlightTargetOptions): {
   handlePointerOver: (event: ReactPointerEvent<HTMLElement>) => void
   handlePointerLeave: () => void
   handleFocusCapture: (event: ReactFocusEvent<HTMLElement>) => void

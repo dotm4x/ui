@@ -1,0 +1,29 @@
+---
+title: Swap
+description: Replaces one piece of content with another in the same place.
+tags: [transition, step, change]
+---
+
+## Usage
+
+```tsx
+import { Swap } from '@rayscale/frontier'
+
+export function Example({ step }: { step: number }) {
+  return (
+    <Swap value={step} direction="forward">
+      Step {step}
+    </Swap>
+  )
+}
+```
+
+Use a swap where content takes turns in one place, such as the steps of a form. To drag through slides, use a [carousel](/documentation/components/carousel).
+
+## Examples
+
+### Default
+
+Changing `value` sends the old content out as the new one arrives, and the box follows their size.
+
+<Demo name="default" />

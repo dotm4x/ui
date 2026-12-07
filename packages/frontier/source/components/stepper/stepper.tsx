@@ -9,27 +9,25 @@ import {
   StepperPanel,
   StepperTitle,
 } from './parts/sections.js'
-import type { TStepperRootProps } from './types.js'
+import type { StepperRootProps } from './types.js'
 
 import './stepper.css'
 
 export type {
-  TStepperDescriptionProps,
-  TStepperIndicatorProps,
-  TStepperItemProps,
-  TStepperListProps,
-  TStepperOrientation,
-  TStepperPanelProps,
-  TStepperRootProps,
-  TStepperStatus,
-  TStepperTitleProps,
+  StepperDescriptionProps,
+  StepperIndicatorProps,
+  StepperItemProps,
+  StepperListProps,
+  StepperOrientation,
+  StepperPanelProps,
+  StepperRootProps,
+  StepperStatus,
+  StepperTitleProps,
 } from './types.js'
 
-export interface TStepperComponent extends ForwardRefExoticComponent<
-  TStepperRootProps & RefAttributes<HTMLDivElement>
+export interface StepperComponent extends ForwardRefExoticComponent<
+  StepperRootProps & RefAttributes<HTMLDivElement>
 > {
-  /** Holds the steps and the content of the current step, and shares which step is current. */
-  Root: typeof StepperRoot
   /** The ordered list of steps. */
   List: typeof StepperList
   /** One step. It is completed, current, or upcoming depending on the current step. */
@@ -46,11 +44,10 @@ export interface TStepperComponent extends ForwardRefExoticComponent<
 
 /**
  * Shows the steps of a process and where someone is in it, in a row or a column. Compose it with
- * `Stepper.Root`, `Stepper.List`, `Stepper.Item`, and `Stepper.Indicator`, and add `Stepper.Title`,
+ * `Stepper`, `Stepper.List`, `Stepper.Item`, and `Stepper.Indicator`, and add `Stepper.Title`,
  * `Stepper.Description`, and `Stepper.Panel` as needed.
  */
-export const Stepper: TStepperComponent = Object.assign(StepperRoot, {
-  Root: StepperRoot,
+export const Stepper: StepperComponent = Object.assign(StepperRoot, {
   List: StepperList,
   Item: StepperItem,
   Indicator: StepperIndicator,

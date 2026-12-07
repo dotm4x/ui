@@ -132,12 +132,12 @@ describe('Form', () => {
     })
     render(
       <Form onSubmit={onSubmit}>
-        <Field.Root name="name">
+        <Field name="name">
           <Field.Label>Name</Field.Label>
           <Field.Box>
             <Field.Control defaultValue="Ana" />
           </Field.Box>
-        </Field.Root>
+        </Field>
         <CheckboxGroup label="Topics" defaultValue={['news']}>
           <CheckboxGroup.Item name="topics" value="news" label="News" />
           <CheckboxGroup.Item name="topics" value="tips" label="Tips" />

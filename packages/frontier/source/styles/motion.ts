@@ -19,6 +19,9 @@ export const durationFast = 0.14 as const
 /** 0.16 s. Equivalent to `--frontier-duration-base`. */
 export const durationBase = 0.16 as const
 
+/** 0.36 s. Equivalent to `--frontier-duration-enter`. */
+export const durationEnter = 0.36 as const
+
 /** 0.8 s. Equivalent to `--frontier-duration-slow`. */
 export const durationSlow = 0.8 as const
 
@@ -44,13 +47,24 @@ export const springInteractive = {
 } as const
 
 /**
- * TLayout transition spring for sliding indicators (SegmentedControl and Tabs).
+ * Layout transition spring for sliding indicators (SegmentedControl and Tabs).
  * stiffness: 450, damping: 35.
  */
 export const springLayout = {
   type: 'spring',
   stiffness: 450,
   damping: 35,
+} as const
+
+/**
+ * Travel spring of a selection indicator that can be dragged (Tabs, Segmented control). It does not
+ * overshoot, and it takes no speed from the drag, so a fast release never throws it past the end.
+ */
+export const springSelector = {
+  type: 'spring',
+  stiffness: 450,
+  damping: 43,
+  velocity: 0,
 } as const
 
 /**

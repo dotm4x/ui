@@ -1,6 +1,7 @@
 ---
 title: Table of contents
 description: Lists the sections of the current page and links to each one.
+tags: [toc, outline, anchors]
 ---
 
 ## Usage
@@ -10,7 +11,7 @@ import { TableOfContents } from '@rayscale/frontier'
 
 export function Example() {
   return (
-    <TableOfContents.Root aria-label="On this page">
+    <TableOfContents aria-label="On this page">
       <TableOfContents.Header>On this page</TableOfContents.Header>
       <TableOfContents.List>
         <TableOfContents.Item href="#introduction" label="Introduction" />
@@ -20,16 +21,33 @@ export function Example() {
           </TableOfContents.List>
         </TableOfContents.Item>
       </TableOfContents.List>
-    </TableOfContents.Root>
+    </TableOfContents>
   )
 }
 ```
 
 Use a table of contents next to a long page, so people can see its sections and jump to one. Each item links to the `id` of a section. The item of the section being read is highlighted as people scroll. To nest sections, put another `TableOfContents.List` inside an item.
 
+## Anatomy
+
+```tsx
+<TableOfContents>
+  <TableOfContents.Header />
+  <TableOfContents.List>
+    <TableOfContents.Item>
+      <TableOfContents.List>
+        <TableOfContents.Item />
+      </TableOfContents.List>
+    </TableOfContents.Item>
+  </TableOfContents.List>
+</TableOfContents>
+```
+
 ## Examples
 
 ### Default
+
+It lists the headings of the page and links to each, so people can jump to the part they need.
 
 <Demo name="default" />
 
@@ -39,16 +57,13 @@ Use a table of contents next to a long page, so people can see its sections and 
 
 <Demo name="rightSide" />
 
-## API reference
+## Parts
 
-### TableOfContents.Root
+### TableOfContents
 
 Renders a `<nav>`. `TableOfContents` is the same component. It accepts the attributes of an element.
 
-| Prop       | Type                | Default  | Description                                |
-| ---------- | ------------------- | -------- | ------------------------------------------ |
-| `side`     | `'left' \| 'right'` | `'left'` | Side of the content on which it is placed. |
-| `children` | `ReactNode`         | —        | The header and the list.                   |
+<ApiProps of="TableOfContents" />
 
 ### TableOfContents.Header
 
@@ -62,11 +77,11 @@ Renders a list of items. It accepts the attributes of a `<ul>`.
 
 Renders a link to a section, and an optional nested list. It accepts the attributes of an anchor, except `children` and `href`.
 
-| Prop       | Type        | Default | Description                                |
-| ---------- | ----------- | ------- | ------------------------------------------ |
-| `href`     | `string`    | —       | Fragment of the section, such as `#usage`. |
-| `label`    | `ReactNode` | —       | Visible label of the link.                 |
-| `children` | `ReactNode` | —       | A nested `TableOfContents.List`.           |
+<ApiProps of="TableOfContents.Item" />
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

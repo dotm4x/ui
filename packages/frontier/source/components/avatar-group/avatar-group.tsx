@@ -1,13 +1,13 @@
-import { Children, type CSSProperties, type ReactElement } from 'react'
+import { Children, type CSSProperties, forwardRef } from 'react'
 
 import { itemKey } from './helpers/item-key.js'
-import type { TAvatarGroupProps } from './types.js'
+import type { AvatarGroupProps } from './types.js'
 
 import './avatar-group.css'
 
-export type { TAvatarGroupProps } from './types.js'
+export type { AvatarGroupProps } from './types.js'
 
-type TAvatarGroupStyle = CSSProperties & {
+type AvatarGroupStyle = CSSProperties & {
   '--_avatar-group-overlap': string
 }
 
@@ -15,25 +15,18 @@ type TAvatarGroupStyle = CSSProperties & {
  * Arranges items with overlap and optionally limits how many are shown.
  * The hidden-items indicator is not included in the `max` limit.
  */
-export function AvatarGroup({
-  children,
-  className,
-  max,
-  size = 'medium',
-  spacing = 8,
-  orientation = 'horizontal',
-  overflow,
-  ...props
-}: TAvatarGroupProps): ReactElement {
+export const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(function AvatarGroup(
+  { children, className, max, size = 'medium', orientation = 'horizontal', overflow, ...props },
+  ref,
+) {
   const items = Children.toArray(children)
   const limit =
     max === undefined || !Number.isFinite(max) ? items.length : Math.max(0, Math.floor(max))
   const visibleItems = items.slice(0, limit)
   const hiddenCount = items.length - visibleItems.length
-  const overlap = Number.isFinite(spacing) ? Math.max(0, spacing) : 8
-  const style: TAvatarGroupStyle = {
+  const style: AvatarGroupStyle = {
     ...props.style,
-    '--_avatar-group-overlap': `${String(overlap)}px`,
+    '--_avatar-group-overlap': 'calc(var(--_avatar-group-size) * 0.22)',
   }
   const classes = [
     'frontier-avatar-group',
@@ -45,7 +38,7 @@ export function AvatarGroup({
     .join(' ')
 
   return (
-    <div {...props} className={classes} style={style}>
+    <div ref={ref} {...props} className={classes} style={style}>
       {visibleItems.map((item, index) => (
         <div className="frontier-avatar-group__item" key={itemKey(item, index)}>
           {item}
@@ -66,4 +59,4 @@ export function AvatarGroup({
       )}
     </div>
   )
-}
+})

@@ -17,9 +17,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -29,7 +29,7 @@ export const Default: TStory = {
   },
 }
 
-export const Checked: TStory = {
+export const Checked: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -43,7 +43,7 @@ export const Checked: TStory = {
   },
 }
 
-export const Description: TStory = {
+export const Description: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -57,7 +57,7 @@ export const Description: TStory = {
   },
 }
 
-export const Disabled: TStory = {
+export const Disabled: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -71,7 +71,7 @@ export const Disabled: TStory = {
   },
 }
 
-export const DisabledChecked: TStory = {
+export const DisabledChecked: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -86,7 +86,7 @@ export const DisabledChecked: TStory = {
   },
 }
 
-export const Invalid: TStory = {
+export const Invalid: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -101,7 +101,7 @@ export const Invalid: TStory = {
   },
 }
 
-export const Settings: TStory = {
+export const Settings: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -148,7 +148,7 @@ function DraggableSwitches() {
   )
 }
 
-export const Draggable: TStory = {
+export const Draggable: StoryCase = {
   parameters: {
     docs: {
       description: {

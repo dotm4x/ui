@@ -5,12 +5,12 @@ import { durationBase, easingStandard, springLayout } from '../../../styles/moti
 import { useTableOfContentsContext } from '../context.js'
 import { getFragmentId } from '../helpers/fragment.js'
 import type {
-  TTableOfContentsHeaderProps,
-  TTableOfContentsItemProps,
-  TTableOfContentsListProps,
+  TableOfContentsHeaderProps,
+  TableOfContentsItemProps,
+  TableOfContentsListProps,
 } from '../types.js'
 
-export const TableOfContentsHeader = forwardRef<HTMLHeadingElement, TTableOfContentsHeaderProps>(
+export const TableOfContentsHeader = forwardRef<HTMLHeadingElement, TableOfContentsHeaderProps>(
   function TableOfContentsHeader({ className, ...props }, ref) {
     return (
       <h2
@@ -22,7 +22,7 @@ export const TableOfContentsHeader = forwardRef<HTMLHeadingElement, TTableOfCont
   },
 )
 
-export const TableOfContentsList = forwardRef<HTMLUListElement, TTableOfContentsListProps>(
+export const TableOfContentsList = forwardRef<HTMLUListElement, TableOfContentsListProps>(
   function TableOfContentsList({ className, ...props }, ref) {
     return (
       <ul
@@ -34,12 +34,15 @@ export const TableOfContentsList = forwardRef<HTMLUListElement, TTableOfContents
   },
 )
 
-export const TableOfContentsItem = forwardRef<HTMLAnchorElement, TTableOfContentsItemProps>(
+export const TableOfContentsItem = forwardRef<HTMLAnchorElement, TableOfContentsItemProps>(
   function TableOfContentsItem({ children, className, href, label, onClick, ...props }, ref) {
-    const { activeId, handleLinkClick, prefersReducedMotion, side } = useTableOfContentsContext()
+    const { activeId, handleLinkClick, prefersReducedMotion, reach, side } =
+      useTableOfContentsContext()
     const [hovered, setHovered] = useState(false)
     const id = getFragmentId(href)
     const activeState = id !== null && activeId === id
+    // Also under the indicator, while the page is between the current section and this one.
+    const covered = id !== null && reach?.id === id
     const activeOffset = side === 'right' ? -2 : 2
 
     return (
@@ -50,6 +53,7 @@ export const TableOfContentsItem = forwardRef<HTMLAnchorElement, TTableOfContent
           href={href}
           aria-current={activeState ? 'location' : undefined}
           data-active={activeState ? '' : undefined}
+          data-covered={covered ? '' : undefined}
           data-highlighted={hovered ? '' : undefined}
           className={['frontier-table-of-contents__link', className].filter(Boolean).join(' ')}
           onMouseEnter={() => {
@@ -69,6 +73,8 @@ export const TableOfContentsItem = forwardRef<HTMLAnchorElement, TTableOfContent
               className="frontier-table-of-contents__indicator"
               layoutId="active-indicator"
               initial={false}
+              // Past the end of this link, down over the next one.
+              style={{ marginBlockEnd: reach ? -reach.length : 0 }}
               transition={prefersReducedMotion ? { duration: 0 } : springLayout}
             />
           )}

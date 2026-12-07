@@ -26,16 +26,16 @@
     content: '';
   }
 
-  .frontier-color-swatch--sm {
+  .frontier-color-swatch--small {
     --_size: var(--frontier-spacing-4);
     --_checker-size: var(--frontier-spacing-1);
   }
 
-  .frontier-color-swatch--md {
+  .frontier-color-swatch--medium {
     --_size: var(--frontier-spacing-6);
   }
 
-  .frontier-color-swatch--lg {
+  .frontier-color-swatch--large {
     --_size: var(--frontier-spacing-10);
   }
 }

@@ -237,7 +237,7 @@
     color: var(--frontier-color-success);
   }
 
-  .frontier-toast--error .frontier-toast__icon {
+  .frontier-toast--danger .frontier-toast__icon {
     color: var(--frontier-color-danger);
   }
 

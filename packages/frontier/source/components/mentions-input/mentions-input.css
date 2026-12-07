@@ -6,6 +6,11 @@
     gap: 0;
   }
 
+  /* Several lines do not fit in a pill, as with a textarea. */
+  .frontier-mentions-input__box:not(:has(.frontier-mentions-input__input--single)) {
+    border-radius: var(--frontier-radius-xl);
+  }
+
   .frontier-mentions-input__area {
     position: relative;
     display: flex;
@@ -30,7 +35,7 @@
     inset-inline: 0;
     overflow: hidden;
     color: var(--frontier-color-text-subtle);
-    font-size: var(--frontier-font-size-md);
+    font-size: var(--frontier-font-size-control);
     line-height: var(--frontier-line-height-relaxed);
     white-space: nowrap;
     text-overflow: ellipsis;

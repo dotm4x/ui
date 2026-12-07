@@ -104,18 +104,6 @@
     content: '';
   }
 
-  .frontier-tree__rail {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 2;
-    width: 2px;
-    border-radius: var(--frontier-radius-full);
-    background: var(--frontier-color-primary);
-    pointer-events: none;
-    will-change: transform;
-  }
-
   .frontier-tree__row[data-highlighted] {
     background: transparent;
   }

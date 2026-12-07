@@ -1,6 +1,6 @@
-import type { TDateRange } from '../types.js'
+import type { DateRange } from '../types.js'
 
-export const emptyRange: TDateRange = { start: null, end: null }
+export const emptyRange: DateRange = { start: null, end: null }
 
 const dayMs = 86_400_000
 

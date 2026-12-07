@@ -18,9 +18,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -30,7 +30,7 @@ export const Default: TStory = {
   },
 }
 
-export const Selection: TStory = {
+export const Selection: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -43,7 +43,7 @@ export const Selection: TStory = {
   },
 }
 
-export const Placeholder: TStory = {
+export const Placeholder: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -57,7 +57,7 @@ export const Placeholder: TStory = {
   },
 }
 
-export const TwelveHour: TStory = {
+export const TwelveHour: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -71,7 +71,7 @@ export const TwelveHour: TStory = {
   },
 }
 
-export const TwentyFourHour: TStory = {
+export const TwentyFourHour: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -85,7 +85,7 @@ export const TwentyFourHour: TStory = {
   },
 }
 
-export const Step: TStory = {
+export const Step: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -100,7 +100,7 @@ export const Step: TStory = {
   },
 }
 
-export const Constrained: TStory = {
+export const Constrained: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -118,7 +118,7 @@ export const Constrained: TStory = {
   },
 }
 
-export const Misaligned: TStory = {
+export const Misaligned: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -134,7 +134,7 @@ export const Misaligned: TStory = {
   },
 }
 
-export const Controlled: TStory = {
+export const Controlled: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -157,7 +157,7 @@ export const Controlled: TStory = {
   },
 }
 
-export const Disabled: TStory = {
+export const Disabled: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -171,7 +171,7 @@ export const Disabled: TStory = {
   },
 }
 
-export const ReadOnly: TStory = {
+export const ReadOnly: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -185,7 +185,7 @@ export const ReadOnly: TStory = {
   },
 }
 
-export const Form: TStory = {
+export const Form: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -223,7 +223,7 @@ export const Form: TStory = {
   },
 }
 
-export const Narrow: TStory = {
+export const Narrow: StoryCase = {
   parameters: {
     docs: {
       description: {

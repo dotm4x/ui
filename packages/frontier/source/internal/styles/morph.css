@@ -1,0 +1,80 @@
+@layer frontier {
+  /* A popup that is shared by several triggers: it travels to the next one, takes the size of what it
+     now shows, and swaps one content for the other through a blur. Used by Navigation menu and by a
+     group of tooltips. */
+
+  .frontier-morph-positioner {
+    /* Sized as the content it is heading to, so it does not drift while the popup is resizing. */
+    width: var(--positioner-width);
+    height: var(--positioner-height);
+    max-width: var(--available-width);
+    transition:
+      top var(--frontier-duration-enter) var(--frontier-easing-spring),
+      left var(--frontier-duration-enter) var(--frontier-easing-spring),
+      right var(--frontier-duration-enter) var(--frontier-easing-spring),
+      bottom var(--frontier-duration-enter) var(--frontier-easing-spring);
+  }
+
+  .frontier-morph-popup.frontier-morph-popup {
+    box-sizing: border-box;
+    width: var(--popup-width);
+    height: var(--popup-height);
+    min-width: 0;
+    overflow: hidden;
+    transition:
+      opacity var(--frontier-duration-base) var(--frontier-easing-standard),
+      transform var(--frontier-duration-base) var(--frontier-easing-standard),
+      width var(--frontier-duration-enter) var(--frontier-easing-spring),
+      height var(--frontier-duration-enter) var(--frontier-easing-spring),
+      visibility var(--frontier-duration-base);
+  }
+
+  /* A content keeps its own width: following a popup that is still resizing rewraps it and leaves
+     empty room in it. */
+  .frontier-morph-content,
+  .frontier-morph-viewport > * {
+    box-sizing: border-box;
+    width: max-content;
+    max-width: var(--available-width, none);
+    transition:
+      opacity var(--frontier-duration-medium) var(--frontier-easing-standard),
+      filter var(--frontier-duration-medium) var(--frontier-easing-standard),
+      translate var(--frontier-duration-enter) var(--frontier-easing-spring);
+  }
+
+  .frontier-morph-content:is([data-starting-style], [data-ending-style]),
+  .frontier-morph-viewport > :is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+    filter: blur(var(--frontier-blur-subtle));
+  }
+
+  .frontier-morph-content[data-activation-direction='left'][data-starting-style],
+  .frontier-morph-content[data-activation-direction='right'][data-ending-style],
+  .frontier-morph-viewport[data-activation-direction~='left'] > [data-starting-style],
+  .frontier-morph-viewport[data-activation-direction~='right'] > [data-ending-style] {
+    translate: calc(var(--frontier-spacing-4) * -1);
+  }
+
+  .frontier-morph-content[data-activation-direction='right'][data-starting-style],
+  .frontier-morph-content[data-activation-direction='left'][data-ending-style],
+  .frontier-morph-viewport[data-activation-direction~='right'] > [data-starting-style],
+  .frontier-morph-viewport[data-activation-direction~='left'] > [data-ending-style] {
+    translate: var(--frontier-spacing-4);
+  }
+
+  .frontier-morph-positioner[data-instant],
+  .frontier-morph-popup.frontier-morph-popup[data-instant] {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .frontier-morph-positioner,
+    .frontier-morph-popup.frontier-morph-popup,
+    .frontier-morph-content,
+    .frontier-morph-viewport > * {
+      transition: none;
+      translate: none;
+      filter: none;
+    }
+  }
+}

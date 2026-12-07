@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "layers-plus",
+  "description": "Adds a layer.",
+  "keywords": ["layers plus", "stack"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": []
+}

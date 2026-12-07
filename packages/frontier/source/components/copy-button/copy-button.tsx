@@ -4,9 +4,11 @@ import { type ReactElement, useEffect, useRef, useState } from 'react'
 
 import { Check, Copy, MorphIcon } from '../../icons/index.js'
 import { copyToClipboard } from '../../internal/helpers/clipboard.js'
+import { useMessages } from '../../internal/i18n/messages.js'
 import { Button } from '../button/button.js'
 
-import type { TCopyButtonProps } from './types.js'
+import { messages } from './messages.js'
+import type { CopyButtonProps } from './types.js'
 
 import './copy-button.css'
 import '../../internal/styles/visually-hidden.css'
@@ -14,8 +16,8 @@ import '../../internal/styles/visually-hidden.css'
 /** Copies text to the clipboard and confirms the action in place. */
 export function CopyButton({
   value,
-  label = 'Copy',
-  copiedLabel = 'Copied',
+  label: labelProp,
+  copiedLabel: copiedLabelProp,
   timeout = 1600,
   showLabel = true,
   icon,
@@ -26,7 +28,11 @@ export function CopyButton({
   variant = 'ghost',
   size = 'small',
   ...props
-}: TCopyButtonProps): ReactElement {
+}: CopyButtonProps): ReactElement {
+  const text = useMessages(messages)
+  const label = labelProp ?? text.copy
+  const copiedLabel = copiedLabelProp ?? text.copied
+
   const [copied, setCopied] = useState(false)
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
 
@@ -92,4 +98,4 @@ export function CopyButton({
   )
 }
 
-export type { TCopyButtonProps } from './types.js'
+export type { CopyButtonProps } from './types.js'

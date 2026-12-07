@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "calendar-search",
+  "description": "Finds an event.",
+  "keywords": ["calendar search", "event"],
+  "categories": ["time"],
+  "aliases": [],
+  "useCases": []
+}

@@ -1,12 +1,12 @@
 import { Callout, CircleX, Field } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import type { TExampleProps } from '../types.js'
+import type { ExampleProps } from '../types.ts'
 
-export default function FormsErrorPlacement({ side }: TExampleProps): ReactElement {
+export default function FormsErrorPlacement({ side }: ExampleProps): ReactElement {
   return (
     <div style={{ display: 'grid', gap: 12, width: '100%' }}>
-      <Callout tone="danger">
+      <Callout variant="danger">
         <Callout.Icon>
           <CircleX />
         </Callout.Icon>
@@ -17,13 +17,13 @@ export default function FormsErrorPlacement({ side }: TExampleProps): ReactEleme
           {side === 'do' ? <p>Email address: enter a valid email address.</p> : null}
         </Callout.Content>
       </Callout>
-      <Field.Root invalid={side === 'do'}>
+      <Field invalid={side === 'do'}>
         <Field.Label>Email address</Field.Label>
         <Field.Box>
           <Field.Control defaultValue="not-an-email" />
         </Field.Box>
         {side === 'do' ? <Field.Error match>Enter a valid email address.</Field.Error> : null}
-      </Field.Root>
+      </Field>
     </div>
   )
 }

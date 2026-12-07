@@ -1,19 +1,25 @@
 import type { HTMLAttributes } from 'react'
 
 /** Day of the week, where `0` is Sunday and `6` is Saturday. */
-export type TCalendarDayOfWeek = 0 | 1 | 2 | 3 | 4 | 5 | 6
+export type CalendarDayOfWeek = 0 | 1 | 2 | 3 | 4 | 5 | 6
 
 /** Props for {@link Calendar}, in addition to native `div` attributes. */
-export type TCalendarProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue'> & {
+export type CalendarProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue'> & {
   /** Selected date for controlled use. `null` means no date is selected. Omit it to let the calendar manage its own selection. */
   value?: Date | null | undefined
-  /** Selected date when uncontrolled. Defaults to no selection. */
+  /**
+   * Selected date when uncontrolled. Defaults to no selection.
+   * @default `null`
+   */
   defaultValue?: Date | null | undefined
   /** Called with the newly selected date. Not called when the selected date is chosen again. */
   onValueChange?: ((date: Date) => void) | undefined
   /** Visible month for controlled use. Only its year and month are used. */
   month?: Date | undefined
-  /** Visible month when uncontrolled. Defaults to the month of `defaultValue`, or the current month. */
+  /**
+   * Visible month when uncontrolled. Defaults to the month of `defaultValue`, or the current month.
+   * @default month of the value, or today
+   */
   defaultMonth?: Date | undefined
   /** Called with the first day of the newly visible month. */
   onMonthChange?: ((month: Date) => void) | undefined
@@ -21,13 +27,22 @@ export type TCalendarProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue'
   minDate?: Date | undefined
   /** Latest selectable date. Later dates are disabled and navigation stops after its month. */
   maxDate?: Date | undefined
-  /** Prevents any interaction with the calendar. Defaults to `false`. */
+  /**
+   * Prevents any interaction with the calendar. Defaults to `false`.
+   * @default `false`
+   */
   disabled?: boolean | undefined
   /** Returns `true` for dates that cannot be selected. */
   isDateDisabled?: ((date: Date) => boolean) | undefined
-  /** First day of each week. Defaults to `0` (Sunday). */
-  weekStartsOn?: TCalendarDayOfWeek | undefined
-  /** BCP 47 locale for month, weekday, and date labels. Defaults to the user's locale. */
+  /**
+   * First day of each week. Defaults to `0` (Sunday).
+   * @default `0`
+   */
+  weekStartsOn?: CalendarDayOfWeek | undefined
+  /**
+   * BCP 47 locale for month, weekday, and date labels. Defaults to the user's locale.
+   * @default locale of the user
+   */
   locale?: string | undefined
   /**
    * First day of a range to highlight. The highlight is separate from `value`,

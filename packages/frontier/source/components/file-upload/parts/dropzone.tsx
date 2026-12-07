@@ -2,19 +2,21 @@ import { type ComponentProps, type MouseEvent, type ReactElement, useContext } f
 
 import { Paperclip, Upload } from '../../../icons/index.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
+import { useMessages } from '../../../internal/i18n/messages.js'
 import { Button } from '../../button/button.js'
 import { fileUploadContext, useFileUploadContext } from '../context.js'
+import { messages } from '../messages.js'
 import type {
-  TFileUploadDropzoneProps,
-  TFileUploadIconProps,
-  TFileUploadTriggerProps,
+  FileUploadDropzoneProps,
+  FileUploadIconProps,
+  FileUploadTriggerProps,
 } from '../types.js'
 
 export function FileUploadDropzone({
   children,
   className,
   ...props
-}: TFileUploadDropzoneProps): ReactElement {
+}: FileUploadDropzoneProps): ReactElement {
   const { select, constraintSummary, openPicker } = useFileUploadContext()
 
   const handleClick = (event: MouseEvent<HTMLDivElement>) => {
@@ -49,7 +51,7 @@ export function FileUploadIcon({
   children,
   className,
   ...props
-}: TFileUploadIconProps): ReactElement {
+}: FileUploadIconProps): ReactElement {
   // The arrow also plays as files are dragged over the zone.
   const dragging = useContext(fileUploadContext)?.dragging
 
@@ -85,7 +87,9 @@ export function FileUploadTrigger({
   size,
   variant,
   ...props
-}: TFileUploadTriggerProps): ReactElement {
+}: FileUploadTriggerProps): ReactElement {
+  const text = useMessages(messages)
+
   const { select, mode, openPicker } = useFileUploadContext()
   const inlineState = mode === 'inline'
 
@@ -96,7 +100,7 @@ export function FileUploadTrigger({
       variant={variant ?? (inlineState ? 'ghost' : 'secondary')}
       size={size ?? (inlineState ? 'icon-small' : 'small')}
       disabled={!select}
-      aria-label={inlineState && !children ? 'Attach files' : undefined}
+      aria-label={inlineState && !children ? text.attach : undefined}
       onClick={(event) => {
         onClick?.(event)
         if (!event.defaultPrevented) {
@@ -105,7 +109,7 @@ export function FileUploadTrigger({
       }}
       {...props}
     >
-      {children ?? (inlineState ? <Paperclip aria-hidden="true" /> : 'Browse files')}
+      {children ?? (inlineState ? <Paperclip aria-hidden="true" /> : text.browse)}
     </Button>
   )
 }

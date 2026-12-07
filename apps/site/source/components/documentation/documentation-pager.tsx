@@ -3,7 +3,8 @@
 import { Pager } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import { getNeighbours } from '#/documentation/navigation.js'
+import { getNeighbours } from '#/documentation/navigation.ts'
+import { sitePath } from '#/site-path.ts'
 
 /** Links to the pages before and after the current one. */
 export function DocumentationPager({
@@ -22,8 +23,8 @@ export function DocumentationPager({
   return (
     <Pager
       className="documentation-pager"
-      previous={previous}
-      next={next}
+      previous={previous && { ...previous, href: sitePath(previous.href) }}
+      next={next && { ...next, href: sitePath(next.href) }}
       label="Page navigation"
     />
   )

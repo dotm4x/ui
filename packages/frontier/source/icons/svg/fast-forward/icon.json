@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "fast-forward",
+  "description": "Plays faster.",
+  "keywords": ["fast forward", "speed"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": []
+}

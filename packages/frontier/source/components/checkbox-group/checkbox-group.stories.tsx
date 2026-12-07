@@ -24,9 +24,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -36,7 +36,7 @@ export const Default: TStory = {
   },
 }
 
-export const Controlled: TStory = {
+export const Controlled: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -47,7 +47,7 @@ export const Controlled: TStory = {
   render: () => <ControlledCheckboxGroup />,
 }
 
-export const Uncontrolled: TStory = {
+export const Uncontrolled: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -60,7 +60,7 @@ export const Uncontrolled: TStory = {
   },
 }
 
-export const Description: TStory = {
+export const Description: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -75,7 +75,7 @@ export const Description: TStory = {
   },
 }
 
-export const DisabledItem: TStory = {
+export const DisabledItem: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -96,7 +96,7 @@ export const DisabledItem: TStory = {
   ),
 }
 
-export const Disabled: TStory = {
+export const Disabled: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -117,7 +117,7 @@ export const Disabled: TStory = {
   ),
 }
 
-export const ItemDescription: TStory = {
+export const ItemDescription: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -146,7 +146,7 @@ export const ItemDescription: TStory = {
   ),
 }
 
-export const Empty: TStory = {
+export const Empty: StoryCase = {
   parameters: {
     docs: {
       description: {

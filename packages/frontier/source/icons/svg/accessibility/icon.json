@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "accessibility",
+  "description": "Marks accessibility settings or information.",
+  "keywords": ["accessibility", "a11y", "person", "inclusive"],
+  "categories": ["ui"],
+  "aliases": ["a11y"],
+  "useCases": ["accessibility settings", "accessibility documentation"]
+}

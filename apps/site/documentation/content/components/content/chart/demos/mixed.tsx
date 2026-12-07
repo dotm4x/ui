@@ -12,11 +12,7 @@ const data = [
 
 export default function Mixed() {
   return (
-    <Chart.Root
-      data={data}
-      xKey="day"
-      config={{ visits: { label: 'Visits' }, goal: { label: 'Goal' } }}
-    >
+    <Chart data={data} xKey="day" config={{ visits: { label: 'Visits' }, goal: { label: 'Goal' } }}>
       <Chart.Legend />
       <Chart.Plot aria-label="Visits against the goal by day of the week">
         <Chart.Grid />
@@ -26,6 +22,6 @@ export default function Mixed() {
         <Chart.Line dataKey="goal" curve="step" />
         <Chart.Tooltip />
       </Chart.Plot>
-    </Chart.Root>
+    </Chart>
   )
 }

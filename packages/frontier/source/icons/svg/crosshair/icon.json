@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "crosshair",
+  "description": "Aims.",
+  "keywords": ["crosshair", "aim"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": []
+}

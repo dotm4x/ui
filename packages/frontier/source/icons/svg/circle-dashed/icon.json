@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "circle-dashed",
+  "description": "A dashed circle.",
+  "keywords": ["circle dashed", "empty", "placeholder"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": []
+}

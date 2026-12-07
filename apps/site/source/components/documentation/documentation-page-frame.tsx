@@ -2,8 +2,8 @@
 
 import { type ReactElement, type ReactNode, useRef } from 'react'
 
-import { DocumentationToc } from './documentation-toc.js'
-import { useHeadings } from './use-headings.js'
+import { DocumentationToc } from './documentation-toc.tsx'
+import { useHeadings } from './use-headings.ts'
 
 import './documentation-page.css'
 

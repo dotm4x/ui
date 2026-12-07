@@ -2,7 +2,7 @@ import { Select } from '@rayscale/frontier'
 
 export default function Default() {
   return (
-    <Select.Root>
+    <Select>
       <Select.Label>Fruit</Select.Label>
       <Select.Trigger>
         <Select.Value placeholder="Pick a fruit" />
@@ -15,6 +15,6 @@ export default function Default() {
           <Select.Item value="cherry">Cherry</Select.Item>
         </Select.List>
       </Select.Content>
-    </Select.Root>
+    </Select>
   )
 }

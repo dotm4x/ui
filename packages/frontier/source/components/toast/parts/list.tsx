@@ -2,14 +2,16 @@ import { Toast as BaseToast } from '@base-ui/react/toast'
 import type { ReactElement } from 'react'
 
 import { Bell, Check, CircleX, Info, TriangleAlert, X } from '../../../icons/index.js'
-import type { TToastData } from '../types.js'
+import { useMessages } from '../../../internal/i18n/messages.js'
+import { messages } from '../messages.js'
+import type { ToastData } from '../types.js'
 
 // Each icon plays as its notification arrives.
 function VariantIcon(props: { variant: string }): ReactElement {
   switch (props.variant) {
     case 'success':
       return <Check animate />
-    case 'error':
+    case 'danger':
       return <CircleX animate />
     case 'warning':
       return <TriangleAlert animate />
@@ -21,7 +23,9 @@ function VariantIcon(props: { variant: string }): ReactElement {
 }
 
 export function ToastList(): ReactElement[] {
-  const { toasts } = BaseToast.useToastManager<TToastData>()
+  const text = useMessages(messages)
+
+  const { toasts } = BaseToast.useToastManager<ToastData>()
 
   return toasts.map((notification) => {
     const data = notification.data
@@ -37,7 +41,7 @@ export function ToastList(): ReactElement[] {
           {data?.render ? (
             <div className="frontier-toast__custom">
               {data.render(notification.id)}
-              <BaseToast.Close className="frontier-toast__close" aria-label="Dismiss notification">
+              <BaseToast.Close className="frontier-toast__close" aria-label={text.dismiss}>
                 <X aria-hidden="true" />
               </BaseToast.Close>
             </div>
@@ -65,7 +69,7 @@ export function ToastList(): ReactElement[] {
                   </BaseToast.Action>
                 )}
               </div>
-              <BaseToast.Close className="frontier-toast__close" aria-label="Dismiss notification">
+              <BaseToast.Close className="frontier-toast__close" aria-label={text.dismiss}>
                 <X aria-hidden="true" />
               </BaseToast.Close>
             </>

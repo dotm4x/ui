@@ -2,7 +2,7 @@ import { PreviewCard as BasePreviewCard } from '@base-ui/react/preview-card'
 import { type ReactElement, useContext } from 'react'
 
 import { hoverCardContext } from '../context.js'
-import type { THoverCardProps, THoverCardTriggerProps } from '../types.js'
+import type { HoverCardProps, HoverCardTriggerProps } from '../types.js'
 
 export function HoverCardRoot({
   children,
@@ -11,7 +11,7 @@ export function HoverCardRoot({
   onOpenChange,
   open,
   openDelay = 400,
-}: THoverCardProps): ReactElement {
+}: HoverCardProps): ReactElement {
   return (
     <hoverCardContext.Provider value={{ closeDelay, openDelay }}>
       <BasePreviewCard.Root
@@ -27,7 +27,7 @@ export function HoverCardRoot({
   )
 }
 
-export function HoverCardTrigger({ children }: THoverCardTriggerProps): ReactElement {
+export function HoverCardTrigger({ children }: HoverCardTriggerProps): ReactElement {
   const { closeDelay, openDelay } = useContext(hoverCardContext)
 
   return <BasePreviewCard.Trigger delay={openDelay} closeDelay={closeDelay} render={children} />

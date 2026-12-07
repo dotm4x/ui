@@ -2,12 +2,11 @@ import { Tabs as BaseTabs } from '@base-ui/react/tabs'
 import { animate, useReducedMotion } from 'motion/react'
 import { forwardRef, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
 
-import { durationBase, easingStandard } from '../../../styles/motion.js'
+import { swapBlur, swapTransition, swapTravel } from '../../../internal/helpers/swap-motion.js'
 import { tabsPanelContext } from '../context.js'
-import type { TTabsContentProps } from '../types.js'
-const panelTravel = 24
+import type { TabsContentProps } from '../types.js'
 
-export const TabsContent = forwardRef<HTMLDivElement, TTabsContentProps>(function TabsContent(
+export const TabsContent = forwardRef<HTMLDivElement, TabsContentProps>(function TabsContent(
   { className, value, ...props },
   ref,
 ) {
@@ -40,14 +39,13 @@ export const TabsContent = forwardRef<HTMLDivElement, TTabsContentProps>(functio
       tabValues.indexOf(context.value ?? undefined) >
       tabValues.indexOf(context.previousValue.current ?? undefined)
     const property = context.orientation === 'vertical' ? 'y' : 'x'
-    const travel = reduceMotion ? 0 : panelTravel
+    const travel = reduceMotion ? 0 : swapTravel
     const offset = (forward ? 1 : -1) * travel
     const token = ++animationToken.current
     animationControls.current?.stop()
-    const options = {
-      duration: reduceMotion ? 0 : durationBase,
-      ease: easingStandard,
-    }
+    const options = reduceMotion ? { duration: 0 } : swapTransition
+    // The panel leaving goes out of focus, and the one arriving comes into it.
+    const blurred = `blur(${String(reduceMotion ? 0 : swapBlur)}px)`
 
     if (active) {
       setIsExited(false)
@@ -55,6 +53,7 @@ export const TabsContent = forwardRef<HTMLDivElement, TTabsContentProps>(functio
         panel,
         {
           opacity: exited ? [0, 1] : [null, 1],
+          filter: exited ? [blurred, 'blur(0px)'] : [null, 'blur(0px)'],
           [property]: exited ? [offset, 0] : [null, 0],
         },
         options,
@@ -62,7 +61,7 @@ export const TabsContent = forwardRef<HTMLDivElement, TTabsContentProps>(functio
       return
     }
 
-    const controls = animate(panel, { opacity: 0, [property]: -offset }, options)
+    const controls = animate(panel, { opacity: 0, filter: blurred, [property]: -offset }, options)
     animationControls.current = controls
     controls.then(
       () => {

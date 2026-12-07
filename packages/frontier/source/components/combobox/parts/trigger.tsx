@@ -3,15 +3,20 @@ import { forwardRef } from 'react'
 
 import { ChevronDown, X } from '../../../icons/index.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
-import type { TComboboxClearProps, TComboboxTriggerProps } from '../types.js'
+import { useMessages } from '../../../internal/i18n/messages.js'
+import { messages } from '../messages.js'
+import type { ComboboxClearProps, ComboboxTriggerProps } from '../types.js'
 
-export const ComboboxTrigger = forwardRef<HTMLButtonElement, TComboboxTriggerProps>(
+export const ComboboxTrigger = forwardRef<HTMLButtonElement, ComboboxTriggerProps>(
   function ComboboxTrigger({ children, className, ...props }, ref) {
+    const text = useMessages(messages)
+
     return (
       <BaseCombobox.Trigger
         ref={ref}
+        data-icon-press=""
         className={classNames('frontier-combobox__trigger', className)}
-        aria-label={props['aria-label'] ?? 'Show options'}
+        aria-label={props['aria-label'] ?? text.showOptions}
         {...props}
       >
         {children ?? <ChevronDown aria-hidden="true" />}
@@ -20,13 +25,15 @@ export const ComboboxTrigger = forwardRef<HTMLButtonElement, TComboboxTriggerPro
   },
 )
 
-export const ComboboxClear = forwardRef<HTMLButtonElement, TComboboxClearProps>(
+export const ComboboxClear = forwardRef<HTMLButtonElement, ComboboxClearProps>(
   function ComboboxClear({ children, className, ...props }, ref) {
+    const text = useMessages(messages)
+
     return (
       <BaseCombobox.Clear
         ref={ref}
         className={classNames('frontier-combobox__clear', className)}
-        aria-label={props['aria-label'] ?? 'Clear selection'}
+        aria-label={props['aria-label'] ?? text.clearSelection}
         {...props}
       >
         {children ?? <X aria-hidden="true" />}

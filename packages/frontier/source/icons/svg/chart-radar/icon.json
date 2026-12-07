@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "chart-radar",
+  "description": "A radar chart.",
+  "keywords": ["chart radar", "spider"],
+  "categories": ["charts"],
+  "aliases": [],
+  "useCases": []
+}

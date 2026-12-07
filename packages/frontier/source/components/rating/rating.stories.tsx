@@ -32,14 +32,14 @@ const meta = {
     defaultValue: 3,
     max: 5,
     precision: 1,
-    size: 'md',
+    size: 'medium',
     allowClear: false,
     readOnly: false,
     disabled: false,
   },
   argTypes: {
     precision: { control: 'inline-radio', options: [1, 0.5] },
-    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+    size: { control: 'inline-radio', options: ['small', 'medium', 'large'] },
     max: { control: { type: 'number', min: 1, max: 10 } },
     allowClear: { control: 'boolean' },
     readOnly: { control: 'boolean' },
@@ -52,35 +52,35 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: { description: { story: 'Five stars. Hover to preview, click to choose.' } },
   },
 }
 
-export const HalfStars: TStory = {
+export const HalfStars: StoryCase = {
   parameters: {
     docs: { description: { story: 'With `precision={0.5}`, people can give half a star.' } },
   },
   args: { precision: 0.5, defaultValue: 3.5 },
 }
 
-export const Sizes: TStory = {
+export const Sizes: StoryCase = {
   parameters: {
     docs: { description: { story: 'Three sizes: `sm`, `md`, and `lg`.' } },
   },
   render: (args) => (
     <div style={{ display: 'grid', gap: '0.75rem' }}>
-      <Rating {...args} size="sm" />
-      <Rating {...args} size="md" />
-      <Rating {...args} size="lg" />
+      <Rating {...args} size="small" />
+      <Rating {...args} size="medium" />
+      <Rating {...args} size="large" />
     </div>
   ),
 }
 
-export const AllowClear: TStory = {
+export const AllowClear: StoryCase = {
   parameters: {
     docs: {
       description: { story: 'With `allowClear`, clicking the rating that is given takes it back.' },
@@ -89,7 +89,7 @@ export const AllowClear: TStory = {
   args: { allowClear: true },
 }
 
-export const ReadOnly: TStory = {
+export const ReadOnly: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -101,7 +101,7 @@ export const ReadOnly: TStory = {
   args: { readOnly: true, precision: 0.5, defaultValue: 4.5, label: 'Average rating' },
 }
 
-export const CustomIcon: TStory = {
+export const CustomIcon: StoryCase = {
   parameters: {
     docs: { description: { story: 'Pass `icon` to repeat another shape instead of a star.' } },
   },
@@ -118,7 +118,7 @@ export const CustomIcon: TStory = {
   ),
 }
 
-export const Controlled: TStory = {
+export const Controlled: StoryCase = {
   parameters: {
     docs: {
       description: { story: 'Pass `value` and `onValueChange` to keep the rating in the page.' },
@@ -127,7 +127,7 @@ export const Controlled: TStory = {
   render: () => <ControlledExample />,
 }
 
-export const Disabled: TStory = {
+export const Disabled: StoryCase = {
   parameters: {
     docs: { description: { story: 'A disabled rating shows its value and cannot change.' } },
   },

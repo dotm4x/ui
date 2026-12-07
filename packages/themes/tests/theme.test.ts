@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { contrast, decodeTheme, encodeTheme, fromCss, toCss, toThemeName } from '../source/theme.js'
+import { contrast, decodeTheme, encodeTheme, fromCss, toCss, toThemeName } from '../source/theme.ts'
 
 const theme = {
   name: 'acme',

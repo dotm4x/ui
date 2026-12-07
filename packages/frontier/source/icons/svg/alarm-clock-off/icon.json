@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "alarm-clock-off",
+  "description": "Alarm off.",
+  "keywords": ["alarm clock off", "disabled"],
+  "categories": ["time"],
+  "aliases": [],
+  "useCases": []
+}

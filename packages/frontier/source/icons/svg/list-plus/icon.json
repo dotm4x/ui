@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "list-plus",
+  "description": "Adds to a list.",
+  "keywords": ["list plus", "add"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": []
+}

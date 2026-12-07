@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "map-pin-search",
+  "description": "Searches a place.",
+  "keywords": ["map pin search", "find"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": []
+}

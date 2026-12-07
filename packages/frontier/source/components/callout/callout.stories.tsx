@@ -14,7 +14,7 @@ const meta = {
     layout: 'centered',
   },
   argTypes: {
-    tone: {
+    variant: {
       control: 'inline-radio',
       options: ['info', 'success', 'warning', 'danger'],
     },
@@ -24,13 +24,13 @@ const meta = {
     },
   },
   args: {
-    tone: 'info',
+    variant: 'info',
     role: 'note',
   },
   decorators: [
-    (TStory) => (
+    (StoryCase) => (
       <div style={{ width: 520 }}>
-        <TStory />
+        <StoryCase />
       </div>
     ),
   ],
@@ -49,47 +49,47 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: { docs: { description: { story: 'Shows the default example of the callout.' } } },
 }
 
 const tones = [
-  { tone: 'info', icon: <Info aria-hidden="true" />, title: 'Information' },
+  { variant: 'info', icon: <Info aria-hidden="true" />, title: 'Information' },
   {
-    tone: 'success',
+    variant: 'success',
     icon: <CheckCircle aria-hidden="true" />,
     title: 'Changes saved',
   },
   {
-    tone: 'warning',
+    variant: 'warning',
     icon: <TriangleAlert aria-hidden="true" />,
     title: 'Review required',
   },
   {
-    tone: 'danger',
+    variant: 'danger',
     icon: <CircleX aria-hidden="true" />,
     title: 'Something went wrong',
   },
 ] as const
 
-export const Tones: TStory = {
+export const Tones: StoryCase = {
   parameters: {
     docs: {
       description: {
-        story: 'Each tone maps to the matching semantic color tokens.',
+        story: 'Each variant maps to the matching semantic color tokens.',
       },
     },
   },
   render: () => (
     <div style={{ display: 'grid', gap: 12 }}>
-      {tones.map(({ tone, icon, title }) => (
-        <Callout key={tone} tone={tone}>
+      {tones.map(({ variant, icon, title }) => (
+        <Callout key={variant} variant={variant}>
           <Callout.Icon>{icon}</Callout.Icon>
           <Callout.Content>
             <Callout.Title>{title}</Callout.Title>
-            <p>This message uses the {tone} tone.</p>
+            <p>This message uses the {variant} variant.</p>
           </Callout.Content>
         </Callout>
       ))}
@@ -97,7 +97,7 @@ export const Tones: TStory = {
   ),
 }
 
-export const WithActions: TStory = {
+export const WithActions: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -106,7 +106,7 @@ export const WithActions: TStory = {
     },
   },
   render: () => (
-    <Callout tone="warning">
+    <Callout variant="warning">
       <Callout.Icon>
         <TriangleAlert aria-hidden="true" />
       </Callout.Icon>
@@ -124,7 +124,7 @@ export const WithActions: TStory = {
   ),
 }
 
-export const Alert: TStory = {
+export const Alert: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -134,7 +134,7 @@ export const Alert: TStory = {
     },
   },
   render: () => (
-    <Callout role="alert" tone="danger">
+    <Callout role="alert" variant="danger">
       <Callout.Icon>
         <CircleX aria-hidden="true" />
       </Callout.Icon>
@@ -151,7 +151,7 @@ function DismissibleExample() {
 
   return visible ? (
     <Callout
-      tone="success"
+      variant="success"
       role="status"
       onDismiss={() => {
         setVisible(false)
@@ -177,7 +177,7 @@ function DismissibleExample() {
   )
 }
 
-export const Dismissible: TStory = {
+export const Dismissible: StoryCase = {
   parameters: {
     docs: {
       description: {

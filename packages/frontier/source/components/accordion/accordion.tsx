@@ -1,22 +1,17 @@
 import { AccordionItem } from './parts/item.js'
 import { AccordionRoot } from './parts/root.js'
-import type { TAccordionProps } from './types.js'
+import type { AccordionProps } from './types.js'
 
 import './accordion.css'
 
 export type {
-  TAccordionItemProps,
-  TAccordionMultipleProps,
-  TAccordionProps,
-  TAccordionSingleProps,
+  AccordionItemProps,
+  AccordionMultipleProps,
+  AccordionProps,
+  AccordionSingleProps,
 } from './types.js'
 
-export interface TAccordionComponent extends React.FC<TAccordionProps> {
-  /**
-   * Root component that manages the expansion state. Use `type="single"` for
-   * a single open item or `type="multiple"` for multiple.
-   */
-  Root: typeof AccordionRoot
+export interface AccordionComponent extends React.FC<AccordionProps> {
   /**
    * A single expandable section of an {@link Accordion}.
    */
@@ -24,7 +19,6 @@ export interface TAccordionComponent extends React.FC<TAccordionProps> {
 }
 
 /** Compound accordion: `Accordion` is the root and `Accordion.Item` its items. */
-export const Accordion: TAccordionComponent = Object.assign(AccordionRoot, {
-  Root: AccordionRoot,
+export const Accordion: AccordionComponent = Object.assign(AccordionRoot, {
   Item: AccordionItem,
 })

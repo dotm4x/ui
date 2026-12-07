@@ -4,11 +4,13 @@ import { forwardRef, type HTMLAttributes } from 'react'
 
 import { Maximize, Minus, Plus } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
+import { useMessages } from '../../internal/i18n/messages.js'
 import { Button } from '../button/index.js'
 import { Toolbar } from '../toolbar/index.js'
 
 import { useCanvasContext } from './context.js'
-import type { TInfiniteCanvasBackgroundProps, TInfiniteCanvasControlsProps } from './types.js'
+import { messages } from './messages.js'
+import type { InfiniteCanvasBackgroundProps, InfiniteCanvasControlsProps } from './types.js'
 
 export const InfiniteCanvasContent = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
   function InfiniteCanvasContent({ className, style, ...props }, ref) {
@@ -36,7 +38,7 @@ export const InfiniteCanvasContent = forwardRef<HTMLDivElement, HTMLAttributes<H
   },
 )
 
-export const InfiniteCanvasBackground = forwardRef<HTMLDivElement, TInfiniteCanvasBackgroundProps>(
+export const InfiniteCanvasBackground = forwardRef<HTMLDivElement, InfiniteCanvasBackgroundProps>(
   function InfiniteCanvasBackground(
     { variant = 'dots', gap = 20, className, style, ...props },
     ref,
@@ -69,11 +71,13 @@ export const InfiniteCanvasBackground = forwardRef<HTMLDivElement, TInfiniteCanv
   },
 )
 
-export const InfiniteCanvasControls = forwardRef<HTMLDivElement, TInfiniteCanvasControlsProps>(
+export const InfiniteCanvasControls = forwardRef<HTMLDivElement, InfiniteCanvasControlsProps>(
   function InfiniteCanvasControls(
     { position = 'bottom-right', className, children, ...props },
     ref,
   ) {
+    const text = useMessages(messages)
+
     const { view, zoomIn, zoomOut, zoomTo, fit } = useCanvasContext()
     const percent = `${String(Math.round(view.zoom * 100))}%`
 
@@ -91,16 +95,16 @@ export const InfiniteCanvasControls = forwardRef<HTMLDivElement, TInfiniteCanvas
           event.stopPropagation()
         }}
       >
-        <Toolbar aria-label="Zoom">
+        <Toolbar aria-label={text.zoom}>
           <Toolbar.Button
-            aria-label="Zoom out"
+            aria-label={text.zoomOut}
             render={<Button size="icon-small" variant="ghost" />}
             onClick={zoomOut}
           >
             <Minus />
           </Toolbar.Button>
           <Toolbar.Button
-            aria-label={`Zoom ${percent}, reset to 100%`}
+            aria-label={text.resetZoom(percent)}
             className="frontier-infinite-canvas__percent"
             render={<Button size="small" variant="ghost" />}
             onClick={() => {
@@ -110,14 +114,14 @@ export const InfiniteCanvasControls = forwardRef<HTMLDivElement, TInfiniteCanvas
             {percent}
           </Toolbar.Button>
           <Toolbar.Button
-            aria-label="Zoom in"
+            aria-label={text.zoomIn}
             render={<Button size="icon-small" variant="ghost" />}
             onClick={zoomIn}
           >
             <Plus />
           </Toolbar.Button>
           <Toolbar.Button
-            aria-label="Fit to the canvas"
+            aria-label={text.fit}
             render={<Button size="icon-small" variant="ghost" />}
             onClick={fit}
           >

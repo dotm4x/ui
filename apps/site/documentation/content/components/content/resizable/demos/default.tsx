@@ -19,7 +19,7 @@ const content = {
 export default function Default() {
   return (
     <div style={frame}>
-      <Resizable.Root>
+      <Resizable>
         <Resizable.Panel defaultSize={50} minSize={20}>
           <div style={content}>One</div>
         </Resizable.Panel>
@@ -27,7 +27,7 @@ export default function Default() {
         <Resizable.Panel defaultSize={50} minSize={20}>
           <div style={content}>Two</div>
         </Resizable.Panel>
-      </Resizable.Root>
+      </Resizable>
     </div>
   )
 }

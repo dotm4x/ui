@@ -28,9 +28,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -40,7 +40,7 @@ export const Default: TStory = {
   },
   render: () => (
     <Timeline aria-label="Order history">
-      <Timeline.Item tone="success">
+      <Timeline.Item variant="success">
         <Timeline.Indicator />
         <Timeline.Content>
           <Timeline.Title>Delivered</Timeline.Title>
@@ -74,18 +74,18 @@ export const Default: TStory = {
   ),
 }
 
-export const WithIcons: TStory = {
+export const WithIcons: StoryCase = {
   parameters: {
     docs: {
       description: {
         story:
-          'Put an icon in the indicator to draw a circle around it. The tone sets the color. The tone is also written in the title, because color alone does not say it.',
+          'Put an icon in the indicator to draw a circle around it. The variant sets the color. The variant is also written in the title, because color alone does not say it.',
       },
     },
   },
   render: () => (
     <Timeline aria-label="Deployment">
-      <Timeline.Item tone="success">
+      <Timeline.Item variant="success">
         <Timeline.Indicator>
           <CheckCircle />
         </Timeline.Indicator>
@@ -94,7 +94,7 @@ export const WithIcons: TStory = {
           <Timeline.Time dateTime="2025-03-04T10:12">10:12</Timeline.Time>
         </Timeline.Content>
       </Timeline.Item>
-      <Timeline.Item tone="warning">
+      <Timeline.Item variant="warning">
         <Timeline.Indicator>
           <TriangleAlert />
         </Timeline.Indicator>
@@ -103,7 +103,7 @@ export const WithIcons: TStory = {
           <Timeline.Description>The tests took twice as long as usual.</Timeline.Description>
         </Timeline.Content>
       </Timeline.Item>
-      <Timeline.Item tone="danger">
+      <Timeline.Item variant="danger">
         <Timeline.Indicator>
           <CircleX />
         </Timeline.Indicator>
@@ -112,7 +112,7 @@ export const WithIcons: TStory = {
           <Timeline.Description>A check on the build did not pass.</Timeline.Description>
         </Timeline.Content>
       </Timeline.Item>
-      <Timeline.Item tone="info">
+      <Timeline.Item variant="info">
         <Timeline.Indicator>
           <Info />
         </Timeline.Indicator>
@@ -124,7 +124,7 @@ export const WithIcons: TStory = {
   ),
 }
 
-export const Horizontal: TStory = {
+export const Horizontal: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -136,21 +136,21 @@ export const Horizontal: TStory = {
   render: () => (
     <div style={{ width: '40rem', maxWidth: '100%' }}>
       <Timeline aria-label="Order history" orientation="horizontal">
-        <Timeline.Item tone="success">
+        <Timeline.Item variant="success">
           <Timeline.Indicator />
           <Timeline.Content>
             <Timeline.Title>Order placed</Timeline.Title>
             <Timeline.Time dateTime="2025-03-01">March 1</Timeline.Time>
           </Timeline.Content>
         </Timeline.Item>
-        <Timeline.Item tone="success">
+        <Timeline.Item variant="success">
           <Timeline.Indicator />
           <Timeline.Content>
             <Timeline.Title>Shipped</Timeline.Title>
             <Timeline.Time dateTime="2025-03-02">March 2</Timeline.Time>
           </Timeline.Content>
         </Timeline.Item>
-        <Timeline.Item tone="info">
+        <Timeline.Item variant="info">
           <Timeline.Indicator>
             <Info />
           </Timeline.Indicator>
@@ -171,7 +171,7 @@ export const Horizontal: TStory = {
   ),
 }
 
-export const Tones: TStory = {
+export const Tones: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -181,11 +181,11 @@ export const Tones: TStory = {
   },
   render: () => (
     <Timeline aria-label="Tones">
-      {(['neutral', 'info', 'success', 'warning', 'danger'] as const).map((tone) => (
-        <Timeline.Item key={tone} tone={tone}>
+      {(['neutral', 'info', 'success', 'warning', 'danger'] as const).map((variant) => (
+        <Timeline.Item key={variant} variant={variant}>
           <Timeline.Indicator />
           <Timeline.Content>
-            <Timeline.Title>{tone}</Timeline.Title>
+            <Timeline.Title>{variant}</Timeline.Title>
           </Timeline.Content>
         </Timeline.Item>
       ))}

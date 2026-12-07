@@ -1,18 +1,23 @@
 import { motion, useIsPresent } from 'motion/react'
 import type { KeyboardEvent, ReactElement } from 'react'
 
-import { durationBase, easingStandard } from '../../../styles/motion.js'
+import {
+  swapAway,
+  swapBlur,
+  swapShown,
+  swapTransition,
+} from '../../../internal/helpers/swap-motion.js'
 import { getDateKey, isSameDay, isSameMonth } from '../helpers/date.js'
-import { getWeeks, type TCalendarWeekday } from '../helpers/grid.js'
-import { getDayRangeState, type TCalendarRange } from '../helpers/range.js'
-import type { TCalendarDayOfWeek } from '../types.js'
+import { type CalendarWeekday, getWeeks } from '../helpers/grid.js'
+import { type CalendarRange, getDayRangeState } from '../helpers/range.js'
+import type { CalendarDayOfWeek } from '../types.js'
 
 const monthSlideOffset = 24
 
-interface TCalendarMonthProps {
+interface CalendarMonthProps {
   month: Date
-  weekStartsOn: TCalendarDayOfWeek
-  weekdays: TCalendarWeekday[]
+  weekStartsOn: CalendarDayOfWeek
+  weekdays: CalendarWeekday[]
   dayFormatter: Intl.DateTimeFormat
   titleId: string
   /** Day that receives the tab stop. `null` removes every tab stop. */
@@ -27,7 +32,7 @@ interface TCalendarMonthProps {
   onDayKeyDown: (event: KeyboardEvent<HTMLButtonElement>, date: Date) => void
   hoveredDay: Date | null
   onHoverDay: (day: Date) => void
-  range: TCalendarRange | null
+  range: CalendarRange | null
 }
 
 /**
@@ -53,10 +58,11 @@ export function CalendarMonth({
   hoveredDay,
   onHoverDay,
   range,
-}: TCalendarMonthProps): ReactElement {
+}: CalendarMonthProps): ReactElement {
   const present = useIsPresent()
   const weeks = getWeeks(month, weekStartsOn)
   const slideOffset = reduceMotion ? 0 : monthSlideOffset
+  const blur = reduceMotion ? 0 : swapBlur
 
   return (
     <motion.div
@@ -65,17 +71,14 @@ export function CalendarMonth({
       aria-hidden={present ? undefined : true}
       custom={direction}
       variants={{
-        enter: (step: number) => ({ x: step * slideOffset, opacity: 0 }),
-        center: { x: 0, opacity: 1 },
-        exit: (step: number) => ({ x: step * -slideOffset, opacity: 0 }),
+        enter: (step: number) => swapAway(step * slideOffset, blur),
+        center: swapShown,
+        exit: (step: number) => swapAway(step * -slideOffset, blur),
       }}
       initial="enter"
       animate="center"
       exit="exit"
-      transition={{
-        duration: reduceMotion ? 0 : durationBase,
-        ease: easingStandard,
-      }}
+      transition={reduceMotion ? { duration: 0 } : swapTransition}
     >
       <table className="frontier-calendar__grid" role="grid" aria-labelledby={titleId}>
         <thead>

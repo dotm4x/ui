@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
-import { Progress, type TProgressSize } from '../../../source/components/progress/index.js'
-import { Progress as PublicProgress } from '../../../source/components/progress/index.js'
+import { Progress, type ProgressSize } from '../../../source/components/progress/index.js'
+import { Progress as PublicProgress } from '../../../source/index.js'
 
 function renderProgress(props: Parameters<typeof Progress>[0] = {}): HTMLElement {
   const { container } = render(<Progress aria-label="Upload" {...props} />)
@@ -139,55 +139,10 @@ describe('Progress', () => {
     },
   )
 
-  it.each<TProgressSize>(['small', 'medium', 'large'])('applies the %s size class', (size) => {
+  it.each<ProgressSize>(['small', 'medium', 'large'])('applies the %s size class', (size) => {
     const progress = renderProgress({ size })
 
     expect(progress).toHaveClass(`frontier-progress--${size}`)
-  })
-
-  it('applies a numeric thickness as pixels', () => {
-    const progress = renderProgress({ thickness: 6 })
-
-    expect(progress.style.getPropertyValue('--_progress-thickness')).toBe('6px')
-  })
-
-  it('passes a string thickness through as CSS', () => {
-    const progress = renderProgress({ thickness: '0.5rem' })
-
-    expect(progress.style.getPropertyValue('--_progress-thickness')).toBe('0.5rem')
-  })
-
-  it('maps color token names to the indicator color tokens', () => {
-    const progress = renderProgress({ color: 'success' })
-
-    expect(progress.style.getPropertyValue('--_progress-color')).toBe(
-      'var(--frontier-color-success)',
-    )
-  })
-
-  it('passes a custom indicator color through as CSS', () => {
-    const progress = renderProgress({ color: '#0ea5e9' })
-
-    expect(progress.style.getPropertyValue('--_progress-color')).toBe('#0ea5e9')
-  })
-
-  it('maps track color token names to the border tokens', () => {
-    const progress = renderProgress({ trackColor: 'strong' })
-
-    expect(progress.style.getPropertyValue('--_progress-track-color')).toBe(
-      'var(--frontier-color-border-strong)',
-    )
-  })
-
-  it('maps radius token names to radius tokens', () => {
-    const progress = renderProgress({ radius: 'lg' })
-
-    expect(progress.style.borderRadius).toBe('var(--frontier-radius-lg)')
-  })
-
-  it('treats a numeric radius as pixels and passes other radius values through', () => {
-    expect(renderProgress({ radius: 4 }).style.borderRadius).toBe('4px')
-    expect(renderProgress({ radius: '2px 6px' }).style.borderRadius).toBe('2px 6px')
   })
 
   it('uses the smooth animation class by default', () => {
@@ -256,7 +211,7 @@ function getArc(progress: HTMLElement): SVGElement {
 
 describe('Progress circular variant', () => {
   it('renders a decorative SVG ring with a track and an arc', () => {
-    const progress = renderProgress({ variant: 'circular', value: 40 })
+    const progress = renderProgress({ shape: 'circular', value: 40 })
     const svg = progress.querySelector('svg')
 
     expect(progress).toHaveClass('frontier-progress--circular')
@@ -281,7 +236,7 @@ describe('Progress circular variant', () => {
     { value: 50, offset: '50' },
     { value: 100, offset: '0' },
   ])('offsets the arc by the remaining share for value $value', ({ value, offset }) => {
-    const progress = renderProgress({ variant: 'circular', value })
+    const progress = renderProgress({ shape: 'circular', value })
 
     expect(getArc(progress).getAttribute('style')).toContain(`stroke-dashoffset: ${offset}`)
   })
@@ -290,7 +245,7 @@ describe('Progress circular variant', () => {
     { value: -10, offset: '100' },
     { value: 150, offset: '0' },
   ])('clamps the ring for out-of-range value $value', ({ value, offset }) => {
-    const progress = renderProgress({ variant: 'circular', value })
+    const progress = renderProgress({ shape: 'circular', value })
 
     expect(progress).toHaveAttribute('aria-valuenow', String(value < 0 ? 0 : 100))
     expect(getArc(progress).getAttribute('style')).toContain(`stroke-dashoffset: ${offset}`)
@@ -298,7 +253,7 @@ describe('Progress circular variant', () => {
 
   it('measures the ring against a custom maximum', () => {
     const progress = renderProgress({
-      variant: 'circular',
+      shape: 'circular',
       max: 4,
       value: 3,
     })
@@ -309,7 +264,7 @@ describe('Progress circular variant', () => {
   })
 
   it('renders an indeterminate ring without a completion value', () => {
-    const progress = renderProgress({ variant: 'circular' })
+    const progress = renderProgress({ shape: 'circular' })
     const arc = getArc(progress)
 
     expect(progress).toHaveClass('frontier-progress--indeterminate')
@@ -322,60 +277,26 @@ describe('Progress circular variant', () => {
   it.each([{ max: 0 }, { max: Number.NaN }, { max: Number.POSITIVE_INFINITY }])(
     'falls back to 100 for the invalid maximum $max on the ring',
     ({ max }) => {
-      const progress = renderProgress({ variant: 'circular', value: 50, max })
+      const progress = renderProgress({ shape: 'circular', value: 50, max })
 
       expect(progress).toHaveAttribute('aria-valuemax', '100')
       expect(getArc(progress).getAttribute('style')).toContain('stroke-dashoffset: 50')
     },
   )
 
-  it.each<TProgressSize>(['small', 'medium', 'large'])(
+  it.each<ProgressSize>(['small', 'medium', 'large'])(
     'applies the %s size class to the ring',
     (size) => {
-      const progress = renderProgress({ variant: 'circular', size })
+      const progress = renderProgress({ shape: 'circular', size })
 
       expect(progress).toHaveClass(`frontier-progress--${size}`)
       expect(progress.style.getPropertyValue('--_progress-diameter')).toBe('')
     },
   )
 
-  it('applies a numeric size as the ring diameter in pixels', () => {
-    const progress = renderProgress({ variant: 'circular', size: 64 })
-
-    expect(progress).not.toHaveClass('frontier-progress--medium')
-    expect(progress.style.getPropertyValue('--_progress-diameter')).toBe('64px')
-  })
-
-  it('passes a string size through as the ring diameter', () => {
-    const progress = renderProgress({ variant: 'circular', size: '4rem' })
-
-    expect(progress.style.getPropertyValue('--_progress-diameter')).toBe('4rem')
-  })
-
-  it('applies a numeric thickness as the ring stroke width in pixels', () => {
-    const progress = renderProgress({ variant: 'circular', thickness: 8 })
-
-    expect(progress.style.getPropertyValue('--_progress-thickness')).toBe('8px')
-  })
-
-  it('maps color and track color to the ring', () => {
-    const progress = renderProgress({
-      variant: 'circular',
-      color: 'danger',
-      trackColor: 'strong',
-    })
-
-    expect(progress.style.getPropertyValue('--_progress-color')).toBe(
-      'var(--frontier-color-danger)',
-    )
-    expect(progress.style.getPropertyValue('--_progress-track-color')).toBe(
-      'var(--frontier-color-border-strong)',
-    )
-  })
-
   it('applies the none animation class to the ring', () => {
     const progress = renderProgress({
-      variant: 'circular',
+      shape: 'circular',
       animation: 'none',
       value: 40,
     })
@@ -388,7 +309,7 @@ describe('Progress circular variant', () => {
     const { container, rerender } = render(<Progress aria-label="Upload" value={35} max={50} />)
     const linear = container.firstElementChild
 
-    rerender(<Progress aria-label="Upload" value={35} max={50} variant="circular" />)
+    rerender(<Progress aria-label="Upload" value={35} max={50} shape="circular" />)
     const circular = container.firstElementChild
 
     expect(linear).toHaveAttribute('role', 'progressbar')
@@ -406,7 +327,7 @@ describe('Progress circular variant', () => {
       render(
         <>
           <span id="upload-label">Uploading report</span>
-          <Progress aria-labelledby="upload-label" variant={variant} value={20} />
+          <Progress aria-labelledby="upload-label" shape={variant} value={20} />
         </>,
       )
 
@@ -416,4 +337,12 @@ describe('Progress circular variant', () => {
       )
     },
   )
+})
+
+describe('Progress variant', () => {
+  it('names what the progress means in its class', () => {
+    render(<Progress aria-label="Upload" value={40} variant="success" />)
+
+    expect(screen.getByRole('progressbar')).toHaveClass('frontier-progress--success')
+  })
 })

@@ -4,6 +4,6 @@
   "description": "Links to another place.",
   "keywords": ["link", "editor"],
   "categories": ["actions"],
-  "aliases": [],
+  "aliases": ["link"],
   "useCases": ["links to another place"]
 }

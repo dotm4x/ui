@@ -6,9 +6,9 @@ import { Button } from '../button/button.js'
 
 import {
   Combobox,
-  type TComboboxOption,
-  type TComboboxOptionGroup,
-  type TComboboxProps,
+  type ComboboxOption,
+  type ComboboxOptionGroup,
+  type ComboboxProps,
 } from './combobox.js'
 
 const meta = {
@@ -22,9 +22,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<Partial<TComboboxProps>>
+type StoryCase = StoryObj<Partial<ComboboxProps>>
 
-const fruitOptions: readonly TComboboxOption[] = [
+const fruitOptions: readonly ComboboxOption[] = [
   { value: 'apple', label: 'Apple' },
   { value: 'apricot', label: 'Apricot' },
   { value: 'banana', label: 'Banana' },
@@ -39,12 +39,12 @@ const fruitOptions: readonly TComboboxOption[] = [
   { value: 'papaya', label: 'Papaya' },
 ]
 
-const fruitOptionsWithDisabled: readonly TComboboxOption[] = fruitOptions.map((option) => ({
+const fruitOptionsWithDisabled: readonly ComboboxOption[] = fruitOptions.map((option) => ({
   ...option,
   disabled: option.value === 'blackberry' || option.value === 'papaya',
 }))
 
-const groupedOptions: readonly TComboboxOptionGroup[] = [
+const groupedOptions: readonly ComboboxOptionGroup[] = [
   {
     label: 'Frontend',
     items: [
@@ -63,7 +63,7 @@ const groupedOptions: readonly TComboboxOptionGroup[] = [
   },
 ]
 
-const longOptions: readonly TComboboxOption[] = Array.from({ length: 200 }, (_, index) => ({
+const longOptions: readonly ComboboxOption[] = Array.from({ length: 200 }, (_, index) => ({
   value: `item-${String(index + 1)}`,
   label: `Option ${String(index + 1)}`,
 }))
@@ -178,7 +178,7 @@ function RealisticFormExample() {
   )
 }
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -199,7 +199,7 @@ export const Default: TStory = {
   ),
 }
 
-export const Searchable: TStory = {
+export const Searchable: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -220,7 +220,7 @@ export const Searchable: TStory = {
   ),
 }
 
-export const Preselected: TStory = {
+export const Preselected: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -240,7 +240,7 @@ export const Preselected: TStory = {
   ),
 }
 
-export const Clearable: TStory = {
+export const Clearable: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -264,7 +264,7 @@ export const Clearable: TStory = {
   ),
 }
 
-export const Disabled: TStory = {
+export const Disabled: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -285,7 +285,7 @@ export const Disabled: TStory = {
   ),
 }
 
-export const DisabledOptions: TStory = {
+export const DisabledOptions: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -306,7 +306,7 @@ export const DisabledOptions: TStory = {
   ),
 }
 
-export const Grouped: TStory = {
+export const Grouped: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -327,7 +327,7 @@ export const Grouped: TStory = {
   ),
 }
 
-export const CustomContent: TStory = {
+export const CustomContent: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -336,7 +336,7 @@ export const CustomContent: TStory = {
     },
   },
   render: () => {
-    const people: readonly TComboboxOption[] = [
+    const people: readonly ComboboxOption[] = [
       { value: 'ada', label: 'Ada Lovelace' },
       { value: 'grace', label: 'Grace Hopper' },
       { value: 'linus', label: 'Linus Torvalds' },
@@ -366,7 +366,7 @@ export const CustomContent: TStory = {
   },
 }
 
-export const Empty: TStory = {
+export const Empty: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -387,7 +387,7 @@ export const Empty: TStory = {
   ),
 }
 
-export const LongList: TStory = {
+export const LongList: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -408,7 +408,7 @@ export const LongList: TStory = {
   ),
 }
 
-export const Controlled: TStory = {
+export const Controlled: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -419,7 +419,7 @@ export const Controlled: TStory = {
   render: () => <ControlledCombobox />,
 }
 
-export const RequiredForm: TStory = {
+export const RequiredForm: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -430,7 +430,7 @@ export const RequiredForm: TStory = {
   render: () => <RequiredFormCombobox />,
 }
 
-export const Narrow: TStory = {
+export const Narrow: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -462,7 +462,7 @@ export const Narrow: TStory = {
   ),
 }
 
-export const RealisticForm: TStory = {
+export const RealisticForm: StoryCase = {
   parameters: {
     docs: {
       description: {

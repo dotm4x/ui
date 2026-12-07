@@ -4,13 +4,13 @@ import { classNames } from '../../../internal/helpers/class-names.js'
 import { omitUndefined } from '../../../internal/helpers/omit-undefined.js'
 import { Separator } from '../../separator/separator.js'
 import { useControlGroupOrientation } from '../context.js'
-import type { TControlGroupSeparatorProps, TControlGroupTextProps } from '../types.js'
+import type { ControlGroupSeparatorProps, ControlGroupTextProps } from '../types.js'
 
 export function ControlGroupSeparator({
   className,
   orientation,
   ...props
-}: TControlGroupSeparatorProps): ReactElement {
+}: ControlGroupSeparatorProps): ReactElement {
   const groupOrientation = useControlGroupOrientation()
   const resolvedOrientation =
     orientation ?? (groupOrientation === 'vertical' ? 'horizontal' : 'vertical')
@@ -25,7 +25,7 @@ export function ControlGroupText({
   className,
   render,
   ...props
-}: TControlGroupTextProps): ReactElement {
+}: ControlGroupTextProps): ReactElement {
   const classes = classNames('frontier-control-group__text', className)
 
   if (render) {

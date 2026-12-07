@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "clock-6",
+  "description": "The time at 6 o'clock.",
+  "keywords": ["clock 6", "clock", "time"],
+  "categories": ["time"],
+  "aliases": [],
+  "useCases": []
+}

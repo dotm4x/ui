@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "folder-lock",
+  "description": "A locked folder.",
+  "keywords": ["folder lock", "private"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": []
+}

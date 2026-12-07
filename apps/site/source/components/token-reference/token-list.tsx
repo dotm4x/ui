@@ -3,9 +3,9 @@
 import { Bell, CopyButton } from '@rayscale/frontier'
 import type { CSSProperties, ReactElement } from 'react'
 
-import type { TToken } from './tokens.js'
+import type { Token } from './tokens.ts'
 
-export type TTokenKind =
+export type TokenKind =
   | 'blur'
   | 'border'
   | 'color'
@@ -28,7 +28,7 @@ function focusStyle(name: string, use: string): CSSProperties {
 }
 
 /** How a variable looks, drawn with the variable itself, so a theme changes the picture too. */
-function Preview({ kind, name }: { kind: TTokenKind; name: string }): ReactElement | null {
+function Preview({ kind, name }: { kind: TokenKind; name: string }): ReactElement | null {
   const use = `var(${name})`
   const box = (style: CSSProperties) => <span className="token__box" style={style} />
 
@@ -123,8 +123,8 @@ export function TokenList({
   kind,
   tokens,
 }: {
-  kind: TTokenKind
-  tokens: readonly TToken[]
+  kind: TokenKind
+  tokens: readonly Token[]
 }): ReactElement {
   return (
     <ul className="token-list">

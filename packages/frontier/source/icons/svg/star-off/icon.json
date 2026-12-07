@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "star-off",
+  "description": "Not a favorite.",
+  "keywords": ["star off", "unfavorite"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": []
+}

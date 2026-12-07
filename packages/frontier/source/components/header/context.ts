@@ -1,16 +1,16 @@
 import { createContext, type RefObject, useContext } from 'react'
 
-import type { THeaderMode } from './types.js'
+import type { HeaderMode } from './types.js'
 
-export interface THeaderContext {
-  mode: THeaderMode
+export interface HeaderContext {
+  mode: HeaderMode
   expanded: boolean
   headerRef: RefObject<HTMLElement | null>
   setExpanded: (expanded: boolean) => void
 }
 
-export const headerContext = createContext<THeaderContext | null>(null)
+export const headerContext = createContext<HeaderContext | null>(null)
 
-export function useHeaderContext(): THeaderContext | null {
+export function useHeaderContext(): HeaderContext | null {
   return useContext(headerContext)
 }

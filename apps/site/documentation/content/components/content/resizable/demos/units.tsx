@@ -1,6 +1,7 @@
 import { Resizable } from '@rayscale/frontier'
 
 const frame = {
+  width: '100%',
   height: '14rem',
   border: 'var(--frontier-border-width) solid var(--frontier-color-border)',
   borderRadius: 'var(--frontier-radius-lg)',
@@ -18,7 +19,7 @@ const content = {
 export default function Units() {
   return (
     <div style={frame}>
-      <Resizable.Root>
+      <Resizable>
         <Resizable.Panel defaultSize="12rem" minSize="8rem" maxSize="20rem">
           <div style={content}>Sidebar</div>
         </Resizable.Panel>
@@ -26,7 +27,7 @@ export default function Units() {
         <Resizable.Panel>
           <div style={content}>Content</div>
         </Resizable.Panel>
-      </Resizable.Root>
+      </Resizable>
     </div>
   )
 }

@@ -15,7 +15,7 @@ const slide = {
 
 export default function Dots() {
   return (
-    <Carousel.Root aria-label="Photos">
+    <Carousel aria-label="Photos">
       <Carousel.Content>
         {slides.map((name, index) => (
           <Carousel.Item key={name} aria-label={`${String(index + 1)} of ${String(slides.length)}`}>
@@ -26,6 +26,6 @@ export default function Dots() {
       <Carousel.Previous />
       <Carousel.Next />
       <Carousel.Dots />
-    </Carousel.Root>
+    </Carousel>
   )
 }

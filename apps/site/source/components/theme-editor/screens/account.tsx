@@ -3,7 +3,7 @@
 import { Avatar, Button, Input, Select, Switch } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import { Panel } from './parts.js'
+import { Panel } from './parts.tsx'
 
 export function SignIn(): ReactElement {
   return (
@@ -61,7 +61,7 @@ export function Settings(): ReactElement {
             label="Username"
             defaultValue="adapark"
           />
-          <Select.Root defaultValue="en">
+          <Select defaultValue="en">
             <Select.Trigger aria-label="Language">
               <Select.Value>{() => 'English'}</Select.Value>
               <Select.Icon />
@@ -71,7 +71,7 @@ export function Settings(): ReactElement {
                 <Select.Item value="en">English</Select.Item>
               </Select.List>
             </Select.Content>
-          </Select.Root>
+          </Select>
         </Panel>
         <Panel>
           <strong>Notifications</strong>

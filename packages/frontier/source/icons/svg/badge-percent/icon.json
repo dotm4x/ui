@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "badge-percent",
+  "description": "A discount badge.",
+  "keywords": ["badge percent", "sale"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": []
+}

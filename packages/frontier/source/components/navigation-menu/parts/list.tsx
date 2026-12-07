@@ -3,11 +3,11 @@ import { forwardRef, useId } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { useNavigationMenuContext } from '../context.js'
-import type { TNavigationMenuItemProps, TNavigationMenuListProps } from '../types.js'
+import type { NavigationMenuItemProps, NavigationMenuListProps } from '../types.js'
 
 import { StackedItem, StackedList } from './stacked.js'
 
-export const NavigationMenuList = forwardRef<HTMLUListElement, TNavigationMenuListProps>(
+export const NavigationMenuList = forwardRef<HTMLUListElement, NavigationMenuListProps>(
   function NavigationMenuList({ className, ...props }, ref) {
     const { layout } = useNavigationMenuContext()
 
@@ -25,7 +25,7 @@ export const NavigationMenuList = forwardRef<HTMLUListElement, TNavigationMenuLi
   },
 )
 
-export const NavigationMenuItem = forwardRef<HTMLLIElement, TNavigationMenuItemProps>(
+export const NavigationMenuItem = forwardRef<HTMLLIElement, NavigationMenuItemProps>(
   function NavigationMenuItem({ value, className, ...props }, ref) {
     const { layout } = useNavigationMenuContext()
     const generatedValue = useId()

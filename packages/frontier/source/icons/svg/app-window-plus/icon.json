@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "app-window-plus",
+  "description": "A window with a change.",
+  "keywords": ["app window plus", "window"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": []
+}

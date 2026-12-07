@@ -1,6 +1,7 @@
 ---
 title: Checkbox
 description: Turns one option on or off, with a label and an optional description.
+tags: [check, tick, boolean]
 ---
 
 ## Usage
@@ -18,6 +19,8 @@ Use a checkbox for an option that is part of a form someone submits later, or fo
 ## Examples
 
 ### Default
+
+Press the box or its label to turn the option on or off.
 
 <Demo name="default" />
 
@@ -41,19 +44,23 @@ Use `indeterminate` for a checkbox that stands for a group where only some items
 
 ### Disabled
 
+Disabled, checked or not.
+
 <Demo name="disabled" />
 
-## API reference
+## Parts
 
 ### Checkbox
 
 Renders a native `<input type="checkbox">` with an optional label and description. It forwards its ref and the attributes of the input, except `type` and `aria-checked`. The table lists the props `Checkbox` adds.
 
-| Prop            | Type        | Default | Description                                                        |
-| --------------- | ----------- | ------- | ------------------------------------------------------------------ |
-| `description`   | `ReactNode` | —       | Helper text associated with the checkbox for assistive technology. |
-| `indeterminate` | `boolean`   | `false` | Shows the mixed state, for a checkbox that stands for a group.     |
-| `label`         | `ReactNode` | —       | Visible label associated with the checkbox.                        |
+<ApiProps of="Checkbox" />
+
+## Keyboard
+
+| Key   | Action                    |
+| ----- | ------------------------- |
+| Space | Change the focused option |
 
 ## Accessibility
 

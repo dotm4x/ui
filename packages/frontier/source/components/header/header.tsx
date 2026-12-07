@@ -3,14 +3,14 @@ import { forwardRef, useCallback, useMemo, useRef, useState } from 'react'
 import { headerContext } from './context.js'
 import { useDynamicHeaderState } from './hooks/use-dynamic-header-state.js'
 import { HeaderNavigationMenu } from './parts/navigation-menu.js'
-import type { THeaderProps } from './types.js'
+import type { HeaderProps } from './types.js'
 
 import './header.css'
 
-export type { THeaderMode, THeaderNavigationMenuProps, THeaderProps } from './types.js'
+export type { HeaderMode, HeaderNavigationMenuProps, HeaderProps } from './types.js'
 
-export interface THeaderComponent extends React.ForwardRefExoticComponent<
-  THeaderProps & React.RefAttributes<HTMLElement>
+export interface HeaderComponent extends React.ForwardRefExoticComponent<
+  HeaderProps & React.RefAttributes<HTMLElement>
 > {
   /**
    * Navigation that shows its items inline and collapses into a menu button
@@ -20,7 +20,7 @@ export interface THeaderComponent extends React.ForwardRefExoticComponent<
   NavigationMenu: typeof HeaderNavigationMenu
 }
 
-const HeaderRoot = forwardRef<HTMLElement, THeaderProps>(function Header(
+const HeaderRoot = forwardRef<HTMLElement, HeaderProps>(function Header(
   { mode = 'normal', children, className, ...props },
   ref,
 ) {
@@ -79,6 +79,6 @@ const HeaderRoot = forwardRef<HTMLElement, THeaderProps>(function Header(
  * scroll direction. Layout and content come entirely from children. Use
  * `Header.NavigationMenu` for navigation that adapts to compact screens.
  */
-export const Header: THeaderComponent = Object.assign(HeaderRoot, {
+export const Header: HeaderComponent = Object.assign(HeaderRoot, {
   NavigationMenu: HeaderNavigationMenu,
 })

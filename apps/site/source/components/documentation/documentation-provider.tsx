@@ -2,24 +2,24 @@
 
 import { createContext, type ReactElement, type ReactNode, useContext, useMemo } from 'react'
 
-import { buildNavigationTree, listNavigationLeaves } from '#/documentation/navigation.js'
-import type { TDocumentationPage } from '#/documentation/types.js'
+import { buildNavigationTree, listNavigationLeaves } from '#/documentation/navigation.ts'
+import type { DocumentationPage } from '#/documentation/types.ts'
 
-const documentationContext = createContext<readonly TDocumentationPage[] | null>(null)
+const documentationContext = createContext<readonly DocumentationPage[] | null>(null)
 
 /** Hands the list of pages, read on the server, to the components that navigate between them. */
 export function DocumentationProvider({
   pages,
   children,
 }: {
-  pages: readonly TDocumentationPage[]
+  pages: readonly DocumentationPage[]
   children: ReactNode
 }): ReactElement {
   return <documentationContext.Provider value={pages}>{children}</documentationContext.Provider>
 }
 
 /** The pages of the documentation. Must be used inside `DocumentationProvider`. */
-export function useDocumentationPages(): readonly TDocumentationPage[] {
+export function useDocumentationPages(): readonly DocumentationPage[] {
   const pages = useContext(documentationContext)
 
   if (!pages) {

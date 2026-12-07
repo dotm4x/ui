@@ -1,8 +1,9 @@
 import { Combobox as BaseCombobox } from '@base-ui/react/combobox'
-import { forwardRef, type ReactElement, useMemo } from 'react'
+import { forwardRef, type ReactElement, type RefObject, useEffect, useMemo, useRef } from 'react'
 
+import { swapValue } from '../../../internal/helpers/swap-value.js'
 import { Input } from '../../input/input.js'
-import type { TComboboxInputProps, TComboboxOption, TComboboxProps } from '../types.js'
+import type { ComboboxInputProps, ComboboxOption, ComboboxProps } from '../types.js'
 
 export function ComboboxRoot({
   items,
@@ -17,10 +18,10 @@ export function ComboboxRoot({
   required,
   name,
   children,
-}: TComboboxProps): ReactElement {
+}: ComboboxProps): ReactElement {
   const collection = useMemo(
     () =>
-      BaseCombobox.createItems<TComboboxOption, string>(items, {
+      BaseCombobox.createItems<ComboboxOption, string>(items, {
         getValue: (option) => option.value,
         getLabel: (option) => option.label,
       }),
@@ -46,14 +47,82 @@ export function ComboboxRoot({
   )
 }
 
-export const ComboboxInput = forwardRef<HTMLInputElement, TComboboxInputProps>(
+function SwapOnSelect({
+  value,
+  group,
+}: {
+  value: unknown
+  group: RefObject<HTMLDivElement | null>
+}): null {
+  const previous = useRef(value)
+  const shown = useRef('')
+  const end = useRef<() => void>(undefined)
+
+  useEffect(() => {
+    const input = group.current?.querySelector('input')
+
+    if (!input) {
+      return undefined
+    }
+
+    const typed = (): void => {
+      end.current?.()
+      shown.current = input.value
+    }
+
+    shown.current = input.value
+    input.addEventListener('input', typed)
+
+    return () => {
+      input.removeEventListener('input', typed)
+      end.current?.()
+    }
+  }, [group])
+
+  useEffect(() => {
+    const input = group.current?.querySelector('input')
+
+    if (previous.current === value || !input) {
+      return undefined
+    }
+
+    previous.current = value
+    let frame = 0
+    let waited = 0
+    // Base UI writes the label of the new value some frames after this render.
+    const check = (): void => {
+      if (input.value !== shown.current) {
+        end.current?.()
+        end.current = swapValue(input, shown.current, input.value)
+        shown.current = input.value
+      } else if (waited++ < 30) {
+        frame = requestAnimationFrame(check)
+      }
+    }
+
+    frame = requestAnimationFrame(check)
+
+    return () => {
+      cancelAnimationFrame(frame)
+    }
+  }, [value, group])
+
+  return null
+}
+
+export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(
   function ComboboxInput(
     { children, className, description, error, invalid, label, leadingIcon, ...props },
     ref,
   ) {
+    const group = useRef<HTMLDivElement>(null)
+
     // The popup takes the width of the group: the input alone is narrower than the field.
     return (
-      <BaseCombobox.InputGroup className="frontier-combobox__field">
+      <BaseCombobox.InputGroup ref={group} className="frontier-combobox__field">
+        <BaseCombobox.Value>
+          {(value: unknown) => <SwapOnSelect value={value} group={group} />}
+        </BaseCombobox.Value>
         <BaseCombobox.Input
           ref={ref}
           className={className}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "book-search",
+  "description": "Searches a book.",
+  "keywords": ["book search", "find"],
+  "categories": ["content"],
+  "aliases": [],
+  "useCases": []
+}

@@ -41,14 +41,15 @@
   }
 
   .frontier-command__item {
+    box-sizing: border-box;
     position: relative;
     display: flex;
     align-items: center;
     gap: var(--frontier-spacing-3);
     min-height: var(--frontier-item-height);
-    padding: var(--frontier-spacing-2) var(--frontier-spacing-3);
+    padding: var(--frontier-spacing-1) var(--frontier-spacing-3);
     border-radius: var(--frontier-radius-md);
-    font-size: var(--frontier-font-size-md);
+    font-size: var(--frontier-font-size-control);
     line-height: var(--frontier-line-height-tight);
     cursor: pointer;
     user-select: none;

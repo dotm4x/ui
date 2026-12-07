@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "highlighter",
+  "description": "Highlights.",
+  "keywords": ["highlighter", "marker"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": []
+}

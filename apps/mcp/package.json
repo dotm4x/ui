@@ -7,11 +7,13 @@
   "scripts": {
     "generate": "node scripts/generate-content.mjs",
     "predev": "pnpm generate",
-    "dev": "wrangler dev --port 8787",
+    "dev": "wrangler dev --port 8787 --var siteUrl:http://localhost:3000",
     "pretest": "pnpm generate",
     "test": "vitest run",
     "pretypecheck": "pnpm generate",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "predeploy": "pnpm generate",
+    "deploy": "wrangler deploy"
   },
   "dependencies": {
     "@frontier/themes": "workspace:*",
@@ -21,6 +23,7 @@
   },
   "devDependencies": {
     "@types/node": "26.6.6",
+    "typescript": "^6.0.3",
     "vitest": "5.1.0",
     "wrangler": "^4.170.0"
   }

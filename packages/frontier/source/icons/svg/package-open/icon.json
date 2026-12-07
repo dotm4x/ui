@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "package-open",
+  "description": "An opened package.",
+  "keywords": ["package open", "unbox"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": []
+}

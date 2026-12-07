@@ -10,10 +10,10 @@ import {
 } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
-import { type TImageZoomSource, useImageZoomContext } from '../context.js'
-import type { TImageZoomTriggerProps } from '../types.js'
+import { type ImageZoomSource, useImageZoomContext } from '../context.js'
+import type { ImageZoomTriggerProps } from '../types.js'
 
-function readSource(image: HTMLImageElement): TImageZoomSource {
+function readSource(image: HTMLImageElement): ImageZoomSource {
   return {
     alt: image.alt,
     height: image.naturalHeight,
@@ -26,7 +26,7 @@ export function ImageZoomTrigger({
   children,
   className,
   value,
-}: TImageZoomTriggerProps): ReactElement {
+}: ImageZoomTriggerProps): ReactElement {
   const {
     mounted,
     open,

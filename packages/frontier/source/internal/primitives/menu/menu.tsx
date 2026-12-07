@@ -13,23 +13,24 @@ import { Check, ChevronRight, Circle } from '../../../icons/index.js'
 import { omitUndefined } from '../../../internal/helpers/omit-undefined.js'
 import { AnimatedHighlight } from '../animated-highlight/animated-highlight.js'
 import {
+  type FloatingAlign,
+  type FloatingPlacement,
   FloatingPopup,
-  type TFloatingAlign,
-  type TFloatingPlacement,
-  type TFloatingSide,
+  type FloatingSide,
 } from '../floating-popup/floating-popup.js'
+import { StaggerOptions } from '../stagger-options/stagger-options.js'
 
 import '../../styles/floating-surface.css'
 import '../../styles/option-list.css'
 import './menu.css'
 
 /** Side of the trigger where the menu popup is placed. */
-export type TMenuSide = TFloatingSide
+export type MenuSide = FloatingSide
 
 /** Alignment of the menu popup along the chosen side. */
-export type TMenuAlign = TFloatingAlign
+export type MenuAlign = FloatingAlign
 
-export interface TMenuRootProps {
+export interface MenuRootProps {
   /** Controlled open state. */
   open?: boolean | undefined
   /** Initial open state when uncontrolled. */
@@ -39,44 +40,44 @@ export interface TMenuRootProps {
   children?: ReactNode | undefined
 }
 
-export interface TMenuTriggerProps {
+export interface MenuTriggerProps {
   /** Element that toggles the menu. Base UI merges its handlers into it. */
   render: ReactElement
 }
 
-export type TMenuContextTriggerProps = ComponentPropsWithoutRef<typeof BaseContextMenu.Trigger>
+export type MenuContextTriggerProps = ComponentPropsWithoutRef<typeof BaseContextMenu.Trigger>
 
-export type TMenuPopupProps = Omit<ComponentPropsWithoutRef<typeof BaseMenu.Popup>, 'className'> &
-  TFloatingPlacement & {
+export type MenuPopupProps = Omit<ComponentPropsWithoutRef<typeof BaseMenu.Popup>, 'className'> &
+  FloatingPlacement & {
     className?: string | undefined
   }
 
-export type TMenuItemProps = Omit<ComponentPropsWithoutRef<typeof BaseMenu.Item>, 'className'> & {
+export type MenuItemProps = Omit<ComponentPropsWithoutRef<typeof BaseMenu.Item>, 'className'> & {
   className?: string | undefined
 }
 
-export type TMenuCheckboxItemProps = Omit<
+export type MenuCheckboxItemProps = Omit<
   ComponentPropsWithoutRef<typeof BaseMenu.CheckboxItem>,
   'className'
 > & {
   className?: string | undefined
 }
 
-export type TMenuRadioGroupProps = Omit<
+export type MenuRadioGroupProps = Omit<
   ComponentPropsWithoutRef<typeof BaseMenu.RadioGroup>,
   'className'
 > & {
   className?: string | undefined
 }
 
-export type TMenuRadioItemProps = Omit<
+export type MenuRadioItemProps = Omit<
   ComponentPropsWithoutRef<typeof BaseMenu.RadioItem>,
   'className'
 > & {
   className?: string | undefined
 }
 
-export interface TMenuSubmenuRootProps {
+export interface MenuSubmenuRootProps {
   /** Controlled open state of the submenu. */
   open?: boolean | undefined
   /** Initial open state of the submenu when uncontrolled. */
@@ -86,25 +87,25 @@ export interface TMenuSubmenuRootProps {
   children?: ReactNode | undefined
 }
 
-export type TMenuSubmenuTriggerProps = Omit<
+export type MenuSubmenuTriggerProps = Omit<
   ComponentPropsWithoutRef<typeof BaseMenu.SubmenuTrigger>,
   'className'
 > & {
   className?: string | undefined
 }
 
-export type TMenuGroupProps = Omit<ComponentPropsWithoutRef<typeof BaseMenu.Group>, 'className'> & {
+export type MenuGroupProps = Omit<ComponentPropsWithoutRef<typeof BaseMenu.Group>, 'className'> & {
   className?: string | undefined
 }
 
-export type TMenuGroupLabelProps = Omit<
+export type MenuGroupLabelProps = Omit<
   ComponentPropsWithoutRef<typeof BaseMenu.GroupLabel>,
   'className'
 > & {
   className?: string | undefined
 }
 
-export type TMenuSeparatorProps = Omit<
+export type MenuSeparatorProps = Omit<
   ComponentPropsWithoutRef<typeof BaseMenu.Separator>,
   'className'
 > & {
@@ -124,7 +125,7 @@ export function MenuRoot({
   defaultOpen,
   onOpenChange,
   children,
-}: TMenuRootProps): ReactElement {
+}: MenuRootProps): ReactElement {
   return (
     <BaseMenu.Root
       open={open}
@@ -137,7 +138,7 @@ export function MenuRoot({
 }
 
 /** Renders the trigger element, delegating its rendering to Base UI. */
-export function MenuTrigger({ render }: TMenuTriggerProps): ReactElement {
+export function MenuTrigger({ render }: MenuTriggerProps): ReactElement {
   return <BaseMenu.Trigger render={render} />
 }
 
@@ -147,12 +148,12 @@ export function MenuTrigger({ render }: TMenuTriggerProps): ReactElement {
  */
 const MenuSubmenuContext = createContext(false)
 
-type TMenuPopupSurfaceProps = Omit<ComponentPropsWithoutRef<typeof BaseMenu.Popup>, 'className'> & {
+type MenuPopupSurfaceProps = Omit<ComponentPropsWithoutRef<typeof BaseMenu.Popup>, 'className'> & {
   className?: string | undefined
 }
 
 /** The styled popup shared by root menus and context menus. */
-const MenuPopupSurface = forwardRef<HTMLDivElement, TMenuPopupSurfaceProps>(
+const MenuPopupSurface = forwardRef<HTMLDivElement, MenuPopupSurfaceProps>(
   function MenuPopupSurface({ className, children, ...props }, ref) {
     return (
       <BaseMenu.Popup
@@ -163,6 +164,7 @@ const MenuPopupSurface = forwardRef<HTMLDivElement, TMenuPopupSurfaceProps>(
         )}
         {...props}
       >
+        <StaggerOptions />
         <AnimatedHighlight />
         {children}
       </BaseMenu.Popup>
@@ -170,7 +172,7 @@ const MenuPopupSurface = forwardRef<HTMLDivElement, TMenuPopupSurfaceProps>(
   },
 )
 
-export const MenuPopup = forwardRef<HTMLDivElement, TMenuPopupProps>(function MenuPopup(
+export const MenuPopup = forwardRef<HTMLDivElement, MenuPopupProps>(function MenuPopup(
   { side, align, sideOffset = 4, alignOffset, className, children, ...props },
   ref,
 ) {
@@ -196,7 +198,7 @@ export function MenuContextRoot({
   defaultOpen,
   onOpenChange,
   children,
-}: TMenuRootProps): ReactElement {
+}: MenuRootProps): ReactElement {
   return (
     <BaseContextMenu.Root
       open={open}
@@ -209,7 +211,7 @@ export function MenuContextRoot({
 }
 
 /** Region that opens the context menu on right click or long press. */
-export const MenuContextTrigger = forwardRef<HTMLDivElement, TMenuContextTriggerProps>(
+export const MenuContextTrigger = forwardRef<HTMLDivElement, MenuContextTriggerProps>(
   function MenuContextTrigger({ children, ...props }, ref) {
     return (
       <BaseContextMenu.Trigger ref={ref} {...props}>
@@ -223,7 +225,7 @@ export const MenuContextTrigger = forwardRef<HTMLDivElement, TMenuContextTrigger
  * Renders a context menu popup at the pointer. Base UI supplies the default
  * offsets and places submenus beside their trigger.
  */
-export const MenuContextPopup = forwardRef<HTMLDivElement, TMenuPopupSurfaceProps>(
+export const MenuContextPopup = forwardRef<HTMLDivElement, MenuPopupSurfaceProps>(
   function MenuContextPopup({ className, children, ...props }, ref) {
     return (
       <FloatingPopup
@@ -247,7 +249,7 @@ export function MenuSubmenuRoot({
   defaultOpen,
   onOpenChange,
   children,
-}: TMenuSubmenuRootProps): ReactElement {
+}: MenuSubmenuRootProps): ReactElement {
   return (
     <BaseMenu.SubmenuRoot
       open={open}
@@ -260,7 +262,7 @@ export function MenuSubmenuRoot({
 }
 
 /** Styled like a menu item, with a trailing chevron that marks the submenu. */
-export const MenuSubmenuTrigger = forwardRef<HTMLDivElement, TMenuSubmenuTriggerProps>(
+export const MenuSubmenuTrigger = forwardRef<HTMLDivElement, MenuSubmenuTriggerProps>(
   function MenuSubmenuTrigger({ className, children, ...props }, ref) {
     return (
       <BaseMenu.SubmenuTrigger
@@ -278,7 +280,7 @@ export const MenuSubmenuTrigger = forwardRef<HTMLDivElement, TMenuSubmenuTrigger
   },
 )
 
-export const MenuItem = forwardRef<HTMLDivElement, TMenuItemProps>(function MenuItem(
+export const MenuItem = forwardRef<HTMLDivElement, MenuItemProps>(function MenuItem(
   { className, ...props },
   ref,
 ) {
@@ -292,7 +294,7 @@ export const MenuItem = forwardRef<HTMLDivElement, TMenuItemProps>(function Menu
 })
 
 /** A menu item that toggles a checked state and shows a check mark when on. */
-export const MenuCheckboxItem = forwardRef<HTMLDivElement, TMenuCheckboxItemProps>(
+export const MenuCheckboxItem = forwardRef<HTMLDivElement, MenuCheckboxItemProps>(
   function MenuCheckboxItem({ className, children, ...props }, ref) {
     return (
       <BaseMenu.CheckboxItem
@@ -313,7 +315,7 @@ export const MenuCheckboxItem = forwardRef<HTMLDivElement, TMenuCheckboxItemProp
 )
 
 /** Groups radio items so that exactly one of them is checked at a time. */
-export const MenuRadioGroup = forwardRef<HTMLDivElement, TMenuRadioGroupProps>(
+export const MenuRadioGroup = forwardRef<HTMLDivElement, MenuRadioGroupProps>(
   function MenuRadioGroup({ className, ...props }, ref) {
     return (
       <BaseMenu.RadioGroup
@@ -326,7 +328,7 @@ export const MenuRadioGroup = forwardRef<HTMLDivElement, TMenuRadioGroupProps>(
 )
 
 /** A menu item within a `MenuRadioGroup` that shows a dot when selected. */
-export const MenuRadioItem = forwardRef<HTMLDivElement, TMenuRadioItemProps>(function MenuRadioItem(
+export const MenuRadioItem = forwardRef<HTMLDivElement, MenuRadioItemProps>(function MenuRadioItem(
   { className, children, ...props },
   ref,
 ) {
@@ -347,7 +349,7 @@ export const MenuRadioItem = forwardRef<HTMLDivElement, TMenuRadioItemProps>(fun
   )
 })
 
-export const MenuGroup = forwardRef<HTMLDivElement, TMenuGroupProps>(function MenuGroup(
+export const MenuGroup = forwardRef<HTMLDivElement, MenuGroupProps>(function MenuGroup(
   { className, ...props },
   ref,
 ) {
@@ -360,7 +362,7 @@ export const MenuGroup = forwardRef<HTMLDivElement, TMenuGroupProps>(function Me
   )
 })
 
-export const MenuGroupLabel = forwardRef<HTMLDivElement, TMenuGroupLabelProps>(
+export const MenuGroupLabel = forwardRef<HTMLDivElement, MenuGroupLabelProps>(
   function MenuGroupLabel({ className, ...props }, ref) {
     return (
       <BaseMenu.GroupLabel
@@ -372,7 +374,7 @@ export const MenuGroupLabel = forwardRef<HTMLDivElement, TMenuGroupLabelProps>(
   },
 )
 
-export const MenuSeparator = forwardRef<HTMLDivElement, TMenuSeparatorProps>(function MenuSeparator(
+export const MenuSeparator = forwardRef<HTMLDivElement, MenuSeparatorProps>(function MenuSeparator(
   { className, ...props },
   ref,
 ) {

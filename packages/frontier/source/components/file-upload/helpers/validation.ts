@@ -1,15 +1,15 @@
 /** Reason a file was not added to the selection. */
-export type TFileUploadRejectionCode =
+export type FileUploadRejectionCode =
   'invalid-type' | 'file-too-large' | 'file-too-small' | 'duplicate-file' | 'too-many-files'
 
 /** A file that failed validation, with the reason it was rejected. */
-export interface TFileUploadRejection {
+export interface FileUploadRejection {
   file: File
-  code: TFileUploadRejectionCode
+  code: FileUploadRejectionCode
 }
 
 /** Constraints applied to every selection, from either the picker or a drop. */
-export interface TFileUploadConstraints {
+export interface FileUploadConstraints {
   multiple: boolean
   accept?: string | undefined
   maxFiles?: number | undefined
@@ -18,18 +18,9 @@ export interface TFileUploadConstraints {
 }
 
 /** Result of applying a new selection to the current files. */
-export interface TFileUploadSelectionResult {
+export interface FileUploadSelectionResult {
   files: File[]
-  rejections: TFileUploadRejection[]
-}
-
-/** Human-readable message for each rejection code. */
-export const fileUploadRejectionMessages: { [TKey in TFileUploadRejectionCode]: string } = {
-  'invalid-type': 'This file type is not supported.',
-  'file-too-large': 'This file is larger than the maximum size.',
-  'file-too-small': 'This file is smaller than the minimum size.',
-  'duplicate-file': 'This file has already been selected.',
-  'too-many-files': 'The maximum number of files has been reached.',
+  rejections: FileUploadRejection[]
 }
 
 /** Identifies a file for duplicate detection and list keys. */
@@ -104,17 +95,17 @@ export function mightAcceptDraggedType(type: string, accept: string | undefined)
 export function resolveFileSelection(
   current: readonly File[],
   incoming: readonly File[],
-  constraints: TFileUploadConstraints,
-): TFileUploadSelectionResult {
+  constraints: FileUploadConstraints,
+): FileUploadSelectionResult {
   const { accept, maxFileSize, maxFiles, minFileSize, multiple } = constraints
   const limit = multiple ? (maxFiles ?? Number.POSITIVE_INFINITY) : 1
   const files = [...current]
   const keys = new Set(files.map(getStableFileKey))
-  const rejections: TFileUploadRejection[] = []
+  const rejections: FileUploadRejection[] = []
   let replaced = false
 
   for (const file of incoming) {
-    const reject = (code: TFileUploadRejectionCode) => rejections.push({ file, code })
+    const reject = (code: FileUploadRejectionCode) => rejections.push({ file, code })
 
     if (!matchesAccept(file, accept)) {
       reject('invalid-type')
@@ -184,7 +175,7 @@ export function formatFileSize(bytes: number): string {
 
 /** Summarizes the selection constraints for display in the dropzone. */
 export function describeFileConstraints(
-  constraints: Pick<TFileUploadConstraints, 'accept' | 'maxFileSize' | 'maxFiles' | 'multiple'>,
+  constraints: Pick<FileUploadConstraints, 'accept' | 'maxFileSize' | 'maxFiles' | 'multiple'>,
 ): string {
   const parts: string[] = []
 

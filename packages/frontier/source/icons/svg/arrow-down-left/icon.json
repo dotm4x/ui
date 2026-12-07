@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "arrow-down-left",
+  "description": "Points down left.",
+  "keywords": ["arrow down left", "direction"],
+  "categories": ["arrows"],
+  "aliases": [],
+  "useCases": []
+}

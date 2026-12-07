@@ -1,22 +1,24 @@
 import { type CSSProperties, forwardRef } from 'react'
 
 import { classNames } from '../../internal/helpers/class-names.js'
-import type { TCssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
+import type { CssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
+import { useMessages } from '../../internal/i18n/messages.js'
 
 import { detectCreditCardBrand } from './helpers/detect-brand.js'
 import { formatCardNumber, getLastDigits } from './helpers/format-number.js'
+import { messages } from './messages.js'
 import { BrandLogo } from './parts/brand-logo.js'
 import { ContactlessIcon } from './parts/contactless-icon.js'
-import type { TCreditCardBrand, TCreditCardProps } from './types.js'
+import type { CreditCardBrand, CreditCardProps } from './types.js'
 
 import './credit-card.css'
 
 export { detectCreditCardBrand } from './helpers/detect-brand.js'
 export type {
-  TCreditCardBrand,
-  TCreditCardProps,
-  TCreditCardSize,
-  TCreditCardVariant,
+  CreditCardBrand,
+  CreditCardProps,
+  CreditCardSize,
+  CreditCardVariant,
 } from './types.js'
 
 const brandNames = {
@@ -29,14 +31,14 @@ const brandNames = {
   diners: 'Diners Club',
   maestro: 'Maestro',
   generic: 'Credit',
-} as const satisfies { [TBrand in TCreditCardBrand]: string }
+} as const satisfies { [TBrand in CreditCardBrand]: string }
 
 /**
  * Renders the face of a payment card: issuer, network logo, number, holder,
  * and expiry. It is a display only and never handles a full card number
  * beyond printing it, so it is masked unless `masked` is `false`.
  */
-export const CreditCard = forwardRef<HTMLDivElement, TCreditCardProps>(function CreditCard(
+export const CreditCard = forwardRef<HTMLDivElement, CreditCardProps>(function CreditCard(
   {
     accent,
     brand = 'auto',
@@ -56,12 +58,13 @@ export const CreditCard = forwardRef<HTMLDivElement, TCreditCardProps>(function 
   },
   ref,
 ) {
+  const text = useMessages(messages)
   const resolvedBrand = brand === 'auto' ? detectCreditCardBrand(number) : brand
   const lastDigits = getLastDigits(number)
   const label = lastDigits
     ? `${brandNames[resolvedBrand]} card ending in ${lastDigits}`
     : `${brandNames[resolvedBrand]} card`
-  const accentStyle: (CSSProperties & TCssCustomProperties) | undefined =
+  const accentStyle: (CSSProperties & CssCustomProperties) | undefined =
     accent === undefined ? undefined : { '--_credit-card-accent': accent }
   const classes = classNames(
     'frontier-credit-card',
@@ -98,7 +101,7 @@ export const CreditCard = forwardRef<HTMLDivElement, TCreditCardProps>(function 
                 <span
                   className="frontier-credit-card__number"
                   role="img"
-                  aria-label={`Card number ending in ${lastDigits}`}
+                  aria-label={text.endingIn(lastDigits)}
                 >
                   {formatCardNumber(number, resolvedBrand, true)}
                 </span>

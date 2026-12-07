@@ -7,24 +7,24 @@ import {
   SheetHeader,
   SheetTitle,
 } from './parts/sections.js'
-import type { TSheetProps } from './types.js'
+import type { SheetProps } from './types.js'
 
 import './sheet.css'
 
 export type {
-  TSheetCloseProps,
-  TSheetContentProps,
-  TSheetDescriptionProps,
-  TSheetFooterProps,
-  TSheetHeaderProps,
-  TSheetProps,
-  TSheetSide,
-  TSheetSize,
-  TSheetTitleProps,
-  TSheetTriggerProps,
+  SheetCloseProps,
+  SheetContentProps,
+  SheetDescriptionProps,
+  SheetFooterProps,
+  SheetHeaderProps,
+  SheetProps,
+  SheetSide,
+  SheetSize,
+  SheetTitleProps,
+  SheetTriggerProps,
 } from './types.js'
 
-export interface TSheetComponent extends React.FC<TSheetProps> {
+export interface SheetComponent extends React.FC<SheetProps> {
   /** Renders the trigger element that opens the sheet. */
   Trigger: typeof SheetTrigger
   /** Renders the modal sheet surface and backdrop. */
@@ -46,7 +46,7 @@ export interface TSheetComponent extends React.FC<TSheetProps> {
  * `Sheet.Content`, `Sheet.Header`, `Sheet.Title`, `Sheet.Description`,
  * `Sheet.Footer`, and `Sheet.Close` inside the root.
  */
-export const Sheet: TSheetComponent = Object.assign(SheetRoot, {
+export const Sheet: SheetComponent = Object.assign(SheetRoot, {
   Trigger: SheetTrigger,
   Content: SheetContent,
   Header: SheetHeader,

@@ -48,9 +48,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -60,7 +60,7 @@ export const Default: TStory = {
   },
 }
 
-export const Minimal: TStory = {
+export const Minimal: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -75,7 +75,7 @@ export const Minimal: TStory = {
   ),
 }
 
-export const HeaderOnly: TStory = {
+export const HeaderOnly: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -93,7 +93,7 @@ export const HeaderOnly: TStory = {
   ),
 }
 
-export const Flush: TStory = {
+export const Flush: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -125,7 +125,7 @@ export const Flush: TStory = {
   ),
 }
 
-export const Semantic: TStory = {
+export const Semantic: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -155,7 +155,7 @@ export const Semantic: TStory = {
   ),
 }
 
-export const Modes: TStory = {
+export const Modes: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -187,7 +187,7 @@ export const Modes: TStory = {
   ),
 }
 
-export const Narrow: TStory = {
+export const Narrow: StoryCase = {
   parameters: {
     docs: {
       description: {

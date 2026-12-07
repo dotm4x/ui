@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useEffect, useState } from 'react'
 
-import { Progress, type TProgressProps } from './progress.js'
+import { Progress, type ProgressProps } from './progress.js'
 
 const meta = {
   parameters: {
@@ -15,19 +15,19 @@ const meta = {
     value: 40,
   },
   decorators: [
-    (TStory) => (
+    (StoryCase) => (
       <div style={{ width: 320 }}>
-        <TStory />
+        <StoryCase />
       </div>
     ),
   ],
-} satisfies Meta<TProgressProps>
+} satisfies Meta<ProgressProps>
 
 export default meta
 
-type TStory = StoryObj<TProgressProps>
+type StoryCase = StoryObj<ProgressProps>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -37,7 +37,7 @@ export const Default: TStory = {
   },
 }
 
-export const Indeterminate: TStory = {
+export const Indeterminate: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -51,7 +51,7 @@ export const Indeterminate: TStory = {
   },
 }
 
-export const Values: TStory = {
+export const Values: StoryCase = {
   parameters: { docs: { description: { story: 'Shows the values example of the progress.' } } },
   render: () => (
     <div style={{ display: 'grid', gap: 16 }}>
@@ -63,7 +63,7 @@ export const Values: TStory = {
   ),
 }
 
-export const ZeroAndComplete: TStory = {
+export const ZeroAndComplete: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the zero and complete example of the progress.' } },
   },
@@ -75,7 +75,7 @@ export const ZeroAndComplete: TStory = {
   ),
 }
 
-export const CustomMaximum: TStory = {
+export const CustomMaximum: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the custom maximum example of the progress.' } },
   },
@@ -87,7 +87,7 @@ export const CustomMaximum: TStory = {
   ),
 }
 
-export const Sizes: TStory = {
+export const Sizes: StoryCase = {
   parameters: { docs: { description: { story: 'Shows the sizes example of the progress.' } } },
   render: () => (
     <div style={{ display: 'grid', gap: 16 }}>
@@ -98,22 +98,7 @@ export const Sizes: TStory = {
   ),
 }
 
-export const CustomAppearance: TStory = {
-  parameters: {
-    docs: { description: { story: 'Shows the custom appearance example of the progress.' } },
-  },
-  render: () => (
-    <div style={{ display: 'grid', gap: 16 }}>
-      <Progress aria-label="Custom thickness" thickness={12} value={55} />
-      <Progress aria-label="Success color" color="success" trackColor="strong" value={75} />
-      <Progress aria-label="Danger color" color="danger" value={30} />
-      <Progress aria-label="Square corners" radius={0} value={45} />
-      <Progress aria-label="Custom color" color="#0ea5e9" radius="md" value={80} />
-    </div>
-  ),
-}
-
-export const AnimationDisabled: TStory = {
+export const AnimationDisabled: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the animation disabled example of the progress.' } },
   },
@@ -125,7 +110,7 @@ export const AnimationDisabled: TStory = {
   ),
 }
 
-export const Circular: TStory = {
+export const Circular: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -135,12 +120,12 @@ export const Circular: TStory = {
   },
   args: {
     'aria-label': 'Task progress',
-    variant: 'circular',
+    shape: 'circular',
     value: 65,
   },
 }
 
-export const CircularIndeterminate: TStory = {
+export const CircularIndeterminate: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -150,22 +135,22 @@ export const CircularIndeterminate: TStory = {
   },
   args: {
     'aria-label': 'Loading',
-    variant: 'circular',
+    shape: 'circular',
     value: undefined,
   },
 }
 
-export const Variants: TStory = {
+export const Variants: StoryCase = {
   parameters: { docs: { description: { story: 'Shows the variants example of the progress.' } } },
   render: () => (
     <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
       <Progress aria-label="Linear progress" value={65} />
-      <Progress aria-label="Circular progress" variant="circular" value={65} />
+      <Progress aria-label="Circular progress" shape="circular" value={65} />
     </div>
   ),
 }
 
-export const CircularValues: TStory = {
+export const CircularValues: StoryCase = {
   parameters: {
     docs: { description: { story: 'Shows the circular values example of the progress.' } },
   },
@@ -178,64 +163,16 @@ export const CircularValues: TStory = {
         gap: 24,
       }}
     >
-      <Progress aria-label="Not started" variant="circular" value={0} />
-      <Progress aria-label="Quarter complete" variant="circular" value={25} />
-      <Progress aria-label="Half complete" variant="circular" value={50} />
-      <Progress aria-label="Three quarters complete" variant="circular" value={75} />
-      <Progress aria-label="Complete" variant="circular" value={100} />
+      <Progress aria-label="Not started" shape="circular" value={0} />
+      <Progress aria-label="Quarter complete" shape="circular" value={25} />
+      <Progress aria-label="Half complete" shape="circular" value={50} />
+      <Progress aria-label="Three quarters complete" shape="circular" value={75} />
+      <Progress aria-label="Complete" shape="circular" value={100} />
     </div>
   ),
 }
 
-export const CircularSizes: TStory = {
-  parameters: {
-    docs: { description: { story: 'Shows the circular sizes example of the progress.' } },
-  },
-  render: () => (
-    <div
-      style={{
-        display: 'flex',
-        flexWrap: 'wrap',
-        alignItems: 'center',
-        gap: 24,
-      }}
-    >
-      <Progress aria-label="Small ring" size="small" value={60} variant="circular" />
-      <Progress aria-label="Medium ring" size="medium" value={60} variant="circular" />
-      <Progress aria-label="Large ring" size="large" value={60} variant="circular" />
-      <Progress aria-label="48 pixel ring" size={48} thickness={6} value={60} variant="circular" />
-    </div>
-  ),
-}
-
-export const CircularAppearance: TStory = {
-  parameters: {
-    docs: { description: { story: 'Shows the circular appearance example of the progress.' } },
-  },
-  render: () => (
-    <div
-      style={{
-        display: 'flex',
-        flexWrap: 'wrap',
-        alignItems: 'center',
-        gap: 24,
-      }}
-    >
-      <Progress aria-label="Thick ring" size={64} thickness={10} value={55} variant="circular" />
-      <Progress
-        aria-label="Success ring"
-        color="success"
-        trackColor="strong"
-        value={75}
-        variant="circular"
-      />
-      <Progress aria-label="Danger ring" color="danger" value={30} variant="circular" />
-      <Progress aria-label="Custom color ring" color="#0ea5e9" value={80} variant="circular" />
-    </div>
-  ),
-}
-
-export const CircularAnimationDisabled: TStory = {
+export const CircularAnimationDisabled: StoryCase = {
   parameters: {
     docs: {
       description: { story: 'Shows the circular animation disabled example of the progress.' },
@@ -247,24 +184,24 @@ export const CircularAnimationDisabled: TStory = {
         animation="none"
         aria-label="Determinate ring without animation"
         value={70}
-        variant="circular"
+        shape="circular"
       />
       <Progress
         animation="none"
         aria-label="Indeterminate ring without animation"
         value={undefined}
-        variant="circular"
+        shape="circular"
       />
     </div>
   ),
 }
 
-interface TUploadExampleProps {
+interface UploadExampleProps {
   readonly fileName: string
   readonly totalBytes: number
 }
 
-function UploadExample({ fileName, totalBytes }: TUploadExampleProps) {
+function UploadExample({ fileName, totalBytes }: UploadExampleProps) {
   const [uploadedBytes, setUploadedBytes] = useState(0)
   const completeState = uploadedBytes >= totalBytes
 
@@ -289,7 +226,7 @@ function UploadExample({ fileName, totalBytes }: TUploadExampleProps) {
       <div style={{ display: 'flex', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <div aria-hidden="true">
-            <Progress max={totalBytes} size="small" value={uploadedBytes} variant="circular" />
+            <Progress max={totalBytes} size="small" value={uploadedBytes} shape="circular" />
           </div>
           <span>{fileName}</span>
         </div>
@@ -309,7 +246,7 @@ function UploadExample({ fileName, totalBytes }: TUploadExampleProps) {
   )
 }
 
-export const Upload: TStory = {
+export const Upload: StoryCase = {
   parameters: {
     docs: {
       description: {

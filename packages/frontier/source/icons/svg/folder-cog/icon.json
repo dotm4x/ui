@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "folder-cog",
+  "description": "Settings of a folder.",
+  "keywords": ["folder cog", "settings"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": []
+}

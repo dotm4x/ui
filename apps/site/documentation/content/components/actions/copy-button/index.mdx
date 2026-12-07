@@ -1,6 +1,7 @@
 ---
 title: Copy button
 description: Copies a piece of text to the clipboard and confirms that it worked.
+tags: [clipboard, copy, share]
 ---
 
 ## Usage
@@ -19,6 +20,8 @@ Use a copy button next to text that people need to reuse, such as a command, a l
 
 ### Default
 
+Pressing it writes the value to the clipboard, and the button changes for a moment to confirm it before going back.
+
 <Demo name="default" />
 
 ### Custom labels
@@ -35,6 +38,8 @@ Hide the text with `showLabel={false}`. The label still names the button for ass
 
 ### Variants
 
+`variant` sets how much the button stands out.
+
 <Demo name="variants" />
 
 ### Callbacks
@@ -43,26 +48,23 @@ Hide the text with `showLabel={false}`. The label still names the button for ass
 
 <Demo name="callbacks" />
 
-## API reference
+### Icons and timing
+
+`icon` and `copiedIcon` change the pictures, `timeout` sets how long the confirmation stays, and `size` and `disabled` work as in a button.
+
+<Demo name="custom" />
+
+## Parts
 
 ### CopyButton
 
 Renders a [Button](/documentation/components/button) that copies `value`. It forwards the attributes of a button, except `children` and `onClick`. The table lists the props `CopyButton` adds or changes.
 
-| Prop          | Type                                                                       | Default    | Description                                       |
-| ------------- | -------------------------------------------------------------------------- | ---------- | ------------------------------------------------- |
-| `value`       | `string`                                                                   | —          | Text copied to the clipboard.                     |
-| `label`       | `string`                                                                   | `'Copy'`   | Label before copying.                             |
-| `copiedLabel` | `string`                                                                   | `'Copied'` | Label after copying.                              |
-| `timeout`     | `number`                                                                   | `1600`     | How long the copied state shows, in milliseconds. |
-| `showLabel`   | `boolean`                                                                  | `true`     | Whether the text label shows beside the icon.     |
-| `icon`        | `ReactNode`                                                                | Copy icon  | Icon shown before copying.                        |
-| `copiedIcon`  | `ReactNode`                                                                | Check icon | Icon shown after copying.                         |
-| `onCopy`      | `(value: string) => void`                                                  | —          | Called after a successful copy.                   |
-| `onError`     | `(error: unknown) => void`                                                 | —          | Called when copying fails.                        |
-| `size`        | `'small' \| 'medium' \| 'large' \| 'icon' \| 'icon-small' \| 'icon-large'` | `'small'`  | Button size.                                      |
-| `variant`     | `'primary' \| 'secondary' \| 'outline' \| 'ghost' \| 'danger'`             | `'ghost'`  | Visual appearance.                                |
-| `type`        | `'button' \| 'submit' \| 'reset'`                                          | `'button'` | Native button type.                               |
+<ApiProps of="CopyButton" />
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

@@ -1,6 +1,7 @@
 ---
 title: Callout
 description: A message inside the page that draws attention to something people should know.
+tags: [note, tip, warning, alert]
 ---
 
 ## Usage
@@ -25,17 +26,35 @@ export function Example() {
 
 Use a callout for a message that belongs to the content around it, such as a note, a warning, or the result of an action. It stays in the page until the content changes. For a message that appears and goes away on its own, use a [toast](/documentation/components/toast).
 
+## Anatomy
+
+```tsx
+<Callout>
+  <Callout.Icon />
+  <Callout.Content>
+    <Callout.Title />
+    <Callout.Actions />
+  </Callout.Content>
+</Callout>
+```
+
 ## Examples
 
 ### Default
+
+It stays where you place it, next to what it is about, and does not interrupt what people are doing.
 
 <Demo name="default" />
 
 ### Tones
 
+`variant` says how serious it is.
+
 <Demo name="tones" />
 
 ### With actions
+
+Actions for what to do about it.
 
 <Demo name="withActions" />
 
@@ -51,19 +70,13 @@ The role decides how assistive technology announces the callout.
 
 <Demo name="roles" />
 
-## API reference
+## Parts
 
 ### Callout
 
 Renders a `<div>` that holds the message. It forwards its ref and the attributes of a `<div>`. The table lists the props `Callout` adds.
 
-| Prop           | Type                                           | Default     | Description                                                                   |
-| -------------- | ---------------------------------------------- | ----------- | ----------------------------------------------------------------------------- |
-| `tone`         | `'info' \| 'success' \| 'warning' \| 'danger'` | `'info'`    | Meaning of the message.                                                       |
-| `role`         | `'note' \| 'alert' \| 'status'`                | `'note'`    | How assistive technology announces it. Use `alert` only for urgent messages.  |
-| `onDismiss`    | `() => void`                                   | —           | Shows a button that dismisses the message, and calls this when it is pressed. |
-| `dismissLabel` | `string`                                       | `'Dismiss'` | Name of the dismiss button.                                                   |
-| `children`     | `ReactNode`                                    | —           | The parts of the callout.                                                     |
+<ApiProps of="Callout" />
 
 ### Callout.Icon
 
@@ -77,13 +90,15 @@ Groups the title, the text, and the actions. It renders a `<div>` and accepts it
 
 Renders the title.
 
-| Prop | Type                                   | Default | Description              |
-| ---- | -------------------------------------- | ------- | ------------------------ |
-| `as` | `'p' \| 'div' \| 'h2' \| 'h3' \| 'h4'` | `'p'`   | Element that it renders. |
+<ApiProps of="Callout.Title" />
 
 ### Callout.Actions
 
 Groups the actions of the callout. It renders a `<div>` and accepts its attributes.
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 
@@ -92,7 +107,7 @@ Groups the actions of the callout. It renders a `<div>` and accepts its attribut
   an action, and `alert` only for urgent messages that need attention at once.
 </Callout>
 
-- The icon is hidden from assistive technology, so the tone must also be clear from the text.
-- Do not use color as the only sign of the tone. Write a title that says it.
+- The icon is hidden from assistive technology, so the variant must also be clear from the text.
+- Do not use color as the only sign of the variant. Write a title that says it.
 - The dismiss button is a native button with a name, "Dismiss" by default. Change it for other languages with `dismissLabel`. When the message is dismissed, move the focus to something sensible, because the button that had it is gone.
 - Use a heading element for the title when it should appear in the outline of the page.

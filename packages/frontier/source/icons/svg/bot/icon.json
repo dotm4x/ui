@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "bot",
+  "description": "Marks an assistant, agent, or automation.",
+  "keywords": ["bot", "robot", "ai", "agent", "assistant"],
+  "categories": ["ui"],
+  "aliases": ["robot"],
+  "useCases": ["AI assistant", "agent", "automation"]
+}

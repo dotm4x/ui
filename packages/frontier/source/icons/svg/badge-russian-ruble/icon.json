@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "badge-russian-ruble",
+  "description": "A russian ruble badge.",
+  "keywords": ["badge russian ruble", "price", "currency"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": []
+}

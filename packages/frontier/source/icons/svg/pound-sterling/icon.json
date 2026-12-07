@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "pound-sterling",
+  "description": "Pounds.",
+  "keywords": ["pound sterling", "currency"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": []
+}

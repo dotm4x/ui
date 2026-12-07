@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "kanban",
+  "description": "A board of columns.",
+  "keywords": ["kanban", "board", "tasks"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": []
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "arrow-left-to-line",
+  "description": "Goes left to the end.",
+  "keywords": ["arrow left to line", "end"],
+  "categories": ["arrows"],
+  "aliases": [],
+  "useCases": []
+}

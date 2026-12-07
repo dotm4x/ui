@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "globe",
+  "description": "The world.",
+  "keywords": ["globe", "web", "language"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": []
+}

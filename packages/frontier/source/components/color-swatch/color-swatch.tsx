@@ -1,23 +1,23 @@
 import { forwardRef } from 'react'
 
 import { classNames } from '../../internal/helpers/class-names.js'
-import type { TCssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
+import type { CssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
 
-import type { TColorSwatchProps } from './types.js'
+import type { ColorSwatchProps } from './types.js'
 
 import './color-swatch.css'
 
-export type { TColorSwatchProps } from './types.js'
+export type { ColorSwatchProps } from './types.js'
 
 /**
  * Shows a color as a small circle. A color that is see-through shows a checkerboard behind it, so
  * the transparency is visible. It forwards its ref and the attributes of a `span`.
  */
-export const ColorSwatch = forwardRef<HTMLSpanElement, TColorSwatchProps>(function ColorSwatch(
-  { className, color, label, size = 'md', style, ...props },
+export const ColorSwatch = forwardRef<HTMLSpanElement, ColorSwatchProps>(function ColorSwatch(
+  { className, color, label, size = 'medium', style, ...props },
   ref,
 ) {
-  const customProperties: TCssCustomProperties = { '--_color': color }
+  const customProperties: CssCustomProperties = { '--_color': color }
 
   return (
     <span

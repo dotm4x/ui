@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "monitor-smartphone",
+  "description": "Screens together.",
+  "keywords": ["monitor smartphone", "responsive"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": []
+}

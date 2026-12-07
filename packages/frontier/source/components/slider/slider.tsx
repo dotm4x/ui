@@ -3,19 +3,20 @@ import { type CSSProperties, forwardRef, useCallback, useId, useState } from 're
 
 import { classNames } from '../../internal/helpers/class-names.js'
 import { getPressMoveProps } from '../../internal/helpers/press-move.js'
+import { useLocale } from '../../internal/i18n/context.js'
 
 import { getMarkPercentage, getSliderMarks, hasMarkLabel, isMarkActive } from './helpers/marks.js'
-import type { TSliderProps, TSliderValue } from './types.js'
+import type { SliderProps, SliderValue } from './types.js'
 
 import './slider.css'
 
-export type { TSliderMark, TSliderProps, TSliderValue } from './types.js'
+export type { SliderMark, SliderProps, SliderValue } from './types.js'
 
 /**
  * Renders an accessible, single-value or range slider. Base UI manages value
  * state, thumb interaction, collision handling, keyboard behavior, and forms.
  */
-export const Slider = forwardRef<HTMLDivElement, TSliderProps>(function Slider(
+export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
   {
     'aria-describedby': ariaDescribedBy,
     'aria-label': ariaLabel,
@@ -34,7 +35,7 @@ export const Slider = forwardRef<HTMLDivElement, TSliderProps>(function Slider(
     invalid = false,
     label,
     largeStep,
-    locale,
+    locale: localeProp,
     max = 100,
     min = 0,
     minStepsBetweenValues,
@@ -56,6 +57,8 @@ export const Slider = forwardRef<HTMLDivElement, TSliderProps>(function Slider(
   },
   ref,
 ) {
+  const providedLocale = useLocale()
+  const locale = localeProp ?? providedLocale
   const generatedId = useId()
   const sliderId = id ?? generatedId
   const descriptionPresent =
@@ -79,7 +82,7 @@ export const Slider = forwardRef<HTMLDivElement, TSliderProps>(function Slider(
   }
 
   const resolvedMarks = getSliderMarks(marks, markInterval, min, max)
-  const [uncontrolledValue, setUncontrolledValue] = useState<TSliderValue>(
+  const [uncontrolledValue, setUncontrolledValue] = useState<SliderValue>(
     () => defaultValue ?? (rangeState ? [min, max] : min),
   )
   const currentValue = value ?? uncontrolledValue
@@ -220,7 +223,7 @@ export const Slider = forwardRef<HTMLDivElement, TSliderProps>(function Slider(
   }
 
   return (
-    <BaseSlider.Root<TSliderValue>
+    <BaseSlider.Root<SliderValue>
       {...props}
       {...getPressMoveProps(props)}
       ref={ref}

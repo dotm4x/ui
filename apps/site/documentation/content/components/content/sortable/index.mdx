@@ -1,6 +1,7 @@
 ---
 title: Sortable
 description: A list that people put in order, by dragging or with the keyboard.
+tags: [drag and drop, reorder, list]
 ---
 
 ## Usage
@@ -26,36 +27,52 @@ A sortable list lets people choose the order of a few things, such as tasks, col
 
 The list is controlled: keep the order in your state, and render one `Sortable.Item` for each value, in that order. Each value must be different from the others.
 
+## Anatomy
+
+```tsx
+<Sortable>
+  <Sortable.Item />
+</Sortable>
+```
+
 ## Examples
 
 ### Default
+
+Give every item a stable value, and keep the new order in your state when it changes.
 
 <Demo name="default" />
 
 ### Horizontal
 
+The items in a row.
+
 <Demo name="horizontal" />
 
-## API reference
+## Parts
 
 ### Sortable
 
 It accepts the attributes of a `ul`.
 
-| Prop            | Type                         | Default      | Description                |
-| --------------- | ---------------------------- | ------------ | -------------------------- |
-| `value`         | `readonly TValue[]`          | —            | The items, in their order. |
-| `onValueChange` | `(value: TValue[]) => void`  | —            | Called with the new order. |
-| `orientation`   | `'vertical' \| 'horizontal'` | `'vertical'` | Axis of the list.          |
-| `disabled`      | `boolean`                    | `false`      | Keeps the order as it is.  |
+<ApiProps of="Sortable" />
 
 ### Sortable.Item
 
-| Prop       | Type        | Default | Description                            |
-| ---------- | ----------- | ------- | -------------------------------------- |
-| `value`    | `TValue`    | —       | The value that the item stands for.    |
-| `label`    | `string`    | —       | Name of the item, for screen readers.  |
-| `children` | `ReactNode` | `label` | What the item shows beside its handle. |
+<ApiProps of="Sortable.Item" />
+
+## Types
+
+<ApiTypes />
+
+## Keyboard
+
+| Key          | Action                   |
+| ------------ | ------------------------ |
+| Space, Enter | Pick up or drop the item |
+| Arrow keys   | Move the picked item     |
+| Home, End    | Take it to the ends      |
+| Escape       | Put it back              |
 
 ## Accessibility
 

@@ -1,8 +1,8 @@
 import type { ReactElement } from 'react'
 
-import type { TExampleProps } from '../types.js'
+import type { ExampleProps } from '../types.ts'
 
-export default function ShapeNestedRadius({ side }: TExampleProps): ReactElement {
+export default function ShapeNestedRadius({ side }: ExampleProps): ReactElement {
   return (
     <div
       style={{

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "circle-pause",
+  "description": "Pauses.",
+  "keywords": ["circle pause", "wait"],
+  "categories": ["actions"],
+  "aliases": ["pause-circle"],
+  "useCases": []
+}

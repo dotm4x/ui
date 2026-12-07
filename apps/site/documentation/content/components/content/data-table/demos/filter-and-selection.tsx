@@ -1,19 +1,19 @@
 import { DataTable, DataTableColumnHeader } from '@rayscale/frontier'
-import type { ColumnDef, TDataTableFeatures } from '@rayscale/frontier'
+import type { ColumnDef, DataTableFeatures } from '@rayscale/frontier'
 
-interface TPerson {
+interface Person {
   name: string
   role: string
 }
 
-const people: TPerson[] = [
+const people: Person[] = [
   { name: 'Ana', role: 'Designer' },
   { name: 'Jorge', role: 'Engineer' },
   { name: 'Kim', role: 'Engineer' },
   { name: 'Dana', role: 'Writer' },
 ]
 
-const columns: ColumnDef<TDataTableFeatures, TPerson>[] = [
+const columns: ColumnDef<DataTableFeatures, Person>[] = [
   {
     accessorKey: 'name',
     filterFn: 'includesString',

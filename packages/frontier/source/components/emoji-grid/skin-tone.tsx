@@ -4,16 +4,16 @@ import { type ReactElement, useState } from 'react'
 import { Button } from '../button/button.js'
 import { Popover } from '../popover/popover.js'
 
-import type { TEmojiGridLabels, TEmojiSkinTone } from './types.js'
+import type { EmojiGridLabels, EmojiSkinTone } from './types.js'
 
-interface TSkinToneProps {
-  labels: TEmojiGridLabels
-  onChange: (skinTone: TEmojiSkinTone) => void
-  value: TEmojiSkinTone
+interface SkinToneProps {
+  labels: EmojiGridLabels
+  onChange: (skinTone: EmojiSkinTone) => void
+  value: EmojiSkinTone
 }
 
 /** A button with a hand in the current tone, which opens the other tones. */
-export function SkinTone({ labels, onChange, value }: TSkinToneProps): ReactElement {
+export function SkinTone({ labels, onChange, value }: SkinToneProps): ReactElement {
   const [open, setOpen] = useState(false)
 
   return (

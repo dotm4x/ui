@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react'
 
-export interface TPaginationContextValue {
+export interface PaginationContextValue {
   currentPage: number
   pageCount: number
   siblingCount: number
@@ -8,9 +8,9 @@ export interface TPaginationContextValue {
   goToPage: (page: number) => void
 }
 
-export const paginationContext = createContext<TPaginationContextValue | null>(null)
+export const paginationContext = createContext<PaginationContextValue | null>(null)
 
-export function usePaginationContext(part: string): TPaginationContextValue {
+export function usePaginationContext(part: string): PaginationContextValue {
   const context = useContext(paginationContext)
   if (!context) {
     throw new Error(`Pagination.${part} must be rendered inside Pagination.`)

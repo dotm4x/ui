@@ -2,12 +2,12 @@ import { forwardRef } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { useChart, useChartPlot } from '../context.js'
-import type { TChartXAxisProps, TChartYAxisProps } from '../types.js'
+import type { ChartXAxisProps, ChartYAxisProps } from '../types.js'
 
 /** Narrowest room, in pixels, that one x label may take before some are skipped. */
 const minLabelSpace = 40
 
-export const ChartXAxis = forwardRef<SVGGElement, TChartXAxisProps>(function ChartXAxis(
+export const ChartXAxis = forwardRef<SVGGElement, ChartXAxisProps>(function ChartXAxis(
   { className, tickFormat, ...props },
   ref,
 ) {
@@ -41,7 +41,7 @@ export const ChartXAxis = forwardRef<SVGGElement, TChartXAxisProps>(function Cha
   )
 })
 
-export const ChartYAxis = forwardRef<SVGGElement, TChartYAxisProps>(function ChartYAxis(
+export const ChartYAxis = forwardRef<SVGGElement, ChartYAxisProps>(function ChartYAxis(
   { className, tickFormat, ticks = 5, ...props },
   ref,
 ) {

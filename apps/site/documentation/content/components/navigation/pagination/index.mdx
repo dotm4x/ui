@@ -1,6 +1,7 @@
 ---
 title: Pagination
 description: Moves between the pages of a long list of results, with the current page always marked.
+tags: [pages, paging]
 ---
 
 ## Usage
@@ -18,9 +19,20 @@ export function Example() {
 
 Use pagination when the results are split into numbered pages. You own the current page: pass it with `page`, and update it from `onPageChange`. For moving between the pages of a guide in order, use a [pager](/documentation/components/pager).
 
+## Anatomy
+
+```tsx
+<Pagination>
+  <Pagination.Previous />
+  <Pagination.Next />
+</Pagination>
+```
+
 ## Examples
 
 ### Default
+
+Set `pageCount` and keep `page` in your state. Long lists leave out the pages in the middle.
 
 <Demo name="default" />
 
@@ -38,6 +50,8 @@ Use pagination when the results are split into numbered pages. You own the curre
 
 ### Small
 
+`size="small"` for tight places.
+
 <Demo name="small" />
 
 ### Composed
@@ -48,24 +62,17 @@ Pass children to replace the default layout with the parts you choose.
 
 ### Disabled
 
+`disabled` stops every button.
+
 <Demo name="disabled" />
 
-## API reference
+## Parts
 
 ### Pagination
 
-Renders a `<nav>`. `Pagination.Root` is the same component. It accepts the attributes of a `<nav>`, except `children`, which replace the default layout.
+Renders a `<nav>`. `Pagination` is the same component. It accepts the attributes of a `<nav>`, except `children`, which replace the default layout.
 
-| Prop            | Type                     | Default    | Description                                                                                     |
-| --------------- | ------------------------ | ---------- | ----------------------------------------------------------------------------------------------- |
-| `page`          | `number`                 | —          | Current page, counted from 1. Values outside the range are clamped for display only.            |
-| `pageCount`     | `number`                 | —          | Total number of pages. Zero hides the page numbers.                                             |
-| `onPageChange`  | `(page: number) => void` | —          | Called with the requested page. It is never called for the current page or a page out of range. |
-| `siblingCount`  | `number`                 | `1`        | Page numbers shown on each side of the current page.                                            |
-| `showFirstLast` | `boolean`                | `false`    | Adds the controls for the first and last page.                                                  |
-| `disabled`      | `boolean`                | `false`    | Prevents every page change.                                                                     |
-| `size`          | `'small' \| 'medium'`    | `'medium'` | Size of the controls.                                                                           |
-| `children`      | `ReactNode`              | —          | Replaces the default layout with the parts below.                                               |
+<ApiProps of="Pagination" />
 
 ### Pagination.First, Pagination.Previous, Pagination.Next, Pagination.Last
 
@@ -74,6 +81,10 @@ Render the controls that go to the first, the previous, the next, and the last p
 ### Pagination.Items
 
 Renders the numbered pages and the ellipses. It accepts the attributes of a `<div>`.
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

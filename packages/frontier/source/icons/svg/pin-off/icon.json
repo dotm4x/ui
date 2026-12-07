@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "pin-off",
+  "description": "Unpins.",
+  "keywords": ["pin off", "unpin"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": []
+}

@@ -1,6 +1,7 @@
 ---
 title: Number flow
 description: Shows a number and animates it digit by digit when it changes.
+tags: [counter, animated number, ticker]
 ---
 
 ## Usage
@@ -19,9 +20,13 @@ Use number flow for a figure that changes while people watch, such as a total or
 
 ### Default
 
+It reads like any other number until its value changes, and then only the digits that differ move.
+
 <Demo name="default" />
 
 ### Animated
+
+Change the value and the digits roll to it.
 
 <Demo name="animated" />
 
@@ -31,19 +36,13 @@ Use number flow for a figure that changes while people watch, such as a total or
 
 <Demo name="format" />
 
-## API reference
+## Parts
 
 ### NumberFlow
 
 Renders a `<span>`. It accepts the attributes of a `<span>`, except `children`. The table lists the props `NumberFlow` adds.
 
-| Prop        | Type                       | Default                  | Description                                              |
-| ----------- | -------------------------- | ------------------------ | -------------------------------------------------------- |
-| `value`     | `number`                   | —                        | The number to show. A change animates the digits.        |
-| `format`    | `Intl.NumberFormatOptions` | —                        | Options for formatting, such as a currency or a percent. |
-| `locale`    | `string`                   | the platform's locale    | Locale for grouping and numerals.                        |
-| `duration`  | `number`                   | the base motion duration | Length of the transition, in milliseconds.               |
-| `className` | `string`                   | —                        | Additional CSS class.                                    |
+<ApiProps of="NumberFlow" />
 
 ## Accessibility
 

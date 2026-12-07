@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "rectangle-vertical",
+  "description": "A tall rectangle.",
+  "keywords": ["rectangle vertical", "shape"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": []
+}

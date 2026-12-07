@@ -1,11 +1,11 @@
-import type { TDayPeriodLabels, TTimePickerFormat } from '../types.js'
+import type { DayPeriodLabels, TimePickerFormat } from '../types.js'
 
 import { pad, periodOf, to12 } from './time.js'
 
 export function formatDisplay(
   dayMinutes: number,
-  format: TTimePickerFormat,
-  dayPeriods: TDayPeriodLabels,
+  format: TimePickerFormat,
+  dayPeriods: DayPeriodLabels,
 ): string {
   const hour = Math.floor(dayMinutes / 60)
   const minute = pad(dayMinutes % 60)
@@ -17,7 +17,7 @@ export function formatDisplay(
   return `${String(to12(hour))}:${minute} ${dayPeriods[periodOf(hour)]}`
 }
 
-export function getDayPeriodLabels(locale: string | undefined): TDayPeriodLabels {
+export function getDayPeriodLabels(locale: string | undefined): DayPeriodLabels {
   const formatter = new Intl.DateTimeFormat(locale, {
     hour: 'numeric',
     hour12: true,

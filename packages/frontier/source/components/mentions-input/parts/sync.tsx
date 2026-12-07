@@ -3,10 +3,10 @@ import { $getRoot, COMMAND_PRIORITY_HIGH, KEY_ENTER_COMMAND } from 'lexical'
 import { useEffect, useLayoutEffect, useRef } from 'react'
 
 import { readMentions, writeText } from '../helpers/editor.js'
-import type { TMentionsInputProps } from '../types.js'
+import type { MentionsInputProps } from '../types.js'
 
-interface TMentionSyncProps extends Pick<
-  TMentionsInputProps,
+interface MentionSyncProps extends Pick<
+  MentionsInputProps,
   'onSubmit' | 'onValueChange' | 'singleLine' | 'triggers' | 'value'
 > {
   readonly editable: boolean
@@ -24,7 +24,7 @@ export function MentionSync({
   singleLine = false,
   triggers,
   value,
-}: TMentionSyncProps): null {
+}: MentionSyncProps): null {
   const [editor] = useLexicalComposerContext()
   const textRef = useRef(initialText)
   const latest = useRef({ onSubmit, onTextChange, onValueChange, triggers })

@@ -2,29 +2,18 @@ import { forwardRef, type PointerEvent as ReactPointerEvent, useId, useRef, useS
 
 import { Undo, X } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
+import { useMessages } from '../../internal/i18n/messages.js'
 import { Button } from '../button/index.js'
 import { Field } from '../field/index.js'
 import { Tooltip } from '../tooltip/index.js'
 
 import { getStrokePath, padSize, signatureToSvg } from './helpers/signature.js'
-import type {
-  TSignature,
-  TSignaturePadLabels,
-  TSignaturePadProps,
-  TSignaturePoint,
-  TSignatureStroke,
-} from './types.js'
+import { messages } from './messages.js'
+import type { Signature, SignaturePadProps, SignaturePoint, SignatureStroke } from './types.js'
 
 import './signature-pad.css'
 
-const defaultLabels: TSignaturePadLabels = {
-  clear: 'Clear signature',
-  empty: 'No signature yet',
-  signed: 'Signature drawn',
-  undo: 'Undo last stroke',
-}
-
-function toPoint(event: PointerEvent, bounds: DOMRect): TSignaturePoint {
+function toPoint(event: PointerEvent, bounds: DOMRect): SignaturePoint {
   const scaleX = bounds.width > 0 ? padSize.width / bounds.width : 1
   const scaleY = bounds.height > 0 ? padSize.height / bounds.height : 1
 
@@ -40,7 +29,7 @@ function toPoint(event: PointerEvent, bounds: DOMRect): TSignaturePoint {
  * value is the list of strokes; `signatureToSvg` and `signatureToImage` turn it
  * into a picture. It forwards its ref to the outer element.
  */
-export const SignaturePad = forwardRef<HTMLDivElement, TSignaturePadProps>(function SignaturePad(
+export const SignaturePad = forwardRef<HTMLDivElement, SignaturePadProps>(function SignaturePad(
   {
     className,
     defaultValue = [],
@@ -53,7 +42,7 @@ export const SignaturePad = forwardRef<HTMLDivElement, TSignaturePadProps>(funct
     labels,
     name,
     onValueChange,
-    placeholder = 'Sign here',
+    placeholder: placeholderProp,
     readOnly = false,
     strokeWidth = 8,
     value,
@@ -62,19 +51,20 @@ export const SignaturePad = forwardRef<HTMLDivElement, TSignaturePadProps>(funct
   ref,
 ) {
   const id = useId()
-  const [uncontrolledValue, setUncontrolledValue] = useState<TSignature>(defaultValue)
-  const [draft, setDraft] = useState<TSignatureStroke | null>(null)
+  const [uncontrolledValue, setUncontrolledValue] = useState<Signature>(defaultValue)
+  const [draft, setDraft] = useState<SignatureStroke | null>(null)
   // The stroke in progress, read by events that can come faster than renders.
-  const drawing = useRef<{ pointer: number; points: TSignaturePoint[] } | null>(null)
+  const drawing = useRef<{ pointer: number; points: SignaturePoint[] } | null>(null)
   const strokes = value ?? uncontrolledValue
-  const text = { ...defaultLabels, ...labels }
+  const text = useMessages(messages, labels)
+  const placeholder = placeholderProp ?? text.placeholder
   const locked = disabled || readOnly
   const invalidState = invalid || Boolean(error)
   const labelId = label ? `${id}-label` : undefined
   const descriptionId = description ? `${id}-description` : undefined
   const errorId = error ? `${id}-error` : undefined
 
-  const change = (next: TSignature) => {
+  const change = (next: Signature) => {
     setUncontrolledValue(next)
     onValueChange?.(next)
   }
@@ -96,7 +86,7 @@ export const SignaturePad = forwardRef<HTMLDivElement, TSignaturePadProps>(funct
   }
 
   return (
-    <Field.Root
+    <Field
       {...props}
       ref={ref}
       className={classNames('frontier-signature-pad', className)}
@@ -117,7 +107,11 @@ export const SignaturePad = forwardRef<HTMLDivElement, TSignaturePadProps>(funct
         aria-describedby={[descriptionId, errorId].filter(Boolean).join(' ') || undefined}
         tabIndex={disabled ? undefined : 0}
         onKeyDown={(event) => {
-          if ((event.ctrlKey || event.metaKey) && !event.shiftKey && event.key === 'z') {
+          if (
+            (event.ctrlKey || event.metaKey) &&
+            !event.shiftKey &&
+            event.key.toLowerCase() === 'z'
+          ) {
             event.preventDefault()
             undo()
           }
@@ -134,6 +128,8 @@ export const SignaturePad = forwardRef<HTMLDivElement, TSignaturePadProps>(funct
             }
 
             event.preventDefault()
+            // Preventing the default also keeps the focus away, and Ctrl+Z needs it.
+            event.currentTarget.parentElement?.focus({ preventScroll: true })
             event.currentTarget.setPointerCapture(event.pointerId)
             const point = toPoint(event.nativeEvent, event.currentTarget.getBoundingClientRect())
             drawing.current = { pointer: event.pointerId, points: [point] }
@@ -183,6 +179,7 @@ export const SignaturePad = forwardRef<HTMLDivElement, TSignaturePadProps>(funct
             </Tooltip>
             <Tooltip content={text.clear}>
               <Button
+                data-icon-press={undefined}
                 variant="ghost"
                 size="icon-small"
                 aria-label={text.clear}
@@ -220,6 +217,6 @@ export const SignaturePad = forwardRef<HTMLDivElement, TSignaturePadProps>(funct
           }
         />
       )}
-    </Field.Root>
+    </Field>
   )
 })

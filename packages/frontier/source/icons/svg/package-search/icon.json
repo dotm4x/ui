@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "package-search",
+  "description": "Finds a package.",
+  "keywords": ["package search", "box"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": []
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "cherry",
+  "description": "Cherries.",
+  "keywords": ["cherry", "fruit"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": []
+}

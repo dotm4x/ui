@@ -1,6 +1,6 @@
 # @rayscale/frontier
 
-**A design language for the web.**
+**Change the look. Keep the behavior.**
 
 The React implementation of the Frontier design language: components, icons, and design tokens, built to work together.
 
@@ -23,7 +23,7 @@ export function Example() {
 }
 ```
 
-React and React DOM 18 or 19 are required as peer dependencies.
+React and React DOM 19 are required as peer dependencies.
 
 The default mode is light. Set `data-mode="dark"` on the root element to switch every color role to its dark value.
 
@@ -68,7 +68,7 @@ The theme is named after its file. The command reports the roles that are missin
 - **Components** — React components built on native HTML semantics, with composable parts for compound components, available from the package entry.
 - **Icons** — A set of icons that follow one grid and one stroke, available from the package entry.
 - **Styles** — Design tokens and component styles through `@rayscale/frontier/styles.css`.
-- **Typeface** — For the default theme, Outfit, with Geist Mono for code, loaded by the stylesheet through `@fontsource-variable/outfit` and `@fontsource-variable/geist-mono`. The system font is the fallback.
+- **Typeface** — For the default theme, Geist, with Geist Mono for code, loaded by the stylesheet through `@fontsource-variable/geist` and `@fontsource-variable/geist-mono`. The system font is the fallback.
 
 ## Testing with Vitest
 
@@ -87,12 +87,11 @@ export default defineConfig({
 
 ## Exports
 
-| Path                                   | Contents                                                |
-| -------------------------------------- | ------------------------------------------------------- |
-| `@rayscale/frontier`                   | Components, icons, and their types.                     |
-| `@rayscale/frontier/styles.css`        | Design tokens, the font face, and component styles.     |
-| `@rayscale/frontier/themes/<name>.css` | The values of one theme, for use with `data-theme`.     |
-| `@rayscale/frontier/icon-metadata`     | Descriptive data of every icon, without the components. |
+| Path                               | Contents                                                |
+| ---------------------------------- | ------------------------------------------------------- |
+| `@rayscale/frontier`               | Components, icons, and their types.                     |
+| `@rayscale/frontier/styles.css`    | Design tokens, the font face, and component styles.     |
+| `@rayscale/frontier/icon-metadata` | Descriptive data of every icon, without the components. |
 
 ## Development
 
@@ -106,3 +105,10 @@ Run the scripts from the repository root, as described in the [workspace README]
 ## License
 
 Frontier is licensed under the [MIT License](../../LICENSE).
+
+The brand icons use the shapes of [Simple Icons](https://simpleicons.org) (CC0) and, for
+`Antigravity` and `Codex`, of [LobeHub Icons](https://github.com/lobehub/lobe-icons) (MIT,
+Copyright LobeHub). Each logo is a trademark of its owner.
+
+The characters of `Avatar` adapt the silhouettes, eye placement, and expressions of
+[blobatar](https://github.com/Alain00/blobatar) (MIT, Copyright Alain).

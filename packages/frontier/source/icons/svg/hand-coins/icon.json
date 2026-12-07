@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "hand-coins",
+  "description": "Money in hand.",
+  "keywords": ["hand coins", "donate", "pay"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": []
+}

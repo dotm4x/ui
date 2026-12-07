@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { act, createRef, useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
-import { Calendar, type TCalendarProps } from '../../../source/components/calendar/index.js'
+import { Calendar, type CalendarProps } from '../../../source/components/calendar/index.js'
 import { assertDefined } from '../../../source/internal/helpers/assert-defined.js'
 
 const fullDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'full' })
@@ -12,7 +12,7 @@ const monthTitle = new Intl.DateTimeFormat('en-US', {
   year: 'numeric',
 })
 
-function renderCalendar(props: Partial<TCalendarProps> = {}) {
+function renderCalendar(props: Partial<CalendarProps> = {}) {
   return render(<Calendar locale="en-US" defaultMonth={new Date(2025, 2, 1)} {...props} />)
 }
 
@@ -683,7 +683,7 @@ describe('Calendar', () => {
       const { container } = renderCalendar({
         className: 'custom-calendar',
         'data-testid': 'calendar-root',
-      } as Partial<TCalendarProps>)
+      } as Partial<CalendarProps>)
 
       expect(container.firstChild).toHaveClass('frontier-calendar', 'custom-calendar')
       expect(screen.getByTestId('calendar-root')).toBe(container.firstChild)

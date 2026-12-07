@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "database-arrow-up",
+  "description": "Writes data.",
+  "keywords": ["database arrow up", "storage"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": []
+}

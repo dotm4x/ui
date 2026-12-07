@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "lamp-floor",
+  "description": "A floor lamp.",
+  "keywords": ["lamp floor", "light"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": []
+}

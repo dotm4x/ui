@@ -3,11 +3,11 @@ import userEvent from '@testing-library/user-event'
 import { type ReactElement, useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
-import { Sortable, type TSortableProps } from '../../../source/components/sortable/index.js'
+import { Sortable, type SortableProps } from '../../../source/components/sortable/index.js'
 
-type TExampleProps = Partial<TSortableProps<string>>
+type ExampleProps = Partial<SortableProps<string>>
 
-function Example({ onValueChange, ...props }: TExampleProps): ReactElement {
+function Example({ onValueChange, ...props }: ExampleProps): ReactElement {
   const [value, setValue] = useState(['One', 'Two', 'Three'])
 
   return (

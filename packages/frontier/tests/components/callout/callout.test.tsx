@@ -6,19 +6,22 @@ import { describe, expect, it, vi } from 'vitest'
 import { Callout, Callout as PublicCallout } from '../../../source/components/callout/index.js'
 
 describe('Callout', () => {
-  it('renders a note with the info tone by default', () => {
+  it('renders a note with the info variant by default', () => {
     render(<Callout>Message</Callout>)
 
     const callout = screen.getByRole('note')
     expect(callout).toHaveClass('frontier-callout')
-    expect(callout).toHaveAttribute('data-tone', 'info')
+    expect(callout).toHaveAttribute('data-variant', 'info')
   })
 
-  it.each(['info', 'success', 'warning', 'danger'] as const)('supports the %s tone', (tone) => {
-    render(<Callout tone={tone}>Message</Callout>)
+  it.each(['info', 'success', 'warning', 'danger'] as const)(
+    'supports the %s variant',
+    (variant) => {
+      render(<Callout variant={variant}>Message</Callout>)
 
-    expect(screen.getByRole('note')).toHaveAttribute('data-tone', tone)
-  })
+      expect(screen.getByRole('note')).toHaveAttribute('data-variant', variant)
+    },
+  )
 
   it('lets consumers change the accessible role', () => {
     render(<Callout role="alert">Message</Callout>)

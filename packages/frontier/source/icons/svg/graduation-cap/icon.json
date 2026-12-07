@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "graduation-cap",
+  "description": "Graduation.",
+  "keywords": ["graduation cap", "school"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": []
+}

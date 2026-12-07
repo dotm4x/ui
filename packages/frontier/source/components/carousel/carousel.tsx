@@ -8,25 +8,23 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from './parts/sections.js'
-import type { TCarouselRootProps } from './types.js'
+import type { CarouselRootProps } from './types.js'
 
 import './carousel.css'
 
 export type {
-  TCarouselAlign,
-  TCarouselButtonProps,
-  TCarouselContentProps,
-  TCarouselDotsProps,
-  TCarouselItemProps,
-  TCarouselOrientation,
-  TCarouselRootProps,
+  CarouselAlign,
+  CarouselButtonProps,
+  CarouselContentProps,
+  CarouselDotsProps,
+  CarouselItemProps,
+  CarouselOrientation,
+  CarouselRootProps,
 } from './types.js'
 
-export interface TCarouselComponent extends ForwardRefExoticComponent<
-  TCarouselRootProps & RefAttributes<HTMLDivElement>
+export interface CarouselComponent extends ForwardRefExoticComponent<
+  CarouselRootProps & RefAttributes<HTMLDivElement>
 > {
-  /** Holds the slides and the controls, and shares which slide is current. */
-  Root: typeof CarouselRoot
   /** The strip that holds the slides and moves as people drag it or use the controls. */
   Content: typeof CarouselContent
   /** One slide. */
@@ -41,12 +39,11 @@ export interface TCarouselComponent extends ForwardRefExoticComponent<
 
 /**
  * Shows a row or a column of slides that people drag, step through with buttons or the arrow keys,
- * or jump through with dots. Built on Embla Carousel. Compose it with `Carousel.Root`,
+ * or jump through with dots. Built on Embla Carousel. Compose it with `Carousel`,
  * `Carousel.Content`, and `Carousel.Item`, and add `Carousel.Previous`, `Carousel.Next`, and
  * `Carousel.Dots` as needed.
  */
-export const Carousel: TCarouselComponent = Object.assign(CarouselRoot, {
-  Root: CarouselRoot,
+export const Carousel: CarouselComponent = Object.assign(CarouselRoot, {
   Content: CarouselContent,
   Item: CarouselItem,
   Previous: CarouselPrevious,

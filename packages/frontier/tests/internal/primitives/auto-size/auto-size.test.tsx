@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from 'vite
 
 import {
   AutoSize,
-  type TAutoSizeProps,
+  type AutoSizeProps,
 } from '../../../../source/internal/primitives/auto-size/auto-size.js'
 
 const motionState = vi.hoisted(() => ({ prefersReducedMotion: false }))
@@ -19,10 +19,10 @@ vi.mock('motion/react', async (importOriginal) => {
   }
 })
 
-type TResizeCallback = (entries: { contentRect: DOMRectReadOnly }[]) => void
+type ResizeCallback = (entries: { contentRect: DOMRectReadOnly }[]) => void
 
 const observers: {
-  callback: TResizeCallback
+  callback: ResizeCallback
   disconnect: ReturnType<typeof vi.fn>
 }[] = []
 
@@ -53,12 +53,12 @@ describe('AutoSize', () => {
     motionState.prefersReducedMotion = false
 
     globalThis.ResizeObserver = class MockResizeObserver {
-      public readonly callback: TResizeCallback
+      public readonly callback: ResizeCallback
       public readonly disconnect: Mock = vi.fn()
       public readonly unobserve: Mock = vi.fn()
       public readonly observe: Mock = vi.fn()
 
-      public constructor(callback: TResizeCallback) {
+      public constructor(callback: ResizeCallback) {
         this.callback = callback
         observers.push(this)
       }
@@ -90,7 +90,7 @@ describe('AutoSize', () => {
     }
   })
 
-  function renderAutoSize(props: Partial<TAutoSizeProps> = {}) {
+  function renderAutoSize(props: Partial<AutoSizeProps> = {}) {
     return render(
       <AutoSize {...props}>
         <p>Content</p>
@@ -214,5 +214,21 @@ describe('AutoSize', () => {
     const observer = observers[0]
     unmount()
     expect(observer?.disconnect).toHaveBeenCalledTimes(1)
+  })
+
+  // A flex parent can stretch the box past the size it was given.
+  it('starts from the size it applied, not from a stretched box', () => {
+    const { container } = render(
+      <AutoSize axis="horizontal" transition={fastTransition}>
+        words
+      </AutoSize>,
+    )
+    const box = container.firstElementChild as HTMLElement
+    reportContentSize(96, 20)
+    Object.defineProperty(box, 'offsetWidth', { configurable: true, value: 300 })
+
+    reportContentSize(109, 20)
+
+    expect(box.style.width).toBe('96px')
   })
 })

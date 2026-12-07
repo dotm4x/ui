@@ -1,6 +1,7 @@
 ---
 title: Select
 description: Lets people choose one option from a list that opens from a button.
+tags: [dropdown, picker, options]
 ---
 
 ## Usage
@@ -10,7 +11,7 @@ import { Select } from '@rayscale/frontier'
 
 export function Example() {
   return (
-    <Select.Root>
+    <Select>
       <Select.Label>Fruit</Select.Label>
       <Select.Trigger>
         <Select.Value placeholder="Pick a fruit" />
@@ -22,16 +23,40 @@ export function Example() {
           <Select.Item value="banana">Banana</Select.Item>
         </Select.List>
       </Select.Content>
-    </Select.Root>
+    </Select>
   )
 }
 ```
 
 Use a select when exactly one option applies and the list is too long to show in full. For a short list, a [radio group](/documentation/components/radio-group) keeps every option in view. To search the options while typing, use a [combobox](/documentation/components/combobox).
 
+## Anatomy
+
+```tsx
+<Select>
+  <Select.Label />
+  <Select.Trigger>
+    <Select.Value />
+    <Select.Icon />
+  </Select.Trigger>
+  <Select.Content>
+    <Select.List>
+      <Select.Item />
+      <Select.Group>
+        <Select.GroupLabel />
+        <Select.Item />
+      </Select.Group>
+      <Select.Separator />
+    </Select.List>
+  </Select.Content>
+</Select>
+```
+
 ## Examples
 
 ### Default
+
+The list opens from the button, and the chosen value takes the place of the placeholder.
 
 <Demo name="default" />
 
@@ -53,24 +78,19 @@ Disable the whole select, or only some options.
 
 <Demo name="disabled" />
 
-## API reference
+### Controlled, in a form, and read only
 
-### Select.Root
+`open` and `onOpenChange` control the list, `side` and `align` place it, `name` sends the value with a form, and `readOnly` keeps the choice.
+
+<Demo name="states" />
+
+## Parts
+
+### Select
 
 Holds the state of the select and shares it with its parts. `Select` is the same component. It renders no element of its own.
 
-| Prop            | Type                              | Default | Description                                                    |
-| --------------- | --------------------------------- | ------- | -------------------------------------------------------------- |
-| `value`         | `string \| null`                  | —       | Selected value, in controlled mode. `null` means no selection. |
-| `defaultValue`  | `string \| null`                  | —       | Value selected at the start, in uncontrolled mode.             |
-| `onValueChange` | `(value: string \| null) => void` | —       | Called when the selected value changes.                        |
-| `open`          | `boolean`                         | —       | Whether the list is open, in controlled mode.                  |
-| `defaultOpen`   | `boolean`                         | `false` | Whether the list starts open.                                  |
-| `onOpenChange`  | `(open: boolean) => void`         | —       | Called when the list opens or closes.                          |
-| `disabled`      | `boolean`                         | `false` | Prevents the select from opening.                              |
-| `readOnly`      | `boolean`                         | `false` | Shows the value without letting people change it.              |
-| `required`      | `boolean`                         | `false` | Requires a value before the form is submitted.                 |
-| `name`          | `string`                          | —       | Field name used when the form is submitted.                    |
+<ApiProps of="Select" />
 
 ### Select.Label
 
@@ -84,9 +104,7 @@ Renders the button that opens the list. It accepts the attributes of a button.
 
 Shows the label of the selected option inside the trigger.
 
-| Prop          | Type        | Default | Description                                |
-| ------------- | ----------- | ------- | ------------------------------------------ |
-| `placeholder` | `ReactNode` | —       | Content shown while no option is selected. |
+<ApiProps of="Select.Value" />
 
 ### Select.Icon
 
@@ -96,12 +114,7 @@ Renders the icon that marks the trigger as a list. It accepts the attributes of 
 
 Renders the popup that holds the list, next to the trigger. It accepts the attributes of a `<div>`.
 
-| Prop          | Type                                     | Default    | Description                                                      |
-| ------------- | ---------------------------------------- | ---------- | ---------------------------------------------------------------- |
-| `side`        | `'top' \| 'right' \| 'bottom' \| 'left'` | `'bottom'` | Preferred side of the trigger. It changes when there is no room. |
-| `align`       | `'start' \| 'center' \| 'end'`           | `'start'`  | Alignment along the chosen side.                                 |
-| `sideOffset`  | `number`                                 | `4`        | Distance from the trigger, in pixels.                            |
-| `alignOffset` | `number`                                 | `0`        | Shift along the alignment axis, in pixels.                       |
+<ApiProps of="Select.Content" />
 
 ### Select.List
 
@@ -111,10 +124,7 @@ Renders the list of options inside the popup. It accepts the attributes of a `<d
 
 Renders one option.
 
-| Prop       | Type      | Default | Description                            |
-| ---------- | --------- | ------- | -------------------------------------- |
-| `value`    | `string`  | —       | Value of the option.                   |
-| `disabled` | `boolean` | `false` | Prevents the option from being chosen. |
+<ApiProps of="Select.Item" />
 
 ### Select.Group
 
@@ -127,6 +137,19 @@ Renders the visible label of a group. It accepts the attributes of a `<div>`.
 ### Select.Separator
 
 Renders a line between groups. It accepts the attributes of a `<div>`.
+
+## Types
+
+<ApiTypes />
+
+## Keyboard
+
+| Key        | Action                        |
+| ---------- | ----------------------------- |
+| Arrow keys | Open the list and move        |
+| Home, End  | First or last option          |
+| Enter      | Choose                        |
+| Escape     | Close and return to the field |
 
 ## Accessibility
 

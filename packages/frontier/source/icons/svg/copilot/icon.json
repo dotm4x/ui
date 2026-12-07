@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "copilot",
+  "description": "The GitHub Copilot logo.",
+  "keywords": ["copilot", "brand", "logo"],
+  "categories": ["brands"],
+  "aliases": [],
+  "useCases": ["link or action for GitHub Copilot"]
+}

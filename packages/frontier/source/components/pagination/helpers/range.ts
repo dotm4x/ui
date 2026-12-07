@@ -1,5 +1,5 @@
 /** A visible entry of the pagination range: a page number or an omitted gap. */
-export type TPaginationRangeItem =
+export type PaginationRangeItem =
   { type: 'page'; page: number } | { type: 'ellipsis'; key: 'start' | 'end' }
 
 /**
@@ -12,7 +12,7 @@ export function getPaginationRange(
   page: number,
   pageCount: number,
   siblingCount: number,
-): TPaginationRangeItem[] {
+): PaginationRangeItem[] {
   if (pageCount < 1) {
     return []
   }
@@ -21,7 +21,7 @@ export function getPaginationRange(
   const current = Math.min(Math.max(Math.floor(page), 1), pageCount)
   const boundaryTotal = siblings * 2 + 5
 
-  const pages = (from: number, to: number): TPaginationRangeItem[] =>
+  const pages = (from: number, to: number): PaginationRangeItem[] =>
     Array.from({ length: to - from + 1 }, (_, index) => ({
       type: 'page',
       page: from + index,

@@ -6,27 +6,20 @@ import {
 } from './parts/controls.js'
 import { PaginationItems } from './parts/items.js'
 import { PaginationRoot } from './parts/root.js'
-import type { TPaginationProps } from './types.js'
+import type { PaginationProps } from './types.js'
 
 import './pagination.css'
 
 export type {
-  TPaginationControlProps,
-  TPaginationItemsProps,
-  TPaginationProps,
-  TPaginationSize,
+  PaginationControlProps,
+  PaginationItemsProps,
+  PaginationProps,
+  PaginationSize,
 } from './types.js'
 
-export interface TPaginationComponent extends React.ForwardRefExoticComponent<
-  TPaginationProps & React.RefAttributes<HTMLElement>
+export interface PaginationComponent extends React.ForwardRefExoticComponent<
+  PaginationProps & React.RefAttributes<HTMLElement>
 > {
-  /**
-   * Shows a set of pages and navigation controls for a controlled page. The
-   * consumer owns the page state and decides what a page change does. With no
-   * children it renders the default layout, which composes the other parts.
-   * Forwards refs to the navigation element.
-   */
-  Root: typeof PaginationRoot
   /** Renders the button that jumps directly to the first page. */
   First: typeof PaginationFirst
   /** Renders the button that moves to the previous page. */
@@ -44,8 +37,7 @@ export interface TPaginationComponent extends React.ForwardRefExoticComponent<
 }
 
 /** Page navigation for a controlled page. Compound: compose `Pagination.Items` with the page controls. */
-export const Pagination: TPaginationComponent = Object.assign(PaginationRoot, {
-  Root: PaginationRoot,
+export const Pagination: PaginationComponent = Object.assign(PaginationRoot, {
   First: PaginationFirst,
   Previous: PaginationPrevious,
   Items: PaginationItems,

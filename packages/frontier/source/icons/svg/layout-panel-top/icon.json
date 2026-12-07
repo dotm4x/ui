@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "layout-panel-top",
+  "description": "A top panel layout.",
+  "keywords": ["layout panel top", "header"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": []
+}

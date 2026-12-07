@@ -3,10 +3,10 @@ import { forwardRef } from 'react'
 import { treeHighlightContext } from '../../tree/context.js'
 import { Tree } from '../../tree/tree.js'
 import { useSidebarContext } from '../context.js'
-import type { TSidebarTreeProps } from '../types.js'
+import type { SidebarTreeProps } from '../types.js'
 
 /** A navigation tree that inherits the sidebar's collapsed and mobile state. */
-export const SidebarTree = forwardRef<HTMLUListElement, TSidebarTreeProps>(function SidebarTree(
+export const SidebarTree = forwardRef<HTMLUListElement, SidebarTreeProps>(function SidebarTree(
   { onNavigate, ...props },
   ref,
 ) {

@@ -6,12 +6,12 @@ import { DescriptionList } from '../../../source/components/description-list/ind
 describe('DescriptionList', () => {
   it('renders terms with their details in a native list', () => {
     render(
-      <DescriptionList.Root aria-label="Order" divided>
+      <DescriptionList aria-label="Order" divided>
         <DescriptionList.Item>
           <DescriptionList.Term>Total</DescriptionList.Term>
           <DescriptionList.Details>$40</DescriptionList.Details>
         </DescriptionList.Item>
-      </DescriptionList.Root>,
+      </DescriptionList>,
     )
 
     expect(screen.getByRole('term')).toHaveTextContent('Total')
@@ -20,11 +20,11 @@ describe('DescriptionList', () => {
   })
 
   it('takes columns only when vertical', () => {
-    const { container, rerender } = render(<DescriptionList.Root columns={3} />)
+    const { container, rerender } = render(<DescriptionList columns={3} />)
 
     expect(container.firstChild).not.toHaveAttribute('data-columns')
 
-    rerender(<DescriptionList.Root columns={3} orientation="vertical" />)
+    rerender(<DescriptionList columns={3} orientation="vertical" />)
 
     expect(container.firstChild).toHaveAttribute('data-columns', '3')
   })

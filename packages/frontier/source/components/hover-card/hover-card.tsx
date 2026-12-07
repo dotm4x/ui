@@ -2,20 +2,20 @@ import type { FC } from 'react'
 
 import { HoverCardContent } from './parts/content.js'
 import { HoverCardRoot, HoverCardTrigger } from './parts/root.js'
-import type { THoverCardProps } from './types.js'
+import type { HoverCardProps } from './types.js'
 
 import '../../internal/styles/floating-surface.css'
 import './hover-card.css'
 
 export type {
-  THoverCardAlign,
-  THoverCardContentProps,
-  THoverCardProps,
-  THoverCardSide,
-  THoverCardTriggerProps,
+  HoverCardAlign,
+  HoverCardContentProps,
+  HoverCardProps,
+  HoverCardSide,
+  HoverCardTriggerProps,
 } from './types.js'
 
-export interface THoverCardComponent extends FC<THoverCardProps> {
+export interface HoverCardComponent extends FC<HoverCardProps> {
   /** The element that opens the card when it is hovered or focused. */
   Trigger: typeof HoverCardTrigger
   /** The card shown beside the trigger. People can move the pointer into it. */
@@ -27,7 +27,7 @@ export interface THoverCardComponent extends FC<THoverCardProps> {
  * gets keyboard focus. The card stays open while the pointer is over it. Compose it with
  * `HoverCard.Trigger` and `HoverCard.Content`.
  */
-export const HoverCard: THoverCardComponent = Object.assign(HoverCardRoot, {
+export const HoverCard: HoverCardComponent = Object.assign(HoverCardRoot, {
   Trigger: HoverCardTrigger,
   Content: HoverCardContent,
 })

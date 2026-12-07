@@ -1,16 +1,21 @@
 import type { MDXComponents } from 'mdx/types'
 
-import { Changelog } from '#/components/changelog/index.js'
-import { ComponentGallery } from '#/components/component-gallery/index.js'
-import { DoDont } from '#/components/guideline-examples/index.js'
-import { TokenReference } from '#/components/token-reference/index.js'
-import type { TDocumentationPage } from '#/documentation/types.js'
+import { Changelog } from '#/components/changelog/index.ts'
+import { ComponentGallery } from '#/components/component-gallery/index.ts'
+import { DoDont } from '#/components/guideline-examples/index.ts'
+import { TokenReference } from '#/components/token-reference/index.ts'
+import type { DocumentationPage } from '#/documentation/types.ts'
 
-import { Demo } from './demo.js'
-import { DocumentationCallout } from './documentation-callout.js'
-import { DocumentationPre } from './documentation-code-block.js'
-import { createHeading } from './documentation-heading.js'
-import { DocumentationLink } from './documentation-link.js'
+import { ApiProps } from './api-props.tsx'
+import { ApiType, ApiTypes } from './api-types.tsx'
+import AvatarEditor from './avatar-editor.tsx'
+import { ClientTab, ClientTabs } from './client-tabs.tsx'
+import { Demo } from './demo.tsx'
+import { Action } from './documentation-action.tsx'
+import { DocumentationCallout } from './documentation-callout.tsx'
+import { DocumentationPre } from './documentation-code-block.tsx'
+import { createHeading } from './documentation-heading.tsx'
+import { DocumentationLink } from './documentation-link.tsx'
 import {
   DocumentationTable,
   DocumentationTableBody,
@@ -18,15 +23,15 @@ import {
   DocumentationTableHead,
   DocumentationTableHeader,
   DocumentationTableRow,
-} from './documentation-table.js'
-import IconGallery from './icon-gallery.js'
-import { PackageManagerTabs } from './package-manager-tabs.js'
-import { PageList } from './page-list.js'
+} from './documentation-table.tsx'
+import IconGallery from './icon-gallery.tsx'
+import { PackageManagerTabs } from './package-manager-tabs.tsx'
+import { PageList } from './page-list.tsx'
 
 /** The elements and components that a page can use without importing them. */
 export function createMdxComponents(
-  page: TDocumentationPage,
-  pages: readonly TDocumentationPage[],
+  page: DocumentationPage,
+  pages: readonly DocumentationPage[],
 ): MDXComponents {
   const elements: MDXComponents = {
     table: DocumentationTable,
@@ -46,12 +51,19 @@ export function createMdxComponents(
   return {
     ...elements,
     Changelog: () => <Changelog components={elements} />,
-    ComponentGallery: () => <ComponentGallery pages={pages} />,
+    ComponentGallery: () => <ComponentGallery current={page} pages={pages} />,
     TokenReference,
     Demo: ({ name }: { name: string }) => <Demo page={page} name={name} />,
     PackageManagerTabs,
+    Action,
+    ClientTabs,
+    ClientTab,
     PageList: () => <PageList current={page} pages={pages} />,
     IconGallery,
+    AvatarEditor,
+    ApiProps,
+    ApiType,
+    ApiTypes: () => <ApiTypes page={page} />,
     DoDont,
   }
 }

@@ -1,19 +1,15 @@
 import { type CSSProperties, useCallback, useEffect, useId, useState } from 'react'
 
-import type { TCssCustomProperties } from '../../../internal/helpers/css-custom-properties.js'
+import type { CssCustomProperties } from '../../../internal/helpers/css-custom-properties.js'
 import { useMediaQuery } from '../../../internal/helpers/use-media-query.js'
-import { toCssLength } from '../helpers/css-length.js'
 
 const mobileQuery = '(max-width: 48rem)'
 
-interface TUseSidebarRootOptions {
+interface UseSidebarRootOptions {
   open: boolean | undefined
   defaultOpen: boolean
   onOpenChange: ((open: boolean) => void) | undefined
   keyboardShortcut: string | false
-  width: number | string
-  collapsedWidth: number | string
-  mobileWidth: number | string
 }
 
 export function useSidebarRoot({
@@ -21,10 +17,7 @@ export function useSidebarRoot({
   defaultOpen,
   onOpenChange,
   keyboardShortcut,
-  width,
-  collapsedWidth,
-  mobileWidth,
-}: TUseSidebarRootOptions): {
+}: UseSidebarRootOptions): {
   sidebarId: string
   mobileState: boolean
   openState: boolean
@@ -32,8 +25,7 @@ export function useSidebarRoot({
   setMobileOpen: React.Dispatch<React.SetStateAction<boolean>>
   setOpen: (nextOpen: boolean) => void
   toggleSidebar: () => void
-  sidebarStyle: CSSProperties & TCssCustomProperties
-  mobileSheetStyle: CSSProperties & TCssCustomProperties
+  mobileSheetStyle: CSSProperties & CssCustomProperties
 } {
   const sidebarId = useId()
   const mobileState = useMediaQuery(mobileQuery)
@@ -91,12 +83,9 @@ export function useSidebarRoot({
     }
   }, [keyboardShortcut, toggleSidebar])
 
-  const sidebarStyle: CSSProperties & TCssCustomProperties = {
-    '--_sidebar-width': toCssLength(width),
-    '--_sidebar-collapsed-width': toCssLength(collapsedWidth),
-  }
-  const mobileSheetStyle: CSSProperties & TCssCustomProperties = {
-    '--_sheet-horizontal-size': toCssLength(mobileWidth),
+  // The width of the sheet on small screens.
+  const mobileSheetStyle: CSSProperties & CssCustomProperties = {
+    '--_sheet-horizontal-size': '18rem',
   }
 
   return {
@@ -107,7 +96,6 @@ export function useSidebarRoot({
     setMobileOpen,
     setOpen,
     toggleSidebar,
-    sidebarStyle,
     mobileSheetStyle,
   }
 }

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
-import { pagePathFromFile } from '../../source/documentation/build/manifest.js'
-import { llmsIndex } from '../../source/documentation/llms.js'
-import { searchGroups } from '../../source/documentation/search-entries.js'
+import { pagePathFromFile } from '../../source/documentation/build/manifest.ts'
+import { llmsIndex } from '../../source/documentation/llms.ts'
+import { searchGroups } from '../../source/documentation/search-entries.ts'
 
 const pages = [
   {
@@ -34,6 +34,18 @@ describe('addresses and indexes', () => {
       ['Documentation', 1],
       ['Guidelines', 0],
     ])
+  })
+
+  it('gives each result the icon of its page, or of its section', () => {
+    const section = {
+      path: '/documentation/components/actions',
+      file: 'components/actions/index.mdx',
+      frontmatter: { title: 'Actions', icon: 'pointer' },
+    }
+    const [components, documentation] = searchGroups([...pages, section])
+
+    expect(components?.items.map((item) => item.icon)).toEqual(['pointer', 'pointer'])
+    expect(documentation?.items[0]?.icon).toBe('file-text')
   })
 
   it('lists every page with its whole address for assistants', () => {

@@ -27,9 +27,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   name: 'Default',
   parameters: {
     docs: {
@@ -40,7 +40,7 @@ export const Default: TStory = {
   },
 }
 
-export const AssociatedControl: TStory = {
+export const AssociatedControl: StoryCase = {
   name: 'Associated control',
   parameters: {
     docs: {

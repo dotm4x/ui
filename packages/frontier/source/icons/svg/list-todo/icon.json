@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "list-todo",
+  "description": "Tasks to do.",
+  "keywords": ["list todo", "tasks", "checklist"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": []
+}

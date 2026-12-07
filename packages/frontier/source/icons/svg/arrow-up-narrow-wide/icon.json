@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "arrow-up-narrow-wide",
+  "description": "Sorts by size.",
+  "keywords": ["arrow up narrow wide", "sort", "order"],
+  "categories": ["arrows"],
+  "aliases": ["list-sort-ascending", "sort-asc"],
+  "useCases": []
+}

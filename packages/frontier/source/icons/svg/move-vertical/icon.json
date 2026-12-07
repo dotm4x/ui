@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "move-vertical",
+  "description": "Moves up and down.",
+  "keywords": ["move vertical", "resize", "height"],
+  "categories": ["arrows"],
+  "aliases": [],
+  "useCases": []
+}

@@ -4,10 +4,10 @@ import type { ReactElement } from 'react'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { Textarea } from '../../textarea/index.js'
 import { useRichTextContext } from '../context.js'
-import type { TRichTextPartProps } from '../types.js'
+import type { RichTextPartProps } from '../types.js'
 
 /** Where the document is written: formatted, or as its source text. */
-export function Content({ className }: TRichTextPartProps): ReactElement {
+export function Content({ className }: RichTextPartProps): ReactElement {
   const { changeSource, editable, field, labels, placeholder, source, text } = useRichTextContext()
 
   return (

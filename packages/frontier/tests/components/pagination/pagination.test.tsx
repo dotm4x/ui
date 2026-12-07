@@ -367,3 +367,14 @@ describe('Pagination', () => {
     })
   })
 })
+
+describe('an uncontrolled Pagination', () => {
+  it('keeps its own page, starting at the default one', async () => {
+    const user = userEvent.setup()
+    render(<Pagination defaultPage={2} pageCount={5} />)
+
+    await user.click(screen.getByRole('button', { name: /next/i }))
+
+    expect(screen.getByRole('button', { current: 'page' })).toHaveTextContent('3')
+  })
+})

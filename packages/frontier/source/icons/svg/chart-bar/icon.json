@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "chart-bar",
+  "description": "Horizontal bars.",
+  "keywords": ["chart bar", "graph"],
+  "categories": ["charts"],
+  "aliases": [],
+  "useCases": []
+}

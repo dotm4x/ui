@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "projector",
+  "description": "A projector.",
+  "keywords": ["projector", "screen"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": []
+}

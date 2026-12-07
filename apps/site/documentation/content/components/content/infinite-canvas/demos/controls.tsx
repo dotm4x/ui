@@ -18,7 +18,7 @@ function Half() {
 
 export default function Controls() {
   return (
-    <InfiniteCanvas.Root fitOnMount style={{ height: '22rem' }}>
+    <InfiniteCanvas fitOnMount style={{ height: '22rem' }}>
       <InfiniteCanvas.Background variant="grid" />
       <InfiniteCanvas.Content>
         <Card style={{ width: '50rem', padding: '2rem' }}>A wide board</Card>
@@ -26,6 +26,6 @@ export default function Controls() {
       <InfiniteCanvas.Controls position="top-left">
         <Half />
       </InfiniteCanvas.Controls>
-    </InfiniteCanvas.Root>
+    </InfiniteCanvas>
   )
 }

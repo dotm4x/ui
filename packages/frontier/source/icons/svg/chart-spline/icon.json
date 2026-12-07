@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "chart-spline",
+  "description": "A curve.",
+  "keywords": ["chart spline", "graph"],
+  "categories": ["charts"],
+  "aliases": [],
+  "useCases": []
+}

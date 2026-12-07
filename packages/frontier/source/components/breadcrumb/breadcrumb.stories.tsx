@@ -13,9 +13,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -32,7 +32,7 @@ export const Default: TStory = {
   ),
 }
 
-export const Hierarchy: TStory = {
+export const Hierarchy: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -53,7 +53,7 @@ export const Hierarchy: TStory = {
   ),
 }
 
-export const Separator: TStory = {
+export const Separator: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -70,7 +70,7 @@ export const Separator: TStory = {
   ),
 }
 
-export const Collapsible: TStory = {
+export const Collapsible: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -91,7 +91,7 @@ export const Collapsible: TStory = {
   ),
 }
 
-export const Dropdown: TStory = {
+export const Dropdown: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -102,20 +102,17 @@ export const Dropdown: TStory = {
   render: () => (
     <Breadcrumb>
       <Breadcrumb.Item href="#">Home</Breadcrumb.Item>
-      <Breadcrumb.Dropdown
-        label="Projects"
-        items={[
-          { label: 'One', href: '#one' },
-          { label: 'Website', href: '#website' },
-          { label: 'Tooling', href: '#tooling' },
-        ]}
-      />
+      <Breadcrumb.Dropdown label="Projects">
+        <Breadcrumb.DropdownItem href="#one">One</Breadcrumb.DropdownItem>
+        <Breadcrumb.DropdownItem href="#website">Website</Breadcrumb.DropdownItem>
+        <Breadcrumb.DropdownItem href="#tooling">Tooling</Breadcrumb.DropdownItem>
+      </Breadcrumb.Dropdown>
       <Breadcrumb.Item current>One</Breadcrumb.Item>
     </Breadcrumb>
   ),
 }
 
-export const Combined: TStory = {
+export const Combined: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -126,13 +123,10 @@ export const Combined: TStory = {
   render: () => (
     <Breadcrumb maxVisibleItems={4}>
       <Breadcrumb.Item href="#">Workspace</Breadcrumb.Item>
-      <Breadcrumb.Dropdown
-        label="Projects"
-        items={[
-          { label: 'One', href: '#one' },
-          { label: 'Website', href: '#website' },
-        ]}
-      />
+      <Breadcrumb.Dropdown label="Projects">
+        <Breadcrumb.DropdownItem href="#one">One</Breadcrumb.DropdownItem>
+        <Breadcrumb.DropdownItem href="#website">Website</Breadcrumb.DropdownItem>
+      </Breadcrumb.Dropdown>
       <Breadcrumb.Item href="#">Packages</Breadcrumb.Item>
       <Breadcrumb.Item href="#">Components</Breadcrumb.Item>
       <Breadcrumb.Item href="#">Button</Breadcrumb.Item>

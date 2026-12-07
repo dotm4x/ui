@@ -2,25 +2,28 @@ import { forwardRef, type HTMLAttributes, useEffect, useId, useRef, useState } f
 
 import { Check, SquarePen, X } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
+import { useMessages } from '../../internal/i18n/messages.js'
 import { Button } from '../button/index.js'
+
+import { messages } from './messages.js'
 
 import './inline-edit.css'
 
-export interface TInlineEditLabels {
+export interface InlineEditLabels {
   cancel: string
   edit: string
   save: string
 }
 
-export type TInlineEditProps = Omit<
-  HTMLAttributes<HTMLSpanElement>,
-  'defaultValue' | 'onChange'
-> & {
+export type InlineEditProps = Omit<HTMLAttributes<HTMLSpanElement>, 'defaultValue' | 'onChange'> & {
   /** What is edited, such as `Project name`. It names the button and the field. */
   label: string
   /** Text, in controlled mode. */
   value?: string | undefined
-  /** Text to start with. */
+  /**
+   * Text to start with.
+   * @default `''`
+   */
   defaultValue?: string | undefined
   /** Called when a change is saved, not while typing. */
   onValueChange?: ((value: string) => void) | undefined
@@ -28,24 +31,36 @@ export type TInlineEditProps = Omit<
   onCancel?: (() => void) | undefined
   /** Returns why a text cannot be saved, or nothing when it can. */
   validate?: ((value: string) => string | undefined) | undefined
-  /** Several lines, saved with Ctrl or Command and Enter. */
+  /**
+   * Several lines, saved with Ctrl or Command and Enter.
+   * @default `false`
+   */
   multiline?: boolean | undefined
-  /** Text shown while empty. Defaults to `Empty`. */
+  /**
+   * Text shown while empty. Defaults to `Empty`.
+   * @default The word for `'Empty'` in the language
+   */
   placeholder?: string | undefined
+  /**
+   * Keeps it from being used.
+   * @default `false`
+   */
   disabled?: boolean | undefined
+  /**
+   * Shows the value without letting it change.
+   * @default `false`
+   */
   readOnly?: boolean | undefined
   /** Translations of the button names. */
-  labels?: Partial<TInlineEditLabels> | undefined
+  labels?: Partial<InlineEditLabels> | undefined
 }
-
-const defaultLabels: TInlineEditLabels = { cancel: 'Cancel', edit: 'Edit', save: 'Save' }
 
 /**
  * Text that turns into a field where it is, to rename or correct it. Enter or
  * leaving the field saves, and Escape cancels. It takes the typography around it,
  * so it can sit inside a heading. It forwards its ref to the outer element.
  */
-export const InlineEdit = forwardRef<HTMLSpanElement, TInlineEditProps>(function InlineEdit(
+export const InlineEdit = forwardRef<HTMLSpanElement, InlineEditProps>(function InlineEdit(
   {
     className,
     defaultValue = '',
@@ -55,7 +70,7 @@ export const InlineEdit = forwardRef<HTMLSpanElement, TInlineEditProps>(function
     multiline = false,
     onCancel,
     onValueChange,
-    placeholder = 'Empty',
+    placeholder: placeholderProp,
     readOnly = false,
     validate,
     value,
@@ -70,7 +85,8 @@ export const InlineEdit = forwardRef<HTMLSpanElement, TInlineEditProps>(function
   const trigger = useRef<HTMLButtonElement>(null)
   const restoreFocus = useRef(false)
   const current = value ?? uncontrolledValue
-  const text = { ...defaultLabels, ...labels }
+  const text = useMessages(messages, labels)
+  const placeholder = placeholderProp ?? text.placeholder
   const editing = draft !== null && !disabled && !readOnly
 
   useEffect(() => {
@@ -172,7 +188,13 @@ export const InlineEdit = forwardRef<HTMLSpanElement, TInlineEditProps>(function
             >
               <Check />
             </Button>
-            <Button variant="ghost" size="icon-small" aria-label={text.cancel} onClick={cancel}>
+            <Button
+              data-icon-press={undefined}
+              variant="ghost"
+              size="icon-small"
+              aria-label={text.cancel}
+              onClick={cancel}
+            >
               <X />
             </Button>
           </span>

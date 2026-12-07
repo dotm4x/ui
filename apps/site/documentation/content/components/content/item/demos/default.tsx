@@ -2,7 +2,7 @@ import { Avatar, Button, Item } from '@rayscale/frontier'
 
 export default function Default() {
   return (
-    <Item.Root variant="outline">
+    <Item variant="outline">
       <Item.Media>
         <Avatar>
           <Avatar.Fallback>AL</Avatar.Fallback>
@@ -17,6 +17,6 @@ export default function Default() {
           Invite
         </Button>
       </Item.Actions>
-    </Item.Root>
+    </Item>
   )
 }

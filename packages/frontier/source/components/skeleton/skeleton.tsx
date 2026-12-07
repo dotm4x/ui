@@ -1,32 +1,30 @@
-import type { CSSProperties, HTMLAttributes, PointerEvent, ReactElement } from 'react'
+import { type CSSProperties, forwardRef, type HTMLAttributes, type PointerEvent } from 'react'
 
-import { resolveRadius, type TRadiusToken } from '../../internal/helpers/resolve-radius.js'
+import { type RadiusToken, resolveRadius } from '../../internal/helpers/resolve-radius.js'
 
 import './skeleton.css'
 
 /** Basic placeholder shapes. Dimensions can always be overridden. */
-export type TSkeletonVariant = 'text' | 'circular' | 'rectangular'
+export type SkeletonVariant = 'text' | 'circular' | 'rectangular'
 
 /** Placeholder animations. */
-export type TSkeletonAnimation = 'shimmer' | 'pulse' | 'none'
+export type SkeletonAnimation = 'shimmer' | 'pulse' | 'none'
 
 /** One radius token names. */
-export type TSkeletonRadiusToken = TRadiusToken
+export type SkeletonRadiusToken = RadiusToken
 
 /** Props for {@link Skeleton}, in addition to native `span` attributes. */
-export type TSkeletonProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> & {
+export type SkeletonProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> & {
   /** Additional CSS class for the placeholder element. */
   className?: string | undefined
   /**
    * Placeholder animation. Defaults to `shimmer`. Both animations are disabled
    * when the user prefers reduced motion.
+   * @default `'shimmer'`
    */
-  animation?: TSkeletonAnimation | undefined
-  /**
-   * Border radius. A One token name maps to its radius token, a number is
-   * treated as pixels, and any other string is used as CSS as provided.
-   */
-  radius?: TSkeletonRadiusToken | number | (string & NonNullable<unknown>) | undefined
+  animation?: SkeletonAnimation | undefined
+  /** A step of the radius scale. */
+  radius?: SkeletonRadiusToken | undefined
   /** Placeholder height. A number is treated as pixels. */
   height?: number | (string & NonNullable<unknown>) | undefined
   /** Placeholder width. A number is treated as pixels. */
@@ -36,8 +34,9 @@ export type TSkeletonProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> &
    * `circular` is a circle. Circular keeps its shape when only one dimension
    * is set. When both dimensions are set, they are honored as given, so the
    * result can be an ellipse.
+   * @default `'rectangular'`
    */
-  variant?: TSkeletonVariant | undefined
+  variant?: SkeletonVariant | undefined
 }
 
 /**
@@ -45,17 +44,20 @@ export type TSkeletonProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> &
  * any loading layout. The element is hidden from assistive technology and is
  * not focusable, so announce the loading state on a surrounding container.
  */
-export function Skeleton({
-  className,
-  animation = 'shimmer',
-  height,
-  onPointerMove,
-  radius,
-  style,
-  variant = 'rectangular',
-  width,
-  ...props
-}: TSkeletonProps): ReactElement {
+export const Skeleton = forwardRef<HTMLSpanElement, SkeletonProps>(function Skeleton(
+  {
+    className,
+    animation = 'shimmer',
+    height,
+    onPointerMove,
+    radius,
+    style,
+    variant = 'rectangular',
+    width,
+    ...props
+  },
+  ref,
+) {
   const handlePointerMove = (event: PointerEvent<HTMLSpanElement>) => {
     onPointerMove?.(event)
     event.currentTarget.style.setProperty(
@@ -96,6 +98,7 @@ export function Skeleton({
 
   return (
     <span
+      ref={ref}
       aria-hidden="true"
       {...props}
       className={classes}
@@ -103,4 +106,4 @@ export function Skeleton({
       onPointerMove={handlePointerMove}
     />
   )
-}
+})

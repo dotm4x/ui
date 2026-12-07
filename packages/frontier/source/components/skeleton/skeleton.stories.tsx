@@ -17,9 +17,9 @@ const meta = {
 
 export default meta
 
-type TStory = StoryObj<typeof meta>
+type StoryCase = StoryObj<typeof meta>
 
-export const Default: TStory = {
+export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -33,7 +33,7 @@ export const Default: TStory = {
   },
 }
 
-export const Dimensions: TStory = {
+export const Dimensions: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -46,12 +46,12 @@ export const Dimensions: TStory = {
       <Skeleton width="100%" height="2rem" />
       <Skeleton width="60%" height="12px" />
       <Skeleton width={120} height={120} radius="lg" />
-      <Skeleton width="100%" height={96} radius={4} />
+      <Skeleton width="100%" height={96} radius="md" />
     </div>
   ),
 }
 
-export const Text: TStory = {
+export const Text: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -72,7 +72,7 @@ export const Text: TStory = {
   ),
 }
 
-export const Circular: TStory = {
+export const Circular: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -94,7 +94,7 @@ export const Circular: TStory = {
   ),
 }
 
-export const Rectangular: TStory = {
+export const Rectangular: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -114,7 +114,7 @@ export const Rectangular: TStory = {
   ),
 }
 
-export const Pulse: TStory = {
+export const Pulse: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -134,7 +134,7 @@ export const Pulse: TStory = {
   ),
 }
 
-export const Static: TStory = {
+export const Static: StoryCase = {
   parameters: {
     docs: {
       description: {
@@ -154,7 +154,7 @@ export const Static: TStory = {
   ),
 }
 
-export const Composition: TStory = {
+export const Composition: StoryCase = {
   parameters: {
     docs: {
       description: {

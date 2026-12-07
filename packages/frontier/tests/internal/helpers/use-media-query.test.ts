@@ -3,13 +3,13 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { useMediaQuery } from '../../../source/internal/helpers/use-media-query.js'
 
-interface TFakeMediaQuery {
+interface FakeMediaQuery {
   matches: boolean
   listeners: Set<() => void>
 }
 
-function stubMatchMedia(initial: boolean): TFakeMediaQuery {
-  const fake: TFakeMediaQuery = { matches: initial, listeners: new Set() }
+function stubMatchMedia(initial: boolean): FakeMediaQuery {
+  const fake: FakeMediaQuery = { matches: initial, listeners: new Set() }
 
   vi.stubGlobal(
     'matchMedia',

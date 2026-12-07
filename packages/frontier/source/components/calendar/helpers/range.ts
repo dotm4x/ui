@@ -1,27 +1,27 @@
 import { addDays, getDayIndex, startOfDay } from './date.js'
 
-export interface TCalendarRange {
+export interface CalendarRange {
   start: Date
   /** `null` while only the start is chosen. */
   end: Date | null
   preview: boolean
 }
 
-export interface TDayRangeState {
+export interface DayRangeState {
   start: boolean
   end: boolean
   inRange: boolean
   preview: boolean
 }
 
-const noDayRangeState: TDayRangeState = {
+const noDayRangeState: DayRangeState = {
   start: false,
   end: false,
   inRange: false,
   preview: false,
 }
 
-export function getDayRangeState(day: Date, range: TCalendarRange | null): TDayRangeState {
+export function getDayRangeState(day: Date, range: CalendarRange | null): DayRangeState {
   if (!range) {
     return noDayRangeState
   }
@@ -58,7 +58,7 @@ export function getCalendarRange({
   rangeEnd: Date | null
   hoveredDay: Date | null
   isDayDisabled: (date: Date) => boolean
-}): TCalendarRange | null {
+}): CalendarRange | null {
   if (!rangeStart) {
     return null
   }

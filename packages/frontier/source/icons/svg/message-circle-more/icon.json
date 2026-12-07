@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "message-circle-more",
+  "description": "A chat with more.",
+  "keywords": ["message circle more", "chat"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": []
+}

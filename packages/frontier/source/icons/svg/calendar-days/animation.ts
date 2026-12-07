@@ -1,42 +1,41 @@
-import type { TIconOwnMotion } from '../../types.js'
+import type { IconOwnMotion } from '../../types.js'
 
-export const ownMotion: TIconOwnMotion = {
+export const ownMotion: IconOwnMotion = {
   // The rings tug and the days fill in one by one.
   animation: [
     {
-      parts: [1, 2],
-      keyframes: {
-        transform: ['translate(0px, 0px)', 'translate(0px, -1.5px)', 'translate(0px, 0px)'],
-      },
-      duration: 0.4,
-    },
-    {
       parts: [4],
-      keyframes: { transform: ['scale(1)', 'scale(0)', 'scale(1.8)', 'scale(1)'] },
-      origin: '8px 14px',
-      delay: 0.15,
-      duration: 0.35,
+      origin: '12px 12px',
+      keyframes: { opacity: [1, 0.15, 1] },
+      duration: 0.45,
     },
     {
       parts: [5],
-      keyframes: { transform: ['scale(1)', 'scale(0)', 'scale(1.8)', 'scale(1)'] },
-      origin: '12px 14px',
-      delay: 0.24,
-      duration: 0.35,
+      origin: '12px 12px',
+      keyframes: { opacity: [1, 0.15, 1] },
+      delay: 0.1,
+      duration: 0.45,
     },
     {
       parts: [6],
-      keyframes: { transform: ['scale(1)', 'scale(0)', 'scale(1.8)', 'scale(1)'] },
-      origin: '8px 18px',
-      delay: 0.33,
-      duration: 0.35,
+      origin: '12px 12px',
+      keyframes: { opacity: [1, 0.15, 1] },
+      delay: 0.2,
+      duration: 0.45,
     },
     {
       parts: [7],
-      keyframes: { transform: ['scale(1)', 'scale(0)', 'scale(1.8)', 'scale(1)'] },
-      origin: '12px 18px',
-      delay: 0.42,
-      duration: 0.35,
+      origin: '12px 12px',
+      keyframes: { opacity: [1, 0.15, 1] },
+      delay: 0.3,
+      duration: 0.45,
+    },
+    {
+      parts: [8],
+      origin: '12px 12px',
+      keyframes: { opacity: [1, 0.15, 1] },
+      delay: 0.4,
+      duration: 0.45,
     },
   ],
 }
