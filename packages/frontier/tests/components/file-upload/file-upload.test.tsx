@@ -8,7 +8,7 @@ import {
   type FileUploadMode,
   type FileUploadRejection,
 } from '../../../source/components/file-upload/index.js'
-import { FileUpload as PublicFileUpload } from '../../../source/components/file-upload/index.js'
+import { FileUpload as PublicFileUpload } from '../../../source/index.js'
 import { assertDefined } from '../../../source/internal/helpers/assert-defined.js'
 
 const MODES: FileUploadMode[] = ['dropzone', 'compact', 'inline', 'media']

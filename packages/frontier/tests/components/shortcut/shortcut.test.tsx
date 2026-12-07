@@ -3,7 +3,7 @@ import { createRef } from 'react'
 import { describe, expect, it } from 'vitest'
 
 import { Shortcut, type ShortcutProps } from '../../../source/components/shortcut/index.js'
-import { Shortcut as PublicShortcut } from '../../../source/components/shortcut/index.js'
+import { Shortcut as PublicShortcut } from '../../../source/index.js'
 
 describe('Shortcut', () => {
   it('renders its children in a semantic kbd element', () => {

@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
 import { Progress, type ProgressSize } from '../../../source/components/progress/index.js'
-import { Progress as PublicProgress } from '../../../source/components/progress/index.js'
+import { Progress as PublicProgress } from '../../../source/index.js'
 
 function renderProgress(props: Parameters<typeof Progress>[0] = {}): HTMLElement {
   const { container } = render(<Progress aria-label="Upload" {...props} />)

@@ -203,7 +203,7 @@ describe('DatePicker', () => {
       await user.keyboard('{ArrowRight}{Enter}')
 
       expect(onValueChange).toHaveBeenCalledTimes(1)
-      expect((onValueChange.mock.calls[0]?.[0] as Date).getDate()).toBe(2)
+      expect((onValueChange.mock.lastCall?.[0] as Date | undefined)?.getDate()).toBe(2)
     })
 
     it('does not report a selection when the selected date is chosen again', async () => {
