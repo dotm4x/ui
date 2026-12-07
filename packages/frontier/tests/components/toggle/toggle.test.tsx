@@ -17,6 +17,12 @@ afterEach(() => {
 })
 
 describe('Toggle', () => {
+  it('moves its icons only while pressed', () => {
+    render(<Toggle>Bold</Toggle>)
+
+    expect(screen.getByRole('button').getAttribute('data-icon-press')).toBe('')
+  })
+
   it('scales on press', async () => {
     const user = userEvent.setup()
     render(<Toggle>Bold</Toggle>)
