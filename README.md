@@ -2,9 +2,9 @@
 
 **Change the look. Keep the behavior.**
 
-[![npm](https://img.shields.io/npm/v/@rayscale/frontier)](https://www.npmjs.com/package/@rayscale/frontier)
-[![npm downloads](https://img.shields.io/npm/dm/@rayscale/frontier)](https://www.npmjs.com/package/@rayscale/frontier)
-[![MIT license](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
+[![npm](https://img.shields.io/npm/v/@rayscale/frontier?style=flat-square)](https://www.npmjs.com/package/@rayscale/frontier)
+[![npm downloads](https://img.shields.io/npm/dm/@rayscale/frontier?style=flat-square)](https://www.npmjs.com/package/@rayscale/frontier)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](./LICENSE)
 
 [Documentation](https://rayscale.online/frontier) · [Components](https://rayscale.online/frontier/documentation/components) · [Icons](https://rayscale.online/frontier/documentation/icons) · [Themes](https://rayscale.online/frontier/themes) · [Agents](https://rayscale.online/frontier/documentation/agents)
 
