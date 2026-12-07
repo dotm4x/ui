@@ -24,7 +24,7 @@ Accessible components and icons with considered defaults. Start with a design th
 - **Ready for your assistant.** An [MCP server](https://rayscale.online/frontier/documentation/agents) lets it read the documentation, build themes, and review what it wrote.
 
 <p align="center">
-  <img src=".github/demo.gif" width="504" alt="Tabs, a switch, a select and icon buttons used with a pointer and the keyboard while the theme changes" />
+  <img src=".github/demo.gif" width="100%" alt="Cards built with Frontier used with a pointer while the theme changes: a chart, switches, a calendar, sliders, a sign-in form, plans and sharing" />
 </p>
 
 ## Requirements
