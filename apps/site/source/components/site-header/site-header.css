@@ -22,17 +22,24 @@
     gap: var(--frontier-spacing-3);
   }
 
-  /* Centered on the bar, whatever the brand and the actions measure. The header turns
-     compact at 48rem, where the menu button stays beside the actions. */
+  /* The header turns compact at 48rem, where the menu button stays beside the actions. */
   @media (width > 48rem) {
     .site-header .site-header__nav {
-      position: absolute;
-      inset-inline-start: 50%;
-      translate: -50%;
+      margin-inline: auto;
     }
 
     .site-header__actions {
       margin-inline-start: auto;
+    }
+  }
+
+  /* Centered on the bar, whatever the brand and the actions measure. Narrower than this it would
+     run under the actions, so it sits between them. */
+  @media (width > 64rem) {
+    .site-header .site-header__nav {
+      position: absolute;
+      inset-inline-start: 50%;
+      translate: -50%;
     }
   }
 
