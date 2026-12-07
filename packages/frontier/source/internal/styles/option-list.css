@@ -38,6 +38,55 @@
     overflow-wrap: anywhere;
   }
 
+  /* Options come out of a blur one after another, after Animate UI. Hanging it on the popup
+     keeps options that only reappear while filtering still. */
+  .frontier-option {
+    transition-property: opacity, filter;
+    transition-duration: 300ms;
+    transition-timing-function: var(--frontier-easing-spring);
+  }
+
+  .frontier-option:nth-child(2) {
+    transition-delay: 33ms;
+  }
+
+  .frontier-option:nth-child(3) {
+    transition-delay: 66ms;
+  }
+
+  .frontier-option:nth-child(4) {
+    transition-delay: 99ms;
+  }
+
+  .frontier-option:nth-child(5) {
+    transition-delay: 132ms;
+  }
+
+  .frontier-option:nth-child(6) {
+    transition-delay: 165ms;
+  }
+
+  .frontier-option:nth-child(7) {
+    transition-delay: 198ms;
+  }
+
+  .frontier-option:nth-child(8) {
+    transition-delay: 231ms;
+  }
+
+  .frontier-option:nth-child(9) {
+    transition-delay: 264ms;
+  }
+
+  .frontier-option:nth-child(n + 10) {
+    transition-delay: 297ms;
+  }
+
+  .frontier-option-popup[data-starting-style] .frontier-option {
+    opacity: 0;
+    filter: blur(var(--frontier-blur-subtle));
+  }
+
   .frontier-option[data-disabled] {
     color: var(--frontier-color-text-disabled);
     cursor: not-allowed;
@@ -54,6 +103,22 @@
     align-items: center;
     justify-content: center;
     color: var(--frontier-color-primary);
+    transition-property: opacity, scale;
+    transition-duration: var(--frontier-duration-medium);
+    transition-timing-function: var(--frontier-easing-spring);
+  }
+
+  .frontier-option__indicator[data-starting-style],
+  .frontier-option__indicator[data-ending-style] {
+    opacity: 0;
+    scale: 0.5;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .frontier-option,
+    .frontier-option__indicator {
+      transition: none;
+    }
   }
 
   .frontier-option-group {

@@ -314,3 +314,21 @@ it('wraps the whole field in the group the popup is anchored to', () => {
 
   expect(group).toContainElement(document.querySelector<HTMLElement>('.frontier-combobox__trigger'))
 })
+
+describe('Combobox value change', () => {
+  it('swaps to a selected value, and not typed text', async () => {
+    const animate = vi.fn().mockReturnValue({ cancel: vi.fn() })
+    HTMLElement.prototype.animate = animate
+    const user = userEvent.setup()
+    renderCombobox()
+    await user.type(screen.getByRole('combobox', { name: 'Fruit' }), 'Ban')
+    expect(animate).not.toHaveBeenCalled()
+
+    await user.click(await screen.findByRole('option', { name: 'Banana' }))
+
+    await waitFor(() => {
+      expect(animate).toHaveBeenCalled()
+    })
+    Reflect.deleteProperty(HTMLElement.prototype, 'animate')
+  })
+})

@@ -317,3 +317,21 @@ describe('Select animated highlight', () => {
     expect(screen.getByRole('option', { name: 'Cherry' })).not.toHaveAttribute('data-highlighted')
   })
 })
+
+describe('Select value change', () => {
+  it('swaps to the new value, and not the first one', async () => {
+    const animate = vi.fn().mockReturnValue({ cancel: vi.fn() })
+    HTMLElement.prototype.animate = animate
+    const user = userEvent.setup()
+    render(<BasicSelect defaultValue="apple" />)
+    expect(animate).not.toHaveBeenCalled()
+
+    await user.click(screen.getByRole('combobox', { name: 'Fruit' }))
+    await user.click(await screen.findByRole('option', { name: 'Banana' }))
+
+    await waitFor(() => {
+      expect(animate).toHaveBeenCalled()
+    })
+    Reflect.deleteProperty(HTMLElement.prototype, 'animate')
+  })
+})

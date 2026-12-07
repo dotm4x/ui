@@ -1,8 +1,9 @@
 import { Select as BaseSelect } from '@base-ui/react/select'
-import { forwardRef } from 'react'
+import { forwardRef, useEffect, useRef } from 'react'
 
 import { ChevronDown } from '../../../icons/index.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
+import { swapValue } from '../../../internal/helpers/swap-value.js'
 import { AutoSize } from '../../../internal/primitives/auto-size/auto-size.js'
 import type {
   SelectIconProps,
@@ -40,8 +41,37 @@ export const SelectValue = forwardRef<HTMLSpanElement, SelectValueProps>(functio
   { className, ...props },
   ref,
 ) {
+  const container = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const element = (): HTMLElement | null | undefined =>
+      container.current?.querySelector<HTMLElement>('.frontier-select__value')
+    let shown = element()?.textContent ?? ''
+    let end: (() => void) | undefined
+    const observer = new MutationObserver(() => {
+      const value = element()
+      const text = value?.textContent ?? ''
+
+      // The swap adds its own layer here, which leaves the value as it was.
+      if (value && text !== shown) {
+        end?.()
+        end = swapValue(value, shown, text)
+        shown = text
+      }
+    })
+
+    if (container.current) {
+      observer.observe(container.current, { characterData: true, childList: true, subtree: true })
+    }
+
+    return () => {
+      observer.disconnect()
+      end?.()
+    }
+  }, [])
+
   return (
-    <AutoSize axis="horizontal" className="frontier-select__value-container">
+    <AutoSize ref={container} axis="horizontal" className="frontier-select__value-container">
       <BaseSelect.Value
         ref={ref}
         className={classNames('frontier-select__value', className)}
