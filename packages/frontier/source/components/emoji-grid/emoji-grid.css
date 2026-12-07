@@ -27,16 +27,16 @@
     gap: var(--frontier-spacing-2);
     margin: var(--frontier-spacing-2);
     padding-inline: var(--frontier-spacing-3);
-    border: var(--frontier-border-width) solid var(--frontier-color-border-strong);
-    border-radius: var(--frontier-radius-lg);
+    border: var(--frontier-border-width) solid transparent;
+    border-radius: var(--frontier-radius-full);
+    background: color-mix(in srgb, var(--frontier-color-text) 7%, transparent);
     transition:
       border-color var(--frontier-duration-fast) var(--frontier-easing-standard),
       box-shadow var(--frontier-duration-fast) var(--frontier-easing-standard);
   }
 
   .frontier-emoji-grid__search:focus-within {
-    border-color: var(--frontier-color-focus);
-    box-shadow: 0 0 0 var(--frontier-focus-ring-width) var(--frontier-color-focus-ring);
+    box-shadow: 0 0 0 calc(var(--frontier-focus-ring-width) / 2) var(--frontier-color-focus-ring);
   }
 
   .frontier-emoji-grid__search > :where(svg) {

@@ -38,7 +38,7 @@
 
   /* A soft ring alone marks the focus: a solid border on top of it was too loud. */
   .frontier-field__box:focus-within {
-    box-shadow: 0 0 0 var(--frontier-focus-ring-width) var(--frontier-color-focus-ring);
+    box-shadow: 0 0 0 calc(var(--frontier-focus-ring-width) / 2) var(--frontier-color-focus-ring);
   }
 
   /* A box that is a button: it opens a popup instead of holding an input. */
@@ -155,7 +155,7 @@
   }
 
   .frontier-field[data-invalid] .frontier-field__box:focus-within {
-    box-shadow: 0 0 0 var(--frontier-focus-ring-width) var(--frontier-color-danger-border);
+    box-shadow: 0 0 0 calc(var(--frontier-focus-ring-width) / 2) var(--frontier-color-danger-border);
   }
 
   .frontier-field[data-invalid] .frontier-field__icon {

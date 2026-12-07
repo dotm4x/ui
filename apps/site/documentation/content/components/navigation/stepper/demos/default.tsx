@@ -2,7 +2,7 @@ import { Stepper } from '@rayscale/frontier'
 
 const panel = {
   padding: '1rem',
-  border: 'var(--frontier-border-width) solid var(--frontier-color-border)',
+  border: 'var(--frontier-border-width-subtle) solid var(--frontier-color-border)',
   borderRadius: 'var(--frontier-radius-lg)',
 }
 

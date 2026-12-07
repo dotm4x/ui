@@ -96,4 +96,20 @@
       transition: none;
     }
   }
+
+  /* The button of a sortable heading reads as the heading. */
+  .frontier-table th button {
+    padding: 0;
+    border: 0;
+    border-radius: var(--frontier-radius-xs);
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .frontier-table th button:focus-visible {
+    outline: var(--frontier-focus-width) solid var(--frontier-color-focus);
+    outline-offset: var(--frontier-focus-offset);
+  }
 }

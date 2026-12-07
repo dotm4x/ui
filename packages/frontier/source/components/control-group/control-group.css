@@ -143,6 +143,7 @@
   }
 
   .frontier-control-group__text {
+    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     min-height: var(--frontier-control-size-large);
@@ -163,5 +164,12 @@
   .frontier-control-group[data-orientation='vertical'] > .frontier-control-group {
     margin-inline-start: 0;
     margin-block-start: var(--frontier-spacing-2);
+  }
+
+  /* Beside a field, what is outlined elsewhere is filled like it. */
+  .frontier-control-group:has(> .frontier-field, > .frontier-select__trigger)
+    > :is(.frontier-button--outline, .frontier-control-group__text) {
+    border-color: transparent;
+    background: color-mix(in srgb, var(--frontier-color-text) 12%, transparent);
   }
 }

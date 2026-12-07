@@ -40,7 +40,7 @@
     height: var(--frontier-item-height);
     padding-inline: var(--frontier-spacing-2);
     border: none;
-    border-radius: var(--frontier-radius-md);
+    border-radius: var(--frontier-radius-full);
     background-color: transparent;
     color: inherit;
     font: inherit;
@@ -132,6 +132,21 @@
 
     .frontier-pagination__control:not(:disabled):active {
       transform: none;
+    }
+  }
+
+  /* Narrow enough for every page of a long row to fit a phone. */
+  @media (max-width: 30rem) {
+    .frontier-pagination,
+    .frontier-pagination__items {
+      gap: 0;
+    }
+
+    .frontier-pagination .frontier-pagination__control,
+    .frontier-pagination .frontier-pagination__page {
+      min-width: 1.75rem;
+      height: 1.75rem;
+      padding-inline: 0;
     }
   }
 }

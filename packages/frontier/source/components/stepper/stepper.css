@@ -6,6 +6,9 @@
     display: flex;
     flex-direction: column;
     gap: var(--frontier-spacing-6);
+    /* Held to the room it has, so that the list scrolls instead of spilling out both sides. */
+    min-width: 0;
+    max-width: 100%;
     color: var(--frontier-color-text);
     font-family: var(--frontier-font-family);
   }
@@ -60,9 +63,10 @@
   .frontier-stepper__item:not(:last-child)::after {
     content: '';
     flex: 1 1 auto;
+    min-width: var(--frontier-spacing-8);
     height: var(--frontier-border-width);
     margin-inline: var(--_gap);
-    background: var(--frontier-color-border);
+    background: var(--frontier-color-border-strong);
     transition: background-color var(--frontier-duration-base) var(--frontier-easing-standard);
   }
 
@@ -70,6 +74,7 @@
     position: absolute;
     inset-block: calc(var(--_indicator-size) + var(--frontier-spacing-1)) var(--frontier-spacing-1);
     inset-inline-start: calc((var(--_indicator-size) - var(--frontier-border-width)) / 2);
+    min-width: 0;
     height: auto;
     margin: 0;
     width: var(--frontier-border-width);
@@ -187,6 +192,29 @@
     .frontier-stepper__indicator,
     .frontier-stepper__item:not(:last-child)::after {
       transition: none;
+    }
+  }
+
+  /* On a phone only the current step keeps its words in view; the others are still read out. */
+  @media (max-width: 30rem) {
+    .frontier-stepper[data-orientation='horizontal'] {
+      --_gap: var(--frontier-spacing-2);
+    }
+
+    .frontier-stepper[data-orientation='horizontal']
+      .frontier-stepper__item:not(:last-child)::after {
+      min-width: var(--frontier-spacing-3);
+    }
+
+    .frontier-stepper[data-orientation='horizontal']
+      .frontier-stepper__item:not([data-status='current'])
+      :is(.frontier-stepper__title, .frontier-stepper__description) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
   }
 }
