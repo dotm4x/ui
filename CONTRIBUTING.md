@@ -20,8 +20,8 @@ Run the relevant project's tests and build when its code or configuration change
 `pnpm --filter <project-name> <script>` and check that project's `package.json` for the available
 scripts. Add or update tests for behavior changes and cover relevant edge cases.
 
-`pnpm lint` builds workspace projects first so their dependencies and types resolve on a fresh
-checkout, while `pnpm lint:files` checks files without building. `pnpm format` formats the
+`pnpm lint` first builds the library and generates the types that other projects need, so they
+resolve on a fresh checkout, while `pnpm lint:files` checks files without building. `pnpm format` formats the
 workspace and `pnpm lint:fix` applies available Oxlint fixes. Review automated changes before
 submitting them. To check specific files, pass paths to `pnpm format:files <paths>` and
 `pnpm lint:files <paths>`.
