@@ -81,6 +81,8 @@ export default defineConfig(
       '**/out/**',
       '**/next-env.d.ts',
       '**/*.generated.*',
+      // Written by the icon generator; the type check still covers them.
+      'packages/frontier/source/icons/components/**',
     ],
   },
   js.configs.recommended,
