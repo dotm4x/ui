@@ -52,6 +52,12 @@ export interface CommandProps {
    */
   filter?: CommandFilter | undefined
   /**
+   * The most commands shown at once. The rest are still found by searching. Set it for a long list,
+   * which is otherwise rendered whole.
+   * @default no limit
+   */
+  limit?: number | undefined
+  /**
    * The parts, such as `Command.Input`, `Command.List`, and `Command.Empty`.
    */
   children?: ReactNode | undefined

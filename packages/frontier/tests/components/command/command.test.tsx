@@ -198,6 +198,15 @@ describe('Command filtering and navigation', () => {
     expect(within(option).getByText('N')).toBeTruthy()
   })
 
+  it('renders no more commands than the limit, and still finds the rest', async () => {
+    render(<Command items={createItems()} limit={1} />)
+    expect(screen.getAllByRole('option')).toHaveLength(1)
+
+    await userEvent.type(screen.getByRole('combobox'), 'settings')
+
+    expect(await screen.findByRole('option', { name: /Open settings/ })).toBeTruthy()
+  })
+
   it('takes no room for the empty message while there are results', () => {
     const styles = readFileSync(
       path.join(import.meta.dirname, '../../../source/components/command/command.css'),

@@ -17,6 +17,7 @@ import { CommandList } from './list.js'
 export function CommandRoot({
   items,
   filter = matchesCommandQuery,
+  limit,
   onItemSelect,
   children,
 }: CommandRootProps): ReactElement {
@@ -46,11 +47,11 @@ export function CommandRoot({
   )
 
   const root = isGroupedCommandList(items) ? (
-    <BaseAutocomplete.Root items={items} filter={filter}>
+    <BaseAutocomplete.Root items={items} filter={filter} limit={limit}>
       {content}
     </BaseAutocomplete.Root>
   ) : (
-    <BaseAutocomplete.Root items={items} filter={filter}>
+    <BaseAutocomplete.Root items={items} filter={filter} limit={limit}>
       {content}
     </BaseAutocomplete.Root>
   )
@@ -71,6 +72,7 @@ export function CommandDialog({
   size = 'medium',
   items,
   filter,
+  limit,
   children,
 }: CommandDialogProps): ReactElement {
   const text = useMessages(messages)
@@ -107,7 +109,7 @@ export function CommandDialog({
         aria-label={label}
         className="frontier-command__dialog"
       >
-        <CommandRoot items={items} filter={filter} onItemSelect={closePalette}>
+        <CommandRoot items={items} filter={filter} limit={limit} onItemSelect={closePalette}>
           {children}
         </CommandRoot>
       </Dialog.Content>

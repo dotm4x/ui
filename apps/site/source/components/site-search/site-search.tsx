@@ -67,7 +67,14 @@ export function SiteSearch({ groups }: { groups: readonly SearchGroup[] }): Reac
         <Search />
         <span className="site-search__text">Search</span>
       </Button>
-      <Command.Dialog items={items} label="Search" open={open} onOpenChange={setOpen}>
+      <Command.Dialog
+        items={items}
+        label="Search"
+        // The icons alone are over a thousand rows, too many to render at once.
+        limit={50}
+        open={open}
+        onOpenChange={setOpen}
+      >
         <Command.Input placeholder="Search components, guides, and icons" />
         <Command.List />
         <Command.Empty>Nothing matches. Try a shorter word.</Command.Empty>
