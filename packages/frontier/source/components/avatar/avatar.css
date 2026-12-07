@@ -53,6 +53,8 @@
 
   .frontier-avatar__image,
   .frontier-avatar__fallback {
+    /* Initials stand for a picture, and are not text to select. */
+    user-select: none;
     position: absolute;
     inset: 0;
     display: flex;

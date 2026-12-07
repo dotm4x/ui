@@ -13,7 +13,6 @@ const meta = {
   tags: ['autodocs'],
   args: {
     content: 'More information about this action',
-    openDelay: 350,
     disabled: false,
     side: 'top',
     children: <Button variant="outline">Hover or focus me</Button>,
@@ -22,9 +21,6 @@ const meta = {
     side: {
       control: 'select',
       options: ['top', 'right', 'bottom', 'left'],
-    },
-    openDelay: {
-      control: { type: 'number', min: 0, step: 50 },
     },
     disabled: {
       control: 'boolean',

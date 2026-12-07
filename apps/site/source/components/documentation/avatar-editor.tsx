@@ -11,11 +11,16 @@ import {
   Dice,
   type Expression,
   Input,
+  RotateCcw,
   type Shape,
   Switch,
+  Tabs,
+  Tooltip,
+  TooltipGroup,
 } from '@rayscale/frontier'
-import { type ComponentProps, type ReactElement, useId, useMemo, useState } from 'react'
+import { type ComponentProps, type ReactElement, useEffect, useMemo, useState } from 'react'
 
+import { randomName } from './avatar-names.ts'
 import { HighlightedCode } from './highlighted-code.tsx'
 
 import './avatar-editor.css'
@@ -36,6 +41,13 @@ const expressions = [
   'Shy',
   'Sick',
   'Thinking',
+  'Laughing',
+  'Crying',
+  'Sleeping',
+  'Starstruck',
+  'Bored',
+  'Dizzy',
+  'Confused',
 ]
 // One of each place can be worn, so each place is its own choice.
 const places = [
@@ -69,14 +81,28 @@ function Face(props: ComponentProps<typeof Avatar.Character>): ReactElement {
 
 /** Tries a character on the spot, and writes the code for it. */
 export default function AvatarEditor(): ReactElement {
-  const id = useId()
-  const [seed, setSeed] = useState('max')
+  const [seed, setSeed] = useState('')
   const [expression, setExpression] = useState('Idle')
   const [worn, setWorn] = useState<readonly string[]>([])
   const [shape, setShape] = useState('seed')
   const [color, setColor] = useState('')
   const [follows, setFollows] = useState(true)
   const [animated, setAnimated] = useState(true)
+
+  // Drawn after the page loads: the page is built ahead of time, and would not match otherwise.
+  useEffect(() => {
+    setSeed(randomName(''))
+  }, [])
+
+  // The name stays: this takes off what was customized.
+  const reset = (): void => {
+    setExpression('Idle')
+    setWorn([])
+    setShape('seed')
+    setColor('')
+    setFollows(true)
+    setAnimated(true)
+  }
 
   const cast = useMemo(() => {
     if (shape === 'seed' && color === '') {
@@ -127,35 +153,62 @@ export default function AvatarEditor(): ReactElement {
 
   return (
     <div className="avatar-editor">
-      <div className="avatar-editor__stage">
-        <Avatar aria-label={`Character of ${seed}`} className="avatar-editor__preview" role="img">
-          <Avatar.Character {...props} seed={seed} />
-        </Avatar>
-      </div>
+      <Tabs className="avatar-editor__stage" defaultValue="preview">
+        <div className="avatar-editor__bar">
+          <Tabs.List aria-label="View">
+            <Tabs.Trigger value="preview">Preview</Tabs.Trigger>
+            <Tabs.Trigger value="code">Code</Tabs.Trigger>
+          </Tabs.List>
+          <TooltipGroup>
+            <div className="avatar-editor__tools">
+              <Tooltip content="Random name">
+                <Button
+                  aria-label="Random name"
+                  size="icon"
+                  variant="outline"
+                  onClick={() => {
+                    setSeed(randomName(seed))
+                  }}
+                >
+                  <Dice />
+                </Button>
+              </Tooltip>
+              <Tooltip content="Reset the character">
+                <Button aria-label="Reset" size="icon" variant="outline" onClick={reset}>
+                  <RotateCcw />
+                </Button>
+              </Tooltip>
+            </div>
+          </TooltipGroup>
+        </div>
+        <Tabs.Content value="preview">
+          <div className="avatar-editor__pane">
+            <Avatar
+              aria-label={`Character of ${seed}`}
+              className="avatar-editor__preview"
+              role="img"
+            >
+              <Avatar.Character {...props} seed={seed} />
+            </Avatar>
+            <div className="avatar-editor__name">
+              <Input
+                aria-label="Name"
+                value={seed}
+                onChange={(event) => {
+                  setSeed(event.target.value)
+                }}
+              />
+            </div>
+          </div>
+        </Tabs.Content>
+        <Tabs.Content value="code">
+          <div className="avatar-editor__pane avatar-editor__code">
+            <HighlightedCode code={code} language="tsx" />
+          </div>
+        </Tabs.Content>
+      </Tabs>
 
       <div className="avatar-editor__controls">
-        <div className="avatar-editor__field">
-          <label htmlFor={id}>Name</label>
-          <div className="avatar-editor__name">
-            <Input
-              id={id}
-              value={seed}
-              onChange={(event) => {
-                setSeed(event.target.value)
-              }}
-            />
-            <Button
-              aria-label="Random name"
-              size="icon-large"
-              variant="outline"
-              onClick={() => {
-                setSeed(Math.random().toString(36).slice(2, 8))
-              }}
-            >
-              <Dice />
-            </Button>
-          </div>
-        </div>
         <ChoicePicker label="Expression" value={expression} onValueChange={setExpression}>
           {expressions.map((name) => (
             <ChoicePicker.Option
@@ -240,6 +293,9 @@ export default function AvatarEditor(): ReactElement {
             </ChoicePicker.Group>
           ))}
         </ChoicePicker>
+      </div>
+
+      <div className="avatar-editor__switches">
         <label className="avatar-editor__switch">
           <Switch
             checked={animated}
@@ -258,10 +314,6 @@ export default function AvatarEditor(): ReactElement {
           />
           Looks at the pointer
         </label>
-      </div>
-
-      <div className="avatar-editor__code">
-        <HighlightedCode code={code} language="tsx" />
       </div>
     </div>
   )

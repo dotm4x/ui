@@ -9,6 +9,7 @@ import { NavigationMenuRoot } from './parts/root.js'
 import type { NavigationMenuProps } from './types.js'
 
 import '../../internal/styles/floating-surface.css'
+import '../../internal/styles/morph.css'
 import './navigation-menu.css'
 
 export type {

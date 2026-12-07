@@ -8,11 +8,15 @@ import {
 import { type ReactElement, type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 
 import type { Accessory } from './accessories.js'
+import { Body } from './body.js'
 import { type CharacterCast, defineCast } from './cast.js'
 import { mix, readable } from './color.js'
 import { type Expression, type EyePose, Idle, type Track } from './expressions.js'
+import { bend } from './eyes.js'
 import { layoutCharacter } from './layout.js'
+import { Mark, ShapedEye, Tears } from './marks.js'
 import { type LookAt, useGaze } from './use-gaze.js'
+import { useTween } from './use-tween.js'
 
 /** What a character does when the person does something to it: an expression for each. */
 export interface Reactions {
@@ -144,6 +148,7 @@ export function Character({
   const node = useRef<SVGSVGElement>(null)
   const [pressed, setPressed] = useState(0)
   const gaze = useGaze(node, lookAt, reduced)
+  const anchors = useTween(layout.anchors, reduced)
   const reacts = on !== undefined
   const reaction = (pressed > 0 ? on?.press : undefined) ?? (hovered ? on?.hover : undefined)
   const pose = (reaction ?? expression)()
@@ -250,9 +255,7 @@ export function Character({
         >
           <motion.g animate={{ y: pose.body?.y ?? 0 }} initial={false} transition={transition}>
             <motion.g animate={{ fill: body }} initial={false} transition={transition} fill={body}>
-              {layout.paths.map((path) => (
-                <path key={path} d={path} />
-              ))}
+              <Body paths={layout.paths} still={reduced} />
             </motion.g>
             <motion.g style={{ x: gaze.x, y: gaze.y, scaleX: gaze.squeeze }}>
               <motion.g {...movement(running ? [...idleEyes, ...tracks('eyes')] : [])}>
@@ -263,26 +266,66 @@ export function Character({
                     index === 0 ? -1 : 1,
                   )
 
+                  const curve =
+                    (pose.eyes?.curve ?? 0) + (index === 1 ? (pose.right?.curve ?? 0) : 0)
+                  // The squash that follows flattens the arch too, so it is drawn that much deeper.
+                  const path = bend(eye.path, curve / Math.max(scaleY, 0.1))
+
                   return (
                     // Squashed inside, turned outside. A pose takes the place of the seed's own lean.
                     <motion.g
-                      key={eye.path}
+                      key={index}
                       animate={{ rotate: rotate + (pose.eyes ? 0 : eye.lean), x, y }}
                       initial={false}
                       transition={transition}
                     >
                       <motion.g
-                        animate={{ scaleX, scaleY }}
-                        initial={false}
-                        transition={transition}
+                        {...movement(running ? tracks(index === 0 ? 'leftEye' : 'rightEye') : [])}
                       >
-                        <path d={eye.path} fill={eyes} />
+                        <motion.g
+                          animate={{ scaleX, scaleY }}
+                          initial={false}
+                          transition={transition}
+                        >
+                          {pose.eyeShape ? (
+                            <ShapedEye eye={eye.path} shape={pose.eyeShape} />
+                          ) : (
+                            <motion.path
+                              animate={{ d: path }}
+                              d={path}
+                              fill={eyes}
+                              initial={false}
+                              transition={transition}
+                            />
+                          )}
+                        </motion.g>
                       </motion.g>
                     </motion.g>
                   )
                 })}
               </motion.g>
             </motion.g>
+            {pose.mark && (
+              <Mark
+                mark={pose.mark}
+                running={running}
+                x={anchors.sides.right - 9}
+                y={anchors.top.y + 6}
+              />
+            )}
+            {pose.tears && (
+              <>
+                {pose.tears === 'both' && (
+                  <Tears eye={layout.eyes[0].path} running={running} side={-1} stream />
+                )}
+                <Tears
+                  eye={layout.eyes[1].path}
+                  running={running}
+                  side={1}
+                  stream={pose.tears === 'both'}
+                />
+              </>
+            )}
             <motion.g {...movement(tracks('accessories'))}>
               {[...slots.values()].map((Worn) => (
                 <Following
@@ -291,7 +334,7 @@ export function Character({
                   glance={running && lookAt === undefined ? glance : undefined}
                   share={shares[Worn.slot ?? 'head']}
                 >
-                  <Worn anchors={layout.anchors} />
+                  <Worn anchors={anchors} />
                 </Following>
               ))}
             </motion.g>

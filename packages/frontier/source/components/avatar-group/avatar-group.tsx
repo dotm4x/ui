@@ -24,10 +24,9 @@ export const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(function
     max === undefined || !Number.isFinite(max) ? items.length : Math.max(0, Math.floor(max))
   const visibleItems = items.slice(0, limit)
   const hiddenCount = items.length - visibleItems.length
-  const overlap = 8
   const style: AvatarGroupStyle = {
     ...props.style,
-    '--_avatar-group-overlap': `${String(overlap)}px`,
+    '--_avatar-group-overlap': 'calc(var(--_avatar-group-size) * 0.22)',
   }
   const classes = [
     'frontier-avatar-group',

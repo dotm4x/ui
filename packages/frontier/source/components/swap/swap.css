@@ -1,0 +1,6 @@
+@layer frontier {
+  /* The content leaving is taken out of the flow, and measured against this. */
+  .frontier-swap__stage {
+    position: relative;
+  }
+}

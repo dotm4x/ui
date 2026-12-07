@@ -18,11 +18,16 @@ export {
 export { type CharacterCast, defineCast } from './cast.js'
 export type { CharacterProps, Reactions } from './character.js'
 export {
+  Bored,
   bounce,
+  Confused,
+  Crying,
+  Dizzy,
   type Expression,
   type EyePose,
   Happy,
   Idle,
+  Laughing,
   Love,
   Mad,
   type Pose,
@@ -31,8 +36,10 @@ export {
   shake,
   Shy,
   Sick,
+  Sleeping,
   Sleepy,
   Smug,
+  Starstruck,
   Surprised,
   Thinking,
   type Track,

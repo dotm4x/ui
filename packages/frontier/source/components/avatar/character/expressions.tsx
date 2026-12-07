@@ -12,12 +12,14 @@ export interface EyePose {
   y?: number
   /** Apart, in the same units. */
   x?: number
+  /** How far the eye arches, in the same units: up like a smile, or down when negative. */
+  curve?: number
 }
 
 /** A movement that runs while an expression is on. */
 export interface Track {
-  /** What moves. */
-  part: 'body' | 'eyes' | 'accessories'
+  /** What moves. `leftEye` and `rightEye` move one eye on its own. */
+  part: 'body' | 'eyes' | 'leftEye' | 'rightEye' | 'accessories'
   /** The values each property goes through. */
   keyframes: { x?: number[]; y?: number[]; rotate?: number[]; scaleX?: number[]; scaleY?: number[] }
   /** Seconds. */
@@ -39,6 +41,12 @@ export interface Pose {
   /** A color laid over the body, and how strongly, from 0 to 1. */
   tint?: { color: string; amount: number }
   motion?: readonly Track[]
+  /** Something drawn by the head: a vein of anger, sleep or a question. */
+  mark?: 'vein' | 'sleep' | 'question'
+  /** Tears: one from the right eye, or a stream from both. */
+  tears?: 'one' | 'both'
+  /** Draws the eyes as something other than eyes. */
+  eyeShape?: 'star' | 'heart' | 'cross'
   /** A movement that runs once, as the expression arrives. */
   enter?: readonly Omit<Track, 'pause'>[]
 }
@@ -88,15 +96,26 @@ export function Idle(): Pose {
 
 /** @experimental */
 export function Happy(): Pose {
-  return pose('Happy', [1.72, 0.3, 8, -1.5, 1.5], [0.08, 0.05, -16, 0], -2.2)
+  return {
+    // Two arches, as eyes squeezed by a smile, and a little hop of joy.
+    label: 'Happy',
+    eyes: { width: 2.3, height: 0.36, curve: 5.5, y: -0.5, x: 1.8 },
+    body: { y: -1.8 },
+    motion: [bounce(2.2, 1.4)],
+    enter: [{ part: 'body', keyframes: { scaleY: [0.9, 1.06, 1] }, duration: 0.4 }],
+  }
 }
 
 /** @experimental */
 export function Sad(): Pose {
   return {
-    // The lean of the eyes of love, but smaller, lower, and without its color or its bounce.
-    ...pose('Sad', [0.72, 0.84, -16, 3, 0.1], [0, 0, 0, 0], 2.4),
-    motion: [{ part: 'body', keyframes: { y: [0, 1.2, 0] }, duration: 3.6 }],
+    // Eyes low and drooping outwards, over a body that sinks and lets a tear go.
+    label: 'Sad',
+    eyes: { width: 1.05, height: 0.62, tilt: -24, curve: -1.6, y: 4, x: 0.6 },
+    body: { y: 2.8 },
+    tint: { color: '#6f86b8', amount: 0.22 },
+    tears: 'one',
+    motion: [{ part: 'body', keyframes: { y: [0, 1.4, 0], scaleY: [1, 0.975, 1] }, duration: 3.6 }],
   }
 }
 
@@ -105,6 +124,7 @@ export function Mad(): Pose {
   return {
     ...pose('Mad', [1.85, 0.26, -33, 0.4, 0.6], [0, -0.03, 5, 0], 0.8),
     tint: { color: '#d61f1f', amount: 0.68 },
+    mark: 'vein',
     motion: [shake(0.7)],
   }
 }
@@ -144,7 +164,16 @@ export function Smug(): Pose {
 
 /** @experimental */
 export function Unsure(): Pose {
-  return pose('Unsure', [0.95, 1.02, 4, -0.2, 0.3], [0.24, -0.44, -18, 0], 0)
+  return {
+    // One eye wide and high, the other narrowed, looking from side to side with the head tipping.
+    label: 'Unsure',
+    eyes: { width: 1, height: 1.08, y: -0.8, x: 0.4 },
+    right: { width: 0.55, height: -0.74, tilt: -14, y: 2.2 },
+    motion: [
+      { part: 'eyes', keyframes: { x: [0, -2.6, -2.6, 2.6, 2.6, 0] }, duration: 3.4 },
+      { part: 'body', keyframes: { rotate: [0, -4, -4, 3.5, 3.5, 0] }, duration: 3.4 },
+    ],
+  }
 }
 
 /** @experimental */
@@ -160,7 +189,10 @@ export function Scared(): Pose {
 /** @experimental */
 export function Love(): Pose {
   return {
-    ...pose('In love', [0.86, 1.28, -14, -0.5, -0.35], [0.05, 0.06, 6, 0], -1.6),
+    label: 'In love',
+    eyes: { y: -0.5, x: 2.4 },
+    body: { y: -1.6 },
+    eyeShape: 'heart',
     tint: { color: '#e8457a', amount: 0.5 },
     motion: [bounce(2, 1)],
   }
@@ -185,8 +217,107 @@ export function Sick(): Pose {
 
 /** @experimental */
 export function Thinking(): Pose {
+  const turn = { duration: 0.8 }
+
   return {
-    ...pose('Thinking', [1.15, 0.62, 0, 4.2, 0.4], [0.02, 0.06, 0, -8.4], -0.4),
-    motion: [{ part: 'eyes', keyframes: { rotate: [-5, 5, -5] }, duration: 1.8 }],
+    // Looking up and to one side, then down and to the other, with the eyes taking turns.
+    label: 'Thinking',
+    eyes: { width: 1.05, height: 0.82, y: 1.6, x: 0.4 },
+    right: { y: -3.4 },
+    body: { y: -0.4 },
+    motion: [
+      { part: 'leftEye', keyframes: { y: [0, -3.4, 0] }, ...turn },
+      { part: 'rightEye', keyframes: { y: [0, 3.4, 0] }, ...turn },
+      { part: 'eyes', keyframes: { x: [-1.6, 1.6, -1.6] }, duration: 1.6 },
+    ],
+  }
+}
+
+/** @experimental */
+export function Laughing(): Pose {
+  return {
+    label: 'Laughing',
+    eyes: { width: 2.3, height: 0.4, curve: 6, y: -1, x: 1.8 },
+    body: { y: -1.8 },
+    motion: [
+      { part: 'body', keyframes: { y: [0, -3, 0], scaleY: [0.95, 1.05, 0.95] }, duration: 0.32 },
+      { part: 'body', keyframes: { rotate: [-3, 3, -3] }, duration: 0.64 },
+    ],
+  }
+}
+
+/** @experimental */
+export function Crying(): Pose {
+  return {
+    label: 'Crying',
+    eyes: { width: 2, height: 0.3, tilt: -14, curve: 3.5, y: 1.5, x: 1.6 },
+    body: { y: 1.6 },
+    tint: { color: '#6f86b8', amount: 0.2 },
+    tears: 'both',
+    motion: [shake(0.35)],
+  }
+}
+
+/** @experimental */
+export function Sleeping(): Pose {
+  return {
+    label: 'Sleeping',
+    eyes: { width: 2, height: 0.2, curve: -3, y: 2.6, x: 1.2 },
+    body: { y: 2 },
+    mark: 'sleep',
+    motion: [
+      { part: 'body', keyframes: { scaleX: [1, 1.05, 1], scaleY: [1, 0.93, 1] }, duration: 3.8 },
+    ],
+  }
+}
+
+/** @experimental */
+export function Starstruck(): Pose {
+  return {
+    label: 'Starstruck',
+    eyes: { y: -0.6, x: 2.6 },
+    body: { y: -1.6 },
+    eyeShape: 'star',
+    motion: [bounce(2.4, 0.5)],
+  }
+}
+
+/** @experimental */
+export function Bored(): Pose {
+  return {
+    label: 'Bored',
+    eyes: { width: 1.5, height: 0.42, y: 1.2, x: 0.8 },
+    body: { y: 1.4 },
+    // The eyes roll up and over, taking their time.
+    motion: [
+      {
+        part: 'eyes',
+        keyframes: { x: [0, -2, 0, 2, 0, 0], y: [0, -2.5, -4.5, -2.5, 0, 0] },
+        duration: 4.6,
+      },
+    ],
+  }
+}
+
+/** @experimental */
+export function Dizzy(): Pose {
+  return {
+    label: 'Dizzy',
+    eyes: { x: 1.2 },
+    eyeShape: 'cross',
+    motion: [
+      { part: 'body', keyframes: { rotate: [-8, 8, -8], x: [-1.5, 1.5, -1.5] }, duration: 1.4 },
+    ],
+  }
+}
+
+/** @experimental */
+export function Confused(): Pose {
+  return {
+    label: 'Confused',
+    eyes: { y: -0.4, x: 0.6 },
+    right: { height: -0.3, y: -2.6 },
+    mark: 'question',
+    motion: [{ part: 'body', keyframes: { rotate: [-7, -4, -7] }, duration: 2.4 }],
   }
 }

@@ -59,13 +59,13 @@ export const NavigationMenuRoot = forwardRef<HTMLElement, NavigationMenuProps>(
         {children}
         <BaseNavigationMenu.Portal>
           <BaseNavigationMenu.Positioner
-            className="frontier-navigation-menu__positioner"
+            className="frontier-morph-positioner frontier-navigation-menu__positioner"
             sideOffset={8}
             align="start"
           >
             <BaseNavigationMenu.Popup
               render={<div />}
-              className="frontier-floating-surface frontier-navigation-menu__popup"
+              className="frontier-floating-surface frontier-morph-popup frontier-navigation-menu__popup"
             >
               <BaseNavigationMenu.Viewport className="frontier-navigation-menu__viewport" />
             </BaseNavigationMenu.Popup>

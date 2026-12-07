@@ -1,8 +1,17 @@
 import { Tooltip as BaseTooltip } from '@base-ui/react/tooltip'
-import { cloneElement, type ReactElement, useId } from 'react'
+import {
+  cloneElement,
+  createContext,
+  type ReactElement,
+  type ReactNode,
+  useContext,
+  useId,
+  useState,
+} from 'react'
 
 import { usePortalContainer } from '../../internal/helpers/portal-container.js'
 
+import '../../internal/styles/morph.css'
 import './tooltip.css'
 
 /** Preferred side of the trigger where the tooltip is displayed. */
@@ -17,11 +26,6 @@ export interface TooltipProps {
   /** Additional CSS class for the trigger wrapper. */
   className?: string | undefined
   /**
-   * Delay before showing the tooltip, in milliseconds. Defaults to `350`.
-   * @default `350`
-   */
-  openDelay?: number | undefined
-  /**
    * Prevents the tooltip from being shown. Defaults to `false`.
    * @default `false`
    */
@@ -33,6 +37,53 @@ export interface TooltipProps {
   side?: TooltipSide | undefined
 }
 
+/** Every tooltip waits the same, so none feels quicker or slower than the rest. */
+const showDelay = 350
+
+interface Shown {
+  content: string
+  side: TooltipSide
+}
+
+const groupContext = createContext<ReturnType<typeof BaseTooltip.createHandle<Shown>> | null>(null)
+
+/**
+ * Lets the tooltips inside share one popup, which travels from one trigger to the next and changes
+ * into its content, instead of one closing as another opens. For a row of buttons, such as a toolbar.
+ */
+export function TooltipGroup({ children }: { children: ReactNode }): ReactElement {
+  const [handle] = useState(() => BaseTooltip.createHandle<Shown>())
+  const portal = usePortalContainer()
+
+  return (
+    <groupContext.Provider value={handle}>
+      <BaseTooltip.Provider>{children}</BaseTooltip.Provider>
+      <BaseTooltip.Root handle={handle}>
+        {({ payload }) => (
+          <BaseTooltip.Portal {...portal}>
+            <BaseTooltip.Positioner
+              className="frontier-tooltip__positioner frontier-morph-positioner"
+              side={payload?.side ?? 'top'}
+              sideOffset={8}
+            >
+              {/* Each trigger carries its own description, so this is only what is seen. */}
+              <BaseTooltip.Popup
+                aria-hidden="true"
+                className="frontier-tooltip__content frontier-tooltip__content--shared frontier-morph-popup"
+              >
+                <BaseTooltip.Arrow className="frontier-tooltip__arrow" />
+                <BaseTooltip.Viewport className="frontier-morph-viewport">
+                  {payload?.content}
+                </BaseTooltip.Viewport>
+              </BaseTooltip.Popup>
+            </BaseTooltip.Positioner>
+          </BaseTooltip.Portal>
+        )}
+      </BaseTooltip.Root>
+    </groupContext.Provider>
+  )
+}
+
 /**
  * Adds a tooltip that appears on hover or focus. The popup is rendered in a
  * portal and associated with the trigger through `aria-describedby`.
@@ -41,7 +92,6 @@ export function Tooltip({
   children,
   className,
   content,
-  openDelay = 350,
   disabled = false,
   side = 'top',
 }: TooltipProps): ReactElement {
@@ -52,12 +102,32 @@ export function Tooltip({
     ? existingDescribedBy
     : [existingDescribedBy, tooltipId].filter(Boolean).join(' ') || undefined
   const wrapperClassName = ['frontier-tooltip', className].filter(Boolean).join(' ')
+  const group = useContext(groupContext)
+
+  if (group) {
+    return (
+      <span className={wrapperClassName}>
+        <BaseTooltip.Trigger
+          handle={group}
+          payload={{ content, side }}
+          delay={showDelay}
+          disabled={disabled}
+          render={cloneElement(children, describedBy ? { 'aria-describedby': describedBy } : {})}
+        />
+        {!disabled && (
+          <span id={tooltipId} role="tooltip" hidden>
+            {content}
+          </span>
+        )}
+      </span>
+    )
+  }
 
   return (
     <BaseTooltip.Root disabled={disabled}>
       <span className={wrapperClassName}>
         <BaseTooltip.Trigger
-          delay={openDelay}
+          delay={showDelay}
           render={cloneElement(children, describedBy ? { 'aria-describedby': describedBy } : {})}
         />
       </span>
@@ -66,9 +136,10 @@ export function Tooltip({
           <BaseTooltip.Positioner
             className="frontier-tooltip__positioner"
             side={side}
-            sideOffset={6}
+            sideOffset={8}
           >
             <BaseTooltip.Popup id={tooltipId} role="tooltip" className="frontier-tooltip__content">
+              <BaseTooltip.Arrow className="frontier-tooltip__arrow" />
               {content}
             </BaseTooltip.Popup>
           </BaseTooltip.Positioner>
