@@ -2,25 +2,25 @@
 
 import {
   Avatar,
-  AvatarGroup,
-  Badge,
   Button,
   Calendar,
   Card,
   Chart,
   Checkbox,
+  CopyButton,
   Input,
   InputOTP,
+  Item,
   PasswordInput,
   Progress,
   RadioGroup,
   SegmentedControl,
+  Select,
   Slider,
   Stat,
   Switch,
-  TagsInput,
 } from '@rayscale/frontier'
-import type { ReactElement, ReactNode } from 'react'
+import { type ReactElement, type ReactNode, useState } from 'react'
 
 function Block({
   title,
@@ -50,11 +50,38 @@ const visits = [
   { day: 'Fri', visits: 210 },
 ]
 
-const periods = [
-  { label: 'Day', value: 'day' },
-  { label: 'Week', value: 'week' },
-  { label: 'Month', value: 'month' },
+const members = [
+  { initials: 'AM', name: 'Ana Mora', role: 'Editor' },
+  { initials: 'JL', name: 'Jon Lee', role: 'Viewer' },
 ]
+
+function Plan(): ReactElement {
+  const [billing, setBilling] = useState('monthly')
+
+  return (
+    <Block title="Choose a plan" description="Change it whenever you like.">
+      <SegmentedControl
+        aria-label="Billing"
+        value={billing}
+        onValueChange={(next) => {
+          setBilling(next)
+        }}
+      >
+        <SegmentedControl.Item value="monthly">Monthly</SegmentedControl.Item>
+        <SegmentedControl.Item value="yearly">Yearly</SegmentedControl.Item>
+      </SegmentedControl>
+      <Stat>
+        <Stat.Label>Team, per person each month</Stat.Label>
+        <Stat.Value
+          value={billing === 'yearly' ? 10 : 12}
+          format={{ style: 'currency', currency: 'USD' }}
+          locale="en-US"
+        />
+      </Stat>
+      <Button>Upgrade</Button>
+    </Block>
+  )
+}
 
 /** Pieces of real products, a column of the wall each. */
 export const columns: readonly (() => ReactElement)[] = [
@@ -109,10 +136,10 @@ export const columns: readonly (() => ReactElement)[] = [
         <Calendar defaultMonth={new Date(2025, 2, 1)} locale="en-US" />
         <Button>Book it</Button>
       </Block>
-      <Block title="Storage and sound" description="Preferences of this device.">
+      <Block title="Sound" description="How this device sounds.">
         <Slider label="Volume" defaultValue={40} showValue />
-        <Progress value={72} aria-label="Storage used" />
-        <span>72 GB of 100 GB used</span>
+        <Slider label="Effects" defaultValue={70} showValue />
+        <Switch label="Mute during calls" defaultChecked />
       </Block>
     </>
   ),
@@ -124,23 +151,7 @@ export const columns: readonly (() => ReactElement)[] = [
         <Checkbox label="Remember me" />
         <Button>Sign in</Button>
       </Block>
-      <Block title="Activity" description="How the team is doing.">
-        <SegmentedControl label="Period" defaultValue="week">
-          {periods.map(({ label, ...option }) => (
-            <SegmentedControl.Item key={option.value} {...option}>
-              {label}
-            </SegmentedControl.Item>
-          ))}
-        </SegmentedControl>
-        <AvatarGroup>
-          {['AM', 'JL', 'KR'].map((initials) => (
-            <Avatar key={initials}>
-              <Avatar.Fallback>{initials}</Avatar.Fallback>
-            </Avatar>
-          ))}
-        </AvatarGroup>
-        <Badge variant="success">24 tasks done</Badge>
-      </Block>
+      <Plan />
     </>
   ),
   (): ReactElement => (
@@ -151,11 +162,37 @@ export const columns: readonly (() => ReactElement)[] = [
         <Checkbox label="Invite your team" />
         <Checkbox label="Create a project" />
       </Block>
-      <Block title="Publish the post" description="Add topics so people find it.">
-        <Input label="Title" defaultValue="Release notes" />
-        <TagsInput defaultValue={['design', 'release']} label="Topics" placeholder="Add a topic" />
-        <Badge variant="warning">Draft</Badge>
-        <Button>Publish</Button>
+      <Block title="Share the project" description="Choose who can see it.">
+        {members.map(({ initials, name, role }) => (
+          <Item key={initials} style={{ paddingInline: 0 }}>
+            <Item.Media>
+              <Avatar>
+                <Avatar.Fallback>{initials}</Avatar.Fallback>
+              </Avatar>
+            </Item.Media>
+            <Item.Content>
+              <Item.Title>{name}</Item.Title>
+            </Item.Content>
+            <Item.Actions>
+              <Select defaultValue={role}>
+                <Select.Trigger aria-label={`Role of ${name}`} style={{ inlineSize: '8.5rem' }}>
+                  <Select.Value />
+                  <Select.Icon />
+                </Select.Trigger>
+                <Select.Content>
+                  <Select.List>
+                    {['Editor', 'Viewer'].map((option) => (
+                      <Select.Item key={option} value={option}>
+                        {option}
+                      </Select.Item>
+                    ))}
+                  </Select.List>
+                </Select.Content>
+              </Select>
+            </Item.Actions>
+          </Item>
+        ))}
+        <CopyButton label="Copy link" value="https://example.com/project" variant="primary" />
       </Block>
     </>
   ),
