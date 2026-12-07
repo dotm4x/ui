@@ -3,6 +3,7 @@ import { join } from 'node:path'
 
 import { readProps } from './build/props.ts'
 import { readTypes } from './build/types.ts'
+import { installationOf, isComponentPage } from './component-pages.ts'
 import { demoLocation } from './demos.ts'
 import { contentDirectory } from './pages.ts'
 import type { DocumentationPage } from './types.ts'
@@ -54,5 +55,13 @@ export async function pageMarkdown(page: DocumentationPage): Promise<string> {
 
   const { title, description } = page.frontmatter
 
-  return `${[`# ${title}`, description, body].filter(Boolean).join('\n\n')}\n`
+  let installation = ''
+
+  if (isComponentPage(page)) {
+    const { note, commands } = installationOf(page)
+
+    installation = `## Installation\n\n${note}\n\n\`\`\`bash\n${commands.npm}\n\`\`\``
+  }
+
+  return `${[`# ${title}`, description, installation, body].filter(Boolean).join('\n\n')}\n`
 }

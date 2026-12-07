@@ -51,7 +51,7 @@ export function createMdxComponents(
   return {
     ...elements,
     Changelog: () => <Changelog components={elements} />,
-    ComponentGallery: () => <ComponentGallery pages={pages} />,
+    ComponentGallery: () => <ComponentGallery current={page} pages={pages} />,
     TokenReference,
     Demo: ({ name }: { name: string }) => <Demo page={page} name={name} />,
     PackageManagerTabs,

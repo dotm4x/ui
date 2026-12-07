@@ -2,12 +2,15 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import type { ReactElement } from 'react'
 
+import { ComponentInstallation } from '#/components/documentation/component-installation.tsx'
 import { DocumentationPageFrame } from '#/components/documentation/documentation-page-frame.tsx'
 import { DocumentationPageHeader } from '#/components/documentation/documentation-page-header.tsx'
 import { DocumentationPager } from '#/components/documentation/documentation-pager.tsx'
 import { createMdxComponents } from '#/components/documentation/mdx-components.tsx'
 import { PageActions } from '#/components/documentation/page-actions.tsx'
+import { SimilarComponents } from '#/components/documentation/similar-components.tsx'
 import { compilePage } from '#/documentation/compile.ts'
+import { installationOf, isComponentPage, similarPages } from '#/documentation/component-pages.ts'
 import { markdownPath, pageMarkdown } from '#/documentation/markdown.ts'
 import { findPage, loadDocumentation } from '#/documentation/pages.ts'
 import { siteUrl } from '#/documentation/site-url.ts'
@@ -63,7 +66,11 @@ export default async function Page({ params }: Props): Promise<ReactElement> {
       header={<DocumentationPageHeader page={page} actions={actions} />}
       pager={<DocumentationPager path={page.path} readingOrder={documentation.readingOrder} />}
     >
+      {isComponentPage(page) ? <ComponentInstallation {...installationOf(page)} /> : null}
       <Content components={createMdxComponents(page, documentation.pages)} />
+      {isComponentPage(page) ? (
+        <SimilarComponents pages={similarPages(page, documentation.pages)} />
+      ) : null}
     </DocumentationPageFrame>
   )
 }

@@ -87,6 +87,10 @@ on the server; the interactive parts run in the browser too.
 Every component page follows the same order: `## Usage`, `## Examples`, `## Parts`, `## Types`
 when its props name any, and `## Accessibility`.
 
+The site adds `## Installation` above the page and `## More like this` below it, so a page writes
+neither, and no list of related pages. A component kept out of the package entry is named, with the
+packages it needs, in `source/documentation/component-pages.ts`.
+
 - Give `## Parts` one `###` subsection per exported part, written as a dotted path: `### Button`,
   `### Table.Row`. Say what it renders and which native attributes it takes.
 - Do not write the props by hand: `<ApiProps of="Table.Row" />` reads them from the library, and
