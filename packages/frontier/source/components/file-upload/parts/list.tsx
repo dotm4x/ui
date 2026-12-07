@@ -185,6 +185,7 @@ export function FileUploadRemove({
 
   return (
     <Button
+      data-icon-press={undefined}
       type="button"
       variant="ghost"
       size="icon-small"

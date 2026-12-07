@@ -108,6 +108,7 @@ export function ImageZoomClose({ onClick, ...props }: ImageZoomButtonProps): Rea
 
   return (
     <Button
+      data-icon-press={undefined}
       aria-label={text.close}
       size="icon"
       variant="ghost"

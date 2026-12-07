@@ -179,6 +179,7 @@ export const SignaturePad = forwardRef<HTMLDivElement, SignaturePadProps>(functi
             </Tooltip>
             <Tooltip content={text.clear}>
               <Button
+                data-icon-press={undefined}
                 variant="ghost"
                 size="icon-small"
                 aria-label={text.clear}

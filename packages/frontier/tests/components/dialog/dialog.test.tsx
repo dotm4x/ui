@@ -552,3 +552,20 @@ describe('Dialog', () => {
     })
   })
 })
+
+describe('Dialog close icon', () => {
+  it('moves on hover, since a press takes it away', async () => {
+    const user = userEvent.setup()
+    render(
+      <Dialog>
+        <Dialog.Trigger>Open</Dialog.Trigger>
+        <Dialog.Content title="Title" />
+      </Dialog>,
+    )
+    await user.click(screen.getByRole('button', { name: 'Open' }))
+
+    expect(await screen.findByRole('button', { name: /close/i })).not.toHaveAttribute(
+      'data-icon-press',
+    )
+  })
+})

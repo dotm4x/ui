@@ -67,6 +67,7 @@ export const SheetContent = forwardRef<HTMLDivElement, SheetContentProps>(functi
     <BaseDrawer.Close
       render={
         <Button
+          data-icon-press={undefined}
           variant="ghost"
           size="icon"
           className="frontier-sheet__close-button"

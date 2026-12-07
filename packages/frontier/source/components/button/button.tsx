@@ -68,12 +68,12 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 
     return (
       <Component
+        // The icon moves on a press, not as the pointer passes.
+        data-icon-press=""
         {...motionAndHtmlProps}
         {...childProps}
         // The child keeps its own ref when the button was given none.
         ref={ref ?? (childProps.ref as typeof ref)}
-        // The icon moves on a press, not as the pointer passes.
-        data-icon-press=""
         aria-disabled={disabled ? true : (childProps['aria-disabled'] as boolean | undefined)}
         className={mergedClassName}
         whileHover={motionDisabled ? undefined : whileHover}
@@ -91,9 +91,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 
   return (
     <motion.button
+      data-icon-press=""
       {...props}
       ref={ref}
-      data-icon-press=""
       type={type}
       disabled={disabled}
       className={classes}

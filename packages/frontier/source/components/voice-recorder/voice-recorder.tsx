@@ -158,6 +158,7 @@ export const VoiceRecorder = forwardRef<HTMLDivElement, VoiceRecorderProps>(func
             <AudioPlayer.Time />
             <Tooltip content={text.discard}>
               <Button
+                data-icon-press={undefined}
                 variant="ghost"
                 size="icon-small"
                 aria-label={text.discard}
@@ -177,6 +178,7 @@ export const VoiceRecorder = forwardRef<HTMLDivElement, VoiceRecorderProps>(func
           {active ? (
             <Tooltip content={text.cancel}>
               <Button
+                data-icon-press={undefined}
                 variant="ghost"
                 size="icon-small"
                 aria-label={text.cancel}

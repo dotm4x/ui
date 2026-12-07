@@ -108,6 +108,7 @@ export const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
             {actions && <div className="frontier-banner__actions">{actions}</div>}
             {dismissible && (
               <Button
+                data-icon-press={undefined}
                 className="frontier-banner__dismiss"
                 variant="ghost"
                 size="icon-small"

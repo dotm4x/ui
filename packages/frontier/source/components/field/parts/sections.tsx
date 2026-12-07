@@ -47,6 +47,10 @@ export const FieldBox = forwardRef<HTMLElement, FieldBoxProps>(function FieldBox
     defaultTagName: 'span',
     render,
     ref,
-    props: { ...props, className: classNames('frontier-field__box', className) },
+    props: {
+      'data-icon-press': '',
+      ...props,
+      className: classNames('frontier-field__box', className),
+    },
   })
 })

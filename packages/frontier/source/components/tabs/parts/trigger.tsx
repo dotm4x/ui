@@ -13,6 +13,7 @@ export const TabsTrigger = forwardRef<HTMLElement, TabsTriggerProps>(function Ta
 
   return (
     <BaseTabs.Tab
+      data-icon-press=""
       {...props}
       ref={ref}
       type={type}

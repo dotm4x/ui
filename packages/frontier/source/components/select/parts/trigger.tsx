@@ -30,6 +30,7 @@ export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
     return (
       <BaseSelect.Trigger
         ref={ref}
+        data-icon-press=""
         className={classNames('frontier-select__trigger frontier-field__box', className)}
         {...props}
       />

@@ -335,3 +335,10 @@ describe('Select value change', () => {
     Reflect.deleteProperty(HTMLElement.prototype, 'animate')
   })
 })
+
+describe('Select icon', () => {
+  it('moves on a press, not on hover', () => {
+    render(<BasicSelect />)
+    expect(screen.getByRole('combobox', { name: 'Fruit' })).toHaveAttribute('data-icon-press')
+  })
+})

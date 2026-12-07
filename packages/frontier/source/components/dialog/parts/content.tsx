@@ -49,6 +49,7 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(func
             <BaseDialog.Close
               render={
                 <Button
+                  data-icon-press={undefined}
                   variant="ghost"
                   size="icon"
                   className="frontier-dialog__close-button"

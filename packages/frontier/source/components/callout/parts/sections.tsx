@@ -40,6 +40,7 @@ export const CalloutRoot = forwardRef<HTMLDivElement, CalloutProps>(function Cal
       {children}
       {onDismiss && (
         <Button
+          data-icon-press={undefined}
           aria-label={dismissLabel}
           className="frontier-callout__dismiss"
           size="icon-small"

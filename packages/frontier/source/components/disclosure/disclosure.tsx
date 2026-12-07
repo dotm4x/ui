@@ -24,7 +24,7 @@ export const Disclosure = forwardRef<HTMLDivElement, DisclosureProps>(function D
 ) {
   return (
     <Collapsible {...props} ref={ref} className={classNames('frontier-disclosure', className)}>
-      <Collapsible.Trigger className="frontier-disclosure__trigger">
+      <Collapsible.Trigger className="frontier-disclosure__trigger" data-icon-press="">
         <span className="frontier-disclosure__title">{title}</span>
         <ChevronDown aria-hidden="true" className="frontier-disclosure__chevron" />
       </Collapsible.Trigger>

@@ -14,6 +14,7 @@ export const ComboboxTrigger = forwardRef<HTMLButtonElement, ComboboxTriggerProp
     return (
       <BaseCombobox.Trigger
         ref={ref}
+        data-icon-press=""
         className={classNames('frontier-combobox__trigger', className)}
         aria-label={props['aria-label'] ?? text.showOptions}
         {...props}

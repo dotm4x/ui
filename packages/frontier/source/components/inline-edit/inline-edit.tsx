@@ -188,7 +188,13 @@ export const InlineEdit = forwardRef<HTMLSpanElement, InlineEditProps>(function 
             >
               <Check />
             </Button>
-            <Button variant="ghost" size="icon-small" aria-label={text.cancel} onClick={cancel}>
+            <Button
+              data-icon-press={undefined}
+              variant="ghost"
+              size="icon-small"
+              aria-label={text.cancel}
+              onClick={cancel}
+            >
               <X />
             </Button>
           </span>
