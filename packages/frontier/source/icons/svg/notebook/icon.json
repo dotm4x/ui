@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "notebook",
-  "description": "A notebook.",
-  "keywords": ["notebook", "journal"],
-  "categories": ["content"],
-  "aliases": [],
-  "useCases": []
-}

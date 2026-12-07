@@ -1,18 +1,15 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 
 /** Available segmented control sizes. */
-export type SegmentedControlSize = 'small' | 'medium' | 'large'
+export type TSegmentedControlSize = 'small' | 'medium' | 'large'
 
-/** Props for `SegmentedControl.Item`. */
-export interface SegmentedControlItemProps<TValue extends string = string> {
+/** A selectable option in a {@link SegmentedControl}. */
+export interface TSegmentedControlOption<TValue extends string = string> {
+  /** Visible label content. */
+  label: ReactNode
   /** Unique value for this option. */
   value: TValue
-  /** Visible label content. */
-  children?: ReactNode | undefined
-  /**
-   * Whether this option is disabled.
-   * @default `false`
-   */
+  /** Whether this option is disabled. */
   disabled?: boolean | undefined
   /** Optional icon displayed alongside the label. */
   icon?: ReactNode | undefined
@@ -20,35 +17,23 @@ export interface SegmentedControlItemProps<TValue extends string = string> {
   'aria-label'?: string | undefined
 }
 
-/** An option as the control draws it. */
-export type SegmentedControlOption<TValue extends string = string> = Omit<
-  SegmentedControlItemProps<TValue>,
-  'children'
-> & { label: ReactNode }
-
 /** Props for a single-selection options group. */
-export type SegmentedControlProps<TValue extends string = string> = Omit<
+export type TSegmentedControlProps<TValue extends string = string> = Omit<
   HTMLAttributes<HTMLDivElement>,
-  'onChange' | 'defaultValue' | 'children'
+  'onChange' | 'defaultValue'
 > & {
-  /** The options, as `SegmentedControl.Item` elements, directly or in a list. */
-  children?: ReactNode | undefined
+  /** Options displayed in the group. */
+  options: readonly TSegmentedControlOption<TValue>[]
   /** Selected value in controlled mode. */
   value?: TValue | undefined
   /** Initial value in uncontrolled mode. */
   defaultValue?: TValue | undefined
   /** Called with the selected value when the selection changes. */
-  onValueChange?: ((value: TValue) => void) | undefined
-  /**
-   * Disables all options.
-   * @default `false`
-   */
+  onChange?: ((value: TValue) => void) | undefined
+  /** Disables all options. */
   disabled?: boolean | undefined
-  /**
-   * Visual size. Defaults to `medium`.
-   * @default `'medium'`
-   */
-  size?: SegmentedControlSize | undefined
+  /** Visual size. Defaults to `medium`. */
+  size?: TSegmentedControlSize | undefined
   /** Name shared by native radio inputs for form submission. */
   name?: string | undefined
   /** Optional visible group label rendered above the control. */

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "hard-drive",
-  "description": "A disk.",
-  "keywords": ["hard drive", "storage"],
-  "categories": ["devices"],
-  "aliases": [],
-  "useCases": []
-}

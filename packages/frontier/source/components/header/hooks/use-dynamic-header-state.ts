@@ -1,25 +1,10 @@
 import { type RefObject, useEffect, useRef, useState } from 'react'
 
 import { reduceDynamicHeaderState, scrollThreshold } from '../helpers/dynamic-state.js'
-import type { DynamicHeaderState, ScrollTracker } from '../types.js'
-
-/** The element the header sticks to: the closest one that scrolls, or else the window. */
-function scrollerOf(element: HTMLElement | null): HTMLElement | undefined {
-  let parent = element?.parentElement
-
-  while (parent && parent !== document.body && parent !== document.documentElement) {
-    if (/auto|scroll/.test(getComputedStyle(parent).overflowY)) {
-      return parent
-    }
-
-    parent = parent.parentElement
-  }
-
-  return undefined
-}
+import type { TDynamicHeaderState, TScrollTracker } from '../types.js'
 
 /**
- * Tracks the scroll of its container and returns the dynamic header state. The listener is
+ * Tracks window scroll and returns the dynamic header state. The listener is
  * only attached while `enabled` is true. While `locked` is true the header
  * never hides, such as when its navigation panel is open.
  */
@@ -27,8 +12,8 @@ export function useDynamicHeaderState(
   elementRef: RefObject<HTMLElement | null>,
   enabled: boolean,
   locked = false,
-): DynamicHeaderState {
-  const [state, setState] = useState<DynamicHeaderState>('attached')
+): TDynamicHeaderState {
+  const [state, setState] = useState<TDynamicHeaderState>('attached')
   const lockedRef = useRef(locked)
 
   useEffect(() => {
@@ -41,29 +26,26 @@ export function useDynamicHeaderState(
       return undefined
     }
 
-    const scroller = scrollerOf(elementRef.current)
-    const target: HTMLElement | Window = scroller ?? window
-    const position = (): number => scroller?.scrollTop ?? window.scrollY
-    const tracker: ScrollTracker = {
-      lastY: position(),
+    const tracker: TScrollTracker = {
+      lastY: window.scrollY,
       direction: 0,
       distance: 0,
     }
-    let current: DynamicHeaderState = position() > scrollThreshold ? 'scrolled' : 'attached'
+    let current: TDynamicHeaderState = window.scrollY > scrollThreshold ? 'scrolled' : 'attached'
     setState(current)
 
     const handleScroll = () => {
       const hide = !lockedRef.current && !elementRef.current?.contains(document.activeElement)
-      const next = reduceDynamicHeaderState(current, position(), tracker, hide)
+      const next = reduceDynamicHeaderState(current, window.scrollY, tracker, hide)
       if (next !== current) {
         current = next
         setState(next)
       }
     }
 
-    target.addEventListener('scroll', handleScroll, { passive: true })
+    window.addEventListener('scroll', handleScroll, { passive: true })
     return () => {
-      target.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('scroll', handleScroll)
     }
   }, [enabled, elementRef])
 

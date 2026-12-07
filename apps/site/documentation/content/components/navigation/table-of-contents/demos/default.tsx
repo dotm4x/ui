@@ -2,7 +2,7 @@ import { TableOfContents } from '@rayscale/frontier'
 
 export default function Default() {
   return (
-    <TableOfContents aria-label="On this page">
+    <TableOfContents.Root aria-label="On this page">
       <TableOfContents.Header>On this page</TableOfContents.Header>
       <TableOfContents.List>
         <TableOfContents.Item href="#toc-demo-intro" label="Introduction" />
@@ -14,6 +14,6 @@ export default function Default() {
         </TableOfContents.Item>
         <TableOfContents.Item href="#toc-demo-api" label="API reference" />
       </TableOfContents.List>
-    </TableOfContents>
+    </TableOfContents.Root>
   )
 }

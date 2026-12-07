@@ -1,16 +1,14 @@
 import { Dialog as BaseDialog } from '@base-ui/react/dialog'
-import { forwardRef, useLayoutEffect } from 'react'
+import { forwardRef, type ReactElement, useLayoutEffect } from 'react'
 
 import { X } from '../../../icons/index.js'
 import { omitUndefined } from '../../../internal/helpers/omit-undefined.js'
 import { withConsumerClick } from '../../../internal/helpers/with-consumer-click.js'
-import { useMessages } from '../../../internal/i18n/messages.js'
 import { Button } from '../../button/button.js'
 import { useDialogContext } from '../context.js'
-import { messages } from '../messages.js'
-import type { DialogCloseProps, DialogContentProps } from '../types.js'
+import type { TDialogCloseProps, TDialogContentProps } from '../types.js'
 
-export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(function DialogContent(
+export const DialogContent = forwardRef<HTMLDivElement, TDialogContentProps>(function DialogContent(
   {
     size = 'medium',
     showCloseButton = true,
@@ -22,8 +20,6 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(func
   },
   ref,
 ) {
-  const text = useMessages(messages)
-
   const { closeOnBackdropClickRef } = useDialogContext('Dialog.Content')
 
   useLayoutEffect(() => {
@@ -49,11 +45,10 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(func
             <BaseDialog.Close
               render={
                 <Button
-                  data-icon-press={undefined}
                   variant="ghost"
                   size="icon"
                   className="frontier-dialog__close-button"
-                  aria-label={text.close}
+                  aria-label="Close dialog"
                 />
               }
             >
@@ -66,18 +61,14 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(func
   )
 })
 
-export const DialogClose = forwardRef<HTMLButtonElement, DialogCloseProps>(function DialogClose(
-  { onClick, ...props },
-  ref,
-) {
+export function DialogClose({ onClick, ...props }: TDialogCloseProps): ReactElement {
   useDialogContext('Dialog.Close')
 
   return (
     <BaseDialog.Close
-      ref={ref}
       render={
         <Button variant="outline" {...props} type="button" onClick={withConsumerClick(onClick)} />
       }
     />
   )
-})
+}

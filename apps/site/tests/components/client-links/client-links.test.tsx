@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { ClientLinks } from '../../../source/components/client-links/index.ts'
+import { ClientLinks } from '../../../source/components/client-links/index.js'
 
 const push = vi.fn()
 

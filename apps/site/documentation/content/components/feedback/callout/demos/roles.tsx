@@ -12,7 +12,7 @@ export default function Roles() {
           <p>Announced politely when it appears.</p>
         </Callout.Content>
       </Callout>
-      <Callout role="alert" variant="danger">
+      <Callout role="alert" tone="danger">
         <Callout.Icon>
           <CircleX />
         </Callout.Icon>

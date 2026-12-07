@@ -1,7 +1,6 @@
 ---
 title: Toolbar
 description: A row of controls that work on the same thing, with one stop for Tab.
-tags: [actions, editor, controls]
 ---
 
 ## Usage
@@ -21,17 +20,6 @@ export function Example() {
 
 A toolbar groups the controls that work on the same thing, such as those of a text editor or a drawing. Keyboard users reach it with one press of Tab and move through it with the arrow keys.
 
-## Anatomy
-
-```tsx
-<Toolbar>
-  <Toolbar.Separator />
-  <Toolbar.Button />
-  <Toolbar.Input />
-  <Toolbar.Widget />
-</Toolbar>
-```
-
 ## Examples
 
 ### Buttons, toggles, selects, and menus
@@ -48,15 +36,7 @@ Put one checkbox, switch, or text field in `Toolbar.Input` with `render`. Contro
 
 ### Vertical
 
-`orientation="vertical"` stacks the controls, and the arrow keys follow.
-
 <Demo name="vertical" />
-
-### Disabled and vertical
-
-`disabled` turns off one button or the whole toolbar. `focusableWhenDisabled` keeps it reachable with the keyboard, and `loopFocus={false}` stops the arrows at the ends.
-
-<Demo name="disabled" />
 
 ## Which part to use
 
@@ -71,50 +51,17 @@ Put one checkbox, switch, or text field in `Toolbar.Input` with `render`. Contro
 | SegmentedControl, RadioGroup, Slider, Rating | `Toolbar.Widget`                             |
 | Link                                         | `Toolbar.Link`                               |
 
-## Parts
+## API reference
 
-### Toolbar
-
-A `div` that holds the controls and moves the focus among them with the arrows. It takes the attributes of a `div`.
-
-<ApiProps of="Toolbar" />
-
-### Toolbar.Button
-
-A button of the toolbar; `render` puts another control in its place.
-
-<ApiProps of="Toolbar.Button" />
-
-### Toolbar.Input
-
-A field or a checkbox that takes part in the arrow key navigation.
-
-<ApiProps of="Toolbar.Input" />
-
-### Toolbar.Widget
-
-A `div` for a control of its own. It takes the attributes of a `div`.
-
-### Toolbar.Group
-
-Related items. It takes the attributes of a `div`.
-
-<ApiProps of="Toolbar.Group" />
-
-### Toolbar.Separator
-
-A line that turns across the toolbar. It takes the attributes of a `div`.
-
-### Toolbar.Link
-
-A link of the toolbar. It takes the attributes of an `a`.
-
-## Keyboard
-
-| Key        | Action                               |
-| ---------- | ------------------------------------ |
-| Tab        | Moves into the toolbar and out of it |
-| Arrow keys | Move between the items               |
+| Part                | Props                                                                                            |
+| ------------------- | ------------------------------------------------------------------------------------------------ |
+| `Toolbar`           | `orientation` (`'horizontal'`), `disabled`, `loopFocus` (`true`), and the attributes of a `div`. |
+| `Toolbar.Button`    | `render` (a small ghost `Button`), `disabled`, `focusableWhenDisabled` (`true`), `nativeButton`. |
+| `Toolbar.Input`     | `render`, `disabled`, `focusableWhenDisabled` (`true`).                                          |
+| `Toolbar.Widget`    | The attributes of a `div`.                                                                       |
+| `Toolbar.Group`     | `disabled`, and the attributes of a `div`.                                                       |
+| `Toolbar.Separator` | The attributes of a `div`. It turns across the toolbar.                                          |
+| `Toolbar.Link`      | The attributes of an `a`.                                                                        |
 
 ## Accessibility
 

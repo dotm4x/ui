@@ -4,9 +4,9 @@ import { forwardRef, useContext } from 'react'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { FloatingPopup } from '../../../internal/primitives/floating-popup/floating-popup.js'
 import { cursorCardPositionContext } from '../context.js'
-import type { CursorCardContentProps } from '../types.js'
+import type { TCursorCardContentProps } from '../types.js'
 
-export const CursorCardContent = forwardRef<HTMLDivElement, CursorCardContentProps>(
+export const CursorCardContent = forwardRef<HTMLDivElement, TCursorCardContentProps>(
   function CursorCardContent(
     {
       align = 'start',

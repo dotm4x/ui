@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "shield-ellipsis",
-  "description": "A shield in progress.",
-  "keywords": ["shield ellipsis", "pending"],
-  "categories": ["security"],
-  "aliases": [],
-  "useCases": []
-}

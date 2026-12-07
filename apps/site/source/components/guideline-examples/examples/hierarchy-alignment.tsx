@@ -1,9 +1,9 @@
 import { Folder, Inbox } from '@rayscale/frontier'
 import type { ReactElement } from 'react'
 
-import type { ExampleProps } from '../types.ts'
+import type { TExampleProps } from '../types.js'
 
-export default function HierarchyAlignment({ side }: ExampleProps): ReactElement {
+export default function HierarchyAlignment({ side }: TExampleProps): ReactElement {
   const rows = [
     { Symbol: Folder, label: 'Documents' },
     { Symbol: undefined, label: 'Notes' },

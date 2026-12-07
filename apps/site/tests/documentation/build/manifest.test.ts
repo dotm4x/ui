@@ -8,7 +8,7 @@ import {
   pagePathFromFile,
   parseFrontmatter,
   scanDocumentationContent,
-} from '../../../source/documentation/build/manifest.ts'
+} from '../../../source/documentation/build/manifest.js'
 
 describe('pagePathFromFile', () => {
   it('maps the root page to the documentation root', () => {

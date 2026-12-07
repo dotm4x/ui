@@ -1,7 +1,6 @@
 ---
 title: Media player
 description: The hook that reads and drives the audio and video players, for controls of your own.
-tags: [video, audio, player]
 ---
 
 ## Usage
@@ -34,18 +33,20 @@ export function Example() {
 Call it inside `AudioPlayer.Root` or `VideoPlayer.Root`. Select one value at a time: the component
 renders again only when it changes.
 
-## Examples
-
-### Default
-
-A control of your own, next to the play button of a player.
-
-<Demo name="default" />
-
-## Parts
+## API reference
 
 ### useMediaPlayer
 
-`useMediaPlayer(selector)` returns what `selector` picks from the `MediaPlayerState`.
+`useMediaPlayer(selector)` returns what `selector` picks from the `TMediaPlayerState`.
 
-<ApiType name="MediaPlayerState" />
+| State                                           | Actions                                           |
+| ----------------------------------------------- | ------------------------------------------------- |
+| `paused`, `started`, `ended`, `waiting`         | `play`, `pause`                                   |
+| `currentTime`, `duration`, `buffered`           | `seek`                                            |
+| `volume`, `muted`                               | `setVolume`, `setMuted`                           |
+| `playbackRate`, `playbackRates`                 | `setPlaybackRate`                                 |
+| `textTrackList`, `subtitlesShowing`             | `selectSubtitlesTrack`                            |
+| `videoRenditionList`, `audioTrackList`          | `selectVideoRendition`, `selectAudioTrack`        |
+| `fullscreen`, `pictureInPicture`                | `requestFullscreen`, `requestPictureInPicture`, … |
+| `remotePlaybackAvailability`, `controlsVisible` | `promptRemotePlayback`, `requestControlsLock`     |
+| `error`                                         | `dismissError`                                    |

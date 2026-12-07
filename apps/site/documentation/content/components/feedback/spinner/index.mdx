@@ -1,7 +1,6 @@
 ---
 title: Spinner
 description: Shows that something is loading, when the wait has no known length.
-tags: [loading, loader]
 ---
 
 ## Usage
@@ -20,13 +19,9 @@ Use a spinner for a short wait where you cannot tell how far along it is. When y
 
 ### Default
 
-Show it while a wait is too short or too uncertain to measure, and name what is loading.
-
 <Demo name="default" />
 
 ### Sizes
-
-`size` makes it small, medium, or large.
 
 <Demo name="sizes" />
 
@@ -36,17 +31,17 @@ Give the spinner a label that matches the action, so assistive technology reads 
 
 <Demo name="inButton" />
 
-## Parts
+## API reference
 
 ### Spinner
 
 Renders a `<span>` with the status role and a decorative loading icon. It accepts the attributes of a `<span>`. The table lists the props `Spinner` adds.
 
-<ApiProps of="Spinner" />
-
-## Types
-
-<ApiTypes />
+| Prop        | Type                             | Default     | Description                                                   |
+| ----------- | -------------------------------- | ----------- | ------------------------------------------------------------- |
+| `label`     | `string`                         | `'Loading'` | Accessible name of the status. `aria-label` takes precedence. |
+| `size`      | `'small' \| 'medium' \| 'large'` | `'medium'`  | Visual size.                                                  |
+| `className` | `string`                         | —           | Additional CSS class.                                         |
 
 ## Accessibility
 

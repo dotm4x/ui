@@ -5,18 +5,18 @@ import { type ElementType, forwardRef, type ReactElement } from 'react'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { CopyButton } from '../../copy-button/copy-button.js'
 import type {
-  CodeBlockActionsProps,
-  CodeBlockContentProps,
-  CodeBlockCopyButtonProps,
-  CodeBlockFooterProps,
-  CodeBlockHeaderProps,
-  CodeBlockLineProps,
-  CodeBlockProps,
-  CodeBlockTitleProps,
+  TCodeBlockActionsProps,
+  TCodeBlockContentProps,
+  TCodeBlockCopyButtonProps,
+  TCodeBlockFooterProps,
+  TCodeBlockHeaderProps,
+  TCodeBlockLineProps,
+  TCodeBlockProps,
+  TCodeBlockTitleProps,
 } from '../types.js'
 
-export const CodeBlockRoot = forwardRef<HTMLDivElement, CodeBlockProps>(function CodeBlockRoot(
-  { children, className, size = 'medium', variant = 'default', ...props },
+export const CodeBlockRoot = forwardRef<HTMLDivElement, TCodeBlockProps>(function CodeBlockRoot(
+  { children, className, size = 'default', variant = 'default', ...props },
   ref,
 ) {
   return (
@@ -25,7 +25,7 @@ export const CodeBlockRoot = forwardRef<HTMLDivElement, CodeBlockProps>(function
       className={classNames(
         'frontier-code-block',
         variant !== 'default' && `frontier-code-block--${variant}`,
-        size !== 'medium' && `frontier-code-block--${size}`,
+        size !== 'default' && `frontier-code-block--${size}`,
         className,
       )}
       {...props}
@@ -35,7 +35,7 @@ export const CodeBlockRoot = forwardRef<HTMLDivElement, CodeBlockProps>(function
   )
 })
 
-export const CodeBlockHeader = forwardRef<HTMLDivElement, CodeBlockHeaderProps>(
+export const CodeBlockHeader = forwardRef<HTMLDivElement, TCodeBlockHeaderProps>(
   function CodeBlockHeader({ children, className, ...props }, ref) {
     return (
       <div ref={ref} className={classNames('frontier-code-block__header', className)} {...props}>
@@ -45,7 +45,7 @@ export const CodeBlockHeader = forwardRef<HTMLDivElement, CodeBlockHeaderProps>(
   },
 )
 
-export const CodeBlockTitle = forwardRef<HTMLElement, CodeBlockTitleProps>(function CodeBlockTitle(
+export const CodeBlockTitle = forwardRef<HTMLElement, TCodeBlockTitleProps>(function CodeBlockTitle(
   { as: Element = 'div', children, className, ...props },
   ref,
 ) {
@@ -58,7 +58,7 @@ export const CodeBlockTitle = forwardRef<HTMLElement, CodeBlockTitleProps>(funct
   )
 })
 
-export const CodeBlockActions = forwardRef<HTMLDivElement, CodeBlockActionsProps>(
+export const CodeBlockActions = forwardRef<HTMLDivElement, TCodeBlockActionsProps>(
   function CodeBlockActions({ children, className, ...props }, ref) {
     return (
       <div ref={ref} className={classNames('frontier-code-block__actions', className)} {...props}>
@@ -74,11 +74,11 @@ export function CodeBlockCopyButton({
   size = 'small',
   variant = 'ghost',
   ...props
-}: CodeBlockCopyButtonProps): ReactElement {
+}: TCodeBlockCopyButtonProps): ReactElement {
   return <CopyButton showLabel={showLabel} size={size} variant={variant} {...props} />
 }
 
-export const CodeBlockContent = forwardRef<HTMLPreElement, CodeBlockContentProps>(
+export const CodeBlockContent = forwardRef<HTMLPreElement, TCodeBlockContentProps>(
   function CodeBlockContent(
     {
       children,
@@ -125,23 +125,22 @@ export const CodeBlockContent = forwardRef<HTMLPreElement, CodeBlockContentProps
   },
 )
 
-export const CodeBlockLine = forwardRef<HTMLSpanElement, CodeBlockLineProps>(function CodeBlockLine(
-  { children, className, variant = 'default', ...props },
-  ref,
-) {
-  return (
-    <span
-      ref={ref}
-      data-variant={variant !== 'default' ? variant : undefined}
-      className={classNames('frontier-code-block__line', className)}
-      {...props}
-    >
-      <span className="frontier-code-block__line-content">{children}</span>
-    </span>
-  )
-})
+export const CodeBlockLine = forwardRef<HTMLSpanElement, TCodeBlockLineProps>(
+  function CodeBlockLine({ children, className, variant = 'default', ...props }, ref) {
+    return (
+      <span
+        ref={ref}
+        data-variant={variant !== 'default' ? variant : undefined}
+        className={classNames('frontier-code-block__line', className)}
+        {...props}
+      >
+        <span className="frontier-code-block__line-content">{children}</span>
+      </span>
+    )
+  },
+)
 
-export const CodeBlockFooter = forwardRef<HTMLDivElement, CodeBlockFooterProps>(
+export const CodeBlockFooter = forwardRef<HTMLDivElement, TCodeBlockFooterProps>(
   function CodeBlockFooter({ children, className, ...props }, ref) {
     return (
       <div ref={ref} className={classNames('frontier-code-block__footer', className)} {...props}>

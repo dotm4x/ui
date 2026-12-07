@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "airplay",
-  "description": "Sends to a screen.",
-  "keywords": ["airplay", "cast"],
-  "categories": ["devices"],
-  "aliases": [],
-  "useCases": []
-}

@@ -1,12 +1,12 @@
 import { type ForwardedRef, type RefObject, useCallback, useMemo, useRef } from 'react'
 
-import type { SheetStackEntry } from '../context.js'
+import type { TSheetStackEntry } from '../context.js'
 
 /** Pointer movement above this many pixels is a swipe, not a click. */
 const clickTolerancePx = 4
 
 /** Mounted sheets, ordered from the back-most to the front-most. */
-const openSheetStack: SheetStackEntry[] = []
+const openSheetStack: TSheetStackEntry[] = []
 let pressOrigin: { x: number; y: number } | null = null
 /** How many sheets were mounted before the current press, so sheets it opens are ignored. */
 let pressStackLength = 0
@@ -74,7 +74,7 @@ function handleDocumentClick(event: globalThis.MouseEvent) {
   }
 }
 
-function addOpenSheet(entry: SheetStackEntry) {
+function addOpenSheet(entry: TSheetStackEntry) {
   if (openSheetStack.length === 0) {
     document.addEventListener('pointerdown', handleDocumentPointerDown, true)
     document.addEventListener('click', handleDocumentClick)
@@ -83,7 +83,7 @@ function addOpenSheet(entry: SheetStackEntry) {
   openSheetStack.push(entry)
 }
 
-function removeOpenSheet(entry: SheetStackEntry) {
+function removeOpenSheet(entry: TSheetStackEntry) {
   const index = openSheetStack.indexOf(entry)
 
   if (index !== -1) {
@@ -109,11 +109,11 @@ function isPointInsideElement(element: HTMLElement | null, x: number, y: number)
 
 export function useSheetStack(actionsRef: RefObject<{ close: () => void } | null>): {
   closeOnBackdropClickRef: RefObject<boolean>
-  stackEntry: SheetStackEntry
+  stackEntry: TSheetStackEntry
 } {
   const popupRef = useRef<HTMLElement | null>(null)
   const closeOnBackdropClickRef = useRef(true)
-  const stackEntry = useMemo<SheetStackEntry>(
+  const stackEntry = useMemo<TSheetStackEntry>(
     () => ({
       popupRef,
       close: () => actionsRef.current?.close(),
@@ -126,7 +126,7 @@ export function useSheetStack(actionsRef: RefObject<{ close: () => void } | null
 }
 
 export function useSheetPopupRegistration(
-  stackEntry: SheetStackEntry,
+  stackEntry: TSheetStackEntry,
   ref: ForwardedRef<HTMLDivElement>,
 ): (element: HTMLDivElement | null) => void {
   return useCallback(

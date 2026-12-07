@@ -34,20 +34,20 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: { docs: { description: { story: 'Every country, searched by name or code.' } } },
 }
 
-export const Suggested: StoryCase = {
+export const Suggested: TStory = {
   args: { defaultCountry: 'MX', locale: 'es', preferredCountries: ['MX', 'CO', 'ES', 'AR'] },
   parameters: {
     docs: { description: { story: 'Likely countries come first, with names in Spanish.' } },
   },
 }
 
-export const Invalid: StoryCase = {
+export const Invalid: TStory = {
   args: { defaultValue: '+1415', error: 'Write the whole number.' },
   parameters: { docs: { description: { story: 'A number that is not complete.' } } },
 }
@@ -65,7 +65,7 @@ function Value() {
   )
 }
 
-export const Controlled: StoryCase = {
+export const Controlled: TStory = {
   parameters: { docs: { description: { story: 'Shows the value that is saved.' } } },
   render: () => <Value />,
 }

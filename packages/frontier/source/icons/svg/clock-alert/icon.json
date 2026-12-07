@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "clock-alert",
-  "description": "A time that needs attention.",
-  "keywords": ["clock alert", "schedule"],
-  "categories": ["time"],
-  "aliases": ["clock-exclamation-point"],
-  "useCases": []
-}

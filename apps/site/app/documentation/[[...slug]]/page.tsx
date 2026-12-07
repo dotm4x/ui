@@ -2,20 +2,14 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import type { ReactElement } from 'react'
 
-import { ComponentInstallation } from '#/components/documentation/component-installation.tsx'
-import { DocumentationPageFrame } from '#/components/documentation/documentation-page-frame.tsx'
-import { DocumentationPageHeader } from '#/components/documentation/documentation-page-header.tsx'
-import { DocumentationPager } from '#/components/documentation/documentation-pager.tsx'
-import { createMdxComponents } from '#/components/documentation/mdx-components.tsx'
-import { PageActions } from '#/components/documentation/page-actions.tsx'
-import { SimilarComponents } from '#/components/documentation/similar-components.tsx'
-import { compilePage } from '#/documentation/compile.ts'
-import { installationOf, isComponentPage, similarPages } from '#/documentation/component-pages.ts'
-import { markdownPath, pageMarkdown } from '#/documentation/markdown.ts'
-import { findPage, loadDocumentation } from '#/documentation/pages.ts'
-import { siteUrl } from '#/documentation/site-url.ts'
+import { DocumentationPageFrame } from '#/components/documentation/documentation-page-frame.js'
+import { DocumentationPageHeader } from '#/components/documentation/documentation-page-header.js'
+import { DocumentationPager } from '#/components/documentation/documentation-pager.js'
+import { createMdxComponents } from '#/components/documentation/mdx-components.js'
+import { compilePage } from '#/documentation/compile.js'
+import { findPage, loadDocumentation } from '#/documentation/pages.js'
 
-interface Props {
+interface TProps {
   params: Promise<{ slug?: string[] }>
 }
 
@@ -29,7 +23,7 @@ export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
   return pages.map((page) => ({ slug: page.path.split('/').slice(2) }))
 }
 
-async function resolvePage(params: Props['params']) {
+async function resolvePage(params: TProps['params']) {
   const { slug = [] } = await params
   const documentation = await loadDocumentation()
   const page = findPage(documentation.pages, ['/documentation', ...slug].join('/'))
@@ -41,7 +35,7 @@ async function resolvePage(params: Props['params']) {
   return { documentation, page }
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: TProps): Promise<Metadata> {
   const { page } = await resolvePage(params)
 
   // A guideline shares its name with the component it is about, so its title says which it is.
@@ -53,24 +47,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function Page({ params }: Props): Promise<ReactElement> {
+export default async function Page({ params }: TProps): Promise<ReactElement> {
   const { documentation, page } = await resolvePage(params)
   const Content = await compilePage(page)
-  const path = markdownPath(page)
-  const actions = (
-    <PageActions markdown={await pageMarkdown(page)} path={path} url={`${siteUrl}${path}`} />
-  )
 
   return (
     <DocumentationPageFrame
-      header={<DocumentationPageHeader page={page} actions={actions} />}
+      header={<DocumentationPageHeader page={page} />}
       pager={<DocumentationPager path={page.path} readingOrder={documentation.readingOrder} />}
     >
-      {isComponentPage(page) ? <ComponentInstallation {...installationOf(page)} /> : null}
       <Content components={createMdxComponents(page, documentation.pages)} />
-      {isComponentPage(page) ? (
-        <SimilarComponents pages={similarPages(page, documentation.pages)} />
-      ) : null}
     </DocumentationPageFrame>
   )
 }

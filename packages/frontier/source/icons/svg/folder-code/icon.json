@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "folder-code",
-  "description": "A folder of code.",
-  "keywords": ["folder code", "source"],
-  "categories": ["files"],
-  "aliases": [],
-  "useCases": []
-}

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "badge-japanese-yen",
-  "description": "A japanese yen badge.",
-  "keywords": ["badge japanese yen", "price", "currency"],
-  "categories": ["status"],
-  "aliases": [],
-  "useCases": []
-}

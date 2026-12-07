@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "database-plus",
-  "description": "Adds data.",
-  "keywords": ["database plus", "storage"],
-  "categories": ["development"],
-  "aliases": [],
-  "useCases": []
-}

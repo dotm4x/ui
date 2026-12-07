@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "monitor-pause",
-  "description": "Pauses on a screen.",
-  "keywords": ["monitor pause", "display"],
-  "categories": ["devices"],
-  "aliases": [],
-  "useCases": []
-}

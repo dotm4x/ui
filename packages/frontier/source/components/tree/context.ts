@@ -1,8 +1,8 @@
 import { createContext, useContext } from 'react'
 
-import type { TreeNode } from './types.js'
+import type { TTreeNode } from './types.js'
 
-export interface TreeContextValue {
+export interface TTreeContextValue {
   compact: boolean
   expanded: Set<string>
   focusId: string | null
@@ -11,18 +11,18 @@ export interface TreeContextValue {
   activeId?: string | undefined
   /** The active node while it can be seen, so the current indicator has a row to follow. */
   currentId?: string | undefined
-  onNavigate?: ((node: TreeNode) => void) | undefined
+  onNavigate?: ((node: TTreeNode) => void) | undefined
   onCompactBranchClick?: (() => void) | undefined
-  onAction?: ((node: TreeNode) => void) | undefined
+  onAction?: ((node: TTreeNode) => void) | undefined
   tabbableId?: string | undefined
 }
 
-export const treeContext = createContext<TreeContextValue | null>(null)
+export const treeContext = createContext<TTreeContextValue | null>(null)
 
 /** Internal: a surrounding component can own the highlight surface. */
 export const treeHighlightContext = createContext(true)
 
-export function useTreeContext(component: string): TreeContextValue {
+export function useTreeContext(component: string): TTreeContextValue {
   const context = useContext(treeContext)
 
   if (!context) {

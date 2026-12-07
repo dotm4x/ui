@@ -3,17 +3,17 @@ import { forwardRef, type MouseEvent } from 'react'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { useInputGroup } from '../context.js'
 import type {
-  InputGroupAddonProps,
-  InputGroupInputProps,
-  InputGroupTextareaProps,
-  InputGroupTextProps,
+  TInputGroupAddonProps,
+  TInputGroupInputProps,
+  TInputGroupTextareaProps,
+  TInputGroupTextProps,
 } from '../types.js'
 
 function joinIds(...ids: (string | undefined)[]): string | undefined {
   return ids.filter(Boolean).join(' ') || undefined
 }
 
-export const InputGroupInput = forwardRef<HTMLInputElement, InputGroupInputProps>(
+export const InputGroupInput = forwardRef<HTMLInputElement, TInputGroupInputProps>(
   function InputGroupInput(
     {
       className,
@@ -45,7 +45,7 @@ export const InputGroupInput = forwardRef<HTMLInputElement, InputGroupInputProps
   },
 )
 
-export const InputGroupTextarea = forwardRef<HTMLTextAreaElement, InputGroupTextareaProps>(
+export const InputGroupTextarea = forwardRef<HTMLTextAreaElement, TInputGroupTextareaProps>(
   function InputGroupTextarea(
     {
       autoSize = true,
@@ -84,7 +84,7 @@ export const InputGroupTextarea = forwardRef<HTMLTextAreaElement, InputGroupText
 
 const interactiveSelector = 'a, button, input, select, textarea, [role="button"]'
 
-export const InputGroupAddon = forwardRef<HTMLDivElement, InputGroupAddonProps>(
+export const InputGroupAddon = forwardRef<HTMLDivElement, TInputGroupAddonProps>(
   function InputGroupAddon({ align = 'start', className, onClick, ...props }, ref) {
     const group = useInputGroup()
 
@@ -112,7 +112,7 @@ export const InputGroupAddon = forwardRef<HTMLDivElement, InputGroupAddonProps>(
   },
 )
 
-export const InputGroupText = forwardRef<HTMLSpanElement, InputGroupTextProps>(
+export const InputGroupText = forwardRef<HTMLSpanElement, TInputGroupTextProps>(
   function InputGroupText({ className, ...props }, ref) {
     return (
       <span {...props} ref={ref} className={classNames('frontier-input-group__text', className)} />

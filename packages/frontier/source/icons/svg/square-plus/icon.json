@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "square-plus",
-  "description": "Adds to a box.",
-  "keywords": ["square plus", "box"],
-  "categories": ["status"],
-  "aliases": ["plus-square"],
-  "useCases": []
-}

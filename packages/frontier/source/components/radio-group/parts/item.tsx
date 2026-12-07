@@ -1,9 +1,9 @@
 import { type ChangeEvent, forwardRef, useId } from 'react'
 
 import { useRadioGroupContext } from '../context.js'
-import type { RadioGroupItemProps } from '../types.js'
+import type { TRadioGroupItemProps } from '../types.js'
 
-export const RadioGroupItem = forwardRef<HTMLInputElement, RadioGroupItemProps>(
+export const RadioGroupItem = forwardRef<HTMLInputElement, TRadioGroupItemProps>(
   function RadioGroupItem(
     {
       className,

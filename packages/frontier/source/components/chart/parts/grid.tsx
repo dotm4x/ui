@@ -2,9 +2,9 @@ import { forwardRef } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { useChartPlot } from '../context.js'
-import type { ChartGridProps } from '../types.js'
+import type { TChartGridProps } from '../types.js'
 
-export const ChartGrid = forwardRef<SVGGElement, ChartGridProps>(function ChartGrid(
+export const ChartGrid = forwardRef<SVGGElement, TChartGridProps>(function ChartGrid(
   { className, horizontal = true, ticks = 5, vertical = false, ...props },
   ref,
 ) {

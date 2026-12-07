@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "gamepad",
-  "description": "A game controller.",
-  "keywords": ["gamepad", "games"],
-  "categories": ["devices"],
-  "aliases": ["gamepad-2"],
-  "useCases": []
-}

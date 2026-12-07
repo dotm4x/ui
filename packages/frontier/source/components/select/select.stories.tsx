@@ -22,9 +22,9 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: {
     docs: {
       description: {
@@ -34,7 +34,7 @@ export const Default: StoryCase = {
   },
   render: () => (
     <div style={{ width: '16rem' }}>
-      <Select>
+      <Select.Root>
         <Select.Label>Fruit</Select.Label>
         <Select.Trigger>
           <Select.Value placeholder="Pick a fruit" />
@@ -49,12 +49,12 @@ export const Default: StoryCase = {
             ))}
           </Select.List>
         </Select.Content>
-      </Select>
+      </Select.Root>
     </div>
   ),
 }
 
-export const DefaultValue: StoryCase = {
+export const DefaultValue: TStory = {
   parameters: {
     docs: {
       description: {
@@ -64,7 +64,7 @@ export const DefaultValue: StoryCase = {
   },
   render: () => (
     <div style={{ width: '16rem' }}>
-      <Select defaultValue="banana">
+      <Select.Root defaultValue="banana">
         <Select.Label>Fruit</Select.Label>
         <Select.Trigger>
           <Select.Value placeholder="Pick a fruit" />
@@ -79,7 +79,7 @@ export const DefaultValue: StoryCase = {
             ))}
           </Select.List>
         </Select.Content>
-      </Select>
+      </Select.Root>
     </div>
   ),
   play: async ({ canvasElement }) => {
@@ -96,7 +96,7 @@ export const DefaultValue: StoryCase = {
   },
 }
 
-export const Controlled: StoryCase = {
+export const Controlled: TStory = {
   parameters: {
     docs: {
       description: {
@@ -109,7 +109,7 @@ export const Controlled: StoryCase = {
 
     return (
       <div style={{ width: '16rem', display: 'grid', gap: '1rem' }}>
-        <Select value={value} onValueChange={setValue}>
+        <Select.Root value={value} onValueChange={setValue}>
           <Select.Label>Fruit</Select.Label>
           <Select.Trigger>
             <Select.Value placeholder="Pick a fruit" />
@@ -124,14 +124,14 @@ export const Controlled: StoryCase = {
               ))}
             </Select.List>
           </Select.Content>
-        </Select>
+        </Select.Root>
         <p>Selected: {value ?? 'none'}</p>
       </div>
     )
   },
 }
 
-export const Groups: StoryCase = {
+export const Groups: TStory = {
   parameters: {
     docs: {
       description: {
@@ -141,7 +141,7 @@ export const Groups: StoryCase = {
   },
   render: () => (
     <div style={{ width: '16rem' }}>
-      <Select>
+      <Select.Root>
         <Select.Label>Food</Select.Label>
         <Select.Trigger>
           <Select.Value placeholder="Pick a food" />
@@ -162,12 +162,12 @@ export const Groups: StoryCase = {
             </Select.Group>
           </Select.List>
         </Select.Content>
-      </Select>
+      </Select.Root>
     </div>
   ),
 }
 
-export const LongList: StoryCase = {
+export const LongList: TStory = {
   parameters: {
     docs: {
       description: {
@@ -177,7 +177,7 @@ export const LongList: StoryCase = {
   },
   render: () => (
     <div style={{ width: '16rem' }}>
-      <Select>
+      <Select.Root>
         <Select.Label>Number</Select.Label>
         <Select.Trigger>
           <Select.Value placeholder="Pick a number" />
@@ -192,12 +192,12 @@ export const LongList: StoryCase = {
             ))}
           </Select.List>
         </Select.Content>
-      </Select>
+      </Select.Root>
     </div>
   ),
 }
 
-export const Disabled: StoryCase = {
+export const Disabled: TStory = {
   parameters: {
     docs: {
       description: {
@@ -207,7 +207,7 @@ export const Disabled: StoryCase = {
   },
   render: () => (
     <div style={{ width: '16rem' }}>
-      <Select defaultValue="apple" disabled>
+      <Select.Root defaultValue="apple" disabled>
         <Select.Label>Fruit</Select.Label>
         <Select.Trigger>
           <Select.Value placeholder="Pick a fruit" />
@@ -222,7 +222,7 @@ export const Disabled: StoryCase = {
             ))}
           </Select.List>
         </Select.Content>
-      </Select>
+      </Select.Root>
     </div>
   ),
 }

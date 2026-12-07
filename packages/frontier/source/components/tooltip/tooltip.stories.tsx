@@ -13,14 +13,18 @@ const meta = {
   tags: ['autodocs'],
   args: {
     content: 'More information about this action',
+    delay: 350,
     disabled: false,
-    side: 'top',
+    placement: 'top',
     children: <Button variant="outline">Hover or focus me</Button>,
   },
   argTypes: {
-    side: {
+    placement: {
       control: 'select',
       options: ['top', 'right', 'bottom', 'left'],
+    },
+    delay: {
+      control: { type: 'number', min: 0, step: 50 },
     },
     disabled: {
       control: 'boolean',
@@ -30,9 +34,9 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: {
     docs: {
       description: {
@@ -42,7 +46,7 @@ export const Default: StoryCase = {
   },
 }
 
-export const Placement: StoryCase = {
+export const Placement: TStory = {
   parameters: {
     docs: {
       description: {
@@ -60,7 +64,7 @@ export const Placement: StoryCase = {
       }}
     >
       {(['top', 'right', 'bottom', 'left'] as const).map((placement) => (
-        <Tooltip key={placement} content={`Tooltip positioned ${placement}`} side={placement}>
+        <Tooltip key={placement} content={`Tooltip positioned ${placement}`} placement={placement}>
           <Button variant="outline">{placement}</Button>
         </Tooltip>
       ))}

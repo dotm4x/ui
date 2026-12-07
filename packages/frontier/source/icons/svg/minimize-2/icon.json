@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "minimize-2",
-  "description": "Shrinks.",
-  "keywords": ["minimize 2", "shrink"],
-  "categories": ["actions"],
-  "aliases": [],
-  "useCases": []
-}

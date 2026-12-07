@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "message-square-lock",
-  "description": "A private message.",
-  "keywords": ["message square lock", "private"],
-  "categories": ["communication"],
-  "aliases": [],
-  "useCases": []
-}

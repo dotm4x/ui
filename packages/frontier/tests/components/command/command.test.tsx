@@ -5,10 +5,10 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-li
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { Command, type CommandItem } from '../../../source/components/command/index.js'
+import { Command, type TCommandItem } from '../../../source/components/command/index.js'
 import { assertDefined } from '../../../source/internal/helpers/assert-defined.js'
 
-function createItems(onSelect: () => void = () => undefined): CommandItem[] {
+function createItems(onSelect: () => void = () => undefined): TCommandItem[] {
   return [
     {
       value: 'new-note',
@@ -105,7 +105,7 @@ describe('Command.Dialog', () => {
 
   it('closes the dialog before running the selected item and invokes it exactly once', async () => {
     const order: string[] = []
-    const items: CommandItem[] = [
+    const items: TCommandItem[] = [
       {
         value: 'a',
         label: 'Alpha',
@@ -142,7 +142,7 @@ describe('Command filtering and navigation', () => {
   })
 
   it('uses a custom filter when provided', async () => {
-    const filter = vi.fn((item: CommandItem, query: string) => item.value === query)
+    const filter = vi.fn((item: TCommandItem, query: string) => item.value === query)
     render(<Command items={createItems()} filter={filter} />)
     await userEvent.type(screen.getByRole('combobox'), 'archive')
     expect(filter).toHaveBeenCalled()
@@ -198,15 +198,6 @@ describe('Command filtering and navigation', () => {
     expect(within(option).getByText('N')).toBeTruthy()
   })
 
-  it('renders no more commands than the limit, and still finds the rest', async () => {
-    render(<Command items={createItems()} limit={1} />)
-    expect(screen.getAllByRole('option')).toHaveLength(1)
-
-    await userEvent.type(screen.getByRole('combobox'), 'settings')
-
-    expect(await screen.findByRole('option', { name: /Open settings/ })).toBeTruthy()
-  })
-
   it('takes no room for the empty message while there are results', () => {
     const styles = readFileSync(
       path.join(import.meta.dirname, '../../../source/components/command/command.css'),
@@ -216,18 +207,5 @@ describe('Command filtering and navigation', () => {
 
     expect(document.querySelector('.frontier-command__empty')).toBeEmptyDOMElement()
     expect(styles).toMatch(/\.frontier-command__empty:empty\s*\{\s*padding: 0;/)
-  })
-})
-
-describe('Command before anything is typed', () => {
-  it('highlights the option under the pointer', async () => {
-    const user = userEvent.setup()
-    render(<Command items={[{ value: 'new', label: 'New note' }]} />)
-
-    await user.hover(screen.getByRole('option', { name: 'New note' }))
-
-    await waitFor(() => {
-      expect(screen.getByRole('option', { name: 'New note' })).toHaveAttribute('data-highlighted')
-    })
   })
 })

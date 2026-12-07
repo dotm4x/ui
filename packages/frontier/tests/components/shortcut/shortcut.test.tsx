@@ -2,8 +2,8 @@ import { render, screen } from '@testing-library/react'
 import { createRef } from 'react'
 import { describe, expect, it } from 'vitest'
 
-import { Shortcut, type ShortcutProps } from '../../../source/components/shortcut/index.js'
-import { Shortcut as PublicShortcut } from '../../../source/index.js'
+import { Shortcut, type TShortcutProps } from '../../../source/components/shortcut/index.js'
+import { Shortcut as PublicShortcut } from '../../../source/components/shortcut/index.js'
 
 describe('Shortcut', () => {
   it('renders its children in a semantic kbd element', () => {
@@ -55,7 +55,7 @@ describe('Shortcut', () => {
   })
 
   it('supports native HTML attributes in its props', () => {
-    const props: ShortcutProps = { title: 'Escape key' }
+    const props: TShortcutProps = { title: 'Escape key' }
 
     render(<Shortcut {...props}>Esc</Shortcut>)
 

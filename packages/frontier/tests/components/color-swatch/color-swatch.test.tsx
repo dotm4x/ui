@@ -19,9 +19,9 @@ describe('ColorSwatch', () => {
   })
 
   it('applies the size', () => {
-    render(<ColorSwatch color="red" size="large" />)
+    render(<ColorSwatch color="red" size="lg" />)
 
-    expect(screen.getByRole('img').classList.contains('frontier-color-swatch--large')).toBe(true)
+    expect(screen.getByRole('img').classList.contains('frontier-color-swatch--lg')).toBe(true)
   })
 
   it('forwards the ref, the class name, and the style', () => {

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "align-end-horizontal",
-  "description": "Aligns to the bottom.",
-  "keywords": ["align end horizontal", "distribute"],
-  "categories": ["layout"],
-  "aliases": [],
-  "useCases": []
-}

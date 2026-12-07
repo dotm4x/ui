@@ -8,7 +8,7 @@ const panel = {
 
 export default function Default() {
   return (
-    <Stepper defaultValue={2}>
+    <Stepper.Root defaultValue={2}>
       <Stepper.List aria-label="Account setup">
         <Stepper.Item value={1}>
           <Stepper.Indicator />
@@ -35,6 +35,6 @@ export default function Default() {
       <Stepper.Panel value={4} style={panel}>
         Check your details before you finish.
       </Stepper.Panel>
-    </Stepper>
+    </Stepper.Root>
   )
 }

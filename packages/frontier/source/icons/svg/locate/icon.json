@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "locate",
-  "description": "Finds your place.",
-  "keywords": ["locate", "gps"],
-  "categories": ["navigation"],
-  "aliases": [],
-  "useCases": []
-}

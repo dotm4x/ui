@@ -1,4 +1,4 @@
-import type { CreditCardBrand } from '../types.js'
+import type { TCreditCardBrand } from '../types.js'
 
 const maskCharacter = '•'
 const visibleDigits = 4
@@ -9,7 +9,7 @@ export function getLastDigits(number: string): string {
 }
 
 /** Groups a card number for the network and hides all but the last digits when `masked`. */
-export function formatCardNumber(number: string, brand: CreditCardBrand, masked: boolean): string {
+export function formatCardNumber(number: string, brand: TCreditCardBrand, masked: boolean): string {
   const compact = number.replace(/\s+/g, '')
   const firstVisible = compact.length - visibleDigits
   const shown = masked

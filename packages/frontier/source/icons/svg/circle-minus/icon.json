@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "circle-minus",
-  "description": "Removes.",
-  "keywords": ["circle minus", "circle"],
-  "categories": ["status"],
-  "aliases": ["minus-circle"],
-  "useCases": []
-}

@@ -2,26 +2,22 @@ import { forwardRef, useId, useMemo, useState } from 'react'
 
 import { CalendarRange, X } from '../../icons/index.js'
 import { resolveLabelledBy } from '../../internal/helpers/resolve-labelled-by.js'
-import { useLocale } from '../../internal/i18n/context.js'
-import { useMessages } from '../../internal/i18n/messages.js'
 import { Calendar } from '../calendar/calendar.js'
-import { Field } from '../field/field.js'
 import { Popover } from '../popover/popover.js'
 
 import { compareDays, emptyRange, isSpanOpen } from './helpers/range.js'
-import { messages } from './messages.js'
-import type { DateRange, DateRangePickerProps } from './types.js'
+import type { TDateRange, TDateRangePickerProps } from './types.js'
 
 import './date-range-picker.css'
 
-export type { DateRange, DateRangePickerProps } from './types.js'
+export type { TDateRange, TDateRangePickerProps } from './types.js'
 
 /**
  * A date range field that opens a range {@link Calendar} in a {@link Popover}.
  * The first click picks the start date and the second picks the end date. The
  * range is reported and the calendar closes once both dates are chosen.
  */
-export const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProps>(
+export const DateRangePicker = forwardRef<HTMLButtonElement, TDateRangePickerProps>(
   function DateRangePicker(
     {
       value: valueProp,
@@ -36,8 +32,8 @@ export const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProp
       minDate,
       maxDate,
       isDateDisabled,
-      placeholder: placeholderProp,
-      locale: localeProp,
+      placeholder = 'Select a date range',
+      locale,
       weekStartsOn,
       formatDate,
       className,
@@ -47,11 +43,6 @@ export const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProp
     },
     ref,
   ) {
-    const providedLocale = useLocale()
-    const locale = localeProp ?? providedLocale
-    const text = useMessages(messages)
-    const placeholder = placeholderProp ?? text.selectRange
-
     const labelId = useId()
     const valueId = useId()
     const [internalValue, setInternalValue] = useState(defaultValue)
@@ -102,7 +93,7 @@ export const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProp
       onOpenChange?.(nextOpen)
     }
 
-    const commit = (range: DateRange) => {
+    const commit = (range: TDateRange) => {
       if (!valueControlled) {
         setInternalValue(range)
       }
@@ -138,28 +129,21 @@ export const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProp
         <div className="frontier-date-range-picker">
           <Popover open={openState} onOpenChange={setOpen}>
             <Popover.Trigger>
-              <Field.Box
+              <button
+                {...props}
                 ref={ref}
+                type="button"
+                disabled={disabled}
                 className={classes}
-                render={
-                  <button
-                    {...props}
-                    disabled={disabled}
-                    aria-labelledby={labelledBy}
-                    data-readonly={readOnly || undefined}
-                    type="button"
-                  />
-                }
+                aria-labelledby={labelledBy}
+                data-readonly={readOnly || undefined}
               >
-                <span
-                  className="frontier-field__icon frontier-date-range-picker__icon"
-                  aria-hidden="true"
-                >
+                <span className="frontier-date-range-picker__icon" aria-hidden="true">
                   <CalendarRange />
                 </span>
                 <span
                   id={valueId}
-                  className="frontier-field__value frontier-date-range-picker__value"
+                  className="frontier-date-range-picker__value"
                   data-placeholder={selection ? undefined : ''}
                 >
                   {displayStart && displayEnd ? (
@@ -172,9 +156,9 @@ export const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProp
                     displayText
                   )}
                 </span>
-              </Field.Box>
+              </button>
             </Popover.Trigger>
-            <Popover.Content aria-label={text.chooseRange} align="start">
+            <Popover.Content aria-label="Choose date range" align="start">
               <Calendar
                 value={null}
                 onValueChange={handlePick}
@@ -193,7 +177,7 @@ export const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProp
             <button
               type="button"
               className="frontier-date-range-picker__clear"
-              aria-label={text.clearRange}
+              aria-label="Clear date range"
               onClick={handleClear}
             >
               <X aria-hidden="true" />

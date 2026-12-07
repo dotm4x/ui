@@ -1,6 +1,6 @@
-import type { IconOwnMotion } from '../../types.js'
+import type { TIconOwnMotion } from '../../types.js'
 
-export const ownMotion: IconOwnMotion = {
+export const ownMotion: TIconOwnMotion = {
   // The lines slide out in turn.
   animation: [0, 1, 2].map((line) => ({
     parts: [line],

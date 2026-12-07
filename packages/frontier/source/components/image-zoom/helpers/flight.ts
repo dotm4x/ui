@@ -1,7 +1,5 @@
-import { readDuration } from '../../../internal/helpers/read-duration.js'
-
 /** Where the image starts, as seen from where it rests in the middle of the screen. */
-export interface Flight {
+export interface TFlight {
   /** The part of the image that the trigger shows, as a `clip-path`, when it crops the image. */
   readonly clip: string | null
   /** Corner radius of the image at the start, in pixels, so that it looks like the trigger's. */
@@ -9,7 +7,7 @@ export interface Flight {
   readonly transform: string
 }
 
-interface Area {
+interface TArea {
   readonly bottom: number
   readonly left: number
   readonly right: number
@@ -31,7 +29,7 @@ function readOffset(position: string | undefined, room: number): number {
  * Measures the picture of a thumbnail: where all of it is drawn, which `object-fit` can make larger
  * or smaller than the box inside the border and the padding, and the part of it that is painted.
  */
-function measurePicture(thumbnail: Element): { drawn: Area; painted: Area } {
+function measurePicture(thumbnail: Element): { drawn: TArea; painted: TArea } {
   const rect = thumbnail.getBoundingClientRect()
   const style = getComputedStyle(thumbnail)
   const space = (side: 'Bottom' | 'Left' | 'Right' | 'Top'): number =>
@@ -83,7 +81,7 @@ function measurePicture(thumbnail: Element): { drawn: Area; painted: Area } {
  * Measures how to put the frame over the picture of the trigger: moved to its center, scaled to its
  * width, and cropped to what the trigger shows of it.
  */
-export function measureFlight(frame: HTMLElement, trigger: HTMLElement): Flight | null {
+export function measureFlight(frame: HTMLElement, trigger: HTMLElement): TFlight | null {
   const thumbnail = trigger.querySelector('img') ?? trigger
   const { drawn, painted } = measurePicture(thumbnail)
 
@@ -129,7 +127,7 @@ export function readMotion(
   const style = getComputedStyle(element)
 
   return {
-    duration: readDuration(style.getPropertyValue(durationToken)) ?? 0,
+    duration: Number.parseFloat(style.getPropertyValue(durationToken)) || 0,
     easing: style.getPropertyValue(easingToken).trim() || 'ease',
   }
 }

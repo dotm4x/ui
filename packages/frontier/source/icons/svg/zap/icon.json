@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "zap",
-  "description": "Fast or powered.",
-  "keywords": ["zap", "lightning", "energy"],
-  "categories": ["status"],
-  "aliases": [],
-  "useCases": []
-}

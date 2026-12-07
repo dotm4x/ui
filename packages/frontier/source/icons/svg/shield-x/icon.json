@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "shield-x",
-  "description": "Protection failed.",
-  "keywords": ["shield x", "unsafe"],
-  "categories": ["security"],
-  "aliases": ["shield-close"],
-  "useCases": []
-}

@@ -12,9 +12,9 @@
     max-height: calc(100dvh - var(--frontier-spacing-8));
     margin: 0;
     padding: 0;
-    border: var(--frontier-border-width-subtle) solid var(--frontier-color-border);
-    border-radius: var(--frontier-radius-2xl);
-    background: var(--frontier-color-surface-floating);
+    border: 0;
+    border-radius: var(--frontier-radius-xl);
+    background: var(--frontier-color-surface-raised);
     color: var(--frontier-color-text);
     box-shadow: var(--frontier-shadow-lg);
     overflow: auto;

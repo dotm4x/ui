@@ -15,7 +15,7 @@ describe('Sidebar', () => {
     const user = userEvent.setup()
 
     render(
-      <Sidebar defaultOpen={false}>
+      <Sidebar.Root defaultOpen={false}>
         <Sidebar.Header>
           <Sidebar.Brand icon={<Home aria-hidden="true" />}>Workspace</Sidebar.Brand>
           <Sidebar.Trigger />
@@ -37,7 +37,7 @@ describe('Sidebar', () => {
         <Sidebar.Inset>
           <main>Page content</main>
         </Sidebar.Inset>
-      </Sidebar>,
+      </Sidebar.Root>,
     )
 
     const activeLink = screen.getByRole('link', { name: 'Overview' })
@@ -66,10 +66,10 @@ describe('Sidebar', () => {
     const onOpenChange = vi.fn()
 
     const { rerender } = render(
-      <Sidebar open={false} onOpenChange={onOpenChange}>
+      <Sidebar.Root open={false} onOpenChange={onOpenChange}>
         <Sidebar.Trigger />
         <Sidebar.Content />
-      </Sidebar>,
+      </Sidebar.Root>,
     )
 
     await user.click(screen.getByRole('button', { name: 'Expand sidebar' }))
@@ -81,10 +81,10 @@ describe('Sidebar', () => {
     )
 
     rerender(
-      <Sidebar open onOpenChange={onOpenChange}>
+      <Sidebar.Root open onOpenChange={onOpenChange}>
         <Sidebar.Trigger />
         <Sidebar.Content />
-      </Sidebar>,
+      </Sidebar.Root>,
     )
 
     expect(screen.getByRole('navigation', { name: 'Sidebar' })).toHaveAttribute(
@@ -93,11 +93,11 @@ describe('Sidebar', () => {
     )
   })
 
-  it('supports collapsible nested navigation', async () => {
+  it('supports collapsible nested navigation and custom widths', async () => {
     const user = userEvent.setup()
 
     render(
-      <Sidebar>
+      <Sidebar.Root width="18rem" collapsedWidth="4rem">
         <Sidebar.Content>
           <Sidebar.Menu>
             <Sidebar.MenuItem>
@@ -107,9 +107,13 @@ describe('Sidebar', () => {
             </Sidebar.MenuItem>
           </Sidebar.Menu>
         </Sidebar.Content>
-      </Sidebar>,
+      </Sidebar.Root>,
     )
 
+    expect(screen.getByRole('navigation', { name: 'Sidebar' })).toHaveAttribute(
+      'style',
+      expect.stringContaining('--_sidebar-width: 18rem'),
+    )
     expect(screen.queryByRole('link', { name: 'Alpha' })).not.toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'Projects' }))
@@ -135,7 +139,7 @@ describe('Sidebar', () => {
     )
 
     render(
-      <Sidebar>
+      <Sidebar.Root>
         <Sidebar.Content>
           <Sidebar.Menu>
             <Sidebar.MenuItem>
@@ -155,7 +159,7 @@ describe('Sidebar', () => {
           <Sidebar.Trigger />
           <main>Page</main>
         </Sidebar.Inset>
-      </Sidebar>,
+      </Sidebar.Root>,
     )
 
     await user.click(screen.getByRole('button', { name: 'Open sidebar' }))
@@ -186,9 +190,9 @@ describe('Sidebar', () => {
     const user = userEvent.setup()
 
     render(
-      <Sidebar defaultOpen={false}>
+      <Sidebar.Root defaultOpen={false}>
         <Sidebar.Content />
-      </Sidebar>,
+      </Sidebar.Root>,
     )
 
     await user.keyboard('{Control>}b{/Control}')
@@ -197,21 +201,5 @@ describe('Sidebar', () => {
       'data-state',
       'expanded',
     )
-  })
-})
-
-describe('Sidebar current marker', () => {
-  it('shares the sliding marker of the tree', () => {
-    const { container } = render(
-      <Sidebar>
-        <Sidebar.Content>
-          <Sidebar.Item active>Home</Sidebar.Item>
-        </Sidebar.Content>
-      </Sidebar>,
-    )
-
-    const content = container.querySelector('.frontier-sidebar__content')
-    expect(content).toHaveAttribute('data-current-indicator')
-    expect(content?.querySelector(':scope > .frontier-current-rail')).toBeInTheDocument()
   })
 })

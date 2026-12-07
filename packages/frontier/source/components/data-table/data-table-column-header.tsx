@@ -4,13 +4,13 @@ import type { ReactElement } from 'react'
 import { ArrowDown, ArrowUp, MorphIcon } from '../../icons/index.js'
 import { Button } from '../button/button.js'
 
-import type { DataTableColumnHeaderProps } from './types.js'
+import type { TDataTableColumnHeaderProps } from './types.js'
 
 /** Renders a sortable column header with the current direction. */
 export function DataTableColumnHeader<TData extends RowData, TValue = unknown>({
   column,
   title,
-}: DataTableColumnHeaderProps<TData, TValue>): ReactElement {
+}: TDataTableColumnHeaderProps<TData, TValue>): ReactElement {
   if (!column.getCanSort()) {
     return <span className="frontier-data-table__column-title">{title}</span>
   }

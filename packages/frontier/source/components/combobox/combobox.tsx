@@ -2,29 +2,29 @@ import { ComboboxGroup, ComboboxGroupLabel, ComboboxItem, ComboboxSeparator } fr
 import { ComboboxContent, ComboboxEmpty, ComboboxList } from './parts/popup.js'
 import { ComboboxInput, ComboboxRoot } from './parts/root.js'
 import { ComboboxClear, ComboboxTrigger } from './parts/trigger.js'
-import type { ComboboxProps } from './types.js'
+import type { TComboboxProps } from './types.js'
 
 import '../../internal/styles/floating-surface.css'
 import '../../internal/styles/option-list.css'
 import './combobox.css'
 
 export type {
-  ComboboxClearProps,
-  ComboboxContentProps,
-  ComboboxEmptyProps,
-  ComboboxGroupLabelProps,
-  ComboboxGroupProps,
-  ComboboxInputProps,
-  ComboboxItemProps,
-  ComboboxListProps,
-  ComboboxOption,
-  ComboboxOptionGroup,
-  ComboboxProps,
-  ComboboxSeparatorProps,
-  ComboboxTriggerProps,
+  TComboboxClearProps,
+  TComboboxContentProps,
+  TComboboxEmptyProps,
+  TComboboxGroupLabelProps,
+  TComboboxGroupProps,
+  TComboboxInputProps,
+  TComboboxItemProps,
+  TComboboxListProps,
+  TComboboxOption,
+  TComboboxOptionGroup,
+  TComboboxProps,
+  TComboboxSeparatorProps,
+  TComboboxTriggerProps,
 } from './types.js'
 
-export interface ComboboxComponent extends React.FC<ComboboxProps> {
+export interface TComboboxComponent extends React.FC<TComboboxProps> {
   /** Renders the input field for the combobox. */
   Input: typeof ComboboxInput
   /** Renders the trigger button for opening the combobox dropdown. */
@@ -51,7 +51,7 @@ export interface ComboboxComponent extends React.FC<ComboboxProps> {
  * Searchable single-select combobox. Compose it with `Combobox.Input`,
  * `Combobox.Content`, `Combobox.List`, and `Combobox.Item`.
  */
-export const Combobox: ComboboxComponent = Object.assign(ComboboxRoot, {
+export const Combobox: TComboboxComponent = Object.assign(ComboboxRoot, {
   Input: ComboboxInput,
   Trigger: ComboboxTrigger,
   Clear: ComboboxClear,

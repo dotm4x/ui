@@ -26,9 +26,9 @@ const meta = {
       </div>
     ),
   ],
-  args: { variant: 'neutral', dismissible: true },
+  args: { tone: 'neutral', dismissible: true },
   argTypes: {
-    variant: {
+    tone: {
       control: 'inline-radio',
       options: ['neutral', 'info', 'success', 'warning', 'danger'],
     },
@@ -37,7 +37,7 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
 function Reopen(props: React.ComponentProps<typeof Banner>) {
   const [open, setOpen] = useState(true)
@@ -56,7 +56,7 @@ function Reopen(props: React.ComponentProps<typeof Banner>) {
   )
 }
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: { docs: { description: { story: 'An announcement that can be closed.' } } },
   render: (args) => (
     <Reopen {...args} icon={<Sparkles />} actions={<a href="#top">See what is new</a>}>
@@ -65,26 +65,26 @@ export const Default: StoryCase = {
   ),
 }
 
-export const Tones: StoryCase = {
+export const Tones: TStory = {
   args: { dismissible: false },
   parameters: { docs: { description: { story: 'Tones that say how much it matters.' } } },
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--frontier-spacing-3)' }}>
-      <Banner variant="info" icon={<Info />}>
+      <Banner tone="info" icon={<Info />}>
         Maintenance is planned for Sunday.
       </Banner>
-      <Banner variant="success" icon={<Sparkles />}>
+      <Banner tone="success" icon={<Sparkles />}>
         Your plan was upgraded.
       </Banner>
       <Banner
-        variant="warning"
+        tone="warning"
         icon={<TriangleAlert />}
         actions={<a href="#top">Upgrade</a>}
         dismissible
       >
         Your trial ends in 3 days.
       </Banner>
-      <Banner variant="danger" icon={<TriangleAlert />}>
+      <Banner tone="danger" icon={<TriangleAlert />}>
         A payment failed.
       </Banner>
     </div>

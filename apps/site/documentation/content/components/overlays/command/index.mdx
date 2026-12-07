@@ -1,7 +1,6 @@
 ---
 title: Command
 description: A searchable list of commands, in a palette that opens with a shortcut or inline in a page.
-tags: [command palette, search, spotlight, cmd k]
 ---
 
 ## Usage
@@ -20,16 +19,6 @@ export function Example() {
 ```
 
 Use the command palette to give quick access to many actions, by typing instead of looking for a button. `Command.Dialog` opens with a keyboard shortcut, `Mod+K` by default, where `Mod` is Command on macOS and Control elsewhere. Use the inline `Command` for a searchable list in the page itself. To search among the values of a field, use a [combobox](/documentation/components/combobox).
-
-## Anatomy
-
-```tsx
-<Command>
-  <Command.Input />
-  <Command.List />
-  <Command.Empty />
-</Command>
-```
 
 ## Examples
 
@@ -59,21 +48,32 @@ Each command can have an `onSelect`. The palette closes before it runs.
 
 ### Inline
 
-The list placed in the page, without a dialog.
-
 <Demo name="inline" />
 
-## Parts
+## API reference
 
 ### Command
 
 An inline searchable list. It holds the items and shares them with its parts.
 
-<ApiProps of="Command" />
+| Prop       | Type                                     | Default            | Description                                                                            |
+| ---------- | ---------------------------------------- | ------------------ | -------------------------------------------------------------------------------------- |
+| `items`    | `readonly Item[] \| readonly Group[]`    | —                  | The commands, as a flat list or as groups. See the fields below.                       |
+| `filter`   | `(item: Item, query: string) => boolean` | every term matches | Decides whether a command matches. The default needs every word of the query to match. |
+| `children` | `ReactNode`                              | —                  | The parts, such as `Command.Input`, `Command.List`, and `Command.Empty`.               |
 
 A command has these fields.
 
-<ApiType name="CommandItem" />
+| Field         | Type                          | Default | Description                                                       |
+| ------------- | ----------------------------- | ------- | ----------------------------------------------------------------- |
+| `value`       | `string`                      | —       | Identifies the command.                                           |
+| `label`       | `string`                      | —       | Text shown and matched against the query.                         |
+| `description` | `string`                      | —       | Secondary text under the label, also matched.                     |
+| `keywords`    | `readonly string[]`           | —       | Extra search terms that match without being shown.                |
+| `icon`        | `ReactNode`                   | —       | Icon shown before the label. It is decorative.                    |
+| `shortcut`    | `readonly string[]`           | —       | Key labels shown after the command, such as `['Mod', 'S']`.       |
+| `disabled`    | `boolean`                     | `false` | Keeps the command visible but unavailable.                        |
+| `onSelect`    | `() => void \| Promise<void>` | —       | Runs when the command is chosen. A palette closes before it runs. |
 
 A group has a `label` and a list of `items`, each one a command.
 
@@ -81,7 +81,14 @@ A group has a `label` and a list of `items`, each one a command.
 
 A palette in a dialog. It takes the props of `Command`, and when it has no children it shows an input, the list, and an empty message.
 
-<ApiProps of="Command.Dialog" />
+| Prop           | Type                             | Default             | Description                                                  |
+| -------------- | -------------------------------- | ------------------- | ------------------------------------------------------------ |
+| `open`         | `boolean`                        | —                   | Whether the palette is open, in controlled mode.             |
+| `defaultOpen`  | `boolean`                        | `false`             | Whether the palette starts open.                             |
+| `onOpenChange` | `(open: boolean) => void`        | —                   | Called with the requested state when it opens or closes.     |
+| `shortcut`     | `string \| null`                 | `'Mod+K'`           | Keys that toggle the palette. `null` turns the shortcut off. |
+| `label`        | `string`                         | `'Command palette'` | Accessible name of the palette.                              |
+| `size`         | `'small' \| 'medium' \| 'large'` | `'medium'`          | Width of the palette.                                        |
 
 ### Command.Input
 
@@ -91,13 +98,17 @@ Renders the field where people type. It accepts the props of an [input](/documen
 
 Renders the commands that match the query.
 
-<ApiProps of="Command.List" />
+| Prop       | Type                                       | Default               | Description           |
+| ---------- | ------------------------------------------ | --------------------- | --------------------- |
+| `children` | `(item: Item, index: number) => ReactNode` | a `Command.Item` each | Renders each command. |
 
 ### Command.Item
 
 Renders one command.
 
-<ApiProps of="Command.Item" />
+| Prop   | Type   | Default | Description           |
+| ------ | ------ | ------- | --------------------- |
+| `item` | `Item` | —       | The command it shows. |
 
 ### Command.Empty
 
@@ -106,19 +117,6 @@ Renders a message when no command matches. It accepts the attributes of a `<div>
 ### Command.Group, Command.GroupLabel, Command.Separator
 
 Group related commands, label the group, and draw a line between sets.
-
-## Types
-
-<ApiTypes />
-
-## Keyboard
-
-| Key              | Action                                |
-| ---------------- | ------------------------------------- |
-| Ctrl / Cmd + key | Open or close, when a shortcut is set |
-| Arrow keys       | Move through the commands             |
-| Enter            | Run the command                       |
-| Escape           | Close                                 |
 
 ## Accessibility
 

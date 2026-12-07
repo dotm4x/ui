@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "reply-all",
-  "description": "Replies to everyone.",
-  "keywords": ["reply all", "answer"],
-  "categories": ["actions"],
-  "aliases": [],
-  "useCases": []
-}

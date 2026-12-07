@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "key-round",
-  "description": "A round key.",
-  "keywords": ["key round", "password"],
-  "categories": ["security"],
-  "aliases": [],
-  "useCases": []
-}

@@ -3,9 +3,9 @@ import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 
-import { EmojiGrid, type EmojiResolver } from '../../../source/components/emoji-grid/index.js'
+import { EmojiGrid, type TEmojiDataResolver } from '../../../source/components/emoji-grid/index.js'
 
-const resolveEmojiData: EmojiResolver = () => ({
+const resolveEmojiData: TEmojiDataResolver = () => ({
   categories: [{ index: 0, label: 'Smileys' }],
   emojis: [{ category: 0, emoji: '😀', label: 'grinning face', tags: ['smile'], version: 1 }],
   locale: 'en',

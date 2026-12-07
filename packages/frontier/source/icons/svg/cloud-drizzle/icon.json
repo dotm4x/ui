@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "cloud-drizzle",
-  "description": "Light rain.",
-  "keywords": ["cloud drizzle", "weather"],
-  "categories": ["objects"],
-  "aliases": [],
-  "useCases": []
-}

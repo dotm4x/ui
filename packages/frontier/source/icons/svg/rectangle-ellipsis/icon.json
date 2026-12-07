@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "rectangle-ellipsis",
-  "description": "A field with dots.",
-  "keywords": ["rectangle ellipsis", "password"],
-  "categories": ["text"],
-  "aliases": [],
-  "useCases": []
-}

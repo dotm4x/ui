@@ -57,12 +57,4 @@
       transition: none;
     }
   }
-
-  .frontier-meter--success {
-    --_meter-color: var(--frontier-color-success);
-  }
-
-  .frontier-meter--danger {
-    --_meter-color: var(--frontier-color-danger);
-  }
 }

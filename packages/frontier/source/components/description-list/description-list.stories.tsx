@@ -7,7 +7,7 @@ import { DescriptionList } from './index.js'
 
 const meta = {
   title: 'Components/DescriptionList',
-  component: DescriptionList,
+  component: DescriptionList.Root,
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
@@ -30,7 +30,7 @@ const meta = {
     columns: { control: 'inline-radio', options: [1, 2, 3] },
   },
   render: (args) => (
-    <DescriptionList {...args}>
+    <DescriptionList.Root {...args}>
       <DescriptionList.Item>
         <DescriptionList.Term>Order</DescriptionList.Term>
         <DescriptionList.Details>
@@ -52,21 +52,21 @@ const meta = {
         <DescriptionList.Term>Total</DescriptionList.Term>
         <DescriptionList.Details>$1,240.00</DescriptionList.Details>
       </DescriptionList.Item>
-    </DescriptionList>
+    </DescriptionList.Root>
   ),
-} satisfies Meta<typeof DescriptionList>
+} satisfies Meta<typeof DescriptionList.Root>
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: {
     docs: { description: { story: 'Each value beside its name, under it when narrow.' } },
   },
 }
 
-export const Columns: StoryCase = {
+export const Columns: TStory = {
   args: { orientation: 'vertical', columns: 2, divided: false },
   parameters: { docs: { description: { story: 'Values under their names, in columns.' } } },
 }

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "app-window",
-  "description": "An app window.",
-  "keywords": ["app window", "window"],
-  "categories": ["layout"],
-  "aliases": [],
-  "useCases": []
-}

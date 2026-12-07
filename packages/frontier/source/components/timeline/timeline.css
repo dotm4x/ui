@@ -23,19 +23,19 @@
     padding-block-end: var(--frontier-spacing-6);
   }
 
-  .frontier-timeline__item[data-variant='info'] {
+  .frontier-timeline__item[data-tone='info'] {
     --_accent: var(--frontier-color-info);
   }
 
-  .frontier-timeline__item[data-variant='success'] {
+  .frontier-timeline__item[data-tone='success'] {
     --_accent: var(--frontier-color-success);
   }
 
-  .frontier-timeline__item[data-variant='warning'] {
+  .frontier-timeline__item[data-tone='warning'] {
     --_accent: var(--frontier-color-warning);
   }
 
-  .frontier-timeline__item[data-variant='danger'] {
+  .frontier-timeline__item[data-tone='danger'] {
     --_accent: var(--frontier-color-danger);
   }
 

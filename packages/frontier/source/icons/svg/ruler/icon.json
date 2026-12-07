@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "ruler",
-  "description": "A ruler.",
-  "keywords": ["ruler", "measure"],
-  "categories": ["objects"],
-  "aliases": [],
-  "useCases": []
-}

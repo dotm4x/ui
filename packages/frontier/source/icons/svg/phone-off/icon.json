@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "phone-off",
-  "description": "Calls off.",
-  "keywords": ["phone off", "mute"],
-  "categories": ["communication"],
-  "aliases": [],
-  "useCases": []
-}

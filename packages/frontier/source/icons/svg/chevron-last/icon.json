@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "chevron-last",
-  "description": "Goes to the last.",
-  "keywords": ["chevron last", "end"],
-  "categories": ["arrows"],
-  "aliases": [],
-  "useCases": []
-}

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "cloud-download",
-  "description": "Takes from the cloud.",
-  "keywords": ["cloud download", "download", "sync"],
-  "categories": ["actions"],
-  "aliases": ["download-cloud"],
-  "useCases": []
-}

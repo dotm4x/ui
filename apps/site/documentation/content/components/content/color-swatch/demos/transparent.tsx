@@ -8,7 +8,7 @@ export default function Transparent() {
           key={alpha}
           color={`rgb(37 99 235 / ${String(alpha)}%)`}
           label={`Blue at ${String(alpha)}%`}
-          size="large"
+          size="lg"
         />
       ))}
     </div>

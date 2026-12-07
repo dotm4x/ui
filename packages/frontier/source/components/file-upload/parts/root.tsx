@@ -3,11 +3,11 @@ import { forwardRef } from 'react'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { fileUploadContext } from '../context.js'
 import { useFileUploadRoot } from '../hooks/use-file-upload-root.js'
-import type { FileUploadRootProps } from '../types.js'
+import type { TFileUploadRootProps } from '../types.js'
 
 import '../../../internal/styles/visually-hidden.css'
 
-export const FileUploadRoot = forwardRef<HTMLDivElement, FileUploadRootProps>(
+export const FileUploadRoot = forwardRef<HTMLDivElement, TFileUploadRootProps>(
   function FileUploadRoot(
     {
       accept,
@@ -23,7 +23,7 @@ export const FileUploadRoot = forwardRef<HTMLDivElement, FileUploadRootProps>(
       mode = 'dropzone',
       multiple = false,
       name,
-      onValueChange,
+      onFilesChange,
       onFilesRejected,
       readOnly = false,
       required = false,
@@ -49,7 +49,7 @@ export const FileUploadRoot = forwardRef<HTMLDivElement, FileUploadRootProps>(
       minFileSize,
       mode,
       multiple,
-      onValueChange,
+      onFilesChange,
       onFilesRejected,
       readOnly,
       value,

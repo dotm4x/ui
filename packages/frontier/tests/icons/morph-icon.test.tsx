@@ -3,7 +3,6 @@ import { useReducedMotion } from 'motion/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import {
-  type AnimatedIconComponent,
   ArrowUp,
   Check,
   ChevronDown,
@@ -16,10 +15,11 @@ import {
   Play,
   Plus,
   Stop,
+  type TAnimatedIconComponent,
   X,
 } from '../../source/icons/index.js'
 
-interface Playback {
+interface TPlayback {
   onUpdate?: (progress: number) => void
   onComplete?: () => void
 }
@@ -31,8 +31,8 @@ const animate = vi.hoisted(() =>
 vi.mock('motion/react', () => ({ animate, useReducedMotion: vi.fn(() => false) }))
 
 /** The playback that the latest morph asked for. */
-function morph(): Playback {
-  return animate.mock.lastCall?.[2] as Playback
+function morph(): TPlayback {
+  return animate.mock.lastCall?.[2] as TPlayback
 }
 
 function paths(): (string | null)[] {
@@ -41,7 +41,7 @@ function paths(): (string | null)[] {
   )
 }
 
-const drawn = (icon: AnimatedIconComponent) => icon.iconNode.map(([, shape]) => shape.d)
+const drawn = (icon: TAnimatedIconComponent) => icon.iconNode.map(([, shape]) => shape.d)
 
 describe('MorphIcon', () => {
   beforeEach(() => {
@@ -134,28 +134,5 @@ describe('MorphIcon', () => {
 
     expect(screen.getByTestId('icon').querySelector('rect')).toBeInTheDocument()
     expect(animate).not.toHaveBeenCalled()
-  })
-
-  it('measures the lines of icons with no morph form, and changes their shape', () => {
-    // jsdom cannot measure a path, so every line is read as the same point.
-    Object.assign(SVGElement.prototype, {
-      getTotalLength: () => 1,
-      getPointAtLength: () => ({ x: 12, y: 12 }),
-    })
-    const { rerender } = render(<MorphIcon icon={Eye} data-testid="icon" />)
-    const element = screen.getByTestId('icon')
-
-    rerender(<MorphIcon icon={EyeOff} data-testid="icon" />)
-    act(() => morph().onUpdate?.(0.5))
-
-    expect(paths()[0]).toMatch(/^M12\.00 12\.00L/)
-
-    act(() => morph().onComplete?.())
-
-    expect(paths()).toEqual(drawn(EyeOff))
-    expect(screen.getByTestId('icon')).toBe(element)
-    expect(element).not.toHaveAttribute('data-enter')
-    Reflect.deleteProperty(SVGElement.prototype, 'getTotalLength')
-    Reflect.deleteProperty(SVGElement.prototype, 'getPointAtLength')
   })
 })

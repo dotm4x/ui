@@ -1,4 +1,4 @@
-import type { CanvasView } from '../types.js'
+import type { TCanvasView } from '../types.js'
 
 export function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value))
@@ -6,10 +6,10 @@ export function clamp(value: number, min: number, max: number): number {
 
 /** Changes the scale and keeps what is under `point` where it is. */
 export function zoomAround(
-  view: CanvasView,
+  view: TCanvasView,
   zoom: number,
   point: { x: number; y: number },
-): CanvasView {
+): TCanvasView {
   const ratio = zoom / view.zoom
 
   return {
@@ -25,7 +25,7 @@ export function fitWidth(
   canvas: { width: number; height: number },
   minZoom: number,
   padding = 32,
-): CanvasView {
+): TCanvasView {
   const room = canvas.width - padding * 2
   const zoom = content.width > 0 && room > 0 ? clamp(room / content.width, minZoom, 1) : 1
 

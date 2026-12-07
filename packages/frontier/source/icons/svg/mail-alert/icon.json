@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "mail-alert",
-  "description": "An email that needs attention.",
-  "keywords": ["mail alert", "email"],
-  "categories": ["communication"],
-  "aliases": ["mail-exclamation-point", "mail-warning"],
-  "useCases": []
-}

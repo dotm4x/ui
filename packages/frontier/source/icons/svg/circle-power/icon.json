@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "circle-power",
-  "description": "Power, in a circle.",
-  "keywords": ["circle power", "switch"],
-  "categories": ["actions"],
-  "aliases": ["power-circle"],
-  "useCases": []
-}

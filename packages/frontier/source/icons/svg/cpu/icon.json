@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "cpu",
-  "description": "A processor.",
-  "keywords": ["cpu", "chip", "processor"],
-  "categories": ["development"],
-  "aliases": [],
-  "useCases": []
-}

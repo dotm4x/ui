@@ -36,13 +36,13 @@ export function followPress(event: PointerEvent): void {
   }
 }
 
-type PressProps = Pick<
+type TPressProps = Pick<
   DOMAttributes<Element>,
   'onPointerCancelCapture' | 'onPointerDownCapture' | 'onPointerMoveCapture' | 'onPointerUpCapture'
 >
 
 /** The handlers that mark a drag, which also call those already in `props`. */
-export function getPressMoveProps(props: PressProps): Required<PressProps> {
+export function getPressMoveProps(props: TPressProps): Required<TPressProps> {
   return {
     onPointerCancelCapture: (event) => {
       props.onPointerCancelCapture?.(event)

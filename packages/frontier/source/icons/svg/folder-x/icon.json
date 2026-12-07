@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "folder-x",
-  "description": "A rejected folder.",
-  "keywords": ["folder x", "directory"],
-  "categories": ["files"],
-  "aliases": [],
-  "useCases": []
-}

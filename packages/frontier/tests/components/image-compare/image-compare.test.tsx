@@ -5,10 +5,10 @@ import { describe, expect, it, vi } from 'vitest'
 
 import {
   ImageCompare,
-  type ImageCompareProps,
+  type TImageCompareProps,
 } from '../../../source/components/image-compare/index.js'
 
-function renderCompare(props: Partial<ImageCompareProps> = {}) {
+function renderCompare(props: Partial<TImageCompareProps> = {}) {
   return render(
     <ImageCompare
       after={<img alt="After" src="after.jpg" />}

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "image-up",
-  "description": "Sends a picture.",
-  "keywords": ["image up", "upload"],
-  "categories": ["content"],
-  "aliases": [],
-  "useCases": []
-}

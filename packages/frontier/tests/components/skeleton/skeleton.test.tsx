@@ -74,6 +74,18 @@ describe('Skeleton', () => {
     expect(skeleton.style.borderRadius).toBe('var(--frontier-radius-lg)')
   })
 
+  it('treats a numeric radius as pixels', () => {
+    const skeleton = renderSkeleton({ radius: 6 })
+
+    expect(skeleton.style.borderRadius).toBe('6px')
+  })
+
+  it('uses any other radius string as provided', () => {
+    const skeleton = renderSkeleton({ radius: '0 4px 4px 0' })
+
+    expect(skeleton.style.borderRadius).toBe('0px 4px 4px 0px')
+  })
+
   it.each(['text', 'circular', 'rectangular'] as const)('supports the %s variant', (variant) => {
     const skeleton = renderSkeleton({ variant })
 

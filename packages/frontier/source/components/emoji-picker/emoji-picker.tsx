@@ -4,19 +4,15 @@ import { type ButtonHTMLAttributes, forwardRef, useState } from 'react'
 import { Smile } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import { omitUndefined } from '../../internal/helpers/omit-undefined.js'
-import { useLocale } from '../../internal/i18n/context.js'
-import { useMessages } from '../../internal/i18n/messages.js'
 import { Button } from '../button/button.js'
-import { EmojiGrid, type EmojiGridProps } from '../emoji-grid/emoji-grid.js'
+import { EmojiGrid, type TEmojiGridProps } from '../emoji-grid/emoji-grid.js'
 import { Popover } from '../popover/popover.js'
-
-import { messages } from './messages.js'
 
 import './emoji-picker.css'
 
 /** What the picker passes on to its {@link EmojiGrid}. */
-type EmojiPickerGridProps = Pick<
-  EmojiGridProps,
+type TEmojiPickerGridProps = Pick<
+  TEmojiGridProps,
   | 'columns'
   | 'defaultSkinTone'
   | 'emojiDataUrl'
@@ -31,7 +27,7 @@ type EmojiPickerGridProps = Pick<
 >
 
 /** Props for a button that opens the emoji panel, in addition to native `button` attributes. */
-export type EmojiPickerProps = Omit<
+export type TEmojiPickerProps = Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
   // The native handlers of drags and animations mean something else to the `Button` inside.
   | 'defaultValue'
@@ -43,11 +39,8 @@ export type EmojiPickerProps = Omit<
   | 'type'
   | 'value'
 > &
-  EmojiPickerGridProps & {
-    /**
-     * Open state at the start, in uncontrolled mode.
-     * @default `false`
-     */
+  TEmojiPickerGridProps & {
+    /** Open state at the start, in uncontrolled mode. */
     defaultOpen?: boolean | undefined
     /** Emoji at the start, in uncontrolled mode. */
     defaultValue?: string | undefined
@@ -57,28 +50,19 @@ export type EmojiPickerProps = Omit<
     onValueChange?: ((emoji: string) => void) | undefined
     /** Whether the panel is open, in controlled mode. */
     open?: boolean | undefined
-    /**
-     * Name of the button, and of the panel. Defaults to `Choose an emoji`, translated.
-     * @default The word for `'Choose an emoji'` in the language
-     */
+    /** Name of the button, and of the panel. Defaults to `Choose an emoji`. */
     placeholder?: string | undefined
     /** Styles of the button. */
     style?: MotionStyle | undefined
     /** Chosen emoji in controlled mode. `null` means none. */
     value?: string | null | undefined
-  } & {
-    /**
-     * What the button shows.
-     * @default The emoji, or a face
-     */
-    children?: ButtonHTMLAttributes<HTMLButtonElement>['children'] | undefined
   }
 
 /**
  * A button that shows the chosen emoji and opens an {@link EmojiGrid} to choose another. The panel
  * closes once people choose. It forwards its ref to the button.
  */
-export const EmojiPicker = forwardRef<HTMLButtonElement, EmojiPickerProps>(function EmojiPicker(
+export const EmojiPicker = forwardRef<HTMLButtonElement, TEmojiPickerProps>(function EmojiPicker(
   {
     'aria-label': ariaLabel,
     children,
@@ -91,13 +75,13 @@ export const EmojiPicker = forwardRef<HTMLButtonElement, EmojiPickerProps>(funct
     emojiDataUrl,
     emojiVersion,
     labels,
-    locale: localeProp,
+    locale,
     onEmojiSelect,
     onOpenChange,
     onSkinToneChange,
     onValueChange,
     open,
-    placeholder: placeholderProp,
+    placeholder = 'Choose an emoji',
     recentEmojis,
     resolveEmojiData,
     skinTone,
@@ -107,11 +91,6 @@ export const EmojiPicker = forwardRef<HTMLButtonElement, EmojiPickerProps>(funct
   },
   ref,
 ) {
-  const providedLocale = useLocale()
-  const locale = localeProp ?? providedLocale
-  const text = useMessages(messages)
-  const placeholder = placeholderProp ?? text.chooseEmoji
-
   const [internalOpen, setInternalOpen] = useState(defaultOpen)
   const [internalValue, setInternalValue] = useState(defaultValue ?? null)
   // Kept here, so the tone lasts while the panel is closed.

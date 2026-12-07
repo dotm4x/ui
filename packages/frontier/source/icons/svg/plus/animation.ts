@@ -1,19 +1,16 @@
-import type { IconOwnMotion } from '../../types.js'
+import type { TIconOwnMotion } from '../../types.js'
 
-export const ownMotion: IconOwnMotion = {
-  // The strokes cross each other one after the other.
+export const ownMotion: TIconOwnMotion = {
+  // The plus spins a full turn.
   animation: [
     {
-      parts: [0],
-      origin: '12px 12px',
-      keyframes: { transform: ['rotate(0deg)', 'rotate(370deg)', 'rotate(360deg)'] },
-      duration: 0.65,
-    },
-    {
-      parts: [1],
-      origin: '12px 12px',
-      keyframes: { transform: ['rotate(0deg)', 'rotate(-370deg)', 'rotate(-360deg)'] },
-      delay: 0.15,
+      keyframes: {
+        transform: [
+          'rotate(0deg) scale(1)',
+          'rotate(200deg) scale(1.25)',
+          'rotate(360deg) scale(1)',
+        ],
+      },
       duration: 0.65,
     },
   ],

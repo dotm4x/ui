@@ -5,7 +5,7 @@ import { Toggle } from '../../toggle/index.js'
 import { Toolbar } from '../../toolbar/index.js'
 import { Tooltip } from '../../tooltip/index.js'
 
-interface ControlProps {
+interface TControlProps {
   children: ReactNode
   label: string
   onClick: () => void
@@ -21,7 +21,7 @@ export function Control({
   disabled,
   pressed,
   onClick,
-}: ControlProps): ReactElement {
+}: TControlProps): ReactElement {
   return (
     <Tooltip content={label}>
       <Toolbar.Button

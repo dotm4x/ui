@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "copy-check",
-  "description": "A copy that worked.",
-  "keywords": ["copy check", "duplicate"],
-  "categories": ["actions"],
-  "aliases": [],
-  "useCases": []
-}

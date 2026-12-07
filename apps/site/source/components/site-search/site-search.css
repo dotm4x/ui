@@ -3,7 +3,7 @@
     gap: var(--frontier-spacing-2);
   }
 
-  @media (max-width: 64rem) {
+  @media (max-width: 48rem) {
     .site-search__text {
       display: none;
     }

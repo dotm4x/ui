@@ -19,7 +19,7 @@ export default function Controlled() {
 
   return (
     <div style={{ display: 'grid', gap: '1rem' }}>
-      <Carousel aria-label="Photos" index={index} onIndexChange={setIndex}>
+      <Carousel.Root aria-label="Photos" index={index} onIndexChange={setIndex}>
         <Carousel.Content>
           {slides.map((name, position) => (
             <Carousel.Item
@@ -31,7 +31,7 @@ export default function Controlled() {
           ))}
         </Carousel.Content>
         <Carousel.Dots />
-      </Carousel>
+      </Carousel.Root>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <span>
           Slide {index + 1} of {slides.length}

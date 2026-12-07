@@ -20,34 +20,34 @@ const meta = {
   },
   argTypes: {
     color: { control: 'color', description: 'The color to show, as any CSS color.' },
-    size: { control: 'inline-radio', options: ['small', 'medium', 'large'] },
+    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
   },
 } satisfies Meta<typeof ColorSwatch>
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: {
     docs: { description: { story: 'A swatch of a color. It is always a circle.' } },
   },
 }
 
-export const Sizes: StoryCase = {
+export const Sizes: TStory = {
   parameters: {
     docs: { description: { story: 'Three sizes: `sm`, `md`, and `lg`.' } },
   },
   render: (args) => (
     <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-      <ColorSwatch {...args} size="small" />
-      <ColorSwatch {...args} size="medium" />
-      <ColorSwatch {...args} size="large" />
+      <ColorSwatch {...args} size="sm" />
+      <ColorSwatch {...args} size="md" />
+      <ColorSwatch {...args} size="lg" />
     </div>
   ),
 }
 
-export const Palette: StoryCase = {
+export const Palette: TStory = {
   parameters: {
     docs: {
       description: { story: 'Several swatches side by side, such as the colors of a tag set.' },
@@ -56,13 +56,13 @@ export const Palette: StoryCase = {
   render: (args) => (
     <div style={{ display: 'flex', gap: '0.5rem' }}>
       {['#ef4444', '#f59e0b', '#22c55e', '#2563eb', '#9333ea'].map((color) => (
-        <ColorSwatch key={color} {...args} color={color} size="large" />
+        <ColorSwatch key={color} {...args} color={color} size="lg" />
       ))}
     </div>
   ),
 }
 
-export const Transparent: StoryCase = {
+export const Transparent: TStory = {
   parameters: {
     docs: {
       description: {
@@ -71,5 +71,5 @@ export const Transparent: StoryCase = {
       },
     },
   },
-  args: { color: 'rgb(37 99 235 / 40%)', size: 'large' },
+  args: { color: 'rgb(37 99 235 / 40%)', size: 'lg' },
 }

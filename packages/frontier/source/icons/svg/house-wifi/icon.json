@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "house-wifi",
-  "description": "A connected home.",
-  "keywords": ["house wifi", "home", "smart"],
-  "categories": ["navigation"],
-  "aliases": [],
-  "useCases": []
-}

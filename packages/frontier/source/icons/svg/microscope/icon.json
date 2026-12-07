@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "microscope",
-  "description": "A microscope.",
-  "keywords": ["microscope", "lab", "science"],
-  "categories": ["objects"],
-  "aliases": [],
-  "useCases": []
-}

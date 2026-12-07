@@ -11,7 +11,7 @@ function BasicDropdownMenu(props: {
   onOpenChange?: (open: boolean) => void
 }) {
   return (
-    <DropdownMenu onOpenChange={props.onOpenChange}>
+    <DropdownMenu.Root onOpenChange={props.onOpenChange}>
       <DropdownMenu.Trigger>Actions</DropdownMenu.Trigger>
       <DropdownMenu.Content>
         <DropdownMenu.Group>
@@ -27,7 +27,7 @@ function BasicDropdownMenu(props: {
         <DropdownMenu.Separator />
         <DropdownMenu.Item onClick={props.onSelect}>Duplicate</DropdownMenu.Item>
       </DropdownMenu.Content>
-    </DropdownMenu>
+    </DropdownMenu.Root>
   )
 }
 
@@ -44,7 +44,7 @@ function ControlledDropdownMenu({ onOpenChange }: { onOpenChange: (open: boolean
       >
         Open externally
       </button>
-      <DropdownMenu
+      <DropdownMenu.Root
         open={open}
         onOpenChange={(nextOpen) => {
           setOpen(nextOpen)
@@ -55,7 +55,7 @@ function ControlledDropdownMenu({ onOpenChange }: { onOpenChange: (open: boolean
         <DropdownMenu.Content>
           <DropdownMenu.Item>Rename</DropdownMenu.Item>
         </DropdownMenu.Content>
-      </DropdownMenu>
+      </DropdownMenu.Root>
     </>
   )
 }
@@ -111,14 +111,14 @@ describe('DropdownMenu', () => {
 
   it('uses a child element as the trigger instead of wrapping it in a button', async () => {
     render(
-      <DropdownMenu>
+      <DropdownMenu.Root>
         <DropdownMenu.Trigger>
           <span data-testid="custom-trigger">Custom</span>
         </DropdownMenu.Trigger>
         <DropdownMenu.Content>
           <DropdownMenu.Item>Rename</DropdownMenu.Item>
         </DropdownMenu.Content>
-      </DropdownMenu>,
+      </DropdownMenu.Root>,
     )
     await userEvent.click(screen.getByTestId('custom-trigger'))
     expect(await screen.findByRole('menu')).toBeInTheDocument()
@@ -128,7 +128,7 @@ describe('DropdownMenu', () => {
   describe('submenus', () => {
     function NestedDropdownMenu(props: { onSelect?: () => void }) {
       return (
-        <DropdownMenu>
+        <DropdownMenu.Root>
           <DropdownMenu.Trigger>Actions</DropdownMenu.Trigger>
           <DropdownMenu.Content>
             <DropdownMenu.Item>Rename</DropdownMenu.Item>
@@ -140,7 +140,7 @@ describe('DropdownMenu', () => {
               </DropdownMenu.Content>
             </DropdownMenu.Submenu>
           </DropdownMenu.Content>
-        </DropdownMenu>
+        </DropdownMenu.Root>
       )
     }
 
@@ -166,7 +166,7 @@ describe('DropdownMenu', () => {
 
     it('does not open a disabled submenu', async () => {
       render(
-        <DropdownMenu>
+        <DropdownMenu.Root>
           <DropdownMenu.Trigger>Actions</DropdownMenu.Trigger>
           <DropdownMenu.Content>
             <DropdownMenu.Submenu>
@@ -176,7 +176,7 @@ describe('DropdownMenu', () => {
               </DropdownMenu.Content>
             </DropdownMenu.Submenu>
           </DropdownMenu.Content>
-        </DropdownMenu>,
+        </DropdownMenu.Root>,
       )
       await userEvent.click(screen.getByRole('button', { name: 'Actions' }))
       await userEvent.click(await screen.findByRole('menuitem', { name: /Move to/ }))
@@ -186,7 +186,7 @@ describe('DropdownMenu', () => {
     it('reports submenu open changes through onOpenChange', async () => {
       const onOpenChange = vi.fn()
       render(
-        <DropdownMenu>
+        <DropdownMenu.Root>
           <DropdownMenu.Trigger>Actions</DropdownMenu.Trigger>
           <DropdownMenu.Content>
             <DropdownMenu.Submenu onOpenChange={onOpenChange}>
@@ -196,7 +196,7 @@ describe('DropdownMenu', () => {
               </DropdownMenu.Content>
             </DropdownMenu.Submenu>
           </DropdownMenu.Content>
-        </DropdownMenu>,
+        </DropdownMenu.Root>,
       )
       await userEvent.click(screen.getByRole('button', { name: 'Actions' }))
       await userEvent.click(await screen.findByRole('menuitem', { name: /Move to/ }))
@@ -211,14 +211,14 @@ describe('DropdownMenu', () => {
     it('toggles an uncontrolled checkbox item and keeps the menu open', async () => {
       const onCheckedChange = vi.fn()
       render(
-        <DropdownMenu>
+        <DropdownMenu.Root>
           <DropdownMenu.Trigger>Actions</DropdownMenu.Trigger>
           <DropdownMenu.Content>
             <DropdownMenu.CheckboxItem defaultChecked onCheckedChange={onCheckedChange}>
               Show hidden files
             </DropdownMenu.CheckboxItem>
           </DropdownMenu.Content>
-        </DropdownMenu>,
+        </DropdownMenu.Root>,
       )
       await userEvent.click(screen.getByRole('button', { name: 'Actions' }))
       const item = await screen.findByRole('menuitemcheckbox', {
@@ -236,14 +236,14 @@ describe('DropdownMenu', () => {
     it('reflects the controlled checked state of a checkbox item', async () => {
       const onCheckedChange = vi.fn()
       render(
-        <DropdownMenu>
+        <DropdownMenu.Root>
           <DropdownMenu.Trigger>Actions</DropdownMenu.Trigger>
           <DropdownMenu.Content>
             <DropdownMenu.CheckboxItem checked={false} onCheckedChange={onCheckedChange}>
               Wrap lines
             </DropdownMenu.CheckboxItem>
           </DropdownMenu.Content>
-        </DropdownMenu>,
+        </DropdownMenu.Root>,
       )
       await userEvent.click(screen.getByRole('button', { name: 'Actions' }))
       const item = await screen.findByRole('menuitemcheckbox', {
@@ -259,14 +259,14 @@ describe('DropdownMenu', () => {
     it('does not toggle a disabled checkbox item', async () => {
       const onCheckedChange = vi.fn()
       render(
-        <DropdownMenu>
+        <DropdownMenu.Root>
           <DropdownMenu.Trigger>Actions</DropdownMenu.Trigger>
           <DropdownMenu.Content>
             <DropdownMenu.CheckboxItem disabled onCheckedChange={onCheckedChange}>
               Locked option
             </DropdownMenu.CheckboxItem>
           </DropdownMenu.Content>
-        </DropdownMenu>,
+        </DropdownMenu.Root>,
       )
       await userEvent.click(screen.getByRole('button', { name: 'Actions' }))
 
@@ -278,7 +278,7 @@ describe('DropdownMenu', () => {
     it('selects one radio item at a time and keeps the menu open', async () => {
       const onValueChange = vi.fn()
       render(
-        <DropdownMenu>
+        <DropdownMenu.Root>
           <DropdownMenu.Trigger>Sort</DropdownMenu.Trigger>
           <DropdownMenu.Content>
             <DropdownMenu.RadioGroup defaultValue="name" onValueChange={onValueChange}>
@@ -286,7 +286,7 @@ describe('DropdownMenu', () => {
               <DropdownMenu.RadioItem value="date">Date</DropdownMenu.RadioItem>
             </DropdownMenu.RadioGroup>
           </DropdownMenu.Content>
-        </DropdownMenu>,
+        </DropdownMenu.Root>,
       )
       await userEvent.click(screen.getByRole('button', { name: 'Sort' }))
       const nameItem = await screen.findByRole('menuitemradio', {
@@ -307,7 +307,7 @@ describe('DropdownMenu', () => {
       function ControlledRadioMenu() {
         const [value, setValue] = useState('name')
         return (
-          <DropdownMenu>
+          <DropdownMenu.Root>
             <DropdownMenu.Trigger>Sort</DropdownMenu.Trigger>
             <DropdownMenu.Content>
               <DropdownMenu.RadioGroup value={value} onValueChange={setValue}>
@@ -315,7 +315,7 @@ describe('DropdownMenu', () => {
                 <DropdownMenu.RadioItem value="date">Date</DropdownMenu.RadioItem>
               </DropdownMenu.RadioGroup>
             </DropdownMenu.Content>
-          </DropdownMenu>
+          </DropdownMenu.Root>
         )
       }
 

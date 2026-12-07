@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "file-down",
-  "description": "Brings a file down.",
-  "keywords": ["file down", "download"],
-  "categories": ["files"],
-  "aliases": [],
-  "useCases": []
-}

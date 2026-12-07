@@ -28,10 +28,10 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: StoryCase = {}
+export const Default: TStory = {}
 
-export const Controlled: StoryCase = { render: () => <ControlledExample /> }
+export const Controlled: TStory = { render: () => <ControlledExample /> }
 
-export const Disabled: StoryCase = { args: { disabled: true } }
+export const Disabled: TStory = { args: { disabled: true } }

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "payment-card",
-  "description": "A payment card.",
-  "keywords": ["payment card", "credit card", "payment", "bank"],
-  "categories": ["commerce"],
-  "aliases": ["credit-card"],
-  "useCases": []
-}

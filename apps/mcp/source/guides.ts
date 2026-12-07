@@ -1,12 +1,12 @@
-import type { Content } from './content.js'
+import type { TContent } from './content.js'
 
 /** How to add the package to an application and use it. */
-export function installGuide(content: Content, manager = 'pnpm'): string {
+export function installGuide(content: TContent, manager = 'pnpm'): string {
   const add = manager === 'npm' ? 'npm install' : `${manager} add`
 
   return `# Install Frontier
 
-React and React DOM 19 are required.
+React and React DOM 18 or 19 are required.
 
 \`\`\`bash
 ${add} @rayscale/frontier@${content.version}

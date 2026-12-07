@@ -44,7 +44,7 @@ describe('Toast', () => {
     expect(screen.getByText('The app is available.')).toBeInTheDocument()
   })
 
-  it.each(['default', 'success', 'danger', 'warning', 'info'] as const)(
+  it.each(['default', 'success', 'error', 'warning', 'info'] as const)(
     'renders the %s variant',
     async (variant) => {
       const controller = createToastController()

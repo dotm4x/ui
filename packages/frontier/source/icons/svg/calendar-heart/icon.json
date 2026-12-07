@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "calendar-heart",
-  "description": "A special date.",
-  "keywords": ["calendar heart", "love", "anniversary"],
-  "categories": ["time"],
-  "aliases": [],
-  "useCases": []
-}

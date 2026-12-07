@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "ear-off",
-  "description": "Muted ears.",
-  "keywords": ["ear off", "mute"],
-  "categories": ["objects"],
-  "aliases": [],
-  "useCases": []
-}

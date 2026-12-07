@@ -1,16 +1,15 @@
 import { type CSSProperties, type ReactElement, useMemo } from 'react'
 
-import type { CssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
-import { useLocale } from '../../internal/i18n/context.js'
+import type { TCssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
 
 import { createPieces, resolveDigitGlyphs } from './helpers/digits.js'
 import { NumberFlowDigit } from './parts/digit.js'
-import type { NumberFlowProps } from './types.js'
+import type { TNumberFlowProps } from './types.js'
 
 import './number-flow.css'
 import '../../internal/styles/visually-hidden.css'
 
-export type { NumberFlowProps } from './types.js'
+export type { TNumberFlowProps } from './types.js'
 
 /**
  * Displays a number that rolls digit by digit when its value changes. The
@@ -24,14 +23,12 @@ export type { NumberFlowProps } from './types.js'
 export function NumberFlow({
   value,
   format,
-  locale: localeProp,
+  locale,
   duration,
   className,
   style,
   ...props
-}: NumberFlowProps): ReactElement {
-  const providedLocale = useLocale()
-  const locale = localeProp ?? providedLocale
+}: TNumberFlowProps): ReactElement {
   const { formatter, glyphs } = useMemo(
     () => ({
       formatter: new Intl.NumberFormat(locale, format),
@@ -45,7 +42,7 @@ export function NumberFlow({
 
   const classes = ['frontier-number-flow', className].filter(Boolean).join(' ')
 
-  const inlineStyle: CSSProperties & CssCustomProperties = { ...style }
+  const inlineStyle: CSSProperties & TCssCustomProperties = { ...style }
   if (duration !== undefined) {
     inlineStyle['--_number-flow-duration'] = `${String(duration)}ms`
   }

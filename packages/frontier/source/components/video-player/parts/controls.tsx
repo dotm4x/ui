@@ -12,20 +12,20 @@ import { classNames } from '../../../internal/helpers/class-names.js'
 import { useMediaContext } from '../../../internal/primitives/media/context.js'
 import {
   ControlButton,
-  type MediaControlProps,
   MediaMenu,
   SpeedOptions,
+  type TMediaControlProps,
 } from '../../../internal/primitives/media/controls.js'
 import { useMediaStore } from '../../../internal/primitives/media/player.js'
 import { Button } from '../../button/index.js'
 import { DropdownMenu } from '../../dropdown-menu/index.js'
-import type { VideoPlayerControlsProps } from '../types.js'
+import type { TVideoPlayerControlsProps } from '../types.js'
 
 /**
  * The bar over the bottom of the picture. It hides while a video plays untouched,
  * and what it holds is always drawn on dark.
  */
-export function Controls({ children, className }: VideoPlayerControlsProps): ReactElement {
+export function Controls({ children, className }: TVideoPlayerControlsProps): ReactElement {
   const visible = useMediaStore((state) => state.controlsVisible)
 
   return (
@@ -46,7 +46,7 @@ function useSubtitleTracks() {
 }
 
 /** Turns captions on and off. Shown only when the video has some. */
-export function CaptionsButton({ className }: MediaControlProps): ReactElement | null {
+export function CaptionsButton({ className }: TMediaControlProps): ReactElement | null {
   const { labels } = useMediaContext()
   const tracks = useSubtitleTracks()
   const showing = useMediaStore((state) => state.subtitlesShowing)
@@ -67,7 +67,7 @@ export function CaptionsButton({ className }: MediaControlProps): ReactElement |
 }
 
 /** Speed, and, when the video offers them, quality, captions, and audio tracks. */
-export function SettingsMenu({ className }: MediaControlProps): ReactElement {
+export function SettingsMenu({ className }: TMediaControlProps): ReactElement {
   const { labels } = useMediaContext()
   const subtitles = useSubtitleTracks()
   const selectSubtitles = useMediaStore((state) => state.selectSubtitlesTrack)
@@ -144,14 +144,14 @@ export function SettingsMenu({ className }: MediaControlProps): ReactElement {
   )
 }
 
-interface ChoicesProps {
+interface TChoicesProps {
   label: string
   onChange: (value: string) => void
   options: readonly { label: string; value: string }[]
   value: string
 }
 
-function Choices({ label, onChange, options, value }: ChoicesProps) {
+function Choices({ label, onChange, options, value }: TChoicesProps) {
   return (
     <DropdownMenu.Submenu>
       <DropdownMenu.SubmenuTrigger>{label}</DropdownMenu.SubmenuTrigger>
@@ -173,7 +173,7 @@ function Choices({ label, onChange, options, value }: ChoicesProps) {
   )
 }
 
-export function PipButton({ className }: MediaControlProps): ReactElement | null {
+export function PipButton({ className }: TMediaControlProps): ReactElement | null {
   const { labels } = useMediaContext()
   const availability = useMediaStore((state) => state.pictureInPictureAvailability)
   const active = useMediaStore((state) => state.isPictureInPicture)
@@ -194,7 +194,7 @@ export function PipButton({ className }: MediaControlProps): ReactElement | null
   ) : null
 }
 
-export function FullscreenButton({ className }: MediaControlProps): ReactElement | null {
+export function FullscreenButton({ className }: TMediaControlProps): ReactElement | null {
   const { labels } = useMediaContext()
   const availability = useMediaStore((state) => state.fullscreenAvailability)
   const active = useMediaStore((state) => state.isFullscreen)

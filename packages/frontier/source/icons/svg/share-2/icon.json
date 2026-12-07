@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "share-2",
-  "description": "Shares through connections.",
-  "keywords": ["share 2", "network", "connect"],
-  "categories": ["actions"],
-  "aliases": [],
-  "useCases": []
-}

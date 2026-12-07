@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "mail-minus",
-  "description": "Removes an email.",
-  "keywords": ["mail minus", "email"],
-  "categories": ["communication"],
-  "aliases": [],
-  "useCases": []
-}

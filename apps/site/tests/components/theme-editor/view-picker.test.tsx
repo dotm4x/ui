@@ -2,8 +2,8 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, it, vi } from 'vitest'
 
-import { views } from '../../../source/components/theme-editor/view-list.ts'
-import { ViewPicker } from '../../../source/components/theme-editor/view-picker.tsx'
+import { views } from '../../../source/components/theme-editor/view-list.js'
+import { ViewPicker } from '../../../source/components/theme-editor/view-picker.js'
 
 it('offers every preview and takes the one chosen', async () => {
   const user = userEvent.setup()

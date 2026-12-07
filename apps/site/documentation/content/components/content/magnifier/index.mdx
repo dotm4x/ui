@@ -1,7 +1,6 @@
 ---
 title: Magnifier
 description: A lens that follows the pointer over an image and shows the part under it larger.
-tags: [loupe, zoom, photo]
 ---
 
 ## Usage
@@ -28,8 +27,6 @@ The child must be one `img`. The lens shows the same picture, so it is only as s
 
 ### Default
 
-The image stays where it is while the lens follows the pointer. Set `zoom` to choose how much larger it shows.
-
 <Demo name="default" />
 
 ### Square lens
@@ -44,13 +41,21 @@ The page shows a small picture, and the lens shows a large one, so it has more d
 
 <Demo name="sharperSource" />
 
-## Parts
+## API reference
 
 ### Magnifier
 
 It renders the image that you pass, with a class for the cursor, and the lens in a floating layer. It forwards nothing else: put the class, the size, and the rounded corners on the `img`.
 
-<ApiProps of="Magnifier" />
+| Prop        | Type                   | Default                 | Description                                                                             |
+| ----------- | ---------------------- | ----------------------- | --------------------------------------------------------------------------------------- |
+| `children`  | `ReactElement`         | —                       | The image to look at closely, as one `img`.                                             |
+| `zoom`      | `number`               | `2`                     | How many times larger the picture is seen through the lens than on the page.            |
+| `size`      | `number`               | `160`                   | Width and height of the lens, in pixels.                                                |
+| `shape`     | `'circle' \| 'square'` | `'circle'`              | Shape of the lens.                                                                      |
+| `src`       | `string`               | The source of the image | Source of the picture seen through the lens.                                            |
+| `openDelay` | `number`               | `0`                     | Time to wait after the pointer enters the image before the lens opens, in milliseconds. |
+| `disabled`  | `boolean`              | `false`                 | Stops the lens from opening.                                                            |
 
 ## Accessibility
 

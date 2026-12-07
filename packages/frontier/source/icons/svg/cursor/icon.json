@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "cursor",
-  "description": "The Cursor logo.",
-  "keywords": ["cursor", "brand", "logo"],
-  "categories": ["brands"],
-  "aliases": ["mouse-pointer"],
-  "useCases": ["link or action for Cursor"]
-}

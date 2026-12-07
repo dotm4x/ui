@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "flag",
-  "description": "Marks.",
-  "keywords": ["flag", "report", "mark"],
-  "categories": ["status"],
-  "aliases": [],
-  "useCases": []
-}

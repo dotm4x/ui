@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "panel-bottom-close",
-  "description": "Closes a bottom panel.",
-  "keywords": ["panel bottom close", "sidebar"],
-  "categories": ["layout"],
-  "aliases": [],
-  "useCases": []
-}

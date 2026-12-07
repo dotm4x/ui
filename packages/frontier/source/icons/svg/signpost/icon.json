@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "signpost",
-  "description": "Directions.",
-  "keywords": ["signpost", "direction"],
-  "categories": ["navigation"],
-  "aliases": [],
-  "useCases": []
-}

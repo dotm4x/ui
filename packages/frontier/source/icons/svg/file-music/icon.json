@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "file-music",
-  "description": "A music file.",
-  "keywords": ["file music", "document"],
-  "categories": ["files"],
-  "aliases": [],
-  "useCases": []
-}

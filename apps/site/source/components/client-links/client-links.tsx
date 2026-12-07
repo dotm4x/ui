@@ -3,8 +3,6 @@
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
 
-import { appPath } from '#/site-path.ts'
-
 function isPlainLeftClick(event: MouseEvent): boolean {
   return (
     !event.defaultPrevented &&
@@ -55,15 +53,8 @@ export function ClientLinks(): null {
         return
       }
 
-      // The router adds the folder of the site by itself, and knows nothing outside it.
-      const path = appPath(url.pathname)
-
-      if (path === undefined) {
-        return
-      }
-
       event.preventDefault()
-      router.push(`${path}${url.search}${url.hash}`)
+      router.push(`${url.pathname}${url.search}${url.hash}`)
     }
 
     document.addEventListener('click', handleClick)

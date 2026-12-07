@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "map-pin-x",
-  "description": "A rejected place.",
-  "keywords": ["map pin x", "location"],
-  "categories": ["navigation"],
-  "aliases": [],
-  "useCases": []
-}

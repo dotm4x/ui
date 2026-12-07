@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "alarm-clock-minus",
-  "description": "Removes an alarm.",
-  "keywords": ["alarm clock minus", "alarm", "reminder"],
-  "categories": ["time"],
-  "aliases": ["alarm-minus"],
-  "useCases": []
-}

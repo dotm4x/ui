@@ -1,3 +1,3 @@
-export * from './mode-provider.tsx'
-export * from './mode-script.ts'
-export * from './mode-toggle.tsx'
+export * from './mode-provider.js'
+export * from './mode-script.js'
+export * from './mode-toggle.js'

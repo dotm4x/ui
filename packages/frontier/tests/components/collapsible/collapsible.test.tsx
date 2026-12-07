@@ -3,12 +3,15 @@ import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
-import { Collapsible, type CollapsibleProps } from '../../../source/components/collapsible/index.js'
+import {
+  Collapsible,
+  type TCollapsibleProps,
+} from '../../../source/components/collapsible/index.js'
 import { ChevronDown } from '../../../source/icons/index.js'
 
-type RenderOptions = Omit<CollapsibleProps, 'children'>
+type TRenderOptions = Omit<TCollapsibleProps, 'children'>
 
-function renderCollapsible(options: RenderOptions = {}) {
+function renderCollapsible(options: TRenderOptions = {}) {
   return render(
     <Collapsible {...options}>
       <Collapsible.Trigger>Shipping details</Collapsible.Trigger>

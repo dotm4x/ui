@@ -1,4 +1,4 @@
-import { Button, cropImage, type ImageCropArea, ImageCropper } from '@rayscale/frontier'
+import { Button, cropImage, ImageCropper, type TImageCropArea } from '@rayscale/frontier'
 import { useState } from 'react'
 
 /** Draws a landscape of three shapes, so that moving and zooming are easy to see. */
@@ -11,7 +11,7 @@ function makePicture(): string {
 const picture = makePicture()
 
 export default function Avatar() {
-  const [area, setArea] = useState<ImageCropArea | null>(null)
+  const [area, setArea] = useState<TImageCropArea | null>(null)
   const [size, setSize] = useState<number | null>(null)
 
   return (

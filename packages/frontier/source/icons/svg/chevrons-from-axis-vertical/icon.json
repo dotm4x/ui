@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "chevrons-from-axis-vertical",
-  "description": "Chevrons from an axis.",
-  "keywords": ["chevrons from axis vertical", "axis"],
-  "categories": ["arrows"],
-  "aliases": [],
-  "useCases": []
-}

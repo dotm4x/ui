@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "book-minus",
-  "description": "Removes a book.",
-  "keywords": ["book minus", "library"],
-  "categories": ["content"],
-  "aliases": [],
-  "useCases": []
-}

@@ -4,10 +4,10 @@ import { type ReactNode, useState } from 'react'
 import { Archive, FilePlus, Settings } from '../../icons/index.js'
 import { Button } from '../button/button.js'
 
-import { Command, type CommandGroup, type CommandItem } from './command.js'
+import { Command, type TCommandGroup, type TCommandItem } from './command.js'
 
 function createNoteCommands(onSelect?: (value: string) => void) {
-  const newNote: CommandItem = {
+  const newNote: TCommandItem = {
     value: 'new-note',
     label: 'New note',
     description: 'Create a blank note in the current folder',
@@ -16,14 +16,14 @@ function createNoteCommands(onSelect?: (value: string) => void) {
     shortcut: ['Mod', 'N'],
     onSelect: () => onSelect?.('new-note'),
   }
-  const openSettings: CommandItem = {
+  const openSettings: TCommandItem = {
     value: 'open-settings',
     label: 'Open settings',
     icon: <Settings size={16} />,
     shortcut: ['Mod', ','],
     onSelect: () => onSelect?.('open-settings'),
   }
-  const archiveNote: CommandItem = {
+  const archiveNote: TCommandItem = {
     value: 'archive-note',
     label: 'Archive note',
     description: 'Not available in the trash folder',
@@ -40,7 +40,7 @@ const flatItems = (() => {
   return [newNote, openSettings, archiveNote]
 })()
 
-const groupedItems: CommandGroup[] = (() => {
+const groupedItems: TCommandGroup[] = (() => {
   const { newNote, openSettings, archiveNote } = createNoteCommands()
   return [
     { label: 'Notes', items: [newNote, archiveNote] },
@@ -62,16 +62,16 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-interface PaletteTriggerProps {
-  items: readonly CommandItem[] | readonly CommandGroup[]
+interface TPaletteTriggerProps {
+  items: readonly TCommandItem[] | readonly TCommandGroup[]
   shortcut?: string | null
   label?: string
   children?: ReactNode
 }
 
-function PaletteTrigger({ items, shortcut = null, label, children }: PaletteTriggerProps) {
+function PaletteTrigger({ items, shortcut = null, label, children }: TPaletteTriggerProps) {
   const [open, setOpen] = useState(false)
 
   return (
@@ -96,7 +96,7 @@ function PaletteTrigger({ items, shortcut = null, label, children }: PaletteTrig
   )
 }
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: {
     docs: {
       description: {
@@ -107,7 +107,7 @@ export const Default: StoryCase = {
   render: (args) => <PaletteTrigger items={args.items} />,
 }
 
-export const Groups: StoryCase = {
+export const Groups: TStory = {
   parameters: {
     docs: {
       description: {
@@ -121,7 +121,7 @@ export const Groups: StoryCase = {
   render: (args) => <PaletteTrigger items={args.items} />,
 }
 
-export const Shortcut: StoryCase = {
+export const Shortcut: TStory = {
   parameters: {
     docs: {
       description: {
@@ -132,7 +132,7 @@ export const Shortcut: StoryCase = {
   render: (args) => <PaletteTrigger items={args.items} shortcut="Mod+K" label="Command palette" />,
 }
 
-export const CustomShortcut: StoryCase = {
+export const CustomShortcut: TStory = {
   parameters: {
     docs: {
       description: {
@@ -143,7 +143,7 @@ export const CustomShortcut: StoryCase = {
   render: (args) => <PaletteTrigger items={args.items} shortcut="Alt+P" label="Quick actions" />,
 }
 
-export const Controlled: StoryCase = {
+export const Controlled: TStory = {
   parameters: {
     docs: {
       description: {
@@ -179,7 +179,7 @@ function ControlledDialogDemo() {
   )
 }
 
-export const Resizing: StoryCase = {
+export const Resizing: TStory = {
   parameters: {
     docs: {
       description: {
@@ -190,7 +190,7 @@ export const Resizing: StoryCase = {
   render: (args) => <PaletteTrigger items={args.items} />,
 }
 
-export const Empty: StoryCase = {
+export const Empty: TStory = {
   parameters: {
     docs: {
       description: {
@@ -207,7 +207,7 @@ export const Empty: StoryCase = {
   ),
 }
 
-export const Composed: StoryCase = {
+export const Composed: TStory = {
   parameters: {
     docs: {
       description: {
@@ -221,7 +221,7 @@ export const Composed: StoryCase = {
   render: (args) => (
     <PaletteTrigger items={args.items}>
       <Command.Input placeholder="Type a command" />
-      <Command.List>{(item: CommandItem) => <Command.Item item={item} />}</Command.List>
+      <Command.List>{(item: TCommandItem) => <Command.Item item={item} />}</Command.List>
       <Command.Empty />
     </PaletteTrigger>
   ),

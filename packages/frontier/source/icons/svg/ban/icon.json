@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "ban",
-  "description": "Not allowed.",
-  "keywords": ["ban", "block", "forbidden"],
-  "categories": ["status"],
-  "aliases": [],
-  "useCases": []
-}

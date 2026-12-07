@@ -1,9 +1,9 @@
 import { Collapsible as BaseCollapsible } from '@base-ui/react/collapsible'
 import { forwardRef } from 'react'
 
-import type { CollapsibleContentProps } from '../types.js'
+import type { TCollapsibleContentProps } from '../types.js'
 
-export const CollapsibleContent = forwardRef<HTMLDivElement, CollapsibleContentProps>(
+export const CollapsibleContent = forwardRef<HTMLDivElement, TCollapsibleContentProps>(
   function CollapsibleContent({ className, children, ...props }, ref) {
     const classes = ['frontier-collapsible__content-inner', className].filter(Boolean).join(' ')
 

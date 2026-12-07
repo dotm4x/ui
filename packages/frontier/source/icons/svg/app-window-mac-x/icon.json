@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "app-window-mac-x",
-  "description": "A window with a change.",
-  "keywords": ["app window mac x", "window"],
-  "categories": ["layout"],
-  "aliases": [],
-  "useCases": []
-}

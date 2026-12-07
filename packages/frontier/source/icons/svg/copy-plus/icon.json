@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "copy-plus",
-  "description": "Adds a copy.",
-  "keywords": ["copy plus", "duplicate"],
-  "categories": ["actions"],
-  "aliases": [],
-  "useCases": []
-}

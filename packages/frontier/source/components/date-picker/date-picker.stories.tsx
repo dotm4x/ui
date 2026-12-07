@@ -18,9 +18,9 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: {
     docs: {
       description: {
@@ -30,7 +30,7 @@ export const Default: StoryCase = {
   },
 }
 
-export const Selection: StoryCase = {
+export const Selection: TStory = {
   parameters: {
     docs: {
       description: {
@@ -43,7 +43,7 @@ export const Selection: StoryCase = {
   },
 }
 
-export const Placeholder: StoryCase = {
+export const Placeholder: TStory = {
   parameters: {
     docs: {
       description: {
@@ -57,7 +57,7 @@ export const Placeholder: StoryCase = {
   },
 }
 
-export const Disabled: StoryCase = {
+export const Disabled: TStory = {
   parameters: {
     docs: {
       description: {
@@ -71,7 +71,7 @@ export const Disabled: StoryCase = {
   },
 }
 
-export const ReadOnly: StoryCase = {
+export const ReadOnly: TStory = {
   parameters: {
     docs: {
       description: {
@@ -85,7 +85,7 @@ export const ReadOnly: StoryCase = {
   },
 }
 
-export const Constraints: StoryCase = {
+export const Constraints: TStory = {
   parameters: {
     docs: {
       description: {
@@ -101,7 +101,7 @@ export const Constraints: StoryCase = {
   },
 }
 
-export const DisabledDates: StoryCase = {
+export const DisabledDates: TStory = {
   parameters: {
     docs: {
       description: {
@@ -116,7 +116,7 @@ export const DisabledDates: StoryCase = {
   },
 }
 
-export const Spanish: StoryCase = {
+export const Spanish: TStory = {
   parameters: {
     docs: {
       description: {
@@ -132,7 +132,7 @@ export const Spanish: StoryCase = {
   },
 }
 
-export const Formatting: StoryCase = {
+export const Formatting: TStory = {
   parameters: {
     docs: {
       description: {
@@ -151,7 +151,7 @@ export const Formatting: StoryCase = {
   },
 }
 
-export const Controlled: StoryCase = {
+export const Controlled: TStory = {
   parameters: {
     docs: {
       description: {
@@ -179,7 +179,7 @@ export const Controlled: StoryCase = {
   },
 }
 
-export const Booking: StoryCase = {
+export const Booking: TStory = {
   parameters: {
     docs: {
       description: {
@@ -217,7 +217,7 @@ export const Booking: StoryCase = {
   },
 }
 
-export const Narrow: StoryCase = {
+export const Narrow: TStory = {
   parameters: {
     docs: {
       description: {

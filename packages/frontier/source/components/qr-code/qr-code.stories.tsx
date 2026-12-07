@@ -31,13 +31,13 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: { docs: { description: { story: 'Round modules that join into shapes.' } } },
 }
 
-export const Variants: StoryCase = {
+export const Variants: TStory = {
   parameters: { docs: { description: { story: 'Rounded, tiles, and square.' } } },
   render: (args) => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--frontier-spacing-5)' }}>
@@ -48,19 +48,19 @@ export const Variants: StoryCase = {
   ),
 }
 
-export const Logo: StoryCase = {
+export const Logo: TStory = {
   args: { logo },
   parameters: {
     docs: { description: { story: 'A logo in the middle, with the strongest correction.' } },
   },
 }
 
-export const Colors: StoryCase = {
+export const Colors: TStory = {
   args: { color: '#1e3a8a', eyeColor: '#7c3aed', eyeVariant: 'circle' },
   parameters: { docs: { description: { story: 'Dark colors that scanners can still read.' } } },
 }
 
-export const Download: StoryCase = {
+export const Download: TStory = {
   args: { logo },
   parameters: {
     docs: { description: { story: 'Saves the code as a PNG with `qrCodeToImage`.' } },

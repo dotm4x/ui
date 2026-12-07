@@ -4,14 +4,14 @@ import { createRef, type MouseEvent, type SyntheticEvent, useState } from 'react
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { Button } from '../../../source/components/button/button.js'
-import { Sheet, type SheetProps, type SheetSide } from '../../../source/components/sheet/index.js'
+import { Sheet, type TSheetProps, type TSheetSide } from '../../../source/components/sheet/index.js'
 import { assertDefined } from '../../../source/internal/helpers/assert-defined.js'
 
 afterEach(() => {
   cleanup()
 })
 
-function renderSheet(props: Partial<SheetProps> = {}) {
+function renderSheet(props: Partial<TSheetProps> = {}) {
   return render(
     <Sheet {...props}>
       <Sheet.Trigger>
@@ -450,7 +450,7 @@ describe('Sheet', () => {
   })
 
   describe('placement', () => {
-    it.each<[SheetSide]>([['right'], ['left'], ['top'], ['bottom']])(
+    it.each<[TSheetSide]>([['right'], ['left'], ['top'], ['bottom']])(
       'applies the %s placement class to the sheet surface',
       (side) => {
         render(
@@ -546,7 +546,7 @@ describe('Sheet', () => {
         <Sheet defaultOpen>
           <Sheet.Content>
             <Sheet.Header className="custom-header" data-testid="header">
-              <Sheet.Title className="custom-title">Layout</Sheet.Title>
+              <Sheet.Title className="custom-title">TLayout</Sheet.Title>
               <Sheet.Description className="custom-description">Details</Sheet.Description>
             </Sheet.Header>
             <Sheet.Footer className="custom-footer" data-testid="footer">
@@ -556,7 +556,7 @@ describe('Sheet', () => {
         </Sheet>,
       )
       expect(screen.getByTestId('header')).toHaveClass('custom-header')
-      expect(screen.getByRole('heading', { name: 'Layout' })).toHaveClass('custom-title')
+      expect(screen.getByRole('heading', { name: 'TLayout' })).toHaveClass('custom-title')
       expect(screen.getByText('Details')).toHaveClass('custom-description')
       expect(screen.getByTestId('footer')).toHaveClass('custom-footer')
     })
@@ -568,7 +568,7 @@ describe('Sheet', () => {
         <Sheet defaultOpen>
           <Sheet.Content>
             <Sheet.Header className="custom-header" data-testid="header">
-              <Sheet.Title className="custom-title">Layout</Sheet.Title>
+              <Sheet.Title className="custom-title">TLayout</Sheet.Title>
               <Sheet.Description className="custom-description">Details</Sheet.Description>
             </Sheet.Header>
             <Sheet.Footer className="custom-footer" data-testid="footer">
@@ -578,7 +578,7 @@ describe('Sheet', () => {
         </Sheet>,
       )
       expect(screen.getByTestId('header')).toHaveClass('custom-header')
-      expect(screen.getByRole('heading', { name: 'Layout' })).toHaveClass('custom-title')
+      expect(screen.getByRole('heading', { name: 'TLayout' })).toHaveClass('custom-title')
       expect(screen.getByText('Details')).toHaveClass('custom-description')
       expect(screen.getByTestId('footer')).toHaveClass('custom-footer')
     })

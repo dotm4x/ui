@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "table-grid",
-  "description": "A table.",
-  "keywords": ["table grid", "table", "rows", "data"],
-  "categories": ["layout"],
-  "aliases": ["table"],
-  "useCases": []
-}

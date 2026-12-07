@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "square-dashed-search",
-  "description": "Searches a dashed box.",
-  "keywords": ["square dashed search", "placeholder"],
-  "categories": ["shapes"],
-  "aliases": [],
-  "useCases": []
-}

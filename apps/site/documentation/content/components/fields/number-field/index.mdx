@@ -1,7 +1,6 @@
 ---
 title: Number field
 description: An input of numbers with buttons that step the value.
-tags: [stepper, quantity, number input]
 ---
 
 ## Usage
@@ -21,8 +20,6 @@ Use a [slider](/documentation/components/slider) when the exact number matters l
 ## Examples
 
 ### Default
-
-The buttons and the arrow keys change the value one step at a time, and it can also be typed.
 
 <Demo name="default" />
 
@@ -50,21 +47,32 @@ Pass `value` and `onValueChange`. The value is `null` when the field is empty.
 
 <Demo name="controlled" />
 
-## Parts
+## API reference
 
 ### NumberField
 
 It forwards its ref and the attributes of an `input` to the input, except those about its value.
 
-<ApiProps of="NumberField" />
-
-## Keyboard
-
-| Key                | Action              |
-| ------------------ | ------------------- |
-| Arrow keys         | Step the value      |
-| Page Up, Page Down | Step by `largeStep` |
-| Home, End          | Go to the limits    |
+| Prop               | Type                              | Default       | Description                                                        |
+| ------------------ | --------------------------------- | ------------- | ------------------------------------------------------------------ |
+| `value`            | `number \| null`                  | —             | Number in controlled mode. `null` is an empty field.               |
+| `defaultValue`     | `number`                          | —             | Number at the start, in uncontrolled mode.                         |
+| `onValueChange`    | `(value: number \| null) => void` | —             | Called with the new number every time it changes.                  |
+| `onValueCommitted` | `(value: number \| null) => void` | —             | Called when people finish changing the number.                     |
+| `min`, `max`       | `number`                          | —             | Lowest and highest number allowed.                                 |
+| `step`             | `number`                          | `1`           | How much the buttons and the arrows change the value.              |
+| `largeStep`        | `number`                          | `10`          | How much Page Up, Page Down, and Shift with the arrows change it.  |
+| `smallStep`        | `number`                          | `0.1`         | How much the arrows change it while Alt is held.                   |
+| `format`           | `Intl.NumberFormatOptions`        | —             | How the number is written, such as a currency or a percent.        |
+| `locale`           | `Intl.LocalesArgument`            | The browser's | Language and region used to write and read the number.             |
+| `controls`         | `'sides' \| 'end' \| 'none'`      | `'sides'`     | Where the step buttons are.                                        |
+| `allowWheelScrub`  | `boolean`                         | `false`       | Lets the mouse wheel step the value while the field has the focus. |
+| `label`            | `ReactNode`                       | —             | Visible label of the field.                                        |
+| `description`      | `ReactNode`                       | —             | Helper text.                                                       |
+| `error`            | `ReactNode`                       | —             | Error message. It marks the field as invalid.                      |
+| `invalid`          | `boolean`                         | `false`       | Marks the field as invalid without a message.                      |
+| `incrementLabel`   | `string`                          | `'Increase'`  | Name of the button that raises the value.                          |
+| `decrementLabel`   | `string`                          | `'Decrease'`  | Name of the button that lowers the value.                          |
 
 ## Accessibility
 

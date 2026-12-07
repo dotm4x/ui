@@ -95,14 +95,14 @@ describe('CodeBlock', () => {
 
   it('applies the tone and size modifiers', () => {
     const { container } = render(
-      <CodeBlock size="small" variant="danger">
+      <CodeBlock size="sm" variant="destructive">
         <CodeBlock.Content>Error output</CodeBlock.Content>
       </CodeBlock>,
     )
 
     expect(container.firstChild).toHaveClass(
-      'frontier-code-block--danger',
-      'frontier-code-block--small',
+      'frontier-code-block--destructive',
+      'frontier-code-block--sm',
     )
   })
 

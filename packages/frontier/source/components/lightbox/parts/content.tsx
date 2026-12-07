@@ -2,7 +2,7 @@ import { forwardRef, useEffect } from 'react'
 
 import { ImageZoom } from '../../image-zoom/image-zoom.js'
 import { useLightboxContext } from '../context.js'
-import type { LightboxContentProps } from '../types.js'
+import type { TLightboxContentProps } from '../types.js'
 
 import {
   LightboxCaption,
@@ -16,7 +16,7 @@ import {
 /** Room kept under the picture for the strip of small pictures, in pixels. */
 const thumbnailsSpace = 48
 
-export const LightboxContent = forwardRef<HTMLDivElement, LightboxContentProps>(
+export const LightboxContent = forwardRef<HTMLDivElement, TLightboxContentProps>(
   function LightboxContent({ children, label, onKeyDown, thumbnails = true, ...props }, ref) {
     const { count, direction, goTo, index, item, items, next, previous } =
       useLightboxContext('Lightbox.Content')

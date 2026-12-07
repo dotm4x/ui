@@ -4,6 +4,6 @@
   "description": "Offers help or an explanation.",
   "keywords": ["help", "question", "support"],
   "categories": ["status", "ui"],
-  "aliases": ["circle-question-mark", "help-circle"],
+  "aliases": [],
   "useCases": ["help text"]
 }

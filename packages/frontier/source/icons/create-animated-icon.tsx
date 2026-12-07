@@ -2,9 +2,9 @@ import { forwardRef } from 'react'
 
 import { AnimatedIcon } from './animated-icon.js'
 import type {
-  AnimatedIconComponent,
-  AnimatedIconProps,
-  CreateAnimatedIconOptions,
+  TAnimatedIconComponent,
+  TAnimatedIconProps,
+  TCreateAnimatedIconOptions,
 } from './types.js'
 
 /** Creates an icon component with an animation of its own, on the 24-unit grid. */
@@ -14,9 +14,9 @@ export function createAnimatedIcon({
   animation,
   morph,
   loop,
-}: CreateAnimatedIconOptions): AnimatedIconComponent {
+}: TCreateAnimatedIconOptions): TAnimatedIconComponent {
   const Component = Object.assign(
-    forwardRef<SVGSVGElement, Omit<AnimatedIconProps, 'iconNode'>>(
+    forwardRef<SVGSVGElement, Omit<TAnimatedIconProps, 'iconNode'>>(
       function IconComponent(props, ref) {
         return (
           <AnimatedIcon

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "badge-turkish-lira",
-  "description": "A turkish lira badge.",
-  "keywords": ["badge turkish lira", "price", "currency"],
-  "categories": ["status"],
-  "aliases": [],
-  "useCases": []
-}

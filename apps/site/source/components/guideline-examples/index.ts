@@ -1,1 +1,1 @@
-export { DoDont } from './do-dont.tsx'
+export { DoDont } from './do-dont.js'

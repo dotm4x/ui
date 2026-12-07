@@ -15,9 +15,9 @@ function getItem(title: string): HTMLElement {
   return item
 }
 
-function renderStepper(props: Parameters<typeof Stepper>[0] = {}) {
+function renderStepper(props: Parameters<typeof Stepper.Root>[0] = {}) {
   return render(
-    <Stepper {...props}>
+    <Stepper.Root {...props}>
       <Stepper.List aria-label="Checkout">
         <Stepper.Item value={1}>
           <Stepper.Indicator />
@@ -36,7 +36,7 @@ function renderStepper(props: Parameters<typeof Stepper>[0] = {}) {
       <Stepper.Panel value={1}>Cart content</Stepper.Panel>
       <Stepper.Panel value={2}>Shipping content</Stepper.Panel>
       <Stepper.Panel value={3}>Payment content</Stepper.Panel>
-    </Stepper>,
+    </Stepper.Root>,
   )
 }
 
@@ -95,7 +95,7 @@ describe('Stepper', () => {
 
   it('shows the number of a step, a check once completed, or the icon passed in', () => {
     const { container } = render(
-      <Stepper value={2}>
+      <Stepper.Root value={2}>
         <Stepper.List>
           <Stepper.Item value={1}>
             <Stepper.Indicator />
@@ -109,7 +109,7 @@ describe('Stepper', () => {
             </Stepper.Indicator>
           </Stepper.Item>
         </Stepper.List>
-      </Stepper>,
+      </Stepper.Root>,
     )
 
     const indicators = container.querySelectorAll('.frontier-stepper__indicator')
@@ -139,9 +139,9 @@ describe('Stepper', () => {
     )
 
     rerender(
-      <Stepper orientation="vertical">
+      <Stepper.Root orientation="vertical">
         <Stepper.List />
-      </Stepper>,
+      </Stepper.Root>,
     )
 
     expect(container.querySelector('.frontier-stepper')).toHaveAttribute(
@@ -182,7 +182,7 @@ describe('Stepper', () => {
     const user = userEvent.setup()
     const onValueChange = vi.fn()
     render(
-      <Stepper onValueChange={onValueChange}>
+      <Stepper.Root onValueChange={onValueChange}>
         <Stepper.List>
           <Stepper.Item value={1}>
             <Stepper.Title>One</Stepper.Title>
@@ -191,7 +191,7 @@ describe('Stepper', () => {
             <Stepper.Title>Two</Stepper.Title>
           </Stepper.Item>
         </Stepper.List>
-      </Stepper>,
+      </Stepper.Root>,
     )
 
     const button = screen.getByRole('button', { name: 'Two' })
@@ -205,13 +205,13 @@ describe('Stepper', () => {
     const rootRef = createRef<HTMLDivElement>()
     const itemRef = createRef<HTMLLIElement>()
     render(
-      <Stepper ref={rootRef} className="custom" data-testid="root">
+      <Stepper.Root ref={rootRef} className="custom" data-testid="root">
         <Stepper.List>
           <Stepper.Item ref={itemRef} value={1} data-testid="item">
             <Stepper.Title>One</Stepper.Title>
           </Stepper.Item>
         </Stepper.List>
-      </Stepper>,
+      </Stepper.Root>,
     )
 
     expect(rootRef.current).toBe(screen.getByTestId('root'))
@@ -222,7 +222,7 @@ describe('Stepper', () => {
   it('requires its parts to be inside a stepper', () => {
     vi.spyOn(console, 'error').mockImplementation(() => undefined)
 
-    expect(() => render(<Stepper.Item value={1} />)).toThrow('inside Stepper')
+    expect(() => render(<Stepper.Item value={1} />)).toThrow('inside Stepper.Root')
 
     vi.restoreAllMocks()
   })

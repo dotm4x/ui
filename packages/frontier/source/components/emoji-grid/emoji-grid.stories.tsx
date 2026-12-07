@@ -33,13 +33,13 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: StoryCase = {}
+export const Default: TStory = {}
 
-export const Recent: StoryCase = { render: () => <RecentExample /> }
+export const Recent: TStory = { render: () => <RecentExample /> }
 
-export const Spanish: StoryCase = {
+export const Spanish: TStory = {
   args: {
     locale: 'es',
     labels: {
@@ -53,6 +53,6 @@ export const Spanish: StoryCase = {
   },
 }
 
-export const SkinTone: StoryCase = { args: { defaultSkinTone: 'medium' } }
+export const SkinTone: TStory = { args: { defaultSkinTone: 'medium' } }
 
-export const Narrow: StoryCase = { args: { columns: 7 } }
+export const Narrow: TStory = { args: { columns: 7 } }

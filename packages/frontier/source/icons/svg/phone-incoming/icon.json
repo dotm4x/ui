@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "phone-incoming",
-  "description": "A call coming in.",
-  "keywords": ["phone incoming", "call"],
-  "categories": ["communication"],
-  "aliases": [],
-  "useCases": []
-}

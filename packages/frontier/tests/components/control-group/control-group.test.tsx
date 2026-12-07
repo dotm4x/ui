@@ -141,7 +141,7 @@ describe('ControlGroup', () => {
 
     render(
       <ControlGroup aria-label="Filters">
-        <Select>
+        <Select.Root>
           <Select.Trigger aria-label="Fruit">
             <Select.Value placeholder="Pick a fruit" />
           </Select.Trigger>
@@ -150,7 +150,7 @@ describe('ControlGroup', () => {
               <Select.Item value="apple">Apple</Select.Item>
             </Select.List>
           </Select.Content>
-        </Select>
+        </Select.Root>
       </ControlGroup>,
     )
 
@@ -165,12 +165,12 @@ describe('ControlGroup', () => {
     render(
       <ControlGroup aria-label="Document actions">
         <Button>Save</Button>
-        <DropdownMenu>
+        <DropdownMenu.Root>
           <DropdownMenu.Trigger>More actions</DropdownMenu.Trigger>
           <DropdownMenu.Content>
             <DropdownMenu.Item>Rename</DropdownMenu.Item>
           </DropdownMenu.Content>
-        </DropdownMenu>
+        </DropdownMenu.Root>
       </ControlGroup>,
     )
 

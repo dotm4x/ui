@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "arrows-to-axis-dashed-horizontal",
-  "description": "Arrows to an axis.",
-  "keywords": ["arrows to axis dashed horizontal", "axis"],
-  "categories": ["arrows"],
-  "aliases": [],
-  "useCases": []
-}

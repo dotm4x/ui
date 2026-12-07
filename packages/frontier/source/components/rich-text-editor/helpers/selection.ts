@@ -7,9 +7,9 @@ import { $isTableNode } from '@lexical/table'
 import { $findMatchingParent } from '@lexical/utils'
 import { $getSelection, $isElementNode, $isRangeSelection, type LexicalNode } from 'lexical'
 
-import type { RichTextAlign, RichTextBlock, RichTextMark } from '../types.js'
+import type { TRichTextAlign, TRichTextBlock, TRichTextMark } from '../types.js'
 
-export const marks: readonly RichTextMark[] = [
+export const marks: readonly TRichTextMark[] = [
   'bold',
   'italic',
   'underline',
@@ -18,17 +18,17 @@ export const marks: readonly RichTextMark[] = [
 ]
 
 /** What the selected text is, which the controls show. */
-export interface SelectionState {
-  readonly align: RichTextAlign
-  readonly block: RichTextBlock
+export interface TSelectionState {
+  readonly align: TRichTextAlign
+  readonly block: TRichTextBlock
   readonly color: string
   readonly highlight: string
   readonly inTable: boolean
   readonly link: string
-  readonly marks: readonly RichTextMark[]
+  readonly marks: readonly TRichTextMark[]
 }
 
-export const emptySelection: SelectionState = {
+export const emptySelection: TSelectionState = {
   align: 'left',
   block: 'paragraph',
   color: '',
@@ -38,12 +38,12 @@ export const emptySelection: SelectionState = {
   marks: [],
 }
 
-const headings: { [tag: string]: RichTextBlock | undefined } = {
+const headings: { [tag: string]: TRichTextBlock | undefined } = {
   h1: 'h1',
   h2: 'h2',
 }
 
-function $getBlock(block: LexicalNode): RichTextBlock {
+function $getBlock(block: LexicalNode): TRichTextBlock {
   if ($isListItemNode(block)) {
     const list = block.getParent()
 
@@ -62,7 +62,7 @@ function $getBlock(block: LexicalNode): RichTextBlock {
   return $isCodeNode(block) ? 'code' : 'paragraph'
 }
 
-export function $readSelection(): SelectionState {
+export function $readSelection(): TSelectionState {
   const selection = $getSelection()
 
   if (!$isRangeSelection(selection)) {

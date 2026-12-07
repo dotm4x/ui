@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "waves",
-  "description": "Water.",
-  "keywords": ["waves", "sea"],
-  "categories": ["objects"],
-  "aliases": [],
-  "useCases": []
-}

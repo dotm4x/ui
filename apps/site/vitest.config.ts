@@ -14,7 +14,5 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./vitest.setup.ts'],
     include: ['tests/**/*.test.{ts,tsx}'],
-    // Reading the props of a page type-checks the whole library the first time.
-    testTimeout: 60_000,
   },
 })

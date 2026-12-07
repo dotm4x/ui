@@ -6,38 +6,35 @@ import {
   useRef,
   useState,
 } from 'react'
-
-import { readScale } from './read-scale.js'
-
 const dragThreshold = 3
 
-export interface SelectorBounds {
+export interface TSelectorBounds {
   left: number
   width: number
   top?: number | undefined
   height?: number | undefined
 }
 
-interface SelectorDragState {
+interface TSelectorDragState {
   pointerId: number
   startPosition: number
   offset: number
   moved: boolean
 }
 
-export interface SelectorDragItem<TValue extends string> {
+export interface TSelectorDragItem<TValue extends string> {
   value: TValue
   disabled?: boolean | undefined
 }
 
-interface UseSelectorDragOptions<TValue extends string> {
+interface TUseSelectorDragOptions<TValue extends string> {
   containerRef: RefObject<HTMLDivElement | null>
   disabled: boolean
-  indicatorBounds: SelectorBounds | null
-  getItems: () => readonly SelectorDragItem<TValue>[]
+  indicatorBounds: TSelectorBounds | null
+  getItems: () => readonly TSelectorDragItem<TValue>[]
   getItemElement: (value: TValue) => HTMLElement | undefined
-  getItemBounds: (value: TValue) => SelectorBounds | null
-  onBoundsChange: (bounds: SelectorBounds) => void
+  getItemBounds: (value: TValue) => TSelectorBounds | null
+  onBoundsChange: (bounds: TSelectorBounds) => void
   onSelect: (value: TValue) => void
   measureIndicator: () => void
   selectedValue: TValue | undefined
@@ -56,7 +53,7 @@ export function useSelectorDrag<TValue extends string>({
   measureIndicator,
   selectedValue,
   orientation = 'horizontal',
-}: UseSelectorDragOptions<TValue>): {
+}: TUseSelectorDragOptions<TValue>): {
   dragging: boolean
   onPointerDown: (event: ReactPointerEvent<HTMLDivElement>) => void
   onPointerMove: (event: ReactPointerEvent<HTMLDivElement>) => void
@@ -64,13 +61,13 @@ export function useSelectorDrag<TValue extends string>({
   onPointerCancel: (event: ReactPointerEvent<HTMLDivElement>) => void
   onClickCapture: (event: ReactMouseEvent<HTMLDivElement>) => void
 } {
-  const dragRef = useRef<SelectorDragState | null>(null)
+  const dragRef = useRef<TSelectorDragState | null>(null)
   const suppressClickRef = useRef(false)
   const [dragging, setIsDragging] = useState(false)
 
   const getItemAtPosition = useCallback(
     (clientPosition: number) => {
-      let closestItem: SelectorDragItem<TValue> | undefined
+      let closestItem: TSelectorDragItem<TValue> | undefined
       let closestDistance = Number.POSITIVE_INFINITY
 
       for (const item of getItems()) {
@@ -122,12 +119,9 @@ export function useSelectorDrag<TValue extends string>({
       const containerRect = container.getBoundingClientRect()
       const verticalState = orientation === 'vertical'
       const startPosition = verticalState ? event.clientY : event.clientX
-      // The bounds are in the pixels of the container, and the pointer in those of the screen.
-      const scale = readScale(container)
       const indicatorPosition = verticalState
-        ? containerRect.top + (container.clientTop + (indicatorBounds.top ?? 0)) * scale
-        : containerRect.left +
-          (container.clientLeft - container.scrollLeft + indicatorBounds.left) * scale
+        ? containerRect.top + container.clientTop + (indicatorBounds.top ?? 0)
+        : containerRect.left + container.clientLeft + indicatorBounds.left
 
       dragRef.current = {
         pointerId: event.pointerId,
@@ -170,9 +164,7 @@ export function useSelectorDrag<TValue extends string>({
       const verticalState = orientation === 'vertical'
       const clientPosition = verticalState ? event.clientY : event.clientX
       const item = getItemAtPosition(clientPosition)
-      // A disabled item is followed too, so the drag never stalls half way. Releasing on it
-      // selects nothing, and the indicator goes back.
-      if (!item) {
+      if (!item || item.disabled) {
         return
       }
 
@@ -188,12 +180,12 @@ export function useSelectorDrag<TValue extends string>({
       }
 
       const containerRect = container.getBoundingClientRect()
-      const scale = readScale(container)
-      const pointerPosition = verticalState
-        ? (clientPosition - containerRect.top - drag.offset) / scale - container.clientTop
-        : (clientPosition - containerRect.left - drag.offset) / scale -
-          container.clientLeft +
-          container.scrollLeft
+      const pointerPosition =
+        clientPosition -
+        (verticalState
+          ? containerRect.top + container.clientTop
+          : containerRect.left + container.clientLeft) -
+        drag.offset
 
       if (verticalState) {
         const maximumTop =

@@ -1,1 +1,1 @@
-export * from './site-footer.tsx'
+export * from './site-footer.js'

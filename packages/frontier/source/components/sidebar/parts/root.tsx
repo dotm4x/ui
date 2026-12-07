@@ -1,17 +1,14 @@
-import { useDirection } from '@base-ui/react/direction-provider'
 import { Children, forwardRef, isValidElement, useRef } from 'react'
 
-import { useMessages } from '../../../internal/i18n/messages.js'
 import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
 import { useHighlightTarget } from '../../../internal/primitives/animated-highlight/use-highlight-target.js'
 import { Sheet } from '../../sheet/sheet.js'
 import { sidebarContext } from '../context.js'
 import { sidebarHighlightSelector } from '../helpers/highlight.js'
 import { useSidebarRoot } from '../hooks/use-sidebar-root.js'
-import { messages } from '../messages.js'
-import type { SidebarInsetProps, SidebarRootProps } from '../types.js'
+import type { TSidebarInsetProps, TSidebarRootProps } from '../types.js'
 
-export const SidebarInsetElement = forwardRef<HTMLDivElement, SidebarInsetProps>(
+export const SidebarInsetElement = forwardRef<HTMLDivElement, TSidebarInsetProps>(
   function SidebarInsetElement({ className, ...props }, ref) {
     return (
       <div
@@ -23,14 +20,17 @@ export const SidebarInsetElement = forwardRef<HTMLDivElement, SidebarInsetProps>
   },
 )
 
-export const SidebarRoot = forwardRef<HTMLDivElement, SidebarRootProps>(function SidebarRoot(
+export const SidebarRoot = forwardRef<HTMLDivElement, TSidebarRootProps>(function SidebarRoot(
   {
     open,
     defaultOpen = true,
     onOpenChange,
+    width = '16rem',
+    collapsedWidth = '3rem',
+    mobileWidth = '18rem',
     keyboardShortcut = 'b',
-    contained = false,
-    label: labelProp,
+    animateOnHover = true,
+    label = 'Sidebar',
     className,
     style,
     children,
@@ -38,9 +38,6 @@ export const SidebarRoot = forwardRef<HTMLDivElement, SidebarRootProps>(function
   },
   ref,
 ) {
-  const text = useMessages(messages)
-  const label = labelProp ?? text.sidebar
-
   const sidebarRef = useRef<HTMLElement | null>(null)
   const {
     sidebarId,
@@ -50,21 +47,24 @@ export const SidebarRoot = forwardRef<HTMLDivElement, SidebarRootProps>(function
     setMobileOpen,
     setOpen,
     toggleSidebar,
+    sidebarStyle,
     mobileSheetStyle,
   } = useSidebarRoot({
     open,
     defaultOpen,
     onOpenChange,
     keyboardShortcut,
+    width,
+    collapsedWidth,
+    mobileWidth,
   })
   const { handlePointerOver, handlePointerLeave, handleFocusCapture, handleBlurCapture } =
     useHighlightTarget({
-      enabled: true,
+      enabled: animateOnHover,
       containerRef: sidebarRef,
       selector: sidebarHighlightSelector,
     })
 
-  const direction = useDirection()
   const context = {
     open: openState,
     mobile: mobileState,
@@ -90,7 +90,9 @@ export const SidebarRoot = forwardRef<HTMLDivElement, SidebarRootProps>(function
       aria-label={label}
       data-state={mobileState || openState ? 'expanded' : 'collapsed'}
       data-collapsible={mobileState || openState ? 'none' : 'icon'}
+      data-animate-on-hover={animateOnHover ? 'true' : 'false'}
       className="frontier-sidebar"
+      style={sidebarStyle}
       onPointerOver={handlePointerOver}
       onPointerLeave={handlePointerLeave}
       onFocusCapture={handleFocusCapture}
@@ -107,17 +109,12 @@ export const SidebarRoot = forwardRef<HTMLDivElement, SidebarRootProps>(function
         {...props}
         ref={ref}
         className={classes}
-        data-contained={contained || undefined}
         data-state={openState ? 'expanded' : 'collapsed'}
         data-mobile={mobileState ? 'true' : undefined}
         style={{ ...style }}
       >
         {mobileState ? (
-          <Sheet
-            open={mobileOpen}
-            onOpenChange={setMobileOpen}
-            side={direction === 'rtl' ? 'right' : 'left'}
-          >
+          <Sheet open={mobileOpen} onOpenChange={setMobileOpen} side="left">
             <Sheet.Content
               className="frontier-sidebar__mobile-sheet"
               showCloseButton={false}

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "receipt-swiss-franc",
-  "description": "A swiss franc receipt.",
-  "keywords": ["receipt swiss franc", "bill", "currency"],
-  "categories": ["commerce"],
-  "aliases": [],
-  "useCases": []
-}

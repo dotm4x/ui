@@ -3,11 +3,11 @@ import { forwardRef, useState } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { navigationMenuContext } from '../context.js'
-import type { NavigationMenuProps } from '../types.js'
+import type { TNavigationMenuProps } from '../types.js'
 
 import { StackedRoot } from './stacked.js'
 
-export const NavigationMenuRoot = forwardRef<HTMLElement, NavigationMenuProps>(
+export const NavigationMenuRoot = forwardRef<HTMLElement, TNavigationMenuProps>(
   function NavigationMenuRoot(
     {
       value,
@@ -59,13 +59,13 @@ export const NavigationMenuRoot = forwardRef<HTMLElement, NavigationMenuProps>(
         {children}
         <BaseNavigationMenu.Portal>
           <BaseNavigationMenu.Positioner
-            className="frontier-morph-positioner frontier-navigation-menu__positioner"
+            className="frontier-navigation-menu__positioner"
             sideOffset={8}
             align="start"
           >
             <BaseNavigationMenu.Popup
               render={<div />}
-              className="frontier-floating-surface frontier-morph-popup frontier-navigation-menu__popup"
+              className="frontier-floating-surface frontier-navigation-menu__popup"
             >
               <BaseNavigationMenu.Viewport className="frontier-navigation-menu__viewport" />
             </BaseNavigationMenu.Popup>

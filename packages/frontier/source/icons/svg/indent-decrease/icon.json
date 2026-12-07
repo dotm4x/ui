@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "indent-decrease",
-  "description": "Outdents text.",
-  "keywords": ["indent decrease", "tab"],
-  "categories": ["formatting"],
-  "aliases": ["outdent"],
-  "useCases": []
-}

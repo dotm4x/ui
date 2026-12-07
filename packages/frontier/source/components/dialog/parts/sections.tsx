@@ -1,65 +1,44 @@
 import { Dialog as BaseDialog } from '@base-ui/react/dialog'
-import { forwardRef } from 'react'
+import type { ReactElement } from 'react'
 
 import { useDialogContext } from '../context.js'
 import type {
-  DialogDescriptionProps,
-  DialogFooterProps,
-  DialogHeaderProps,
-  DialogTitleProps,
+  TDialogDescriptionProps,
+  TDialogFooterProps,
+  TDialogHeaderProps,
+  TDialogTitleProps,
 } from '../types.js'
 
-export const DialogHeader = forwardRef<HTMLDivElement, DialogHeaderProps>(function DialogHeader(
-  { className, ...props },
-  ref,
-) {
+export function DialogHeader({ className, ...props }: TDialogHeaderProps): ReactElement {
   return (
-    <div
-      ref={ref}
-      {...props}
-      className={['frontier-dialog__header', className].filter(Boolean).join(' ')}
-    />
+    <div {...props} className={['frontier-dialog__header', className].filter(Boolean).join(' ')} />
   )
-})
+}
 
-export const DialogTitle = forwardRef<HTMLHeadingElement, DialogTitleProps>(function DialogTitle(
-  { className, ...props },
-  ref,
-) {
+export function DialogTitle({ className, ...props }: TDialogTitleProps): ReactElement {
   useDialogContext('Dialog.Title')
 
   return (
     <BaseDialog.Title
-      ref={ref}
       {...props}
       className={['frontier-dialog__title', className].filter(Boolean).join(' ')}
     />
   )
-})
+}
 
-export const DialogDescription = forwardRef<HTMLParagraphElement, DialogDescriptionProps>(
-  function DialogDescription({ className, ...props }, ref) {
-    useDialogContext('Dialog.Description')
+export function DialogDescription({ className, ...props }: TDialogDescriptionProps): ReactElement {
+  useDialogContext('Dialog.Description')
 
-    return (
-      <BaseDialog.Description
-        ref={ref}
-        {...props}
-        className={['frontier-dialog__description', className].filter(Boolean).join(' ')}
-      />
-    )
-  },
-)
-
-export const DialogFooter = forwardRef<HTMLDivElement, DialogFooterProps>(function DialogFooter(
-  { className, ...props },
-  ref,
-) {
   return (
-    <div
-      ref={ref}
+    <BaseDialog.Description
       {...props}
-      className={['frontier-dialog__footer', className].filter(Boolean).join(' ')}
+      className={['frontier-dialog__description', className].filter(Boolean).join(' ')}
     />
   )
-})
+}
+
+export function DialogFooter({ className, ...props }: TDialogFooterProps): ReactElement {
+  return (
+    <div {...props} className={['frontier-dialog__footer', className].filter(Boolean).join(' ')} />
+  )
+}

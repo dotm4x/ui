@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { collectHeadings, nestHeadings } from '../../source/documentation/headings.ts'
+import { collectHeadings, nestHeadings } from '../../source/documentation/headings.js'
 
 function root(html: string): HTMLElement {
   const element = document.createElement('div')

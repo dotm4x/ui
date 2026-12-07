@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "sofa",
-  "description": "A sofa.",
-  "keywords": ["sofa", "furniture"],
-  "categories": ["objects"],
-  "aliases": [],
-  "useCases": []
-}

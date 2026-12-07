@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "utensils",
-  "description": "Cutlery.",
-  "keywords": ["utensils", "food", "restaurant"],
-  "categories": ["objects"],
-  "aliases": [],
-  "useCases": []
-}

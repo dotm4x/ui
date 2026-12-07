@@ -1,7 +1,6 @@
 ---
 title: Fieldset
 description: Groups related fields under one legend, so they read as a single set.
-tags: [group, legend, form]
 ---
 
 ## Usage
@@ -11,15 +10,15 @@ import { Field, Fieldset } from '@rayscale/frontier'
 
 export function Example() {
   return (
-    <Fieldset>
+    <Fieldset.Root>
       <Fieldset.Legend>Contact</Fieldset.Legend>
-      <Field>
+      <Field.Root>
         <Field.Label>Email</Field.Label>
         <Field.Box>
           <Field.Control type="email" />
         </Field.Box>
-      </Field>
-    </Fieldset>
+      </Field.Root>
+    </Fieldset.Root>
   )
 }
 ```
@@ -29,8 +28,6 @@ Use a fieldset when several controls answer one question or belong to one part o
 ## Examples
 
 ### Default
-
-The legend names the whole set, and a screen reader announces it with each field inside.
 
 <Demo name="default" />
 
@@ -46,9 +43,9 @@ Disabling the fieldset disables every control inside it.
 
 <Demo name="disabled" />
 
-## Parts
+## API reference
 
-### Fieldset
+### Fieldset.Root
 
 Renders a native `<fieldset>`. It forwards its ref and accepts the attributes of a fieldset. `Fieldset` is the same component.
 

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "braces",
-  "description": "Braces.",
-  "keywords": ["braces", "json"],
-  "categories": ["code"],
-  "aliases": [],
-  "useCases": []
-}

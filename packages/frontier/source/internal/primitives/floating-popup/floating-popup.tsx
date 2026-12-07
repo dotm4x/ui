@@ -6,49 +6,37 @@ import { usePortalContainer } from '../../helpers/portal-container.js'
 
 import '../../styles/floating-surface.css'
 
-export type FloatingSide = 'top' | 'right' | 'bottom' | 'left'
+export type TFloatingSide = 'top' | 'right' | 'bottom' | 'left'
 
-export type FloatingAlign = 'start' | 'center' | 'end'
+export type TFloatingAlign = 'start' | 'center' | 'end'
 
 /** Where a floating popup sits relative to its trigger. */
-export interface FloatingPlacement {
-  /**
-   * Side of the trigger the popup prefers. It flips when there is no room.
-   * @default `'bottom'`
-   */
-  side?: FloatingSide | undefined
-  /**
-   * Alignment along the chosen side.
-   * @default `'start'`
-   */
-  align?: FloatingAlign | undefined
-  /**
-   * Distance from the trigger, in pixels.
-   * @default `4`
-   */
+export interface TFloatingPlacement {
+  /** Side of the trigger the popup prefers. It flips when there is no room. */
+  side?: TFloatingSide | undefined
+  /** Alignment along the chosen side. */
+  align?: TFloatingAlign | undefined
+  /** Distance from the trigger, in pixels. */
   sideOffset?: number | undefined
-  /**
-   * Shift along the alignment axis, in pixels.
-   * @default `0`
-   */
+  /** Shift along the alignment axis, in pixels. */
   alignOffset?: number | undefined
 }
 
-interface PositionerBaseProps {
-  side?: FloatingSide
-  align?: FloatingAlign
+interface TPositionerBaseProps {
+  side?: TFloatingSide
+  align?: TFloatingAlign
   sideOffset?: number
   alignOffset?: number
   className?: string
   children?: ReactNode
 }
 
-interface FloatingPopupProps<TPopupProps extends object, TPositionerProps extends object> {
+interface TFloatingPopupProps<TPopupProps extends object, TPositionerProps extends object> {
   Portal: ComponentType<{ children?: ReactNode; container?: HTMLElement }>
-  Positioner: ComponentType<PositionerBaseProps & TPositionerProps>
+  Positioner: ComponentType<TPositionerBaseProps & TPositionerProps>
   Popup: ComponentType<TPopupProps>
   /** Placement with defaults already applied. */
-  placement: FloatingPlacement
+  placement: TFloatingPlacement
   popupProps: TPopupProps
   positionerClassName?: string | undefined
   positionerProps?: TPositionerProps | undefined
@@ -56,13 +44,13 @@ interface FloatingPopupProps<TPopupProps extends object, TPositionerProps extend
 
 /** Renders a Base UI popup in a portal, positioned beside its trigger. */
 export function FloatingPopup<TPopupProps extends object, TPositionerProps extends object = object>(
-  props: FloatingPopupProps<TPopupProps, TPositionerProps>,
+  props: TFloatingPopupProps<TPopupProps, TPositionerProps>,
 ): ReactElement {
   const { Portal, Popup, Positioner, placement, popupProps, positionerClassName, positionerProps } =
     props
   const portal = usePortalContainer()
 
-  const positioner: PositionerBaseProps & TPositionerProps = Object.assign(
+  const positioner: TPositionerBaseProps & TPositionerProps = Object.assign(
     {},
     positionerProps,
     omitUndefined(placement),

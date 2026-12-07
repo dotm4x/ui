@@ -21,6 +21,42 @@ describe('AvatarGroup', () => {
     expect(screen.getByText('Alex')).toBeVisible()
   })
 
+  it('applies its size and overlap to child avatars', () => {
+    render(
+      <AvatarGroup size="large" spacing={12} data-testid="group">
+        {avatars.slice(0, 2)}
+      </AvatarGroup>,
+    )
+
+    expect(screen.getByTestId('group')).toHaveClass('frontier-avatar-group--large')
+    expect(screen.getByTestId('group')).toHaveStyle('--_avatar-group-overlap: 12px')
+    expect(screen.getByTestId('avatar-Max')).toHaveClass('frontier-avatar--medium')
+  })
+
+  it('clamps invalid overlap to zero', () => {
+    render(
+      <AvatarGroup spacing={-4} data-testid="group">
+        {avatars.slice(0, 1)}
+      </AvatarGroup>,
+    )
+
+    expect(screen.getByTestId('group')).toHaveStyle('--_avatar-group-overlap: 0px')
+  })
+
+  it.each(['horizontal', 'vertical'] as const)('supports %s orientation', (orientation) => {
+    render(
+      <AvatarGroup orientation={orientation} spacing={10} data-testid="group">
+        {avatars.slice(0, 2)}
+      </AvatarGroup>,
+    )
+
+    expect(screen.getByTestId('group')).toHaveClass(`frontier-avatar-group--${orientation}`)
+    expect(screen.getByTestId('avatar-Max').parentElement).toHaveClass(
+      'frontier-avatar-group__item',
+    )
+    expect(screen.getByTestId('group')).toHaveStyle('--_avatar-group-overlap: 10px')
+  })
+
   it('limits visible avatars and reports the accurate hidden count', () => {
     render(<AvatarGroup max={2}>{avatars}</AvatarGroup>)
 

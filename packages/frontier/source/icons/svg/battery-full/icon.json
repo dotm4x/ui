@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "battery-full",
-  "description": "Full charge.",
-  "keywords": ["battery full", "power"],
-  "categories": ["devices"],
-  "aliases": [],
-  "useCases": []
-}

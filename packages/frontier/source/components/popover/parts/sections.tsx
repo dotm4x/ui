@@ -1,42 +1,31 @@
 import { Popover as BasePopover } from '@base-ui/react/popover'
-import { forwardRef } from 'react'
+import type { ReactElement } from 'react'
 
-import type { PopoverDescriptionProps, PopoverHeaderProps, PopoverTitleProps } from '../types.js'
+import type { TPopoverDescriptionProps, TPopoverHeaderProps, TPopoverTitleProps } from '../types.js'
 
-export const PopoverHeader = forwardRef<HTMLDivElement, PopoverHeaderProps>(function PopoverHeader(
-  { className, ...props },
-  ref,
-) {
+export function PopoverHeader({ className, ...props }: TPopoverHeaderProps): ReactElement {
   return (
-    <div
-      ref={ref}
-      {...props}
-      className={['frontier-popover__header', className].filter(Boolean).join(' ')}
-    />
+    <div {...props} className={['frontier-popover__header', className].filter(Boolean).join(' ')} />
   )
-})
+}
 
-export const PopoverTitle = forwardRef<HTMLHeadingElement, PopoverTitleProps>(function PopoverTitle(
-  { className, ...props },
-  ref,
-) {
+export function PopoverTitle({ className, ...props }: TPopoverTitleProps): ReactElement {
   return (
     <BasePopover.Title
-      ref={ref}
       {...props}
       className={['frontier-popover__title', className].filter(Boolean).join(' ')}
     />
   )
-})
+}
 
-export const PopoverDescription = forwardRef<HTMLParagraphElement, PopoverDescriptionProps>(
-  function PopoverDescription({ className, ...props }, ref) {
-    return (
-      <BasePopover.Description
-        ref={ref}
-        {...props}
-        className={['frontier-popover__description', className].filter(Boolean).join(' ')}
-      />
-    )
-  },
-)
+export function PopoverDescription({
+  className,
+  ...props
+}: TPopoverDescriptionProps): ReactElement {
+  return (
+    <BasePopover.Description
+      {...props}
+      className={['frontier-popover__description', className].filter(Boolean).join(' ')}
+    />
+  )
+}

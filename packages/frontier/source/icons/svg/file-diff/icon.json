@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "file-diff",
-  "description": "Changes in a file.",
-  "keywords": ["file diff", "changes"],
-  "categories": ["files"],
-  "aliases": [],
-  "useCases": []
-}

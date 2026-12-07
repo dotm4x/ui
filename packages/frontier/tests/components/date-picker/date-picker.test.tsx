@@ -3,12 +3,12 @@ import userEvent from '@testing-library/user-event'
 import { createRef, useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
-import { DatePicker, type DatePickerProps } from '../../../source/components/date-picker/index.js'
+import { DatePicker, type TDatePickerProps } from '../../../source/components/date-picker/index.js'
 
 const mediumEn = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' })
 const fullEn = new Intl.DateTimeFormat('en-US', { dateStyle: 'full' })
 
-function renderPicker(props: Partial<DatePickerProps> = {}) {
+function renderPicker(props: Partial<TDatePickerProps> = {}) {
   return render(<DatePicker locale="en-US" aria-label="Start date" {...props} />)
 }
 
@@ -203,7 +203,7 @@ describe('DatePicker', () => {
       await user.keyboard('{ArrowRight}{Enter}')
 
       expect(onValueChange).toHaveBeenCalledTimes(1)
-      expect((onValueChange.mock.lastCall?.[0] as Date | undefined)?.getDate()).toBe(2)
+      expect((onValueChange.mock.calls[0]?.[0] as Date).getDate()).toBe(2)
     })
 
     it('does not report a selection when the selected date is chosen again', async () => {

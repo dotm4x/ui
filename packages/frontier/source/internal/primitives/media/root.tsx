@@ -1,49 +1,41 @@
 import { Container, Hotkey } from '@videojs/react'
 import { type HTMLAttributes, type ReactElement, type ReactNode, useMemo, useState } from 'react'
 
-import type { MediaPlayerLabels } from '../../../components/media-player/index.js'
+import type { TMediaPlayerLabels } from '../../../components/media-player/index.js'
 import { classNames } from '../../helpers/class-names.js'
 import { omitUndefined } from '../../helpers/omit-undefined.js'
 import { portalContainerContext } from '../../helpers/portal-container.js'
-import { useMessages } from '../../i18n/messages.js'
 
-import { mediaContext } from './context.js'
-import { messages } from './messages.js'
+import { defaultMediaLabels, mediaContext } from './context.js'
 import { MediaProvider, useMediaStore } from './player.js'
 import { useMediaSession } from './use-media-session.js'
 
 import './media.css'
 
 /** Props shared by `AudioPlayer.Root` and `VideoPlayer.Root`. */
-export type MediaRootProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
+export type TMediaRootProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
   /** Name of what plays. It labels the player and the system's media controls. */
   title?: string | undefined
   /** Author, shown with the title in the system's media controls. */
   artist?: string | undefined
   /** Cover image for the system's media controls. */
   artwork?: string | undefined
-  /**
-   * Seconds that the seek buttons, arrow keys, and double taps move. Defaults to `10`.
-   * @default `10`
-   */
+  /** Seconds that the seek buttons, arrow keys, and double taps move. Defaults to `10`. */
   seekSeconds?: number | undefined
   /** Speeds offered in the speed menu. */
   playbackRates?: readonly number[] | undefined
   /** Translations of the accessible names and messages. */
-  labels?: Partial<MediaPlayerLabels> | undefined
-  /**
-   * Content of `VideoPlayer.Root`.
-   */
+  labels?: Partial<TMediaPlayerLabels> | undefined
   children?: ReactNode | undefined
 }
 
-export type MediaFrameProps = MediaRootProps & {
+export type TMediaFrameProps = TMediaRootProps & {
   kind: 'audio' | 'video'
   onNext?: (() => void) | undefined
   onPrevious?: (() => void) | undefined
 }
 
-export function MediaRoot({ playbackRates, ...props }: MediaFrameProps): ReactElement {
+export function MediaRoot({ playbackRates, ...props }: TMediaFrameProps): ReactElement {
   return (
     <MediaProvider {...omitUndefined({ defaultPlaybackRates: playbackRates })}>
       <MediaFrame {...props} />
@@ -63,13 +55,13 @@ function MediaFrame({
   seekSeconds = 10,
   title,
   ...props
-}: Omit<MediaFrameProps, 'playbackRates'>) {
+}: Omit<TMediaFrameProps, 'playbackRates'>) {
   const [container, setContainer] = useState<HTMLDivElement | null>(null)
   const [mediaElement, setMediaElement] = useState<HTMLMediaElement | null>(null)
   const fullscreen = useMediaStore((state) => state.isFullscreen)
   const controlsVisible = useMediaStore((state) => state.controlsVisible)
   const paused = useMediaStore((state) => state.paused)
-  const allLabels = useMessages(messages, labels)
+  const allLabels = useMemo(() => ({ ...defaultMediaLabels, ...labels }), [labels])
   const context = useMemo(
     () => ({ labels: allLabels, mediaElement, seekSeconds, setMediaElement }),
     [allLabels, mediaElement, seekSeconds],

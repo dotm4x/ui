@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "messages-square",
-  "description": "A conversation.",
-  "keywords": ["messages square", "chat"],
-  "categories": ["communication"],
-  "aliases": [],
-  "useCases": []
-}

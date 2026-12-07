@@ -1,7 +1,6 @@
 ---
 title: Calendar
 description: Shows one month at a time so people can choose a date.
-tags: [date, month]
 ---
 
 ## Usage
@@ -19,8 +18,6 @@ Use a calendar to choose one day, or as the surface of a date field. It shows th
 ## Examples
 
 ### Default
-
-Choose a day with a press, or move with the arrow keys and press Enter.
 
 <Demo name="default" />
 
@@ -50,8 +47,6 @@ Pass `value` and `onValueChange` to keep the date in your component. The value i
 
 ### First day of the week
 
-`weekStartsOn={1}` starts the week on Monday.
-
 <Demo name="weekStart" />
 
 ### Locale
@@ -66,26 +61,28 @@ Month names, weekdays, and date labels follow the locale.
 
 <Demo name="range" />
 
-## Parts
+## API reference
 
 ### Calendar
 
 Renders a `<div>` with the month and its days. It forwards its ref and the attributes of a `<div>`, except `defaultValue`.
 
-<ApiProps of="Calendar" />
-
-## Types
-
-<ApiTypes />
-
-## Keyboard
-
-| Key                        | Action                   |
-| -------------------------- | ------------------------ |
-| Arrow keys                 | Move by day or week      |
-| Home, End                  | Start or end of the week |
-| Page Up, Page Down         | Move by month            |
-| Shift + Page Up, Page Down | Move by year             |
+| Prop             | Type                              | Default                      | Description                                                                             |
+| ---------------- | --------------------------------- | ---------------------------- | --------------------------------------------------------------------------------------- |
+| `value`          | `Date \| null`                    | —                            | Selected date, in controlled mode. `null` means no date.                                |
+| `defaultValue`   | `Date \| null`                    | `null`                       | Date selected at the start, in uncontrolled mode.                                       |
+| `onValueChange`  | `(date: Date) => void`            | —                            | Called with the chosen date. It is not called when the same date is chosen again.       |
+| `month`          | `Date`                            | —                            | Visible month, in controlled mode. Only its year and month are used.                    |
+| `defaultMonth`   | `Date`                            | month of the value, or today | Month shown at the start, in uncontrolled mode.                                         |
+| `onMonthChange`  | `(month: Date) => void`           | —                            | Called with the first day of the month that becomes visible.                            |
+| `minDate`        | `Date`                            | —                            | Earliest date that can be chosen.                                                       |
+| `maxDate`        | `Date`                            | —                            | Latest date that can be chosen.                                                         |
+| `disabled`       | `boolean`                         | `false`                      | Prevents any interaction.                                                               |
+| `isDateDisabled` | `(date: Date) => boolean`         | —                            | Returns `true` for dates that cannot be chosen.                                         |
+| `weekStartsOn`   | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6` | `0`                          | First day of the week, where `0` is Sunday.                                             |
+| `locale`         | `string`                          | locale of the user           | Locale of the month, weekday, and date labels.                                          |
+| `rangeStart`     | `Date \| null`                    | —                            | First day of a highlighted range.                                                       |
+| `rangeEnd`       | `Date \| null`                    | —                            | Last day of a highlighted range. While it is `null`, hovering a day previews the range. |
 
 ## Accessibility
 

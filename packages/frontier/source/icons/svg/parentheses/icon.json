@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "parentheses",
-  "description": "Parentheses.",
-  "keywords": ["parentheses", "group"],
-  "categories": ["code"],
-  "aliases": [],
-  "useCases": []
-}

@@ -1,15 +1,20 @@
 import { CollapsibleContent } from './parts/content.js'
 import { CollapsibleRoot } from './parts/root.js'
 import { CollapsibleTrigger } from './parts/trigger.js'
-import type { CollapsibleProps } from './types.js'
+import type { TCollapsibleProps } from './types.js'
 
 import './collapsible.css'
 
-export type { CollapsibleContentProps, CollapsibleProps, CollapsibleTriggerProps } from './types.js'
+export type {
+  TCollapsibleContentProps,
+  TCollapsibleProps,
+  TCollapsibleTriggerProps,
+} from './types.js'
 
-export interface CollapsibleComponent extends React.ForwardRefExoticComponent<
-  CollapsibleProps & React.RefAttributes<HTMLDivElement>
+export interface TCollapsibleComponent extends React.ForwardRefExoticComponent<
+  TCollapsibleProps & React.RefAttributes<HTMLDivElement>
 > {
+  Root: typeof CollapsibleRoot
   /** Button that toggles the content of its collapsible section. */
   Trigger: typeof CollapsibleTrigger
   /** Region revealed by the collapsible trigger. */
@@ -17,7 +22,8 @@ export interface CollapsibleComponent extends React.ForwardRefExoticComponent<
 }
 
 /** Shows and hides a section of content. Compound: `Collapsible.Trigger` toggles `Collapsible.Content`. */
-export const Collapsible: CollapsibleComponent = Object.assign(CollapsibleRoot, {
+export const Collapsible: TCollapsibleComponent = Object.assign(CollapsibleRoot, {
+  Root: CollapsibleRoot,
   Trigger: CollapsibleTrigger,
   Content: CollapsibleContent,
 })

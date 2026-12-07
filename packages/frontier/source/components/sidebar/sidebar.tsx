@@ -21,36 +21,38 @@ import {
 } from './parts/sections.js'
 import { SidebarSubmenu, SidebarSubmenuItem } from './parts/submenu.js'
 import { SidebarTree } from './parts/tree.js'
-import type { SidebarRootProps } from './types.js'
+import type { TSidebarRootProps } from './types.js'
 
 import './sidebar.css'
 
 export type {
-  SidebarBrandProps,
-  SidebarContentProps,
-  SidebarFooterProps,
-  SidebarGroupActionProps,
-  SidebarGroupContentProps,
-  SidebarGroupLabelProps,
-  SidebarGroupProps,
-  SidebarHeaderProps,
-  SidebarInsetProps,
-  SidebarItemProps,
-  SidebarMenuActionProps,
-  SidebarMenuBadgeProps,
-  SidebarMenuItemProps,
-  SidebarMenuProps,
-  SidebarRailProps,
-  SidebarRootProps,
-  SidebarSubmenuItemProps,
-  SidebarSubmenuProps,
-  SidebarTreeProps,
-  SidebarTriggerProps,
+  TSidebarBrandProps,
+  TSidebarContentProps,
+  TSidebarFooterProps,
+  TSidebarGroupActionProps,
+  TSidebarGroupContentProps,
+  TSidebarGroupLabelProps,
+  TSidebarGroupProps,
+  TSidebarHeaderProps,
+  TSidebarInsetProps,
+  TSidebarItemProps,
+  TSidebarMenuActionProps,
+  TSidebarMenuBadgeProps,
+  TSidebarMenuItemProps,
+  TSidebarMenuProps,
+  TSidebarRailProps,
+  TSidebarRootProps,
+  TSidebarSubmenuItemProps,
+  TSidebarSubmenuProps,
+  TSidebarTreeProps,
+  TSidebarTriggerProps,
 } from './types.js'
 
-export interface SidebarComponent extends ForwardRefExoticComponent<
-  SidebarRootProps & RefAttributes<HTMLDivElement>
+export interface TSidebarComponent extends ForwardRefExoticComponent<
+  TSidebarRootProps & RefAttributes<HTMLDivElement>
 > {
+  /** Renders the layout provider, sidebar landmark, and optional inset. */
+  Root: typeof SidebarRoot
   /** Pins brand or utility content above the scrollable navigation. */
   Header: typeof SidebarHeader
   /** Displays a mark and brand name, hiding the name in icon-only mode. */
@@ -92,10 +94,11 @@ export interface SidebarComponent extends ForwardRefExoticComponent<
 }
 
 /**
- * Composable navigation layout. Use `Sidebar` around sidebar sections and
+ * Composable navigation layout. Use `Sidebar.Root` around sidebar sections and
  * place an optional `Sidebar.Inset` directly inside it as a sibling section.
  */
-export const Sidebar: SidebarComponent = Object.assign(SidebarRoot, {
+export const Sidebar: TSidebarComponent = Object.assign(SidebarRoot, {
+  Root: SidebarRoot,
   Header: SidebarHeader,
   Brand: SidebarBrand,
   Content: SidebarContent,

@@ -3,9 +3,9 @@ import { forwardRef } from 'react'
 
 import { toggleGroupStyleContext } from '../context.js'
 import { hasEmptyValue } from '../helpers/values.js'
-import type { ToggleGroupProps } from '../types.js'
+import type { TToggleGroupProps } from '../types.js'
 
-export const ToggleGroupRoot = forwardRef<HTMLDivElement, ToggleGroupProps>(
+export const ToggleGroupRoot = forwardRef<HTMLDivElement, TToggleGroupProps>(
   function ToggleGroupRoot(
     {
       children,

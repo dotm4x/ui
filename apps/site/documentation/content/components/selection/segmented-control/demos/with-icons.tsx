@@ -1,17 +1,11 @@
 import { CalendarDays, Clock, LayoutGrid, SegmentedControl } from '@rayscale/frontier'
 
+const options = [
+  { label: 'Grid', value: 'grid', icon: <LayoutGrid aria-hidden="true" /> },
+  { label: 'Calendar', value: 'calendar', icon: <CalendarDays aria-hidden="true" /> },
+  { label: 'Timeline', value: 'timeline', icon: <Clock aria-hidden="true" /> },
+]
+
 export default function WithIcons() {
-  return (
-    <SegmentedControl label="View" defaultValue="grid">
-      <SegmentedControl.Item icon={<LayoutGrid aria-hidden="true" />} value="grid">
-        Grid
-      </SegmentedControl.Item>
-      <SegmentedControl.Item icon={<CalendarDays aria-hidden="true" />} value="calendar">
-        Calendar
-      </SegmentedControl.Item>
-      <SegmentedControl.Item icon={<Clock aria-hidden="true" />} value="timeline">
-        Timeline
-      </SegmentedControl.Item>
-    </SegmentedControl>
-  )
+  return <SegmentedControl label="View" options={options} defaultValue="grid" />
 }

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "panel-bottom-open",
-  "description": "Opens a bottom panel.",
-  "keywords": ["panel bottom open", "sidebar"],
-  "categories": ["layout"],
-  "aliases": [],
-  "useCases": []
-}

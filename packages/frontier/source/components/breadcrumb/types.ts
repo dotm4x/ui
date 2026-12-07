@@ -1,11 +1,10 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 
 /** Props for the {@link Breadcrumb} root, rendered as a navigation landmark. */
-export type BreadcrumbProps = ComponentPropsWithoutRef<'nav'> & {
+export type TBreadcrumbProps = ComponentPropsWithoutRef<'nav'> & {
   /**
    * Shown between items. It is rendered inside an element hidden from
    * assistive technology. Defaults to a chevron.
-   * @default chevron
    */
   separator?: ReactNode | undefined
   /**
@@ -21,30 +20,27 @@ export type BreadcrumbProps = ComponentPropsWithoutRef<'nav'> & {
 }
 
 /** Props for `Breadcrumb.Item`. */
-export interface BreadcrumbItemProps {
+export interface TBreadcrumbItemProps {
   /** Destination of the item. Items without a destination are shown as text. */
   href?: string | undefined
-  /**
-   * Marks the item as the current page. It is not rendered as a link.
-   * @default `false`
-   */
+  /** Marks the item as the current page. It is not rendered as a link. */
   current?: boolean | undefined
   /** Visible label of the item. */
   children?: ReactNode | undefined
 }
 
-/** Props for `Breadcrumb.DropdownItem`, a destination inside a `Breadcrumb.Dropdown`. */
-export interface BreadcrumbDropdownItemProps {
+/** A destination offered by `Breadcrumb.Dropdown`. */
+export interface TBreadcrumbDropdownItem {
+  /** Visible label of the destination. */
+  label: ReactNode
   /** Destination the menu item navigates to. */
   href: string
-  /** Visible label of the destination. */
-  children: ReactNode
 }
 
 /** Props for `Breadcrumb.Dropdown`, an entry that opens a menu of destinations. */
-export interface BreadcrumbDropdownProps {
+export interface TBreadcrumbDropdownProps {
   /** Visible label of the trigger. */
   label: ReactNode
-  /** The destinations, as `Breadcrumb.DropdownItem` elements. */
-  children: ReactNode
+  /** Destinations listed in the menu. */
+  items: readonly TBreadcrumbDropdownItem[]
 }

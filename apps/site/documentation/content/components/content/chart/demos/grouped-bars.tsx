@@ -12,7 +12,7 @@ const data = [
 
 export default function GroupedBars() {
   return (
-    <Chart
+    <Chart.Root
       data={data}
       xKey="day"
       config={{ visits: { label: 'Visits' }, signups: { label: 'Sign-ups' } }}
@@ -26,6 +26,6 @@ export default function GroupedBars() {
         <Chart.Bar dataKey="signups" />
         <Chart.Tooltip />
       </Chart.Plot>
-    </Chart>
+    </Chart.Root>
   )
 }

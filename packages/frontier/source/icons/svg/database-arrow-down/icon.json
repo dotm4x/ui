@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "database-arrow-down",
-  "description": "Reads data.",
-  "keywords": ["database arrow down", "storage"],
-  "categories": ["development"],
-  "aliases": [],
-  "useCases": []
-}

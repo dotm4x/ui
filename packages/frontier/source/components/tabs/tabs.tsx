@@ -8,19 +8,19 @@ import { tabsPanelContext } from './context.js'
 import { TabsContent } from './parts/content.js'
 import { TabsList } from './parts/list.js'
 import { TabsTrigger } from './parts/trigger.js'
-import type { TabsProps } from './types.js'
+import type { TTabsProps } from './types.js'
 
 import './tabs.css'
 
 export type {
-  TabsContentProps,
-  TabsListProps,
-  TabsOrientation,
-  TabsProps,
-  TabsTriggerProps,
+  TTabsContentProps,
+  TTabsListProps,
+  TTabsOrientation,
+  TTabsProps,
+  TTabsTriggerProps,
 } from './types.js'
 
-const TabsRoot = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
+const TabsRoot = forwardRef<HTMLDivElement, TTabsProps>(function Tabs(
   { children, className, defaultValue, onValueChange, orientation = 'horizontal', value, ...props },
   ref,
 ) {
@@ -58,8 +58,8 @@ const TabsRoot = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
  * Compound tabs with automatic keyboard activation. Inactive content panels
  * remain mounted but hidden, preserving their state between tab changes.
  */
-export interface TabsComponent extends ForwardRefExoticComponent<
-  TabsProps & RefAttributes<HTMLDivElement>
+export interface TTabsComponent extends ForwardRefExoticComponent<
+  TTabsProps & RefAttributes<HTMLDivElement>
 > {
   /** Renders the list of tab triggers. */
   List: typeof TabsList
@@ -69,7 +69,7 @@ export interface TabsComponent extends ForwardRefExoticComponent<
   Content: typeof TabsContent
 }
 
-export const Tabs: TabsComponent = Object.assign(TabsRoot, {
+export const Tabs: TTabsComponent = Object.assign(TabsRoot, {
   List: TabsList,
   Trigger: TabsTrigger,
   Content: TabsContent,

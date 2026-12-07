@@ -1,25 +1,17 @@
 import { SegmentedControl } from '@rayscale/frontier'
 
-const periods = (
-  <>
-    <SegmentedControl.Item value="day">Day</SegmentedControl.Item>
-    <SegmentedControl.Item value="week">Week</SegmentedControl.Item>
-    <SegmentedControl.Item value="month">Month</SegmentedControl.Item>
-  </>
-)
+const options = [
+  { label: 'Day', value: 'day' },
+  { label: 'Week', value: 'week' },
+  { label: 'Month', value: 'month' },
+]
 
 export default function Sizes() {
   return (
     <>
-      <SegmentedControl aria-label="Small" defaultValue="day" size="small">
-        {periods}
-      </SegmentedControl>
-      <SegmentedControl aria-label="Medium" defaultValue="day" size="medium">
-        {periods}
-      </SegmentedControl>
-      <SegmentedControl aria-label="Large" defaultValue="day" size="large">
-        {periods}
-      </SegmentedControl>
+      <SegmentedControl aria-label="Small" options={options} defaultValue="day" size="small" />
+      <SegmentedControl aria-label="Medium" options={options} defaultValue="day" size="medium" />
+      <SegmentedControl aria-label="Large" options={options} defaultValue="day" size="large" />
     </>
   )
 }

@@ -2,9 +2,9 @@ import { forwardRef } from 'react'
 
 import { Checkbox } from '../../checkbox/checkbox.js'
 import { useCheckboxGroupContext } from '../context.js'
-import type { CheckboxGroupItemProps } from '../types.js'
+import type { TCheckboxGroupItemProps } from '../types.js'
 
-export const CheckboxGroupItem = forwardRef<HTMLInputElement, CheckboxGroupItemProps>(
+export const CheckboxGroupItem = forwardRef<HTMLInputElement, TCheckboxGroupItemProps>(
   function CheckboxGroupItem({ disabled: itemDisabled = false, value, ...props }, ref) {
     const group = useCheckboxGroupContext()
     const disabled = group.disabled || itemDisabled

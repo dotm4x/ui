@@ -68,9 +68,9 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: {
     docs: {
       description: {
@@ -81,7 +81,7 @@ export const Default: StoryCase = {
   render: () => <MessageExample />,
 }
 
-export const Prefix: StoryCase = {
+export const Prefix: TStory = {
   parameters: {
     docs: {
       description: {
@@ -107,7 +107,7 @@ export const Prefix: StoryCase = {
   ),
 }
 
-export const Search: StoryCase = {
+export const Search: TStory = {
   parameters: {
     docs: {
       description: {
@@ -130,7 +130,7 @@ export const Search: StoryCase = {
   ),
 }
 
-export const TopAndBottom: StoryCase = {
+export const TopAndBottom: TStory = {
   parameters: {
     docs: {
       description: {
@@ -151,7 +151,7 @@ export const TopAndBottom: StoryCase = {
   ),
 }
 
-export const States: StoryCase = {
+export const States: TStory = {
   parameters: {
     docs: {
       description: {

@@ -17,12 +17,12 @@ import { Media } from './parts/media.js'
 import { NextButton, Playlist, PreviousButton } from './parts/playlist.js'
 import { Root } from './parts/root.js'
 import { Waveform } from './parts/waveform.js'
-import type { AudioPlayerControlsProps, AudioPlayerProps } from './types.js'
+import type { TAudioPlayerControlsProps, TAudioPlayerProps } from './types.js'
 
 import './audio-player.css'
 
 /** A row for the controls of a player you compose. */
-function Controls({ children, className }: AudioPlayerControlsProps) {
+function Controls({ children, className }: TAudioPlayerControlsProps) {
   return <div className={classNames('frontier-audio-player__controls', className)}>{children}</div>
 }
 
@@ -36,7 +36,7 @@ function AudioPlayerDefault({
   src,
   variant = 'waveform',
   ...props
-}: AudioPlayerProps) {
+}: TAudioPlayerProps) {
   return (
     <Root {...props} {...(className !== undefined && { className })}>
       <Media
@@ -71,7 +71,7 @@ function AudioPlayerDefault({
   )
 }
 
-export interface AudioPlayerComponent extends React.FC<AudioPlayerProps> {
+export interface TAudioPlayerComponent extends React.FC<TAudioPlayerProps> {
   /** Holds the player's state, playlist, keyboard keys, and the system's media controls. */
   Root: typeof Root
   /** The `<audio>` element. Its source is the current track unless `src` is given. */
@@ -114,7 +114,7 @@ export interface AudioPlayerComponent extends React.FC<AudioPlayerProps> {
  * Plays audio with a waveform, speeds, a playlist, and the system's media
  * controls. Use it as is, or compose your own from its parts.
  */
-export const AudioPlayer: AudioPlayerComponent = Object.assign(AudioPlayerDefault, {
+export const AudioPlayer: TAudioPlayerComponent = Object.assign(AudioPlayerDefault, {
   Root,
   Media,
   Info,

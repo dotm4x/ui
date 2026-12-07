@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "zoom-in",
-  "description": "Makes bigger.",
-  "keywords": ["zoom in", "magnify"],
-  "categories": ["actions"],
-  "aliases": [],
-  "useCases": []
-}

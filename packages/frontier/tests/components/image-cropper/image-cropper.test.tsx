@@ -6,8 +6,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { getCropArea } from '../../../source/components/image-cropper/helpers/area.js'
 import {
   cropImage,
-  type ImageCropArea,
   ImageCropper,
+  type TImageCropArea,
 } from '../../../source/components/image-cropper/index.js'
 
 /** jsdom loads no pictures, so the test says how large this one is. */
@@ -114,7 +114,7 @@ describe('ImageCropper', () => {
 
   it('does not loop when its parent keeps the area in state', () => {
     function Example(): ReactElement {
-      const [area, setArea] = useState<ImageCropArea | null>(null)
+      const [area, setArea] = useState<TImageCropArea | null>(null)
 
       return (
         <>

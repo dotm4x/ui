@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "award",
-  "description": "An award.",
-  "keywords": ["award", "prize", "medal"],
-  "categories": ["status"],
-  "aliases": [],
-  "useCases": []
-}

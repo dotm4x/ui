@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "mail-clock",
-  "description": "A scheduled email.",
-  "keywords": ["mail clock", "schedule"],
-  "categories": ["communication"],
-  "aliases": [],
-  "useCases": []
-}

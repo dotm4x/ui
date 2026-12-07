@@ -1,17 +1,17 @@
 /** A part of a picture, in the pixels of the picture itself. */
-export interface ImageCropArea {
+export interface TImageCropArea {
   height: number
   width: number
   x: number
   y: number
 }
 
-export interface ImageSize {
+export interface TImageSize {
   height: number
   width: number
 }
 
-export interface ImagePoint {
+export interface TImagePoint {
   x: number
   y: number
 }
@@ -25,11 +25,11 @@ export function clamp(value: number, min: number, max: number): number {
  * the frame. Its center is moved as little as needed to keep it inside the picture.
  */
 export function getCropArea(
-  image: ImageSize,
+  image: TImageSize,
   aspect: number,
   zoom: number,
-  center: ImagePoint | null,
-): ImageCropArea {
+  center: TImagePoint | null,
+): TImageCropArea {
   const wider = image.width / image.height > aspect
   const width = (wider ? image.height * aspect : image.width) / zoom
   const height = (wider ? image.height : image.width / aspect) / zoom

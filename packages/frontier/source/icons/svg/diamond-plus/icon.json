@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "diamond-plus",
-  "description": "Adds in a diamond.",
-  "keywords": ["diamond plus", "add"],
-  "categories": ["shapes"],
-  "aliases": [],
-  "useCases": []
-}

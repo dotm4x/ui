@@ -6,17 +6,14 @@
     justify-content: center;
     gap: var(--frontier-spacing-2);
 
-    --frontier-icon-size: 1rem;
-
     min-height: var(--frontier-control-size-medium);
-    padding: calc(var(--frontier-spacing-1) / 2) var(--frontier-spacing-4);
+    padding: var(--frontier-spacing-2) var(--frontier-spacing-4);
 
     border: var(--frontier-border-width) solid transparent;
     border-radius: var(--frontier-radius-full);
 
     font-family: var(--frontier-font-family);
     font-size: var(--frontier-font-size-sm);
-    font-weight: var(--frontier-font-weight-medium);
     line-height: var(--frontier-line-height-normal);
     text-align: center;
     text-decoration: none;
@@ -30,8 +27,7 @@
       background-color var(--frontier-duration-fast) var(--frontier-easing-standard),
       color var(--frontier-duration-fast) var(--frontier-easing-standard),
       border-color var(--frontier-duration-fast) var(--frontier-easing-standard),
-      box-shadow var(--frontier-duration-fast) var(--frontier-easing-standard),
-      translate var(--frontier-duration-fast) var(--frontier-easing-standard);
+      box-shadow var(--frontier-duration-fast) var(--frontier-easing-standard);
   }
 
   .frontier-button:focus-visible {
@@ -115,7 +111,6 @@
   .frontier-button--danger:active:not(:disabled) {
     background: var(--frontier-color-danger-border);
   }
-
   .frontier-button--link {
     min-height: auto;
     padding: 0;
@@ -129,25 +124,23 @@
   .frontier-button--link:hover:not(:disabled) {
     text-decoration: underline;
   }
-  /* A press nudges it down, as in shadcn/ui. One that opens a popup stays put under it. */
-  .frontier-button:active:not(:disabled, [aria-disabled='true'], [aria-haspopup]) {
-    translate: 0 1px;
-  }
-
   .frontier-button--small {
-    gap: calc(var(--frontier-spacing-1) * 1.5);
+    /* Beside small text the icon is a step smaller. */
+    --frontier-icon-size: var(--frontier-icon-size-inline);
+
     min-height: var(--frontier-control-size-small);
-    padding: calc(var(--frontier-spacing-1) / 2) var(--frontier-spacing-3);
+    padding: var(--frontier-spacing-1) var(--frontier-spacing-3);
+    font-size: var(--frontier-font-size-xs);
   }
 
   .frontier-button--medium {
     min-height: var(--frontier-control-size-medium);
-    padding: calc(var(--frontier-spacing-1) / 2) var(--frontier-spacing-4);
+    padding: var(--frontier-spacing-2) var(--frontier-spacing-4);
   }
 
   .frontier-button--large {
     min-height: var(--frontier-control-size-large);
-    padding: calc(var(--frontier-spacing-1) / 2) var(--frontier-spacing-6);
+    padding: var(--frontier-spacing-3) var(--frontier-spacing-6);
   }
   .frontier-button--icon {
     width: var(--frontier-control-size-medium);
@@ -176,10 +169,6 @@
   @media (prefers-reduced-motion: reduce) {
     .frontier-button {
       transition: none;
-    }
-
-    .frontier-button:active {
-      translate: none;
     }
   }
 }

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "circle-arrow-up-left",
-  "description": "Goes up-left, in a circle.",
-  "keywords": ["circle arrow up left", "up left"],
-  "categories": ["arrows"],
-  "aliases": [],
-  "useCases": []
-}

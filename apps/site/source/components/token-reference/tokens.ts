@@ -1,4 +1,4 @@
-export interface Token {
+export interface TToken {
   name: string
   value: string
 }
@@ -7,7 +7,7 @@ export interface Token {
  * The variables a stylesheet declares for the light mode, in the order written. A later block that
  * redeclares one, as the dark mode does, is left out.
  */
-export function readTokens(css: string): Token[] {
+export function readTokens(css: string): TToken[] {
   const tokens = new Map<string, string>()
   const plain = css.replaceAll(/\/\*[\s\S]*?\*\//g, '')
 

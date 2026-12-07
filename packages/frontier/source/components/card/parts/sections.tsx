@@ -1,17 +1,16 @@
 import { type ElementType, forwardRef } from 'react'
 
-import { AutoSize } from '../../../internal/primitives/auto-size/auto-size.js'
 import type {
-  CardContentProps,
-  CardDescriptionProps,
-  CardFooterProps,
-  CardHeaderProps,
-  CardProps,
-  CardTitleProps,
+  TCardContentProps,
+  TCardDescriptionProps,
+  TCardFooterProps,
+  TCardHeaderProps,
+  TCardProps,
+  TCardTitleProps,
 } from '../types.js'
 
-export const CardRoot = forwardRef<HTMLElement, CardProps>(function CardRoot(
-  { as: Element = 'div', autoSize = false, children, className, padding = 'default', ...props },
+export const CardRoot = forwardRef<HTMLElement, TCardProps>(function CardRoot(
+  { as: Element = 'div', children, className, padding = 'default', ...props },
   ref,
 ) {
   const Component = Element as ElementType
@@ -21,18 +20,12 @@ export const CardRoot = forwardRef<HTMLElement, CardProps>(function CardRoot(
 
   return (
     <Component ref={ref} className={classes} {...props}>
-      {autoSize ? (
-        <AutoSize axis="vertical" className="frontier-card__size">
-          {children}
-        </AutoSize>
-      ) : (
-        children
-      )}
+      {children}
     </Component>
   )
 })
 
-export const CardHeader = forwardRef<HTMLDivElement, CardHeaderProps>(function CardHeader(
+export const CardHeader = forwardRef<HTMLDivElement, TCardHeaderProps>(function CardHeader(
   { children, className, ...props },
   ref,
 ) {
@@ -45,7 +38,7 @@ export const CardHeader = forwardRef<HTMLDivElement, CardHeaderProps>(function C
   )
 })
 
-export const CardTitle = forwardRef<HTMLElement, CardTitleProps>(function CardTitle(
+export const CardTitle = forwardRef<HTMLElement, TCardTitleProps>(function CardTitle(
   { as: Element = 'h3', children, className, ...props },
   ref,
 ) {
@@ -59,7 +52,7 @@ export const CardTitle = forwardRef<HTMLElement, CardTitleProps>(function CardTi
   )
 })
 
-export const CardDescription = forwardRef<HTMLElement, CardDescriptionProps>(
+export const CardDescription = forwardRef<HTMLElement, TCardDescriptionProps>(
   function CardDescription({ as: Element = 'p', children, className, ...props }, ref) {
     const Component = Element as ElementType
     const classes = ['frontier-card__description', className].filter(Boolean).join(' ')
@@ -72,7 +65,7 @@ export const CardDescription = forwardRef<HTMLElement, CardDescriptionProps>(
   },
 )
 
-export const CardContent = forwardRef<HTMLDivElement, CardContentProps>(function CardContent(
+export const CardContent = forwardRef<HTMLDivElement, TCardContentProps>(function CardContent(
   { children, className, ...props },
   ref,
 ) {
@@ -85,7 +78,7 @@ export const CardContent = forwardRef<HTMLDivElement, CardContentProps>(function
   )
 })
 
-export const CardFooter = forwardRef<HTMLDivElement, CardFooterProps>(function CardFooter(
+export const CardFooter = forwardRef<HTMLDivElement, TCardFooterProps>(function CardFooter(
   { children, className, ...props },
   ref,
 ) {

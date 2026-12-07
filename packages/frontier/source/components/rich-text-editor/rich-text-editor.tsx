@@ -16,13 +16,12 @@ import {
 } from 'react'
 
 import { classNames } from '../../internal/helpers/class-names.js'
-import { useMessages } from '../../internal/i18n/messages.js'
 import { Field } from '../field/field.js'
 
 import { ImageNode } from './helpers/image-node.js'
+import { defaultLabels } from './helpers/labels.js'
 import { isSafeLink } from './helpers/safe-url.js'
 import { $writeText } from './helpers/value.js'
-import { messages } from './messages.js'
 import { BubbleMenu } from './parts/bubble-menu.js'
 import { Color } from './parts/color.js'
 import { Content } from './parts/content.js'
@@ -34,7 +33,7 @@ import { BlockType, Insert } from './parts/menus.js'
 import { Provider } from './parts/provider.js'
 import { SlashMenu } from './parts/slash-menu.js'
 import { Toolbar } from './parts/toolbar.js'
-import type { RichTextEditorProps } from './types.js'
+import type { TRichTextEditorProps } from './types.js'
 
 import '../../internal/styles/floating-surface.css'
 import '../../internal/styles/option-list.css'
@@ -55,7 +54,7 @@ const theme = {
   },
 }
 
-const Editor = forwardRef<HTMLDivElement, RichTextEditorProps>(function RichTextEditor(
+const Editor = forwardRef<HTMLDivElement, TRichTextEditorProps>(function RichTextEditor(
   {
     'aria-label': ariaLabel,
     children,
@@ -86,7 +85,7 @@ const Editor = forwardRef<HTMLDivElement, RichTextEditorProps>(function RichText
   const errorId = `${fieldId}-error`
   const invalidState = invalid || Boolean(error)
   const editable = !disabled && !readOnly
-  const labels = useMessages(messages, labelsProp)
+  const labels = { ...defaultLabels, ...labelsProp }
   const [text, setText] = useState(value ?? defaultValue ?? '')
   // The editor is made once. Another format needs another editor, so the key follows it.
   const [extension] = useState(() => {
@@ -120,7 +119,7 @@ const Editor = forwardRef<HTMLDivElement, RichTextEditorProps>(function RichText
     .join(' ')
 
   return (
-    <Field
+    <Field.Root
       data-invalid={invalidState || undefined}
       data-readonly={readOnly ? true : undefined}
       disabled={disabled}
@@ -176,12 +175,12 @@ const Editor = forwardRef<HTMLDivElement, RichTextEditorProps>(function RichText
         </Field.Error>
       )}
       {name !== undefined && <input name={name} type="hidden" value={text} />}
-    </Field>
+    </Field.Root>
   )
 })
 
-export interface RichTextEditorComponent extends ForwardRefExoticComponent<
-  RichTextEditorProps & RefAttributes<HTMLDivElement>
+export interface TRichTextEditorComponent extends ForwardRefExoticComponent<
+  TRichTextEditorProps & RefAttributes<HTMLDivElement>
 > {
   /** The row of controls. Without children, every control the format supports. */
   Toolbar: typeof Toolbar
@@ -216,7 +215,7 @@ export interface RichTextEditorComponent extends ForwardRefExoticComponent<
  * Markdown shortcuts as people type. It forwards its ref to the outer element. It is built on
  * Lexical.
  */
-export const RichTextEditor: RichTextEditorComponent = Object.assign(Editor, {
+export const RichTextEditor: TRichTextEditorComponent = Object.assign(Editor, {
   Toolbar,
   Content,
   Footer,

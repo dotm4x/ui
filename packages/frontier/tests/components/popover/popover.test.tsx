@@ -7,8 +7,8 @@ import { Button } from '../../../source/components/button/button.js'
 import { Input } from '../../../source/components/input/input.js'
 import {
   Popover,
-  type PopoverContentProps,
-  type PopoverProps,
+  type TPopoverContentProps,
+  type TPopoverProps,
 } from '../../../source/components/popover/index.js'
 
 afterEach(() => {
@@ -16,8 +16,8 @@ afterEach(() => {
 })
 
 function renderPopover(
-  props: Partial<PopoverProps> = {},
-  contentProps: Partial<PopoverContentProps & RefAttributes<HTMLDivElement>> = {},
+  props: Partial<TPopoverProps> = {},
+  contentProps: Partial<TPopoverContentProps & RefAttributes<HTMLDivElement>> = {},
 ) {
   return render(
     <Popover {...props}>

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "clapperboard",
-  "description": "A movie take.",
-  "keywords": ["clapperboard", "movie"],
-  "categories": ["content"],
-  "aliases": [],
-  "useCases": []
-}

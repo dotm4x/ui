@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "server-off",
-  "description": "A server that is off.",
-  "keywords": ["server off", "offline"],
-  "categories": ["devices"],
-  "aliases": [],
-  "useCases": []
-}

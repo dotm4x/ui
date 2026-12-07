@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "octagon-minus",
-  "description": "A blocked state.",
-  "keywords": ["octagon minus", "stop"],
-  "categories": ["status"],
-  "aliases": [],
-  "useCases": []
-}

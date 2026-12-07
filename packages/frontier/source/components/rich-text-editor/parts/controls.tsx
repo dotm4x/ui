@@ -9,10 +9,10 @@ import {
   Code,
   Eraser,
   FileText,
-  type IconComponent,
   Italic,
   Redo,
   Strikethrough,
+  type TIconComponent,
   Underline,
   Undo,
 } from '../../../icons/index.js'
@@ -21,11 +21,11 @@ import { Toolbar } from '../../toolbar/index.js'
 import { useRichTextContext } from '../context.js'
 import { clearFormatting, insertText } from '../helpers/commands.js'
 import { marks } from '../helpers/selection.js'
-import type { RichTextAlign, RichTextMark } from '../types.js'
+import type { TRichTextAlign, TRichTextMark } from '../types.js'
 
 import { Control } from './control.js'
 
-const markIcons: { [mark in RichTextMark]: IconComponent } = {
+const markIcons: { [mark in TRichTextMark]: TIconComponent } = {
   bold: Bold,
   italic: Italic,
   underline: Underline,
@@ -33,7 +33,7 @@ const markIcons: { [mark in RichTextMark]: IconComponent } = {
   code: Code,
 }
 
-const alignments: readonly [RichTextAlign, IconComponent][] = [
+const alignments: readonly [TRichTextAlign, TIconComponent][] = [
   ['left', AlignLeft],
   ['center', AlignCenter],
   ['right', AlignRight],

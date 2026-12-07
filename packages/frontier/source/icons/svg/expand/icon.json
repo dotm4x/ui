@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "expand",
-  "description": "Grows to the corners.",
-  "keywords": ["expand", "enlarge", "fullscreen"],
-  "categories": ["actions"],
-  "aliases": [],
-  "useCases": []
-}

@@ -61,9 +61,9 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: {
     docs: {
       description: {
@@ -73,7 +73,7 @@ export const Default: StoryCase = {
   },
 }
 
-export const FixedHeight: StoryCase = {
+export const FixedHeight: TStory = {
   parameters: {
     docs: {
       description: {
@@ -87,7 +87,7 @@ export const FixedHeight: StoryCase = {
   },
 }
 
-export const AutoSize: StoryCase = {
+export const AutoSize: TStory = {
   parameters: {
     docs: {
       description: {
@@ -102,7 +102,7 @@ export const AutoSize: StoryCase = {
   },
 }
 
-export const Counter: StoryCase = {
+export const Counter: TStory = {
   parameters: {
     docs: {
       description: {
@@ -113,7 +113,7 @@ export const Counter: StoryCase = {
   render: () => <CounterExample />,
 }
 
-export const States: StoryCase = {
+export const States: TStory = {
   parameters: {
     docs: {
       description: {

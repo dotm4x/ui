@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
-import { IconPage } from '../../../source/components/documentation/icon-page.tsx'
+import { IconPage } from '../../../source/components/documentation/icon-page.js'
 
 describe('icon page', () => {
   it('renders the icon name, its description, and copy actions for its SVG, JSX, and import', () => {

@@ -2,10 +2,10 @@
 
 import { useState } from 'react'
 
-import type { IconControls, IconPlayer } from './types.js'
+import type { TIconControls, TIconPlayer } from './types.js'
 
-function createIconControls(): IconControls {
-  const players = new Set<IconPlayer>()
+function createIconControls(): TIconControls {
+  const players = new Set<TIconPlayer>()
 
   return {
     play: async () => {
@@ -30,7 +30,7 @@ function createIconControls(): IconControls {
  * Controls that play icons from code: give them to one or more animated icons with the `controls`
  * prop, and call `play` when something happens.
  */
-export function useIconAnimation(): IconControls {
+export function useIconAnimation(): TIconControls {
   const [controls] = useState(createIconControls)
 
   return controls

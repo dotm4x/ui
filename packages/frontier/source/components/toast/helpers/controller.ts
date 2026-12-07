@@ -1,14 +1,14 @@
 import type { ToastManager } from '@base-ui/react/toast'
 
-import type { ToastApi, ToastData, ToastInput, ToastOptions, ToastVariant } from '../types.js'
+import type { TToastApi, TToastData, TToastInput, TToastOptions, TToastVariant } from '../types.js'
 
-function inputOptions(input: ToastInput, variant?: ToastVariant): ToastOptions {
+function inputOptions(input: TToastInput, variant?: TToastVariant): TToastOptions {
   return typeof input === 'string'
     ? { description: input, variant }
     : { ...input, variant: variant ?? input.variant }
 }
 
-function toManagerOptions(options: ToastOptions, variant: ToastVariant = 'default') {
+function toManagerOptions(options: TToastOptions, variant: TToastVariant = 'default') {
   const actualVariant = options.variant ?? variant
   return {
     id: options.id,
@@ -26,7 +26,7 @@ function toManagerOptions(options: ToastOptions, variant: ToastVariant = 'defaul
   }
 }
 
-function promiseOptions(input: string | ToastOptions, variant: ToastVariant, loading = false) {
+function promiseOptions(input: string | TToastOptions, variant: TToastVariant, loading = false) {
   const options = inputOptions(input, variant)
   return {
     ...toManagerOptions(options, variant),
@@ -34,12 +34,12 @@ function promiseOptions(input: string | ToastOptions, variant: ToastVariant, loa
   }
 }
 
-export function makeToastApi(manager: ToastManager<ToastData>): ToastApi {
-  const toast = ((input: ToastInput) =>
-    manager.add(toManagerOptions(inputOptions(input)))) as ToastApi
+export function makeToastApi(manager: ToastManager<TToastData>): TToastApi {
+  const toast = ((input: TToastInput) =>
+    manager.add(toManagerOptions(inputOptions(input)))) as TToastApi
 
   toast.success = (input) => manager.add(toManagerOptions(inputOptions(input, 'success')))
-  toast.danger = (input) => manager.add(toManagerOptions(inputOptions(input, 'danger')))
+  toast.error = (input) => manager.add(toManagerOptions(inputOptions(input, 'error')))
   toast.warning = (input) => manager.add(toManagerOptions(inputOptions(input, 'warning')))
   toast.info = (input) => manager.add(toManagerOptions(inputOptions(input, 'info')))
   toast.loading = (input) =>
@@ -66,7 +66,7 @@ export function makeToastApi(manager: ToastManager<ToastData>): ToastApi {
       error: (error) => {
         const message =
           typeof messages.error === 'function' ? messages.error(error) : messages.error
-        return promiseOptions(message, 'danger')
+        return promiseOptions(message, 'error')
       },
     })
   toast.update = (id, options) => {

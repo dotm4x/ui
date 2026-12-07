@@ -1,8 +1,8 @@
 import { createAnimatedIcon } from '../../create-animated-icon.js'
 import { ownMotion } from '../../svg/eraser/animation.js'
-import type { IconNode } from '../../types.js'
+import type { TIconNode } from '../../types.js'
 
-const iconNode: IconNode = [
+const iconNode: TIconNode = [
   [
     'path',
     { d: 'm7 20-3.500-3.500a2 2 0 0 1 0-2.800l9-9a2 2 0 0 1 2.800 0l4 4a2 2 0 0 1 0 2.800L11 20z' },

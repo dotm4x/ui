@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "receipt-turkish-lira",
-  "description": "A turkish lira receipt.",
-  "keywords": ["receipt turkish lira", "bill", "currency"],
-  "categories": ["commerce"],
-  "aliases": [],
-  "useCases": []
-}

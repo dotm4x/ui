@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "move-horizontal",
-  "description": "Moves sideways.",
-  "keywords": ["move horizontal", "resize", "width"],
-  "categories": ["arrows"],
-  "aliases": [],
-  "useCases": []
-}

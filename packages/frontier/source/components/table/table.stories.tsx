@@ -10,9 +10,9 @@ const meta = {
     layout: 'centered',
   },
   decorators: [
-    (StoryCase) => (
+    (TStory) => (
       <div style={{ width: 720 }}>
-        <StoryCase />
+        <TStory />
       </div>
     ),
   ],
@@ -20,7 +20,7 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
 const payments = [
   { email: 'ken99@example.com', amount: '$316.00', status: 'Success' },
@@ -30,7 +30,7 @@ const payments = [
   { email: 'carmella@example.com', amount: '$721.00', status: 'Failed' },
 ]
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: { docs: { description: { story: 'Shows the default example of the table.' } } },
   render: () => (
     <Table>
@@ -62,7 +62,7 @@ export const Default: StoryCase = {
   ),
 }
 
-export const Sortable: StoryCase = {
+export const Sortable: TStory = {
   parameters: {
     docs: {
       description: {
@@ -92,7 +92,7 @@ export const Sortable: StoryCase = {
   ),
 }
 
-export const Selected: StoryCase = {
+export const Selected: TStory = {
   parameters: { docs: { description: { story: 'Shows the selected example of the table.' } } },
   render: () => (
     <Table>
@@ -114,7 +114,7 @@ export const Selected: StoryCase = {
   ),
 }
 
-export const Empty: StoryCase = {
+export const Empty: TStory = {
   parameters: { docs: { description: { story: 'Shows the empty example of the table.' } } },
   render: () => (
     <Table>

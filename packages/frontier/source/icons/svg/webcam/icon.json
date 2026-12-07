@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "webcam",
-  "description": "A web camera.",
-  "keywords": ["webcam", "camera"],
-  "categories": ["devices"],
-  "aliases": [],
-  "useCases": []
-}

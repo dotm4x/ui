@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "list-restart",
-  "description": "Restarts a list.",
-  "keywords": ["list restart", "reset"],
-  "categories": ["formatting"],
-  "aliases": [],
-  "useCases": []
-}

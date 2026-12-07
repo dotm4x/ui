@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "audio-lines-off",
-  "description": "Audio lines is off.",
-  "keywords": ["audio lines off", "audio lines", "off", "disabled"],
-  "categories": ["status"],
-  "aliases": [],
-  "useCases": []
-}

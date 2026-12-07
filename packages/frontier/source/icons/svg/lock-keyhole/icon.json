@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "lock-keyhole",
-  "description": "A locked item.",
-  "keywords": ["lock keyhole", "secure"],
-  "categories": ["security"],
-  "aliases": [],
-  "useCases": []
-}

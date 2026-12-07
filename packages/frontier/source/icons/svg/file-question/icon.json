@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "file-question",
-  "description": "An unknown file.",
-  "keywords": ["file question", "document"],
-  "categories": ["files"],
-  "aliases": ["file-question-mark"],
-  "useCases": []
-}

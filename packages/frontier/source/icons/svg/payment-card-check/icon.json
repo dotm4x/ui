@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "payment-card-check",
-  "description": "A payment that passed.",
-  "keywords": ["payment card check", "paid"],
-  "categories": ["commerce"],
-  "aliases": ["credit-card-check"],
-  "useCases": []
-}

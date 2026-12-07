@@ -45,7 +45,7 @@
   }
 
   .frontier-pager__title {
-    font-size: var(--frontier-font-size-control);
+    font-size: var(--frontier-font-size-md);
   }
 
   .frontier-pager__link:focus-visible {

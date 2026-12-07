@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "tag-x",
-  "description": "Removes a tag.",
-  "keywords": ["tag x", "label"],
-  "categories": ["commerce"],
-  "aliases": [],
-  "useCases": []
-}

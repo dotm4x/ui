@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "user-lock",
-  "description": "A locked account.",
-  "keywords": ["user lock", "private"],
-  "categories": ["security"],
-  "aliases": [],
-  "useCases": []
-}

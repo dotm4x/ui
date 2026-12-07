@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { AudioPlayer, type AudioTrack } from '../../../source/components/audio-player/index.js'
+import { AudioPlayer, type TAudioTrack } from '../../../source/components/audio-player/index.js'
 import { useMediaPlayer } from '../../../source/components/media-player/index.js'
 
 const wave = vi.hoisted(() => ({
@@ -23,7 +23,7 @@ vi.mock('wavesurfer.js', () => ({
   },
 }))
 
-const tracks: AudioTrack[] = [
+const tracks: TAudioTrack[] = [
   { src: '/one.mp3', title: 'First', artist: 'Ada', duration: 61 },
   { src: '/two.mp3', title: 'Second' },
 ]

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "package-plus",
-  "description": "Adds a package.",
-  "keywords": ["package plus", "box"],
-  "categories": ["commerce"],
-  "aliases": [],
-  "useCases": []
-}

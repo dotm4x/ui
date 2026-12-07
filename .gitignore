@@ -19,9 +19,6 @@ storybook-static/
 # Local state of the Serena coding tool
 .serena/
 
-# The files the Worker of the site serves
-.assets/
-
 # Next.js
 .next/
 out/

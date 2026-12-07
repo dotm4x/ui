@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "folder-pen",
-  "description": "Renames a folder.",
-  "keywords": ["folder pen", "edit"],
-  "categories": ["files"],
-  "aliases": [],
-  "useCases": []
-}

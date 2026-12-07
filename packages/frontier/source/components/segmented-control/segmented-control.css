@@ -61,7 +61,7 @@
   .frontier-segmented-control--large {
     min-height: var(--frontier-control-size-large);
     padding: var(--frontier-spacing-1);
-    font-size: var(--frontier-font-size-control);
+    font-size: var(--frontier-font-size-md);
   }
 
   .frontier-segmented-control__indicator {

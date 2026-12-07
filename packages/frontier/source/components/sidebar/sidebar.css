@@ -20,9 +20,6 @@
   }
 
   .frontier-sidebar {
-    /* The tree of a collapsed sidebar reads it too. */
-    --_sidebar-collapsed-width: 3rem;
-
     position: sticky;
     inset-block-start: 0;
     z-index: 1;
@@ -31,7 +28,7 @@
     display: flex;
     flex: 0 0 auto;
     flex-direction: column;
-    width: 16rem;
+    width: var(--_sidebar-width, 16rem);
     min-width: 0;
     height: 100dvh;
     min-height: 0;
@@ -39,22 +36,6 @@
     border-inline-end: var(--frontier-border-width) solid var(--frontier-color-border-subtle);
     background: var(--frontier-color-surface);
     transition: width var(--_sidebar-duration) var(--_sidebar-easing);
-  }
-
-  /* Inside a frame the sidebar takes the height of its parent instead of the window. */
-  .frontier-sidebar-layout[data-contained] {
-    height: 100%;
-    min-height: 0;
-  }
-
-  .frontier-sidebar-layout[data-contained] .frontier-sidebar {
-    height: 100%;
-    max-inline-size: 35%;
-  }
-
-  .frontier-sidebar-layout[data-contained] .frontier-sidebar__inset {
-    min-height: 0;
-    overflow: auto;
   }
 
   .frontier-sidebar__highlight {
@@ -116,7 +97,6 @@
   }
 
   .frontier-sidebar__content {
-    position: relative;
     box-sizing: border-box;
     display: flex;
     flex: 1 1 auto;
@@ -227,17 +207,28 @@
       color var(--frontier-duration-fast) var(--frontier-easing-standard);
   }
 
-  .frontier-sidebar .frontier-sidebar__item:hover:not(:disabled):not([aria-disabled='true']),
-  .frontier-sidebar .frontier-sidebar__submenu-trigger:hover:not(:disabled) {
+  .frontier-sidebar[data-animate-on-hover='true']
+    .frontier-sidebar__item:hover:not(:disabled):not([aria-disabled='true']),
+  .frontier-sidebar[data-animate-on-hover='true']
+    .frontier-sidebar__submenu-trigger:hover:not(:disabled) {
     background: transparent;
     color: var(--frontier-color-text);
   }
 
-  .frontier-sidebar .frontier-button--ghost:hover:not(:disabled) {
+  .frontier-sidebar[data-animate-on-hover='false']
+    .frontier-sidebar__item:hover:not(:disabled):not([aria-disabled='true']),
+  .frontier-sidebar[data-animate-on-hover='false']
+    .frontier-sidebar__submenu-trigger:hover:not(:disabled) {
+    background: var(--frontier-color-surface-hover);
+    color: var(--frontier-color-text);
+  }
+
+  .frontier-sidebar[data-animate-on-hover='true'] .frontier-button--ghost:hover:not(:disabled) {
     background: transparent;
   }
 
-  .frontier-sidebar .frontier-tree__row:hover:not(:disabled):not([aria-disabled='true']) {
+  .frontier-sidebar[data-animate-on-hover='true']
+    .frontier-tree__row:hover:not(:disabled):not([aria-disabled='true']) {
     background: transparent;
     color: var(--frontier-color-text);
   }
@@ -261,6 +252,8 @@
 
   .frontier-sidebar__item[aria-current='page'],
   .frontier-sidebar__item[data-active='true'] {
+    border-color: var(--frontier-color-border-subtle);
+    background: var(--frontier-color-surface-highlight);
     color: var(--frontier-color-text);
     font-weight: var(--frontier-font-weight-semibold);
   }
@@ -343,16 +336,6 @@
     text-align: start;
   }
 
-  /* The trigger is a button, whose own styles may load later: these keep it lined up as an item. */
-  .frontier-sidebar .frontier-sidebar__submenu-trigger {
-    justify-content: flex-start;
-    gap: var(--frontier-spacing-3);
-    /* It has no border, which the items do, so the padding makes up for it. */
-    padding-inline-start: calc(var(--frontier-spacing-3) + var(--frontier-border-width));
-    font-size: var(--frontier-font-size-sm);
-    font-weight: var(--frontier-font-weight-regular);
-  }
-
   .frontier-sidebar__submenu-trigger[aria-expanded='true'] {
     color: var(--frontier-color-text);
   }
@@ -385,13 +368,7 @@
   }
 
   .frontier-sidebar__submenu .frontier-collapsible__content {
-    transition: grid-template-rows var(--_sidebar-duration)
-      var(--frontier-easing-emphasized-decelerate);
-  }
-
-  /* The sliding marker takes over from the bar each item draws before the page runs. */
-  .frontier-sidebar__content[data-current-indicator] .frontier-sidebar__item::before {
-    content: none;
+    transition: grid-template-rows var(--_sidebar-duration) var(--_sidebar-easing);
   }
 
   .frontier-sidebar__submenu-list {
@@ -472,71 +449,6 @@
       opacity: 1;
       filter: blur(0);
       transform: translateX(0);
-    }
-  }
-
-  /* While the panel closes, Base UI keeps it mounted with data-ending-style until
-     the animations finish. The exit mirrors the enter and runs bottom to top, as in the tree. */
-  .frontier-sidebar__submenu[data-sidebar-stagger]
-    [data-ending-style]
-    .frontier-sidebar__submenu-item {
-    animation: frontier-sidebar-submenu-exit var(--frontier-duration-exit)
-      var(--frontier-easing-emphasized-accelerate) forwards;
-  }
-
-  .frontier-sidebar__submenu[data-sidebar-stagger]
-    [data-ending-style]
-    .frontier-sidebar__submenu-item:nth-last-child(1) {
-    animation-delay: calc(var(--_stagger-step) * 0);
-  }
-
-  .frontier-sidebar__submenu[data-sidebar-stagger]
-    [data-ending-style]
-    .frontier-sidebar__submenu-item:nth-last-child(2) {
-    animation-delay: calc(var(--_stagger-step) * 1);
-  }
-
-  .frontier-sidebar__submenu[data-sidebar-stagger]
-    [data-ending-style]
-    .frontier-sidebar__submenu-item:nth-last-child(3) {
-    animation-delay: calc(var(--_stagger-step) * 2);
-  }
-
-  .frontier-sidebar__submenu[data-sidebar-stagger]
-    [data-ending-style]
-    .frontier-sidebar__submenu-item:nth-last-child(4) {
-    animation-delay: calc(var(--_stagger-step) * 3);
-  }
-
-  .frontier-sidebar__submenu[data-sidebar-stagger]
-    [data-ending-style]
-    .frontier-sidebar__submenu-item:nth-last-child(5) {
-    animation-delay: calc(var(--_stagger-step) * 4);
-  }
-
-  .frontier-sidebar__submenu[data-sidebar-stagger]
-    [data-ending-style]
-    .frontier-sidebar__submenu-item:nth-last-child(n + 6) {
-    animation-delay: calc(var(--_stagger-step) * 5);
-  }
-
-  /* Hold the panel open while the items leave, so the collapse does not clip the exit. */
-  .frontier-sidebar__submenu[data-sidebar-stagger]
-    .frontier-collapsible__content[data-ending-style] {
-    transition-delay: calc(var(--_stagger-step) * 5 + var(--frontier-duration-exit));
-  }
-
-  @keyframes frontier-sidebar-submenu-exit {
-    from {
-      opacity: 1;
-      filter: blur(0);
-      transform: translateX(0);
-    }
-
-    to {
-      opacity: 0;
-      filter: blur(var(--frontier-blur-subtle));
-      transform: translateX(var(--frontier-spacing-2));
     }
   }
 
@@ -798,40 +710,6 @@
       [data-open]
       .frontier-sidebar__submenu-item:nth-child(n + 6) {
       animation-delay: 0s;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .frontier-sidebar__submenu[data-sidebar-stagger]
-      [data-ending-style]
-      .frontier-sidebar__submenu-item {
-      animation: none;
-    }
-
-    .frontier-sidebar__submenu[data-sidebar-stagger]
-      [data-ending-style]
-      .frontier-sidebar__submenu-item:nth-last-child(1),
-    .frontier-sidebar__submenu[data-sidebar-stagger]
-      [data-ending-style]
-      .frontier-sidebar__submenu-item:nth-last-child(2),
-    .frontier-sidebar__submenu[data-sidebar-stagger]
-      [data-ending-style]
-      .frontier-sidebar__submenu-item:nth-last-child(3),
-    .frontier-sidebar__submenu[data-sidebar-stagger]
-      [data-ending-style]
-      .frontier-sidebar__submenu-item:nth-last-child(4),
-    .frontier-sidebar__submenu[data-sidebar-stagger]
-      [data-ending-style]
-      .frontier-sidebar__submenu-item:nth-last-child(5),
-    .frontier-sidebar__submenu[data-sidebar-stagger]
-      [data-ending-style]
-      .frontier-sidebar__submenu-item:nth-last-child(n + 6) {
-      animation-delay: 0s;
-    }
-
-    .frontier-sidebar__submenu[data-sidebar-stagger]
-      .frontier-collapsible__content[data-ending-style] {
-      transition-delay: 0s;
     }
   }
 }

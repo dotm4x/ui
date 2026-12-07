@@ -1,97 +1,58 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 
-import type { CopyButtonProps } from '../copy-button/types.js'
+import type { TCopyButtonProps } from '../copy-button/types.js'
 
 /** Tone of the code block. */
-export type CodeBlockVariant = 'default' | 'danger'
+export type TCodeBlockVariant = 'default' | 'destructive'
 
 /** Density of the code block. */
-export type CodeBlockSize = 'medium' | 'small'
+export type TCodeBlockSize = 'default' | 'sm'
 
 /** Meaning of a single code line. */
-export type CodeBlockLineVariant = 'default' | 'added' | 'removed' | 'highlighted'
+export type TCodeBlockLineVariant = 'default' | 'added' | 'removed' | 'highlighted'
 
-export type CodeBlockProps = HTMLAttributes<HTMLDivElement> & {
-  /**
-   * Tone of the block. Defaults to `default`.
-   * @default `'default'`
-   */
-  variant?: CodeBlockVariant | undefined
-  /**
-   * Density of the block. Defaults to `default`.
-   * @default `'medium'`
-   */
-  size?: CodeBlockSize | undefined
+export type TCodeBlockProps = HTMLAttributes<HTMLDivElement> & {
+  /** Tone of the block. Defaults to `default`. */
+  variant?: TCodeBlockVariant | undefined
+  /** Density of the block. Defaults to `default`. */
+  size?: TCodeBlockSize | undefined
 }
 
-export type CodeBlockHeaderProps = HTMLAttributes<HTMLDivElement> & {
-  /**
-   * Content of `CodeBlock.Header`.
-   */
+export type TCodeBlockHeaderProps = HTMLAttributes<HTMLDivElement> & {
   children?: ReactNode | undefined
 }
 
-export type CodeBlockTitleProps = HTMLAttributes<HTMLElement> & {
-  /**
-   * Element to render. Defaults to a `div`.
-   * @default `'div'`
-   */
+export type TCodeBlockTitleProps = HTMLAttributes<HTMLElement> & {
+  /** Element to render. Defaults to a `div`. */
   as?: 'div' | 'span' | 'p' | 'h2' | 'h3' | 'h4' | undefined
-  /**
-   * Content of `CodeBlock.Title`.
-   */
   children?: ReactNode | undefined
 }
 
-export type CodeBlockActionsProps = HTMLAttributes<HTMLDivElement> & {
-  /**
-   * Content of `CodeBlock.Actions`.
-   */
+export type TCodeBlockActionsProps = HTMLAttributes<HTMLDivElement> & {
   children?: ReactNode | undefined
 }
 
-export type CodeBlockCopyButtonProps = CopyButtonProps
+export type TCodeBlockCopyButtonProps = TCopyButtonProps
 
-export type CodeBlockContentProps = Omit<HTMLAttributes<HTMLPreElement>, 'children'> & {
+export type TCodeBlockContentProps = Omit<HTMLAttributes<HTMLPreElement>, 'children'> & {
   /** A code string or a list of `CodeBlock.Line` elements. */
   children: ReactNode | string
-  /**
-   * Wraps long lines instead of scrolling.
-   * @default `false`
-   */
+  /** Wraps long lines instead of scrolling. */
   wrap?: boolean | undefined
-  /**
-   * Numbers each line when `children` is a string.
-   * @default `false`
-   */
+  /** Numbers each line when `children` is a string. */
   lineNumbers?: boolean | undefined
-  /**
-   * Number of the first line. Defaults to `1`.
-   * @default `1`
-   */
+  /** Number of the first line. Defaults to `1`. */
   startLine?: number | undefined
-  /**
-   * Makes the content focusable for keyboard scrolling. Defaults to `0`.
-   * @default `0`
-   */
+  /** Makes the content focusable for keyboard scrolling. Defaults to `0`. */
   tabIndex?: number | undefined
 }
 
-export type CodeBlockLineProps = HTMLAttributes<HTMLSpanElement> & {
-  /**
-   * Meaning of the line. Defaults to `default`.
-   * @default `'default'`
-   */
-  variant?: CodeBlockLineVariant | undefined
-  /**
-   * Content of `CodeBlock.Line`.
-   */
+export type TCodeBlockLineProps = HTMLAttributes<HTMLSpanElement> & {
+  /** Meaning of the line. Defaults to `default`. */
+  variant?: TCodeBlockLineVariant | undefined
   children?: ReactNode | undefined
 }
 
-export type CodeBlockFooterProps = HTMLAttributes<HTMLDivElement> & {
-  /**
-   * Content of `CodeBlock.Footer`.
-   */
+export type TCodeBlockFooterProps = HTMLAttributes<HTMLDivElement> & {
   children?: ReactNode | undefined
 }

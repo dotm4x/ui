@@ -1,6 +1,6 @@
-import type { IconOwnMotion } from '../../types.js'
+import type { TIconOwnMotion } from '../../types.js'
 
-export const ownMotion: IconOwnMotion = {
+export const ownMotion: TIconOwnMotion = {
   // The bulb flickers on.
   animation: [
     { parts: [0], keyframes: { opacity: [1, 0.25, 1, 0.25, 1] }, duration: 0.6 },

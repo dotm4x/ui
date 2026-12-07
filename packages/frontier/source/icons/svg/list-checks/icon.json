@@ -4,6 +4,6 @@
   "description": "A checklist.",
   "keywords": ["list", "checks", "editor"],
   "categories": ["formatting"],
-  "aliases": ["list-check"],
+  "aliases": [],
   "useCases": ["a checklist"]
 }

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "step-back",
-  "description": "One step back.",
-  "keywords": ["step back", "frame"],
-  "categories": ["actions"],
-  "aliases": [],
-  "useCases": []
-}

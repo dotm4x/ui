@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "bookmark-check",
-  "description": "A saved mark.",
-  "keywords": ["bookmark check", "saved"],
-  "categories": ["content"],
-  "aliases": [],
-  "useCases": []
-}

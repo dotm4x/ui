@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "rewind",
-  "description": "Goes back fast.",
-  "keywords": ["rewind", "speed"],
-  "categories": ["actions"],
-  "aliases": [],
-  "useCases": []
-}

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "arrow-big-right",
-  "description": "A big arrow going right.",
-  "keywords": ["arrow big right", "right"],
-  "categories": ["arrows"],
-  "aliases": [],
-  "useCases": []
-}

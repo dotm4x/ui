@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "arrow-up-from-dot",
-  "description": "Leaves a point upward.",
-  "keywords": ["arrow up from dot", "start"],
-  "categories": ["arrows"],
-  "aliases": [],
-  "useCases": []
-}

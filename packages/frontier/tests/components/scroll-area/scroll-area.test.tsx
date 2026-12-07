@@ -6,7 +6,6 @@ import {
   ScrollArea as PublicScrollArea,
   ScrollArea,
 } from '../../../source/components/scroll-area/index.js'
-import { depthAt } from '../../../source/components/scroll-area/use-scroll-blur.js'
 
 function mockOverflow({
   scrollHeight,
@@ -324,25 +323,80 @@ describe('ScrollArea', () => {
   })
 
   describe('edge effects', () => {
+    function getEdgeOverlays(container: HTMLElement): string[] {
+      return Array.from(
+        container.querySelectorAll('.frontier-scroll-area__edge'),
+        (overlay) =>
+          Array.from(overlay.classList).find((className) =>
+            className.startsWith('frontier-scroll-area__edge--'),
+          ) ?? '',
+      )
+    }
+
     it('applies no edge effect by default', () => {
       const { container } = render(<ScrollArea>Content</ScrollArea>)
       const root = getRoot(container)
       expect(root).not.toHaveClass('frontier-scroll-area--fade')
       expect(root).not.toHaveClass('frontier-scroll-area--blur')
+      expect(getEdgeOverlays(container)).toEqual([])
     })
 
-    it('marks the root for the fade or the blur', () => {
-      const { container } = render(<ScrollArea edgeEffect="blur">Content</ScrollArea>)
+    it('applies the fade class without overlays for edgeEffect="fade"', () => {
+      const { container } = render(<ScrollArea edgeEffect="fade">Content</ScrollArea>)
+      expect(getRoot(container)).toHaveClass('frontier-scroll-area--fade')
+      expect(getEdgeOverlays(container)).toEqual([])
+    })
+
+    it('renders vertical overlays only for a vertical orientation', () => {
+      const { container } = render(
+        <ScrollArea edgeEffect="blur" orientation="vertical">
+          Content
+        </ScrollArea>,
+      )
       expect(getRoot(container)).toHaveClass('frontier-scroll-area--blur')
+      expect(getEdgeOverlays(container)).toEqual([
+        'frontier-scroll-area__edge--top',
+        'frontier-scroll-area__edge--bottom',
+      ])
     })
 
-    it('loses more of an item the closer it is to an edge with content past it', () => {
-      // At the start nothing is hidden before, so only the far edge takes.
-      expect(depthAt(0, 400, 0, 600, 40)).toBe(0)
-      expect(depthAt(400, 400, 0, 600, 40)).toBe(1)
-      expect(depthAt(200, 400, 300, 600, 40)).toBe(0)
-      expect(depthAt(35, 400, 300, 600, 40)).toBeCloseTo(0.5)
-      expect(depthAt(0, 400, 0, 0, 40)).toBe(0)
+    it('renders horizontal overlays only for a horizontal orientation', () => {
+      const { container } = render(
+        <ScrollArea edgeEffect="blur" orientation="horizontal">
+          Content
+        </ScrollArea>,
+      )
+      expect(getEdgeOverlays(container)).toEqual([
+        'frontier-scroll-area__edge--start',
+        'frontier-scroll-area__edge--end',
+      ])
+    })
+
+    it('renders overlays on all four edges for a bidirectional orientation', () => {
+      const { container } = render(
+        <ScrollArea edgeEffect="blur" orientation="both">
+          Content
+        </ScrollArea>,
+      )
+      expect(getEdgeOverlays(container)).toEqual([
+        'frontier-scroll-area__edge--top',
+        'frontier-scroll-area__edge--bottom',
+        'frontier-scroll-area__edge--start',
+        'frontier-scroll-area__edge--end',
+      ])
+    })
+
+    it('renders empty overlays that are not focusable', () => {
+      const { container } = render(
+        <ScrollArea edgeEffect="blur" orientation="both">
+          Content
+        </ScrollArea>,
+      )
+      const overlays = container.querySelectorAll('.frontier-scroll-area__edge')
+      overlays.forEach((overlay) => {
+        expect(overlay).not.toHaveAttribute('tabindex')
+        expect(overlay).toBeEmptyDOMElement()
+      })
     })
 
     it('sets the edge size from edgeEffectSize', () => {
@@ -365,7 +419,7 @@ describe('ScrollArea', () => {
       expect(root.style.getPropertyValue('--_scroll-area-edge-size')).toBe('16px')
     })
 
-    it('marks the overflowing edge for blur so the mask follows overflow', async () => {
+    it('marks the overflowing edge for blur so overlays track overflow', async () => {
       mockOverflow({
         scrollHeight: 500,
         clientHeight: 200,
@@ -462,18 +516,5 @@ describe('ScrollArea', () => {
       )
       expect(screen.getByLabelText('Focusable')).toHaveAttribute('tabindex', '0')
     })
-  })
-})
-
-describe('scroll chaining', () => {
-  it('holds only the axes it scrolls, so the page still scrolls over it', () => {
-    render(
-      <ScrollArea orientation="horizontal" data-testid="viewport">
-        Content
-      </ScrollArea>,
-    )
-
-    expect(screen.getByTestId('viewport').style.overscrollBehaviorY).toBe('auto')
-    expect(screen.getByTestId('viewport').style.overscrollBehaviorX).toBe('')
   })
 })

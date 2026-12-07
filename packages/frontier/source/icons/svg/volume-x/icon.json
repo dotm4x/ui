@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "volume-x",
-  "description": "Muted.",
-  "keywords": ["volume x", "mute"],
-  "categories": ["devices"],
-  "aliases": [],
-  "useCases": []
-}

@@ -6,13 +6,13 @@ import { Stat } from '../../../source/components/stat/index.js'
 describe('Stat', () => {
   it('shows a label, a figure, and its context', () => {
     render(
-      <Stat>
+      <Stat.Root>
         <Stat.Label>Revenue</Stat.Label>
         <Stat.Value>12 days</Stat.Value>
         <Stat.Change locale="en-US" value={0.082}>
           vs last month
         </Stat.Change>
-      </Stat>,
+      </Stat.Root>,
     )
 
     expect(screen.getByText('12 days')).toBeInTheDocument()

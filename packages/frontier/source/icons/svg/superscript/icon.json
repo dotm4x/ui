@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "superscript",
-  "description": "Superscript.",
-  "keywords": ["superscript", "math"],
-  "categories": ["formatting"],
-  "aliases": [],
-  "useCases": []
-}

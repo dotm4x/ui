@@ -1,6 +1,6 @@
 import { type ReactElement, type ReactNode, useEffect, useState } from 'react'
 
-import { Button, type ButtonVariant } from '../../../components/button/index.js'
+import { Button, type TButtonVariant } from '../../../components/button/index.js'
 import { DropdownMenu } from '../../../components/dropdown-menu/index.js'
 import { Slider } from '../../../components/slider/index.js'
 import { Spinner } from '../../../components/spinner/index.js'
@@ -23,31 +23,28 @@ import { formatTime } from './format.js'
 import { useMediaStore } from './player.js'
 
 /** Props of the controls that take no options of their own. */
-export interface MediaControlProps {
-  /**
-   * Additional class of the element.
-   */
+export interface TMediaControlProps {
   className?: string | undefined
 }
 
-export interface MediaPlayButtonProps extends MediaControlProps {
+export interface TMediaPlayButtonProps extends TMediaControlProps {
   /** Look of the button. Defaults to `ghost`. */
-  variant?: ButtonVariant | undefined
+  variant?: TButtonVariant | undefined
 }
 
-export interface MediaSeekButtonProps extends MediaControlProps {
+export interface TMediaSeekButtonProps extends TMediaControlProps {
   /** Which way the button moves. */
   direction: 'backward' | 'forward'
   /** Seconds to move. Defaults to the player's `seekSeconds`. */
   seconds?: number | undefined
 }
 
-interface ControlButtonProps extends MediaControlProps {
+interface TControlButtonProps extends TMediaControlProps {
   children: ReactNode
   label: string
   onClick: () => void
   pressed?: boolean | undefined
-  variant?: ButtonVariant | undefined
+  variant?: TButtonVariant | undefined
 }
 
 export function ControlButton({
@@ -57,7 +54,7 @@ export function ControlButton({
   onClick,
   pressed,
   variant = 'ghost',
-}: ControlButtonProps): ReactElement {
+}: TControlButtonProps): ReactElement {
   return (
     <Tooltip content={label}>
       <Button
@@ -74,7 +71,7 @@ export function ControlButton({
   )
 }
 
-export function PlayButton({ className, variant }: MediaPlayButtonProps): ReactElement {
+export function PlayButton({ className, variant }: TMediaPlayButtonProps): ReactElement {
   const { labels } = useMediaContext()
   const paused = useMediaStore((state) => state.paused)
   const play = useMediaStore((state) => state.play)
@@ -99,7 +96,7 @@ export function PlayButton({ className, variant }: MediaPlayButtonProps): ReactE
   )
 }
 
-export function SeekButton({ className, direction, seconds }: MediaSeekButtonProps): ReactElement {
+export function SeekButton({ className, direction, seconds }: TMediaSeekButtonProps): ReactElement {
   const { labels, seekSeconds } = useMediaContext()
   const currentTime = useMediaStore((state) => state.currentTime)
   const seek = useMediaStore((state) => state.seek)
@@ -120,7 +117,7 @@ export function SeekButton({ className, direction, seconds }: MediaSeekButtonPro
 }
 
 /** A mute button with a volume slider, which is left out where the device owns the volume. */
-export function VolumeControl({ className }: MediaControlProps): ReactElement {
+export function VolumeControl({ className }: TMediaControlProps): ReactElement {
   const { labels } = useMediaContext()
   const volume = useMediaStore((state) => state.volume)
   const muted = useMediaStore((state) => state.muted)
@@ -166,7 +163,7 @@ export function VolumeControl({ className }: MediaControlProps): ReactElement {
 }
 
 /** Elapsed or remaining time, and the duration. Pressing it switches between them. */
-export function Time({ className }: MediaControlProps): ReactElement | null {
+export function Time({ className }: TMediaControlProps): ReactElement | null {
   const { labels } = useMediaContext()
   const currentTime = useMediaStore((state) => state.currentTime)
   const duration = useMediaStore((state) => state.duration)
@@ -193,7 +190,7 @@ export function Time({ className }: MediaControlProps): ReactElement | null {
 }
 
 /** Shown only for a live stream: it jumps to what is happening now. */
-export function LiveButton({ className }: MediaControlProps): ReactElement | null {
+export function LiveButton({ className }: TMediaControlProps): ReactElement | null {
   const { labels } = useMediaContext()
   const duration = useMediaStore((state) => state.duration)
   const seekable = useMediaStore((state) => state.seekable)
@@ -223,13 +220,13 @@ export function LiveButton({ className }: MediaControlProps): ReactElement | nul
   )
 }
 
-interface MediaMenuProps {
+interface TMediaMenuProps {
   children: ReactNode
   trigger: ReactElement
 }
 
 /** A menu of player options. The controls stay visible while it is open. */
-export function MediaMenu({ children, trigger }: MediaMenuProps): ReactElement {
+export function MediaMenu({ children, trigger }: TMediaMenuProps): ReactElement {
   const requestControlsLock = useMediaStore((state) => state.requestControlsLock)
   const [open, setOpen] = useState(false)
 
@@ -272,7 +269,7 @@ export function SpeedOptions(): ReactElement {
   )
 }
 
-export function SpeedMenu({ className }: MediaControlProps): ReactElement {
+export function SpeedMenu({ className }: TMediaControlProps): ReactElement {
   const { labels } = useMediaContext()
   const playbackRate = useMediaStore((state) => state.playbackRate)
 
@@ -294,7 +291,7 @@ export function SpeedMenu({ className }: MediaControlProps): ReactElement {
   )
 }
 
-export function LoopButton({ className }: MediaControlProps): ReactElement {
+export function LoopButton({ className }: TMediaControlProps): ReactElement {
   const { labels, mediaElement } = useMediaContext()
   const [loop, setLoop] = useState<boolean | null>(null)
   const pressed = loop ?? mediaElement?.loop ?? false
@@ -317,7 +314,7 @@ export function LoopButton({ className }: MediaControlProps): ReactElement {
 }
 
 /** AirPlay or casting, shown only when the browser finds a device to play on. */
-export function RemoteButton({ className }: MediaControlProps): ReactElement | null {
+export function RemoteButton({ className }: TMediaControlProps): ReactElement | null {
   const { labels } = useMediaContext()
   const availability = useMediaStore((state) => state.remotePlaybackAvailability)
   const prompt = useMediaStore((state) => state.promptRemotePlayback)

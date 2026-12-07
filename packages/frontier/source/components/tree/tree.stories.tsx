@@ -3,9 +3,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Box, Code, FileText, Folder, Home, Settings } from '../../icons/index.js'
 
 import { Tree } from './tree.js'
-import type { TreeNode } from './types.js'
+import type { TTreeNode } from './types.js'
 
-const items: TreeNode[] = [
+const items: TTreeNode[] = [
   {
     id: 'home',
     label: 'Home',
@@ -54,9 +54,9 @@ const meta = {
     layout: 'centered',
   },
   decorators: [
-    (StoryCase) => (
+    (TStory) => (
       <div style={{ width: 320 }}>
-        <StoryCase />
+        <TStory />
       </div>
     ),
   ],
@@ -68,27 +68,27 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: { docs: { description: { story: 'Shows the default example of the tree.' } } },
 }
 
-export const Active: StoryCase = {
+export const Active: TStory = {
   parameters: { docs: { description: { story: 'Shows the active example of the tree.' } } },
   args: {
     activeId: 'button',
   },
 }
 
-export const Expanded: StoryCase = {
+export const Expanded: TStory = {
   parameters: { docs: { description: { story: 'Shows the expanded example of the tree.' } } },
   args: {
     defaultExpandedIds: ['components', 'data'],
   },
 }
 
-export const Links: StoryCase = {
+export const Links: TStory = {
   parameters: {
     docs: {
       description: {
@@ -102,7 +102,7 @@ export const Links: StoryCase = {
   },
 }
 
-export const Deep: StoryCase = {
+export const Deep: TStory = {
   parameters: { docs: { description: { story: 'Shows the deep example of the tree.' } } },
   render: () => (
     <Tree

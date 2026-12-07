@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "opencode",
-  "description": "The opencode logo.",
-  "keywords": ["opencode", "brand", "logo"],
-  "categories": ["brands"],
-  "aliases": [],
-  "useCases": ["link or action for opencode"]
-}

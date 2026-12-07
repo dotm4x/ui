@@ -63,10 +63,6 @@
     font-weight: var(--frontier-font-weight-medium);
   }
 
-  .frontier-table-of-contents__link[data-covered] {
-    color: var(--frontier-color-text);
-  }
-
   .frontier-table-of-contents__label {
     display: inline-block;
   }

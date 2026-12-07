@@ -2,20 +2,16 @@ import { forwardRef, type ReactElement } from 'react'
 
 import { ChevronLeft, ChevronRight } from '../../../icons/index.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
-import { useMessages } from '../../../internal/i18n/messages.js'
 import { Button } from '../../button/button.js'
 import { useCarousel } from '../context.js'
-import { messages } from '../messages.js'
 import type {
-  CarouselButtonProps,
-  CarouselContentProps,
-  CarouselDotsProps,
-  CarouselItemProps,
+  TCarouselButtonProps,
+  TCarouselContentProps,
+  TCarouselDotsProps,
+  TCarouselItemProps,
 } from '../types.js'
 
-import '../../../internal/styles/mirrored.css'
-
-export const CarouselContent = forwardRef<HTMLDivElement, CarouselContentProps>(
+export const CarouselContent = forwardRef<HTMLDivElement, TCarouselContentProps>(
   function CarouselContent({ className, ...props }, ref) {
     const { viewportRef } = useCarousel()
 
@@ -27,7 +23,7 @@ export const CarouselContent = forwardRef<HTMLDivElement, CarouselContentProps>(
   },
 )
 
-export const CarouselItem = forwardRef<HTMLDivElement, CarouselItemProps>(function CarouselItem(
+export const CarouselItem = forwardRef<HTMLDivElement, TCarouselItemProps>(function CarouselItem(
   { className, ...props },
   ref,
 ) {
@@ -49,14 +45,12 @@ export function CarouselPrevious({
   size = 'icon',
   variant = 'outline',
   ...props
-}: CarouselButtonProps): ReactElement {
-  const text = useMessages(messages)
-
+}: TCarouselButtonProps): ReactElement {
   const { previousAvailable, scrollPrev } = useCarousel()
 
   return (
     <Button
-      aria-label={text.previousSlide}
+      aria-label="Previous slide"
       {...props}
       size={size}
       variant={variant}
@@ -74,7 +68,7 @@ export function CarouselPrevious({
         }
       }}
     >
-      <ChevronLeft className="frontier-mirrored" aria-hidden="true" />
+      <ChevronLeft aria-hidden="true" />
     </Button>
   )
 }
@@ -86,14 +80,12 @@ export function CarouselNext({
   size = 'icon',
   variant = 'outline',
   ...props
-}: CarouselButtonProps): ReactElement {
-  const text = useMessages(messages)
-
+}: TCarouselButtonProps): ReactElement {
   const { nextAvailable, scrollNext } = useCarousel()
 
   return (
     <Button
-      aria-label={text.nextSlide}
+      aria-label="Next slide"
       {...props}
       size={size}
       variant={variant}
@@ -111,23 +103,21 @@ export function CarouselNext({
         }
       }}
     >
-      <ChevronRight className="frontier-mirrored" aria-hidden="true" />
+      <ChevronRight aria-hidden="true" />
     </Button>
   )
 }
 
-export const CarouselDots = forwardRef<HTMLDivElement, CarouselDotsProps>(function CarouselDots(
+export const CarouselDots = forwardRef<HTMLDivElement, TCarouselDotsProps>(function CarouselDots(
   { className, getLabel, ...props },
   ref,
 ) {
-  const text = useMessages(messages)
-
   const { scrollTo, selectedIndex, snapCount } = useCarousel()
 
   return (
     <div
       role="group"
-      aria-label={text.slides}
+      aria-label="Slides"
       {...props}
       ref={ref}
       className={classNames('frontier-carousel__dots', className)}
@@ -137,7 +127,7 @@ export const CarouselDots = forwardRef<HTMLDivElement, CarouselDotsProps>(functi
           key={index}
           type="button"
           className="frontier-carousel__dot"
-          aria-label={getLabel ? getLabel(index, snapCount) : text.goToSlide(index + 1)}
+          aria-label={getLabel ? getLabel(index, snapCount) : `Go to slide ${String(index + 1)}`}
           aria-current={index === selectedIndex ? 'true' : undefined}
           onClick={() => {
             scrollTo(index)

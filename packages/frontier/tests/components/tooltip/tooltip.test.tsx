@@ -2,7 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { Tooltip, TooltipGroup } from '../../../source/components/tooltip/index.js'
+import { Tooltip } from '../../../source/components/tooltip/index.js'
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -44,11 +44,11 @@ describe('Tooltip', () => {
     )
   })
 
-  it('waits before showing', async () => {
+  it('waits for the configured delay before showing', async () => {
     const user = userEvent.setup()
 
     render(
-      <Tooltip content="More information">
+      <Tooltip content="More information" delay={300}>
         <button type="button">Help</button>
       </Tooltip>,
     )
@@ -121,7 +121,7 @@ describe('Tooltip', () => {
     const user = userEvent.setup()
 
     render(
-      <Tooltip content="More information" side="bottom">
+      <Tooltip content="More information" placement="bottom">
         <button type="button">Help</button>
       </Tooltip>,
     )
@@ -148,29 +148,5 @@ describe('Tooltip', () => {
     await waitFor(() => {
       expect(document.querySelector('.frontier-tooltip__content[data-open]')).toBeNull()
     })
-  })
-})
-
-describe('TooltipGroup', () => {
-  it('shows each trigger in one shared popup and keeps their descriptions', async () => {
-    const user = userEvent.setup()
-    render(
-      <TooltipGroup>
-        <Tooltip content="Bold">
-          <button type="button">B</button>
-        </Tooltip>
-        <Tooltip content="Italic">
-          <button type="button">I</button>
-        </Tooltip>
-      </TooltipGroup>,
-    )
-    expect(screen.getByRole('button', { name: 'I' })).toHaveAccessibleDescription('Italic')
-
-    await user.hover(screen.getByRole('button', { name: 'B' }))
-
-    await waitFor(() => {
-      expect(document.querySelector('.frontier-tooltip__content--shared')).toHaveTextContent('Bold')
-    })
-    expect(document.querySelectorAll('.frontier-tooltip__content--shared')).toHaveLength(1)
   })
 })

@@ -1,9 +1,9 @@
 import { forwardRef, useId, useState } from 'react'
 
-import { checkboxGroupContext, type CheckboxGroupContextValue } from '../context.js'
-import type { CheckboxGroupProps } from '../types.js'
+import { checkboxGroupContext, type TCheckboxGroupContextValue } from '../context.js'
+import type { TCheckboxGroupProps } from '../types.js'
 
-export const CheckboxGroupRoot = forwardRef<HTMLFieldSetElement, CheckboxGroupProps>(
+export const CheckboxGroupRoot = forwardRef<HTMLFieldSetElement, TCheckboxGroupProps>(
   function CheckboxGroup(
     {
       className,
@@ -28,7 +28,7 @@ export const CheckboxGroupRoot = forwardRef<HTMLFieldSetElement, CheckboxGroupPr
     const descriptionId = description ? `${groupId}-description` : undefined
     const describedBy = [ariaDescribedBy, descriptionId].filter(Boolean).join(' ') || undefined
 
-    const contextValue: CheckboxGroupContextValue = {
+    const contextValue: TCheckboxGroupContextValue = {
       selectedValues,
       disabled,
       onToggle: (itemValue, checked) => {

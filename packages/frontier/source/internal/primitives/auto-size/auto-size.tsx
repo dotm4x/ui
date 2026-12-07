@@ -6,14 +6,14 @@ import { springLayout } from '../../../styles/motion.js'
 import './auto-size.css'
 
 /** Dimensions that follow the content size. */
-export type AutoSizeAxis = 'vertical' | 'horizontal' | 'both'
+export type TAutoSizeAxis = 'vertical' | 'horizontal' | 'both'
 
 /** Props for {@link AutoSize}. */
-export interface AutoSizeProps {
+export interface TAutoSizeProps {
   /** Which dimensions animate when the content size changes. Defaults to `vertical`. */
-  axis?: AutoSizeAxis | undefined
+  axis?: TAutoSizeAxis | undefined
   /** Spring or tween applied to each size change. Defaults to the layout spring. */
-  transition?: AutoSizeTransition | undefined
+  transition?: TAutoSizeTransition | undefined
   /** Extra class for component-specific layout. */
   className?: string | undefined
   /** Ref to the animated container element. */
@@ -22,9 +22,9 @@ export interface AutoSizeProps {
 }
 
 /** Motion options accepted for each size change. */
-export type AutoSizeTransition = typeof springLayout | { type: 'tween'; duration: number }
+export type TAutoSizeTransition = typeof springLayout | { type: 'tween'; duration: number }
 
-interface MeasuredSize {
+interface TMeasuredSize {
   width: number
   height: number
 }
@@ -37,11 +37,11 @@ function assignRef(ref: Ref<HTMLDivElement> | undefined, node: HTMLDivElement | 
   }
 }
 
-function animatesWidth(axis: AutoSizeAxis): boolean {
+function animatesWidth(axis: TAutoSizeAxis): boolean {
   return axis === 'horizontal' || axis === 'both'
 }
 
-function animatesHeight(axis: AutoSizeAxis): boolean {
+function animatesHeight(axis: TAutoSizeAxis): boolean {
   return axis === 'vertical' || axis === 'both'
 }
 
@@ -56,7 +56,7 @@ export function AutoSize({
   className,
   ref,
   children,
-}: AutoSizeProps): ReactElement {
+}: TAutoSizeProps): ReactElement {
   const containerRef = useRef<HTMLDivElement | null>(null)
   const contentRef = useRef<HTMLDivElement>(null)
   const prefersReducedMotion = useReducedMotion() ?? false
@@ -90,7 +90,7 @@ export function AutoSize({
       activeControls = []
     }
 
-    const applySize = (size: MeasuredSize) => {
+    const applySize = (size: TMeasuredSize) => {
       const { axis: currentAxis } = latestOptions.current
 
       if (animatesWidth(currentAxis)) {
@@ -102,7 +102,7 @@ export function AutoSize({
       }
     }
 
-    const animateSize = (from: MeasuredSize, to: MeasuredSize) => {
+    const animateSize = (from: TMeasuredSize, to: TMeasuredSize) => {
       const { axis: currentAxis, transition: currentTransition } = latestOptions.current
       const token = ++animationToken
 
@@ -144,7 +144,7 @@ export function AutoSize({
         return
       }
 
-      const target: MeasuredSize = {
+      const target: TMeasuredSize = {
         width: entry.contentRect.width,
         height: entry.contentRect.height,
       }
@@ -158,11 +158,9 @@ export function AutoSize({
         return
       }
 
-      // The size applied last, which a flex or grid parent may be stretching on screen: starting
-      // from the stretched one would push its neighbours away before easing back.
-      const from: MeasuredSize = {
-        width: Number.parseFloat(container.style.width) || container.offsetWidth,
-        height: Number.parseFloat(container.style.height) || container.offsetHeight,
+      const from: TMeasuredSize = {
+        width: container.offsetWidth,
+        height: container.offsetHeight,
       }
       const { axis: currentAxis } = latestOptions.current
       const widthChanged = animatesWidth(currentAxis) && from.width !== target.width

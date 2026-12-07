@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "sigma",
-  "description": "A sum.",
-  "keywords": ["sigma", "math"],
-  "categories": ["code"],
-  "aliases": [],
-  "useCases": []
-}

@@ -4,34 +4,21 @@ import { forwardRef, type InputHTMLAttributes, type ReactNode, useId } from 'rea
 import { Minus, Plus } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import { omitUndefined } from '../../internal/helpers/omit-undefined.js'
-import { useLocale } from '../../internal/i18n/context.js'
-import { useMessages } from '../../internal/i18n/messages.js'
 import { Button } from '../button/button.js'
 import { Field } from '../field/field.js'
-
-import { messages } from './messages.js'
 
 import './number-field.css'
 
 /** Props for an input of numbers with buttons that step the value, and an optional label and help. */
-export type NumberFieldProps = Omit<
+export type TNumberFieldProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,
   'defaultValue' | 'max' | 'min' | 'onChange' | 'size' | 'step' | 'type' | 'value'
 > & {
-  /**
-   * Lets the mouse wheel step the value while the field has the focus. Defaults to `false`.
-   * @default `false`
-   */
+  /** Lets the mouse wheel step the value while the field has the focus. Defaults to `false`. */
   allowWheelScrub?: boolean | undefined
-  /**
-   * Where the step buttons are: one at each side, both after the number, or none. Defaults to `sides`.
-   * @default `'sides'`
-   */
+  /** Where the step buttons are: one at each side, both after the number, or none. Defaults to `sides`. */
   controls?: 'sides' | 'end' | 'none' | undefined
-  /**
-   * Name of the button that lowers the value. Defaults to `Decrease`, translated.
-   * @default The word for `'Decrease'` in the language
-   */
+  /** Name of the button that lowers the value. Defaults to `Decrease`. */
   decrementLabel?: string | undefined
   /** Number at the start, in uncontrolled mode. */
   defaultValue?: number | undefined
@@ -41,27 +28,15 @@ export type NumberFieldProps = Omit<
   error?: ReactNode | undefined
   /** How the number is written, such as a currency or a percent. */
   format?: Intl.NumberFormatOptions | undefined
-  /**
-   * Name of the button that raises the value. Defaults to `Increase`, translated.
-   * @default The word for `'Increase'` in the language
-   */
+  /** Name of the button that raises the value. Defaults to `Increase`. */
   incrementLabel?: string | undefined
-  /**
-   * Marks the field as invalid even when no error is displayed.
-   * @default `false`
-   */
+  /** Marks the field as invalid even when no error is displayed. */
   invalid?: boolean | undefined
   /** Visible label of the field. */
   label?: ReactNode | undefined
-  /**
-   * How much Page Up, Page Down, and Shift with the arrows change the value. Defaults to `10`.
-   * @default `10`
-   */
+  /** How much Page Up, Page Down, and Shift with the arrows change the value. Defaults to `10`. */
   largeStep?: number | undefined
-  /**
-   * Language and region used to write and read the number. Defaults to the browser's.
-   * @default The browser's
-   */
+  /** Language and region used to write and read the number. Defaults to the browser's. */
   locale?: Intl.LocalesArgument | undefined
   /** Highest number allowed. */
   max?: number | undefined
@@ -71,15 +46,9 @@ export type NumberFieldProps = Omit<
   onValueChange?: ((value: number | null) => void) | undefined
   /** Called when people finish changing the number: they leave the field or release a button. */
   onValueCommitted?: ((value: number | null) => void) | undefined
-  /**
-   * How much the arrows change the value while Alt is held. Defaults to `0.1`.
-   * @default `0.1`
-   */
+  /** How much the arrows change the value while Alt is held. Defaults to `0.1`. */
   smallStep?: number | undefined
-  /**
-   * How much the buttons and the arrows change the value. Defaults to `1`.
-   * @default `1`
-   */
+  /** How much the buttons and the arrows change the value. Defaults to `1`. */
   step?: number | undefined
   /** Number in controlled mode. `null` is an empty field. */
   value?: number | null | undefined
@@ -90,12 +59,12 @@ export type NumberFieldProps = Omit<
  * `format` and the `locale` given, kept between `min` and `max`, and changed with the arrow keys.
  * It forwards its ref to the native input. It is built on Base UI.
  */
-export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(function NumberField(
+export const NumberField = forwardRef<HTMLInputElement, TNumberFieldProps>(function NumberField(
   {
     allowWheelScrub,
     className,
     controls = 'sides',
-    decrementLabel: decrementLabelProp,
+    decrementLabel = 'Decrease',
     defaultValue,
     description,
     disabled,
@@ -103,11 +72,11 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(functi
     form,
     format,
     id,
-    incrementLabel: incrementLabelProp,
+    incrementLabel = 'Increase',
     invalid = false,
     label,
     largeStep,
-    locale: localeProp,
+    locale,
     max,
     min,
     name,
@@ -122,12 +91,6 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(functi
   },
   ref,
 ) {
-  const providedLocale = useLocale()
-  const locale = localeProp ?? providedLocale
-  const text = useMessages(messages)
-  const decrementLabel = decrementLabelProp ?? text.decrease
-  const incrementLabel = incrementLabelProp ?? text.increase
-
   const generatedId = useId()
   const inputId = id ?? generatedId
   const invalidState = invalid || Boolean(error)
@@ -161,7 +124,7 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(functi
   )
 
   return (
-    <Field
+    <Field.Root
       data-invalid={invalidState || undefined}
       data-readonly={readOnly ? true : undefined}
       disabled={disabled}
@@ -217,6 +180,6 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(functi
           {error}
         </Field.Error>
       )}
-    </Field>
+    </Field.Root>
   )
 })

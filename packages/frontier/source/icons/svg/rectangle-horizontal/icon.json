@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "rectangle-horizontal",
-  "description": "A wide rectangle.",
-  "keywords": ["rectangle horizontal", "shape"],
-  "categories": ["shapes"],
-  "aliases": [],
-  "useCases": []
-}

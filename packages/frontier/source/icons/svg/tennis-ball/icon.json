@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "tennis-ball",
-  "description": "A tennis ball.",
-  "keywords": ["tennis ball", "sport"],
-  "categories": ["objects"],
-  "aliases": [],
-  "useCases": []
-}

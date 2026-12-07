@@ -1,19 +1,16 @@
 import type { ReactNode } from 'react'
 
-interface AccordionBaseProps {
+interface TAccordionBaseProps {
   /** Accordion items, rendered with `Accordion.Item`. */
   children: ReactNode
   /** Additional CSS class for the root element. */
   className?: string | undefined
-  /**
-   * Disables every item. Defaults to `false`.
-   * @default `false`
-   */
+  /** Disables every item. Defaults to `false`. */
   disabled?: boolean | undefined
 }
 
 /** Props for {@link Accordion} in single mode, where at most one item is expanded. */
-export type AccordionSingleProps = AccordionBaseProps & {
+export type TAccordionSingleProps = TAccordionBaseProps & {
   type: 'single'
   /**
    * TValue of the expanded item, or `null` when none is expanded. Omit the
@@ -27,27 +24,21 @@ export type AccordionSingleProps = AccordionBaseProps & {
 }
 
 /** Props for {@link Accordion} in multiple mode, where any number of items may be expanded. */
-export type AccordionMultipleProps = AccordionBaseProps & {
-  /**
-   * Whether one item or several can be open.
-   */
+export type TAccordionMultipleProps = TAccordionBaseProps & {
   type: 'multiple'
   /** Values of the expanded items. Omit the prop to let the accordion manage its own state. */
   value?: string[] | undefined
-  /**
-   * Expanded items in uncontrolled mode. Defaults to `[]`.
-   * @default `null`, or `[]`
-   */
+  /** Expanded items in uncontrolled mode. Defaults to `[]`. */
   defaultValue?: string[] | undefined
   /** Called with the values of all expanded items after each change. */
   onValueChange?: ((value: string[]) => void) | undefined
 }
 
 /** Props for {@link Accordion}. */
-export type AccordionProps = AccordionSingleProps | AccordionMultipleProps
+export type TAccordionProps = TAccordionSingleProps | TAccordionMultipleProps
 
 /** Props for `Accordion.Item`. */
-export interface AccordionItemProps {
+export interface TAccordionItemProps {
   /** Content shown when the item is expanded. */
   children: ReactNode
   /** Trigger label. */
@@ -56,9 +47,6 @@ export interface AccordionItemProps {
   value: string
   /** Additional CSS class for the item element. */
   className?: string | undefined
-  /**
-   * Prevents the item from being toggled. Defaults to `false`.
-   * @default `false`
-   */
+  /** Prevents the item from being toggled. Defaults to `false`. */
   disabled?: boolean | undefined
 }

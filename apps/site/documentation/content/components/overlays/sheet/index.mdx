@@ -1,7 +1,6 @@
 ---
 title: Sheet
 description: A panel that slides in from an edge of the screen, for a longer task or for more detail than a dialog holds.
-tags: [drawer, side panel, bottom sheet]
 ---
 
 ## Usage
@@ -29,34 +28,13 @@ export function Example() {
 
 Use a sheet for a task or a set of options that needs more room than a [dialog](/documentation/components/dialog), while the page stays in sight behind it. It has the same parts as a dialog. `side` on the root chooses the edge it comes from.
 
-## Anatomy
-
-```tsx
-<Sheet>
-  <Sheet.Trigger />
-  <Sheet.Content>
-    <Sheet.Header>
-      <Sheet.Title />
-      <Sheet.Description />
-    </Sheet.Header>
-    <Sheet.Footer>
-      <Sheet.Close />
-    </Sheet.Footer>
-  </Sheet.Content>
-</Sheet>
-```
-
 ## Examples
 
 ### Default
 
-The page stays behind it while people finish the task, and they return to the same place when it closes.
-
 <Demo name="default" />
 
 ### Sides
-
-`side` sets which edge it comes from.
 
 <Demo name="sides" />
 
@@ -72,13 +50,19 @@ Pass `open` and `onOpenChange` to keep the open state in your component.
 
 <Demo name="controlled" />
 
-## Parts
+## API reference
 
 ### Sheet
 
 Holds the open state and shares it with its parts. It renders no element of its own.
 
-<ApiProps of="Sheet" />
+| Prop           | Type                                     | Default   | Description                                              |
+| -------------- | ---------------------------------------- | --------- | -------------------------------------------------------- |
+| `open`         | `boolean`                                | —         | Whether the sheet is open, in controlled mode.           |
+| `defaultOpen`  | `boolean`                                | `false`   | Whether the sheet starts open.                           |
+| `onOpenChange` | `(open: boolean) => void`                | —         | Called with the requested state when it opens or closes. |
+| `side`         | `'right' \| 'left' \| 'top' \| 'bottom'` | `'right'` | Edge the sheet slides in from.                           |
+| `children`     | `ReactNode`                              | —         | The parts of the sheet.                                  |
 
 ### Sheet.Trigger
 
@@ -88,7 +72,11 @@ Opens the sheet. Pass one element and it keeps its attributes and its `onClick`.
 
 Renders the panel and the backdrop behind it. It accepts the attributes of a `<div>`.
 
-<ApiProps of="Sheet.Content" />
+| Prop                   | Type                             | Default    | Description                                    |
+| ---------------------- | -------------------------------- | ---------- | ---------------------------------------------- |
+| `size`                 | `'small' \| 'medium' \| 'large'` | `'medium'` | Width, or height for a top or bottom sheet.    |
+| `showCloseButton`      | `boolean`                        | `true`     | Shows a close button in the corner.            |
+| `closeOnBackdropClick` | `boolean`                        | `true`     | Closes the sheet when the backdrop is pressed. |
 
 ### Sheet.Header, Sheet.Footer
 
@@ -101,17 +89,6 @@ Render the title and the description, and name the sheet for assistive technolog
 ### Sheet.Close
 
 Renders a button that closes the sheet. It accepts the props of a button, and its type is always `button`.
-
-## Types
-
-<ApiTypes />
-
-## Keyboard
-
-| Key    | Action                 |
-| ------ | ---------------------- |
-| Escape | Close                  |
-| Tab    | Moves inside the sheet |
 
 ## Accessibility
 

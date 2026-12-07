@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "user-check",
-  "description": "A person who is confirmed.",
-  "keywords": ["user check", "person", "account"],
-  "categories": ["people"],
-  "aliases": [],
-  "useCases": []
-}

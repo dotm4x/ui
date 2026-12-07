@@ -1,4 +1,4 @@
-import type { CreditCardBrand } from '../types.js'
+import type { TCreditCardBrand } from '../types.js'
 
 function startsWithRange(digits: string, length: number, from: number, to: number): boolean {
   const prefix = Number(digits.slice(0, length))
@@ -9,7 +9,7 @@ function startsWithRange(digits: string, length: number, from: number, to: numbe
  * Reads the card network from the leading digits of a card number. Returns
  * `generic` when the number is too short or belongs to no supported network.
  */
-export function detectCreditCardBrand(number: string): CreditCardBrand {
+export function detectCreditCardBrand(number: string): TCreditCardBrand {
   const digits = number.replace(/\D/g, '')
 
   if (digits.startsWith('4')) return 'visa'

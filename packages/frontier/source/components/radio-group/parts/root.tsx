@@ -2,9 +2,9 @@ import { forwardRef, useId, useState } from 'react'
 
 import { selectEdgeRadioOnKeyDown } from '../../../internal/helpers/radio-edge-keys.js'
 import { radioGroupContext } from '../context.js'
-import type { RadioGroupProps } from '../types.js'
+import type { TRadioGroupProps } from '../types.js'
 
-export const RadioGroupRoot = forwardRef<HTMLFieldSetElement, RadioGroupProps>(
+export const RadioGroupRoot = forwardRef<HTMLFieldSetElement, TRadioGroupProps>(
   function RadioGroupRoot(
     {
       className,

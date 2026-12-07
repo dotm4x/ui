@@ -1,19 +1,6 @@
-import type { IconOwnMotion } from '../../types.js'
+import type { TIconOwnMotion } from '../../types.js'
 
-export const ownMotion: IconOwnMotion = {
-  // The arc turns and the head follows.
-  animation: [
-    {
-      parts: [0],
-      origin: '12px 12px',
-      keyframes: { transform: ['rotate(0deg)', 'rotate(-30deg)', 'rotate(8deg)', 'rotate(0deg)'] },
-      duration: 0.7,
-    },
-    {
-      parts: [1],
-      origin: '12px 12px',
-      keyframes: { transform: ['rotate(0deg)', 'rotate(-30deg)', 'rotate(8deg)', 'rotate(0deg)'] },
-      duration: 0.7,
-    },
-  ],
+export const ownMotion: TIconOwnMotion = {
+  // The arrow runs a full turn forward.
+  animation: [{ keyframes: { transform: ['rotate(0deg)', 'rotate(360deg)'] } }],
 }

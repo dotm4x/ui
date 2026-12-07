@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "circle-dot",
-  "description": "A point of focus.",
-  "keywords": ["circle dot", "circle"],
-  "categories": ["status"],
-  "aliases": [],
-  "useCases": []
-}

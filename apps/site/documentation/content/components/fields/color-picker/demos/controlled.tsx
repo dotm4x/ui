@@ -1,23 +1,26 @@
-import { ColorPicker } from '@rayscale/frontier'
+import { Button, ColorPicker } from '@rayscale/frontier'
 import { useState } from 'react'
 
-export default function Demo() {
-  const [value, setValue] = useState('')
+export default function Controlled() {
+  const [color, setColor] = useState('#2563eb')
 
   return (
-    <div style={{ display: 'grid', gap: 'var(--frontier-spacing-4)', width: 'min(100%, 22rem)' }}>
-      <ColorPicker
-        format="oklch"
-        label="Accent"
-        placeholder="No accent"
-        value={value}
-        onValueChange={setValue}
-      />
-      <ColorPicker
-        description="Used behind text."
-        error={value ? undefined : 'Choose an accent first.'}
-        label="Background"
-      />
-    </div>
+    <ColorPicker.Root value={color} onValueChange={setColor}>
+      <div style={{ display: 'grid', gap: '1rem', width: '16rem' }}>
+        <ColorPicker.Area />
+        <ColorPicker.Slider channel="hue" />
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <span>{color}</span>
+          <Button
+            variant="outline"
+            onClick={() => {
+              setColor('#ef4444')
+            }}
+          >
+            Reset to red
+          </Button>
+        </div>
+      </div>
+    </ColorPicker.Root>
   )
 }

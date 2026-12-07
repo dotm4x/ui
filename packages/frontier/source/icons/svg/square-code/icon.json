@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "square-code",
-  "description": "A code box.",
-  "keywords": ["square code", "source"],
-  "categories": ["shapes"],
-  "aliases": ["code-square"],
-  "useCases": []
-}

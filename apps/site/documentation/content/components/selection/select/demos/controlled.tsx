@@ -6,7 +6,7 @@ export default function Controlled() {
 
   return (
     <>
-      <Select value={value} onValueChange={setValue}>
+      <Select.Root value={value} onValueChange={setValue}>
         <Select.Label>Fruit</Select.Label>
         <Select.Trigger>
           <Select.Value placeholder="Pick a fruit" />
@@ -19,7 +19,7 @@ export default function Controlled() {
             <Select.Item value="cherry">Cherry</Select.Item>
           </Select.List>
         </Select.Content>
-      </Select>
+      </Select.Root>
       <p>Selected: {value ?? 'none'}</p>
     </>
   )

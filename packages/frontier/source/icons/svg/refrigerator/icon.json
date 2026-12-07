@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "refrigerator",
-  "description": "A fridge.",
-  "keywords": ["refrigerator", "kitchen"],
-  "categories": ["objects"],
-  "aliases": [],
-  "useCases": []
-}

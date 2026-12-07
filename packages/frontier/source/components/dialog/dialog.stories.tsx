@@ -9,7 +9,7 @@ import { Popover } from '../popover/index.js'
 import { Select } from '../select/index.js'
 import { Tooltip } from '../tooltip/index.js'
 
-import { Dialog, type DialogSize } from './dialog.js'
+import { Dialog, type TDialogSize } from './dialog.js'
 
 const meta = {
   parameters: {
@@ -22,7 +22,7 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
 function ControlledDialog() {
   const [open, setOpen] = useState(false)
@@ -135,9 +135,9 @@ function FormDialog() {
   )
 }
 
-const sizes: DialogSize[] = ['small', 'medium', 'large']
+const sizes: TDialogSize[] = ['small', 'medium', 'large']
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: {
     docs: {
       description: {
@@ -165,7 +165,7 @@ export const Default: StoryCase = {
   ),
 }
 
-export const Confirmation: StoryCase = {
+export const Confirmation: TStory = {
   parameters: {
     docs: {
       description: {
@@ -176,7 +176,7 @@ export const Confirmation: StoryCase = {
   render: () => <ConfirmationDialog />,
 }
 
-export const Form: StoryCase = {
+export const Form: TStory = {
   parameters: {
     docs: {
       description: {
@@ -187,7 +187,7 @@ export const Form: StoryCase = {
   render: () => <FormDialog />,
 }
 
-export const Scrollable: StoryCase = {
+export const Scrollable: TStory = {
   parameters: {
     docs: {
       description: {
@@ -221,7 +221,7 @@ export const Scrollable: StoryCase = {
   ),
 }
 
-export const Sizes: StoryCase = {
+export const Sizes: TStory = {
   parameters: {
     docs: {
       description: {
@@ -251,7 +251,7 @@ export const Sizes: StoryCase = {
   ),
 }
 
-export const CustomStyling: StoryCase = {
+export const CustomStyling: TStory = {
   parameters: {
     docs: {
       description: {
@@ -287,7 +287,7 @@ export const CustomStyling: StoryCase = {
   ),
 }
 
-export const Controlled: StoryCase = {
+export const Controlled: TStory = {
   parameters: {
     docs: {
       description: {
@@ -310,7 +310,7 @@ function PopupsDialog() {
           <Dialog.Description>Every popup opens above the dialog.</Dialog.Description>
         </Dialog.Header>
         <div style={{ display: 'grid', gap: '1rem' }}>
-          <Select defaultValue="team">
+          <Select.Root defaultValue="team">
             <Select.Label>Plan</Select.Label>
             <Select.Trigger>
               <Select.Value />
@@ -323,7 +323,7 @@ function PopupsDialog() {
                 <Select.Item value="company">Company</Select.Item>
               </Select.List>
             </Select.Content>
-          </Select>
+          </Select.Root>
           <div style={{ display: 'flex', gap: '0.5rem' }}>
             <DropdownMenu>
               <DropdownMenu.Trigger>
@@ -353,7 +353,7 @@ function PopupsDialog() {
   )
 }
 
-export const WithPopups: StoryCase = {
+export const WithPopups: TStory = {
   parameters: {
     docs: {
       description: {

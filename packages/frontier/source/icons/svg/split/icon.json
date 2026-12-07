@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "split",
-  "description": "Divides in two.",
-  "keywords": ["split", "branch"],
-  "categories": ["actions"],
-  "aliases": [],
-  "useCases": []
-}

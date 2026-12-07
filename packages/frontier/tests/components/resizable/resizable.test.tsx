@@ -4,9 +4,9 @@ import { describe, expect, it } from 'vitest'
 
 import { Resizable } from '../../../source/components/resizable/index.js'
 
-function renderGroup(props: Parameters<typeof Resizable>[0] = {}) {
+function renderGroup(props: Parameters<typeof Resizable.Root>[0] = {}) {
   return render(
-    <Resizable aria-label="Workspace" {...props}>
+    <Resizable.Root aria-label="Workspace" {...props}>
       <Resizable.Panel id="one" defaultSize={50} minSize={20} data-testid="one">
         One
       </Resizable.Panel>
@@ -14,7 +14,7 @@ function renderGroup(props: Parameters<typeof Resizable>[0] = {}) {
       <Resizable.Panel id="two" defaultSize={50} minSize={20} data-testid="two">
         Two
       </Resizable.Panel>
-    </Resizable>,
+    </Resizable.Root>,
   )
 }
 
@@ -33,11 +33,11 @@ describe('Resizable', () => {
     expect(screen.getByRole('separator')).toHaveAttribute('aria-orientation', 'vertical')
 
     rerender(
-      <Resizable orientation="vertical">
+      <Resizable.Root orientation="vertical">
         <Resizable.Panel defaultSize={50}>One</Resizable.Panel>
         <Resizable.Handle />
         <Resizable.Panel defaultSize={50}>Two</Resizable.Panel>
-      </Resizable>,
+      </Resizable.Root>,
     )
 
     expect(screen.getByRole('separator')).toHaveAttribute('aria-orientation', 'horizontal')
@@ -57,11 +57,11 @@ describe('Resizable', () => {
     expect(container.querySelector('.frontier-resizable__grip')).not.toBeInTheDocument()
 
     rerender(
-      <Resizable>
+      <Resizable.Root>
         <Resizable.Panel defaultSize={50}>One</Resizable.Panel>
         <Resizable.Handle grip />
         <Resizable.Panel defaultSize={50}>Two</Resizable.Panel>
-      </Resizable>,
+      </Resizable.Root>,
     )
 
     expect(container.querySelector('.frontier-resizable__grip')).toHaveAttribute(
@@ -72,11 +72,11 @@ describe('Resizable', () => {
 
   it('marks a disabled handle as disabled', () => {
     render(
-      <Resizable>
+      <Resizable.Root>
         <Resizable.Panel defaultSize={50}>One</Resizable.Panel>
         <Resizable.Handle disabled />
         <Resizable.Panel defaultSize={50}>Two</Resizable.Panel>
-      </Resizable>,
+      </Resizable.Root>,
     )
 
     const handle = screen.getByRole('separator')
@@ -88,13 +88,13 @@ describe('Resizable', () => {
     const panelRef = createRef<HTMLDivElement>()
     const handleRef = createRef<HTMLDivElement>()
     render(
-      <Resizable ref={rootRef} aria-label="Editor">
+      <Resizable.Root ref={rootRef} aria-label="Editor">
         <Resizable.Panel ref={panelRef} defaultSize={50} data-testid="panel">
           One
         </Resizable.Panel>
         <Resizable.Handle ref={handleRef} aria-label="Resize editor" />
         <Resizable.Panel defaultSize={50}>Two</Resizable.Panel>
-      </Resizable>,
+      </Resizable.Root>,
     )
 
     expect(rootRef.current).toHaveAttribute('aria-label', 'Editor')

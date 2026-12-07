@@ -1,11 +1,10 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "allowImportingTsExtensions": true,
     "lib": ["ES2022", "DOM"],
     "module": "ESNext",
     "resolveJsonModule": true,
     "types": ["node"]
   },
-  "include": ["source", "tests", "scripts/extract-api.d.mts"]
+  "include": ["source", "tests"]
 }

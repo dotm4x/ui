@@ -1,6 +1,6 @@
-import type { Theme } from './theme.ts'
+import type { TTheme } from './theme.js'
 
-function accent(light: string, dark: string, onDark: string): Pick<Theme, 'dark' | 'light'> {
+function accent(light: string, dark: string, onDark: string): Pick<TTheme, 'dark' | 'light'> {
   const set = (color: string, on: string, toward: string) => ({
     '--frontier-color-primary': color,
     '--frontier-color-on-primary': on,
@@ -12,13 +12,13 @@ function accent(light: string, dark: string, onDark: string): Pick<Theme, 'dark'
   return { light: set(light, '#ffffff', 'black'), dark: set(dark, onDark, 'white') }
 }
 
-export interface Accent {
+export interface TAccent {
   name: string
   swatch: string
-  colors: Pick<Theme, 'dark' | 'light'>
+  colors: Pick<TTheme, 'dark' | 'light'>
 }
 
-export const accents: readonly Accent[] = [
+export const accents: readonly TAccent[] = [
   { name: 'Ink', swatch: '#171717', colors: { light: {}, dark: {} } },
   { name: 'Blue', swatch: '#1d4ed8', colors: accent('#1d4ed8', '#7ab0ff', '#0b1220') },
   { name: 'Violet', swatch: '#6d28d9', colors: accent('#6d28d9', '#b794ff', '#170b2e') },
@@ -29,14 +29,14 @@ export const accents: readonly Accent[] = [
 ]
 
 /** An accent of any color the visitor picks. */
-export function customAccent(color: string): Pick<Theme, 'dark' | 'light'> {
+export function customAccent(color: string): Pick<TTheme, 'dark' | 'light'> {
   return accent(color, `color-mix(in srgb, ${color}, white 45%)`, '#0b0b0b')
 }
 
 const accentTokens = Object.keys(accents[1]?.colors.light ?? {})
 
 /** The theme with another accent, keeping every other choice. */
-export function withAccent(theme: Theme, colors: Pick<Theme, 'dark' | 'light'>): Theme {
+export function withAccent(theme: TTheme, colors: Pick<TTheme, 'dark' | 'light'>): TTheme {
   const without = (values: { [token: string]: string }) =>
     Object.fromEntries(Object.entries(values).filter(([token]) => !accentTokens.includes(token)))
 
@@ -61,12 +61,12 @@ const durations = (values: readonly string[]) =>
   scale('duration', ['fast', 'base', 'medium', 'slow', 'enter', 'exit'], values)
 
 /** A quick choice: the variables each of its answers sets. An empty answer is Frontier's own. */
-export interface Choice {
+export interface TChoice {
   label: string
   options: readonly { label: string; value: string; tokens: { [token: string]: string } }[]
 }
 
-export const corners: Choice = {
+export const corners: TChoice = {
   label: 'Corners',
   options: [
     { label: 'None', value: 'none', tokens: radii(['0', '0', '0', '0', '0', '0', '0']) },
@@ -84,10 +84,10 @@ export const corners: Choice = {
   ],
 }
 
-export const typefaces: Choice = {
+export const typefaces: TChoice = {
   label: 'Typeface',
   options: [
-    { label: 'Geist', value: 'default', tokens: {} },
+    { label: 'Outfit', value: 'default', tokens: {} },
     {
       label: 'System',
       value: 'system',
@@ -106,16 +106,16 @@ export const typefaces: Choice = {
   ],
 }
 
-export const density: Choice = {
+export const density: TChoice = {
   label: 'Density',
   options: [
-    { label: 'Compact', value: 'compact', tokens: heights(['1.5rem', '1.75rem', '2rem']) },
+    { label: 'Compact', value: 'compact', tokens: heights(['1.75rem', '2.125rem', '2.5rem']) },
     { label: 'Normal', value: 'default', tokens: {} },
-    { label: 'Roomy', value: 'roomy', tokens: heights(['2rem', '2.5rem', '2.75rem']) },
+    { label: 'Roomy', value: 'roomy', tokens: heights(['2.25rem', '2.875rem', '3.25rem']) },
   ],
 }
 
-export const shadows: Choice = {
+export const shadows: TChoice = {
   label: 'Shadows',
   options: [
     {
@@ -140,7 +140,7 @@ export const shadows: Choice = {
   ],
 }
 
-export const motion: Choice = {
+export const motion: TChoice = {
   label: 'Motion',
   options: [
     {
@@ -160,7 +160,7 @@ export const motion: Choice = {
 const choices = [corners, typefaces, density, shadows, motion]
 
 /** Which answer of a choice the theme holds, or nothing when it was set by hand. */
-export function answerOf(theme: Theme, choice: Choice): string | undefined {
+export function answerOf(theme: TTheme, choice: TChoice): string | undefined {
   const names = new Set(choice.options.flatMap((option) => Object.keys(option.tokens)))
   const held = [...names].filter((name) => theme.shared[name] !== undefined)
 
@@ -172,7 +172,7 @@ export function answerOf(theme: Theme, choice: Choice): string | undefined {
 }
 
 /** The theme with another answer to one choice. */
-export function withAnswer(theme: Theme, choice: Choice, value: string): Theme {
+export function withAnswer(theme: TTheme, choice: TChoice, value: string): TTheme {
   const names = new Set(choice.options.flatMap((option) => Object.keys(option.tokens)))
   const rest = Object.fromEntries(
     Object.entries(theme.shared).filter(([token]) => !names.has(token)),
@@ -183,11 +183,11 @@ export function withAnswer(theme: Theme, choice: Choice, value: string): Theme {
 }
 
 /** `color` is the name of one of the accents, or any hex color that holds white text. */
-function preset(name: string, color: string, answers: readonly [Choice, string][]): Theme {
+function preset(name: string, color: string, answers: readonly [TChoice, string][]): TTheme {
   const colors = color.startsWith('#')
     ? customAccent(color)
     : (accents.find((item) => item.name === color)?.colors ?? { light: {}, dark: {} })
-  const start: Theme = { name, light: {}, dark: {}, shared: {} }
+  const start: TTheme = { name, light: {}, dark: {}, shared: {} }
 
   return answers.reduce(
     (theme, [choice, value]) => withAnswer(theme, choice, value),
@@ -195,18 +195,18 @@ function preset(name: string, color: string, answers: readonly [Choice, string][
   )
 }
 
-export interface CatalogTheme {
-  theme: Theme
+export interface TCatalogTheme {
+  theme: TTheme
   description: string
   tags: readonly string[]
 }
 
-function entry(description: string, tags: readonly string[], theme: Theme): CatalogTheme {
+function entry(description: string, tags: readonly string[], theme: TTheme): TCatalogTheme {
   return { description, tags, theme }
 }
 
 /** The themes the site offers. They are written here: there is nothing to upload to yet. */
-export const catalog: readonly CatalogTheme[] = [
+export const catalog: readonly TCatalogTheme[] = [
   entry('The theme Frontier ships with.', ['Minimal'], preset('frontier', 'Ink', [])),
   entry(
     'A calm blue for products people keep open.',
@@ -287,10 +287,10 @@ export const catalog: readonly CatalogTheme[] = [
   ),
 ]
 
-export const presets: readonly Theme[] = catalog.map(({ theme }) => theme)
+export const presets: readonly TTheme[] = catalog.map(({ theme }) => theme)
 
 /** The themes with the tag, if one is given, whose name, description or tags hold the words. */
-export function findThemes(query: string, tag: string | null): readonly CatalogTheme[] {
+export function findThemes(query: string, tag: string | null): readonly TCatalogTheme[] {
   const words = query.trim().toLowerCase()
 
   return catalog.filter(
@@ -301,9 +301,9 @@ export function findThemes(query: string, tag: string | null): readonly CatalogT
 }
 
 /** The themes that share the most tags with one, the catalogue order breaking ties. */
-export function relatedThemes(name: string, limit = 3): readonly CatalogTheme[] {
+export function relatedThemes(name: string, limit = 3): readonly TCatalogTheme[] {
   const tags = catalog.find(({ theme }) => theme.name === name)?.tags ?? []
-  const shared = (item: CatalogTheme) => item.tags.filter((tag) => tags.includes(tag)).length
+  const shared = (item: TCatalogTheme) => item.tags.filter((tag) => tags.includes(tag)).length
 
   return catalog
     .filter((item) => item.theme.name !== name && shared(item) > 0)
@@ -312,7 +312,7 @@ export function relatedThemes(name: string, limit = 3): readonly CatalogTheme[] 
 }
 
 /** A theme made of an answer to every choice, picked by `pick`, which gives a number below 1. */
-export function shuffled(name: string, pick: () => number): Theme {
+export function shuffled(name: string, pick: () => number): TTheme {
   const one = <TItem>(items: readonly TItem[]) => items[Math.floor(pick() * items.length)]
   const start = withAccent(
     { name, light: {}, dark: {}, shared: {} },

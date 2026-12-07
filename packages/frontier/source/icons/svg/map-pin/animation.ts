@@ -1,20 +1,26 @@
-import type { IconOwnMotion } from '../../types.js'
+import type { TIconOwnMotion } from '../../types.js'
 
-export const ownMotion: IconOwnMotion = {
+export const ownMotion: TIconOwnMotion = {
   // The pin drops into place.
   animation: [
     {
-      parts: [0],
-      origin: '12px 12px',
-      keyframes: { transform: ['scale(1)', 'scale(0.94)', 'scale(1.03)', 'scale(1)'] },
-      duration: 0.6,
+      keyframes: {
+        transform: [
+          'translate(0px, 0px)',
+          'translate(0px, -5px)',
+          'translate(0px, 0px)',
+          'translate(0px, -1.5px)',
+          'translate(0px, 0px)',
+        ],
+      },
+      duration: 0.75,
     },
     {
       parts: [1],
-      origin: '12.0px 10.0px',
-      keyframes: { transform: ['scale(1)', 'scale(0.82)', 'scale(1.12)', 'scale(1)'] },
-      delay: 0.12,
-      duration: 0.6,
+      keyframes: { transform: ['scale(1)', 'scale(0.3)', 'scale(1.4)', 'scale(1)'] },
+      origin: '12px 10px',
+      delay: 0.45,
+      duration: 0.5,
     },
   ],
 }

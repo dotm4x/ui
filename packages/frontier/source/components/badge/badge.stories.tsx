@@ -2,9 +2,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { Check, CircleHelp, Clock, Info, Sparkles, TriangleAlert } from '../../icons/index.js'
 
-import { Badge, type BadgeVariant } from './badge.js'
+import { Badge, type TBadgeVariant } from './badge.js'
 
-const variants: BadgeVariant[] = [
+const variants: TBadgeVariant[] = [
   'default',
   'secondary',
   'outline',
@@ -42,9 +42,9 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: {
     docs: {
       description: {
@@ -54,7 +54,7 @@ export const Default: StoryCase = {
   },
 }
 
-export const Variants: StoryCase = {
+export const Variants: TStory = {
   parameters: {
     docs: {
       description: {
@@ -73,7 +73,7 @@ export const Variants: StoryCase = {
   ),
 }
 
-export const Sizes: StoryCase = {
+export const Sizes: TStory = {
   parameters: {
     docs: {
       description: {
@@ -89,7 +89,7 @@ export const Sizes: StoryCase = {
   ),
 }
 
-export const Icons: StoryCase = {
+export const Icons: TStory = {
   parameters: {
     docs: {
       description: {
@@ -118,7 +118,7 @@ export const Icons: StoryCase = {
   ),
 }
 
-export const Icon: StoryCase = {
+export const Icon: TStory = {
   parameters: {
     docs: {
       description: {
@@ -137,7 +137,7 @@ export const Icon: StoryCase = {
   },
 }
 
-export const Collection: StoryCase = {
+export const Collection: TStory = {
   parameters: {
     docs: {
       description: {
@@ -158,7 +158,7 @@ export const Collection: StoryCase = {
   ),
 }
 
-export const Modes: StoryCase = {
+export const Modes: TStory = {
   parameters: {
     docs: {
       description: {

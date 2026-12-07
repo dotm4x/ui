@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "arrows-from-axis-horizontal",
-  "description": "Arrows from an axis.",
-  "keywords": ["arrows from axis horizontal", "axis"],
-  "categories": ["arrows"],
-  "aliases": [],
-  "useCases": []
-}

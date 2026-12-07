@@ -24,12 +24,12 @@ const meta = {
     },
     size: {
       control: 'inline-radio',
-      options: ['small', 'medium', 'large'],
+      options: ['compact', 'default', 'spacious'],
     },
   },
   args: {
     variant: 'default',
-    size: 'medium',
+    size: 'default',
   },
   decorators: [(story) => <div style={{ width: 480, maxWidth: '100%' }}>{story()}</div>],
   render: (args) => (
@@ -47,9 +47,9 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: {
     docs: {
       description: {
@@ -59,7 +59,7 @@ export const Default: StoryCase = {
   },
 }
 
-export const Action: StoryCase = {
+export const Action: TStory = {
   parameters: {
     docs: {
       description: {
@@ -86,7 +86,7 @@ export const Action: StoryCase = {
   ),
 }
 
-export const Actions: StoryCase = {
+export const Actions: TStory = {
   parameters: {
     docs: {
       description: {
@@ -116,7 +116,7 @@ export const Actions: StoryCase = {
   ),
 }
 
-export const Search: StoryCase = {
+export const Search: TStory = {
   parameters: {
     docs: {
       description: {
@@ -141,7 +141,7 @@ export const Search: StoryCase = {
   ),
 }
 
-export const Illustration: StoryCase = {
+export const Illustration: TStory = {
   parameters: {
     docs: {
       description: {
@@ -172,7 +172,7 @@ export const Illustration: StoryCase = {
   ),
 }
 
-export const Team: StoryCase = {
+export const Team: TStory = {
   parameters: {
     docs: {
       description: {
@@ -214,7 +214,7 @@ export const Team: StoryCase = {
   ),
 }
 
-export const Outline: StoryCase = {
+export const Outline: TStory = {
   parameters: {
     docs: {
       description: {
@@ -241,7 +241,7 @@ export const Outline: StoryCase = {
   ),
 }
 
-export const Surface: StoryCase = {
+export const Surface: TStory = {
   parameters: {
     docs: {
       description: {
@@ -265,7 +265,7 @@ export const Surface: StoryCase = {
   ),
 }
 
-export const Compact: StoryCase = {
+export const Compact: TStory = {
   parameters: {
     docs: {
       description: {
@@ -274,7 +274,7 @@ export const Compact: StoryCase = {
     },
   },
   args: {
-    size: 'small',
+    size: 'compact',
     variant: 'outline',
   },
   render: (args) => (
@@ -295,7 +295,7 @@ export const Compact: StoryCase = {
   ),
 }
 
-export const Spacious: StoryCase = {
+export const Spacious: TStory = {
   parameters: {
     docs: {
       description: {
@@ -304,7 +304,7 @@ export const Spacious: StoryCase = {
     },
   },
   args: {
-    size: 'large',
+    size: 'spacious',
   },
   render: (args) => (
     <Empty {...args}>
@@ -326,7 +326,7 @@ export const Spacious: StoryCase = {
   ),
 }
 
-export const InsideCard: StoryCase = {
+export const InsideCard: TStory = {
   parameters: { docs: { description: { story: 'Shows the inside card example of the empty.' } } },
   decorators: [
     (story: () => ReactNode): ReactElement => (
@@ -340,7 +340,7 @@ export const InsideCard: StoryCase = {
         <Card.Description>Folders shared with you by teammates.</Card.Description>
       </Card.Header>
       <Card.Content>
-        <Empty size="small">
+        <Empty size="compact">
           <Empty.Header>
             <Empty.Media variant="icon">
               <FolderOpen />

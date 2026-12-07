@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "file-chart-column",
-  "description": "A file of data.",
-  "keywords": ["file chart column", "report"],
-  "categories": ["files"],
-  "aliases": [],
-  "useCases": []
-}

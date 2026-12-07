@@ -4,10 +4,10 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { Sidebar } from '../../../source/components/sidebar/sidebar.js'
 import { Tree as PublicTree, Tree } from '../../../source/components/tree/index.js'
-import type { TreeNode } from '../../../source/components/tree/types.js'
+import type { TTreeNode } from '../../../source/components/tree/types.js'
 import { Box, FileText, Home } from '../../../source/icons/index.js'
 
-const items: TreeNode[] = [
+const items: TTreeNode[] = [
   {
     id: 'intro',
     label: 'Introduction',
@@ -433,9 +433,9 @@ describe('Tree', () => {
 
   it('can render inside Sidebar.Tree without a second highlight', () => {
     const { container } = render(
-      <Sidebar defaultOpen={false}>
+      <Sidebar.Root defaultOpen={false}>
         <Sidebar.Tree aria-label="Contents" items={items} />
-      </Sidebar>,
+      </Sidebar.Root>,
     )
 
     expect(screen.getByRole('list', { name: 'Contents' })).toBeInTheDocument()

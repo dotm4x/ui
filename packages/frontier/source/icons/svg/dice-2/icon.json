@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "dice-2",
-  "description": "A die showing 2.",
-  "keywords": ["dice 2", "game", "random"],
-  "categories": ["objects"],
-  "aliases": [],
-  "useCases": []
-}

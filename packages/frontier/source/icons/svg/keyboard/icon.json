@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "keyboard",
-  "description": "A keyboard.",
-  "keywords": ["keyboard", "type", "input"],
-  "categories": ["devices"],
-  "aliases": [],
-  "useCases": []
-}

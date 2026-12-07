@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "hexagon-plus",
-  "description": "Adds in a hexagon.",
-  "keywords": ["hexagon plus", "add"],
-  "categories": ["shapes"],
-  "aliases": [],
-  "useCases": []
-}

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "megaphone",
-  "description": "An announcement.",
-  "keywords": ["megaphone", "announce"],
-  "categories": ["communication"],
-  "aliases": [],
-  "useCases": []
-}

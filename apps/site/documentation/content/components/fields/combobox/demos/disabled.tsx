@@ -12,9 +12,8 @@ const fruit = [
 export default function Disabled() {
   return (
     <Combobox items={fruit} disabled defaultValue="lemon">
-      <Combobox.Input label="Fruit">
-        <Combobox.Trigger />
-      </Combobox.Input>
+      <Combobox.Input label="Fruit" />
+      <Combobox.Trigger />
       <Combobox.Content>
         <Combobox.List />
       </Combobox.Content>

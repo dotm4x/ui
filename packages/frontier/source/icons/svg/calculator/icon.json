@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "calculator",
-  "description": "A calculator.",
-  "keywords": ["calculator", "math"],
-  "categories": ["commerce"],
-  "aliases": [],
-  "useCases": []
-}

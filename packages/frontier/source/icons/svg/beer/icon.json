@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "beer",
-  "description": "A beer.",
-  "keywords": ["beer", "drink"],
-  "categories": ["objects"],
-  "aliases": [],
-  "useCases": []
-}

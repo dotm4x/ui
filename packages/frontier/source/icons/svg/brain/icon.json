@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "brain",
-  "description": "A brain.",
-  "keywords": ["brain", "mind", "ai"],
-  "categories": ["objects"],
-  "aliases": [],
-  "useCases": []
-}

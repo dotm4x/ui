@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "case-sensitive",
-  "description": "Matches the case.",
-  "keywords": ["case sensitive", "font"],
-  "categories": ["text"],
-  "aliases": [],
-  "useCases": []
-}

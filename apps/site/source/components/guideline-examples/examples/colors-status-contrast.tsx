@@ -1,8 +1,8 @@
 import type { ReactElement } from 'react'
 
-import type { ExampleProps } from '../types.ts'
+import type { TExampleProps } from '../types.js'
 
-export default function ColorsStatusContrast({ side }: ExampleProps): ReactElement {
+export default function ColorsStatusContrast({ side }: TExampleProps): ReactElement {
   return (
     <strong
       style={{

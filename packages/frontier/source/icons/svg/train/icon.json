@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "train",
-  "description": "A train.",
-  "keywords": ["train", "rail"],
-  "categories": ["navigation"],
-  "aliases": [],
-  "useCases": []
-}

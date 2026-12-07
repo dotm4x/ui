@@ -423,26 +423,3 @@ describe('Header.NavigationMenu', () => {
     expect(screen.getByTestId('header')).toHaveAttribute('data-state', 'hidden')
   })
 })
-
-describe('a dynamic Header in a scroll container', () => {
-  it('hides and returns with the scroll of the container', () => {
-    render(
-      <div data-testid="scroller" style={{ overflowY: 'auto' }}>
-        <Header mode="dynamic">Brand</Header>
-      </div>,
-    )
-    const scroller = screen.getByTestId('scroller')
-    const header = scroller.querySelector('header')
-    const scrollTo = (top: number) => {
-      scroller.scrollTop = top
-      fireEvent.scroll(scroller)
-    }
-
-    scrollTo(90)
-    scrollTo(200)
-    expect(header).toHaveClass('frontier-header--hidden')
-
-    scrollTo(160)
-    expect(header).toHaveClass('frontier-header--scrolled')
-  })
-})

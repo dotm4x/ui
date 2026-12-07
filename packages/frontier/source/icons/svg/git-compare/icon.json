@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "git-compare",
-  "description": "Compares branches.",
-  "keywords": ["git compare", "diff"],
-  "categories": ["development"],
-  "aliases": [],
-  "useCases": []
-}

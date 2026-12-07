@@ -15,7 +15,7 @@ const slide = {
 
 export default function Vertical() {
   return (
-    <Carousel aria-label="Photos" orientation="vertical" style={{ height: '11rem' }}>
+    <Carousel.Root aria-label="Photos" orientation="vertical" style={{ height: '11rem' }}>
       <Carousel.Content>
         {slides.map((name, index) => (
           <Carousel.Item key={name} aria-label={`${String(index + 1)} of ${String(slides.length)}`}>
@@ -25,6 +25,6 @@ export default function Vertical() {
       </Carousel.Content>
       <Carousel.Previous />
       <Carousel.Next />
-    </Carousel>
+    </Carousel.Root>
   )
 }

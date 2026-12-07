@@ -4,7 +4,7 @@ import { type ReactElement, useState } from 'react'
 import { Button } from '../components/button/index.js'
 
 import * as icons from './generated.js'
-import { type AnimatedIconComponent, iconMetadata, MorphIcon, useIconAnimation } from './index.js'
+import { iconMetadata, MorphIcon, type TAnimatedIconComponent, useIconAnimation } from './index.js'
 
 const {
   ArrowDown,
@@ -25,12 +25,12 @@ const {
   X,
 } = icons
 
-const animated = iconMetadata.map(({ component }): [string, AnimatedIconComponent] => [
+const animated = iconMetadata.map(({ component }): [string, TAnimatedIconComponent] => [
   component,
   icons[component as keyof typeof icons],
 ])
 
-const pairs: [AnimatedIconComponent, AnimatedIconComponent][] = [
+const pairs: [TAnimatedIconComponent, TAnimatedIconComponent][] = [
   [Play, X],
   [Menu, X],
   [Play, Pause],
@@ -62,9 +62,9 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const InControls: StoryCase = {
+export const InControls: TStory = {
   parameters: {
     docs: { description: { story: 'Hover, focus, or press a button to play its icon.' } },
   },
@@ -80,7 +80,13 @@ export const InControls: StoryCase = {
   ),
 }
 
-function Player({ icon: Icon, name }: { icon: AnimatedIconComponent; name: string }): ReactElement {
+function Player({
+  icon: Icon,
+  name,
+}: {
+  icon: TAnimatedIconComponent
+  name: string
+}): ReactElement {
   const controls = useIconAnimation()
 
   return (
@@ -124,14 +130,18 @@ function Everything(): ReactElement {
   )
 }
 
-export const FromCode: StoryCase = {
+export const FromCode: TStory = {
   parameters: {
     docs: { description: { story: 'One set of controls plays any number of icons.' } },
   },
   render: () => <Everything />,
 }
 
-function Toggle({ pair }: { pair: [AnimatedIconComponent, AnimatedIconComponent] }): ReactElement {
+function Toggle({
+  pair,
+}: {
+  pair: [TAnimatedIconComponent, TAnimatedIconComponent]
+}): ReactElement {
   const [on, setOn] = useState(false)
   const [from, to] = pair
 
@@ -150,7 +160,7 @@ function Toggle({ pair }: { pair: [AnimatedIconComponent, AnimatedIconComponent]
   )
 }
 
-export const Morph: StoryCase = {
+export const Morph: TStory = {
   parameters: {
     docs: {
       description: {

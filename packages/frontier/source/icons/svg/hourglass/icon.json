@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "hourglass",
-  "description": "Waiting.",
-  "keywords": ["hourglass", "wait", "time"],
-  "categories": ["time"],
-  "aliases": [],
-  "useCases": []
-}

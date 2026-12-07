@@ -1,9 +1,9 @@
 export { useInfiniteCanvas } from './hooks.js'
 export * from './infinite-canvas.js'
 export type {
-  CanvasView,
-  InfiniteCanvasApi,
-  InfiniteCanvasBackgroundProps,
-  InfiniteCanvasControlsProps,
-  InfiniteCanvasProps,
+  TCanvasView,
+  TInfiniteCanvasApi,
+  TInfiniteCanvasBackgroundProps,
+  TInfiniteCanvasControlsProps,
+  TInfiniteCanvasProps,
 } from './types.js'

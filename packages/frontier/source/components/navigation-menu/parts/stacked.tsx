@@ -8,12 +8,12 @@ import {
   useNavigationMenuItemContext,
 } from '../context.js'
 import type {
-  NavigationMenuContentProps,
-  NavigationMenuItemProps,
-  NavigationMenuLinkProps,
-  NavigationMenuListProps,
-  NavigationMenuProps,
-  NavigationMenuTriggerProps,
+  TNavigationMenuContentProps,
+  TNavigationMenuItemProps,
+  TNavigationMenuLinkProps,
+  TNavigationMenuListProps,
+  TNavigationMenuProps,
+  TNavigationMenuTriggerProps,
 } from '../types.js'
 
 function revealState(revealed: boolean | undefined): 'in' | 'out' | undefined {
@@ -27,7 +27,7 @@ function revealState(revealed: boolean | undefined): 'in' | 'out' | undefined {
 export const StackedRoot = forwardRef<
   HTMLElement,
   Omit<
-    NavigationMenuProps,
+    TNavigationMenuProps,
     'defaultValue' | 'delay' | 'closeDelay' | 'layout' | 'onValueChange' | 'value'
   >
 >(function StackedRoot({ revealed, className, children, ...props }, ref) {
@@ -47,7 +47,7 @@ export const StackedRoot = forwardRef<
   )
 })
 
-export const StackedList = forwardRef<HTMLUListElement, NavigationMenuListProps>(
+export const StackedList = forwardRef<HTMLUListElement, TNavigationMenuListProps>(
   function StackedList({ className, ...props }, ref) {
     return (
       <ul
@@ -59,7 +59,7 @@ export const StackedList = forwardRef<HTMLUListElement, NavigationMenuListProps>
   },
 )
 
-export const StackedItem = forwardRef<HTMLLIElement, NavigationMenuItemProps>(function StackedItem(
+export const StackedItem = forwardRef<HTMLLIElement, TNavigationMenuItemProps>(function StackedItem(
   { value, className, ...props },
   ref,
 ) {
@@ -82,7 +82,7 @@ export const StackedItem = forwardRef<HTMLLIElement, NavigationMenuItemProps>(fu
   )
 })
 
-export const StackedTrigger = forwardRef<HTMLButtonElement, NavigationMenuTriggerProps>(
+export const StackedTrigger = forwardRef<HTMLButtonElement, TNavigationMenuTriggerProps>(
   function StackedTrigger({ className, children, onClick, ...props }, ref) {
     const { setValue } = useNavigationMenuContext()
     const item = useNavigationMenuItemContext()
@@ -115,7 +115,7 @@ export const StackedTrigger = forwardRef<HTMLButtonElement, NavigationMenuTrigge
   },
 )
 
-export const StackedContent = forwardRef<HTMLDivElement, NavigationMenuContentProps>(
+export const StackedContent = forwardRef<HTMLDivElement, TNavigationMenuContentProps>(
   function StackedContent({ className, children, ...props }, ref) {
     const item = useNavigationMenuItemContext()
     const open = item?.open ?? false
@@ -141,7 +141,7 @@ export const StackedContent = forwardRef<HTMLDivElement, NavigationMenuContentPr
   },
 )
 
-export const StackedLink = forwardRef<HTMLAnchorElement, NavigationMenuLinkProps>(
+export const StackedLink = forwardRef<HTMLAnchorElement, TNavigationMenuLinkProps>(
   function StackedLink({ active, closeOnClick, className, onClick, ...props }, ref) {
     const { setValue } = useNavigationMenuContext()
 

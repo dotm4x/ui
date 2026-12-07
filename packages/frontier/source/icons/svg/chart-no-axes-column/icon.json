@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "chart-no-axes-column",
-  "description": "Columns.",
-  "keywords": ["chart no axes column", "bars"],
-  "categories": ["charts"],
-  "aliases": [],
-  "useCases": []
-}

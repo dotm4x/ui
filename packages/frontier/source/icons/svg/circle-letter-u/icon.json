@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "circle-letter-u",
-  "description": "The letter U in a circle.",
-  "keywords": ["circle letter u", "letter u", "U", "alphabet"],
-  "categories": ["text"],
-  "aliases": [],
-  "useCases": []
-}

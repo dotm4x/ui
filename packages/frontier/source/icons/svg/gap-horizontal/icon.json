@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "gap-horizontal",
-  "description": "Horizontal gap.",
-  "keywords": ["gap horizontal", "spacing"],
-  "categories": ["layout"],
-  "aliases": [],
-  "useCases": []
-}

@@ -9,7 +9,7 @@ import { Input } from '../input/input.js'
 import { Separator } from '../separator/separator.js'
 import { Switch } from '../switch/switch.js'
 
-import { ScrollArea, type ScrollAreaEdgeEffect } from './scroll-area.js'
+import { ScrollArea, type TScrollAreaEdgeEffect } from './scroll-area.js'
 
 const meta = {
   parameters: {
@@ -32,7 +32,7 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
 const listStyle: CSSProperties = {
   display: 'grid',
@@ -117,7 +117,7 @@ function ContactList() {
   )
 }
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: { docs: { description: { story: 'Shows the default example of the scroll area.' } } },
   render: (args) => (
     <Card padding="none">
@@ -128,7 +128,7 @@ export const Default: StoryCase = {
   ),
 }
 
-export const VerticalScrollbar: StoryCase = {
+export const VerticalScrollbar: TStory = {
   parameters: {
     docs: { description: { story: 'Shows the vertical scrollbar example of the scroll area.' } },
   },
@@ -146,7 +146,7 @@ export const VerticalScrollbar: StoryCase = {
   ),
 }
 
-export const Horizontal: StoryCase = {
+export const Horizontal: TStory = {
   parameters: {
     docs: { description: { story: 'Shows the horizontal example of the scroll area.' } },
   },
@@ -190,7 +190,7 @@ export const Horizontal: StoryCase = {
   ),
 }
 
-export const Bidirectional: StoryCase = {
+export const Bidirectional: TStory = {
   parameters: {
     docs: { description: { story: 'Shows the bidirectional example of the scroll area.' } },
   },
@@ -321,7 +321,7 @@ export const Bidirectional: StoryCase = {
   ),
 }
 
-export const LongListAndText: StoryCase = {
+export const LongListAndText: TStory = {
   parameters: {
     docs: { description: { story: 'Shows the long list and text example of the scroll area.' } },
   },
@@ -353,7 +353,7 @@ export const LongListAndText: StoryCase = {
   ),
 }
 
-export const NestedInteractiveContent: StoryCase = {
+export const NestedInteractiveContent: TStory = {
   parameters: {
     docs: {
       description: { story: 'Shows the nested interactive content example of the scroll area.' },
@@ -377,7 +377,7 @@ export const NestedInteractiveContent: StoryCase = {
   ),
 }
 
-export const EdgeFadeEnabledAndDisabled: StoryCase = {
+export const EdgeFadeEnabledAndDisabled: TStory = {
   parameters: {
     docs: {
       description: {
@@ -430,7 +430,7 @@ function ModeScrollArea({ mode }: { mode: 'light' | 'dark' }) {
   )
 }
 
-export const LightAndDark: StoryCase = {
+export const LightAndDark: TStory = {
   parameters: {
     docs: { description: { story: 'Shows the light and dark example of the scroll area.' } },
   },
@@ -448,7 +448,7 @@ export const LightAndDark: StoryCase = {
   ),
 }
 
-export const ShortContent: StoryCase = {
+export const ShortContent: TStory = {
   parameters: {
     docs: { description: { story: 'Shows the short content example of the scroll area.' } },
   },
@@ -512,14 +512,14 @@ function DynamicNotifications() {
   )
 }
 
-export const DynamicContent: StoryCase = {
+export const DynamicContent: TStory = {
   parameters: {
     docs: { description: { story: 'Shows the dynamic content example of the scroll area.' } },
   },
   render: () => <DynamicNotifications />,
 }
 
-export const SettingsPanel: StoryCase = {
+export const SettingsPanel: TStory = {
   parameters: {
     docs: { description: { story: 'Shows the settings panel example of the scroll area.' } },
   },
@@ -558,7 +558,7 @@ export const SettingsPanel: StoryCase = {
   ),
 }
 
-export const DialogLayout: StoryCase = {
+export const DialogLayout: TStory = {
   parameters: {
     docs: { description: { story: 'Shows the dialog layout example of the scroll area.' } },
   },
@@ -595,7 +595,7 @@ export const DialogLayout: StoryCase = {
   ),
 }
 
-export const FadeVisualization: StoryCase = {
+export const FadeVisualization: TStory = {
   parameters: {
     docs: { description: { story: 'Shows the fade visualization example of the scroll area.' } },
   },
@@ -639,13 +639,13 @@ export const FadeVisualization: StoryCase = {
   ),
 }
 
-const edgeEffects: ScrollAreaEdgeEffect[] = ['none', 'fade', 'blur']
+const edgeEffects: TScrollAreaEdgeEffect[] = ['none', 'fade', 'blur']
 
 function EdgeEffectSample({
   edgeEffect,
   orientation,
 }: {
-  edgeEffect: ScrollAreaEdgeEffect
+  edgeEffect: TScrollAreaEdgeEffect
   orientation: 'vertical' | 'horizontal'
 }) {
   return (
@@ -686,7 +686,7 @@ function EdgeEffectSample({
   )
 }
 
-export const EdgeEffectComparison: StoryCase = {
+export const EdgeEffectComparison: TStory = {
   parameters: {
     docs: {
       description: { story: 'Shows the edge effect comparison example of the scroll area.' },
@@ -717,7 +717,7 @@ export const EdgeEffectComparison: StoryCase = {
   ),
 }
 
-export const EdgeEffectModes: StoryCase = {
+export const EdgeEffectModes: TStory = {
   parameters: {
     docs: { description: { story: 'Shows the edge effect modes example of the scroll area.' } },
   },
@@ -752,7 +752,7 @@ export const EdgeEffectModes: StoryCase = {
   ),
 }
 
-export const NarrowAndWideContainers: StoryCase = {
+export const NarrowAndWideContainers: TStory = {
   parameters: {
     docs: {
       description: { story: 'Shows the narrow and wide containers example of the scroll area.' },

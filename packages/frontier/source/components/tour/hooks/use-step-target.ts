@@ -1,23 +1,23 @@
 import { type RefObject, useLayoutEffect, useState } from 'react'
 
 /** What a step points at: a CSS selector, or a ref to the element. */
-export type TourTarget = RefObject<Element | null> | string
+export type TTourTarget = RefObject<Element | null> | string
 
-export interface TargetBox {
+export interface TTargetBox {
   readonly height: number
   readonly width: number
   readonly x: number
   readonly y: number
 }
 
-interface StepTarget {
-  readonly box: TargetBox | null
+interface TStepTarget {
+  readonly box: TTargetBox | null
   readonly element: Element | null
 }
 
-const nothing: StepTarget = { box: null, element: null }
+const nothing: TStepTarget = { box: null, element: null }
 
-function find(target: TourTarget | undefined): Element | null {
+function find(target: TTourTarget | undefined): Element | null {
   if (typeof target === 'string') {
     return document.querySelector(target)
   }
@@ -29,7 +29,7 @@ function isInView({ bottom, left, right, top }: DOMRect): boolean {
   return top >= 0 && left >= 0 && bottom <= window.innerHeight && right <= window.innerWidth
 }
 
-function isSame(first: StepTarget, second: StepTarget): boolean {
+function isSame(first: TStepTarget, second: TStepTarget): boolean {
   return (
     first.element === second.element &&
     first.box?.x === second.box?.x &&
@@ -43,7 +43,7 @@ function isSame(first: StepTarget, second: StepTarget): boolean {
  * Finds the element of a step, brings it into view, and follows where it is while the page or the
  * element changes size or scrolls.
  */
-export function useStepTarget(target: TourTarget | undefined, active: boolean): StepTarget {
+export function useStepTarget(target: TTourTarget | undefined, active: boolean): TStepTarget {
   const [found, setFound] = useState(nothing)
 
   useLayoutEffect(() => {
@@ -60,7 +60,7 @@ export function useStepTarget(target: TourTarget | undefined, active: boolean): 
 
     function measure(): void {
       const rect = element?.getBoundingClientRect()
-      const next: StepTarget = {
+      const next: TStepTarget = {
         box: rect ? { height: rect.height, width: rect.width, x: rect.x, y: rect.y } : null,
         element,
       }

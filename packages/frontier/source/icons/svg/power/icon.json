@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "power",
-  "description": "Turns on or off.",
-  "keywords": ["power", "off", "shutdown"],
-  "categories": ["actions"],
-  "aliases": [],
-  "useCases": []
-}

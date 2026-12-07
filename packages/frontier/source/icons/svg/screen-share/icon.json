@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "screen-share",
-  "description": "Shares a screen.",
-  "keywords": ["screen share", "present"],
-  "categories": ["devices"],
-  "aliases": [],
-  "useCases": []
-}

@@ -1,7 +1,7 @@
 import { Button } from '@rayscale/frontier'
 import { type ReactElement, useEffect, useState } from 'react'
 
-import type { ExampleProps } from '../types.ts'
+import type { TExampleProps } from '../types.js'
 
 const keyframes = `
 @keyframes guideline-leave { to { opacity: 0; transform: translateY(8px); } }
@@ -17,7 +17,7 @@ const keyframes = `
 }
 `
 
-export default function MotionExit({ side }: ExampleProps): ReactElement {
+export default function MotionExit({ side }: TExampleProps): ReactElement {
   const [leaving, setLeaving] = useState(false)
 
   useEffect(() => {

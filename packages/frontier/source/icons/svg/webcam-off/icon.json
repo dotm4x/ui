@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "webcam-off",
-  "description": "Webcam is off.",
-  "keywords": ["webcam off", "webcam", "off", "disabled"],
-  "categories": ["status"],
-  "aliases": [],
-  "useCases": []
-}

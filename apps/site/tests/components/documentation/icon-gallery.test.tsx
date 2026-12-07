@@ -2,9 +2,9 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 
-import { iconCatalog } from '#/documentation/icon-catalog.ts'
+import { iconCatalog } from '#/documentation/icon-catalog.js'
 
-import IconGallery from '../../../source/components/documentation/icon-gallery.tsx'
+import IconGallery from '../../../source/components/documentation/icon-gallery.js'
 
 describe('icon gallery', () => {
   it('links each icon to its own page in the stacked layout', () => {

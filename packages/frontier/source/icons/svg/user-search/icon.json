@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "user-search",
-  "description": "Looks for a person.",
-  "keywords": ["user search", "find"],
-  "categories": ["people"],
-  "aliases": [],
-  "useCases": []
-}

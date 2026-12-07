@@ -7,7 +7,7 @@
     gap: var(--frontier-spacing-2);
 
     min-height: var(--frontier-control-size-medium);
-    padding: calc(var(--frontier-spacing-1) / 2) var(--frontier-spacing-4);
+    padding: var(--frontier-spacing-2) var(--frontier-spacing-4);
 
     border: var(--frontier-border-width) solid transparent;
     border-radius: var(--frontier-radius-full);
@@ -68,14 +68,14 @@
 
   .frontier-toggle--small {
     min-height: var(--frontier-control-size-small);
-    padding: calc(var(--frontier-spacing-1) / 2) var(--frontier-spacing-3);
+    padding: var(--frontier-spacing-1) var(--frontier-spacing-3);
     font-size: var(--frontier-font-size-xs);
   }
 
   .frontier-toggle--large {
     min-height: var(--frontier-control-size-large);
-    padding: calc(var(--frontier-spacing-1) / 2) var(--frontier-spacing-6);
-    font-size: var(--frontier-font-size-control);
+    padding: var(--frontier-spacing-3) var(--frontier-spacing-6);
+    font-size: var(--frontier-font-size-md);
   }
 
   @media (prefers-reduced-motion: reduce) {

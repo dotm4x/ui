@@ -1,7 +1,6 @@
 ---
 title: Voice recorder
 description: Records a voice note and plays it back.
-tags: [audio, microphone, record]
 ---
 
 ## Usage
@@ -20,25 +19,19 @@ The audio is a `Blob` in the format the browser records, usually WebM or MP4; it
 
 ### Default
 
-Set `maxDuration` to cap the length. After recording, people can listen before keeping it.
-
 <Demo name="default" />
 
-### Limit and discard
-
-`maxDuration` stops the recording at that many seconds, `onDiscard` runs when it is thrown away, and `labels` changes the words.
-
-<Demo name="limit" />
-
-## Parts
+## API reference
 
 It accepts the attributes of a `div`. `ref` is forwarded to it.
 
-<ApiProps of="VoiceRecorder" />
-
-## Types
-
-<ApiTypes />
+| Prop                  | Type                                                   | Default | Description                  |
+| --------------------- | ------------------------------------------------------ | ------- | ---------------------------- |
+| `onRecordingComplete` | `(audio: Blob, details: { duration: number }) => void` | —       | Called when it is finished.  |
+| `onDiscard`           | `() => void`                                           | —       | Called when it is deleted.   |
+| `maxDuration`         | `number`                                               | —       | Seconds after which it ends. |
+| `disabled`            | `boolean`                                              | `false` | Turns it off.                |
+| `labels`              | `Partial<TVoiceRecorderLabels>`                        | —       | Translations.                |
 
 ## Accessibility
 

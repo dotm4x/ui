@@ -1,6 +1,6 @@
 import { posix } from 'node:path'
 
-import { guidelineExamples } from './guideline-examples.ts'
+import { guidelineExamples } from './guideline-examples.js'
 
 /** The URL path of the guidelines section of the documentation. */
 export const guidelinesPath = '/documentation/guidelines'
@@ -83,17 +83,17 @@ export function rewriteGuidelineLink(url: string, fromFile: string): string {
 }
 
 /** The part of a Markdown syntax tree that the guideline plugin reads and changes. */
-interface Node {
+interface TNode {
   type: string
   depth?: number
   url?: string
   value?: string
   name?: string
   attributes?: { type: string; name: string; value: string }[]
-  children?: Node[]
+  children?: TNode[]
 }
 
-function rewriteLinks(node: Node, fromFile: string): void {
+function rewriteLinks(node: TNode, fromFile: string): void {
   if (node.type === 'link' && node.url !== undefined) {
     node.url = rewriteGuidelineLink(node.url, fromFile)
   }
@@ -103,14 +103,14 @@ function rewriteLinks(node: Node, fromFile: string): void {
   })
 }
 
-function isDoDontTable(node: Node): boolean {
+function isDoDontTable(node: TNode): boolean {
   const header = node.type === 'table' ? node.children?.[0] : undefined
   const heads = (header?.children ?? []).map((cell) => plainText(cell).trim())
 
   return heads.length === 2 && heads[0] === 'Do' && heads[1] === "Don't"
 }
 
-function plainText(node: Node): string {
+function plainText(node: TNode): string {
   if (node.value !== undefined) {
     return node.value
   }
@@ -124,7 +124,7 @@ function plainText(node: Node): string {
  * them for each table of the file, in order, and for each row of the table. A table with no
  * examples stays a table.
  */
-function replaceExamples(nodes: Node[], file: string): Node[] {
+function replaceExamples(nodes: TNode[], file: string): TNode[] {
   const tables = guidelineExamples.get(file) ?? []
   let ordinal = 0
 
@@ -159,10 +159,10 @@ function replaceExamples(nodes: Node[], file: string): Node[] {
  * Prepares a guideline to be a page. The page header shows the title, so the first heading goes. A
  * later top-level heading becomes a section heading, and links between guidelines point to pages.
  */
-export function remarkGuideline({ file }: { file: string }): (tree: Node) => void {
+export function remarkGuideline({ file }: { file: string }): (tree: TNode) => void {
   return (tree) => {
     let titleRemoved = false
-    const children: Node[] = []
+    const children: TNode[] = []
 
     for (const node of tree.children ?? []) {
       if (node.type === 'heading' && node.depth === 1) {

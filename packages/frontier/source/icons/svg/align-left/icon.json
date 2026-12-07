@@ -4,6 +4,6 @@
   "description": "Aligns text to the left.",
   "keywords": ["align", "left", "editor"],
   "categories": ["formatting"],
-  "aliases": ["text-align-start"],
+  "aliases": [],
   "useCases": ["aligns text to the left"]
 }

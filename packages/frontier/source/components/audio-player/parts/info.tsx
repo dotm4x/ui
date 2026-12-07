@@ -1,11 +1,11 @@
 import type { ReactElement } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
-import type { MediaControlProps } from '../../../internal/primitives/media/controls.js'
+import type { TMediaControlProps } from '../../../internal/primitives/media/controls.js'
 import { usePlaylist } from '../context.js'
 
 /** Cover, title, and artist of what plays. */
-export function Info({ className }: MediaControlProps): ReactElement | null {
+export function Info({ className }: TMediaControlProps): ReactElement | null {
   const { artist, artwork, title } = usePlaylist()
 
   if (title === undefined && artwork === undefined) {

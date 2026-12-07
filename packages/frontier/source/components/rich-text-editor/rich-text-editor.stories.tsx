@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { type ReactElement, useState } from 'react'
 
-import { RichTextEditor, type RichTextEditorProps } from './index.js'
+import { RichTextEditor, type TRichTextEditorProps } from './index.js'
 
 const article = `# Notes from the workshop
 
@@ -27,7 +27,7 @@ const readers = 100
 \`\`\``
 
 /** The editor beside the document it reports. */
-function Preview(args: RichTextEditorProps): ReactElement {
+function Preview(args: TRichTextEditorProps): ReactElement {
   const [value, setValue] = useState(args.defaultValue ?? '')
 
   return (
@@ -68,16 +68,16 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Markdown: StoryCase = {
+export const Markdown: TStory = {
   args: { defaultValue: article, format: 'markdown' },
   parameters: {
     docs: { description: { story: 'The format for a blog: the value is Markdown.' } },
   },
 }
 
-export const Html: StoryCase = {
+export const Html: TStory = {
   args: {
     format: 'html',
     defaultValue: '<h2>In HTML</h2><p>Underline, <u>like this</u>, colors, and alignment.</p>',
@@ -87,7 +87,7 @@ export const Html: StoryCase = {
   },
 }
 
-export const ImageUpload: StoryCase = {
+export const ImageUpload: TStory = {
   args: {
     // A real app sends the file to its server and answers with the public address.
     onImageUpload: (file) => Promise.resolve(URL.createObjectURL(file)),
@@ -97,7 +97,7 @@ export const ImageUpload: StoryCase = {
   },
 }
 
-export const ChosenParts: StoryCase = {
+export const ChosenParts: TStory = {
   args: { label: 'Comment', placeholder: 'Add a comment' },
   parameters: {
     docs: { description: { story: 'A small editor, with only some parts and controls.' } },
@@ -115,7 +115,7 @@ export const ChosenParts: StoryCase = {
   ),
 }
 
-export const ReadOnly: StoryCase = {
+export const ReadOnly: TStory = {
   args: { defaultValue: article, readOnly: true },
   parameters: { docs: { description: { story: 'The document can be read, not changed.' } } },
 }

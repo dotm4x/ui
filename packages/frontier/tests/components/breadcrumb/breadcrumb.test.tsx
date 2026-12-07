@@ -182,10 +182,13 @@ describe('Breadcrumb', () => {
       render(
         <Breadcrumb>
           <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
-          <Breadcrumb.Dropdown label="Projects">
-            <Breadcrumb.DropdownItem href="/projects/alpha">Alpha</Breadcrumb.DropdownItem>
-            <Breadcrumb.DropdownItem href="/projects/beta">Beta</Breadcrumb.DropdownItem>
-          </Breadcrumb.Dropdown>
+          <Breadcrumb.Dropdown
+            label="Projects"
+            items={[
+              { label: 'Alpha', href: '/projects/alpha' },
+              { label: 'Beta', href: '/projects/beta' },
+            ]}
+          />
           <Breadcrumb.Item current>Alpha</Breadcrumb.Item>
         </Breadcrumb>,
       )
@@ -206,9 +209,7 @@ describe('Breadcrumb', () => {
     it('renders the trigger as a button that is not a link', () => {
       render(
         <Breadcrumb>
-          <Breadcrumb.Dropdown label="Projects">
-            <Breadcrumb.DropdownItem href="/a">Alpha</Breadcrumb.DropdownItem>
-          </Breadcrumb.Dropdown>
+          <Breadcrumb.Dropdown label="Projects" items={[{ label: 'Alpha', href: '/a' }]} />
         </Breadcrumb>,
       )
 
@@ -221,9 +222,10 @@ describe('Breadcrumb', () => {
       render(
         <Breadcrumb maxVisibleItems={3}>
           <Breadcrumb.Item href="/">Root</Breadcrumb.Item>
-          <Breadcrumb.Dropdown label="Projects">
-            <Breadcrumb.DropdownItem href="/projects/alpha">Alpha</Breadcrumb.DropdownItem>
-          </Breadcrumb.Dropdown>
+          <Breadcrumb.Dropdown
+            label="Projects"
+            items={[{ label: 'Alpha', href: '/projects/alpha' }]}
+          />
           <Breadcrumb.Item href="/x">X</Breadcrumb.Item>
           <Breadcrumb.Item current>Current</Breadcrumb.Item>
         </Breadcrumb>,

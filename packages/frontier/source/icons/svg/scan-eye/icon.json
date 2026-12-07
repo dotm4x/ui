@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "scan-eye",
-  "description": "Scans an eye.",
-  "keywords": ["scan eye", "biometric"],
-  "categories": ["actions"],
-  "aliases": [],
-  "useCases": []
-}

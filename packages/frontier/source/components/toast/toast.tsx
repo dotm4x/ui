@@ -2,33 +2,30 @@ import { Toast as BaseToast } from '@base-ui/react/toast'
 import type { ToastManager } from '@base-ui/react/toast'
 import type { ReactElement } from 'react'
 
-import { useMessages } from '../../internal/i18n/messages.js'
-
 import { makeToastApi } from './helpers/controller.js'
-import { messages } from './messages.js'
 import { ToastList } from './parts/list.js'
 import { toastControllerBrand } from './types.js'
-import type { ToastController, ToastData, ToastProviderProps } from './types.js'
+import type { TToastController, TToastData, TToastProviderProps } from './types.js'
 
 import './toast.css'
 
 export type {
-  ToastAction,
-  ToastApi,
-  ToastController,
-  ToastInput,
-  ToastOptions,
-  ToastPosition,
-  ToastPromiseMessage,
-  ToastPromiseMessages,
-  ToastProviderProps,
-  ToastVariant,
+  TToastAction,
+  TToastApi,
+  TToastController,
+  TToastInput,
+  TToastOptions,
+  TToastPosition,
+  TToastPromiseMessage,
+  TToastPromiseMessages,
+  TToastProviderProps,
+  TToastVariant,
 } from './types.js'
 
-const managers = new WeakMap<ToastController, ToastManager<ToastData>>()
+const managers = new WeakMap<TToastController, ToastManager<TToastData>>()
 
-export function createToastController(): ToastController {
-  const manager = BaseToast.createToastManager<ToastData>()
+export function createToastController(): TToastController {
+  const manager = BaseToast.createToastManager<TToastData>()
   const controller = {
     toast: makeToastApi(manager),
     [toastControllerBrand]: true as const,
@@ -46,13 +43,11 @@ export function ToastProvider({
   defaultDuration = 5000,
   maxToasts = 5,
   controller = defaultController,
-}: ToastProviderProps): ReactElement {
+}: TToastProviderProps): ReactElement {
   const manager = managers.get(controller)
   if (!manager) {
     throw new Error('ToastProvider controller must be created with createToastController().')
   }
-
-  const text = useMessages(messages)
 
   return (
     <BaseToast.Provider toastManager={manager} timeout={defaultDuration} limit={maxToasts}>
@@ -60,12 +55,7 @@ export function ToastProvider({
       <BaseToast.Portal>
         <BaseToast.Viewport
           className={`frontier-toast__viewport frontier-toast__viewport--${position}`}
-          aria-label={[
-            text.notifications,
-            ...position
-              .split('-')
-              .map((part) => text[part as 'bottom' | 'center' | 'left' | 'right' | 'top']),
-          ].join(' ')}
+          aria-label={`Notifications ${position.replace(/-/g, ' ')}`}
         >
           <ToastList />
         </BaseToast.Viewport>

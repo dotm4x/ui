@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "panel-left-open",
-  "description": "Opens a side panel.",
-  "keywords": ["panel left open", "sidebar"],
-  "categories": ["layout"],
-  "aliases": [],
-  "useCases": []
-}

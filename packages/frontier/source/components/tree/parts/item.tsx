@@ -7,9 +7,9 @@ import { Collapsible } from '../../collapsible/collapsible.js'
 import { Tooltip } from '../../tooltip/tooltip.js'
 import { useTreeContext } from '../context.js'
 import { getNodeText } from '../helpers/tree.js'
-import type { TreeNode } from '../types.js'
+import type { TTreeNode } from '../types.js'
 
-function RowContent({ branch, node }: { branch: boolean; node: TreeNode }): ReactNode {
+function RowContent({ branch, node }: { branch: boolean; node: TTreeNode }): ReactNode {
   return (
     <>
       {node.icon ? (
@@ -37,19 +37,19 @@ function MaybeTooltip({
   }
 
   return (
-    <Tooltip content={text} side="right">
+    <Tooltip content={text} placement="right">
       {children}
     </Tooltip>
   )
 }
 
-export interface TreeItemProps {
-  node: TreeNode
+export interface TTreeItemProps {
+  node: TTreeNode
   level: number
 }
 
 /** Renders one navigation tree node and, recursively, its children. */
-export function TreeItem({ node, level }: TreeItemProps): ReactElement {
+export function TreeItem({ node, level }: TTreeItemProps): ReactElement {
   const {
     activeId,
     compact,
@@ -105,7 +105,7 @@ export function TreeItem({ node, level }: TreeItemProps): ReactElement {
 
     return (
       <li className="frontier-tree__item">
-        <Collapsible
+        <Collapsible.Root
           className="frontier-tree__branch"
           data-tree-stagger={beenOpened ? 'true' : undefined}
           open={expandedState}
@@ -120,7 +120,7 @@ export function TreeItem({ node, level }: TreeItemProps): ReactElement {
               ))}
             </ul>
           </Collapsible.Content>
-        </Collapsible>
+        </Collapsible.Root>
       </li>
     )
   }

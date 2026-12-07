@@ -1,7 +1,6 @@
 ---
 title: Collapsible
 description: A trigger that shows and hides a piece of content.
-tags: [expand, show, hide]
 ---
 
 ## Usage
@@ -21,26 +20,13 @@ export function Example() {
 
 Use a collapsible when you want to choose the content of the trigger and arrange the layout yourself. For a ready-made titled section, use a [disclosure](/documentation/components/disclosure). For several sections in a group, use an [accordion](/documentation/components/accordion).
 
-## Anatomy
-
-```tsx
-<Collapsible>
-  <Collapsible.Trigger />
-  <Collapsible.Content />
-</Collapsible>
-```
-
 ## Examples
 
 ### Default
 
-The content stays closed until the trigger is pressed, and pressing it again closes it. Your own element can be the trigger.
-
 <Demo name="default" />
 
 ### Open by default
-
-`defaultOpen` starts it open.
 
 <Demo name="openByDefault" />
 
@@ -52,17 +38,21 @@ Pass `open` and `onOpenChange` to keep the state in your component.
 
 ### Disabled
 
-`disabled` keeps it as it is.
-
 <Demo name="disabled" />
 
-## Parts
+## API reference
 
 ### Collapsible
 
 Renders a `<div>` that holds the state. It accepts the attributes of a `<div>`. The table lists the props `Collapsible` adds.
 
-<ApiProps of="Collapsible" />
+| Prop           | Type                      | Default | Description                                            |
+| -------------- | ------------------------- | ------- | ------------------------------------------------------ |
+| `open`         | `boolean`                 | —       | Whether the content is shown, in controlled mode.      |
+| `defaultOpen`  | `boolean`                 | `false` | Whether the content starts shown.                      |
+| `onOpenChange` | `(open: boolean) => void` | —       | Called with the new state when the trigger changes it. |
+| `disabled`     | `boolean`                 | `false` | Prevents the trigger from changing the content.        |
+| `children`     | `ReactNode`               | —       | The trigger and the content.                           |
 
 ### Collapsible.Trigger
 
@@ -71,12 +61,6 @@ Renders a `<button>` of type `button` that shows or hides the content. It accept
 ### Collapsible.Content
 
 Renders the content in a `<div>`. It accepts the attributes of a `<div>`. The content stays in the page when it is hidden, so its state survives closing and opening.
-
-## Keyboard
-
-| Key          | Action        |
-| ------------ | ------------- |
-| Enter, Space | Open or close |
 
 ## Accessibility
 

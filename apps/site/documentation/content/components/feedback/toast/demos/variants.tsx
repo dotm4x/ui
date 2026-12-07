@@ -7,7 +7,7 @@ export default function Variants() {
         <Button variant="outline" onClick={() => toast.success('Changes saved.')}>
           Success
         </Button>
-        <Button variant="outline" onClick={() => toast.danger('Could not save changes.')}>
+        <Button variant="outline" onClick={() => toast.error('Could not save changes.')}>
           Error
         </Button>
         <Button variant="outline" onClick={() => toast.warning('Your session is about to expire.')}>

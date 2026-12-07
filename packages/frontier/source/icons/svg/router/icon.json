@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "router",
-  "description": "A router.",
-  "keywords": ["router", "network"],
-  "categories": ["devices"],
-  "aliases": [],
-  "useCases": []
-}

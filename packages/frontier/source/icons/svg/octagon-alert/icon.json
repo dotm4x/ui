@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "octagon-alert",
-  "description": "Stop and look.",
-  "keywords": ["octagon alert", "danger", "stop"],
-  "categories": ["status"],
-  "aliases": ["alert-octagon", "octagon-exclamation-point"],
-  "useCases": []
-}

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "siren",
-  "description": "A siren.",
-  "keywords": ["siren", "alarm", "police"],
-  "categories": ["objects"],
-  "aliases": [],
-  "useCases": []
-}

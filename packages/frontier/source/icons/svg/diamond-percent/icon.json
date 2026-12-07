@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "diamond-percent",
-  "description": "A discount diamond.",
-  "keywords": ["diamond percent", "sale"],
-  "categories": ["shapes"],
-  "aliases": [],
-  "useCases": []
-}

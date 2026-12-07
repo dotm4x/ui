@@ -39,7 +39,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Panels that people resize by dragging the handle between them or by focusing it and using the arrow keys. Compose it with `Resizable`, `Resizable.Panel`, and `Resizable.Handle`.',
+          'Panels that people resize by dragging the handle between them or by focusing it and using the arrow keys. Compose it with `Resizable.Root`, `Resizable.Panel`, and `Resizable.Handle`.',
       },
     },
   },
@@ -60,9 +60,9 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: {
     docs: {
       description: {
@@ -72,7 +72,7 @@ export const Default: StoryCase = {
   },
   render: (args) => (
     <Frame>
-      <Resizable {...args}>
+      <Resizable.Root {...args}>
         <Resizable.Panel defaultSize={50} minSize={20}>
           <Content>One</Content>
         </Resizable.Panel>
@@ -80,12 +80,12 @@ export const Default: StoryCase = {
         <Resizable.Panel defaultSize={50} minSize={20}>
           <Content>Two</Content>
         </Resizable.Panel>
-      </Resizable>
+      </Resizable.Root>
     </Frame>
   ),
 }
 
-export const Grip: StoryCase = {
+export const Grip: TStory = {
   parameters: {
     docs: {
       description: {
@@ -95,7 +95,7 @@ export const Grip: StoryCase = {
   },
   render: (args) => (
     <Frame>
-      <Resizable {...args}>
+      <Resizable.Root {...args}>
         <Resizable.Panel defaultSize={50} minSize={20}>
           <Content>One</Content>
         </Resizable.Panel>
@@ -103,12 +103,12 @@ export const Grip: StoryCase = {
         <Resizable.Panel defaultSize={50} minSize={20}>
           <Content>Two</Content>
         </Resizable.Panel>
-      </Resizable>
+      </Resizable.Root>
     </Frame>
   ),
 }
 
-export const Vertical: StoryCase = {
+export const Vertical: TStory = {
   parameters: {
     docs: {
       description: {
@@ -121,7 +121,7 @@ export const Vertical: StoryCase = {
   },
   render: (args) => (
     <Frame>
-      <Resizable {...args}>
+      <Resizable.Root {...args}>
         <Resizable.Panel defaultSize={30} minSize={15}>
           <Content>Header</Content>
         </Resizable.Panel>
@@ -129,12 +129,12 @@ export const Vertical: StoryCase = {
         <Resizable.Panel defaultSize={70} minSize={15}>
           <Content>Content</Content>
         </Resizable.Panel>
-      </Resizable>
+      </Resizable.Root>
     </Frame>
   ),
 }
 
-export const Nested: StoryCase = {
+export const Nested: TStory = {
   parameters: {
     docs: {
       description: {
@@ -144,13 +144,13 @@ export const Nested: StoryCase = {
   },
   render: () => (
     <Frame>
-      <Resizable>
+      <Resizable.Root>
         <Resizable.Panel defaultSize={30} minSize={15}>
           <Content>Sidebar</Content>
         </Resizable.Panel>
         <Resizable.Handle grip aria-label="Resize sidebar" />
         <Resizable.Panel defaultSize={70} minSize={30}>
-          <Resizable orientation="vertical">
+          <Resizable.Root orientation="vertical">
             <Resizable.Panel defaultSize={60} minSize={20}>
               <Content>Editor</Content>
             </Resizable.Panel>
@@ -158,14 +158,14 @@ export const Nested: StoryCase = {
             <Resizable.Panel defaultSize={40} minSize={20}>
               <Content>Terminal</Content>
             </Resizable.Panel>
-          </Resizable>
+          </Resizable.Root>
         </Resizable.Panel>
-      </Resizable>
+      </Resizable.Root>
     </Frame>
   ),
 }
 
-export const Collapsible: StoryCase = {
+export const Collapsible: TStory = {
   parameters: {
     docs: {
       description: {
@@ -176,7 +176,7 @@ export const Collapsible: StoryCase = {
   },
   render: () => (
     <Frame>
-      <Resizable>
+      <Resizable.Root>
         <Resizable.Panel defaultSize={30} minSize={20} collapsible collapsedSize={0}>
           <Content>Sidebar</Content>
         </Resizable.Panel>
@@ -184,12 +184,12 @@ export const Collapsible: StoryCase = {
         <Resizable.Panel defaultSize={70}>
           <Content>Content</Content>
         </Resizable.Panel>
-      </Resizable>
+      </Resizable.Root>
     </Frame>
   ),
 }
 
-export const Pixels: StoryCase = {
+export const Pixels: TStory = {
   parameters: {
     docs: {
       description: {
@@ -200,7 +200,7 @@ export const Pixels: StoryCase = {
   },
   render: () => (
     <Frame>
-      <Resizable>
+      <Resizable.Root>
         <Resizable.Panel defaultSize="12rem" minSize="8rem" maxSize="20rem">
           <Content>Sidebar</Content>
         </Resizable.Panel>
@@ -208,12 +208,12 @@ export const Pixels: StoryCase = {
         <Resizable.Panel>
           <Content>Content</Content>
         </Resizable.Panel>
-      </Resizable>
+      </Resizable.Root>
     </Frame>
   ),
 }
 
-export const Disabled: StoryCase = {
+export const Disabled: TStory = {
   parameters: {
     docs: {
       description: {
@@ -226,7 +226,7 @@ export const Disabled: StoryCase = {
   },
   render: (args) => (
     <Frame>
-      <Resizable {...args}>
+      <Resizable.Root {...args}>
         <Resizable.Panel defaultSize={50}>
           <Content>One</Content>
         </Resizable.Panel>
@@ -234,7 +234,7 @@ export const Disabled: StoryCase = {
         <Resizable.Panel defaultSize={50}>
           <Content>Two</Content>
         </Resizable.Panel>
-      </Resizable>
+      </Resizable.Root>
     </Frame>
   ),
 }

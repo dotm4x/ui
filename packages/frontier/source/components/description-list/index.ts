@@ -1,7 +1,7 @@
 export { DescriptionList } from './description-list.js'
 export type {
-  DescriptionListComponent,
-  DescriptionListItemProps,
-  DescriptionListPartProps,
-  DescriptionListRootProps,
+  TDescriptionListComponent,
+  TDescriptionListItemProps,
+  TDescriptionListPartProps,
+  TDescriptionListRootProps,
 } from './description-list.js'

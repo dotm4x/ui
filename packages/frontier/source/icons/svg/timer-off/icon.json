@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "timer-off",
-  "description": "No timer.",
-  "keywords": ["timer off", "stopwatch"],
-  "categories": ["time"],
-  "aliases": [],
-  "useCases": []
-}

@@ -3,19 +3,14 @@ import userEvent from '@testing-library/user-event'
 import { createRef, useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
-import { TimePicker, type TimePickerProps } from '../../../source/components/time-picker/index.js'
-import { assertDefined } from '../../../source/internal/helpers/assert-defined.js'
+import { TimePicker, type TTimePickerProps } from '../../../source/components/time-picker/index.js'
 
-function renderPicker(props: Partial<TimePickerProps> = {}) {
+function renderPicker(props: Partial<TTimePickerProps> = {}) {
   return render(<TimePicker locale="en-US" aria-label="Start time" {...props} />)
 }
 
 function trigger() {
-  return screen.getByRole('textbox', { name: 'Start time' })
-}
-
-function opener() {
-  return screen.getByRole('button', { name: 'Choose time', hidden: true })
+  return screen.getByRole('button', { name: /^Start time/ })
 }
 
 function popup() {
@@ -31,7 +26,7 @@ function option(legend: string, label: string) {
 }
 
 async function open(user: ReturnType<typeof userEvent.setup>) {
-  await user.click(screen.getByRole('button', { name: 'Choose time' }))
+  await user.click(trigger())
 }
 
 /** Ensures the current value's hour is selected so the popup shows it. */
@@ -64,43 +59,43 @@ describe('TimePicker', () => {
     it('shows the placeholder when no time is selected', () => {
       renderPicker()
 
-      expect(trigger()).toHaveAttribute('placeholder', 'Select a time')
+      expect(trigger()).toHaveTextContent('Select a time')
     })
 
     it('shows a custom placeholder', () => {
       renderPicker({ placeholder: 'Pick a time' })
 
-      expect(trigger()).toHaveAttribute('placeholder', 'Pick a time')
+      expect(trigger()).toHaveTextContent('Pick a time')
     })
 
     it('shows a 24-hour value with zero padding', () => {
       renderPicker({ defaultValue: '09:05' })
 
-      expect(trigger()).toHaveValue('09:05')
+      expect(trigger()).toHaveTextContent('09:05')
     })
 
     it('shows a 12-hour value with a period in 12h format', () => {
       renderPicker({ defaultValue: '15:30', format: '12h' })
 
-      expect(trigger()).toHaveValue('3:30 PM')
+      expect(trigger()).toHaveTextContent('3:30 PM')
     })
 
     it('shows midnight as 12 AM in 12h format', () => {
       renderPicker({ defaultValue: '00:15', format: '12h' })
 
-      expect(trigger()).toHaveValue('12:15 AM')
+      expect(trigger()).toHaveTextContent('12:15 AM')
     })
 
     it('treats null as an empty selection', () => {
       renderPicker({ value: null, placeholder: 'Empty' })
 
-      expect(trigger()).toHaveAttribute('placeholder', 'Empty')
+      expect(trigger()).toHaveTextContent('Empty')
     })
 
     it('treats an invalid value as an empty selection', () => {
       renderPicker({ value: '25:99', placeholder: 'Empty' })
 
-      expect(trigger()).toHaveAttribute('placeholder', 'Empty')
+      expect(trigger()).toHaveTextContent('Empty')
     })
   })
 
@@ -108,7 +103,7 @@ describe('TimePicker', () => {
     it('is closed by default', () => {
       renderPicker()
 
-      expect(opener()).toHaveAttribute('aria-expanded', 'false')
+      expect(trigger()).toHaveAttribute('aria-expanded', 'false')
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     })
 
@@ -118,7 +113,7 @@ describe('TimePicker', () => {
 
       await open(user)
 
-      expect(opener()).toHaveAttribute('aria-expanded', 'true')
+      expect(trigger()).toHaveAttribute('aria-expanded', 'true')
       expect(popup()).toBeInTheDocument()
     })
 
@@ -171,7 +166,7 @@ describe('TimePicker', () => {
       await user.click(option('Hour', '14'))
 
       expect(onValueChange).toHaveBeenLastCalledWith('14:30')
-      expect(trigger()).toHaveValue('14:30')
+      expect(trigger()).toHaveTextContent('14:30')
       expect(popup()).toBeInTheDocument()
     })
 
@@ -217,7 +212,7 @@ describe('TimePicker', () => {
       await user.click(option('Hour', '10'))
 
       expect(onValueChange).toHaveBeenCalledWith('10:30')
-      expect(trigger()).toHaveValue('09:30')
+      expect(trigger()).toHaveTextContent('09:30')
     })
 
     it('updates an uncontrolled value across selections', async () => {
@@ -228,7 +223,7 @@ describe('TimePicker', () => {
       await user.click(option('Hour', '11'))
       await user.click(option('Minute', '15'))
 
-      expect(trigger()).toHaveValue('11:15')
+      expect(trigger()).toHaveTextContent('11:15')
     })
 
     it('selects with the keyboard using native radio arrow keys', async () => {
@@ -451,13 +446,13 @@ describe('TimePicker', () => {
       await user.click(trigger())
 
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
-      expect(trigger()).toHaveValue('09:00')
+      expect(trigger()).toHaveTextContent('09:00')
     })
 
     it('marks the trigger as read-only for styling', () => {
       renderPicker({ readOnly: true })
 
-      expect(trigger()).toHaveAttribute('readonly')
+      expect(trigger()).toHaveAttribute('data-readonly')
     })
   })
 
@@ -478,7 +473,7 @@ describe('TimePicker', () => {
       renderPicker({ defaultValue: '09:30' })
 
       expect(trigger()).toHaveAccessibleName(/Start time/)
-      expect(trigger()).toHaveValue('09:30')
+      expect(trigger()).toHaveAccessibleName(/09:30/)
     })
 
     it('names the trigger with aria-labelledby when provided', () => {
@@ -489,7 +484,7 @@ describe('TimePicker', () => {
         </>,
       )
 
-      expect(screen.getByRole('textbox', { name: 'Meeting' })).toHaveValue('09:30')
+      expect(screen.getByRole('button', { name: /Meeting/ })).toHaveAccessibleName(/09:30/)
     })
 
     it('groups each column with a visible legend', async () => {
@@ -520,18 +515,18 @@ describe('TimePicker', () => {
         </>,
       )
 
-      await user.click(assertDefined(screen.getAllByRole('button', { name: 'Choose time' })[0]))
+      await user.click(screen.getByRole('button', { name: /^Start/ }))
       expect(option('Hour', '09')).toBeChecked()
 
       await user.keyboard('{Escape}')
-      await user.click(assertDefined(screen.getAllByRole('button', { name: 'Choose time' })[1]))
+      await user.click(screen.getByRole('button', { name: /^End/ }))
       expect(option('Hour', '17')).toBeChecked()
     })
   })
 
   describe('custom content and refs', () => {
     it('forwards a ref to the trigger button', () => {
-      const ref = createRef<HTMLInputElement>()
+      const ref = createRef<HTMLButtonElement>()
       render(<TimePicker ref={ref} locale="en-US" aria-label="Start time" />)
 
       expect(ref.current).toBe(trigger())
@@ -540,7 +535,7 @@ describe('TimePicker', () => {
     it('applies custom classes to the trigger', () => {
       renderPicker({ className: 'custom-time' })
 
-      expect(trigger().parentElement).toHaveClass('custom-time')
+      expect(trigger()).toHaveClass('custom-time')
     })
 
     it('passes native button attributes through to the trigger', () => {
@@ -570,38 +565,10 @@ describe('TimePicker', () => {
 
       render(<Harness />)
 
-      await open(user)
+      await user.click(trigger())
       await user.click(option('Hour', '07'))
 
-      expect(trigger()).toHaveValue('07:00')
-    })
-  })
-
-  describe('typing', () => {
-    it('takes the typed time on Enter and undoes what is not one', async () => {
-      const user = userEvent.setup()
-      const onValueChange = vi.fn()
-      renderPicker({ defaultValue: '09:00', onValueChange })
-
-      await user.clear(trigger())
-      await user.type(trigger(), '1430{Enter}')
-      expect(onValueChange).toHaveBeenLastCalledWith('14:30')
-
-      await user.type(trigger(), 'x{Enter}')
-      expect(trigger()).toHaveValue('14:30')
-
-      await user.keyboard('{ArrowUp}')
-      expect(trigger()).toHaveValue('14:31')
-    })
-
-    it('offers presets, within the limits', async () => {
-      const user = userEvent.setup()
-      renderPicker({ maxTime: '13:00' })
-
-      await open(user)
-      expect(within(popup()).getByRole('button', { name: '18:00' })).toBeDisabled()
-      await user.click(within(popup()).getByRole('button', { name: '12:00' }))
-      expect(trigger()).toHaveValue('12:00')
+      expect(trigger()).toHaveTextContent('07:00')
     })
   })
 })

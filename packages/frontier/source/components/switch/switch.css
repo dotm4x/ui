@@ -146,14 +146,4 @@
       transition: none;
     }
   }
-
-  .frontier-switch__input:checked:dir(rtl) + .frontier-switch__track .frontier-switch__thumb {
-    transform: translateX(calc(var(--_switch-travel) * -1));
-  }
-
-  .frontier-switch__control[data-dragging]:dir(rtl)
-    .frontier-switch__track
-    .frontier-switch__thumb {
-    transform: translateX(calc(var(--_switch-drag-offset, 0px) * -1));
-  }
 }

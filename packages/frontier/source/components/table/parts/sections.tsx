@@ -2,22 +2,22 @@ import { forwardRef } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
 import type {
-  TableAlign,
-  TableBodyProps,
-  TableCaptionProps,
-  TableCellProps,
-  TableFooterProps,
-  TableHeaderProps,
-  TableHeadProps,
-  TableProps,
-  TableRowProps,
+  TTableAlign,
+  TTableBodyProps,
+  TTableCaptionProps,
+  TTableCellProps,
+  TTableFooterProps,
+  TTableHeaderProps,
+  TTableHeadProps,
+  TTableProps,
+  TTableRowProps,
 } from '../types.js'
 
-function alignClass(prefix: string, align: TableAlign | undefined) {
+function alignClass(prefix: string, align: TTableAlign | undefined) {
   return align && align !== 'start' ? `${prefix}--${align}` : undefined
 }
 
-export const TableRoot = forwardRef<HTMLTableElement, TableProps>(function TableRoot(
+export const TableRoot = forwardRef<HTMLTableElement, TTableProps>(function TableRoot(
   { children, className, containerClassName, ...props },
   ref,
 ) {
@@ -30,7 +30,7 @@ export const TableRoot = forwardRef<HTMLTableElement, TableProps>(function Table
   )
 })
 
-export const TableCaption = forwardRef<HTMLTableCaptionElement, TableCaptionProps>(
+export const TableCaption = forwardRef<HTMLTableCaptionElement, TTableCaptionProps>(
   function TableCaption({ className, ...props }, ref) {
     return (
       <caption ref={ref} className={classNames('frontier-table__caption', className)} {...props} />
@@ -38,7 +38,7 @@ export const TableCaption = forwardRef<HTMLTableCaptionElement, TableCaptionProp
   },
 )
 
-export const TableHeader = forwardRef<HTMLTableSectionElement, TableHeaderProps>(
+export const TableHeader = forwardRef<HTMLTableSectionElement, TTableHeaderProps>(
   function TableHeader({ className, ...props }, ref) {
     return (
       <thead ref={ref} className={classNames('frontier-table__header', className)} {...props} />
@@ -46,14 +46,14 @@ export const TableHeader = forwardRef<HTMLTableSectionElement, TableHeaderProps>
   },
 )
 
-export const TableBody = forwardRef<HTMLTableSectionElement, TableBodyProps>(function TableBody(
+export const TableBody = forwardRef<HTMLTableSectionElement, TTableBodyProps>(function TableBody(
   { className, ...props },
   ref,
 ) {
   return <tbody ref={ref} className={classNames('frontier-table__body', className)} {...props} />
 })
 
-export const TableFooter = forwardRef<HTMLTableSectionElement, TableFooterProps>(
+export const TableFooter = forwardRef<HTMLTableSectionElement, TTableFooterProps>(
   function TableFooter({ className, ...props }, ref) {
     return (
       <tfoot ref={ref} className={classNames('frontier-table__footer', className)} {...props} />
@@ -61,7 +61,7 @@ export const TableFooter = forwardRef<HTMLTableSectionElement, TableFooterProps>
   },
 )
 
-export const TableRow = forwardRef<HTMLTableRowElement, TableRowProps>(function TableRow(
+export const TableRow = forwardRef<HTMLTableRowElement, TTableRowProps>(function TableRow(
   { className, selected = false, ...props },
   ref,
 ) {
@@ -75,7 +75,7 @@ export const TableRow = forwardRef<HTMLTableRowElement, TableRowProps>(function 
   )
 })
 
-export const TableHead = forwardRef<HTMLTableCellElement, TableHeadProps>(function TableHead(
+export const TableHead = forwardRef<HTMLTableCellElement, TTableHeadProps>(function TableHead(
   { align = 'start', className, scope = 'col', sort, ...props },
   ref,
 ) {
@@ -94,7 +94,7 @@ export const TableHead = forwardRef<HTMLTableCellElement, TableHeadProps>(functi
   )
 })
 
-export const TableCell = forwardRef<HTMLTableCellElement, TableCellProps>(function TableCell(
+export const TableCell = forwardRef<HTMLTableCellElement, TTableCellProps>(function TableCell(
   { align = 'start', className, ...props },
   ref,
 ) {

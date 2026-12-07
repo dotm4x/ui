@@ -2,7 +2,7 @@ import { Select } from '@rayscale/frontier'
 
 export default function Groups() {
   return (
-    <Select>
+    <Select.Root>
       <Select.Label>Food</Select.Label>
       <Select.Trigger>
         <Select.Value placeholder="Pick a food" />
@@ -23,6 +23,6 @@ export default function Groups() {
           </Select.Group>
         </Select.List>
       </Select.Content>
-    </Select>
+    </Select.Root>
   )
 }

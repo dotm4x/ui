@@ -2,14 +2,14 @@ import { forwardRef, useId, useState } from 'react'
 
 import { Star } from '../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
-import type { CssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
+import type { TCssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
 
-import type { RatingProps } from './types.js'
+import type { TRatingProps } from './types.js'
 
 import '../../internal/styles/visually-hidden.css'
 import './rating.css'
 
-export type { RatingProps } from './types.js'
+export type { TRatingProps } from './types.js'
 
 function defaultGetLabel(value: number, max: number): string {
   return `${String(value)} of ${String(max)}`
@@ -24,7 +24,7 @@ function clamp(value: number, max: number): number {
  * given. Each choice is a native radio button, so the arrow keys, the focus, and forms work as they
  * do for any radio group. It forwards its ref and the attributes of a `div`.
  */
-export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
+export const Rating = forwardRef<HTMLDivElement, TRatingProps>(function Rating(
   {
     allowClear = false,
     className,
@@ -39,7 +39,7 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
     onValueChange,
     precision = 1,
     readOnly = false,
-    size = 'medium',
+    size = 'md',
     value,
     ...props
   },
@@ -80,7 +80,7 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
     >
       {shapes.map((position) => {
         const fill = Math.min(1, Math.max(0, shown - (position - 1)))
-        const customProperties: CssCustomProperties = { '--_fill': `${String(fill * 100)}%` }
+        const customProperties: TCssCustomProperties = { '--_fill': `${String(fill * 100)}%` }
         const choices = precision === 0.5 ? [position - 0.5, position] : [position]
 
         return (

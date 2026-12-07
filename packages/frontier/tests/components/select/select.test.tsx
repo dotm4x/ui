@@ -13,7 +13,7 @@ function BasicSelect(props: {
   required?: boolean
 }) {
   return (
-    <Select
+    <Select.Root
       defaultValue={props.defaultValue}
       onValueChange={props.onValueChange}
       disabled={props.disabled}
@@ -33,7 +33,7 @@ function BasicSelect(props: {
           </Select.Item>
         </Select.List>
       </Select.Content>
-    </Select>
+    </Select.Root>
   )
 }
 
@@ -42,7 +42,7 @@ function ControlledSelect({ onChange }: { onChange: (value: string | null) => vo
 
   return (
     <>
-      <Select
+      <Select.Root
         value={value}
         onValueChange={(nextValue) => {
           setValue(nextValue)
@@ -58,7 +58,7 @@ function ControlledSelect({ onChange }: { onChange: (value: string | null) => vo
             <Select.Item value="banana">Banana</Select.Item>
           </Select.List>
         </Select.Content>
-      </Select>
+      </Select.Root>
       <output data-testid="controlled-value">{value ?? 'none'}</output>
     </>
   )
@@ -218,7 +218,7 @@ describe('Select', () => {
   it('renders group labels and separators', async () => {
     const user = userEvent.setup()
     render(
-      <Select>
+      <Select.Root>
         <Select.Trigger aria-label="Food">
           <Select.Value placeholder="Pick" />
         </Select.Trigger>
@@ -235,7 +235,7 @@ describe('Select', () => {
             </Select.Group>
           </Select.List>
         </Select.Content>
-      </Select>,
+      </Select.Root>,
     )
     await user.click(screen.getByRole('combobox', { name: 'Food' }))
     const listbox = await screen.findByRole('listbox')
@@ -272,11 +272,11 @@ describe('Select', () => {
   it('forwards the ref to the trigger button', () => {
     const ref = createRef<HTMLButtonElement>()
     render(
-      <Select>
+      <Select.Root>
         <Select.Trigger ref={ref} aria-label="Ref">
           <Select.Value placeholder="Pick" />
         </Select.Trigger>
-      </Select>,
+      </Select.Root>,
     )
     const trigger = screen.getByRole('combobox', { name: 'Ref' })
     expect(ref.current).toBe(trigger)
@@ -284,11 +284,11 @@ describe('Select', () => {
 
   it('forwards className and data attributes to parts', () => {
     render(
-      <Select>
+      <Select.Root>
         <Select.Trigger aria-label="Custom" className="custom-trigger" data-testid="trigger">
           <Select.Value placeholder="Pick" />
         </Select.Trigger>
-      </Select>,
+      </Select.Root>,
     )
     const trigger = screen.getByTestId('trigger')
     expect(trigger).toHaveClass('frontier-select__trigger', 'custom-trigger')
@@ -315,30 +315,5 @@ describe('Select animated highlight', () => {
     await user.hover(banana)
     expect(banana).toHaveAttribute('data-highlighted')
     expect(screen.getByRole('option', { name: 'Cherry' })).not.toHaveAttribute('data-highlighted')
-  })
-})
-
-describe('Select value change', () => {
-  it('swaps to the new value, and not the first one', async () => {
-    const animate = vi.fn().mockReturnValue({ cancel: vi.fn() })
-    HTMLElement.prototype.animate = animate
-    const user = userEvent.setup()
-    render(<BasicSelect defaultValue="apple" />)
-    expect(animate).not.toHaveBeenCalled()
-
-    await user.click(screen.getByRole('combobox', { name: 'Fruit' }))
-    await user.click(await screen.findByRole('option', { name: 'Banana' }))
-
-    await waitFor(() => {
-      expect(animate).toHaveBeenCalled()
-    })
-    Reflect.deleteProperty(HTMLElement.prototype, 'animate')
-  })
-})
-
-describe('Select icon', () => {
-  it('moves on a press, not on hover', () => {
-    render(<BasicSelect />)
-    expect(screen.getByRole('combobox', { name: 'Fruit' })).toHaveAttribute('data-icon-press')
   })
 })

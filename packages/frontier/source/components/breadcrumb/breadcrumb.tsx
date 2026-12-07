@@ -1,35 +1,30 @@
 import { Children, forwardRef, isValidElement } from 'react'
 
-import { useMessages } from '../../internal/i18n/messages.js'
-
 import { defaultSeparator, getSlots } from './helpers/slots.js'
-import { messages } from './messages.js'
 import { BreadcrumbCollapsed } from './parts/collapsed.js'
-import { BreadcrumbDropdown, BreadcrumbDropdownItem } from './parts/dropdown.js'
+import { BreadcrumbDropdown } from './parts/dropdown.js'
 import { BreadcrumbItem } from './parts/item.js'
-import type { BreadcrumbProps } from './types.js'
+import type { TBreadcrumbProps } from './types.js'
 
 import './breadcrumb.css'
 
 export type {
-  BreadcrumbDropdownItemProps,
-  BreadcrumbDropdownProps,
-  BreadcrumbItemProps,
-  BreadcrumbProps,
+  TBreadcrumbDropdownItem,
+  TBreadcrumbDropdownProps,
+  TBreadcrumbItemProps,
+  TBreadcrumbProps,
 } from './types.js'
 
-const BreadcrumbRoot = forwardRef<HTMLElement, BreadcrumbProps>(function BreadcrumbRoot(
+const BreadcrumbRoot = forwardRef<HTMLElement, TBreadcrumbProps>(function BreadcrumbRoot(
   { separator = defaultSeparator, maxVisibleItems, className, children, ...props },
   ref,
 ) {
-  const text = useMessages(messages)
-
   const slots = getSlots(Children.toArray(children), maxVisibleItems, BreadcrumbCollapsed)
 
   return (
     <nav
       ref={ref}
-      aria-label={text.breadcrumb}
+      aria-label="Breadcrumb"
       className={['frontier-breadcrumb', className].filter(Boolean).join(' ')}
       {...props}
     >
@@ -49,15 +44,13 @@ const BreadcrumbRoot = forwardRef<HTMLElement, BreadcrumbProps>(function Breadcr
   )
 })
 
-export interface BreadcrumbComponent extends React.ForwardRefExoticComponent<
-  BreadcrumbProps & React.RefAttributes<HTMLElement>
+export interface TBreadcrumbComponent extends React.ForwardRefExoticComponent<
+  TBreadcrumbProps & React.RefAttributes<HTMLElement>
 > {
   /** A single entry in the breadcrumb trail. Renders as a link or text. */
   Item: typeof BreadcrumbItem
   /** A dropdown menu entry that expands to list hidden or nested items. */
   Dropdown: typeof BreadcrumbDropdown
-  /** A destination of a `Dropdown`. */
-  DropdownItem: typeof BreadcrumbDropdownItem
 }
 
 /**
@@ -67,8 +60,7 @@ export interface BreadcrumbComponent extends React.ForwardRefExoticComponent<
  * destinations for a level. Both features are optional and independent.
  * Forwards refs to the navigation element.
  */
-export const Breadcrumb: BreadcrumbComponent = Object.assign(BreadcrumbRoot, {
+export const Breadcrumb: TBreadcrumbComponent = Object.assign(BreadcrumbRoot, {
   Item: BreadcrumbItem,
   Dropdown: BreadcrumbDropdown,
-  DropdownItem: BreadcrumbDropdownItem,
 })

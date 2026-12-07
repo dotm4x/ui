@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "package-minus",
-  "description": "Takes a package.",
-  "keywords": ["package minus", "box"],
-  "categories": ["commerce"],
-  "aliases": [],
-  "useCases": []
-}

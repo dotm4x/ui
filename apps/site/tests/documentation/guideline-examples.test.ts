@@ -3,9 +3,9 @@ import { join, relative } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
-import { examples } from '#/components/guideline-examples/registry.ts'
+import { examples } from '#/components/guideline-examples/registry.js'
 
-import { guidelineExamples } from '../../source/documentation/guideline-examples.ts'
+import { guidelineExamples } from '../../source/documentation/guideline-examples.js'
 
 const guidelines = join(process.cwd(), '../../guidelines')
 

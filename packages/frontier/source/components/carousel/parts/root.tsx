@@ -10,15 +10,15 @@ import {
 } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
-import type { CssCustomProperties } from '../../../internal/helpers/css-custom-properties.js'
+import type { TCssCustomProperties } from '../../../internal/helpers/css-custom-properties.js'
 import { useMediaQuery } from '../../../internal/helpers/use-media-query.js'
 import { carouselContext } from '../context.js'
-import type { CarouselOrientation, CarouselRootProps } from '../types.js'
+import type { TCarouselOrientation, TCarouselRootProps } from '../types.js'
 
 const editableSelector = 'input, textarea, select, [contenteditable]:not([contenteditable="false"])'
 
 function getArrowKeys(
-  orientation: CarouselOrientation,
+  orientation: TCarouselOrientation,
   rtl: boolean,
 ): { next: string; previous: string } {
   if (orientation === 'vertical') {
@@ -30,7 +30,7 @@ function getArrowKeys(
     : { next: 'ArrowRight', previous: 'ArrowLeft' }
 }
 
-export const CarouselRoot = forwardRef<HTMLDivElement, CarouselRootProps>(function CarouselRoot(
+export const CarouselRoot = forwardRef<HTMLDivElement, TCarouselRootProps>(function CarouselRoot(
   {
     align = 'start',
     className,
@@ -155,7 +155,7 @@ export const CarouselRoot = forwardRef<HTMLDivElement, CarouselRootProps>(functi
     }
   }
 
-  const rootStyle: CSSProperties & CssCustomProperties = {
+  const rootStyle: CSSProperties & TCssCustomProperties = {
     ...style,
     '--_slides-per-view': String(slidesPerView),
   }

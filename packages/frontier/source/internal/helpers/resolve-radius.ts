@@ -1,7 +1,7 @@
 /** One radius token names. */
-export type RadiusToken = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full'
+export type TRadiusToken = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full'
 
-const radiusTokens: ReadonlySet<string> = new Set<RadiusToken>([
+const radiusTokens: ReadonlySet<string> = new Set<TRadiusToken>([
   'xs',
   'sm',
   'md',
@@ -16,7 +16,7 @@ const radiusTokens: ReadonlySet<string> = new Set<RadiusToken>([
  * passes any other string through as CSS.
  */
 export function resolveRadius(
-  radius: RadiusToken | number | (string & NonNullable<unknown>) | undefined,
+  radius: TRadiusToken | number | (string & NonNullable<unknown>) | undefined,
 ): string | undefined {
   if (radius === undefined) {
     return undefined

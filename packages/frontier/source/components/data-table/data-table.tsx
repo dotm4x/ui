@@ -11,7 +11,6 @@ import {
 } from '@tanstack/react-table'
 import { type ReactElement, useState } from 'react'
 
-import { useMessages } from '../../internal/i18n/messages.js'
 import { Checkbox } from '../checkbox/checkbox.js'
 import { Empty } from '../empty/empty.js'
 import { Input } from '../input/input.js'
@@ -19,9 +18,8 @@ import { Table } from '../table/table.js'
 
 import { DataTablePagination } from './data-table-pagination.js'
 import { DataTableViewOptions } from './data-table-view-options.js'
-import { dataTableFeatures, type DataTableFeatures } from './features.js'
-import { messages } from './messages.js'
-import type { DataTableProps } from './types.js'
+import { dataTableFeatures, type TDataTableFeatures } from './features.js'
+import type { TDataTableProps } from './types.js'
 
 import './data-table.css'
 
@@ -58,29 +56,25 @@ export function DataTable<TData extends RowData>({
   filterPlaceholder = 'Filter…',
   getPageLabel,
   getSelectionLabel,
-  noResultsDescription: noResultsDescriptionProp,
-  noResultsLabel: noResultsLabelProp,
+  noResultsDescription = 'No rows match the current filters.',
+  noResultsLabel = 'No results',
   pageSize = 10,
   pageSizeLabel,
   pageSizeOptions = defaultPageSizes,
   toolbar,
-}: DataTableProps<TData>): ReactElement {
-  const text = useMessages(messages)
-  const noResultsDescription = noResultsDescriptionProp ?? text.noResultsDescription
-  const noResultsLabel = noResultsLabelProp ?? text.noResults
-
+}: TDataTableProps<TData>): ReactElement {
   const [sorting, setSorting] = useState<SortingState>([])
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
   const [columnVisibility, setColumnVisibility] = useState<ColumnVisibilityState>({})
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({})
 
-  const selectionColumn: ColumnDef<DataTableFeatures, TData> = {
+  const selectionColumn: ColumnDef<TDataTableFeatures, TData> = {
     id: 'select',
     enableHiding: false,
     enableSorting: false,
     header: ({ table }) => (
       <Checkbox
-        aria-label={text.selectAll}
+        aria-label="Select all rows on this page"
         checked={table.getIsAllPageRowsSelected()}
         indeterminate={table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected()}
         onChange={(event) => {
@@ -90,7 +84,7 @@ export function DataTable<TData extends RowData>({
     ),
     cell: ({ row }) => (
       <Checkbox
-        aria-label={text.selectRow}
+        aria-label="Select row"
         checked={row.getIsSelected()}
         disabled={!row.getCanSelect()}
         onChange={(event) => {
@@ -180,7 +174,7 @@ export function DataTable<TData extends RowData>({
             <Table.Row>
               <Table.Cell colSpan={allColumns.length}>
                 {emptyState ?? (
-                  <Empty size="small">
+                  <Empty size="compact">
                     <Empty.Title>{noResultsLabel}</Empty.Title>
                     <Empty.Description>{noResultsDescription}</Empty.Description>
                   </Empty>
@@ -204,5 +198,5 @@ export function DataTable<TData extends RowData>({
   )
 }
 
-export type { DataTableFeatures } from './features.js'
-export type { DataTableProps } from './types.js'
+export type { TDataTableFeatures } from './features.js'
+export type { TDataTableProps } from './types.js'

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "antigravity",
-  "description": "The Antigravity logo.",
-  "keywords": ["antigravity", "brand", "logo"],
-  "categories": ["brands"],
-  "aliases": [],
-  "useCases": ["link or action for Antigravity"]
-}

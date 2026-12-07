@@ -3,12 +3,10 @@
 import type { RowData } from '@tanstack/react-table'
 import { type ReactElement, useId } from 'react'
 
-import { useMessages } from '../../internal/i18n/messages.js'
 import { Pagination } from '../pagination/pagination.js'
 import { Select } from '../select/select.js'
 
-import { messages } from './messages.js'
-import type { DataTablePaginationProps } from './types.js'
+import type { TDataTablePaginationProps } from './types.js'
 
 const defaultPageSizes = [10, 20, 25, 30, 40, 50]
 
@@ -17,14 +15,11 @@ export function DataTablePagination<TData extends RowData>({
   table,
   pageSizeOptions = defaultPageSizes,
   showSelectionCount = true,
-  pageSizeLabel: pageSizeLabelProp,
-  getPageLabel: getPageLabelProp,
-  getSelectionLabel: getSelectionLabelProp,
-}: DataTablePaginationProps<TData>): ReactElement {
-  const text = useMessages(messages)
-  const pageSizeLabel = pageSizeLabelProp ?? text.rowsPerPage
-  const getPageLabel = getPageLabelProp ?? text.pageOf
-  const getSelectionLabel = getSelectionLabelProp ?? text.selected
+  pageSizeLabel = 'Rows per page',
+  getPageLabel = (page, pageCount) => `Page ${String(page)} of ${String(pageCount)}`,
+  getSelectionLabel = (selected, total) =>
+    `${String(selected)} of ${String(total)} row(s) selected.`,
+}: TDataTablePaginationProps<TData>): ReactElement {
   const pageSizeLabelId = useId()
   const pageIndex = table.state.pagination.pageIndex
   const pageSize = table.state.pagination.pageSize

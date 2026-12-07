@@ -10,19 +10,9 @@
     isolation: isolate;
   }
 
-  /* Stacked, every avatar is a circle cut out by the color behind it, so each one reads apart from the one under it. A
-     character on its own keeps its free shape. */
   .frontier-avatar-group .frontier-avatar {
     width: var(--_avatar-group-size);
     height: var(--_avatar-group-size);
-    overflow: hidden;
-    border: var(--frontier-border-width) solid var(--frontier-color-surface);
-    border-radius: var(--frontier-radius-full);
-    background: color-mix(in srgb, var(--frontier-color-text) 9%, var(--frontier-color-surface));
-  }
-
-  .frontier-avatar-group .frontier-avatar__character {
-    scale: 0.72;
   }
 
   .frontier-avatar-group--small {
@@ -92,8 +82,8 @@
     box-sizing: border-box;
     border: var(--frontier-border-width) solid var(--frontier-color-surface);
     border-radius: var(--frontier-radius-full);
-    background: color-mix(in srgb, var(--frontier-color-text) 9%, var(--frontier-color-surface));
-    color: var(--frontier-color-text-muted);
+    background: var(--frontier-color-secondary);
+    color: var(--frontier-color-on-secondary);
     font-family: var(--frontier-font-family);
     font-size: var(--frontier-font-size-xs);
     font-weight: var(--frontier-font-weight-semibold);

@@ -13,20 +13,16 @@ import {
 import { GripVertical } from '../../icons/index.js'
 import { assertDefined } from '../../internal/helpers/assert-defined.js'
 import { classNames } from '../../internal/helpers/class-names.js'
-import { isRightToLeft } from '../../internal/helpers/is-right-to-left.js'
 import { omitUndefined } from '../../internal/helpers/omit-undefined.js'
-import { useMessages } from '../../internal/i18n/messages.js'
 import { springLayout } from '../../styles/motion.js'
-
-import { messages } from './messages.js'
 
 import '../../internal/styles/visually-hidden.css'
 import './sortable.css'
 
 /** Axis along which the items are ordered. */
-export type SortableOrientation = 'horizontal' | 'vertical'
+export type TSortableOrientation = 'horizontal' | 'vertical'
 
-type NativeListProps = Omit<
+type TNativeListProps = Omit<
   HTMLAttributes<HTMLUListElement>,
   | 'children'
   | 'onAnimationStart'
@@ -39,55 +35,42 @@ type NativeListProps = Omit<
 >
 
 /** Props for a list that people put in order. */
-export type SortableProps<TValue> = NativeListProps & {
+export type TSortableProps<TValue> = TNativeListProps & {
   /** One `Sortable.Item` for each value, in the same order. */
   children: ReactNode
   /** Called with the new order every time an item moves. */
   onValueChange: (value: TValue[]) => void
   /** The items, in their order. Each one must be different from the others. */
   value: readonly TValue[]
-  /**
-   * Keeps the order as it is.
-   * @default `false`
-   */
+  /** Keeps the order as it is. */
   disabled?: boolean | undefined
-  /**
-   * Axis of the list. Defaults to `vertical`.
-   * @default `'vertical'`
-   */
-  orientation?: SortableOrientation | undefined
+  /** Axis of the list. Defaults to `vertical`. */
+  orientation?: TSortableOrientation | undefined
   /** Styles of the list. */
   style?: MotionStyle | undefined
 }
 
 /** Props for one item of a {@link Sortable} list. */
-export interface SortableItemProps<TValue> {
+export interface TSortableItemProps<TValue> {
   /** Name of the item, for the name of its handle and for screen readers. */
   label: string
   /** The value in the list that this item stands for. */
   value: TValue
-  /**
-   * What the item shows beside its handle.
-   * @default `label`
-   */
   children?: ReactNode | undefined
-  /**
-   * Additional class of the element.
-   */
   className?: string | undefined
 }
 
-interface SortableState {
+interface TSortableContext {
   disabled: boolean
   grabbed: unknown
-  orientation: SortableOrientation
+  orientation: TSortableOrientation
   drop: () => void
   grab: (value: unknown, label: string) => void
   keyDown: (key: string, value: unknown, label: string) => boolean
   moving: { current: boolean }
 }
 
-const SortableContext = createContext<SortableState | null>(null)
+const SortableContext = createContext<TSortableContext | null>(null)
 
 const nothing = Symbol('nothing')
 
@@ -99,16 +82,14 @@ function SortableRoot<TValue>({
   orientation = 'vertical',
   value,
   ...props
-}: SortableProps<TValue>): ReactElement {
-  const text = useMessages(messages)
-
+}: TSortableProps<TValue>): ReactElement {
   const [grabbed, setGrabbed] = useState<unknown>(nothing)
   const [announcement, setAnnouncement] = useState('')
   const before = useRef<readonly TValue[]>(value)
   const moving = useRef(false)
 
   function place(order: readonly TValue[], item: unknown): string {
-    return text.place(order.indexOf(item as TValue) + 1, order.length)
+    return `position ${String(order.indexOf(item as TValue) + 1)} of ${String(order.length)}`
   }
 
   function move(next: TValue[]): void {
@@ -117,7 +98,7 @@ function SortableRoot<TValue>({
   }
 
   // shortcut: the announcements are English only, add a prop for them when someone translates.
-  const context: SortableState = {
+  const context: TSortableContext = {
     disabled,
     grabbed: disabled ? nothing : grabbed,
     orientation,
@@ -125,12 +106,12 @@ function SortableRoot<TValue>({
     grab(item, label) {
       before.current = value
       setGrabbed(item)
-      setAnnouncement(text.pickedUp(label, place(value, item)))
+      setAnnouncement(`Picked up ${label}, ${place(value, item)}`)
     },
     drop() {
       if (grabbed !== nothing) {
         setGrabbed(nothing)
-        setAnnouncement(text.dropped)
+        setAnnouncement('Dropped')
       }
     },
     keyDown(key, item, label) {
@@ -140,7 +121,7 @@ function SortableRoot<TValue>({
 
       if (key === 'Escape') {
         setGrabbed(nothing)
-        setAnnouncement(text.cancelled(label, place(before.current, item)))
+        setAnnouncement(`Cancelled, ${label} is back in ${place(before.current, item)}`)
         move([...before.current])
 
         return true
@@ -148,15 +129,9 @@ function SortableRoot<TValue>({
 
       const horizontal = orientation === 'horizontal'
       const from = value.indexOf(item as TValue)
-      const rtl = isRightToLeft(document.activeElement ?? document.documentElement)
-      let [previousKey, nextKey] = ['ArrowUp', 'ArrowDown']
-      if (horizontal) {
-        ;[previousKey, nextKey] = rtl ? ['ArrowRight', 'ArrowLeft'] : ['ArrowLeft', 'ArrowRight']
-      }
-
       const targets: { [key: string]: number } = {
-        [previousKey]: from - 1,
-        [nextKey]: from + 1,
+        [horizontal ? 'ArrowLeft' : 'ArrowUp']: from - 1,
+        [horizontal ? 'ArrowRight' : 'ArrowDown']: from + 1,
         Home: 0,
         End: value.length - 1,
       }
@@ -169,7 +144,7 @@ function SortableRoot<TValue>({
       if (target !== from && target >= 0 && target < value.length) {
         const next = value.filter((current) => current !== item)
         next.splice(target, 0, item as TValue)
-        setAnnouncement(text.moved(label, place(next, item)))
+        setAnnouncement(`Moved ${label} to ${place(next, item)}`)
         move(next)
       }
 
@@ -201,12 +176,11 @@ function SortableItem<TValue>({
   className,
   label,
   value,
-}: SortableItemProps<TValue>): ReactElement {
+}: TSortableItemProps<TValue>): ReactElement {
   const context = assertDefined(
     useContext(SortableContext),
     'Sortable.Item must be used within Sortable',
   )
-  const text = useMessages(messages)
   const controls = useDragControls()
   const reduceMotion = useReducedMotion()
   const handleRef = useRef<HTMLButtonElement>(null)
@@ -241,7 +215,7 @@ function SortableItem<TValue>({
     >
       <button
         ref={handleRef}
-        aria-label={text.reorder(label)}
+        aria-label={`Reorder ${label}`}
         aria-pressed={grabbed}
         className="frontier-sortable__handle"
         disabled={context.disabled}
@@ -285,16 +259,11 @@ function SortableItem<TValue>({
   )
 }
 
-type SortableRootComponent = typeof SortableRoot
-
-/** The list and its item. */
-export interface SortableComponent extends SortableRootComponent {
-  Item: typeof SortableItem
-}
+type TSortableComponent = typeof SortableRoot & { Item: typeof SortableItem }
 
 /**
  * A list that people put in order. Each item has a handle: they drag it, or press Space on it, move
  * the item with the arrow keys, and press Space again. Escape puts it back. It is built on the
  * `Reorder` components of Motion.
  */
-export const Sortable: SortableComponent = Object.assign(SortableRoot, { Item: SortableItem })
+export const Sortable: TSortableComponent = Object.assign(SortableRoot, { Item: SortableItem })

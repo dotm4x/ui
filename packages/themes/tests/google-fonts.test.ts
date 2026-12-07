@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 
-import { googleFontUrls, googleFontValue } from '../source/google-fonts.ts'
-import { emptyTheme, fromCss, toCss } from '../source/theme.ts'
+import { googleFontUrls, googleFontValue } from '../source/google-fonts.js'
+import { emptyTheme, fromCss, toCss } from '../source/theme.js'
 
 const lora = googleFontValue('Lora', 'serif')
 

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "film",
-  "description": "Film.",
-  "keywords": ["film", "movie"],
-  "categories": ["content"],
-  "aliases": [],
-  "useCases": []
-}

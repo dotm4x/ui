@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "bell-plus",
-  "description": "Adds a notification.",
-  "keywords": ["bell plus", "subscribe"],
-  "categories": ["communication"],
-  "aliases": [],
-  "useCases": []
-}

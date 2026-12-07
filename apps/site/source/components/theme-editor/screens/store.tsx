@@ -23,17 +23,16 @@ export function Store(): ReactElement {
       <p className="screen-notice">Free shipping on orders over $100</p>
       <header className="screen-bar">
         <strong className="screen-brand">fieldwork</strong>
-        <SegmentedControl aria-label="Department" defaultValue="all" size="small">
-          {[
+        <SegmentedControl
+          aria-label="Department"
+          defaultValue="all"
+          options={[
             { label: 'Shop all', value: 'all' },
             { label: 'Men', value: 'men' },
             { label: 'Women', value: 'women' },
-          ].map(({ label, ...option }) => (
-            <SegmentedControl.Item key={option.value} {...option}>
-              {label}
-            </SegmentedControl.Item>
-          ))}
-        </SegmentedControl>
+          ]}
+          size="small"
+        />
         <div className="screen-row">
           <Button aria-label="Search" size="icon-small" variant="ghost">
             <Search />
@@ -71,7 +70,7 @@ export function Store(): ReactElement {
             </div>
             <div className="screen-row">
               {swatches.map((swatch) => (
-                <ColorSwatch key={swatch} color={swatch} label={swatch} size="small" />
+                <ColorSwatch key={swatch} color={swatch} label={swatch} size="sm" />
               ))}
             </div>
           </li>

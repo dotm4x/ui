@@ -6,9 +6,9 @@ import { Avatar } from '../avatar/avatar.js'
 import { Button } from '../button/button.js'
 
 import { MentionsInput } from './mentions-input.js'
-import type { MentionItem, MentionTrigger, MentionValue } from './types.js'
+import type { TMentionItem, TMentionTrigger, TMentionValue } from './types.js'
 
-const people: readonly MentionItem[] = [
+const people: readonly TMentionItem[] = [
   { id: 'ana', label: 'Ana García', description: 'ana@example.com', insert: '@ana' },
   { id: 'ben', label: 'Ben Carter', description: 'ben@example.com', insert: '@ben' },
   { id: 'carla', label: 'Carla Núñez', description: 'carla@example.com', insert: '@carla' },
@@ -22,18 +22,18 @@ const people: readonly MentionItem[] = [
   },
 ]
 
-const commands: readonly MentionItem[] = [
+const commands: readonly TMentionItem[] = [
   { id: 'summarize', label: 'summarize', description: 'Sum up the conversation' },
   { id: 'translate', label: 'translate', description: 'Translate the message' },
   { id: 'clear', label: 'clear', description: 'Start a new conversation' },
 ]
 
-const triggers: readonly MentionTrigger[] = [
+const triggers: readonly TMentionTrigger[] = [
   { char: '@', items: people, label: 'People' },
   { char: '/', items: commands, atStart: true, label: 'Commands' },
 ]
 
-const peopleWithAvatars: readonly MentionItem[] = people.map((person) => ({
+const peopleWithAvatars: readonly TMentionItem[] = people.map((person) => ({
   ...person,
   icon: (
     <Avatar size="small">
@@ -44,7 +44,7 @@ const peopleWithAvatars: readonly MentionItem[] = people.map((person) => ({
 
 function ChatExample() {
   const [value, setValue] = useState('')
-  const [mentions, setMentions] = useState<readonly MentionValue[]>([])
+  const [mentions, setMentions] = useState<readonly TMentionValue[]>([])
   const [sent, setSent] = useState('Nothing sent yet.')
 
   function send(): void {
@@ -156,9 +156,9 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: {
     docs: {
       description: {
@@ -169,7 +169,7 @@ export const Default: StoryCase = {
   },
 }
 
-export const WithChips: StoryCase = {
+export const WithChips: TStory = {
   parameters: {
     docs: {
       description: { story: 'The text of an item in `defaultValue` starts out as a chip.' },
@@ -178,7 +178,7 @@ export const WithChips: StoryCase = {
   args: { defaultValue: '/summarize the notes of @ana and @ben, please.' },
 }
 
-export const ChatBox: StoryCase = {
+export const ChatBox: TStory = {
   parameters: {
     docs: {
       description: {
@@ -189,14 +189,14 @@ export const ChatBox: StoryCase = {
   render: () => <ChatExample />,
 }
 
-export const SingleLine: StoryCase = {
+export const SingleLine: TStory = {
   parameters: {
     docs: { description: { story: 'With `singleLine`, the field keeps one line.' } },
   },
   args: { label: 'Assign to', placeholder: 'Type @', singleLine: true },
 }
 
-export const OwnSearch: StoryCase = {
+export const OwnSearch: TStory = {
   parameters: {
     docs: {
       description: {
@@ -208,7 +208,7 @@ export const OwnSearch: StoryCase = {
   render: () => <RemoteExample />,
 }
 
-export const Disabled: StoryCase = {
+export const Disabled: TStory = {
   parameters: {
     docs: { description: { story: 'A disabled field shows its chips and cannot change.' } },
   },

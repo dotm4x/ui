@@ -1,35 +1,35 @@
 import { createContext, useContext } from 'react'
 
-import type { StepperOrientation, StepperStatus } from './types.js'
+import type { TStepperOrientation, TStepperStatus } from './types.js'
 
-export interface StepperContextValue {
+export interface TStepperContextValue {
   readonly completedLabel: string
   readonly current: number
   readonly interactive: boolean
-  readonly orientation: StepperOrientation
+  readonly orientation: TStepperOrientation
   readonly select: (value: number) => void
 }
 
-export interface StepperItemContextValue {
-  readonly status: StepperStatus
+export interface TStepperItemContextValue {
+  readonly status: TStepperStatus
   readonly value: number
 }
 
-export const stepperContext = createContext<StepperContextValue | null>(null)
+export const stepperContext = createContext<TStepperContextValue | null>(null)
 
-export const stepperItemContext = createContext<StepperItemContextValue | null>(null)
+export const stepperItemContext = createContext<TStepperItemContextValue | null>(null)
 
-export function useStepperContext(): StepperContextValue {
+export function useStepperContext(): TStepperContextValue {
   const context = useContext(stepperContext)
 
   if (!context) {
-    throw new Error('Stepper parts must be rendered inside Stepper.')
+    throw new Error('Stepper parts must be rendered inside Stepper.Root.')
   }
 
   return context
 }
 
-export function useStepperItem(): StepperItemContextValue {
+export function useStepperItem(): TStepperItemContextValue {
   const context = useContext(stepperItemContext)
 
   if (!context) {

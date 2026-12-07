@@ -373,7 +373,7 @@ describe('NavigationMenu', () => {
     expect(group.querySelector('[data-highlighted]')).not.toBeInTheDocument()
   })
 
-  it('marks the grouped link under the pointer for the highlight to follow', async () => {
+  it('does not render background highlights on grouped links', async () => {
     const user = userEvent.setup()
     render(<GroupedNavigation />)
 
@@ -382,10 +382,9 @@ describe('NavigationMenu', () => {
     const forum = screen.getByRole('link', { name: 'Forum' })
 
     await user.hover(docs)
-    expect(docs).toHaveAttribute('data-highlighted')
-    await user.hover(forum)
-    expect(forum).toHaveAttribute('data-highlighted')
     expect(docs).not.toHaveAttribute('data-highlighted')
+    await user.hover(forum)
+    expect(forum).not.toHaveAttribute('data-highlighted')
   })
 })
 

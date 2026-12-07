@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "bath",
-  "description": "A bathtub.",
-  "keywords": ["bath", "bathroom"],
-  "categories": ["objects"],
-  "aliases": [],
-  "useCases": []
-}

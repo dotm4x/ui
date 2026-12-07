@@ -1,8 +1,8 @@
-import type { QRCodeOptions } from '../types.js'
+import type { TQRCodeOptions } from '../types.js'
 
 import { getQRCodeShapes } from './shapes.js'
 
-export type QRCodeImageOptions = QRCodeOptions & {
+export type TQRCodeImageOptions = TQRCodeOptions & {
   /** Width and height of the picture, in pixels. Defaults to `1024`. */
   size?: number | undefined
 }
@@ -12,7 +12,7 @@ function attribute(value: string) {
 }
 
 /** The code as a standalone SVG document. */
-export function qrCodeToSvg(value: string, options: QRCodeImageOptions = {}): string {
+export function qrCodeToSvg(value: string, options: TQRCodeImageOptions = {}): string {
   const { background = '#ffffff', color = '#000000', logo, size = 1024 } = options
   const eyeColor = options.eyeColor ?? color
   const shapes = getQRCodeShapes(value, options)
@@ -53,7 +53,7 @@ function loadImage(source: string) {
 /** The code as a PNG. A logo from another origin needs to allow CORS. */
 export async function qrCodeToImage(
   value: string,
-  options: QRCodeImageOptions = {},
+  options: TQRCodeImageOptions = {},
 ): Promise<Blob> {
   const { background = '#ffffff', color = '#000000', logo, size = 1024 } = options
   const shapes = getQRCodeShapes(value, options)

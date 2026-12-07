@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react'
 
-export interface SidebarContextValue {
+export interface TSidebarContextValue {
   open: boolean
   mobile: boolean
   mobileOpen: boolean
@@ -10,13 +10,13 @@ export interface SidebarContextValue {
   toggleSidebar: () => void
 }
 
-export const sidebarContext = createContext<SidebarContextValue | null>(null)
+export const sidebarContext = createContext<TSidebarContextValue | null>(null)
 
-export function useSidebarContext(componentName: string): SidebarContextValue {
+export function useSidebarContext(componentName: string): TSidebarContextValue {
   const context = useContext(sidebarContext)
 
   if (!context) {
-    throw new Error(`${componentName} must be used within Sidebar.`)
+    throw new Error(`${componentName} must be used within Sidebar.Root.`)
   }
 
   return context

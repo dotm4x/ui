@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "receipt-japanese-yen",
-  "description": "A japanese yen receipt.",
-  "keywords": ["receipt japanese yen", "bill", "currency"],
-  "categories": ["commerce"],
-  "aliases": [],
-  "useCases": []
-}

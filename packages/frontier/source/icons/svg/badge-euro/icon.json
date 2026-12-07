@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "badge-euro",
-  "description": "A euro badge.",
-  "keywords": ["badge euro", "price", "currency"],
-  "categories": ["status"],
-  "aliases": [],
-  "useCases": []
-}

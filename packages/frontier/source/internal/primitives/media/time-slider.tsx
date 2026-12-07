@@ -4,15 +4,15 @@ import { Slider } from '../../../components/slider/index.js'
 import { classNames } from '../../helpers/class-names.js'
 
 import { useMediaContext } from './context.js'
-import type { MediaControlProps } from './controls.js'
-import { findCue, formatTime, parseThumbnail, type Thumbnail } from './format.js'
+import type { TMediaControlProps } from './controls.js'
+import { findCue, formatTime, parseThumbnail, type TThumbnail } from './format.js'
 import { useMediaStore } from './player.js'
 
 /**
  * The seek bar: what has loaded, the chapters, and, under the pointer, the time
  * with its chapter and thumbnail. A live stream has none.
  */
-export function TimeSlider({ className }: MediaControlProps): ReactElement | null {
+export function TimeSlider({ className }: TMediaControlProps): ReactElement | null {
   const { labels, seekSeconds } = useMediaContext()
   const currentTime = useMediaStore((state) => state.currentTime)
   const duration = useMediaStore((state) => state.duration)
@@ -80,7 +80,7 @@ export function TimeSlider({ className }: MediaControlProps): ReactElement | nul
           aria-hidden
           style={{ left: `clamp(6rem, ${String(pointed * 100)}%, 100% - 6rem)` }}
         >
-          {thumbnail && <ThumbnailPreview thumbnail={thumbnail} />}
+          {thumbnail && <Thumbnail thumbnail={thumbnail} />}
           {chapter && <span className="frontier-media__preview-chapter">{chapter.text}</span>}
           <span>{formatTime(pointedTime)}</span>
         </div>
@@ -91,7 +91,7 @@ export function TimeSlider({ className }: MediaControlProps): ReactElement | nul
 
 const thumbnailWidth = 160
 
-function ThumbnailPreview({ thumbnail: { tile, url } }: { thumbnail: Thumbnail }) {
+function Thumbnail({ thumbnail: { tile, url } }: { thumbnail: TThumbnail }) {
   return tile ? (
     <span
       className="frontier-media__thumbnail"

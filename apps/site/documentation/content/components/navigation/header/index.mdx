@@ -1,7 +1,6 @@
 ---
 title: Header
 description: The top of a page, with a brand, navigation, and actions, that can stay in view as people scroll.
-tags: [navbar, app bar, top bar]
 ---
 
 ## Usage
@@ -30,75 +29,36 @@ export function Example() {
 
 Use a header once per page, at the top. It holds whatever the top of the page needs, such as a logo, the main [navigation menu](/documentation/components/navigation-menu), and actions. On narrow screens, `Header.NavigationMenu` collapses its links into a panel.
 
-## Anatomy
-
-```tsx
-<Header>
-  <Header.NavigationMenu />
-</Header>
-```
-
 ## Examples
 
 ### Default
-
-Whatever you put inside is spread across the row, here a brand at the start and an action at the end.
 
 <Demo name="default" />
 
 ### With navigation
 
-Links between the brand and the action.
-
 <Demo name="withNavigation" />
 
-### Normal
-
-The default. The header is part of the page and leaves with it.
-
-<Demo name="normal" />
-
-### Fixed
-
-`mode="fixed"` keeps it at the top of its scroll container.
-
-<Demo name="fixed" />
-
-### Dynamic
-
-`mode="dynamic"` keeps it pinned, gives it a surface once the page moves, hides it on the way down, and brings it back on the way up.
-
-<Demo name="dynamic" />
-
-### Panels and delays
-
-`value` and `onValueChange` follow the open panel, `delay` and `closeDelay` time the hover, and `compact` folds the links behind a button.
-
-<Demo name="panels" />
-
-## Parts
+## API reference
 
 ### Header
 
 Renders a `<header>`. `mode` sets how it behaves when the page scrolls. It accepts the attributes of a header.
 
-<ApiProps of="Header" />
+| Prop       | Type                               | Default    | Description                                                                                                                                                                                     |
+| ---------- | ---------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mode`     | `'normal' \| 'fixed' \| 'dynamic'` | `'normal'` | `normal` stays in the flow of the page. `fixed` stays at the top. `dynamic` stays pinned to the top, gains a surface after scrolling, hides when scrolling down, and returns when scrolling up. |
+| `children` | `ReactNode`                        | —          | The logo, the navigation, the actions, or any other content.                                                                                                                                    |
 
 ### Header.NavigationMenu
 
 Renders a [navigation menu](/documentation/components/navigation-menu) that becomes a button and a panel when the header is compact. It accepts the props of the navigation menu, except `layout`.
 
-<ApiProps of="Header.NavigationMenu" />
-
-## Types
-
-<ApiTypes />
-
-## Keyboard
-
-| Key    | Action                                   |
-| ------ | ---------------------------------------- |
-| Escape | Close the panel and return to the button |
+| Prop          | Type      | Default  | Description                                                                      |
+| ------------- | --------- | -------- | -------------------------------------------------------------------------------- |
+| `label`       | `string`  | —        | Accessible name of the navigation landmark.                                      |
+| `toggleLabel` | `string`  | `'Menu'` | Accessible name of the button that opens the compact panel.                      |
+| `compact`     | `boolean` | —        | Forces the compact panel on or off. By default, it is compact on narrow screens. |
 
 ## Accessibility
 

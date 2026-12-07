@@ -16,9 +16,9 @@ const meta = {
 
 export default meta
 
-type StoryCase = StoryObj<typeof meta>
+type TStory = StoryObj<typeof meta>
 
-export const Default: StoryCase = {
+export const Default: TStory = {
   parameters: {
     docs: {
       description: {
@@ -27,7 +27,7 @@ export const Default: StoryCase = {
     },
   },
   render: () => (
-    <ContextMenu>
+    <ContextMenu.Root>
       <ContextMenu.Trigger>
         <p>Right click here</p>
       </ContextMenu.Trigger>
@@ -37,11 +37,11 @@ export const Default: StoryCase = {
         <ContextMenu.Separator />
         <ContextMenu.Item>Archive</ContextMenu.Item>
       </ContextMenu.Content>
-    </ContextMenu>
+    </ContextMenu.Root>
   ),
 }
 
-export const Groups: StoryCase = {
+export const Groups: TStory = {
   parameters: {
     docs: {
       description: {
@@ -50,7 +50,7 @@ export const Groups: StoryCase = {
     },
   },
   render: () => (
-    <ContextMenu>
+    <ContextMenu.Root>
       <ContextMenu.Trigger>
         <p>Right click a note</p>
       </ContextMenu.Trigger>
@@ -74,11 +74,11 @@ export const Groups: StoryCase = {
           <ContextMenu.Item disabled>Delete permanently</ContextMenu.Item>
         </ContextMenu.Group>
       </ContextMenu.Content>
-    </ContextMenu>
+    </ContextMenu.Root>
   ),
 }
 
-export const CheckboxAndRadio: StoryCase = {
+export const CheckboxAndRadio: TStory = {
   parameters: {
     docs: {
       description: {
@@ -89,7 +89,7 @@ export const CheckboxAndRadio: StoryCase = {
   render: () => <CheckboxAndRadioExample />,
 }
 
-export const Submenu: StoryCase = {
+export const Submenu: TStory = {
   parameters: {
     docs: {
       description: {
@@ -98,7 +98,7 @@ export const Submenu: StoryCase = {
     },
   },
   render: () => (
-    <ContextMenu>
+    <ContextMenu.Root>
       <ContextMenu.Trigger>
         <p>Right click to export</p>
       </ContextMenu.Trigger>
@@ -113,7 +113,7 @@ export const Submenu: StoryCase = {
           </ContextMenu.Content>
         </ContextMenu.Submenu>
       </ContextMenu.Content>
-    </ContextMenu>
+    </ContextMenu.Root>
   ),
 }
 
@@ -122,7 +122,7 @@ function CheckboxAndRadioExample() {
   const [sort, setSort] = useState('name')
 
   return (
-    <ContextMenu>
+    <ContextMenu.Root>
       <ContextMenu.Trigger>
         <p>Right click the list</p>
       </ContextMenu.Trigger>
@@ -143,6 +143,6 @@ function CheckboxAndRadioExample() {
           </ContextMenu.RadioGroup>
         </ContextMenu.Group>
       </ContextMenu.Content>
-    </ContextMenu>
+    </ContextMenu.Root>
   )
 }

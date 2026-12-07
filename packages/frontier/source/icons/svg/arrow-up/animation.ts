@@ -1,11 +1,10 @@
-import type { IconOwnMotion } from '../../types.js'
+import type { TIconOwnMotion } from '../../types.js'
 
-export const ownMotion: IconOwnMotion = {
+export const ownMotion: TIconOwnMotion = {
   // The arrow shoots up and springs back.
   animation: [
     {
       parts: [1],
-      origin: '12px 12px',
       keyframes: {
         transform: [
           'translate(0px, 0px)',
@@ -18,15 +17,15 @@ export const ownMotion: IconOwnMotion = {
     },
     {
       parts: [0],
-      origin: '12px 12px',
       keyframes: {
         transform: [
           'translate(0px, 0px)',
-          'translate(0px, -4px)',
-          'translate(0px, 1.33333px)',
+          'translate(0px, -2px)',
+          'translate(0px, 1px)',
           'translate(0px, 0px)',
         ],
       },
+      delay: 0.08,
       duration: 0.7,
     },
   ],

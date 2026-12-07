@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "chart-scatter",
-  "description": "Scattered points.",
-  "keywords": ["chart scatter", "graph"],
-  "categories": ["charts"],
-  "aliases": ["scatter-chart"],
-  "useCases": []
-}

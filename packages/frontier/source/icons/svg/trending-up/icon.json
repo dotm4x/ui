@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "trending-up",
-  "description": "Going up.",
-  "keywords": ["trending up", "growth", "increase"],
-  "categories": ["content"],
-  "aliases": [],
-  "useCases": []
-}
