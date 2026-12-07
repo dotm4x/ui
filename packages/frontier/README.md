@@ -68,7 +68,7 @@ The theme is named after its file. The command reports the roles that are missin
 - **Components** — React components built on native HTML semantics, with composable parts for compound components, available from the package entry.
 - **Icons** — A set of icons that follow one grid and one stroke, available from the package entry.
 - **Styles** — Design tokens and component styles through `@rayscale/frontier/styles.css`.
-- **Typeface** — For the default theme, Outfit, with Geist Mono for code, loaded by the stylesheet through `@fontsource-variable/outfit` and `@fontsource-variable/geist-mono`. The system font is the fallback.
+- **Typeface** — For the default theme, Geist, with Geist Mono for code, loaded by the stylesheet through `@fontsource-variable/geist` and `@fontsource-variable/geist-mono`. The system font is the fallback.
 
 ## Testing with Vitest
 

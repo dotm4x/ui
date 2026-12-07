@@ -8,7 +8,7 @@
     box-sizing: border-box;
     padding: var(--_card-padding);
     border: var(--frontier-border-width) solid var(--frontier-color-border-subtle);
-    border-radius: var(--frontier-radius-lg);
+    border-radius: var(--frontier-radius-2xl);
     background-color: var(--frontier-color-surface);
     color: var(--frontier-color-text);
     font-family: var(--frontier-font-family);

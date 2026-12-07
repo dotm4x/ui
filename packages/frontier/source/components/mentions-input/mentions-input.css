@@ -30,7 +30,7 @@
     inset-inline: 0;
     overflow: hidden;
     color: var(--frontier-color-text-subtle);
-    font-size: var(--frontier-font-size-md);
+    font-size: var(--frontier-font-size-control);
     line-height: var(--frontier-line-height-relaxed);
     white-space: nowrap;
     text-overflow: ellipsis;

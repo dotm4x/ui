@@ -36,7 +36,7 @@ export function PageActions({ markdown, path, url }: PageActionsProps): ReactEle
   return (
     <ControlGroup aria-label="Page actions">
       <Button
-        size="small"
+        size="medium"
         variant="outline"
         onClick={() => {
           navigator.clipboard
@@ -55,7 +55,7 @@ export function PageActions({ markdown, path, url }: PageActionsProps): ReactEle
       </Button>
       <DropdownMenu>
         <DropdownMenu.Trigger>
-          <Button size="small" variant="outline" aria-label="More page actions">
+          <Button size="medium" variant="outline" aria-label="More page actions">
             <ChevronDown />
           </Button>
         </DropdownMenu.Trigger>

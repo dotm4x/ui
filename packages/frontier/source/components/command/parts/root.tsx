@@ -46,12 +46,13 @@ export function CommandRoot({
     </AutoSize>
   )
 
+  // The list is always on show. Otherwise it counts as closed until typed in, and nothing highlights.
   const root = isGroupedCommandList(items) ? (
-    <BaseAutocomplete.Root items={items} filter={filter} limit={limit}>
+    <BaseAutocomplete.Root open inline items={items} filter={filter} limit={limit}>
       {content}
     </BaseAutocomplete.Root>
   ) : (
-    <BaseAutocomplete.Root items={items} filter={filter} limit={limit}>
+    <BaseAutocomplete.Root open inline items={items} filter={filter} limit={limit}>
       {content}
     </BaseAutocomplete.Root>
   )

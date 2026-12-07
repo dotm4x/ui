@@ -1,11 +1,24 @@
 :root {
-  --frontier-control-size-small: 2rem;
-  --frontier-control-size-medium: 2.5rem;
-  --frontier-control-size-large: 2.75rem;
+  --frontier-control-size-small: 1.75rem;
+  --frontier-control-size-medium: 2rem;
+  --frontier-control-size-large: 2.25rem;
   /* Icons: beside small text, inside controls, and on their own. */
   --frontier-icon-size-inline: 1.125rem;
   --frontier-icon-size-control: 1.25rem;
   --frontier-icon-size-standalone: 1.5rem;
 
   --frontier-item-height: 2.25rem;
+
+  /* Text typed or chosen inside a control. */
+  --frontier-font-size-control: 0.875rem;
+}
+
+/* Fingers need larger targets, and iOS zooms into a field whose text is under 16px. */
+@media (pointer: coarse) {
+  :root {
+    --frontier-control-size-small: 2rem;
+    --frontier-control-size-medium: 2.5rem;
+    --frontier-control-size-large: 2.75rem;
+    --frontier-font-size-control: 1rem;
+  }
 }

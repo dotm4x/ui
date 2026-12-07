@@ -321,13 +321,15 @@ describe('Combobox value change', () => {
     HTMLElement.prototype.animate = animate
     const user = userEvent.setup()
     renderCombobox()
-    await user.type(screen.getByRole('combobox', { name: 'Fruit' }), 'Ban')
-    expect(animate).not.toHaveBeenCalled()
+    const input = screen.getByRole('combobox', { name: 'Fruit' })
+    await user.type(input, 'Ban')
+    // The rows animate as the list opens; the input must not.
+    expect(animate.mock.contexts).not.toContain(input)
 
     await user.click(await screen.findByRole('option', { name: 'Banana' }))
 
     await waitFor(() => {
-      expect(animate).toHaveBeenCalled()
+      expect(animate.mock.contexts).toContain(input)
     })
     Reflect.deleteProperty(HTMLElement.prototype, 'animate')
   })

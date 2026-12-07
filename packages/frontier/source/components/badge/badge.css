@@ -4,28 +4,31 @@
     align-items: center;
     justify-content: center;
     gap: var(--frontier-spacing-1);
-    border: var(--frontier-border-width) solid transparent;
+    box-sizing: border-box;
+    border: var(--frontier-border-width-subtle) solid transparent;
     border-radius: var(--frontier-radius-full);
     font-family: var(--frontier-font-family);
-    font-weight: var(--frontier-font-weight-semibold);
+    font-weight: var(--frontier-font-weight-medium);
     line-height: var(--frontier-line-height-tight);
     white-space: nowrap;
     vertical-align: middle;
   }
 
   .frontier-badge--small {
-    padding: 0.125rem var(--frontier-spacing-2);
+    block-size: 1.25rem;
+    padding: 0 var(--frontier-spacing-2);
     font-size: var(--frontier-font-size-xs);
   }
 
   .frontier-badge--medium {
-    padding: 0.125rem var(--frontier-spacing-3);
-    font-size: var(--frontier-font-size-sm);
+    block-size: 1.5rem;
+    padding: 0 var(--frontier-spacing-2);
+    font-size: var(--frontier-font-size-xs);
   }
 
   .frontier-badge > :where(svg) {
-    width: 1em;
-    height: 1em;
+    width: 0.75rem;
+    height: 0.75rem;
     flex: 0 0 auto;
   }
 
@@ -46,25 +49,21 @@
   }
 
   .frontier-badge--success {
-    border-color: var(--frontier-color-success-border);
     background: var(--frontier-color-success-subtle);
     color: var(--frontier-color-success);
   }
 
   .frontier-badge--warning {
-    border-color: var(--frontier-color-warning-border);
     background: var(--frontier-color-warning-subtle);
     color: var(--frontier-color-warning);
   }
 
   .frontier-badge--danger {
-    border-color: var(--frontier-color-danger-border);
     background: var(--frontier-color-danger-subtle);
     color: var(--frontier-color-danger);
   }
 
   .frontier-badge--info {
-    border-color: var(--frontier-color-info-border);
     background: var(--frontier-color-info-subtle);
     color: var(--frontier-color-info);
   }

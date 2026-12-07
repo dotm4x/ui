@@ -19,6 +19,9 @@ export const durationFast = 0.14 as const
 /** 0.16 s. Equivalent to `--frontier-duration-base`. */
 export const durationBase = 0.16 as const
 
+/** 0.36 s. Equivalent to `--frontier-duration-enter`. */
+export const durationEnter = 0.36 as const
+
 /** 0.8 s. Equivalent to `--frontier-duration-slow`. */
 export const durationSlow = 0.8 as const
 

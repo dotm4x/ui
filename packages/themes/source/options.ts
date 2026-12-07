@@ -87,7 +87,7 @@ export const corners: Choice = {
 export const typefaces: Choice = {
   label: 'Typeface',
   options: [
-    { label: 'Outfit', value: 'default', tokens: {} },
+    { label: 'Geist', value: 'default', tokens: {} },
     {
       label: 'System',
       value: 'system',
@@ -109,9 +109,9 @@ export const typefaces: Choice = {
 export const density: Choice = {
   label: 'Density',
   options: [
-    { label: 'Compact', value: 'compact', tokens: heights(['1.75rem', '2.125rem', '2.5rem']) },
+    { label: 'Compact', value: 'compact', tokens: heights(['1.5rem', '1.75rem', '2rem']) },
     { label: 'Normal', value: 'default', tokens: {} },
-    { label: 'Roomy', value: 'roomy', tokens: heights(['2.25rem', '2.875rem', '3.25rem']) },
+    { label: 'Roomy', value: 'roomy', tokens: heights(['2rem', '2.5rem', '2.75rem']) },
   ],
 }
 

@@ -9,6 +9,15 @@
     border: var(--frontier-border-width-subtle) solid var(--frontier-color-border-subtle);
   }
 
+  /* The corners of the popup and of what sits one step inside it share a center. */
+  .frontier-option-popup.frontier-floating-surface {
+    border-radius: calc(var(--frontier-radius-xl) + var(--frontier-spacing-1));
+  }
+
+  .frontier-option-popup .frontier-animated-highlight {
+    border-radius: var(--frontier-radius-xl);
+  }
+
   .frontier-option-list {
     position: relative;
     display: flex;
@@ -23,68 +32,32 @@
   }
 
   .frontier-option {
+    box-sizing: border-box;
     position: relative;
     display: flex;
     align-items: center;
     gap: var(--frontier-spacing-2);
     min-height: var(--frontier-item-height);
-    padding: var(--frontier-spacing-2) var(--frontier-spacing-3);
-    border-radius: var(--frontier-radius-md);
+    padding: var(--frontier-spacing-1) var(--frontier-spacing-3);
+    border-radius: var(--frontier-radius-xl);
     color: var(--frontier-color-text);
-    font-size: var(--frontier-font-size-md);
+    font-size: var(--frontier-font-size-control);
     line-height: var(--frontier-line-height-tight);
     cursor: pointer;
     user-select: none;
     overflow-wrap: anywhere;
   }
 
-  /* Options come out of a blur one after another, after Animate UI. Hanging it on the popup
-     keeps options that only reappear while filtering still. */
-  .frontier-option {
-    transition-property: opacity, filter;
-    transition-duration: 300ms;
-    transition-timing-function: var(--frontier-easing-spring);
+  /* The box is there almost at once, and its rows bring the fade (see StaggerOptions). */
+  .frontier-option-popup.frontier-floating-surface {
+    transition:
+      opacity var(--frontier-duration-fast) var(--frontier-easing-standard),
+      transform var(--frontier-duration-medium) var(--frontier-easing-spring);
   }
 
-  .frontier-option:nth-child(2) {
-    transition-delay: 33ms;
-  }
-
-  .frontier-option:nth-child(3) {
-    transition-delay: 66ms;
-  }
-
-  .frontier-option:nth-child(4) {
-    transition-delay: 99ms;
-  }
-
-  .frontier-option:nth-child(5) {
-    transition-delay: 132ms;
-  }
-
-  .frontier-option:nth-child(6) {
-    transition-delay: 165ms;
-  }
-
-  .frontier-option:nth-child(7) {
-    transition-delay: 198ms;
-  }
-
-  .frontier-option:nth-child(8) {
-    transition-delay: 231ms;
-  }
-
-  .frontier-option:nth-child(9) {
-    transition-delay: 264ms;
-  }
-
-  .frontier-option:nth-child(n + 10) {
-    transition-delay: 297ms;
-  }
-
-  .frontier-option-popup[data-starting-style] .frontier-option {
-    opacity: 0;
-    filter: blur(var(--frontier-blur-subtle));
+  .frontier-option-popup.frontier-floating-surface[data-starting-style],
+  .frontier-option-popup.frontier-floating-surface[data-ending-style] {
+    transform: scale(0.93);
   }
 
   .frontier-option[data-disabled] {
@@ -115,7 +88,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .frontier-option,
+    .frontier-option-popup.frontier-floating-surface,
     .frontier-option__indicator {
       transition: none;
     }

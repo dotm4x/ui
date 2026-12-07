@@ -75,8 +75,8 @@
   .frontier-control-group[data-orientation='horizontal']
     > .frontier-field:first-child
     .frontier-field__box {
-    border-start-start-radius: var(--frontier-radius-lg);
-    border-end-start-radius: var(--frontier-radius-lg);
+    border-start-start-radius: var(--frontier-radius-full);
+    border-end-start-radius: var(--frontier-radius-full);
   }
 
   .frontier-control-group[data-orientation='horizontal']
@@ -102,8 +102,8 @@
       )
     )
     .frontier-field__box {
-    border-start-end-radius: var(--frontier-radius-lg);
-    border-end-end-radius: var(--frontier-radius-lg);
+    border-start-end-radius: var(--frontier-radius-full);
+    border-end-end-radius: var(--frontier-radius-full);
   }
 
   .frontier-control-group[data-orientation='vertical']
@@ -111,8 +111,8 @@
   .frontier-control-group[data-orientation='vertical']
     > .frontier-field:first-child
     .frontier-field__box {
-    border-start-start-radius: var(--frontier-radius-lg);
-    border-start-end-radius: var(--frontier-radius-lg);
+    border-start-start-radius: var(--frontier-radius-full);
+    border-start-end-radius: var(--frontier-radius-full);
   }
 
   .frontier-control-group[data-orientation='vertical']
@@ -138,8 +138,8 @@
       )
     )
     .frontier-field__box {
-    border-end-start-radius: var(--frontier-radius-lg);
-    border-end-end-radius: var(--frontier-radius-lg);
+    border-end-start-radius: var(--frontier-radius-full);
+    border-end-end-radius: var(--frontier-radius-full);
   }
 
   .frontier-control-group__text {

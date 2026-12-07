@@ -6,6 +6,7 @@ import type { SelectProps } from './types.js'
 
 import '../../internal/styles/floating-surface.css'
 import '../../internal/styles/option-list.css'
+import '../field/field.css'
 import './select.css'
 
 export type {

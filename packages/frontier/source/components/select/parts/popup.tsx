@@ -4,6 +4,7 @@ import { forwardRef } from 'react'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
 import { FloatingPopup } from '../../../internal/primitives/floating-popup/floating-popup.js'
+import { StaggerOptions } from '../../../internal/primitives/stagger-options/stagger-options.js'
 import { focusLastEnabledOptionOnEnd } from '../helpers/keyboard.js'
 import type { SelectContentProps, SelectListProps } from '../types.js'
 
@@ -41,6 +42,7 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(func
         },
         children: (
           <>
+            <StaggerOptions />
             <AnimatedHighlight />
             {children}
           </>

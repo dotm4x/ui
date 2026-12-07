@@ -2,11 +2,9 @@ import { motion, useReducedMotion } from 'motion/react'
 import {
   Children,
   type ElementType,
-  type FocusEvent,
   forwardRef,
   isValidElement,
   type MouseEvent,
-  type PointerEvent,
   type ReactElement,
   type ReactNode,
 } from 'react'
@@ -14,7 +12,6 @@ import {
 import { springInteractive } from '../../styles/motion.js'
 
 import { getMotionComponent } from './helpers/motion.js'
-import { useGrowMotion } from './helpers/use-grow-motion.js'
 import type { ButtonProps } from './types.js'
 
 import './button.css'
@@ -42,7 +39,6 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   ref,
 ) {
   const reduceMotion = useReducedMotion()
-  const grow = useGrowMotion()
   const motionDisabled = disabled || reduceMotion
 
   const classes = [
@@ -80,23 +76,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
         data-icon-press=""
         aria-disabled={disabled ? true : (childProps['aria-disabled'] as boolean | undefined)}
         className={mergedClassName}
-        whileHover={motionDisabled ? undefined : (whileHover ?? { ...grow.hover })}
-        whileTap={motionDisabled ? undefined : (whileTap ?? { ...grow.tap })}
+        whileHover={motionDisabled ? undefined : whileHover}
+        whileTap={motionDisabled ? undefined : whileTap}
         transition={transition ?? springInteractive}
-        onPointerEnter={(event: PointerEvent<HTMLElement>) => {
-          ;(
-            ({ ...props, ...childProps }).onPointerEnter as
-              ((event: PointerEvent<HTMLElement>) => void) | undefined
-          )?.(event)
-          grow.measure(event)
-        }}
-        onFocus={(event: FocusEvent<HTMLElement>) => {
-          ;(
-            ({ ...props, ...childProps }).onFocus as
-              ((event: FocusEvent<HTMLElement>) => void) | undefined
-          )?.(event)
-          grow.measure(event)
-        }}
         onClick={(event: MouseEvent) => {
           handleChildClick?.(event)
           handlePropsClick?.(event)
@@ -115,18 +97,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       type={type}
       disabled={disabled}
       className={classes}
-      {...(motionDisabled
-        ? {}
-        : { whileHover: whileHover ?? { ...grow.hover }, whileTap: whileTap ?? { ...grow.tap } })}
+      {...(motionDisabled ? {} : { whileHover, whileTap })}
       transition={transition ?? springInteractive}
-      onPointerEnter={(event) => {
-        props.onPointerEnter?.(event)
-        grow.measure(event)
-      }}
-      onFocus={(event) => {
-        props.onFocus?.(event)
-        grow.measure(event)
-      }}
     >
       <span className="frontier-button__content">{children}</span>
     </motion.button>

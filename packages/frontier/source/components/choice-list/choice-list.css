@@ -29,7 +29,14 @@
   .frontier-choice-list__check {
     grid-column: 3;
     grid-row: 1 / span 2;
+    box-sizing: border-box;
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
     margin-inline-start: var(--frontier-spacing-3);
+    padding: 3px;
+    border-radius: var(--frontier-radius-full);
+    background: var(--frontier-color-primary);
+    color: var(--frontier-color-on-primary);
     visibility: hidden;
   }
 

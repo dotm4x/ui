@@ -8,7 +8,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Outfit is the typeface of the system. The system font is the fallback while it loads.',
+          'Geist is the typeface of the system. The system font is the fallback while it loads.',
       },
     },
   },
@@ -140,7 +140,7 @@ export const Features: StoryCase = {
     docs: {
       description: {
         story:
-          'Shows the OpenType features of Outfit: tabular and proportional figures, and fractions.',
+          'Shows the OpenType features of Geist: tabular and proportional figures, and fractions.',
       },
     },
   },
@@ -173,7 +173,7 @@ export const Glyphs: StoryCase = {
   parameters: {
     docs: {
       description: {
-        story: 'Shows the characters of Outfit: Basic Latin, Latin-1, and Latin Extended-A.',
+        story: 'Shows the characters of Geist: Basic Latin, Latin-1, and Latin Extended-A.',
       },
     },
   },

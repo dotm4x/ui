@@ -76,10 +76,6 @@
     color: var(--frontier-color-on-disabled);
   }
 
-  .frontier-field[data-readonly] .frontier-input-otp__slot {
-    background: var(--frontier-color-surface-sunken);
-  }
-
   @keyframes frontier-input-otp-caret {
     0%,
     49% {

@@ -16,23 +16,28 @@
   }
 
   .frontier-field__box {
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     gap: var(--frontier-spacing-2);
     min-height: var(--frontier-control-size-large);
     padding: 0 var(--frontier-spacing-3);
-    border: var(--frontier-border-width) solid var(--frontier-color-border-strong);
-    border-radius: var(--frontier-radius-lg);
-    background: var(--frontier-color-surface);
-    box-shadow: var(--frontier-shadow-sm);
+    border: var(--frontier-border-width) solid transparent;
+    border-radius: var(--frontier-radius-full);
+    background: color-mix(in srgb, var(--frontier-color-text) 7%, transparent);
     transition:
       border-color var(--frontier-duration-fast) var(--frontier-easing-standard),
       box-shadow var(--frontier-duration-fast) var(--frontier-easing-standard),
       background-color var(--frontier-duration-fast) var(--frontier-easing-standard);
   }
 
+  /* Several lines do not fit in a pill. */
+  .frontier-field__box:has(textarea) {
+    border-radius: var(--frontier-radius-xl);
+  }
+
+  /* A soft ring alone marks the focus: a solid border on top of it was too loud. */
   .frontier-field__box:focus-within {
-    border-color: var(--frontier-color-focus);
     box-shadow: 0 0 0 var(--frontier-focus-ring-width) var(--frontier-color-focus-ring);
   }
 
@@ -43,7 +48,7 @@
     margin: 0;
     color: var(--frontier-color-text);
     font-family: var(--frontier-font-family);
-    font-size: var(--frontier-font-size-md);
+    font-size: var(--frontier-font-size-control);
     line-height: var(--frontier-line-height-normal);
     text-align: start;
     cursor: pointer;
@@ -59,21 +64,17 @@
 
   /* The box lights up on any focus; a button only should for the keyboard. */
   button.frontier-field__box:focus:not(:focus-visible) {
-    border-color: var(--frontier-color-border-strong);
-    box-shadow: var(--frontier-shadow-sm);
-  }
-
-  button.frontier-field__box[aria-expanded='true'] {
-    border-color: var(--frontier-color-focus);
+    border-color: transparent;
+    box-shadow: none;
   }
 
   button.frontier-field__box[data-readonly] {
-    background: var(--frontier-color-surface-sunken);
     cursor: default;
   }
 
-  button.frontier-field__box:disabled {
-    border-color: var(--frontier-color-border-disabled);
+  button.frontier-field__box:disabled,
+  button.frontier-field__box[data-disabled] {
+    border-color: transparent;
     background: var(--frontier-color-disabled);
     box-shadow: none;
     color: var(--frontier-color-on-disabled);
@@ -95,14 +96,15 @@
   .frontier-field__control {
     width: 100%;
     min-width: 0;
-    padding: var(--frontier-spacing-2) 0;
+    padding: var(--frontier-spacing-1) 0;
     border: 0;
     outline: none;
     background: transparent;
     color: inherit;
     font: inherit;
-    font-size: var(--frontier-font-size-md);
-    line-height: var(--frontier-line-height-normal);
+    font-size: var(--frontier-font-size-control);
+    /* With its padding and the border of the box, one line fits the control height. */
+    line-height: 1.25rem;
   }
 
   .frontier-field__control::placeholder {
@@ -161,12 +163,8 @@
   }
 
   .frontier-field[data-disabled] .frontier-field__box {
-    border-color: var(--frontier-color-border-disabled);
+    border-color: transparent;
     background: var(--frontier-color-disabled);
-  }
-
-  .frontier-field[data-readonly] .frontier-field__box {
-    background: var(--frontier-color-surface-sunken);
   }
 
   @media (prefers-reduced-motion: reduce) {

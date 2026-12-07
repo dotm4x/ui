@@ -218,3 +218,16 @@ describe('Command filtering and navigation', () => {
     expect(styles).toMatch(/\.frontier-command__empty:empty\s*\{\s*padding: 0;/)
   })
 })
+
+describe('Command before anything is typed', () => {
+  it('highlights the option under the pointer', async () => {
+    const user = userEvent.setup()
+    render(<Command items={[{ value: 'new', label: 'New note' }]} />)
+
+    await user.hover(screen.getByRole('option', { name: 'New note' }))
+
+    await waitFor(() => {
+      expect(screen.getByRole('option', { name: 'New note' })).toHaveAttribute('data-highlighted')
+    })
+  })
+})

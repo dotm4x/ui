@@ -18,6 +18,7 @@ import {
   FloatingPopup,
   type FloatingSide,
 } from '../floating-popup/floating-popup.js'
+import { StaggerOptions } from '../stagger-options/stagger-options.js'
 
 import '../../styles/floating-surface.css'
 import '../../styles/option-list.css'
@@ -163,6 +164,7 @@ const MenuPopupSurface = forwardRef<HTMLDivElement, MenuPopupSurfaceProps>(
         )}
         {...props}
       >
+        <StaggerOptions />
         <AnimatedHighlight />
         {children}
       </BaseMenu.Popup>
