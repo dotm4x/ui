@@ -1,6 +1,6 @@
 'use client'
 
-import { Card } from '@dotm4x/ui'
+import { ChoiceGrid } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import { renderSidebarIcon } from '#/documentation/icons.tsx'
@@ -40,22 +40,20 @@ function childrenOf(place: string, pages: readonly DocumentationPage[]): Documen
 
 function PageCards({ pages }: { pages: readonly DocumentationPage[] }): ReactElement {
   return (
-    <ul className="documentation-page-list">
+    <ChoiceGrid className="documentation-page-list" minItemWidth="15rem">
       {pages.map((page) => (
-        <li key={page.path}>
-          <Card as="article" className="documentation-page-list__card">
-            <Card.Header>
-              <Card.Title as="h3">
-                <a href={sitePath(page.path)}>{page.frontmatter.title}</a>
-              </Card.Title>
-              {page.frontmatter.description ? (
-                <Card.Description>{page.frontmatter.description}</Card.Description>
-              ) : null}
-            </Card.Header>
-          </Card>
-        </li>
+        <ChoiceGrid.Item
+          key={page.path}
+          aria-label={page.frontmatter.title}
+          href={sitePath(page.path)}
+        >
+          <ChoiceGrid.Title>{page.frontmatter.title}</ChoiceGrid.Title>
+          {page.frontmatter.description ? (
+            <ChoiceGrid.Description>{page.frontmatter.description}</ChoiceGrid.Description>
+          ) : null}
+        </ChoiceGrid.Item>
       ))}
-    </ul>
+    </ChoiceGrid>
   )
 }
 

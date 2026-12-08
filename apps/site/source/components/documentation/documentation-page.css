@@ -164,30 +164,13 @@
     border-radius: var(--m4x-radius-lg);
   }
 
-  .documentation-page-list {
-    display: grid;
-    gap: var(--m4x-spacing-4);
-    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
   .documentation-prose > .documentation-page-list {
     margin-block-start: var(--m4x-spacing-6);
   }
 
-  .documentation-prose .documentation-page-list > li {
-    margin: 0;
-  }
-
-  .documentation-page-list__card {
-    block-size: 100%;
-  }
-
-  .documentation-page-list__card .m4x-card__title {
-    margin: 0;
-    font-size: var(--m4x-font-size-lg);
+  /* Cards of words alone need more room around them than cards with a picture. */
+  .documentation-page-list > .m4x-choice-grid__item {
+    padding: var(--m4x-spacing-4);
   }
 
   .documentation-page-list__group {
