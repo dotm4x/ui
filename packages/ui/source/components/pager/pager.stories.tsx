@@ -53,7 +53,7 @@ export const NextOnly: StoryCase = {
 export const CustomLabels: StoryCase = {
   parameters: { docs: { description: { story: 'Shows the custom labels example of the pager.' } } },
   args: {
-    previousLabel: 'Anterior',
-    nextLabel: 'Siguiente',
+    previousLabel: 'Older',
+    nextLabel: 'Newer',
   },
 }
