@@ -145,7 +145,10 @@ export function extractApi(libraryRoot, { locations = false } = {}) {
         }))
     }
 
-    if (!(symbol.flags & ts.SymbolFlags.Value) || !file.includes('/source/components/')) {
+    if (
+      !(symbol.flags & ts.SymbolFlags.Value) ||
+      !/\/source\/(components|illustrations)\//.test(file)
+    ) {
       continue
     }
 

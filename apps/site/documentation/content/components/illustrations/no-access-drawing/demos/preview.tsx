@@ -1,0 +1,5 @@
+import { NoAccessDrawing } from '@dotm4x/ui'
+
+export default function Preview() {
+  return <NoAccessDrawing />
+}

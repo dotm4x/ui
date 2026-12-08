@@ -1,0 +1,45 @@
+---
+title: Expired
+description: An hourglass running out.
+tags: [illustration, drawing]
+---
+
+## Usage
+
+A drawing goes in `Illustration.Media`, with the words that explain it. The same for all of them.
+
+```tsx
+import { ExpiredDrawing, Illustration } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <Illustration>
+      <Illustration.Media>
+        <ExpiredDrawing />
+      </Illustration.Media>
+      <Illustration.Title>Your session expired</Illustration.Title>
+      <Illustration.Description>Sign in again to continue.</Illustration.Description>
+    </Illustration>
+  )
+}
+```
+
+Use it for a session, a link, or an offer that has expired. Pass `animate={false}` to keep it still.
+
+## Examples
+
+### Default
+
+In an illustration, with its words.
+
+<Demo name="default" />
+
+### On its own
+
+The drawing alone, held still. Name it with `aria-label` when it is the only thing that says it.
+
+<Demo name="still" />
+
+## API
+
+<ApiProps of="ExpiredDrawing" />

@@ -31,6 +31,16 @@
     scale: 0.68;
   }
 
+  /* Too small to read in a card, where a drawing is its outline. */
+  .component-gallery__miniature :is(.m4x-blueprint__dimension, .m4x-blueprint__label--small) {
+    display: none;
+  }
+
+  /* A tall drawing fits the card whole. */
+  .component-gallery__miniature .m4x-blueprint {
+    max-block-size: 14rem;
+  }
+
   .component-gallery__none {
     display: grid;
     block-size: 100%;

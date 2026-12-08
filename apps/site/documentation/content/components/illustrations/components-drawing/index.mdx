@@ -1,0 +1,46 @@
+---
+title: Components
+description: Six components of the library, each turning into the next.
+tags: [illustration, drawing, hero]
+---
+
+## Usage
+
+A drawing goes in `Illustration.Media`, with the words that explain it. The same for all of them.
+
+```tsx
+import { ComponentsDrawing, Illustration } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <Illustration>
+      <Illustration.Media>
+        <ComponentsDrawing />
+      </Illustration.Media>
+      <Illustration.Title>Components, measured</Illustration.Title>
+      <Illustration.Description>Each form shows its size.</Illustration.Description>
+    </Illustration>
+  )
+}
+```
+
+A button, an input, a switch, a checkbox, tabs, and a card, drawn with their measures. It suits the top of a page that presents the library. Pass `animate={false}` to
+keep it on the first one.
+
+## Examples
+
+### Default
+
+In an illustration, with its words.
+
+<Demo name="default" />
+
+### On its own
+
+The drawing alone, held still. Name it with `aria-label` when it is the only thing that says it.
+
+<Demo name="still" />
+
+## API
+
+<ApiProps of="ComponentsDrawing" />

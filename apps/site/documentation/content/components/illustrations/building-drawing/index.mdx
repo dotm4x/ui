@@ -1,0 +1,45 @@
+---
+title: Building
+description: A crane raising a building floor by floor.
+tags: [illustration, drawing]
+---
+
+## Usage
+
+A drawing goes in `Illustration.Media`, with the words that explain it. The same for all of them.
+
+```tsx
+import { BuildingDrawing, Illustration } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <Illustration>
+      <Illustration.Media>
+        <BuildingDrawing />
+      </Illustration.Media>
+      <Illustration.Title>Billing is being built</Illustration.Title>
+      <Illustration.Description>It arrives in the next release.</Illustration.Description>
+    </Illustration>
+  )
+}
+```
+
+Use it for what is under construction. Pass `animate={false}` to keep it still.
+
+## Examples
+
+### Default
+
+In an illustration, with its words.
+
+<Demo name="default" />
+
+### On its own
+
+The drawing alone, held still. Name it with `aria-label` when it is the only thing that says it.
+
+<Demo name="still" />
+
+## API
+
+<ApiProps of="BuildingDrawing" />

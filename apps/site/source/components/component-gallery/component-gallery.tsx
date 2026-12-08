@@ -23,7 +23,10 @@ function previewOf(directory: string): string | undefined {
 
   const files = readdirSync(demos).filter((file) => file.endsWith('.tsx'))
 
-  return files.includes('default.tsx') ? 'default.tsx' : files.sort()[0]
+  // A demo made for the card, when the default one would not read at that size.
+  const chosen = ['preview.tsx', 'default.tsx'].find((file) => files.includes(file))
+
+  return chosen ?? files.sort()[0]
 }
 
 function cardOf(page: DocumentationPage): ComponentCard {

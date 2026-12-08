@@ -118,6 +118,7 @@ or coordinated state. Do not recreate that behavior by hand.
 packages/ui/
 ├── source/
 │   ├── components/        # public components
+│   ├── illustrations/     # drawings and the primitive they are made with
 │   ├── internal/          # code shared by two or more components
 │   │   ├── helpers/       # shared functions and hooks
 │   │   └── primitives/    # shared presentational pieces with their own styles

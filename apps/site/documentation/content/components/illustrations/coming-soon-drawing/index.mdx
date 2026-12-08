@@ -1,0 +1,45 @@
+---
+title: Coming soon
+description: A curtain that parts just enough to peek.
+tags: [illustration, drawing]
+---
+
+## Usage
+
+A drawing goes in `Illustration.Media`, with the words that explain it. The same for all of them.
+
+```tsx
+import { ComingSoonDrawing, Illustration } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <Illustration>
+      <Illustration.Media>
+        <ComingSoonDrawing />
+      </Illustration.Media>
+      <Illustration.Title>Reports are coming soon</Illustration.Title>
+      <Illustration.Description>We are getting them ready.</Illustration.Description>
+    </Illustration>
+  )
+}
+```
+
+Use it for what is on its way. Pass `animate={false}` to keep it still.
+
+## Examples
+
+### Default
+
+In an illustration, with its words.
+
+<Demo name="default" />
+
+### On its own
+
+The drawing alone, held still. Name it with `aria-label` when it is the only thing that says it.
+
+<Demo name="still" />
+
+## API
+
+<ApiProps of="ComingSoonDrawing" />

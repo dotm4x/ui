@@ -19,6 +19,7 @@ import {
   LayoutGrid,
   Palette,
   Pointer,
+  Ruler,
   Shapes,
   Sparkles,
   SquarePen,
@@ -45,6 +46,7 @@ const sidebarIcons: { [name: string]: IconComponent | undefined } = {
   shapes: Shapes,
   'square-pen': SquarePen,
   'case-sensitive': CaseSensitive,
+  ruler: Ruler,
   sparkles: Sparkles,
 }
 

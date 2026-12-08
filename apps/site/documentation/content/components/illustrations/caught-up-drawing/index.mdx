@@ -1,0 +1,45 @@
+---
+title: Caught up
+description: A mailbox emptied of its mail.
+tags: [illustration, drawing]
+---
+
+## Usage
+
+A drawing goes in `Illustration.Media`, with the words that explain it. The same for all of them.
+
+```tsx
+import { CaughtUpDrawing, Illustration } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <Illustration>
+      <Illustration.Media>
+        <CaughtUpDrawing />
+      </Illustration.Media>
+      <Illustration.Title>You are all caught up</Illustration.Title>
+      <Illustration.Description>New messages will show up here.</Illustration.Description>
+    </Illustration>
+  )
+}
+```
+
+Use it for when there is nothing left to see. Pass `animate={false}` to keep it still.
+
+## Examples
+
+### Default
+
+In an illustration, with its words.
+
+<Demo name="default" />
+
+### On its own
+
+The drawing alone, held still. Name it with `aria-label` when it is the only thing that says it.
+
+<Demo name="still" />
+
+## API
+
+<ApiProps of="CaughtUpDrawing" />

@@ -1,6 +1,6 @@
 'use client'
 
-import { Button } from '@dotm4x/ui'
+import { Button, Illustration, NotFoundDrawing } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import { sitePath } from '#/site-path.ts'
@@ -11,11 +11,22 @@ import './not-found.css'
 export function NotFound(): ReactElement {
   return (
     <main className="not-found">
-      <h1>Page not found</h1>
-      <p>The page you are looking for does not exist.</p>
-      <Button asChild>
-        <a href={sitePath('/documentation')}>Go to the documentation</a>
-      </Button>
+      <Illustration>
+        <Illustration.Media>
+          <NotFoundDrawing />
+        </Illustration.Media>
+        <Illustration.Title as="h1" className="not-found__title">
+          Page not found
+        </Illustration.Title>
+        <Illustration.Description>
+          The page you are looking for does not exist.
+        </Illustration.Description>
+        <Illustration.Actions>
+          <Button asChild>
+            <a href={sitePath('/documentation')}>Go to the documentation</a>
+          </Button>
+        </Illustration.Actions>
+      </Illustration>
     </main>
   )
 }

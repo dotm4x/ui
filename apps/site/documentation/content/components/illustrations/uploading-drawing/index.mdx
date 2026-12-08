@@ -1,0 +1,45 @@
+---
+title: Uploading
+description: Pages rising into a cloud.
+tags: [illustration, drawing]
+---
+
+## Usage
+
+A drawing goes in `Illustration.Media`, with the words that explain it. The same for all of them.
+
+```tsx
+import { Illustration, UploadingDrawing } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <Illustration>
+      <Illustration.Media>
+        <UploadingDrawing />
+      </Illustration.Media>
+      <Illustration.Title>Uploading your files</Illustration.Title>
+      <Illustration.Description>Keep this page open.</Illustration.Description>
+    </Illustration>
+  )
+}
+```
+
+Use it for an upload or a job that takes a while. The number it counts is part of the drawing, not real progress: show real progress with Progress. Pass `animate={false}` to keep it still.
+
+## Examples
+
+### Default
+
+In an illustration, with its words.
+
+<Demo name="default" />
+
+### On its own
+
+The drawing alone, held still. Name it with `aria-label` when it is the only thing that says it.
+
+<Demo name="still" />
+
+## API
+
+<ApiProps of="UploadingDrawing" />
