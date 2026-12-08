@@ -13,7 +13,16 @@ const literal = /^(?:'[^']*'|-?[\d.]+|true|false|null|\[\])$/
 it('writes in `@default` what the code uses when the prop is left out', () => {
   const wrong: string[] = []
 
-  for (const component of readdirSync(components)) {
+  // Each component sits in the folder of its group; what they share and the drawings do not.
+  const directories = (path: string) =>
+    readdirSync(path, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => entry.name)
+  const folders = directories(components)
+    .filter((group) => group !== 'internal' && group !== 'illustrations')
+    .flatMap((group) => directories(join(components, group)).map((name) => join(group, name)))
+
+  for (const component of folders) {
     const folder = join(components, component)
     const files = readdirSync(folder, { recursive: true, encoding: 'utf8' }).filter(
       (file) => /\.tsx?$/.test(file) && !file.includes('.stories.'),

@@ -34,8 +34,8 @@
       "import": "./dist/icons/metadata.generated.js"
     },
     "./model-viewer": {
-      "types": "./dist/components/model-viewer/index.d.ts",
-      "import": "./dist/components/model-viewer/index.js"
+      "types": "./dist/components/content/model-viewer/index.d.ts",
+      "import": "./dist/components/content/model-viewer/index.js"
     }
   },
   "files": [

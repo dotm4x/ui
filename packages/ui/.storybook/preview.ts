@@ -1,7 +1,7 @@
 import type { Decorator, Preview } from '@storybook/react-vite'
 import { createElement } from 'react'
 
-import { LocaleProvider } from '../source/components/locale-provider/index.js'
+import { LocaleProvider } from '../source/components/content/locale-provider/index.js'
 
 import '../source/styles/index.css'
 import './preview.css'

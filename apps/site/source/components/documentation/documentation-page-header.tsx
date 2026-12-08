@@ -18,7 +18,8 @@ export function DocumentationPageHeader({
 }): ReactElement {
   const { title, description, status, tags } = page.frontmatter
   // A component page links to the folder its code lives in.
-  const component = page.file.startsWith('components/') ? page.file.split('/')[2] : undefined
+  const [root, group = '', name] = page.file.split('/')
+  const component = root === 'components' ? name : undefined
 
   return (
     <header className="documentation-page-header">
@@ -39,7 +40,7 @@ export function DocumentationPageHeader({
           ))}
           {component?.endsWith('.mdx') === false ? (
             <li className="documentation-page-header__source">
-              <a href={sourceUrl(component)}>Source</a>
+              <a href={sourceUrl(group, component)}>Source</a>
             </li>
           ) : null}
         </ul>

@@ -28,7 +28,10 @@ function documentedPages(): Map<string, string> {
 
 describe('component documentation', () => {
   const pages = documentedPages()
+  // The drawings share one folder, and what the components share is not a component.
   const components = directories(componentsSource)
+    .filter((group) => group !== 'internal' && group !== 'illustrations')
+    .flatMap((group) => directories(join(componentsSource, group)))
 
   it.each(components)('documents %s', (component) => {
     const directory = pages.get(component)

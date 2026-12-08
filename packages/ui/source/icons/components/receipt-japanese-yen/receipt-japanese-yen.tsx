@@ -1,4 +1,4 @@
-import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { createAnimatedIcon } from '../../primitives/animated-icon/create-animated-icon.js'
 import { ownMotion } from '../../svg/receipt-japanese-yen/animation.js'
 import type { IconNode } from '../../types.js'
 
