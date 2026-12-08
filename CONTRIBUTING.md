@@ -114,6 +114,11 @@ next to its `package.json`. In a package that emits, use `.js` extensions in rel
 the emitted ESM resolves at runtime. In one that runs its sources as they are, such as the site and
 the themes, import the file by its real name, `.ts` or `.tsx`.
 
+## Releases
+
+Merging `develop` into `main` deploys the site and the MCP server, and publishes the package when its
+version is new. The steps are in [Releases](./packages/ui/CONTRIBUTING.md#releases).
+
 ## Commits
 
 Use [Conventional Commits](https://www.conventionalcommits.org/) messages, for example
