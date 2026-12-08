@@ -1,13 +1,15 @@
 import { NavigationMenu as BaseNavigationMenu } from '@base-ui/react/navigation-menu'
-import { forwardRef } from 'react'
+import { Children, forwardRef, isValidElement, useContext, useId } from 'react'
 
 import { ChevronDown } from '../../../icons/index.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { mark } from '../../../internal/helpers/mark.js'
 import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
-import { useNavigationMenuContext } from '../context.js'
+import { navigationMenuGroupContext, useNavigationMenuContext } from '../context.js'
+import { withIcon } from '../helpers/with-icon.js'
 import type {
   NavigationMenuContentProps,
+  NavigationMenuGroupLabelProps,
   NavigationMenuGroupProps,
   NavigationMenuTriggerProps,
 } from '../types.js'
@@ -15,13 +17,14 @@ import type {
 import { StackedContent, StackedTrigger } from './stacked.js'
 
 export const NavigationMenuTrigger = forwardRef<HTMLButtonElement, NavigationMenuTriggerProps>(
-  function NavigationMenuTrigger({ className, children, ...props }, ref) {
+  function NavigationMenuTrigger({ className, children, icon, ...props }, ref) {
     const { layout } = useNavigationMenuContext()
+    const label = withIcon(icon, children)
 
     if (layout === 'stacked') {
       return (
         <StackedTrigger {...props} ref={ref} className={className}>
-          {children}
+          {label}
         </StackedTrigger>
       )
     }
@@ -32,7 +35,7 @@ export const NavigationMenuTrigger = forwardRef<HTMLButtonElement, NavigationMen
         ref={ref}
         className={classNames('m4x-navigation-menu__trigger', className)}
       >
-        {children}
+        {label}
         <ChevronDown
           className="m4x-navigation-menu__trigger-icon"
           aria-hidden="true"
@@ -94,17 +97,40 @@ export const NavigationMenuContent = forwardRef<HTMLDivElement, NavigationMenuCo
   },
 )
 
-export const NavigationMenuGroup = forwardRef<HTMLDivElement, NavigationMenuGroupProps>(
-  function NavigationMenuGroup({ className, children, ...props }, ref) {
+export const NavigationMenuGroupLabel = forwardRef<HTMLDivElement, NavigationMenuGroupLabelProps>(
+  function NavigationMenuGroupLabel({ className, ...props }, ref) {
+    const id = useContext(navigationMenuGroupContext)
+
     return (
       <div
+        id={id}
         {...props}
         ref={ref}
-        role="group"
-        className={classNames('m4x-navigation-menu__group', className)}
-      >
-        {children}
-      </div>
+        className={classNames('m4x-navigation-menu__group-label', className)}
+      />
+    )
+  },
+)
+
+export const NavigationMenuGroup = forwardRef<HTMLDivElement, NavigationMenuGroupProps>(
+  function NavigationMenuGroup({ className, children, ...props }, ref) {
+    const labelId = useId()
+    const labelled = Children.toArray(children).some(
+      (child) => isValidElement(child) && child.type === NavigationMenuGroupLabel,
+    )
+
+    return (
+      <navigationMenuGroupContext.Provider value={labelId}>
+        <div
+          aria-labelledby={labelled ? labelId : undefined}
+          {...props}
+          ref={ref}
+          role="group"
+          className={classNames('m4x-navigation-menu__group', className)}
+        >
+          {children}
+        </div>
+      </navigationMenuGroupContext.Provider>
     )
   },
 )

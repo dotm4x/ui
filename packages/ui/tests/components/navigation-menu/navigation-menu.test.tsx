@@ -35,6 +35,66 @@ function SiteNavigation(props: Partial<ComponentProps<typeof NavigationMenu>> = 
 }
 
 describe('NavigationMenu', () => {
+  it('names a group by its label and describes its links, in a panel with an aside card', () => {
+    render(
+      <NavigationMenu aria-label="Main" defaultValue="products">
+        <NavigationMenu.List>
+          <NavigationMenu.Item value="products">
+            <NavigationMenu.Trigger>Products</NavigationMenu.Trigger>
+            <NavigationMenu.Content>
+              <NavigationMenu.Columns>
+                <NavigationMenu.Group>
+                  <NavigationMenu.GroupLabel>Write</NavigationMenu.GroupLabel>
+                  <NavigationMenu.Link href="#" description="Pages and notes">
+                    Editor
+                  </NavigationMenu.Link>
+                </NavigationMenu.Group>
+              </NavigationMenu.Columns>
+              <NavigationMenu.Aside>
+                <NavigationMenu.Featured href="#roadmap" action="Read it">
+                  Roadmap
+                </NavigationMenu.Featured>
+              </NavigationMenu.Aside>
+            </NavigationMenu.Content>
+          </NavigationMenu.Item>
+        </NavigationMenu.List>
+      </NavigationMenu>,
+    )
+
+    expect(screen.getByRole('group', { name: 'Write' })).toBeTruthy()
+    expect(screen.getByText('Pages and notes')).toBeTruthy()
+    expect(screen.getByRole('link', { name: /Roadmap/ }).getAttribute('href')).toBe('#roadmap')
+  })
+
+  it.each(['inline', 'stacked'] as const)(
+    'shows an icon beside triggers and links without naming them by it, %s',
+    (layout) => {
+      render(
+        <NavigationMenu aria-label="Main" layout={layout}>
+          <NavigationMenu.List>
+            <NavigationMenu.Item>
+              <NavigationMenu.Trigger icon={<svg data-testid="box" />}>
+                Products
+              </NavigationMenu.Trigger>
+            </NavigationMenu.Item>
+            <NavigationMenu.Item>
+              <NavigationMenu.Link href="#" icon={<svg data-testid="tag" />}>
+                Pricing
+              </NavigationMenu.Link>
+            </NavigationMenu.Item>
+          </NavigationMenu.List>
+        </NavigationMenu>,
+      )
+
+      expect(
+        screen.getByRole('button', { name: 'Products' }).contains(screen.getByTestId('box')),
+      ).toBe(true)
+      expect(
+        screen.getByRole('link', { name: 'Pricing' }).contains(screen.getByTestId('tag')),
+      ).toBe(true)
+    },
+  )
+
   it('exposes its compound parts from the public entry point', () => {
     expect(PublicNavigationMenu).toBe(NavigationMenu)
     expect(Object.keys(NavigationMenu)).toEqual(

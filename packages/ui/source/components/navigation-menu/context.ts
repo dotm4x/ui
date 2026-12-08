@@ -32,3 +32,6 @@ export function useNavigationMenuContext(): NavigationMenuContext {
 export function useNavigationMenuItemContext(): NavigationMenuItemContext | null {
   return useContext(navigationMenuItemContext)
 }
+
+/** The id its label takes, so the group is named by it. */
+export const navigationMenuGroupContext = createContext<string | undefined>(undefined)

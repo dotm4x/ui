@@ -71,7 +71,8 @@ export const NavigationMenuRoot = forwardRef<HTMLElement, NavigationMenuProps>(
           <BaseNavigationMenu.Positioner
             className="m4x-morph-positioner m4x-navigation-menu__positioner"
             sideOffset={8}
-            align="start"
+            // Centered under its trigger, and never flush with the side of the window.
+            collisionPadding={24}
             data-travel={travel}
             positionMethod={pinned ? 'fixed' : 'absolute'}
           >

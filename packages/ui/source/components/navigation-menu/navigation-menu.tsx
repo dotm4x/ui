@@ -1,10 +1,17 @@
 import {
   NavigationMenuContent,
   NavigationMenuGroup,
+  NavigationMenuGroupLabel,
   NavigationMenuTrigger,
 } from './parts/content.js'
 import { NavigationMenuLink } from './parts/link.js'
 import { NavigationMenuItem, NavigationMenuList } from './parts/list.js'
+import {
+  NavigationMenuAside,
+  NavigationMenuColumns,
+  NavigationMenuFeatured,
+  NavigationMenuFooter,
+} from './parts/mega.js'
 import { NavigationMenuRoot } from './parts/root.js'
 import type { NavigationMenuProps } from './types.js'
 
@@ -13,7 +20,12 @@ import '../../internal/styles/morph.css'
 import './navigation-menu.css'
 
 export type {
+  NavigationMenuAsideProps,
+  NavigationMenuColumnsProps,
   NavigationMenuContentProps,
+  NavigationMenuFeaturedProps,
+  NavigationMenuFooterProps,
+  NavigationMenuGroupLabelProps,
   NavigationMenuGroupProps,
   NavigationMenuItemProps,
   NavigationMenuLayout,
@@ -38,6 +50,16 @@ export interface NavigationMenuComponent extends React.ForwardRefExoticComponent
   Group: typeof NavigationMenuGroup
   /** Renders a navigation link. */
   Link: typeof NavigationMenuLink
+  /** The heading of a group, which also names it for assistive technologies. */
+  GroupLabel: typeof NavigationMenuGroupLabel
+  /** Sets the groups of a panel side by side. */
+  Columns: typeof NavigationMenuColumns
+  /** A tinted column beside them, for what comes second. */
+  Aside: typeof NavigationMenuAside
+  /** The strip under the columns, such as a link to everything. */
+  Footer: typeof NavigationMenuFooter
+  /** A link drawn as a card, with a picture, a title, and what it does. */
+  Featured: typeof NavigationMenuFeatured
 }
 
 /**
@@ -54,4 +76,9 @@ export const NavigationMenu: NavigationMenuComponent = Object.assign(NavigationM
   Content: NavigationMenuContent,
   Group: NavigationMenuGroup,
   Link: NavigationMenuLink,
+  GroupLabel: NavigationMenuGroupLabel,
+  Columns: NavigationMenuColumns,
+  Aside: NavigationMenuAside,
+  Footer: NavigationMenuFooter,
+  Featured: NavigationMenuFeatured,
 })

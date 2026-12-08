@@ -1,12 +1,20 @@
 'use client'
 
-import { Button, Github, Header, NavigationMenu } from '@dotm4x/ui'
+import {
+  BuildingDrawing,
+  Button,
+  ComponentsDrawing,
+  Github,
+  Header,
+  NavigationMenu,
+} from '@dotm4x/ui'
 import { usePathname } from 'next/navigation'
 import type { ReactElement } from 'react'
 
 import { Wordmark } from '#/components/logo/index.ts'
 import { ModeToggle } from '#/components/mode/index.ts'
 import { SiteSearch } from '#/components/site-search/index.ts'
+import { renderSidebarIcon } from '#/documentation/icons.tsx'
 import type { SearchGroup } from '#/documentation/search-entries.ts'
 import { sitePath } from '#/site-path.ts'
 
@@ -15,98 +23,104 @@ import { useNarrow } from './use-narrow.ts'
 import './site-header.css'
 
 const links = [
-  { label: 'Home', href: '/' },
-  { label: 'Documentation', href: '/documentation' },
-  { label: 'Components', href: '/documentation/components' },
-  { label: 'Icons', href: '/documentation/icons' },
-  { label: 'Themes', href: '/themes' },
+  { label: 'Home', icon: 'home', href: '/' },
+  { label: 'Documentation', icon: 'book', href: '/documentation' },
+  { label: 'Components', icon: 'layout-grid', href: '/documentation/components' },
+  { label: 'Icons', icon: 'shapes', href: '/documentation/icons' },
+  { label: 'Themes', icon: 'palette', href: '/themes' },
 ]
 
-/** The pages under Documentation, opened from the header. */
-const guides = [
-  { label: 'Introduction', href: '/documentation', text: 'A design system you can make your own.' },
-  {
-    label: 'Installation',
-    href: '/documentation/installation',
-    text: 'How to add dotm4x/ui to your project.',
-  },
-  { label: 'Theming', href: '/documentation/theming', text: 'Make it look like yours.' },
-  {
-    label: 'Agents',
-    href: '/documentation/agents',
-    text: 'Connect your assistant with the MCP server.',
-  },
-  {
-    label: 'Accessibility',
-    href: '/documentation/accessibility',
-    text: 'Usable by everyone, from the start.',
-  },
-  {
-    label: 'Changelog',
-    href: '/documentation/changelog',
-    text: 'What changed, version by version.',
-  },
-]
+interface Option {
+  label: string
+  icon: string
+  href: string
+  text: string
+}
 
-/** The categories of the components, opened from the header. */
-const categories = [
-  {
-    label: 'All components',
-    href: '/documentation/components',
-    text: 'The building blocks of your interface.',
-  },
-  {
-    label: 'Actions',
-    href: '/documentation/components/actions',
-    text: 'Controls that trigger one operation.',
-  },
-  {
-    label: 'Content',
-    href: '/documentation/components/content',
-    text: 'Components that present and organize content.',
-  },
-  {
-    label: 'Feedback',
-    href: '/documentation/components/feedback',
-    text: 'Indicators of progress, status, and results.',
-  },
-  {
-    label: 'Fields',
-    href: '/documentation/components/fields',
-    text: 'Controls for typing and editing a value.',
-  },
-  {
-    label: 'Navigation',
-    href: '/documentation/components/navigation',
-    text: 'Controls that move between views and levels.',
-  },
-  {
-    label: 'Overlays',
-    href: '/documentation/components/overlays',
-    text: 'Surfaces that appear above the page.',
-  },
-  {
-    label: 'Selection',
-    href: '/documentation/components/selection',
-    text: 'Controls that choose on, off, or an option.',
-  },
-  {
-    label: 'Backgrounds',
-    href: '/documentation/components/backgrounds',
-    text: 'Decoration behind your content.',
-  },
-  { label: 'Text', href: '/documentation/components/text', text: 'Ways for words to arrive.' },
-  {
-    label: 'Effects',
-    href: '/documentation/components/effects',
-    text: 'Movement for anything inside.',
-  },
-]
+interface Panel {
+  columns: { title: string; options: Option[] }[]
+  featured: { href: string; title: string; text: string; action: string; media: ReactElement }
+  footer: { href: string; label: string }
+}
+
+const option = (label: string, icon: string, path: string, text: string): Option => ({
+  label,
+  icon,
+  href: `/documentation${path}`,
+  text,
+})
+
+const category = (label: string, icon: string, folder: string, text: string): Option =>
+  option(label, icon, `/components/${folder}`, text)
 
 /** The links that open a panel instead of going to a page. */
-const panels: { [href: string]: typeof guides | undefined } = {
-  '/documentation': guides,
-  '/documentation/components': categories,
+const panels: { [href: string]: Panel | undefined } = {
+  '/documentation': {
+    columns: [
+      {
+        title: 'Start',
+        options: [
+          option('Introduction', 'home', '', 'A design system you can make your own.'),
+          option('Installation', 'download', '/installation', 'Add it to your project.'),
+          option('Theming', 'palette', '/theming', 'Make it look like yours.'),
+        ],
+      },
+      {
+        title: 'Learn more',
+        options: [
+          option('Agents', 'bot', '/agents', 'Connect your assistant with MCP.'),
+          option('Accessibility', 'accessibility', '/accessibility', 'Usable by everyone.'),
+          option('Changelog', 'clock', '/changelog', 'What changed, by version.'),
+        ],
+      },
+    ],
+    featured: {
+      href: '/themes',
+      title: 'Themes',
+      text: 'Change the colors, corners, and type, and copy the result.',
+      action: 'Open the editor',
+      media: <ComponentsDrawing animate={false} />,
+    },
+    footer: { href: '/documentation/installation', label: 'Get started' },
+  },
+  '/documentation/components': {
+    columns: [
+      {
+        title: 'Controls',
+        options: [
+          category('Actions', 'pointer', 'actions', 'Trigger one operation.'),
+          category('Selection', 'check-circle', 'selection', 'Choose on, off, or an option.'),
+          category('Fields', 'square-pen', 'fields', 'Type and edit a value.'),
+          category('Navigation', 'compass', 'navigation', 'Move between views.'),
+        ],
+      },
+      {
+        title: 'Surfaces',
+        options: [
+          category('Overlays', 'layers', 'overlays', 'Appear above the page.'),
+          category('Feedback', 'bell', 'feedback', 'Progress, status, and results.'),
+          category('Content', 'file-text', 'content', 'Present and organize.'),
+        ],
+      },
+      {
+        title: 'Visuals',
+        options: [
+          category('Backgrounds', 'image', 'backgrounds', 'Behind your content.'),
+          category('Text', 'case-sensitive', 'text', 'Ways for words to arrive.'),
+          category('Effects', 'sparkles', 'effects', 'Movement for anything inside.'),
+          category('Illustrations', 'ruler', 'illustrations', 'For what is missing or underway.'),
+        ],
+      },
+    ],
+    featured: {
+      href: '/documentation/components/illustrations',
+      title: 'Illustrations',
+      text: 'Drawings for what is missing or underway.',
+      action: 'See them all',
+      media: <BuildingDrawing animate={false} />,
+    },
+    footer: { href: '/documentation/components', label: 'All components' },
+  },
 }
 
 /** The link the visitor is in: the longest one that the path starts with. */
@@ -114,6 +128,61 @@ function currentLink(pathname: string): string | undefined {
   return links
     .filter(({ href }) => pathname === href || pathname.startsWith(`${href}/`))
     .sort((a, b) => b.href.length - a.href.length)[0]?.href
+}
+
+/** The inside of a panel: its columns, the card beside them, and the link under them. */
+function SitePanel({
+  panel,
+  pathname,
+}: {
+  panel: Panel | undefined
+  pathname: string
+}): ReactElement | null {
+  if (!panel) {
+    return null
+  }
+
+  const { columns, featured, footer } = panel
+
+  return (
+    <NavigationMenu.Content className="site-header__panel">
+      <NavigationMenu.Columns>
+        {columns.map(({ title, options }) => (
+          <NavigationMenu.Group key={title}>
+            <NavigationMenu.GroupLabel>{title}</NavigationMenu.GroupLabel>
+            {options.map(({ label, icon, href, text }) => (
+              <NavigationMenu.Link
+                key={href}
+                href={sitePath(href)}
+                active={pathname === href}
+                icon={renderSidebarIcon(icon)}
+                description={text}
+                closeOnClick
+              >
+                {label}
+              </NavigationMenu.Link>
+            ))}
+          </NavigationMenu.Group>
+        ))}
+      </NavigationMenu.Columns>
+      <NavigationMenu.Aside>
+        <NavigationMenu.Featured
+          href={sitePath(featured.href)}
+          media={featured.media}
+          description={featured.text}
+          action={featured.action}
+          closeOnClick
+        >
+          {featured.title}
+        </NavigationMenu.Featured>
+      </NavigationMenu.Aside>
+      <NavigationMenu.Footer>
+        <NavigationMenu.Link href={sitePath(footer.href)} closeOnClick>
+          {footer.label}
+        </NavigationMenu.Link>
+      </NavigationMenu.Footer>
+    </NavigationMenu.Content>
+  )
 }
 
 export interface SiteHeaderProps {
@@ -140,26 +209,21 @@ export function SiteHeader({ search }: SiteHeaderProps): ReactElement {
               {links.map((link) =>
                 panels[link.href] ? (
                   <NavigationMenu.Item key={link.href} value={link.href}>
-                    <NavigationMenu.Trigger data-current={current === link.href || undefined}>
+                    <NavigationMenu.Trigger
+                      data-current={current === link.href || undefined}
+                      icon={renderSidebarIcon(link.icon)}
+                    >
                       {link.label}
                     </NavigationMenu.Trigger>
-                    <NavigationMenu.Content className="site-header__guides">
-                      {panels[link.href]?.map((guide) => (
-                        <NavigationMenu.Link
-                          key={guide.href}
-                          href={sitePath(guide.href)}
-                          active={pathname === guide.href}
-                          closeOnClick
-                        >
-                          <span className="site-header__guide">{guide.label}</span>
-                          <span className="site-header__guide-text">{guide.text}</span>
-                        </NavigationMenu.Link>
-                      ))}
-                    </NavigationMenu.Content>
+                    <SitePanel panel={panels[link.href]} pathname={pathname} />
                   </NavigationMenu.Item>
                 ) : (
                   <NavigationMenu.Item key={link.href}>
-                    <NavigationMenu.Link href={sitePath(link.href)} active={current === link.href}>
+                    <NavigationMenu.Link
+                      href={sitePath(link.href)}
+                      active={current === link.href}
+                      icon={renderSidebarIcon(link.icon)}
+                    >
                       {link.label}
                     </NavigationMenu.Link>
                   </NavigationMenu.Item>

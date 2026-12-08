@@ -57,7 +57,10 @@ export type NavigationMenuItemProps = HTMLAttributes<HTMLLIElement> & {
 }
 
 /** Props for `NavigationMenu.Trigger`, a button that opens its item's content. */
-export type NavigationMenuTriggerProps = ButtonHTMLAttributes<HTMLButtonElement>
+export type NavigationMenuTriggerProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+  /** Decorative icon shown before the label. */
+  icon?: ReactNode | undefined
+}
 
 /** Props for `NavigationMenu.Content`, the panel shown when its item is open. */
 export type NavigationMenuContentProps = HTMLAttributes<HTMLDivElement>
@@ -68,8 +71,32 @@ export type NavigationMenuContentProps = HTMLAttributes<HTMLDivElement>
  */
 export type NavigationMenuGroupProps = HTMLAttributes<HTMLDivElement>
 
+/** Props for `NavigationMenu.GroupLabel`, the heading that names its group. */
+export type NavigationMenuGroupLabelProps = HTMLAttributes<HTMLDivElement>
+
+/** Props for `NavigationMenu.Columns`, which sets the groups of a panel side by side. */
+export type NavigationMenuColumnsProps = HTMLAttributes<HTMLDivElement>
+
+/** Props for `NavigationMenu.Aside`, a tinted column for what comes second. */
+export type NavigationMenuAsideProps = HTMLAttributes<HTMLDivElement>
+
+/** Props for `NavigationMenu.Footer`, the strip under the columns. */
+export type NavigationMenuFooterProps = HTMLAttributes<HTMLDivElement>
+
+/** Props for `NavigationMenu.Featured`, a link drawn as a card. Its children are the title. */
+export type NavigationMenuFeaturedProps = Omit<NavigationMenuLinkProps, 'media'> & {
+  /** Picture or drawing at the top of the card. */
+  media?: ReactNode | undefined
+  /** Words under the title, such as "Register now", that say what the card does. */
+  action?: ReactNode | undefined
+}
+
 /** Props for `NavigationMenu.Link`, a native anchor for navigation. */
 export type NavigationMenuLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
+  /** Decorative icon shown beside the label, which may hold a title and a description. */
+  icon?: ReactNode | undefined
+  /** A line under the label that says what is there. */
+  description?: ReactNode | undefined
   /**
    * Marks the link as the current page. Defaults to `false`.
    * @default `false`

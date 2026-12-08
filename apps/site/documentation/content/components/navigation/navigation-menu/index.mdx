@@ -42,6 +42,18 @@ Use a navigation menu for the main destinations of a site. An item is either a l
         <NavigationMenu.Group>
           <NavigationMenu.Link />
         </NavigationMenu.Group>
+        <NavigationMenu.Columns>
+          <NavigationMenu.Group>
+            <NavigationMenu.GroupLabel />
+            <NavigationMenu.Link />
+          </NavigationMenu.Group>
+        </NavigationMenu.Columns>
+        <NavigationMenu.Aside>
+          <NavigationMenu.Featured />
+        </NavigationMenu.Aside>
+        <NavigationMenu.Footer>
+          <NavigationMenu.Link />
+        </NavigationMenu.Footer>
       </NavigationMenu.Content>
     </NavigationMenu.Item>
   </NavigationMenu.List>
@@ -55,6 +67,18 @@ Use a navigation menu for the main destinations of a site. An item is either a l
 Mark the link of the current page with `active`, so it is shown and announced as current.
 
 <Demo name="default" />
+
+### Large menu
+
+For many links: `Columns` sets the groups side by side, `GroupLabel` names each one, and `description` says what a link holds. `Aside` is a tinted column for what comes second, `Footer` the strip below, and `Featured` a link drawn as a card.
+
+<Demo name="mega" />
+
+### Icons
+
+Give a `Trigger` or a `Link` an `icon`. In a panel, the icon stays beside a title and its description. It is decorative: the label still names the option.
+
+<Demo name="icons" />
 
 ### Dropdowns
 
@@ -109,6 +133,26 @@ Renders a section of links inside a panel. It accepts the attributes of a `<div>
 Renders a link. It accepts the attributes of an anchor.
 
 <ApiProps of="NavigationMenu.Link" />
+
+### NavigationMenu.GroupLabel
+
+<ApiProps of="NavigationMenu.GroupLabel" />
+
+### NavigationMenu.Columns
+
+<ApiProps of="NavigationMenu.Columns" />
+
+### NavigationMenu.Aside
+
+<ApiProps of="NavigationMenu.Aside" />
+
+### NavigationMenu.Footer
+
+<ApiProps of="NavigationMenu.Footer" />
+
+### NavigationMenu.Featured
+
+<ApiProps of="NavigationMenu.Featured" />
 
 ## Types
 
