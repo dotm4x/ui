@@ -1,8 +1,8 @@
 # dotm4x/ui
 
-![dotm4x/ui: change the look, keep the behavior](assets/brand/social/readme-banner.png)
+![dotm4x/ui: A design system you can make your own.](assets/brand/social/readme-banner.png)
 
-**Change the look. Keep the behavior.**
+**A design system you can make your own.**
 
 [![npm](https://img.shields.io/npm/v/@dotm4x/ui?style=flat-square)](https://www.npmjs.com/package/@dotm4x/ui)
 [![npm downloads](https://img.shields.io/npm/dm/@dotm4x/ui?style=flat-square)](https://www.npmjs.com/package/@dotm4x/ui)
@@ -10,7 +10,7 @@
 
 [Documentation](https://ui.dotm4x.com) · [Components](https://ui.dotm4x.com/documentation/components) · [Icons](https://ui.dotm4x.com/documentation/icons) · [Themes](https://ui.dotm4x.com/themes) · [Agents](https://ui.dotm4x.com/documentation/agents)
 
-Accessible components and icons with considered defaults. Start with a design that works, and make it your own.
+Components, motion, themes, and illustrations for every state.
 
 > [!WARNING]
 > dotm4x/ui is in alpha. Components, tokens, and APIs are still changing.
@@ -21,6 +21,7 @@ Accessible components and icons with considered defaults. Start with a design th
 - **Behavior that holds.** Keyboard, focus, motion, and accessibility follow the same [guidelines](./guidelines/README.md) in every theme.
 - **From buttons to editors.** Everyday controls, and also the hard ones: rich text, video, signatures, 3D models.
 - **Icons that move.** Every icon has its own animation, and can turn into another.
+- **Every state is drawn.** [Illustrations](https://ui.dotm4x.com/documentation/components/illustrations) for what is empty, broken, offline, or not built yet.
 - **Ready for your assistant.** An [MCP server](https://ui.dotm4x.com/documentation/agents) lets it read the documentation, build themes, and review what it wrote.
 
 <p align="center">
@@ -94,15 +95,19 @@ The [editor](https://ui.dotm4x.com/themes/editor) writes this file for you, and 
 
 ## Components
 
-| Category                                                                | Some of what is in it                                            |
-| ----------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| [Actions](https://ui.dotm4x.com/documentation/components/actions)       | Button, copy button, toolbar                                     |
-| [Fields](https://ui.dotm4x.com/documentation/components/fields)         | Input, date picker, file upload, rich text editor, signature pad |
-| [Selection](https://ui.dotm4x.com/documentation/components/selection)   | Select, checkbox, switch, slider, calendar                       |
-| [Navigation](https://ui.dotm4x.com/documentation/components/navigation) | Tabs, sidebar, breadcrumb, pagination, tree                      |
-| [Overlays](https://ui.dotm4x.com/documentation/components/overlays)     | Dialog, popover, dropdown menu, tooltip, command                 |
-| [Feedback](https://ui.dotm4x.com/documentation/components/feedback)     | Toast, banner, progress, spinner, empty                          |
-| [Content](https://ui.dotm4x.com/documentation/components/content)       | Card, data table, chart, carousel, video player                  |
+| Category                                                                      | Some of what is in it                                            |
+| ----------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| [Actions](https://ui.dotm4x.com/documentation/components/actions)             | Button, copy button, toolbar                                     |
+| [Fields](https://ui.dotm4x.com/documentation/components/fields)               | Input, date picker, file upload, rich text editor, signature pad |
+| [Selection](https://ui.dotm4x.com/documentation/components/selection)         | Select, checkbox, switch, slider, calendar                       |
+| [Navigation](https://ui.dotm4x.com/documentation/components/navigation)       | Tabs, sidebar, breadcrumb, pagination, tree                      |
+| [Overlays](https://ui.dotm4x.com/documentation/components/overlays)           | Dialog, popover, dropdown menu, tooltip, command                 |
+| [Feedback](https://ui.dotm4x.com/documentation/components/feedback)           | Toast, banner, progress, spinner, empty                          |
+| [Content](https://ui.dotm4x.com/documentation/components/content)             | Card, data table, chart, carousel, video player                  |
+| [Backgrounds](https://ui.dotm4x.com/documentation/components/backgrounds)     | Aurora, mesh, dots, constellations                               |
+| [Text](https://ui.dotm4x.com/documentation/components/text)                   | Reveals, counters, and other ways for words to arrive            |
+| [Effects](https://ui.dotm4x.com/documentation/components/effects)             | Tilt, spotlight, shine, magnetic                                 |
+| [Illustrations](https://ui.dotm4x.com/documentation/components/illustrations) | Not found, no data, offline, under construction                  |
 
 ## Use it with your assistant
 

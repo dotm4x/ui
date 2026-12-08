@@ -25,7 +25,7 @@ package.
 
 - **Name:** dotm4x/ui, all lowercase. The package is
   `@dotm4x/ui`.
-- **Slogan:** Change the look. Keep the behavior.
+- **Slogan:** A design system you can make your own.
 - **Tagline:** Components and icons you can make your own.
 - **Description:** Accessible components and icons with considered defaults. Start with a design
   that works, and make it your own.

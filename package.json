@@ -1,6 +1,6 @@
 {
   "name": "dotm4x-ui-workspace",
-  "description": "Design system that keeps its behavior in every theme.",
+  "description": "Components, motion, themes, and illustrations for every state.",
   "license": "MIT",
   "private": true,
   "type": "module",

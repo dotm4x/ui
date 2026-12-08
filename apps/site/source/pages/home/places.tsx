@@ -8,18 +8,18 @@ import { sitePath } from '#/site-path.ts'
 const places = [
   {
     href: '/themes',
-    title: 'Make it yours',
-    body: 'Start from a theme, and change only what you need.',
+    title: 'Restyle, do not fork',
+    body: 'A theme changes the look. The behavior stays.',
   },
   {
-    href: '/documentation/components',
-    title: 'Works for everyone',
-    body: 'Keyboard, focus, and motion are taken care of from the start.',
+    href: '/documentation/components/illustrations',
+    title: 'Every state is drawn',
+    body: 'Empty, broken, offline, not found.',
   },
   {
-    href: '/documentation/installation',
-    title: 'Ready when you are',
-    body: 'Add it to your project and build with the pieces you need.',
+    href: '/documentation/accessibility',
+    title: 'Keyboard first',
+    body: 'Focus and reduced motion are already handled.',
   },
 ]
 

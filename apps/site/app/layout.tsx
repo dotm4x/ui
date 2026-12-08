@@ -9,14 +9,13 @@ import { siteUrl } from '#/documentation/site-url.ts'
 import '@dotm4x/ui/styles.css'
 import '#/site.css'
 
-const description =
-  'Accessible components and icons with considered defaults. A design system you can make your own.'
+const description = 'Components, motion, themes, and illustrations for every state.'
 
 export const metadata: Metadata = {
   // The origin only: Next already puts the base path in front of the images it finds.
   metadataBase: new URL('/', siteUrl),
   title: {
-    default: 'dotm4x/ui: Change the look. Keep the manners.',
+    default: 'dotm4x/ui: A design system you can make your own.',
     template: '%s · dotm4x/ui',
   },
   description,

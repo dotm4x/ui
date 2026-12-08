@@ -2,7 +2,7 @@
 
 **The home of the dotm4x/ui documentation.**
 
-The site for the dotm4x/ui design language. It is a Next.js app that exports plain static files, and it uses the styles and components of [`@dotm4x/ui`](../../packages/ui/README.md).
+It is a Next.js app that exports plain static files, and it uses the styles and components of [`@dotm4x/ui`](../../packages/ui/README.md).
 
 ## Contents
 
@@ -70,6 +70,4 @@ GitHub.
 ## Development status
 
 > [!WARNING]
-> The site is under active development. It documents the components and the icons.
->
-> More information will be added as the site progresses.
+> The library it documents is in alpha, so pages change with it.

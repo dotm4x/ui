@@ -12,8 +12,8 @@ const root = join(kit, '../..')
 const temp = mkdtempSync(join(tmpdir(), 'm4x-brand-'))
 const black = '#111111'
 const white = '#fafafa'
-const slogan = ['Change the look.', 'Keep the behavior.']
-const tagline = 'Components and icons you can make your own.'
+const slogan = ['A design system<br />you can make', 'your own.']
+const tagline = 'Components, motion, themes, and illustrations for every state.'
 
 const geist = pathToFileURL(
   join(
@@ -322,7 +322,7 @@ copyFileSync(join(kit, 'social/open-graph.png'), join(root, 'apps/site/app/openg
 const centered = (width, height, size) =>
   `<div style="position:relative;width:${width}px;height:${height}px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${size * 0.9}px;background:${black};color:${white}">${guides(width, height, size)}
 ${wordmark(size * 1.1)}
-<div style="font-size:${size}px;font-weight:600;letter-spacing:-.02em">${slogan[0]} <span style="color:${dim}">${slogan[1]}</span></div></div>`
+<div style="font-size:${size}px;font-weight:600;letter-spacing:-.02em">${slogan[0].replace('<br />', ' ')} <span style="color:${dim}">${slogan[1]}</span></div></div>`
 
 shoot('social/x-header.png', 1500, 500, centered(1500, 500, 56))
 shoot('social/linkedin-cover.png', 1584, 396, centered(1584, 396, 48))

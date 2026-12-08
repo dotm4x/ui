@@ -10,11 +10,11 @@ const install = 'pnpm add @dotm4x/ui'
 export function Hero(): ReactElement {
   return (
     <section className="hero" aria-labelledby="home-title">
-      <h1 id="home-title">Change the look. Keep the behavior.</h1>
-      <p className="hero__lead">
-        Accessible components and icons with considered defaults. Start with a design that works,
-        and make it your own.
-      </p>
+      <h1 id="home-title">
+        A design system <br />
+        you can make your own.
+      </h1>
+      <p className="hero__lead">Components, motion, themes, and illustrations for every state.</p>
       <div className="hero__actions">
         <Button asChild>
           <a href={sitePath('/documentation/installation')}>Get started</a>

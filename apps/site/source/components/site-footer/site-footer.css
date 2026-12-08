@@ -41,9 +41,9 @@
     color: var(--m4x-color-text);
   }
 
-  .site-footer__actions {
-    display: flex;
-    gap: var(--m4x-spacing-2);
+  .site-footer__credit a {
+    color: var(--m4x-color-text);
+    text-underline-offset: 0.2em;
   }
 
   /* Keep the footer in the same centered column as the pages above it. */

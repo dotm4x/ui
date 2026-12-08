@@ -1,1 +1,1 @@
-dotm4x/ui: change the look, keep the behavior.
+dotm4x/ui: A design system you can make your own.

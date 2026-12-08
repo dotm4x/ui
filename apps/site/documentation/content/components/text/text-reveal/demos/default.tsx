@@ -8,7 +8,7 @@ export default function Default() {
     <div style={{ display: 'grid', justifyItems: 'center', gap: '1rem' }}>
       <p style={{ fontSize: '1.5rem' }}>
         {/* A new key starts it over. */}
-        <TextReveal key={run}>Change the look. Keep the behavior.</TextReveal>
+        <TextReveal key={run}>A design system you can make your own.</TextReveal>
       </p>
       <Button
         size="small"

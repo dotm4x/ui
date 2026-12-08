@@ -18,7 +18,13 @@ export function DemoView({
   source: string
 }): ReactElement {
   const Example = useMemo(
-    () => lazy(() => import(`../../../documentation/content/${directory}/demos/${file}`)),
+    () =>
+      // The root page has no folder of its own, and the bundler needs a path for each case.
+      lazy(() =>
+        directory
+          ? import(`../../../documentation/content/${directory}/demos/${file}`)
+          : import(`../../../documentation/content/demos/${file}`),
+      ),
     [directory, file],
   )
 

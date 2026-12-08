@@ -4,7 +4,7 @@ import type { ReactElement } from 'react'
 import { Home } from '#/pages/home/index.ts'
 
 export const metadata: Metadata = {
-  title: { absolute: 'dotm4x/ui: Change the look. Keep the behavior.' },
+  title: { absolute: 'dotm4x/ui: A design system you can make your own.' },
 }
 
 export default function Page(): ReactElement {

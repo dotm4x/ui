@@ -1,8 +1,8 @@
 # @dotm4x/ui
 
-**Change the look. Keep the behavior.**
+**A design system you can make your own.**
 
-The React implementation of the dotm4x/ui design language: components, icons, and design tokens, built to work together.
+The React implementation of the dotm4x/ui design language: components, icons, illustrations, and design tokens, built to work together.
 
 The [design guidelines](../../guidelines/README.md) state intent and behavior. This package implements them and does not extend them.
 
@@ -67,6 +67,7 @@ The theme is named after its file. The command reports the roles that are missin
 
 - **Components** — React components built on native HTML semantics, with composable parts for compound components, available from the package entry.
 - **Icons** — A set of icons that follow one grid and one stroke, available from the package entry.
+- **Illustrations** — Animated drawings for the states of an interface, and the `Blueprint` primitive they are made with.
 - **Styles** — Design tokens and component styles through `@dotm4x/ui/styles.css`.
 - **Typeface** — For the default theme, Geist, with Geist Mono for code, loaded by the stylesheet through `@fontsource-variable/geist` and `@fontsource-variable/geist-mono`. The system font is the fallback.
 
@@ -96,9 +97,7 @@ export default defineConfig({
 ## Development
 
 > [!WARNING]
-> `@dotm4x/ui` is under active development. It is in alpha, and components, tokens, and APIs are evolving.
->
-> More information will be added as the package progresses.
+> `@dotm4x/ui` is in alpha: components, tokens, and APIs can change between versions.
 
 Run the scripts from the repository root, as described in the [workspace README](../../README.md). The package conventions are in [CONTRIBUTING.md](./CONTRIBUTING.md).
 

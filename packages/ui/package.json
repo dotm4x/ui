@@ -1,7 +1,7 @@
 {
   "name": "@dotm4x/ui",
   "version": "0.1.0-alpha.6",
-  "description": "Design system that keeps its behavior in every theme.",
+  "description": "Components, motion, themes, and illustrations for every state.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/dotm4x/ui.git",

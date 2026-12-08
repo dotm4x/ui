@@ -5,15 +5,89 @@ order: 0
 icon: home
 ---
 
-dotm4x/ui is a set of accessible components and icons, and the rules they follow. Use it as it comes, or give it your own look.
+dotm4x/ui is a design system for React. It has the controls you use every day, the hard ones you
+would rather not build, the motion that explains what changed, and a drawing for the moments when
+there is nothing to show.
 
-**Change how it looks without changing how it works.**
+It comes with a look of its own. Keep it, or replace it with yours: the behavior stays the same.
 
-- **Considered defaults:** Components look and behave well before you configure anything.
-- **Themes:** Start from the [catalogue](/themes), or make your own in the [editor](/themes/editor).
-- **Composition:** Pieces share one way of being put together, so what you learn once applies again.
-- **Accessibility:** Keyboard, focus, and motion are part of every component.
-- **Guidelines:** The reasons behind each decision are written down.
+## What you get
+
+| Layer       | What is in it                                                                                                                                                               |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Build**   | [Components](/documentation/components): buttons and fields, menus and overlays, tables, charts, editors, and players.                                                      |
+| **Dress**   | [Themes](/themes), [icons](/documentation/icons) that move, and the [guidelines](/documentation/guidelines) behind each decision.                                           |
+| **Animate** | [Backgrounds](/documentation/components/backgrounds), [text](/documentation/components/text), and [effects](/documentation/components/effects) for what deserves attention. |
+| **Explain** | [Illustrations](/documentation/components/illustrations) for what is empty, broken, locked, or not built yet.                                                               |
+
+[Blocks](/documentation/blocks) put several of these together, ready to copy.
+
+## Change the look, keep the behavior
+
+A theme is a stylesheet that sets only the tokens it changes. It can change colors, corners, type,
+depth, and the character of the motion. It cannot change what a key does, where focus goes, or
+whether a control can be read.
+
+```css
+[data-theme='acme'] {
+  --m4x-radius-md: 0.25rem;
+  --m4x-color-primary: #6d28d9;
+}
+```
+
+Name it on the page, or on any region of it, and everything inside follows. The
+[editor](/themes/editor) writes the file for you, and [Theming](/documentation/theming) explains
+each token.
+
+## Every state is designed
+
+An interface spends much of its life waiting, empty, or failing, and those screens are usually the
+last to be designed. Here they are part of the system: a drawing in the same language as the rest,
+with room for what happened and what to do about it.
+
+<Demo name="states" />
+
+There is one for each of the usual states. They take your theme, stop for people who ask for less
+motion, and you can draw your own with [Blueprint](/documentation/components/blueprint).
+
+## One way to compose
+
+Components with several pieces name them the same way. What opens something is a `Trigger`, what it
+opens is a `Content`, and inside there is a `Title`, a `Description`, and `Actions` or `Close`.
+
+```tsx
+<Dialog>
+  <Dialog.Trigger variant="outline">Delete project</Dialog.Trigger>
+  <Dialog.Content>
+    <Dialog.Header>
+      <Dialog.Title>Delete this project?</Dialog.Title>
+    </Dialog.Header>
+  </Dialog.Content>
+</Dialog>
+```
+
+Once you have used a dialog, a sheet or a popover has nothing new to learn.
+
+## Motion with a reason
+
+Something moves to confirm what you did, to show where a thing came from, or to say that work is
+going on. Icons answer a press, a menu travels to the next trigger, and nothing performs while you
+are only reading. Backgrounds and effects are the exception, and they are yours to add.
+
+## Works with your assistant
+
+An [MCP server](/documentation/agents) lets an assistant read these pages, look up props, build a
+theme, and check the code it wrote, so it does not have to guess the API. For tools without MCP,
+there is `llms.txt`.
+
+## When it fits, and when it does not
+
+It fits a React 19 application that wants a complete system and a consistent look from the first
+day.
+
+It may not fit if you want to copy the source of each component into your project and edit it
+there: dotm4x/ui is a package you install and theme. It is also in **alpha**, so names and APIs can
+still change between versions.
 
 ## Start here
 

@@ -1,13 +1,14 @@
 ---
 title: Installation
-description: How to add dotm4x/ui to your project.
+description: Add the package, import its styles, and render your first component.
 order: 10
 icon: download
 ---
 
-Components, icons, and styles come in one package. It needs React and React DOM 19.
+Components, icons, illustrations, and styles come in one package. It needs React and React DOM 19,
+and a bundler that understands CSS imports, such as the one in Vite or Next.js.
 
-<Callout title="Work in progress">The package is in alpha and its API is still changing.</Callout>
+<Callout title="Alpha">The package is in alpha: its API can change between versions.</Callout>
 
 ## Add the package
 
@@ -20,13 +21,14 @@ Components, icons, and styles come in one package. It needs React and React DOM 
 
 ## Import the styles
 
-Import the stylesheet once, in the entry point of your application:
+Import the stylesheet once, where your application starts. It holds the design tokens and the styles
+of every component.
 
 ```tsx
 import '@dotm4x/ui/styles.css'
 ```
 
-It includes the design tokens, and the component styles. The default mode is light. Set `data-mode="dark"` on the root element to switch every color role to its dark value.
+In Next.js that is `app/layout.tsx`; in a Vite app, `main.tsx`.
 
 ## Render a component
 
@@ -36,4 +38,54 @@ import { Button } from '@dotm4x/ui'
 export function Example() {
   return <Button>Save</Button>
 }
+```
+
+In the Next.js App Router, if it reports that a component needs a Client Component, add
+`'use client'` to the file that uses it.
+
+## Choose the mode
+
+The default is light. This switches every color to its dark value:
+
+```html
+<html data-mode="dark"></html>
+```
+
+## Use a theme
+
+Import your theme after the styles of the package, and name it on the page or on a region:
+
+```tsx
+import '@dotm4x/ui/styles.css'
+import './acme-theme.css'
+```
+
+```html
+<html data-theme="acme"></html>
+```
+
+[Theming](/documentation/theming) says what a theme may change.
+
+## Connect your assistant
+
+```bash
+claude mcp add --transport http dotm4x-ui https://ui.dotm4x.com/mcp
+```
+
+[Agents](/documentation/agents) has the steps for other tools.
+
+## Test with Vitest
+
+The components import their own stylesheets. When Vitest loads the package with Node, tell Vite to
+process it:
+
+```ts
+// vitest.config.ts
+import { defineConfig } from 'vitest/config'
+
+export default defineConfig({
+  test: {
+    server: { deps: { inline: ['@dotm4x/ui'] } },
+  },
+})
 ```

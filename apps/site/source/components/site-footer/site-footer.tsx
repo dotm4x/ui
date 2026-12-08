@@ -1,40 +1,42 @@
 'use client'
 
-import { Button, Footer, Github } from '@dotm4x/ui'
+import { Button, Footer } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import { Wordmark } from '#/components/logo/index.ts'
-import { ModeToggle } from '#/components/mode/index.ts'
 import { sitePath } from '#/site-path.ts'
 
 import './site-footer.css'
 
 const sections = [
   {
-    heading: 'Start',
+    heading: 'Docs',
     links: [
       ['Introduction', '/documentation'],
       ['Installation', '/documentation/installation'],
       ['Theming', '/documentation/theming'],
       ['Accessibility', '/documentation/accessibility'],
+      ['Changelog', '/documentation/changelog'],
     ],
   },
   {
     heading: 'Library',
     links: [
       ['Components', '/documentation/components'],
+      ['Illustrations', '/documentation/components/illustrations'],
       ['Icons', '/documentation/icons'],
+      ['Blocks', '/documentation/blocks'],
       ['Themes', '/themes'],
-      ['Guidelines', '/documentation/guidelines'],
     ],
   },
   {
     heading: 'Resources',
     links: [
-      ['Changelog', '/documentation/changelog'],
+      ['Guidelines', '/documentation/guidelines'],
       ['Agents', '/documentation/agents'],
       ['llms.txt', '/llms.txt'],
       ['npm', 'https://www.npmjs.com/package/@dotm4x/ui'],
+      ['MIT License', 'https://github.com/dotm4x/ui/blob/main/LICENSE'],
     ],
   },
 ] as const
@@ -48,7 +50,7 @@ export function SiteFooter(): ReactElement {
           <span aria-label="dotm4x/ui" role="img">
             <Wordmark />
           </span>
-          <p className="site-footer__slogan">Change the look. Keep the behavior.</p>
+          <p className="site-footer__slogan">A design system you can make your own.</p>
           <Button asChild size="small">
             <a href={sitePath('/documentation/installation')}>Get started</a>
           </Button>
@@ -70,14 +72,9 @@ export function SiteFooter(): ReactElement {
         ))}
       </Footer.Content>
       <Footer.Bottom>
-        <span>dotm4x/ui is licensed under the MIT License.</span>
-        <span className="site-footer__actions">
-          <Button asChild variant="ghost" size="icon">
-            <a aria-label="dotm4x/ui on GitHub" href="https://github.com/dotm4x/ui">
-              <Github size={20} />
-            </a>
-          </Button>
-          <ModeToggle />
+        <span className="site-footer__credit">
+          Built and designed by <a href="https://github.com/dotm4x">dotm4x</a>. The source code is
+          available on <a href="https://github.com/dotm4x/ui">GitHub</a>.
         </span>
       </Footer.Bottom>
     </Footer>
