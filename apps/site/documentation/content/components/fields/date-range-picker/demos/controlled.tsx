@@ -1,4 +1,4 @@
-import { DateRangePicker } from '@rayscale/frontier'
+import { DateRangePicker } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Controlled() {

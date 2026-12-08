@@ -1,0 +1,114 @@
+@layer m4x {
+  .m4x-tooltip {
+    display: inline-flex;
+    vertical-align: middle;
+  }
+
+  .m4x-tooltip__positioner {
+    z-index: var(--m4x-layer-tooltip);
+  }
+
+  .m4x-tooltip__content {
+    position: relative;
+    width: max-content;
+    max-width: min(16rem, calc(100vw - var(--m4x-spacing-8)));
+    max-height: calc(100vh - var(--m4x-spacing-4));
+    padding: var(--m4x-spacing-2) var(--m4x-spacing-3);
+    border-radius: var(--m4x-radius-xl);
+    /* Of the same tone as the theme, set apart by its edge and shadow. */
+    border: var(--m4x-border-width-subtle) solid var(--m4x-color-border-strong);
+    background: var(--m4x-color-surface-raised);
+    box-shadow: var(--m4x-shadow-lg);
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family);
+    font-size: var(--m4x-font-size-xs);
+    line-height: var(--m4x-line-height-normal);
+    text-align: center;
+    white-space: normal;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.96);
+    transition:
+      opacity var(--m4x-duration-base) var(--m4x-easing-standard),
+      transform var(--m4x-duration-base) var(--m4x-easing-spring),
+      visibility 0s linear var(--m4x-duration-base);
+  }
+
+  /* The point of the bubble, aimed at the trigger. */
+  .m4x-tooltip__arrow {
+    width: 0.5rem;
+    height: 0.5rem;
+    box-sizing: border-box;
+    border: 0 solid var(--m4x-color-border-strong);
+    background: var(--m4x-color-surface-raised);
+    rotate: 45deg;
+  }
+
+  .m4x-tooltip__arrow[data-side='top'] {
+    bottom: calc(-0.25rem - 1px);
+    border-width: 0 1px 1px 0;
+  }
+
+  .m4x-tooltip__arrow[data-side='bottom'] {
+    top: calc(-0.25rem - 1px);
+    border-width: 1px 0 0 1px;
+  }
+
+  .m4x-tooltip__arrow[data-side='left'] {
+    right: calc(-0.25rem - 1px);
+    border-width: 1px 1px 0 0;
+  }
+
+  .m4x-tooltip__arrow[data-side='right'] {
+    left: calc(-0.25rem - 1px);
+    border-width: 0 0 1px 1px;
+  }
+
+  .m4x-tooltip__content[data-open] {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+    transition:
+      opacity var(--m4x-duration-base) var(--m4x-easing-standard),
+      transform var(--m4x-duration-base) var(--m4x-easing-spring),
+      visibility 0s linear 0s;
+  }
+  .m4x-tooltip__content[data-starting-style] {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-tooltip__content {
+      transition: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-tooltip__content[data-open] {
+      transition: none;
+    }
+  }
+
+  /* The shared popup of a group: its box travels, and only what is in it changes. */
+  .m4x-tooltip__content--shared.m4x-morph-popup {
+    max-width: none;
+    padding: 0;
+    /* The arrow hangs outside, so the viewport is what clips. */
+    overflow: visible;
+  }
+
+  .m4x-tooltip__content--shared .m4x-morph-viewport {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: clip;
+    border-radius: inherit;
+  }
+
+  .m4x-tooltip__content--shared .m4x-morph-viewport > * {
+    max-width: 16rem;
+    padding: var(--m4x-spacing-2) var(--m4x-spacing-3);
+  }
+}

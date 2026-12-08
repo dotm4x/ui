@@ -1,4 +1,4 @@
-import { CreditCard } from '@rayscale/frontier'
+import { CreditCard } from '@dotm4x/ui'
 
 export default function Accent() {
   return (

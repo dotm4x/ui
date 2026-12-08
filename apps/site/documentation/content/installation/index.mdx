@@ -1,6 +1,6 @@
 ---
 title: Installation
-description: How to add Frontier to your project.
+description: How to add dotm4x/ui to your project.
 order: 10
 icon: download
 ---
@@ -12,10 +12,10 @@ Components, icons, and styles come in one package. It needs React and React DOM 
 ## Add the package
 
 <PackageManagerTabs
-  pnpm="pnpm add @rayscale/frontier"
-  npm="npm install @rayscale/frontier"
-  yarn="yarn add @rayscale/frontier"
-  bun="bun add @rayscale/frontier"
+  pnpm="pnpm add @dotm4x/ui"
+  npm="npm install @dotm4x/ui"
+  yarn="yarn add @dotm4x/ui"
+  bun="bun add @dotm4x/ui"
 />
 
 ## Import the styles
@@ -23,7 +23,7 @@ Components, icons, and styles come in one package. It needs React and React DOM 
 Import the stylesheet once, in the entry point of your application:
 
 ```tsx
-import '@rayscale/frontier/styles.css'
+import '@dotm4x/ui/styles.css'
 ```
 
 It includes the design tokens, and the component styles. The default mode is light. Set `data-mode="dark"` on the root element to switch every color role to its dark value.
@@ -31,7 +31,7 @@ It includes the design tokens, and the component styles. The default mode is lig
 ## Render a component
 
 ```tsx
-import { Button } from '@rayscale/frontier'
+import { Button } from '@dotm4x/ui'
 
 export function Example() {
   return <Button>Save</Button>

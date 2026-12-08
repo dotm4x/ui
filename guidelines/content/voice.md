@@ -1,6 +1,6 @@
 # Voice
 
-Frontier speaks like a precise instrument: neutral, direct, and technical. It does not perform
+dotm4x/ui speaks like a precise instrument: neutral, direct, and technical. It does not perform
 personality through language. The interface states facts, gives instructions, and gets out of the
 way.
 

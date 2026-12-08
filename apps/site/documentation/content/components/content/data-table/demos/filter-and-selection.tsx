@@ -1,5 +1,5 @@
-import { DataTable, DataTableColumnHeader } from '@rayscale/frontier'
-import type { ColumnDef, DataTableFeatures } from '@rayscale/frontier'
+import { DataTable, DataTableColumnHeader } from '@dotm4x/ui'
+import type { ColumnDef, DataTableFeatures } from '@dotm4x/ui'
 
 interface Person {
   name: string

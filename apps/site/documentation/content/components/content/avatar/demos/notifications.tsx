@@ -1,11 +1,11 @@
-import { Avatar, Button } from '@rayscale/frontier'
+import { Avatar, Button } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Notifications() {
   const [unread, setUnread] = useState(2)
 
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--frontier-spacing-6)' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--m4x-spacing-6)' }}>
       <Avatar size="extra-large">
         <Avatar.Character seed="lumen" />
         {unread > 0 && (

@@ -16,8 +16,8 @@ export async function Changelog({
 }: {
   components: MDXComponents
 }): Promise<ReactElement> {
-  const frontier = join(process.cwd(), '..', '..', 'packages', 'frontier')
-  const dates = JSON.parse(await readFile(join(frontier, 'release-dates.json'), 'utf8')) as {
+  const library = join(process.cwd(), '..', '..', 'packages', 'ui')
+  const dates = JSON.parse(await readFile(join(library, 'release-dates.json'), 'utf8')) as {
     [version: string]: string | undefined
   }
   const render = async (markdown: string): Promise<ReactElement> => {
@@ -31,7 +31,7 @@ export async function Changelog({
   }
 
   const releases: Release[] = await Promise.all(
-    parseChangelog(await readFile(join(frontier, 'CHANGELOG.md'), 'utf8')).map(
+    parseChangelog(await readFile(join(library, 'CHANGELOG.md'), 'utf8')).map(
       async ({ version, groups }) => ({
         version,
         date: dates[version],

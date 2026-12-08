@@ -1,9 +1,0 @@
-@layer frontier {
-  .frontier-label {
-    color: var(--frontier-color-text);
-    font-family: var(--frontier-font-family);
-    font-size: var(--frontier-font-size-sm);
-    font-weight: var(--frontier-font-weight-semibold);
-    line-height: var(--frontier-line-height-normal);
-  }
-}

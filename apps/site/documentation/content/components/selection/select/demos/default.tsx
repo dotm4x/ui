@@ -1,4 +1,4 @@
-import { Select } from '@rayscale/frontier'
+import { Select } from '@dotm4x/ui'
 
 export default function Default() {
   return (

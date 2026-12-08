@@ -1,0 +1,105 @@
+@layer m4x {
+  .m4x-choice-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--_choice-min), 100%), 1fr));
+    gap: var(--m4x-spacing-2);
+  }
+
+  .m4x-choice-grid__item {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    align-content: start;
+    gap: var(--m4x-spacing-1);
+    min-inline-size: 0;
+    padding: var(--m4x-spacing-2);
+    border: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
+    border-radius: calc(var(--m4x-radius-xl) + var(--m4x-spacing-1));
+    background: none;
+    color: var(--m4x-color-text);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  /* The fill behind the chosen card, which travels to the next one chosen. */
+  .m4x-choice-grid > .m4x-choice-grid__ring {
+    background: color-mix(in srgb, var(--m4x-color-text) 9%, transparent);
+  }
+
+  .m4x-choice-grid__item[aria-pressed='true'] {
+    border-color: transparent;
+  }
+
+  /* A check in the corner. A list draws its own, at the end of the row. */
+  .m4x-choice-grid__item[aria-pressed='true']:not(.m4x-choice-list__item)::before,
+  .m4x-choice-grid__item[aria-pressed='true']:not(.m4x-choice-list__item)::after {
+    content: '';
+    position: absolute;
+    inset-block-start: var(--m4x-spacing-2);
+    inset-inline-end: var(--m4x-spacing-2);
+  }
+
+  .m4x-choice-grid__item[aria-pressed='true']:not(.m4x-choice-list__item)::before {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    border-radius: var(--m4x-radius-full);
+    background: var(--m4x-color-primary);
+  }
+
+  .m4x-choice-grid__item[aria-pressed='true']:not(.m4x-choice-list__item)::after {
+    box-sizing: border-box;
+    inline-size: 0.3rem;
+    block-size: 0.55rem;
+    margin-block-start: 0.2rem;
+    margin-inline-end: 0.42rem;
+    border: solid var(--m4x-color-on-primary);
+    border-width: 0 1.5px 1.5px 0;
+    rotate: 45deg;
+  }
+
+  /* High contrast may drop the ring's line, so the card keeps a border of its own there. */
+  @media (forced-colors: active) {
+    .m4x-choice-grid__item[aria-pressed='true'] {
+      border-color: Highlight;
+    }
+  }
+
+  .m4x-choice-grid__item:focus-visible {
+    outline: var(--m4x-focus-width) solid var(--m4x-color-focus);
+    outline-offset: var(--m4x-focus-offset);
+  }
+
+  .m4x-choice-grid__item:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  .m4x-choice-grid__link {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .m4x-choice-grid__link:focus-visible {
+    outline: var(--m4x-focus-width) solid var(--m4x-color-focus);
+    outline-offset: var(--m4x-focus-offset);
+  }
+
+  .m4x-choice-grid__media {
+    display: block;
+    margin-block-end: var(--m4x-spacing-1);
+  }
+
+  .m4x-choice-grid__title {
+    font-weight: var(--m4x-font-weight-semibold);
+  }
+
+  .m4x-choice-grid__description {
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-sm);
+  }
+}

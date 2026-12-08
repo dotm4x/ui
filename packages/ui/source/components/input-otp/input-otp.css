@@ -1,0 +1,104 @@
+@layer m4x {
+  .m4x-input-otp {
+    --_slot-size: var(--m4x-control-size-large);
+
+    display: flex;
+    align-items: center;
+    gap: var(--m4x-spacing-2);
+    width: fit-content;
+    max-width: 100%;
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family-mono);
+  }
+
+  .m4x-input-otp__group {
+    display: flex;
+    min-width: 0;
+    gap: var(--m4x-spacing-2);
+  }
+
+  .m4x-input-otp__slot {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    /* Shrinks, so a long code still fits a narrow screen. */
+    flex: 0 1 var(--_slot-size);
+    min-width: 0;
+    width: var(--_slot-size);
+    aspect-ratio: 1;
+    border: var(--m4x-border-width) solid transparent;
+    border-radius: var(--m4x-radius-full);
+    background: color-mix(in srgb, var(--m4x-color-text) 7%, transparent);
+    font-size: var(--m4x-font-size-lg);
+    font-weight: var(--m4x-font-weight-medium);
+    line-height: var(--m4x-line-height-normal);
+    transition:
+      border-color var(--m4x-duration-fast) var(--m4x-easing-standard),
+      box-shadow var(--m4x-duration-fast) var(--m4x-easing-standard),
+      background-color var(--m4x-duration-fast) var(--m4x-easing-standard);
+  }
+
+  .m4x-input-otp__slot[data-active] {
+    border-color: var(--m4x-color-focus);
+    box-shadow: 0 0 0 var(--m4x-focus-ring-width) var(--m4x-color-focus-ring);
+  }
+
+  .m4x-input-otp__separator {
+    flex: 0 0 auto;
+    width: var(--m4x-spacing-3);
+    height: var(--m4x-border-width);
+    border-radius: var(--m4x-radius-lg);
+    background: var(--m4x-color-border-strong);
+  }
+
+  .m4x-input-otp__caret {
+    position: absolute;
+    width: var(--m4x-border-width);
+    height: 1.25em;
+    background: var(--m4x-color-text);
+    animation: m4x-input-otp-caret var(--m4x-duration-slow) steps(1) infinite;
+    pointer-events: none;
+  }
+
+  .m4x-field[data-invalid] .m4x-input-otp__slot {
+    border-color: var(--m4x-color-danger);
+  }
+
+  .m4x-field[data-invalid] .m4x-input-otp__slot[data-active] {
+    box-shadow: 0 0 0 var(--m4x-focus-ring-width) var(--m4x-color-danger-border);
+  }
+
+  .m4x-field[data-disabled] .m4x-input-otp {
+    cursor: not-allowed;
+  }
+
+  .m4x-field[data-disabled] .m4x-input-otp__slot {
+    border-color: transparent;
+    background: var(--m4x-color-disabled);
+    color: var(--m4x-color-on-disabled);
+  }
+
+  @keyframes m4x-input-otp-caret {
+    0%,
+    49% {
+      opacity: 1;
+    }
+
+    50%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-input-otp__slot {
+      transition: none;
+    }
+
+    .m4x-input-otp__caret {
+      animation: none;
+    }
+  }
+}

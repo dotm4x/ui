@@ -1,6 +1,5 @@
 'use client'
 
-import { isColorToken, isSafeValue, type Mode, type Theme } from '@frontier/themes/theme'
 import {
   Button,
   ChevronDown,
@@ -11,7 +10,8 @@ import {
   Popover,
   RotateCcw,
   Slider,
-} from '@rayscale/frontier'
+} from '@dotm4x/ui'
+import { isColorToken, isSafeValue, type Mode, type Theme } from '@dotm4x/ui-themes/theme'
 import { type ReactElement, useState } from 'react'
 
 import { toHex } from './colors.ts'

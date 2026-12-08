@@ -1,19 +1,15 @@
 .page-actions {
   display: flex;
   align-items: center;
-  gap: var(--frontier-spacing-2);
+  gap: var(--m4x-spacing-2);
 }
 
 /* The arrows are filled like the group beside them. */
-.page-actions > .frontier-button {
-  background: color-mix(
-    in srgb,
-    var(--frontier-color-surface-highlight) 65%,
-    var(--frontier-color-surface)
-  );
-  color: var(--frontier-color-text);
+.page-actions > .m4x-button {
+  background: color-mix(in srgb, var(--m4x-color-surface-highlight) 65%, var(--m4x-color-surface));
+  color: var(--m4x-color-text);
 }
 
-.page-actions > .frontier-button:hover {
-  background: var(--frontier-color-surface-highlight);
+.page-actions > .m4x-button:hover {
+  background: var(--m4x-color-surface-highlight);
 }

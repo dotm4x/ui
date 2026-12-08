@@ -9,10 +9,10 @@ Assistants work better when they can read what you use. Connect the MCP server, 
 
 ## MCP server
 
-The Frontier MCP server answers at one address:
+The dotm4x/ui MCP server answers at one address:
 
 ```text
-https://rayscale.online/frontier/mcp
+https://ui.dotm4x.com/mcp
 ```
 
 It is public, needs no account, and only reads. It never touches your files: it answers with text and stylesheets, and your assistant decides what to do with them.
@@ -23,7 +23,7 @@ It is public, needs no account, and only reads. It never touches your files: it 
 <ClientTab client="claude">
 
 ```bash
-claude mcp add --transport http frontier https://rayscale.online/frontier/mcp
+claude mcp add --transport http dotm4x-ui https://ui.dotm4x.com/mcp
 ```
 
 To share it with everyone who works on a project, put it in `.mcp.json` at the root:
@@ -31,7 +31,7 @@ To share it with everyone who works on a project, put it in `.mcp.json` at the r
 ```json
 {
   "mcpServers": {
-    "frontier": { "type": "http", "url": "https://rayscale.online/frontier/mcp" }
+    "dotm4x-ui": { "type": "http", "url": "https://ui.dotm4x.com/mcp" }
   }
 }
 ```
@@ -40,14 +40,14 @@ To share it with everyone who works on a project, put it in `.mcp.json` at the r
 <ClientTab client="codex">
 
 ```bash
-codex mcp add frontier --url https://rayscale.online/frontier/mcp
+codex mcp add dotm4x-ui --url https://ui.dotm4x.com/mcp
 ```
 
 Or in `~/.codex/config.toml`:
 
 ```toml
-[mcp_servers.frontier]
-url = "https://rayscale.online/frontier/mcp"
+[mcp_servers.dotm4x-ui]
+url = "https://ui.dotm4x.com/mcp"
 ```
 
 </ClientTab>
@@ -56,7 +56,7 @@ url = "https://rayscale.online/frontier/mcp"
 With [add-mcp](https://github.com/neondatabase/add-mcp), an installer from Neon, for all your projects:
 
 ```bash
-npx add-mcp https://rayscale.online/frontier/mcp --name frontier --agent antigravity --global
+npx add-mcp https://ui.dotm4x.com/mcp --name dotm4x-ui --agent antigravity --global
 ```
 
 Or write it yourself, in `.agents/mcp_config.json` in the project, or `~/.gemini/config/mcp_config.json` for all of them:
@@ -64,7 +64,7 @@ Or write it yourself, in `.agents/mcp_config.json` in the project, or `~/.gemini
 ```json
 {
   "mcpServers": {
-    "frontier": { "serverUrl": "https://rayscale.online/frontier/mcp" }
+    "dotm4x-ui": { "serverUrl": "https://ui.dotm4x.com/mcp" }
   }
 }
 ```
@@ -75,7 +75,7 @@ Or write it yourself, in `.agents/mcp_config.json` in the project, or `~/.gemini
 In Copilot CLI:
 
 ```bash
-copilot mcp add --transport http frontier https://rayscale.online/frontier/mcp
+copilot mcp add --transport http dotm4x-ui https://ui.dotm4x.com/mcp
 ```
 
 For a project, which VS Code reads too, in `.mcp.json` at the root:
@@ -83,7 +83,7 @@ For a project, which VS Code reads too, in `.mcp.json` at the root:
 ```json
 {
   "mcpServers": {
-    "frontier": { "type": "http", "url": "https://rayscale.online/frontier/mcp", "tools": ["*"] }
+    "dotm4x-ui": { "type": "http", "url": "https://ui.dotm4x.com/mcp", "tools": ["*"] }
   }
 }
 ```
@@ -94,7 +94,7 @@ For a project, which VS Code reads too, in `.mcp.json` at the root:
 With [add-mcp](https://github.com/neondatabase/add-mcp), an installer from Neon:
 
 ```bash
-npx add-mcp https://rayscale.online/frontier/mcp --name frontier --agent cursor
+npx add-mcp https://ui.dotm4x.com/mcp --name dotm4x-ui --agent cursor
 ```
 
 Or write it yourself, in `.cursor/mcp.json`:
@@ -102,7 +102,7 @@ Or write it yourself, in `.cursor/mcp.json`:
 ```json
 {
   "mcpServers": {
-    "frontier": { "url": "https://rayscale.online/frontier/mcp" }
+    "dotm4x-ui": { "url": "https://ui.dotm4x.com/mcp" }
   }
 }
 ```
@@ -111,7 +111,7 @@ Or write it yourself, in `.cursor/mcp.json`:
 <ClientTab client="opencode">
 
 ```bash
-opencode mcp add frontier --url https://rayscale.online/frontier/mcp
+opencode mcp add dotm4x-ui --url https://ui.dotm4x.com/mcp
 ```
 
 Add `--global` to have it in every project.
@@ -125,10 +125,10 @@ Any other client that speaks MCP over HTTP takes the same address.
 
 Ask your assistant something like:
 
-- "Install Frontier in this project and add a sign in form."
-- "Which Frontier component lets people pick a date range? Show me how."
+- "Install dotm4x/ui in this project and add a sign in form."
+- "Which dotm4x/ui component lets people pick a date range? Show me how."
 - "Make a theme with a teal accent and large corners, and give me the preview link."
-- "Review this screen against the Frontier checklist."
+- "Review this screen against the dotm4x/ui checklist."
 
 ### Tools
 
@@ -180,10 +180,10 @@ Each address can make 120 requests a minute, and a request holds up to 64 KB. Th
 
 [llms.txt](https://llmstxt.org) is a convention: a small text file that lists the pages of a site, with a line about each, so a tool can find the one it needs.
 
-The index of Frontier is at:
+The index of dotm4x/ui is at:
 
 ```text
-https://rayscale.online/frontier/llms.txt
+https://ui.dotm4x.com/llms.txt
 ```
 
 Paste the address into your assistant and ask it to read the pages that matter for your task. When your tool supports MCP, prefer the [MCP server](#mcp-server): it searches, gives the source of examples, and works with themes.

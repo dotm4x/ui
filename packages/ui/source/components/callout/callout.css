@@ -1,0 +1,106 @@
+@layer m4x {
+  .m4x-callout {
+    --_callout-accent: var(--m4x-color-info);
+    --_callout-background: var(--m4x-color-info-subtle);
+    --_callout-border: var(--m4x-color-info-border);
+
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--m4x-spacing-3);
+    box-sizing: border-box;
+    padding: var(--m4x-spacing-3) var(--m4x-spacing-4);
+    border: var(--m4x-border-width-subtle) solid var(--_callout-border);
+    border-inline-start: var(--m4x-border-width) solid var(--_callout-accent);
+    border-radius: var(--m4x-radius-md);
+    background-color: var(--_callout-background);
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family);
+    font-size: var(--m4x-font-size-sm);
+    line-height: var(--m4x-line-height-relaxed);
+  }
+
+  .m4x-callout[data-variant='success'] {
+    --_callout-accent: var(--m4x-color-success);
+    --_callout-background: var(--m4x-color-success-subtle);
+    --_callout-border: var(--m4x-color-success-border);
+  }
+
+  .m4x-callout[data-variant='warning'] {
+    --_callout-accent: var(--m4x-color-warning);
+    --_callout-background: var(--m4x-color-warning-subtle);
+    --_callout-border: var(--m4x-color-warning-border);
+  }
+
+  .m4x-callout[data-variant='danger'] {
+    --_callout-accent: var(--m4x-color-danger);
+    --_callout-background: var(--m4x-color-danger-subtle);
+    --_callout-border: var(--m4x-color-danger-border);
+  }
+
+  .m4x-callout__icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    margin-block-start: 0.1em;
+    color: var(--_callout-accent);
+  }
+
+  .m4x-callout__icon > svg {
+    width: var(--m4x-icon-size-control);
+    height: var(--m4x-icon-size-control);
+  }
+
+  .m4x-callout__content {
+    display: flex;
+    flex: 1 1 12rem;
+    flex-direction: column;
+    gap: var(--m4x-spacing-1);
+    min-width: 0;
+  }
+
+  .m4x-callout__title {
+    margin: 0;
+    color: var(--m4x-color-text);
+    font-size: inherit;
+    font-weight: var(--m4x-font-weight-semibold);
+    line-height: var(--m4x-line-height-tight);
+  }
+
+  .m4x-callout__content > :where(p, ul, ol) {
+    margin: 0;
+  }
+
+  .m4x-callout__content > :where(ul, ol) {
+    padding-inline-start: var(--m4x-spacing-5);
+  }
+
+  .m4x-callout__actions {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--m4x-spacing-2);
+    margin-inline-start: auto;
+  }
+
+  @media (max-width: 40rem) {
+    .m4x-callout__actions {
+      flex-basis: 100%;
+      margin-inline-start: calc(var(--m4x-spacing-5) + var(--m4x-spacing-3));
+    }
+  }
+
+  /* The dismiss button sits in the top corner, so it stays there when the actions wrap. */
+  .m4x-callout[data-dismissible] {
+    padding-inline-end: var(--m4x-spacing-12);
+  }
+
+  .m4x-callout__dismiss {
+    position: absolute;
+    inset-block-start: var(--m4x-spacing-2);
+    inset-inline-end: var(--m4x-spacing-2);
+  }
+}

@@ -20,7 +20,7 @@ interface ComponentApi {
   parts?: { [part: string]: ComponentApi }
 }
 
-const library = join(process.cwd(), '..', '..', 'packages', 'frontier')
+const library = join(process.cwd(), '..', '..', 'packages', 'ui')
 
 let api: Promise<{ [component: string]: ComponentApi }> | undefined
 

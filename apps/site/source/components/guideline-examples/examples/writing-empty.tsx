@@ -1,4 +1,4 @@
-import { Button, Empty, FolderOpen } from '@rayscale/frontier'
+import { Button, Empty, FolderOpen } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import type { ExampleProps } from '../types.ts'

@@ -1,4 +1,4 @@
-import { Button, Callout, Info } from '@rayscale/frontier'
+import { Button, Callout, Info } from '@dotm4x/ui'
 
 export default function WithActions() {
   return (

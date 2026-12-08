@@ -4,7 +4,7 @@ on:
   push:
     paths:
       - 'apps/site/**'
-      - 'packages/frontier/**'
+      - 'packages/ui/**'
       - 'packages/themes/**'
       - 'package.json'
       - 'pnpm-lock.yaml'
@@ -13,7 +13,7 @@ on:
   pull_request:
     paths:
       - 'apps/site/**'
-      - 'packages/frontier/**'
+      - 'packages/ui/**'
       - 'packages/themes/**'
       - 'package.json'
       - 'pnpm-lock.yaml'
@@ -47,13 +47,13 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build the packages the site uses
-        run: pnpm --filter "@frontier/site^..." build
+        run: pnpm --filter "@dotm4x/ui-site^..." build
 
       - name: Test
-        run: pnpm --filter @frontier/site test
+        run: pnpm --filter @dotm4x/ui-site test
 
       - name: Type-check
-        run: pnpm --filter @frontier/site typecheck
+        run: pnpm --filter @dotm4x/ui-site typecheck
 
       - name: Build
-        run: pnpm --filter @frontier/site build
+        run: pnpm --filter @dotm4x/ui-site build

@@ -1,8 +1,8 @@
-import { Item } from '@rayscale/frontier'
+import { Item } from '@dotm4x/ui'
 
 export default function Demo() {
   return (
-    <div style={{ display: 'grid', gap: 'var(--frontier-spacing-4)', width: 'min(100%, 22rem)' }}>
+    <div style={{ display: 'grid', gap: 'var(--m4x-spacing-4)', width: 'min(100%, 22rem)' }}>
       <Item variant="outline">
         <Item.Content>
           <Item.Title>Outline</Item.Title>

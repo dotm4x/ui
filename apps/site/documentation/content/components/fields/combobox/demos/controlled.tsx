@@ -1,4 +1,4 @@
-import { Combobox } from '@rayscale/frontier'
+import { Combobox } from '@dotm4x/ui'
 import { useState } from 'react'
 
 const fruit = [

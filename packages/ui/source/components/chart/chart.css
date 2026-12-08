@@ -1,0 +1,133 @@
+@layer m4x {
+  .m4x-chart {
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-3);
+    width: 100%;
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family);
+  }
+
+  .m4x-chart__plot {
+    position: relative;
+    width: 100%;
+  }
+
+  .m4x-chart__svg {
+    display: block;
+    overflow: visible;
+  }
+
+  .m4x-chart__grid line {
+    stroke: var(--m4x-color-border);
+    stroke-width: var(--m4x-border-width-subtle);
+  }
+
+  .m4x-chart__axis-line {
+    stroke: var(--m4x-color-border-strong);
+    stroke-width: var(--m4x-border-width-subtle);
+  }
+
+  .m4x-chart__tick {
+    fill: var(--m4x-color-text-muted);
+    font-family: inherit;
+    font-size: var(--m4x-font-size-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .m4x-chart__cursor {
+    fill: var(--m4x-color-surface-hover);
+  }
+
+  .m4x-chart__bar {
+    fill: var(--_series-color);
+  }
+
+  .m4x-chart__line {
+    fill: none;
+    stroke: var(--_series-color);
+    stroke-width: var(--m4x-border-width);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .m4x-chart__area {
+    fill: var(--_series-color);
+    fill-opacity: 0.16;
+    stroke: none;
+  }
+
+  .m4x-chart__dot {
+    fill: var(--_series-color);
+  }
+
+  .m4x-chart__active-dot {
+    fill: var(--m4x-color-surface);
+    stroke: var(--_series-color);
+    stroke-width: var(--m4x-border-width);
+  }
+
+  .m4x-chart__zone {
+    fill: transparent;
+  }
+
+  .m4x-chart__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--m4x-spacing-2) var(--m4x-spacing-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--m4x-font-size-sm);
+    line-height: var(--m4x-line-height-normal);
+  }
+
+  .m4x-chart__legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--m4x-spacing-2);
+  }
+
+  .m4x-chart__swatch {
+    display: inline-block;
+    flex: 0 0 auto;
+    width: var(--m4x-spacing-3);
+    height: var(--m4x-spacing-3);
+    border-radius: var(--m4x-radius-sm);
+    background: var(--_series-color);
+  }
+
+  .m4x-chart__tooltip {
+    display: grid;
+    gap: var(--m4x-spacing-2);
+    min-width: 8rem;
+  }
+
+  .m4x-chart__tooltip-label {
+    font-weight: var(--m4x-font-weight-semibold);
+  }
+
+  .m4x-chart__tooltip-list {
+    display: grid;
+    gap: var(--m4x-spacing-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .m4x-chart__tooltip-item {
+    display: flex;
+    align-items: center;
+    gap: var(--m4x-spacing-2);
+  }
+
+  .m4x-chart__tooltip-name {
+    flex: 1 1 auto;
+    color: var(--m4x-color-text-muted);
+  }
+
+  .m4x-chart__tooltip-value {
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--m4x-font-weight-medium);
+  }
+}

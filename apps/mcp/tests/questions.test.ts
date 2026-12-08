@@ -54,7 +54,7 @@ describe('questions', () => {
 
 describe('check_code', () => {
   const wrap = (names: string, jsx: string) =>
-    `import { ${names} } from '@rayscale/frontier'\n\nexport const A = () => ${jsx}\n`
+    `import { ${names} } from '@dotm4x/ui'\n\nexport const A = () => ${jsx}\n`
 
   it('accepts what exists, native attributes and expressions included', () => {
     const jsx =

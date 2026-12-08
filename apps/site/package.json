@@ -1,7 +1,7 @@
 {
-  "name": "@frontier/site",
+  "name": "@dotm4x/ui-site",
   "version": "0.0.0",
-  "description": "The Frontier documentation site.",
+  "description": "The dotm4x/ui documentation site.",
   "license": "MIT",
   "private": true,
   "type": "module",
@@ -16,9 +16,9 @@
   },
   "dependencies": {
     "@faker-js/faker": "10.6.0",
-    "@frontier/themes": "workspace:*",
+    "@dotm4x/ui-themes": "workspace:*",
     "@mdx-js/mdx": "3.1.1",
-    "@rayscale/frontier": "workspace:*",
+    "@dotm4x/ui": "workspace:*",
     "next": "16.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",

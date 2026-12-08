@@ -1,0 +1,41 @@
+@layer m4x {
+  .m4x-color-swatch {
+    --_checker-size: var(--m4x-spacing-2);
+
+    position: relative;
+    display: inline-block;
+    flex: none;
+    overflow: hidden;
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    border-radius: var(--m4x-radius-full);
+    background: repeating-conic-gradient(
+        var(--m4x-color-border) 0% 25%,
+        var(--m4x-color-surface) 0% 50%
+      )
+      0 0 / var(--_checker-size) var(--_checker-size);
+    vertical-align: middle;
+  }
+
+  .m4x-color-swatch::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--_color);
+    box-shadow: inset 0 0 0 var(--m4x-border-width-subtle) var(--m4x-color-border-strong);
+    content: '';
+  }
+
+  .m4x-color-swatch--small {
+    --_size: var(--m4x-spacing-4);
+    --_checker-size: var(--m4x-spacing-1);
+  }
+
+  .m4x-color-swatch--medium {
+    --_size: var(--m4x-spacing-6);
+  }
+
+  .m4x-color-swatch--large {
+    --_size: var(--m4x-spacing-10);
+  }
+}

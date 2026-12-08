@@ -1,0 +1,15 @@
+@layer m4x {
+  .m4x-auto-size {
+    overflow: visible;
+  }
+
+  .m4x-auto-size[data-animating] {
+    overflow: hidden;
+  }
+
+  .m4x-auto-size[data-axis='horizontal'] > .m4x-auto-size__content,
+  .m4x-auto-size[data-axis='both'] > .m4x-auto-size__content {
+    width: max-content;
+    max-width: none;
+  }
+}

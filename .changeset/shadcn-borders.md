@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': minor
+'@dotm4x/ui': minor
 ---
 
 Corners are tighter and buttons are

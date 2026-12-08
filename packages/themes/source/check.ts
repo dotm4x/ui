@@ -6,9 +6,9 @@ type ThemeMode = 'light' | 'dark'
 
 /** The result of one contrast requirement in one mode. */
 export interface Check {
-  /** Role of the foreground color, without the `--frontier-color-` prefix. */
+  /** Role of the foreground color, without the `--m4x-color-` prefix. */
   foreground: string
-  /** Role of the background color, without the `--frontier-color-` prefix. */
+  /** Role of the background color, without the `--m4x-color-` prefix. */
   background: string
   /** Measured contrast ratio, rounded to two decimals. */
   ratio: number
@@ -23,7 +23,7 @@ export interface ModeReport {
   checks: Check[]
 }
 
-const rolePrefix = '--frontier-color-'
+const rolePrefix = '--m4x-color-'
 
 /** One rule of a stylesheet: its selectors and the custom properties it declares. */
 export interface Block {
@@ -52,7 +52,7 @@ interface Color {
  * The text and graphics pairs that every theme must meet in both modes. Text meets 4.5, and the
  * focus indicator, which is a graphic, meets 3.
  *
- * `text-subtle` is not listed yet: the dark value of the Frontier theme measures 4.43 on the
+ * `text-subtle` is not listed yet: the dark value of the dotm4x/ui theme measures 4.43 on the
  * background and 3.78 on a surface, so listing it would fail the default theme.
  */
 export const contrastRequirements: readonly (readonly [string, string, number])[] = [
@@ -391,7 +391,7 @@ export function findRoleProblems(base: Collected, theme: Collected): string[] {
 function readBase(): Collected {
   // Found when asked for, not on import: the MCP server imports the checks where there are no files.
   const packages = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..')
-  const tokensRoot = join(packages, 'frontier', 'source', 'styles', 'tokens')
+  const tokensRoot = join(packages, 'ui', 'source', 'styles', 'tokens')
   const blocks = readdirSync(tokensRoot)
     .filter((file) => file.endsWith('.css'))
     .sort()

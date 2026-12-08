@@ -1,4 +1,4 @@
-import { Button, NumberFlow } from '@rayscale/frontier'
+import { Button, NumberFlow } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Animated() {

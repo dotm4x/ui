@@ -4,9 +4,9 @@ import { contrast, decodeTheme, encodeTheme, fromCss, toCss, toThemeName } from 
 
 const theme = {
   name: 'acme',
-  light: { '--frontier-color-primary': '#2563eb' },
-  dark: { '--frontier-color-primary': '#60a5fa' },
-  shared: { '--frontier-radius-lg': '0' },
+  light: { '--m4x-color-primary': '#2563eb' },
+  dark: { '--m4x-color-primary': '#60a5fa' },
+  shared: { '--m4x-radius-lg': '0' },
 }
 
 describe('theme editor model', () => {
@@ -18,10 +18,10 @@ describe('theme editor model', () => {
 
   it('takes only safe variables of the system from pasted or shared text', () => {
     const read = fromCss(
-      ':root { color: red; --frontier-color-text: url(https://x.test/a); --other: 1; --frontier-radius-sm: 2px }',
+      ':root { color: red; --m4x-color-text: url(https://x.test/a); --other: 1; --m4x-radius-sm: 2px }',
     )
 
-    expect(read.shared).toEqual({ '--frontier-radius-sm': '2px' })
+    expect(read.shared).toEqual({ '--m4x-radius-sm': '2px' })
     expect(read.light).toEqual({})
     expect(decodeTheme('%E0%A4%A')).toBeUndefined()
     expect(toThemeName(" My Theme']{ ")).toBe('my-theme')

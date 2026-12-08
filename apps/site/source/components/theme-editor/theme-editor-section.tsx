@@ -20,7 +20,7 @@ const files = [
   'motion',
 ]
 
-const folder = ['..', '..', 'packages', 'frontier', 'source', 'styles', 'tokens']
+const folder = ['..', '..', 'packages', 'ui', 'source', 'styles', 'tokens']
 
 /** The editor with every variable it can change, read from the package as the site is built. */
 export async function ThemeEditorSection(): Promise<ReactElement> {
@@ -29,7 +29,7 @@ export async function ThemeEditorSection(): Promise<ReactElement> {
   )
   // The raw palette is not a role: a theme sets what components paint with.
   const tokens = readTokens(sheets.join('\n')).filter(
-    ({ name }) => !/^--frontier-(?:gray|white|black)/.test(name),
+    ({ name }) => !/^--m4x-(?:gray|white|black)/.test(name),
   )
 
   return <ThemeEditor tokens={tokens} />

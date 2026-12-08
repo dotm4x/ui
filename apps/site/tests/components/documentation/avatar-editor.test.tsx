@@ -18,7 +18,7 @@ it('writes the code of what is chosen', async () => {
   await user.click(screen.getByRole('tab', { name: 'Code' }))
 
   expect(code()).toContain('seed="ana" accessories={[Crown]} animated lookAt="pointer"')
-  expect(code()).toContain("import { Avatar, Crown } from '@rayscale/frontier'")
+  expect(code()).toContain("import { Avatar, Crown } from '@dotm4x/ui'")
 })
 
 it('starts with a random full name, and Reset keeps it while undoing the rest', async () => {

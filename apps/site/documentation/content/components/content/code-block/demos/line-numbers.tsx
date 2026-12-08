@@ -1,6 +1,6 @@
-import { CodeBlock } from '@rayscale/frontier'
+import { CodeBlock } from '@dotm4x/ui'
 
-const code = `pnpm add @rayscale/frontier
+const code = `pnpm add @dotm4x/ui
 pnpm install
 pnpm dev`
 

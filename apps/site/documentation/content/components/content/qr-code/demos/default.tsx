@@ -1,5 +1,5 @@
-import { QRCode } from '@rayscale/frontier'
+import { QRCode } from '@dotm4x/ui'
 
 export default function Default() {
-  return <QRCode value="https://github.com/rayscale/frontier" />
+  return <QRCode value="https://github.com/dotm4x/ui" />
 }

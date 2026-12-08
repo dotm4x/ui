@@ -1,11 +1,11 @@
-import { Button, Header } from '@rayscale/frontier'
+import { Button, Header } from '@dotm4x/ui'
 
 const frame = {
   width: '100%',
   height: '16rem',
   overflowY: 'auto' as const,
-  border: 'var(--frontier-border-width) solid var(--frontier-color-border)',
-  borderRadius: 'var(--frontier-radius-lg)',
+  border: 'var(--m4x-border-width) solid var(--m4x-color-border)',
+  borderRadius: 'var(--m4x-radius-lg)',
 }
 
 export default function Fixed() {
@@ -15,7 +15,7 @@ export default function Fixed() {
         <strong>Acme</strong>
         <Button size="small">Sign in</Button>
       </Header>
-      <div style={{ padding: 'var(--frontier-spacing-4)' }}>
+      <div style={{ padding: 'var(--m4x-spacing-4)' }}>
         <p>It stays at the top.</p>
         {Array.from({ length: 24 }, (_, index) => (
           <p key={index}>Content of the page, long enough to scroll.</p>

@@ -1,6 +1,6 @@
 'use client'
 
-import { Bell, CopyButton } from '@rayscale/frontier'
+import { Bell, CopyButton } from '@dotm4x/ui'
 import type { CSSProperties, ReactElement } from 'react'
 
 import type { Token } from './tokens.ts'
@@ -46,7 +46,7 @@ function Preview({ kind, name }: { kind: TokenKind; name: string }): ReactElemen
   }
 
   if (kind === 'radius') {
-    return box({ borderRadius: use, border: '2px solid var(--frontier-color-text)' })
+    return box({ borderRadius: use, border: '2px solid var(--m4x-color-text)' })
   }
 
   if (kind === 'shadow') {

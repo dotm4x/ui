@@ -1,4 +1,4 @@
-import { Button, Form, Input } from '@rayscale/frontier'
+import { Button, Form, Input } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Default() {

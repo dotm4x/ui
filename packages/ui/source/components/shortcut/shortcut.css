@@ -1,0 +1,25 @@
+@layer m4x {
+  .m4x-shortcut {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--m4x-spacing-1);
+    min-width: var(--m4x-spacing-5);
+    height: var(--m4x-spacing-5);
+    padding-inline: var(--m4x-spacing-1);
+    border: none;
+    border-radius: var(--m4x-radius-xs);
+    background: var(--m4x-color-surface-hover);
+    color: var(--m4x-color-text-muted);
+    font-family: var(--m4x-font-family);
+    font-size: var(--m4x-font-size-xs);
+    font-weight: var(--m4x-font-weight-medium);
+    line-height: 1;
+    text-align: center;
+    vertical-align: baseline;
+    white-space: nowrap;
+    box-shadow: none;
+    user-select: none;
+    pointer-events: none;
+  }
+}

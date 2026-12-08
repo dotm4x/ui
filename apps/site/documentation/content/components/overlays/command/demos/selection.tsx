@@ -1,4 +1,4 @@
-import { Button, Command } from '@rayscale/frontier'
+import { Button, Command } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Selection() {

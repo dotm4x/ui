@@ -1,5 +1,5 @@
-import { InlineEdit } from '@rayscale/frontier'
+import { InlineEdit } from '@dotm4x/ui'
 
 export default function Default() {
-  return <InlineEdit defaultValue="Frontier" label="Project name" />
+  return <InlineEdit defaultValue="dotm4x/ui" label="Project name" />
 }

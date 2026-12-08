@@ -1,7 +1,7 @@
 'use client'
 
-import { fromCss, type Theme } from '@frontier/themes/theme'
-import { Button, Dialog, Download, Textarea } from '@rayscale/frontier'
+import { Button, Dialog, Download, Textarea } from '@dotm4x/ui'
+import { fromCss, type Theme } from '@dotm4x/ui-themes/theme'
 import { type ReactElement, useState } from 'react'
 
 /** Takes a stylesheet somebody already has, to keep editing it. */

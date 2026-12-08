@@ -1,6 +1,6 @@
-import { CreditCard } from '@rayscale/frontier'
+import { CreditCard } from '@dotm4x/ui'
 
-const card = { issuer: 'Frontier.', holder: 'Olivia Rhye', expiry: '06/28' }
+const card = { issuer: 'dotm4x/ui.', holder: 'Olivia Rhye', expiry: '06/28' }
 
 export default function Variants() {
   return (

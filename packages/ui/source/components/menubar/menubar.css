@@ -1,0 +1,71 @@
+@layer m4x {
+  .m4x-menubar {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    gap: var(--m4x-spacing-1);
+    padding: calc(var(--m4x-spacing-1) / 2);
+    border-radius: var(--m4x-radius-full);
+    background: color-mix(
+      in srgb,
+      var(--m4x-color-surface-highlight) 65%,
+      var(--m4x-color-surface)
+    );
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family);
+  }
+
+  .m4x-menubar__trigger {
+    position: relative;
+    z-index: 1;
+    min-height: var(--m4x-control-size-small);
+    margin: 0;
+    padding-inline: var(--m4x-spacing-3);
+    border: 0;
+    border-radius: var(--m4x-radius-full);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var(--m4x-font-size-sm);
+    font-weight: var(--m4x-font-weight-medium);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .m4x-menubar > .m4x-animated-highlight {
+    border-radius: var(--m4x-radius-full);
+    background: var(--m4x-color-surface-active);
+  }
+
+  .m4x-menubar__trigger:focus-visible {
+    outline: var(--m4x-focus-width) solid var(--m4x-color-focus);
+    outline-offset: var(--m4x-focus-offset-inset);
+  }
+
+  .m4x-menubar__trigger[data-disabled] {
+    color: var(--m4x-color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  /* The popup only carries the surface: the padding and the width belong to what is in it, which
+     keeps them while the popup is still changing size. */
+  .m4x-menubar__popup.m4x-menubar__popup {
+    max-width: var(--available-width);
+    padding: 0;
+    border: var(--m4x-border-width-subtle) solid var(--m4x-color-border-subtle);
+  }
+
+  .m4x-menubar__content > .m4x-animated-highlight {
+    border-radius: var(--m4x-radius-xl);
+  }
+
+  .m4x-menubar__content {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-width: 13rem;
+    padding: var(--m4x-spacing-1);
+  }
+}

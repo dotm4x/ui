@@ -1,11 +1,11 @@
-@layer frontier {
+@layer m4x {
   .not-found {
     display: grid;
     justify-items: center;
-    gap: var(--frontier-spacing-4);
+    gap: var(--m4x-spacing-4);
     box-sizing: border-box;
     min-block-size: 60dvh;
-    padding: var(--frontier-spacing-16) var(--frontier-spacing-6);
+    padding: var(--m4x-spacing-16) var(--m4x-spacing-6);
     text-align: center;
     align-content: center;
   }
@@ -16,6 +16,6 @@
   }
 
   .not-found p {
-    color: var(--frontier-color-text-muted);
+    color: var(--m4x-color-text-muted);
   }
 }

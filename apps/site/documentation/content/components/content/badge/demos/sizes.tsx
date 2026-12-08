@@ -1,4 +1,4 @@
-import { Badge } from '@rayscale/frontier'
+import { Badge } from '@dotm4x/ui'
 
 export default function Sizes() {
   return (

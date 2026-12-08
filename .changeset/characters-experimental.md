@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': patch
+'@dotm4x/ui': patch
 ---
 
 Characters are marked experimental: `Avatar.Character`, `defineCast`, expressions, and

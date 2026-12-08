@@ -1,4 +1,4 @@
-import { Building, ChoiceList, Home } from '@rayscale/frontier'
+import { Building, ChoiceList, Home } from '@dotm4x/ui'
 
 export default function Media() {
   return (

@@ -19,7 +19,7 @@ import {
   Slider,
   Stat,
   Switch,
-} from '@rayscale/frontier'
+} from '@dotm4x/ui'
 import { type ReactElement, type ReactNode, useState } from 'react'
 
 function Block({

@@ -1,4 +1,4 @@
-import { ColorSwatch } from '@rayscale/frontier'
+import { ColorSwatch } from '@dotm4x/ui'
 
 export default function Sizes() {
   return (

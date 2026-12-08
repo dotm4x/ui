@@ -1,11 +1,4 @@
-import {
-  Badge,
-  Button,
-  ColorSwatch,
-  Search,
-  SegmentedControl,
-  ShoppingCart,
-} from '@rayscale/frontier'
+import { Badge, Button, ColorSwatch, Search, SegmentedControl, ShoppingCart } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 const products = [

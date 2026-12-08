@@ -1,0 +1,5 @@
+html,
+body {
+  color: var(--m4x-color-text);
+  background-color: var(--m4x-color-page);
+}

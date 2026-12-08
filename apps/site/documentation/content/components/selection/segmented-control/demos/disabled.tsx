@@ -1,4 +1,4 @@
-import { SegmentedControl } from '@rayscale/frontier'
+import { SegmentedControl } from '@dotm4x/ui'
 
 const plans = (
   <>

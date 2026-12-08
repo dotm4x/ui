@@ -1,4 +1,4 @@
-import { Button, MagneticEffect } from '@rayscale/frontier'
+import { Button, MagneticEffect } from '@dotm4x/ui'
 
 export default function Default() {
   return (

@@ -1,11 +1,11 @@
-import { ColorPicker } from '@rayscale/frontier'
+import { ColorPicker } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Demo() {
   const [value, setValue] = useState('')
 
   return (
-    <div style={{ display: 'grid', gap: 'var(--frontier-spacing-4)', width: 'min(100%, 22rem)' }}>
+    <div style={{ display: 'grid', gap: 'var(--m4x-spacing-4)', width: 'min(100%, 22rem)' }}>
       <ColorPicker
         format="oklch"
         label="Accent"

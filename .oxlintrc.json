@@ -20,7 +20,7 @@
     "**/out/**",
     "**/next-env.d.ts",
     "**/*.generated.*",
-    "packages/frontier/source/icons/components/**"
+    "packages/ui/source/icons/components/**"
   ],
   "rules": {
     "constructor-super": "error",

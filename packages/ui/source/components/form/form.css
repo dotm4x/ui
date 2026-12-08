@@ -1,0 +1,11 @@
+@layer m4x {
+  .m4x-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-3);
+  }
+
+  .m4x-form > .m4x-button {
+    align-self: flex-start;
+  }
+}

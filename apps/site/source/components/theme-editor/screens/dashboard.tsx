@@ -1,6 +1,6 @@
 'use client'
 
-import { Badge, Button, Chart, Plus, SegmentedControl } from '@rayscale/frontier'
+import { Badge, Button, Chart, Plus, SegmentedControl } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import { money, Panel } from './parts.tsx'

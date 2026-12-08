@@ -1,4 +1,4 @@
-import { Textarea } from '@rayscale/frontier'
+import { Textarea } from '@dotm4x/ui'
 
 export default function Disabled() {
   return (

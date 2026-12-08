@@ -1,6 +1,6 @@
 import type { ReactElement, SVGProps } from 'react'
 
-/** The Frontier mark: a tilted card crossed by a border, drawn on a 64 px grid. */
+/** The dotm4x/ui mark: a tilted card crossed by a border, drawn on a 64 px grid. */
 export function Logo(props: SVGProps<SVGSVGElement>): ReactElement {
   return (
     <svg

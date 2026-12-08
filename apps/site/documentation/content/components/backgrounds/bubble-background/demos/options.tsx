@@ -1,4 +1,4 @@
-import { BubbleBackground } from '@rayscale/frontier'
+import { BubbleBackground } from '@dotm4x/ui'
 
 export default function Options() {
   return (
@@ -8,8 +8,8 @@ export default function Options() {
       style={{
         width: '100%',
         height: '18rem',
-        borderRadius: 'var(--frontier-radius-2xl)',
-        border: 'var(--frontier-border-width-subtle) solid var(--frontier-color-border)',
+        borderRadius: 'var(--m4x-radius-2xl)',
+        border: 'var(--m4x-border-width-subtle) solid var(--m4x-color-border)',
       }}
     >
       <div style={{ display: 'grid', placeItems: 'center', height: '100%' }}>

@@ -1,4 +1,4 @@
-import { Slider } from '@rayscale/frontier'
+import { Slider } from '@dotm4x/ui'
 
 export default function WithError() {
   return (

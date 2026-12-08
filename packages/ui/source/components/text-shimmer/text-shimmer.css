@@ -1,0 +1,32 @@
+@layer m4x {
+  .m4x-text-shimmer {
+    background: linear-gradient(
+        100deg,
+        var(--m4x-color-text-subtle) 40%,
+        var(--m4x-color-text) 50%,
+        var(--m4x-color-text-subtle) 60%
+      )
+      0 0 / 250% 100%;
+    background-clip: text;
+    color: transparent;
+    animation: m4x-text-shimmer 2.2s linear infinite;
+  }
+
+  @keyframes m4x-text-shimmer {
+    from {
+      background-position: 100% 0;
+    }
+
+    to {
+      background-position: -50% 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce), (forced-colors: active) {
+    .m4x-text-shimmer {
+      background: none;
+      color: inherit;
+      animation: none;
+    }
+  }
+}

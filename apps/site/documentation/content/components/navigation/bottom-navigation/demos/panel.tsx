@@ -1,4 +1,4 @@
-import { Bell, BottomNavigation, Button, Home, Play, UserRound } from '@rayscale/frontier'
+import { Bell, BottomNavigation, Button, Home, Play, UserRound } from '@dotm4x/ui'
 import { useRef } from 'react'
 
 const songs = [

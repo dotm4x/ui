@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest'
 import { toKebabCase } from '../../source/documentation/demos.ts'
 
 const root = join(process.cwd(), '../..')
-const componentsSource = join(root, 'packages/frontier/source/components')
+const componentsSource = join(root, 'packages/ui/source/components')
 const componentsContent = join(root, 'apps/site/documentation/content/components')
 
 function directories(path: string): string[] {

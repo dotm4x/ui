@@ -1,4 +1,4 @@
-import { Check, FileText, Settings, Stepper, UserRound } from '@rayscale/frontier'
+import { Check, FileText, Settings, Stepper, UserRound } from '@dotm4x/ui'
 
 export default function Icons() {
   return (

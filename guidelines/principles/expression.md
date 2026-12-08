@@ -1,6 +1,6 @@
 # Expression
 
-An interface may have a character of its own: warm or austere, playful or plain. A [theme](../foundations/themes.md) decides it, through color, shape, typeface, depth, and the feel of motion. [The Frontier theme](../foundations/frontier.md) is one such character.
+An interface may have a character of its own: warm or austere, playful or plain. A [theme](../foundations/themes.md) decides it, through color, shape, typeface, depth, and the feel of motion. [The dotm4x/ui theme](../foundations/dotm4x.md) is one such character.
 
 ## One character at a time
 

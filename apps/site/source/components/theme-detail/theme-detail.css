@@ -1,16 +1,16 @@
-@layer frontier {
+@layer m4x {
   .theme-detail {
     box-sizing: border-box;
     display: grid;
-    gap: var(--frontier-spacing-6);
+    gap: var(--m4x-spacing-6);
     max-inline-size: 76rem;
     margin-inline: auto;
-    padding: var(--frontier-spacing-8) var(--frontier-spacing-4) var(--frontier-spacing-16);
+    padding: var(--m4x-spacing-8) var(--m4x-spacing-4) var(--m4x-spacing-16);
   }
 
   .theme-detail__back {
     justify-self: start;
-    color: var(--frontier-color-text-muted);
+    color: var(--m4x-color-text-muted);
   }
 
   .theme-detail__heading,
@@ -19,13 +19,13 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--frontier-spacing-2);
+    gap: var(--m4x-spacing-2);
   }
 
   .theme-detail__heading,
   .theme-detail__bar {
     justify-content: space-between;
-    gap: var(--frontier-spacing-4);
+    gap: var(--m4x-spacing-4);
   }
 
   .theme-detail__heading h1 {
@@ -33,17 +33,17 @@
   }
 
   .theme-detail__heading p {
-    color: var(--frontier-color-text-muted);
+    color: var(--m4x-color-text-muted);
   }
 
   .theme-detail .theme-detail__stage {
     min-block-size: 30rem;
-    margin-block-start: var(--frontier-spacing-4);
-    border: var(--frontier-border-width-subtle) solid var(--frontier-color-border-subtle);
-    border-radius: var(--frontier-radius-xl);
+    margin-block-start: var(--m4x-spacing-4);
+    border: var(--m4x-border-width-subtle) solid var(--m4x-color-border-subtle);
+    border-radius: var(--m4x-radius-xl);
   }
 
   .theme-detail__more h2 {
-    margin-block-end: var(--frontier-spacing-4);
+    margin-block-end: var(--m4x-spacing-4);
   }
 }

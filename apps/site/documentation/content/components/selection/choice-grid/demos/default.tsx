@@ -1,4 +1,4 @@
-import { ChoiceGrid } from '@rayscale/frontier'
+import { ChoiceGrid } from '@dotm4x/ui'
 
 const layouts = [
   { value: 'list', label: 'List', columns: '1fr' },
@@ -30,8 +30,8 @@ export default function Default() {
                 <span
                   key={index}
                   style={{
-                    borderRadius: 'var(--frontier-radius-xs)',
-                    background: 'var(--frontier-color-surface-active)',
+                    borderRadius: 'var(--m4x-radius-xs)',
+                    background: 'var(--m4x-color-surface-active)',
                   }}
                 />
               ))}

@@ -1,4 +1,4 @@
-// The site can live under a folder of a domain, such as `/frontier`. Next prefixes its own links
+// The site can live under a folder of a domain, such as `/ui`. Next prefixes its own links
 // and files; the anchors written by hand go through here.
 export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 

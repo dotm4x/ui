@@ -9,7 +9,7 @@ import {
   Play,
   SegmentedControl,
   useIconAnimation,
-} from '@rayscale/frontier'
+} from '@dotm4x/ui'
 import Link from 'next/link'
 import { type ReactElement, useMemo, useState } from 'react'
 

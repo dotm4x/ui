@@ -1,0 +1,17 @@
+@layer m4x {
+  .m4x-entrance {
+    transition-property: opacity, filter, translate, scale;
+    transition-timing-function: var(--m4x-easing-standard);
+  }
+
+  /* Going back out of sight takes no time. */
+  .m4x-entrance[data-waiting] {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-entrance {
+      transition: none;
+    }
+  }
+}

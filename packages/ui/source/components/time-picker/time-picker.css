@@ -1,0 +1,140 @@
+@layer m4x {
+  .m4x-time-picker__value {
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--m4x-font-weight-medium);
+  }
+
+  .m4x-time-picker__value::placeholder {
+    font-weight: var(--m4x-font-weight-regular);
+  }
+
+  .m4x-time-picker__open {
+    display: inline-flex;
+    flex: none;
+    padding: var(--m4x-spacing-1);
+    border: 0;
+    border-radius: var(--m4x-radius-sm);
+    background: transparent;
+    color: var(--m4x-color-text-muted);
+    cursor: pointer;
+  }
+
+  .m4x-time-picker__open:hover:not(:disabled) {
+    background: var(--m4x-color-surface-hover);
+    color: var(--m4x-color-text);
+  }
+
+  .m4x-time-picker__open:focus-visible {
+    outline: var(--m4x-focus-width) solid var(--m4x-color-focus);
+  }
+
+  .m4x-time-picker__open:disabled {
+    cursor: not-allowed;
+  }
+
+  .m4x-time-picker__open > :where(svg) {
+    inline-size: var(--m4x-icon-size-control);
+    block-size: var(--m4x-icon-size-control);
+  }
+
+  .m4x-time-picker__footer {
+    display: flex;
+    align-items: center;
+    gap: var(--m4x-spacing-1);
+    padding: var(--m4x-spacing-2);
+    border-block-start: var(--m4x-border-width) solid var(--m4x-color-border);
+  }
+
+  .m4x-time-picker__now {
+    margin-inline-start: auto;
+  }
+  .m4x-popover.m4x-time-picker__popup {
+    width: max-content;
+    max-width: calc(100vw - var(--m4x-spacing-8));
+    padding: 0;
+  }
+
+  .m4x-time-picker__panel {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    padding: var(--m4x-spacing-2);
+  }
+  .m4x-time-picker__column {
+    display: flex;
+    /* The columns share the width, also when the footer makes the popup wider. */
+    flex: 1 1 0;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    padding: 0 var(--m4x-spacing-2);
+    border: 0;
+  }
+
+  .m4x-time-picker__column + .m4x-time-picker__column {
+    border-inline-start: var(--m4x-border-width) solid var(--m4x-color-border-subtle);
+  }
+
+  .m4x-time-picker__legend {
+    padding: 0 0 var(--m4x-spacing-2);
+    color: var(--m4x-color-text-subtle);
+    font-size: var(--m4x-font-size-xs);
+    font-weight: var(--m4x-font-weight-semibold);
+    text-align: center;
+  }
+
+  .m4x-time-picker__list {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-0);
+    block-size: calc(var(--m4x-item-height) * 5);
+    box-sizing: border-box;
+    overflow-y: auto;
+    /* The wheel stays in the column instead of moving the page at the ends. */
+    overscroll-behavior: contain;
+    padding: 0;
+    scrollbar-width: none;
+  }
+
+  .m4x-time-picker__option {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--m4x-spacing-12);
+    min-height: var(--m4x-item-height);
+    padding: var(--m4x-spacing-2) var(--m4x-spacing-3);
+    border-radius: var(--m4x-radius-md);
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family);
+    font-size: var(--m4x-font-size-control);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    flex: none;
+  }
+
+  .m4x-time-picker__option[data-selected] {
+    color: var(--m4x-color-text);
+    font-weight: var(--m4x-font-weight-semibold);
+  }
+
+  .m4x-time-picker__option:has(.m4x-time-picker__input:focus-visible) {
+    box-shadow: 0 0 0 var(--m4x-focus-ring-width) var(--m4x-color-focus-ring);
+  }
+
+  .m4x-time-picker__option[data-disabled] {
+    color: var(--m4x-color-text-disabled);
+    cursor: not-allowed;
+  }
+  .m4x-time-picker__input {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-time-picker__option {
+      transition: none;
+    }
+  }
+}

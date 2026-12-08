@@ -1,4 +1,4 @@
-import { catalog } from '@frontier/themes/options'
+import { catalog } from '@dotm4x/ui-themes/options'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import type { ReactElement } from 'react'

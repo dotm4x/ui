@@ -1,0 +1,26 @@
+@layer m4x {
+  .m4x-spotlight-effect {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    border-radius: var(--m4x-radius-xl);
+  }
+
+  .m4x-spotlight-effect::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      9rem circle at var(--_x, 50%) var(--_y, 50%),
+      var(--_light, color-mix(in srgb, var(--m4x-color-text) 16%, transparent)),
+      transparent
+    );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--m4x-duration-medium) var(--m4x-easing-standard);
+  }
+
+  .m4x-spotlight-effect:hover::after {
+    opacity: 1;
+  }
+}

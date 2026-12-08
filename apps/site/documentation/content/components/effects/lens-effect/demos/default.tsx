@@ -1,4 +1,4 @@
-import { Card, LensEffect } from '@rayscale/frontier'
+import { Card, LensEffect } from '@dotm4x/ui'
 
 export default function Default() {
   return (

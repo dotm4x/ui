@@ -1,4 +1,4 @@
-import { Avatar, AvatarGroup, Tooltip, TooltipGroup } from '@rayscale/frontier'
+import { Avatar, AvatarGroup, Tooltip, TooltipGroup } from '@dotm4x/ui'
 
 const people = ['Ada', 'Grace', 'Alan', 'Linus', 'Margaret']
 

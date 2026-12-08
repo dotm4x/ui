@@ -1,6 +1,6 @@
 'use client'
 
-import { Link } from '@rayscale/frontier'
+import { Link } from '@dotm4x/ui'
 import type { ComponentPropsWithoutRef, ReactElement } from 'react'
 
 import { sitePath } from '#/site-path.ts'

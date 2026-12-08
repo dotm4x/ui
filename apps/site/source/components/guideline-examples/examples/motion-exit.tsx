@@ -1,4 +1,4 @@
-import { Button } from '@rayscale/frontier'
+import { Button } from '@dotm4x/ui'
 import { type ReactElement, useEffect, useState } from 'react'
 
 import type { ExampleProps } from '../types.ts'
@@ -46,10 +46,10 @@ export default function MotionExit({ side }: ExampleProps): ReactElement {
         data-guideline-leaving={leaving ? '' : undefined}
         style={{
           animation: leaving ? animation : undefined,
-          background: 'var(--frontier-color-surface-raised)',
-          border: '1px solid var(--frontier-color-border)',
-          borderRadius: 'var(--frontier-radius-md)',
-          boxShadow: 'var(--frontier-shadow-sm)',
+          background: 'var(--m4x-color-surface-raised)',
+          border: '1px solid var(--m4x-color-border)',
+          borderRadius: 'var(--m4x-radius-md)',
+          boxShadow: 'var(--m4x-shadow-sm)',
           padding: '16px 24px',
         }}
       >

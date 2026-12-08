@@ -1,4 +1,4 @@
-import { FileUpload } from '@rayscale/frontier'
+import { FileUpload } from '@dotm4x/ui'
 import { useState } from 'react'
 
 function Uploader({

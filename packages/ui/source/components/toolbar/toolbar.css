@@ -1,0 +1,82 @@
+@layer m4x {
+  .m4x-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--m4x-spacing-2);
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    padding: var(--m4x-spacing-2);
+    border: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
+    border-radius: var(--m4x-radius-xl);
+    background: var(--m4x-color-surface);
+    box-shadow: var(--m4x-shadow-sm);
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family);
+  }
+
+  .m4x-toolbar[data-orientation='vertical'] {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+  }
+
+  .m4x-toolbar__group {
+    display: flex;
+    align-items: center;
+    gap: var(--m4x-spacing-1);
+  }
+
+  .m4x-toolbar__group[data-orientation='vertical'] {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .m4x-toolbar__separator {
+    flex: none;
+    align-self: stretch;
+    background: var(--m4x-color-border);
+  }
+
+  .m4x-toolbar__separator[data-orientation='vertical'] {
+    inline-size: var(--m4x-border-width-subtle);
+    margin: 0;
+  }
+
+  .m4x-toolbar__separator[data-orientation='horizontal'] {
+    block-size: var(--m4x-border-width-subtle);
+    margin: 0;
+  }
+
+  /* Controls made to fill a form, such as a select trigger, take only their own width here. */
+  .m4x-toolbar .m4x-toolbar__button {
+    flex: none;
+    inline-size: auto;
+    min-block-size: var(--m4x-control-size-small);
+  }
+
+  .m4x-toolbar__link {
+    padding-inline: var(--m4x-spacing-2);
+    border-radius: var(--m4x-radius-md);
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-sm);
+    line-height: var(--m4x-control-size-small);
+    text-decoration: none;
+  }
+
+  .m4x-toolbar__link:hover {
+    color: var(--m4x-color-text);
+    text-decoration: underline;
+  }
+
+  .m4x-toolbar__link:focus-visible {
+    outline: var(--m4x-focus-width) solid var(--m4x-color-focus);
+    outline-offset: var(--m4x-focus-offset);
+  }
+
+  .m4x-toolbar__widget {
+    display: flex;
+    align-items: center;
+    min-inline-size: 0;
+  }
+}

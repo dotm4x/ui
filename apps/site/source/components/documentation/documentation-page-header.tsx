@@ -1,6 +1,6 @@
 'use client'
 
-import { Badge } from '@rayscale/frontier'
+import { Badge } from '@dotm4x/ui'
 import type { ReactElement, ReactNode } from 'react'
 
 import { sourceUrl } from '#/documentation/source-url.ts'

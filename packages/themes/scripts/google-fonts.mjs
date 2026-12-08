@@ -1,4 +1,4 @@
-// Rewrites the list the font picker offers: pnpm --filter @frontier/themes fonts
+// Rewrites the list the font picker offers: pnpm --filter @dotm4x/ui-themes fonts
 import { writeFileSync } from 'node:fs'
 
 const response = await fetch('https://api.fontsource.org/v1/fonts?type=google')

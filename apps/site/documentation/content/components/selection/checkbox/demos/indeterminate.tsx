@@ -1,4 +1,4 @@
-import { Checkbox } from '@rayscale/frontier'
+import { Checkbox } from '@dotm4x/ui'
 import { useState } from 'react'
 
 const options = ['Email', 'Phone', 'Post']
@@ -9,7 +9,7 @@ export default function Indeterminate() {
   const some = selected.length > 0 && !all
 
   return (
-    <div style={{ display: 'grid', gap: 'var(--frontier-spacing-3)' }}>
+    <div style={{ display: 'grid', gap: 'var(--m4x-spacing-3)' }}>
       <Checkbox
         label="All contact methods"
         checked={all}

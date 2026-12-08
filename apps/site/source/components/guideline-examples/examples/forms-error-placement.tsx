@@ -1,4 +1,4 @@
-import { Callout, CircleX, Field } from '@rayscale/frontier'
+import { Callout, CircleX, Field } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import type { ExampleProps } from '../types.ts'

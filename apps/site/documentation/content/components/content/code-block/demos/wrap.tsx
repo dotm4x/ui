@@ -1,4 +1,4 @@
-import { CodeBlock } from '@rayscale/frontier'
+import { CodeBlock } from '@dotm4x/ui'
 
 const code =
   'curl --request POST --header "Content-Type: application/json" --data \'{"name":"Atlas"}\' https://example.com/api/projects'

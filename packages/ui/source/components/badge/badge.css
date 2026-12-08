@@ -1,0 +1,85 @@
+@layer m4x {
+  .m4x-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--m4x-spacing-1);
+    box-sizing: border-box;
+    border: var(--m4x-border-width-subtle) solid transparent;
+    border-radius: var(--m4x-radius-full);
+    font-family: var(--m4x-font-family);
+    font-weight: var(--m4x-font-weight-medium);
+    line-height: var(--m4x-line-height-tight);
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  .m4x-badge--small {
+    block-size: 1.25rem;
+    padding: 0 var(--m4x-spacing-2);
+    font-size: var(--m4x-font-size-xs);
+  }
+
+  .m4x-badge--medium {
+    block-size: 1.5rem;
+    padding: 0 var(--m4x-spacing-2);
+    font-size: var(--m4x-font-size-xs);
+  }
+
+  .m4x-badge > :where(svg) {
+    width: 0.75rem;
+    height: 0.75rem;
+    flex: 0 0 auto;
+  }
+
+  .m4x-badge--default {
+    background: var(--m4x-color-primary);
+    color: var(--m4x-color-on-primary);
+  }
+
+  .m4x-badge--secondary {
+    background: var(--m4x-color-secondary);
+    color: var(--m4x-color-on-secondary);
+  }
+
+  .m4x-badge--outline {
+    border-color: var(--m4x-color-border-strong);
+    background: var(--m4x-color-surface);
+    color: var(--m4x-color-text);
+  }
+
+  .m4x-badge--success {
+    background: var(--m4x-color-success-subtle);
+    color: var(--m4x-color-success);
+  }
+
+  .m4x-badge--warning {
+    background: var(--m4x-color-warning-subtle);
+    color: var(--m4x-color-warning);
+  }
+
+  .m4x-badge--danger {
+    background: var(--m4x-color-danger-subtle);
+    color: var(--m4x-color-danger);
+  }
+
+  .m4x-badge--info {
+    background: var(--m4x-color-info-subtle);
+    color: var(--m4x-color-info);
+  }
+
+  .m4x-badge.m4x-badge--dot {
+    inline-size: var(--m4x-spacing-2);
+    block-size: var(--m4x-spacing-2);
+    min-block-size: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--m4x-radius-full);
+    /* A point is too small for a soft fill: it takes the strong color of its variant. */
+    background: currentColor;
+  }
+
+  .m4x-badge--default.m4x-badge--dot {
+    background: var(--m4x-color-primary);
+  }
+}

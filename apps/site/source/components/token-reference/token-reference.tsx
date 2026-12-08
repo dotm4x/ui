@@ -21,7 +21,7 @@ interface Group {
   only?: ((name: string) => boolean) | undefined
 }
 
-const isRole = (name: string) => name.startsWith('--frontier-color-')
+const isRole = (name: string) => name.startsWith('--m4x-color-')
 
 const groups: readonly Group[] = [
   {
@@ -75,7 +75,7 @@ const groups: readonly Group[] = [
   { title: 'Layers', note: 'What stacks above what.', file: 'layers.css', kind: 'layer' },
 ]
 
-const tokensFolder = ['..', '..', 'packages', 'frontier', 'source', 'styles', 'tokens']
+const tokensFolder = ['..', '..', 'packages', 'ui', 'source', 'styles', 'tokens']
 
 /** Every variable of the styles, read from the package as the site is built. */
 export async function TokenReference(): Promise<ReactElement> {

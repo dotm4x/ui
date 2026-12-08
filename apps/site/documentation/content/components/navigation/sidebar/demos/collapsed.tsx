@@ -1,11 +1,11 @@
-import { Activity, Box, Home, Sidebar } from '@rayscale/frontier'
+import { Activity, Box, Home, Sidebar } from '@dotm4x/ui'
 
 // `contained` makes the sidebar take the height of this frame instead of the window.
 const frame = {
   width: '100%',
   height: '28rem',
-  border: 'var(--frontier-border-width) solid var(--frontier-color-border)',
-  borderRadius: 'var(--frontier-radius-lg)',
+  border: 'var(--m4x-border-width) solid var(--m4x-color-border)',
+  borderRadius: 'var(--m4x-radius-lg)',
   overflow: 'hidden',
 }
 
@@ -34,7 +34,7 @@ export default function Collapsed() {
           <Sidebar.Trigger />
         </Sidebar.Footer>
         <Sidebar.Inset>
-          <main style={{ padding: 'var(--frontier-spacing-6)' }}>
+          <main style={{ padding: 'var(--m4x-spacing-6)' }}>
             <p>Collapsed to icons, with the labels shown on hover.</p>
           </main>
         </Sidebar.Inset>

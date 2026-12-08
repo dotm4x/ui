@@ -1,6 +1,6 @@
 'use client'
 
-import { Avatar, Button, Input, Select, Switch } from '@rayscale/frontier'
+import { Avatar, Button, Input, Select, Switch } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import { Panel } from './parts.tsx'

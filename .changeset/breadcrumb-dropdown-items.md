@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': minor
+'@dotm4x/ui': minor
 ---
 
 Breaking: `Breadcrumb.Dropdown` takes `Breadcrumb.DropdownItem` children instead of the `items` prop.

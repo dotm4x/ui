@@ -1,6 +1,6 @@
 'use client'
 
-import { Button, Footer, Github } from '@rayscale/frontier'
+import { Button, Footer, Github } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import { Logo } from '#/components/logo/index.ts'
@@ -34,7 +34,7 @@ const sections = [
       ['Changelog', '/documentation/changelog'],
       ['Agents', '/documentation/agents'],
       ['llms.txt', '/llms.txt'],
-      ['npm', 'https://www.npmjs.com/package/@rayscale/frontier'],
+      ['npm', 'https://www.npmjs.com/package/@dotm4x/ui'],
     ],
   },
 ] as const
@@ -45,7 +45,7 @@ export function SiteFooter(): ReactElement {
     <Footer className="site-footer">
       <Footer.Content className="site-footer__content">
         <Footer.Brand className="site-footer__brand">
-          <Logo aria-hidden="false" aria-label="Frontier" role="img" />
+          <Logo aria-hidden="false" aria-label="dotm4x/ui" role="img" />
           <p className="site-footer__slogan">Change the look. Keep the behavior.</p>
           <Button asChild size="small">
             <a href={sitePath('/documentation/installation')}>Get started</a>
@@ -68,10 +68,10 @@ export function SiteFooter(): ReactElement {
         ))}
       </Footer.Content>
       <Footer.Bottom>
-        <span>Frontier is licensed under the MIT License.</span>
+        <span>dotm4x/ui is licensed under the MIT License.</span>
         <span className="site-footer__actions">
           <Button asChild variant="ghost" size="icon">
-            <a aria-label="Frontier on GitHub" href="https://github.com/rayscale/frontier">
+            <a aria-label="dotm4x/ui on GitHub" href="https://github.com/dotm4x/ui">
               <Github size={20} />
             </a>
           </Button>

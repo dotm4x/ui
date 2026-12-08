@@ -1,0 +1,209 @@
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import type { CSSProperties, ReactElement } from 'react'
+
+const meta = {
+  title: 'Foundations/Typeface',
+  parameters: {
+    layout: 'centered',
+    docs: {
+      description: {
+        component:
+          'Geist is the typeface of the system. The system font is the fallback while it loads.',
+      },
+    },
+  },
+} satisfies Meta
+
+export default meta
+
+type StoryCase = StoryObj<typeof meta>
+
+interface Feature {
+  label: string
+  tag: string
+  sample: string
+  settings: string
+}
+
+const sizes = ['3xl', '2xl', 'xl', 'lg', 'md', 'sm', 'xs'] as const
+
+const weights = [
+  { label: 'Light', value: 300 },
+  { label: 'Regular', value: 400 },
+  { label: 'Medium', value: 500 },
+  { label: 'Semibold', value: 600 },
+  { label: 'Bold', value: 700 },
+] as const
+
+const features: Feature[] = [
+  { label: 'Tabular figures', tag: 'tnum', sample: '1111 8888 0000', settings: "'tnum'" },
+  { label: 'Proportional figures', tag: 'pnum', sample: '1111 8888 0000', settings: "'pnum'" },
+  { label: 'Fractions', tag: 'frac', sample: '1/2 3/4 7/8', settings: "'frac'" },
+]
+
+const ranges: [number, number][] = [
+  [0x21, 0x7e],
+  [0xa1, 0xff],
+  [0x100, 0x17f],
+]
+
+const glyphs = ranges.flatMap(([start, end]) =>
+  Array.from({ length: end - start + 1 }, (_, index) => start + index)
+    .filter((code) => code !== 0xad)
+    .map((code) => String.fromCodePoint(code)),
+)
+
+const mainStyle: CSSProperties = {
+  boxSizing: 'border-box',
+  display: 'grid',
+  gap: 'var(--m4x-spacing-10)',
+  width: 'min(64rem, 100%)',
+  maxHeight: 'calc(100vh - var(--m4x-spacing-16))',
+  padding: 'var(--m4x-spacing-8)',
+  overflow: 'auto',
+  background: 'var(--m4x-color-background)',
+  color: 'var(--m4x-color-text)',
+  fontFamily: 'var(--m4x-font-family)',
+}
+
+const captionStyle: CSSProperties = {
+  color: 'var(--m4x-color-text-muted)',
+  fontFamily: 'var(--m4x-font-family-mono)',
+  fontSize: 'var(--m4x-font-size-xs)',
+}
+
+function Section(props: { title: string; children: ReactElement | ReactElement[] }): ReactElement {
+  return (
+    <section style={{ display: 'grid', gap: 'var(--m4x-spacing-4)' }}>
+      <h2
+        style={{
+          margin: 0,
+          fontSize: 'var(--m4x-font-size-lg)',
+          fontWeight: 'var(--m4x-font-weight-semibold)',
+        }}
+      >
+        {props.title}
+      </h2>
+      {props.children}
+    </section>
+  )
+}
+
+export const Specimen: StoryCase = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Shows the type scale and the variable weight axis, from Light to Bold, in the active mode.',
+      },
+    },
+  },
+  render: () => (
+    <main style={mainStyle}>
+      <Section title="Scale">
+        <div style={{ display: 'grid', gap: 'var(--m4x-spacing-3)' }}>
+          {sizes.map((size) => (
+            <div key={size} style={{ display: 'grid', gap: 'var(--m4x-spacing-1)' }}>
+              <span style={{ fontSize: `var(--m4x-font-size-${size})` }}>
+                The quick brown fox jumps over the lazy dog
+              </span>
+              <span style={captionStyle}>--m4x-font-size-{size}</span>
+            </div>
+          ))}
+        </div>
+      </Section>
+      <Section title="Weights">
+        <div style={{ display: 'grid', gap: 'var(--m4x-spacing-3)' }}>
+          {weights.map((weight) => (
+            <div key={weight.value} style={{ display: 'grid', gap: 'var(--m4x-spacing-1)' }}>
+              <span
+                style={{
+                  fontSize: 'var(--m4x-font-size-2xl)',
+                  fontWeight: weight.value,
+                }}
+              >
+                A design language for the web
+              </span>
+              <span style={captionStyle}>
+                {weight.label} {weight.value}
+              </span>
+            </div>
+          ))}
+        </div>
+      </Section>
+    </main>
+  ),
+}
+
+export const Features: StoryCase = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Shows the OpenType features of Geist: tabular and proportional figures, and fractions.',
+      },
+    },
+  },
+  render: () => (
+    <main style={mainStyle}>
+      <Section title="OpenType features">
+        <div style={{ display: 'grid', gap: 'var(--m4x-spacing-4)' }}>
+          {features.map((feature) => (
+            <div key={feature.tag} style={{ display: 'grid', gap: 'var(--m4x-spacing-1)' }}>
+              <span
+                style={{
+                  fontSize: 'var(--m4x-font-size-2xl)',
+                  fontFeatureSettings: feature.settings,
+                }}
+              >
+                {feature.sample}
+              </span>
+              <span style={captionStyle}>
+                {feature.label} ({feature.tag})
+              </span>
+            </div>
+          ))}
+        </div>
+      </Section>
+    </main>
+  ),
+}
+
+export const Glyphs: StoryCase = {
+  parameters: {
+    docs: {
+      description: {
+        story: 'Shows the characters of Geist: Basic Latin, Latin-1, and Latin Extended-A.',
+      },
+    },
+  },
+  render: () => (
+    <main style={mainStyle}>
+      <Section title="Characters">
+        <div
+          style={{
+            display: 'grid',
+            gap: 'var(--m4x-spacing-1)',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(3rem, 1fr))',
+          }}
+        >
+          {glyphs.map((glyph) => (
+            <span
+              key={glyph}
+              style={{
+                display: 'grid',
+                aspectRatio: '1',
+                placeItems: 'center',
+                border: 'var(--m4x-border-width-subtle) solid var(--m4x-color-border)',
+                borderRadius: 'var(--m4x-radius-sm)',
+                fontSize: 'var(--m4x-font-size-2xl)',
+              }}
+            >
+              {glyph}
+            </span>
+          ))}
+        </div>
+      </Section>
+    </main>
+  ),
+}

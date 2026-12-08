@@ -1,4 +1,4 @@
-import { Button, ColorPanel, Popover } from '@rayscale/frontier'
+import { Button, ColorPanel, Popover } from '@dotm4x/ui'
 
 export default function PopoverDemo() {
   return (

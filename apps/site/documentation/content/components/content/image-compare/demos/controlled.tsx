@@ -1,4 +1,4 @@
-import { ImageCompare } from '@rayscale/frontier'
+import { ImageCompare } from '@dotm4x/ui'
 import { useState } from 'react'
 
 /** Draws a landscape of three shapes, so both versions line up. */

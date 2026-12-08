@@ -1,0 +1,104 @@
+@layer m4x {
+  .m4x-infinite-canvas {
+    position: relative;
+    /* `clip` and not `hidden`: focusing something out of sight must not scroll the box. */
+    overflow: clip;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 16rem;
+    touch-action: none;
+  }
+
+  .m4x-infinite-canvas:focus-visible {
+    outline: var(--m4x-focus-width) solid var(--m4x-color-focus);
+    outline-offset: var(--m4x-focus-offset-inset);
+  }
+
+  .m4x-infinite-canvas[data-panning] {
+    cursor: grabbing;
+    user-select: none;
+  }
+
+  .m4x-infinite-canvas__background {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .m4x-infinite-canvas__background--dots {
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--m4x-color-text) 18%, transparent) 1px,
+      transparent 1px
+    );
+  }
+
+  .m4x-infinite-canvas__background--grid {
+    background-image:
+      linear-gradient(var(--m4x-color-border-subtle) 1px, transparent 1px),
+      linear-gradient(90deg, var(--m4x-color-border-subtle) 1px, transparent 1px);
+  }
+
+  /* Physical corner: the view is measured from the top left in every writing direction. */
+  .m4x-infinite-canvas__content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: max-content;
+    transform-origin: 0 0;
+  }
+
+  /* Wheel notches, keys, and buttons jump in steps; these glide between them. Position and scale
+     move together at the same pace, so the point under the cursor stays put on the way. */
+  .m4x-infinite-canvas__content {
+    transition: transform var(--m4x-duration-fast) ease-out;
+  }
+
+  .m4x-infinite-canvas__background {
+    transition:
+      background-position var(--m4x-duration-fast) ease-out,
+      background-size var(--m4x-duration-fast) ease-out;
+  }
+
+  /* What is dragged or pinched follows the hand at once. */
+  .m4x-infinite-canvas[data-panning] > .m4x-infinite-canvas__content,
+  .m4x-infinite-canvas[data-panning] > .m4x-infinite-canvas__background {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-infinite-canvas__content,
+    .m4x-infinite-canvas__background {
+      transition: none;
+    }
+  }
+
+  .m4x-infinite-canvas__controls {
+    position: absolute;
+    z-index: 1;
+  }
+
+  .m4x-infinite-canvas__controls--bottom-left,
+  .m4x-infinite-canvas__controls--bottom-right {
+    inset-block-end: var(--m4x-spacing-3);
+  }
+
+  .m4x-infinite-canvas__controls--top-left,
+  .m4x-infinite-canvas__controls--top-right {
+    inset-block-start: var(--m4x-spacing-3);
+  }
+
+  .m4x-infinite-canvas__controls--bottom-left,
+  .m4x-infinite-canvas__controls--top-left {
+    inset-inline-start: var(--m4x-spacing-3);
+  }
+
+  .m4x-infinite-canvas__controls--bottom-right,
+  .m4x-infinite-canvas__controls--top-right {
+    inset-inline-end: var(--m4x-spacing-3);
+  }
+
+  .m4x-infinite-canvas__percent {
+    min-inline-size: 4rem;
+    font-variant-numeric: tabular-nums;
+  }
+}

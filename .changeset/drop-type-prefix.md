@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': minor
+'@dotm4x/ui': minor
 ---
 
 **Breaking:** exported types lose their `T` prefix: `TButtonProps` is now `ButtonProps`, and so on

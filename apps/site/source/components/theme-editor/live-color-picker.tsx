@@ -1,6 +1,6 @@
 'use client'
 
-import { ColorPanel } from '@rayscale/frontier'
+import { ColorPanel } from '@dotm4x/ui'
 import { type ReactElement, type ReactNode, useRef, useState } from 'react'
 
 /** How long a color has to stay still before the editor takes it. */

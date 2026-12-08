@@ -1,0 +1,114 @@
+@layer m4x {
+  .m4x-option-popup {
+    box-sizing: border-box;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    max-height: min(20rem, var(--available-height));
+    padding: var(--m4x-spacing-1);
+    border: var(--m4x-border-width-subtle) solid var(--m4x-color-border-subtle);
+  }
+
+  /* The corners of the popup and of what sits one step inside it share a center. */
+  .m4x-option-popup.m4x-floating-surface {
+    border-radius: calc(var(--m4x-radius-xl) + var(--m4x-spacing-1));
+  }
+
+  .m4x-option-popup .m4x-animated-highlight {
+    border-radius: var(--m4x-radius-xl);
+  }
+
+  .m4x-option-list {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    list-style: none;
+  }
+
+  .m4x-option {
+    box-sizing: border-box;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--m4x-spacing-2);
+    min-height: var(--m4x-item-height);
+    padding: var(--m4x-spacing-1) var(--m4x-spacing-3);
+    border-radius: var(--m4x-radius-xl);
+    color: var(--m4x-color-text);
+    font-size: var(--m4x-font-size-control);
+    line-height: var(--m4x-line-height-tight);
+    cursor: pointer;
+    user-select: none;
+    overflow-wrap: anywhere;
+  }
+
+  /* The box is there almost at once, and its rows bring the fade (see StaggerOptions). */
+  .m4x-option-popup.m4x-floating-surface {
+    transition:
+      opacity var(--m4x-duration-fast) var(--m4x-easing-standard),
+      transform var(--m4x-duration-medium) var(--m4x-easing-spring);
+  }
+
+  .m4x-option-popup.m4x-floating-surface[data-starting-style],
+  .m4x-option-popup.m4x-floating-surface[data-ending-style] {
+    transform: scale(0.93);
+  }
+
+  .m4x-option[data-disabled] {
+    color: var(--m4x-color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  .m4x-option__text {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .m4x-option__indicator {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    color: var(--m4x-color-primary);
+    transition-property: opacity, scale;
+    transition-duration: var(--m4x-duration-medium);
+    transition-timing-function: var(--m4x-easing-spring);
+  }
+
+  .m4x-option__indicator[data-starting-style],
+  .m4x-option__indicator[data-ending-style] {
+    opacity: 0;
+    scale: 0.5;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-option-popup.m4x-floating-surface,
+    .m4x-option__indicator {
+      transition: none;
+    }
+  }
+
+  .m4x-option-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .m4x-option-group__label {
+    padding: var(--m4x-spacing-2) var(--m4x-spacing-3) var(--m4x-spacing-1);
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-xs);
+    font-weight: var(--m4x-font-weight-semibold);
+  }
+
+  .m4x-option-separator {
+    height: 1px;
+    margin: var(--m4x-spacing-1) 0;
+    background: var(--m4x-color-border-subtle);
+  }
+}

@@ -1,4 +1,4 @@
-import { ArrowUp, Button, MentionsInput, Plus } from '@rayscale/frontier'
+import { ArrowUp, Button, MentionsInput, Plus } from '@dotm4x/ui'
 import { useState } from 'react'
 
 const people = [

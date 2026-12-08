@@ -1,4 +1,4 @@
-import { Button, ColorPanel } from '@rayscale/frontier'
+import { Button, ColorPanel } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Controlled() {

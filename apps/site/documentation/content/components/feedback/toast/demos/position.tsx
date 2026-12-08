@@ -1,4 +1,4 @@
-import { Button, toast, ToastProvider } from '@rayscale/frontier'
+import { Button, toast, ToastProvider } from '@dotm4x/ui'
 
 export default function Position() {
   return (

@@ -1,6 +1,6 @@
-import { CodeBlock } from '@rayscale/frontier'
+import { CodeBlock } from '@dotm4x/ui'
 
-const code = `import { Button } from '@rayscale/frontier'
+const code = `import { Button } from '@dotm4x/ui'
 
 export function Example() {
   return <Button>Save</Button>

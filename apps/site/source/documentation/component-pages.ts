@@ -27,11 +27,11 @@ export interface Installation {
 export function installationOf(page: DocumentationPage): Installation {
   const name = page.path.split('/').at(-1) ?? ''
   const extra = optional[name]
-  const packages = ['@rayscale/frontier', ...(extra ?? [])].join(' ')
+  const packages = ['@dotm4x/ui', ...(extra ?? [])].join(' ')
 
   return {
     note: extra
-      ? `Not part of the main entry: import it from \`@rayscale/frontier/${name}\`, and install the packages it needs.`
+      ? `Not part of the main entry: import it from \`@dotm4x/ui/${name}\`, and install the packages it needs.`
       : 'Included in the package. Nothing else to install.',
     commands: {
       pnpm: `pnpm add ${packages}`,

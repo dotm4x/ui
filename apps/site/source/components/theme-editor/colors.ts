@@ -1,4 +1,4 @@
-import type { Rgb } from '@frontier/themes/theme'
+import type { Rgb } from '@dotm4x/ui-themes/theme'
 
 /** Any CSS color as numbers, drawn by the browser itself, or nothing where it cannot draw. */
 export function toRgb(color: string): Rgb | undefined {

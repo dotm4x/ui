@@ -1,4 +1,4 @@
-import { Avatar, AvatarGroup } from '@rayscale/frontier'
+import { Avatar, AvatarGroup } from '@dotm4x/ui'
 
 export default function Sizes() {
   return (

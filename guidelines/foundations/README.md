@@ -6,7 +6,7 @@ Foundations are the shared rules that every component builds on. They define wha
 
 - [Colors](./colors.md): roles, modes, and contrast.
 - [Themes](./themes.md): what a theme decides, what it keeps, and its limits.
-- [The Frontier theme](./frontier.md): the character of the default theme.
+- [The dotm4x/ui theme](./dotm4x.md): the character of the default theme.
 - [Shape](./shape.md): corners, borders, and curves.
 - [Spacing](./spacing.md): grouping, rhythm, and target size.
 - [Layout](./layout.md): the grid, breakpoints, and reading width.
@@ -16,7 +16,7 @@ Foundations are the shared rules that every component builds on. They define wha
 - [Focus](./focus.md): keyboard position and its visual treatment.
 - [Accessibility](./accessibility.md): the baseline every design must meet.
 - [Icons](./icons.md): grid, stroke, color, and usage rules for icons.
-- [Values](./values.md): the values of the Frontier theme.
+- [Values](./values.md): the values of the dotm4x/ui theme.
 
 ## Relationship to the other categories
 

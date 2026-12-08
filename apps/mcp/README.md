@@ -1,15 +1,15 @@
-# Frontier MCP
+# dotm4x/ui MCP
 
-An MCP server over the Frontier documentation, guidelines, components, and icons. It only reads.
+An MCP server over the dotm4x/ui documentation, guidelines, components, and icons. It only reads.
 
 ```bash
-pnpm --filter @frontier/mcp dev
+pnpm --filter @dotm4x/ui-mcp dev
 ```
 
 It listens on `http://localhost:8787/mcp`. Point a client at it:
 
 ```json
-{ "mcpServers": { "frontier": { "type": "http", "url": "http://localhost:8787/mcp" } } }
+{ "mcpServers": { "dotm4x-ui": { "type": "http", "url": "http://localhost:8787/mcp" } } }
 ```
 
 The content is gathered from the repository when the server starts (`pnpm generate`); restart it
@@ -25,11 +25,11 @@ its changelog and pending changesets, so nothing has to be written by hand for a
 search that finds nothing is logged with its words only, to know what is missing; read it with
 `wrangler tail`. Questions that must keep working are in `tests/questions.test.ts`.
 
-The theme tools use `@frontier/themes`, as the editor of the site does, so they agree. Preview links point at `siteUrl`, set in `wrangler.jsonc`.
+The theme tools use `@dotm4x/ui-themes`, as the editor of the site does, so they agree. Preview links point at `siteUrl`, set in `wrangler.jsonc`.
 
 ## Deployment
 
-The `frontier-mcp` Worker answers at `rayscale.online/frontier/mcp`. It is connected to this
+The `dotm4x-ui-mcp` Worker answers at `ui.dotm4x.com/mcp`. It is connected to this
 repository with Workers Builds, so a push to `main` builds and deploys it, with no token kept in
 GitHub. Its content comes from the repository, so merge to `main` only what is being released.
 

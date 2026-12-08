@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': minor
+'@dotm4x/ui': minor
 ---
 
 `ChoicePicker` groups are categories with tabs, options take a `description`, and

@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': minor
+'@dotm4x/ui': minor
 ---
 
 Add `QRCode`, with rounded, tiled, or square modules, styled corner markers, colors, and a logo,

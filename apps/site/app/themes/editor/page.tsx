@@ -8,7 +8,7 @@ import { searchGroups } from '#/documentation/search-entries.ts'
 
 export const metadata: Metadata = {
   title: 'Theme editor',
-  description: 'Build a theme for Frontier, see it on real components, and take its stylesheet.',
+  description: 'Build a theme for dotm4x/ui, see it on real components, and take its stylesheet.',
 }
 
 /** The theme editor takes the whole window: no sidebar and no footer. */

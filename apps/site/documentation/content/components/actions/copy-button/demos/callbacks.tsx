@@ -1,4 +1,4 @@
-import { CopyButton } from '@rayscale/frontier'
+import { CopyButton } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Callbacks() {
@@ -7,7 +7,7 @@ export default function Callbacks() {
   return (
     <>
       <CopyButton
-        value="pnpm add @rayscale/frontier"
+        value="pnpm add @dotm4x/ui"
         onCopy={(value) => {
           setMessage(`Copied ${value}`)
         }}

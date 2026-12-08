@@ -1,4 +1,4 @@
-import { Button, InputGroup, Search } from '@rayscale/frontier'
+import { Button, InputGroup, Search } from '@dotm4x/ui'
 
 export default function SearchField() {
   return (

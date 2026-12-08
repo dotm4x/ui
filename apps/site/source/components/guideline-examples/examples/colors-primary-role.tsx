@@ -1,4 +1,4 @@
-import { Button } from '@rayscale/frontier'
+import { Button } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import type { ExampleProps } from '../types.ts'
@@ -13,13 +13,13 @@ export default function ColorsPrimaryRole({ side }: ExampleProps): ReactElement 
     <>
       <span
         style={{
-          background: 'var(--frontier-color-primary)',
+          background: 'var(--m4x-color-primary)',
           borderRadius: '50%',
           height: 40,
           width: 40,
         }}
       />
-      <strong style={{ color: 'var(--frontier-color-primary)', fontSize: '1.25rem' }}>
+      <strong style={{ color: 'var(--m4x-color-primary)', fontSize: '1.25rem' }}>
         Welcome back
       </strong>
       <Button variant="outline">Save</Button>

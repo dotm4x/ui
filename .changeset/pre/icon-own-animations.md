@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': minor
+'@dotm4x/ui': minor
 ---
 
 Give every built-in icon an animation of its own, playable from code with `useIconAnimation`, in

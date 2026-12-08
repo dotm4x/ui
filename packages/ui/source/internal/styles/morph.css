@@ -1,0 +1,80 @@
+@layer m4x {
+  /* A popup that is shared by several triggers: it travels to the next one, takes the size of what it
+     now shows, and swaps one content for the other through a blur. Used by Navigation menu and by a
+     group of tooltips. */
+
+  .m4x-morph-positioner {
+    /* Sized as the content it is heading to, so it does not drift while the popup is resizing. */
+    width: var(--positioner-width);
+    height: var(--positioner-height);
+    max-width: var(--available-width);
+    transition:
+      top var(--m4x-duration-enter) var(--m4x-easing-spring),
+      left var(--m4x-duration-enter) var(--m4x-easing-spring),
+      right var(--m4x-duration-enter) var(--m4x-easing-spring),
+      bottom var(--m4x-duration-enter) var(--m4x-easing-spring);
+  }
+
+  .m4x-morph-popup.m4x-morph-popup {
+    box-sizing: border-box;
+    width: var(--popup-width);
+    height: var(--popup-height);
+    min-width: 0;
+    overflow: hidden;
+    transition:
+      opacity var(--m4x-duration-base) var(--m4x-easing-standard),
+      transform var(--m4x-duration-base) var(--m4x-easing-standard),
+      width var(--m4x-duration-enter) var(--m4x-easing-spring),
+      height var(--m4x-duration-enter) var(--m4x-easing-spring),
+      visibility var(--m4x-duration-base);
+  }
+
+  /* A content keeps its own width: following a popup that is still resizing rewraps it and leaves
+     empty room in it. */
+  .m4x-morph-content,
+  .m4x-morph-viewport > * {
+    box-sizing: border-box;
+    width: max-content;
+    max-width: var(--available-width, none);
+    transition:
+      opacity var(--m4x-duration-medium) var(--m4x-easing-standard),
+      filter var(--m4x-duration-medium) var(--m4x-easing-standard),
+      translate var(--m4x-duration-enter) var(--m4x-easing-spring);
+  }
+
+  .m4x-morph-content:is([data-starting-style], [data-ending-style]),
+  .m4x-morph-viewport > :is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+    filter: blur(var(--m4x-blur-subtle));
+  }
+
+  .m4x-morph-content[data-activation-direction='left'][data-starting-style],
+  .m4x-morph-content[data-activation-direction='right'][data-ending-style],
+  .m4x-morph-viewport[data-activation-direction~='left'] > [data-starting-style],
+  .m4x-morph-viewport[data-activation-direction~='right'] > [data-ending-style] {
+    translate: calc(var(--m4x-spacing-4) * -1);
+  }
+
+  .m4x-morph-content[data-activation-direction='right'][data-starting-style],
+  .m4x-morph-content[data-activation-direction='left'][data-ending-style],
+  .m4x-morph-viewport[data-activation-direction~='right'] > [data-starting-style],
+  .m4x-morph-viewport[data-activation-direction~='left'] > [data-ending-style] {
+    translate: var(--m4x-spacing-4);
+  }
+
+  .m4x-morph-positioner[data-instant],
+  .m4x-morph-popup.m4x-morph-popup[data-instant] {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-morph-positioner,
+    .m4x-morph-popup.m4x-morph-popup,
+    .m4x-morph-content,
+    .m4x-morph-viewport > * {
+      transition: none;
+      translate: none;
+      filter: none;
+    }
+  }
+}

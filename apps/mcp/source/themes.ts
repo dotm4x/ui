@@ -4,10 +4,10 @@ import {
   modeVariables,
   parseBlocks,
   reportMode,
-} from '@frontier/themes/check'
-import { googleFontValue } from '@frontier/themes/google-fonts'
+} from '@dotm4x/ui-themes/check'
+import { googleFontValue } from '@dotm4x/ui-themes/google-fonts'
 // The themes package owns the rules of a theme; this only puts them behind tools.
-import fonts from '@frontier/themes/google-fonts.json'
+import fonts from '@dotm4x/ui-themes/google-fonts.json'
 import {
   accents,
   catalog,
@@ -19,8 +19,8 @@ import {
   typefaces,
   withAccent,
   withAnswer,
-} from '@frontier/themes/options'
-import { encodeTheme, fromCss, type Theme, toCss, toThemeName } from '@frontier/themes/theme'
+} from '@dotm4x/ui-themes/options'
+import { encodeTheme, fromCss, type Theme, toCss, toThemeName } from '@dotm4x/ui-themes/theme'
 
 export interface ThemeRequest {
   name: string
@@ -115,7 +115,7 @@ function typefaceOf(theme: Theme, wanted: string): Theme {
 
   return {
     ...theme,
-    shared: { ...theme.shared, '--frontier-font-family': googleFontValue(family, category) },
+    shared: { ...theme.shared, '--m4x-font-family': googleFontValue(family, category) },
   }
 }
 
@@ -147,7 +147,7 @@ export function createTheme(request: ThemeRequest, tokens: string, siteUrl: stri
   if (built.problems.some((problem) => problem.startsWith('light: on-primary on primary'))) {
     const readable = {
       ...theme,
-      light: { ...theme.light, '--frontier-color-on-primary': '#0b0b0b' },
+      light: { ...theme.light, '--m4x-color-on-primary': '#0b0b0b' },
     }
 
     return result(readable, tokens, siteUrl)

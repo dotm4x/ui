@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': patch
+'@dotm4x/ui': patch
 ---
 
 Breaking changes that make the component APIs consistent:

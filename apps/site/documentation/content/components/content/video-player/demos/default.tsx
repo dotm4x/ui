@@ -1,4 +1,4 @@
-import { VideoPlayer } from '@rayscale/frontier'
+import { VideoPlayer } from '@dotm4x/ui'
 
 export default function Default() {
   return (

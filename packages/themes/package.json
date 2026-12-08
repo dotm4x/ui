@@ -1,8 +1,8 @@
 {
-  "name": "@frontier/themes",
+  "name": "@dotm4x/ui-themes",
   "version": "0.0.0",
   "private": true,
-  "description": "What a Frontier theme is: its stylesheet, its choices, its catalogue, and its check.",
+  "description": "What a dotm4x/ui theme is: its stylesheet, its choices, its catalogue, and its check.",
   "type": "module",
   "exports": {
     "./theme": "./source/theme.ts",

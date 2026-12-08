@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': minor
+'@dotm4x/ui': minor
 ---
 
 Add `Item`, `DescriptionList`, `Stat`, `InlineEdit`, and `PhoneInput`. `PhoneInput` offers every

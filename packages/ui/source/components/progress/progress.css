@@ -1,0 +1,170 @@
+@layer m4x {
+  .m4x-progress {
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 0;
+    block-size: var(--_progress-thickness);
+    overflow: hidden;
+    border-radius: var(--m4x-radius-full);
+    background: var(--_progress-track-color, var(--m4x-color-border));
+  }
+  .m4x-progress--linear.m4x-progress--small {
+    --_progress-thickness: var(--m4x-spacing-1);
+  }
+
+  .m4x-progress--linear.m4x-progress--medium {
+    --_progress-thickness: var(--m4x-spacing-2);
+  }
+
+  .m4x-progress--linear.m4x-progress--large {
+    --_progress-thickness: var(--m4x-spacing-3);
+  }
+  .m4x-progress__indicator {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 100%;
+    border-radius: inherit;
+    background: var(--_progress-color, var(--m4x-color-primary));
+    transform: translateX(calc(var(--_progress-value, 0%) - 100%));
+    transition: transform var(--m4x-duration-slow) var(--m4x-easing-standard);
+  }
+  .m4x-progress--linear.m4x-progress--indeterminate .m4x-progress__indicator {
+    inline-size: 40%;
+    transform: translateX(75%);
+    transition: none;
+  }
+
+  .m4x-progress--linear.m4x-progress--smooth.m4x-progress--indeterminate .m4x-progress__indicator {
+    animation: m4x-progress-indeterminate calc(var(--m4x-duration-slow) * 2)
+      var(--m4x-easing-standard) infinite;
+  }
+
+  .m4x-progress--linear.m4x-progress--none .m4x-progress__indicator {
+    transition: none;
+  }
+
+  @keyframes m4x-progress-indeterminate {
+    from {
+      transform: translateX(-100%);
+    }
+
+    to {
+      transform: translateX(250%);
+    }
+  }
+  .m4x-progress--circular {
+    --_progress-diameter: var(--m4x-spacing-6);
+    --_progress-thickness: var(--m4x-spacing-1);
+    --_progress-radius: calc((var(--_progress-diameter) - var(--_progress-thickness)) / 2);
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--_progress-diameter);
+    block-size: var(--_progress-diameter);
+    max-inline-size: 100%;
+    flex-shrink: 0;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: none;
+  }
+  .m4x-progress--circular.m4x-progress--small {
+    --_progress-diameter: var(--m4x-spacing-4);
+    --_progress-thickness: 3px;
+  }
+
+  .m4x-progress--circular.m4x-progress--medium {
+    --_progress-diameter: var(--m4x-spacing-6);
+    --_progress-thickness: var(--m4x-spacing-1);
+  }
+
+  .m4x-progress--circular.m4x-progress--large {
+    --_progress-diameter: var(--m4x-spacing-8);
+    --_progress-thickness: var(--m4x-spacing-1);
+  }
+  .m4x-progress__svg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+  }
+
+  .m4x-progress__track,
+  .m4x-progress__arc {
+    cx: calc(var(--_progress-diameter) / 2);
+    cy: calc(var(--_progress-diameter) / 2);
+    r: var(--_progress-radius);
+    fill: none;
+    stroke-width: var(--_progress-thickness);
+  }
+
+  .m4x-progress__track {
+    stroke: var(--_progress-track-color, var(--m4x-color-border));
+  }
+  .m4x-progress__arc {
+    stroke: var(--_progress-color, var(--m4x-color-primary));
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: calc(100 - var(--_progress-percent, 0));
+    transform: rotate(-90deg);
+    transform-origin: center;
+    transition: stroke-dashoffset var(--m4x-duration-slow) var(--m4x-easing-standard);
+  }
+  .m4x-progress--circular.m4x-progress--small .m4x-progress__arc {
+    stroke-linecap: butt;
+  }
+  .m4x-progress--circular.m4x-progress--indeterminate .m4x-progress__arc {
+    stroke-dasharray: 30 70;
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+
+  .m4x-progress--circular.m4x-progress--smooth.m4x-progress--indeterminate .m4x-progress__svg {
+    animation: m4x-progress-spin calc(var(--m4x-duration-slow) * 2) linear infinite;
+  }
+
+  .m4x-progress--circular.m4x-progress--none .m4x-progress__arc {
+    transition: none;
+  }
+
+  @keyframes m4x-progress-spin {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-progress__indicator,
+    .m4x-progress__arc {
+      transition: none;
+    }
+
+    .m4x-progress--linear.m4x-progress--smooth.m4x-progress--indeterminate .m4x-progress__indicator,
+    .m4x-progress--circular.m4x-progress--smooth.m4x-progress--indeterminate .m4x-progress__svg {
+      animation: none;
+    }
+  }
+
+  .m4x-progress--success {
+    --_progress-color: var(--m4x-color-success);
+  }
+
+  .m4x-progress--danger {
+    --_progress-color: var(--m4x-color-danger);
+  }
+
+  /* The bar fills from where reading starts. */
+  .m4x-progress--linear:dir(rtl) {
+    scale: -1 1;
+  }
+}

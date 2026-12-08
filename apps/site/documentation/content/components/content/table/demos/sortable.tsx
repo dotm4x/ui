@@ -1,4 +1,4 @@
-import { Table } from '@rayscale/frontier'
+import { Table } from '@dotm4x/ui'
 import type { ComponentProps } from 'react'
 import { useState } from 'react'
 

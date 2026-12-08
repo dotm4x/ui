@@ -1,5 +1,5 @@
 /** The key under which the visitor's mode choice is remembered. */
-export const modeStorageKey = 'frontier-mode'
+export const modeStorageKey = 'm4x-mode'
 
 /**
  * Runs in the document head, before the first paint, so a remembered or system dark mode does not

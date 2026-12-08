@@ -1,4 +1,4 @@
-import { Badge, Sortable } from '@rayscale/frontier'
+import { Badge, Sortable } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Horizontal() {

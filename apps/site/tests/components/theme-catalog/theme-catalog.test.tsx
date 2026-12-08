@@ -1,4 +1,4 @@
-import { catalog } from '@frontier/themes/options'
+import { catalog } from '@dotm4x/ui-themes/options'
 import { render, screen } from '@testing-library/react'
 import { expect, it } from 'vitest'
 

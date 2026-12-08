@@ -1,4 +1,4 @@
-import { AutoHeight, Button, Card } from '@rayscale/frontier'
+import { AutoHeight, Button, Card } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Default() {

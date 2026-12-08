@@ -11,7 +11,7 @@ the system that shows what it is before they read how to use it. `/components`, 
 - Three routes, `/components`, `/symbols`, and `/typeface`, in the landing layout (shared header and
   footer).
 - The header and the home page link to the cover pages. Each cover page links to its docs.
-- Every cover page shows the real thing: live Frontier components, the real symbols, the real font.
+- Every cover page shows the real thing: live dotm4x/ui components, the real symbols, the real font.
 
 ## Non-goals
 
@@ -26,7 +26,7 @@ the system that shows what it is before they read how to use it. `/components`, 
 
 ## Constraints
 
-- Use Frontier components and tokens. No hardcoded design values.
+- Use dotm4x/ui components and tokens. No hardcoded design values.
 - Modular: one folder per page under `source/pages`, shared pieces in `source/components`.
 - Tests beside the source. Covers are routed lazily like every other screen.
 

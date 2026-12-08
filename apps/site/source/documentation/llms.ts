@@ -8,10 +8,10 @@ export function llmsIndex(pages: readonly DocumentationPage[], siteUrl: string):
     return `- [${frontmatter.title}](${siteUrl}${path})${about}`
   })
 
-  return `# Frontier
+  return `# dotm4x/ui
 
-> Accessible React components and animated icons, published as \`@rayscale/frontier\`. Install it,
-> import \`@rayscale/frontier/styles.css\` once, and import components from \`@rayscale/frontier\`.
+> Accessible React components and animated icons, published as \`@dotm4x/ui\`. Install it,
+> import \`@dotm4x/ui/styles.css\` once, and import components from \`@dotm4x/ui\`.
 
 ## Pages
 

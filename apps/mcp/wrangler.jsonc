@@ -1,22 +1,22 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "frontier-mcp",
+  "name": "dotm4x-ui-mcp",
   "main": "source/index.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   // A plain deploy goes to workers.dev only, to be looked at before it takes the domain.
   "workers_dev": true,
-  "vars": { "siteUrl": "https://rayscale.online/frontier", "mcpPath": "/mcp" },
+  "vars": { "siteUrl": "https://ui.dotm4x.com", "mcpPath": "/mcp" },
   "ratelimits": [
     { "name": "limiter", "namespace_id": "1001", "simple": { "limit": 120, "period": 60 } },
   ],
   // `wrangler deploy --env production` takes the route on the domain. Nothing here is inherited.
   "env": {
     "production": {
-      "name": "frontier-mcp",
+      "name": "dotm4x-ui-mcp",
       "workers_dev": false,
-      "routes": [{ "pattern": "rayscale.online/frontier/mcp", "zone_name": "rayscale.online" }],
-      "vars": { "siteUrl": "https://rayscale.online/frontier", "mcpPath": "/frontier/mcp" },
+      "routes": [{ "pattern": "ui.dotm4x.com/mcp", "zone_name": "dotm4x.com" }],
+      "vars": { "siteUrl": "https://ui.dotm4x.com", "mcpPath": "/mcp" },
       "ratelimits": [
         { "name": "limiter", "namespace_id": "1001", "simple": { "limit": 120, "period": 60 } },
       ],

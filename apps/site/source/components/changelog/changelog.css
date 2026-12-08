@@ -1,25 +1,25 @@
 .changelog__heading {
   display: flex;
   align-items: center;
-  gap: var(--frontier-spacing-3);
+  gap: var(--m4x-spacing-3);
 }
 
 .changelog__heading > h3 {
   margin: 0;
-  font-size: var(--frontier-font-size-xl);
+  font-size: var(--m4x-font-size-xl);
 }
 
 .changelog__group {
-  margin-block-start: var(--frontier-spacing-4);
+  margin-block-start: var(--m4x-spacing-4);
 }
 
 .changelog__group > ul {
-  margin-block: var(--frontier-spacing-2) 0;
+  margin-block: var(--m4x-spacing-2) 0;
 }
 
 .changelog__date {
   grid-column: 2;
-  line-height: var(--frontier-spacing-6);
+  line-height: var(--m4x-spacing-6);
   white-space: nowrap;
 }
 
@@ -34,6 +34,6 @@
     /* Placed against the whole item: in a column, it would be measured against that column. */
     grid-column: auto;
     inset-block-start: 0;
-    inset-inline-end: calc(100% + var(--frontier-spacing-4));
+    inset-inline-end: calc(100% + var(--m4x-spacing-4));
   }
 }

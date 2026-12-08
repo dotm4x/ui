@@ -1,4 +1,4 @@
-import { Avatar, Button, Item } from '@rayscale/frontier'
+import { Avatar, Button, Item } from '@dotm4x/ui'
 
 export default function Default() {
   return (

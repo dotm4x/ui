@@ -1,0 +1,40 @@
+@layer m4x {
+  .m4x-beam-effect {
+    position: relative;
+    isolation: isolate;
+    display: inline-block;
+    overflow: hidden;
+    padding: 1.5px;
+    border-radius: var(--m4x-radius-xl);
+    background: var(--m4x-color-border);
+  }
+
+  .m4x-beam-effect::before {
+    content: '';
+    position: absolute;
+    inset: 50% auto auto 50%;
+    z-index: -1;
+    inline-size: 250%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background: conic-gradient(transparent 70%, var(--_beam, var(--m4x-color-info)), transparent);
+    animation: m4x-beam-turn var(--_time) linear infinite;
+  }
+
+  .m4x-beam-effect__content {
+    border-radius: calc(var(--m4x-radius-xl) - 1.5px);
+    background: var(--m4x-color-surface);
+  }
+
+  @keyframes m4x-beam-turn {
+    to {
+      rotate: 1turn;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-beam-effect::before {
+      animation: none;
+    }
+  }
+}

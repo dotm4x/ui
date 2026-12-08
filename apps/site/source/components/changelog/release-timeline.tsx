@@ -1,6 +1,6 @@
 'use client'
 
-import { Badge, Timeline } from '@rayscale/frontier'
+import { Badge, Timeline } from '@dotm4x/ui'
 import type { ReactElement, ReactNode } from 'react'
 
 import type { ChangeKind } from './parse-changelog.ts'

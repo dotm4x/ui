@@ -1,4 +1,4 @@
-import { Spinner } from '@rayscale/frontier'
+import { Spinner } from '@dotm4x/ui'
 
 export default function Default() {
   return <Spinner />

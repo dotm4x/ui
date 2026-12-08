@@ -1,0 +1,121 @@
+@layer m4x {
+  .m4x-inline-edit {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--m4x-spacing-1);
+    max-inline-size: 100%;
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family);
+  }
+
+  /* Both states have the same box, so nothing jumps when editing starts. */
+  .m4x-inline-edit__view,
+  .m4x-inline-edit__field {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    margin: 0;
+    padding: var(--m4x-spacing-1) var(--m4x-spacing-2);
+    border: var(--m4x-border-width) solid transparent;
+    border-radius: var(--m4x-radius-field);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: start;
+  }
+
+  .m4x-inline-edit__view {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--m4x-spacing-2);
+    cursor: text;
+    transition: background-color var(--m4x-duration-fast) var(--m4x-easing-standard);
+  }
+
+  .m4x-inline-edit__view:hover:not(:disabled, [aria-disabled]) {
+    background: var(--m4x-color-surface-hover);
+  }
+
+  .m4x-inline-edit__view:focus-visible {
+    outline: var(--m4x-focus-width) solid var(--m4x-color-focus);
+    outline-offset: var(--m4x-focus-offset-inset);
+  }
+
+  .m4x-inline-edit__view:disabled {
+    color: var(--m4x-color-on-disabled);
+    cursor: not-allowed;
+  }
+
+  .m4x-inline-edit__view[aria-disabled] {
+    cursor: default;
+  }
+
+  .m4x-inline-edit__view[data-empty] {
+    color: var(--m4x-color-text-subtle);
+  }
+
+  .m4x-inline-edit__text {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  /* The pencil shows when the text is pointed at or focused, and always on touch. */
+  .m4x-inline-edit__view > :where(svg) {
+    flex: none;
+    inline-size: 1em;
+    block-size: 1em;
+    color: var(--m4x-color-text-muted);
+    opacity: 0;
+    transition: opacity var(--m4x-duration-fast) var(--m4x-easing-standard);
+  }
+
+  .m4x-inline-edit__view:hover > :where(svg),
+  .m4x-inline-edit__view:focus-visible > :where(svg) {
+    opacity: 1;
+  }
+
+  @media (hover: none) {
+    .m4x-inline-edit__view > :where(svg) {
+      opacity: 1;
+    }
+  }
+
+  .m4x-inline-edit__field {
+    border-color: var(--m4x-color-focus);
+    background: var(--m4x-color-surface);
+    box-shadow: 0 0 0 var(--m4x-focus-ring-width) var(--m4x-color-focus-ring);
+    outline: none;
+  }
+
+  textarea.m4x-inline-edit__field {
+    inline-size: 100%;
+    resize: vertical;
+  }
+
+  .m4x-inline-edit__field[aria-invalid='true'] {
+    border-color: var(--m4x-color-danger);
+    box-shadow: 0 0 0 var(--m4x-focus-ring-width) var(--m4x-color-danger-border);
+  }
+
+  .m4x-inline-edit__actions {
+    display: inline-flex;
+    gap: var(--m4x-spacing-1);
+  }
+
+  .m4x-inline-edit__error {
+    flex-basis: 100%;
+    color: var(--m4x-color-danger);
+    font-size: var(--m4x-font-size-xs);
+    font-weight: var(--m4x-font-weight-regular);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-inline-edit__view,
+    .m4x-inline-edit__view > :where(svg) {
+      transition: none;
+    }
+  }
+}

@@ -7,7 +7,7 @@ tags: [graph, data, visualization]
 ## Usage
 
 ```tsx
-import { Chart } from '@rayscale/frontier'
+import { Chart } from '@dotm4x/ui'
 
 const data = [
   { day: 'Mon', visits: 120 },
@@ -32,7 +32,7 @@ export function Example() {
 
 A chart shows how one or more values change across a row of positions, such as a metric for each day or month. The type of chart is not a prop: it comes from the marks you put in the plot. Use `Chart.Bar` for bars, `Chart.Line` for lines, and `Chart.Area` for areas, and combine them in one plot when they belong together, such as bars of visits with a line for the goal.
 
-The data is a list of rows. `xKey` names the field that labels each row along the bottom, and every other numeric field can be a series. `config` names each series for the legend and the tooltip, and gives it a color. Without a color, series take the `--frontier-color-chart-*` tokens in order, which hold up in the light and the dark mode.
+The data is a list of rows. `xKey` names the field that labels each row along the bottom, and every other numeric field can be a series. `config` names each series for the legend and the tooltip, and gives it a color. Without a color, series take the `--m4x-color-chart-*` tokens in order, which hold up in the light and the dark mode.
 
 The chart fills the width of its container and keeps the height you give the plot, so set the width on the container. It draws categories along the x axis, with each row in an equal slot. Stacked series, scatter plots, and circular charts are not part of this component yet.
 

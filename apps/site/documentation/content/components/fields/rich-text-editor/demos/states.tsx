@@ -1,8 +1,8 @@
-import { RichTextEditor } from '@rayscale/frontier'
+import { RichTextEditor } from '@dotm4x/ui'
 
 export default function Demo() {
   return (
-    <div style={{ display: 'grid', gap: 'var(--frontier-spacing-4)', width: 'min(100%, 40rem)' }}>
+    <div style={{ display: 'grid', gap: 'var(--m4x-spacing-4)', width: 'min(100%, 40rem)' }}>
       <RichTextEditor
         defaultValue="Hi."
         description="Shown on your profile."

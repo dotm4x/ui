@@ -1,12 +1,12 @@
-import { SegmentedControl } from '@rayscale/frontier'
-import { ModelViewer } from '@rayscale/frontier/model-viewer'
+import { SegmentedControl } from '@dotm4x/ui'
+import { ModelViewer } from '@dotm4x/ui/model-viewer'
 import { useState } from 'react'
 
 export default function Demo() {
   const [variant, setVariant] = useState('midnight')
 
   return (
-    <div style={{ display: 'grid', gap: 'var(--frontier-spacing-4)', width: 'min(100%, 22rem)' }}>
+    <div style={{ display: 'grid', gap: 'var(--m4x-spacing-4)', width: 'min(100%, 22rem)' }}>
       <ModelViewer
         expandOnClick
         alt="A shoe"

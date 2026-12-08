@@ -1,4 +1,4 @@
-import { ChoiceList } from '@rayscale/frontier'
+import { ChoiceList } from '@dotm4x/ui'
 
 export default function Default() {
   return (

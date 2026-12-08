@@ -1,4 +1,4 @@
-import { Chart } from '@rayscale/frontier'
+import { Chart } from '@dotm4x/ui'
 
 const data = [
   { day: 'Mon', visits: 120, signups: 24 },

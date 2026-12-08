@@ -1,4 +1,4 @@
-import { Label } from '@rayscale/frontier'
+import { Label } from '@dotm4x/ui'
 
 export default function Default() {
   return (

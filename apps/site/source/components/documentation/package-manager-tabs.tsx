@@ -1,6 +1,6 @@
 'use client'
 
-import { Tabs } from '@rayscale/frontier'
+import { Tabs } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import { HighlightedCode } from './highlighted-code.tsx'

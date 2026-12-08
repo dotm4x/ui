@@ -1,0 +1,16 @@
+@layer m4x {
+  .m4x-emoji-picker {
+    font-size: var(--m4x-font-size-lg);
+  }
+
+  /* The panel brings its own edges, so the popup adds no room around it. */
+  .m4x-emoji-picker__popup.m4x-emoji-picker__popup {
+    inline-size: auto;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .m4x-emoji-picker__grid {
+    border: 0;
+  }
+}

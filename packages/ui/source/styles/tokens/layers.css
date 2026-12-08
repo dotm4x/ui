@@ -1,0 +1,6 @@
+:root {
+  --m4x-layer-sticky: 10;
+  --m4x-layer-overlay: 50;
+  --m4x-layer-toast: 100;
+  --m4x-layer-tooltip: 1000;
+}

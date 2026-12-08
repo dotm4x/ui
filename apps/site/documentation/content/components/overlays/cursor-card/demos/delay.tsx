@@ -1,13 +1,13 @@
-import { CursorCard } from '@rayscale/frontier'
+import { CursorCard } from '@dotm4x/ui'
 
 const zone = {
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
   height: '10rem',
-  border: 'var(--frontier-border-width) dashed var(--frontier-color-border-strong)',
-  borderRadius: 'var(--frontier-radius-lg)',
-  color: 'var(--frontier-color-text-muted)',
+  border: 'var(--m4x-border-width) dashed var(--m4x-color-border-strong)',
+  borderRadius: 'var(--m4x-radius-lg)',
+  color: 'var(--m4x-color-text-muted)',
 }
 
 export default function Delay() {

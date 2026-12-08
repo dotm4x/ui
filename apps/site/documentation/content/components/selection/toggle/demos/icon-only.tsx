@@ -1,4 +1,4 @@
-import { Bold, Italic, Toggle, Underline } from '@rayscale/frontier'
+import { Bold, Italic, Toggle, Underline } from '@dotm4x/ui'
 
 export default function IconOnly() {
   return (

@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': patch
+'@dotm4x/ui': patch
 ---
 
 Tab panels and Navigation menu panels swap through a blur. The Navigation menu no longer leaves empty

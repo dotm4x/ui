@@ -1,4 +1,4 @@
-import { Info, Timeline } from '@rayscale/frontier'
+import { Info, Timeline } from '@dotm4x/ui'
 
 export default function Horizontal() {
   return (

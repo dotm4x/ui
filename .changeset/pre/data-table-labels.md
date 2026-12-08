@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': patch
+'@dotm4x/ui': patch
 ---
 
 `DataTable` takes `pageSizeLabel`, `getPageLabel`, `getSelectionLabel`, `noResultsLabel`, and

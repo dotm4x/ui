@@ -1,4 +1,4 @@
-import { Avatar, AvatarGroup } from '@rayscale/frontier'
+import { Avatar, AvatarGroup } from '@dotm4x/ui'
 
 const people = ['AM', 'JL', 'KR', 'DP', 'SN', 'TW']
 

@@ -1,4 +1,4 @@
-import { Card, TiltEffect } from '@rayscale/frontier'
+import { Card, TiltEffect } from '@dotm4x/ui'
 
 export default function Default() {
   return (

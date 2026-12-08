@@ -1,4 +1,4 @@
-import { Sheet } from '@rayscale/frontier'
+import { Sheet } from '@dotm4x/ui'
 
 export default function Sides() {
   return (

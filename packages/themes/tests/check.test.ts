@@ -35,7 +35,7 @@ const passingRoles: { [role: string]: string } = {
 
 function toVariables(roles: { [role: string]: string }): { [property: string]: string } {
   return Object.fromEntries(
-    Object.entries(roles).map(([role, value]) => [`--frontier-color-${role}`, value]),
+    Object.entries(roles).map(([role, value]) => [`--m4x-color-${role}`, value]),
   )
 }
 
@@ -80,7 +80,7 @@ describe('theme validator', () => {
   describe('stylesheets', () => {
     it('reads the block that follows an import', () => {
       const blocks = parseBlocks(
-        "@import url('https://fonts.example/css?family=Lora:400;700&x=1');\n[data-theme='x'] { --frontier-radius: 0; }",
+        "@import url('https://fonts.example/css?family=Lora:400;700&x=1');\n[data-theme='x'] { --m4x-radius: 0; }",
       )
 
       expect(blocks.map((block) => block.selectors)).toEqual([["[data-theme='x']"]])
@@ -133,41 +133,41 @@ describe('theme validator', () => {
     it('layers a theme over the base, and the dark overrides over both', () => {
       const base = collect(
         parseBlocks(`
-          :root, [data-mode='light'] { --frontier-color-text: #111111; --frontier-radius: 1rem; }
-          [data-mode='dark'] { --frontier-color-text: #eeeeee; }
+          :root, [data-mode='light'] { --m4x-color-text: #111111; --m4x-radius: 1rem; }
+          [data-mode='dark'] { --m4x-color-text: #eeeeee; }
         `),
       )
       const theme = collect(
         parseBlocks(`
-          [data-theme='x'] { --frontier-color-text: #222222; --frontier-radius: 2rem; }
-          [data-theme='x'][data-mode='dark'] { --frontier-color-text: #dddddd; }
+          [data-theme='x'] { --m4x-color-text: #222222; --m4x-radius: 2rem; }
+          [data-theme='x'][data-mode='dark'] { --m4x-color-text: #dddddd; }
         `),
       )
 
-      expect(modeVariables('light', base, theme)['--frontier-color-text']).toBe('#222222')
-      expect(modeVariables('dark', base, theme)['--frontier-color-text']).toBe('#dddddd')
-      expect(modeVariables('dark', base, theme)['--frontier-radius']).toBe('2rem')
+      expect(modeVariables('light', base, theme)['--m4x-color-text']).toBe('#222222')
+      expect(modeVariables('dark', base, theme)['--m4x-color-text']).toBe('#dddddd')
+      expect(modeVariables('dark', base, theme)['--m4x-radius']).toBe('2rem')
     })
   })
 
   describe('roles', () => {
     const base = collect(
       parseBlocks(`
-        :root, [data-mode='light'] { --frontier-color-text: #111111; --frontier-radius: 1rem; }
-        [data-mode='dark'] { --frontier-color-text: #eeeeee; }
+        :root, [data-mode='light'] { --m4x-color-text: #111111; --m4x-radius: 1rem; }
+        [data-mode='dark'] { --m4x-color-text: #eeeeee; }
       `),
     )
 
     it('lists the roles a theme changes in one mode only, and the roles that do not exist', () => {
       const theme = collect(
         parseBlocks(`
-          [data-theme='x'] { --frontier-color-text: #222222; --frontier-color-extra: #333333; }
+          [data-theme='x'] { --m4x-color-text: #222222; --m4x-color-extra: #333333; }
         `),
       )
 
       expect(findRoleProblems(base, theme)).toEqual([
-        '--frontier-color-text is not declared for the dark mode.',
-        '--frontier-color-extra is not a color role of the system.',
+        '--m4x-color-text is not declared for the dark mode.',
+        '--m4x-color-extra is not a color role of the system.',
       ])
     })
 

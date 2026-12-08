@@ -1,4 +1,4 @@
-import { Button, Select } from '@rayscale/frontier'
+import { Button, Select } from '@dotm4x/ui'
 import { useState } from 'react'
 
 const fruit = [
@@ -25,7 +25,7 @@ export default function Demo() {
   const [open, setOpen] = useState(false)
 
   return (
-    <div style={{ display: 'grid', gap: 'var(--frontier-spacing-4)', width: 'min(100%, 22rem)' }}>
+    <div style={{ display: 'grid', gap: 'var(--m4x-spacing-4)', width: 'min(100%, 22rem)' }}>
       <Select required name="fruit" open={open} onOpenChange={setOpen}>
         <Select.Label>Fruit</Select.Label>
         <Select.Trigger>

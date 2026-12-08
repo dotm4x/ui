@@ -1,9 +1,0 @@
-@layer frontier {
-  .frontier-text-weight {
-    white-space: pre-wrap;
-  }
-
-  .frontier-text-weight__letters > span {
-    transition: font-weight var(--frontier-duration-fast) var(--frontier-easing-standard);
-  }
-}

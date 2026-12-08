@@ -1,4 +1,4 @@
-import { DropdownMenu, Select, Toggle, ToggleGroup, Toolbar } from '@rayscale/frontier'
+import { DropdownMenu, Select, Toggle, ToggleGroup, Toolbar } from '@dotm4x/ui'
 
 export default function Default() {
   return (

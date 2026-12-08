@@ -1,4 +1,4 @@
-import { PasswordInput } from '@rayscale/frontier'
+import { PasswordInput } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function NewPassword() {

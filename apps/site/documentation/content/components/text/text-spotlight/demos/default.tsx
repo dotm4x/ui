@@ -1,4 +1,4 @@
-import { TextSpotlight } from '@rayscale/frontier'
+import { TextSpotlight } from '@dotm4x/ui'
 
 export default function Default() {
   return (

@@ -1,4 +1,4 @@
-import { catalog } from '@frontier/themes/options'
+import { catalog } from '@dotm4x/ui-themes/options'
 import type { MetadataRoute } from 'next'
 
 import { loadDocumentation } from '#/documentation/pages.ts'

@@ -1,0 +1,22 @@
+@layer m4x {
+  @media (hover: hover) {
+    .m4x-text-spotlight {
+      --_dim: linear-gradient(color-mix(in srgb, var(--m4x-color-text) 28%, transparent) 0 0);
+
+      background: var(--_dim);
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Lit only while the pointer is over it. */
+    .m4x-text-spotlight:hover {
+      background-image:
+        radial-gradient(
+          5rem circle at var(--_x, -10rem) var(--_y, -10rem),
+          var(--m4x-color-text),
+          transparent
+        ),
+        var(--_dim);
+    }
+  }
+}

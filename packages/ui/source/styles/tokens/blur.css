@@ -1,0 +1,7 @@
+:root {
+  --m4x-blur-none: 0px;
+  --m4x-blur-subtle: 4px;
+  --m4x-blur-medium: 8px;
+  --m4x-blur-strong: 16px;
+  --m4x-blur-intense: 24px;
+}

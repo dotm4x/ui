@@ -1,6 +1,6 @@
 'use client'
 
-import { Pager } from '@rayscale/frontier'
+import { Pager } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import { getNeighbours } from '#/documentation/navigation.ts'

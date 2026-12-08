@@ -6,7 +6,7 @@ import { ModeProvider, modeScript } from '#/components/mode/index.ts'
 import { SiteBottomBar } from '#/components/site-header/index.ts'
 import { siteUrl } from '#/documentation/site-url.ts'
 
-import '@rayscale/frontier/styles.css'
+import '@dotm4x/ui/styles.css'
 import '#/site.css'
 
 const description =
@@ -16,11 +16,11 @@ export const metadata: Metadata = {
   // The origin only: Next already puts the base path in front of the images it finds.
   metadataBase: new URL('/', siteUrl),
   title: {
-    default: 'Frontier: Change the look. Keep the manners.',
-    template: '%s · Frontier',
+    default: 'dotm4x/ui: Change the look. Keep the manners.',
+    template: '%s · dotm4x/ui',
   },
   description,
-  openGraph: { siteName: 'Frontier', type: 'website', description },
+  openGraph: { siteName: 'dotm4x/ui', type: 'website', description },
   twitter: { card: 'summary_large_image' },
 }
 

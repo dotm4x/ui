@@ -1,6 +1,6 @@
 'use client'
 
-import * as library from '@rayscale/frontier'
+import * as library from '@dotm4x/ui'
 import {
   type Accessory,
   Avatar,
@@ -17,7 +17,7 @@ import {
   Tabs,
   Tooltip,
   TooltipGroup,
-} from '@rayscale/frontier'
+} from '@dotm4x/ui'
 import { type ComponentProps, type ReactElement, useEffect, useMemo, useState } from 'react'
 
 import { randomName } from './avatar-names.ts'
@@ -143,7 +143,7 @@ export default function AvatarEditor(): ReactElement {
     ...(parts.length > 0 ? ['cast={cast}'] : []),
   ]
   const code = [
-    `import { ${imports.join(', ')} } from '@rayscale/frontier'`,
+    `import { ${imports.join(', ')} } from '@dotm4x/ui'`,
     '',
     ...(parts.length > 0 ? [`const cast = defineCast({ ${parts.join(', ')} })`, ''] : []),
     '<Avatar size="extra-large">',

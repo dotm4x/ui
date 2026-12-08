@@ -1,6 +1,6 @@
 'use client'
 
-import { CodeBlock, useHighlightedCode } from '@rayscale/frontier'
+import { CodeBlock, useHighlightedCode } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 interface HighlightedCodeProps {

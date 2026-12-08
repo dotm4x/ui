@@ -1,4 +1,4 @@
-import { CreditCard, type CreditCardBrand } from '@rayscale/frontier'
+import { CreditCard, type CreditCardBrand } from '@dotm4x/ui'
 
 const brands: readonly CreditCardBrand[] = [
   'visa',

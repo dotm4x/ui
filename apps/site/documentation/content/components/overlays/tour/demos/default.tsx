@@ -1,4 +1,4 @@
-import { Button, Tour } from '@rayscale/frontier'
+import { Button, Tour } from '@dotm4x/ui'
 import { useState } from 'react'
 
 const steps = (
@@ -17,7 +17,7 @@ export default function Default() {
   const [open, setOpen] = useState(false)
 
   return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--frontier-spacing-3)' }}>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--m4x-spacing-3)' }}>
       <Button id="demo-tour-create" variant="outline">
         New project
       </Button>

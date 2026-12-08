@@ -1,4 +1,4 @@
-import { Tree } from '@rayscale/frontier'
+import { Tree } from '@dotm4x/ui'
 import { type ReactElement, useState } from 'react'
 
 import type { ExampleProps } from '../types.ts'
@@ -51,16 +51,14 @@ export default function HierarchyCurrent({ side }: ExampleProps): ReactElement {
                 type="button"
                 style={{
                   background:
-                    item.id === activeId
-                      ? 'var(--frontier-color-surface-highlight)'
-                      : 'transparent',
+                    item.id === activeId ? 'var(--m4x-color-surface-highlight)' : 'transparent',
                   border: 'none',
                   borderInlineStart:
                     item.id === activeId
-                      ? '2px solid var(--frontier-color-primary)'
+                      ? '2px solid var(--m4x-color-primary)'
                       : '2px solid transparent',
-                  borderRadius: 'var(--frontier-radius-sm)',
-                  color: 'var(--frontier-color-text)',
+                  borderRadius: 'var(--m4x-radius-sm)',
+                  color: 'var(--m4x-color-text)',
                   cursor: 'pointer',
                   font: 'inherit',
                   fontSize: '0.875rem',

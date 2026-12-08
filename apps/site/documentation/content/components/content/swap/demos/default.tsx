@@ -1,4 +1,4 @@
-import { Button, Swap } from '@rayscale/frontier'
+import { Button, Swap } from '@dotm4x/ui'
 import { useState } from 'react'
 
 const steps = ['Choose a plan.', 'Add a card. It is charged when the trial ends.', 'All set.']

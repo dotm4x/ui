@@ -1,4 +1,4 @@
-import { Badge, MarqueeEffect } from '@rayscale/frontier'
+import { Badge, MarqueeEffect } from '@dotm4x/ui'
 
 export default function Default() {
   return (

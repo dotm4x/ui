@@ -1,4 +1,4 @@
-import { Header, NavigationMenu } from '@rayscale/frontier'
+import { Header, NavigationMenu } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Demo() {

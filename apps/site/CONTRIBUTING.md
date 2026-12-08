@@ -1,8 +1,8 @@
 # Contributing to site
 
-`@frontier/site` is the documentation and marketing site of Frontier. It is a Next.js app
+`@dotm4x/ui-site` is the documentation and marketing site of dotm4x/ui. It is a Next.js app
 that exports plain static files, and it uses the components, icons, and styles of
-[`@rayscale/frontier`](../../packages/frontier/README.md).
+[`@dotm4x/ui`](../../packages/ui/README.md).
 
 Follow the workspace [CONTRIBUTING.md](../../CONTRIBUTING.md) and [AGENTS.md](../../AGENTS.md)
 first. This file adds the rules that are specific to the site.
@@ -42,7 +42,7 @@ Keep decisions in these pure modules and test them. Components only render what 
 Next renders every page to HTML while the site is built. The pages in `app/` and the documentation engine run
 on the server; the interactive parts run in the browser too.
 
-- `@rayscale/frontier` is not marked for the server, so a file that imports a component or a hook
+- `@dotm4x/ui` is not marked for the server, so a file that imports a component or a hook
   from it starts with `'use client'`. Do the same for a file that uses hooks or browser APIs.
 - The server reads `documentation/content/`, compiles the MDX, and hands the result to client components as
   children or serializable props. Keep functions and class instances out of those props.
@@ -108,9 +108,9 @@ in a stylesheet next to the component they style, scoped to site classes.
 From the repository root:
 
 ```sh
-pnpm --filter @frontier/site typecheck
-pnpm --filter @frontier/site test
-pnpm --filter @frontier/site build
+pnpm --filter @dotm4x/ui-site typecheck
+pnpm --filter @dotm4x/ui-site test
+pnpm --filter @dotm4x/ui-site build
 pnpm lint
 pnpm format:check
 ```

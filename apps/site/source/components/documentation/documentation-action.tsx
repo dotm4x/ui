@@ -1,6 +1,6 @@
 'use client'
 
-import { Button } from '@rayscale/frontier'
+import { Button } from '@dotm4x/ui'
 import Link from 'next/link'
 import type { ReactElement, ReactNode } from 'react'
 

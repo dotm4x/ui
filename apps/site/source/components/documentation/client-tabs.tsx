@@ -1,6 +1,6 @@
 'use client'
 
-import { Antigravity, Claude, Codex, Copilot, Cursor, Opencode, Tabs } from '@rayscale/frontier'
+import { Antigravity, Claude, Codex, Copilot, Cursor, Opencode, Tabs } from '@dotm4x/ui'
 import type { ReactElement, ReactNode } from 'react'
 
 const clients = {

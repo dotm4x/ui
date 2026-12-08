@@ -1,4 +1,4 @@
-import { Button, ControlGroup, Select } from '@rayscale/frontier'
+import { Button, ControlGroup, Select } from '@dotm4x/ui'
 
 export default function WithSelect() {
   return (

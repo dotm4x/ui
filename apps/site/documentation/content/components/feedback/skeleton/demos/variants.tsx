@@ -1,4 +1,4 @@
-import { Skeleton } from '@rayscale/frontier'
+import { Skeleton } from '@dotm4x/ui'
 
 export default function Variants() {
   return (

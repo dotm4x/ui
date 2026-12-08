@@ -1,4 +1,4 @@
-import { Timeline } from '@rayscale/frontier'
+import { Timeline } from '@dotm4x/ui'
 
 const tones = ['neutral', 'info', 'success', 'warning', 'danger'] as const
 

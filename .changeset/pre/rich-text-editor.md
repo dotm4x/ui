@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': minor
+'@dotm4x/ui': minor
 ---
 
 Add `RichTextEditor`, an editor of formatted text that reads and writes Markdown, HTML, or JSON,

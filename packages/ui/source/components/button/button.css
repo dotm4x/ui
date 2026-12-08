@@ -1,0 +1,200 @@
+@layer m4x {
+  .m4x-button {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--m4x-spacing-1) * 1.5);
+
+    --m4x-icon-size: 1rem;
+
+    min-height: var(--m4x-control-size-medium);
+    padding: calc(var(--m4x-spacing-1) / 2) var(--m4x-spacing-4);
+
+    border: var(--m4x-border-width) solid transparent;
+    border-radius: var(--m4x-radius-full);
+
+    font-family: var(--m4x-font-family);
+    font-size: var(--m4x-font-size-sm);
+    font-weight: var(--m4x-font-weight-medium);
+    line-height: var(--m4x-line-height-normal);
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+      background-color var(--m4x-duration-fast) var(--m4x-easing-standard),
+      color var(--m4x-duration-fast) var(--m4x-easing-standard),
+      border-color var(--m4x-duration-fast) var(--m4x-easing-standard),
+      box-shadow var(--m4x-duration-fast) var(--m4x-easing-standard),
+      translate var(--m4x-duration-fast) var(--m4x-easing-standard);
+  }
+
+  .m4x-button:focus-visible {
+    outline: var(--m4x-focus-ring-width) solid var(--m4x-color-focus-ring);
+    outline-offset: 0;
+  }
+
+  .m4x-button[aria-invalid='true'] {
+    border-color: var(--m4x-color-danger);
+  }
+
+  .m4x-button:disabled,
+  .m4x-button[aria-disabled='true'] {
+    pointer-events: none;
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .m4x-button__content {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: inherit;
+  }
+  .m4x-button--primary {
+    background: var(--m4x-color-primary);
+    color: var(--m4x-color-on-primary);
+  }
+
+  .m4x-button--primary:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--m4x-color-primary) 80%, transparent);
+  }
+
+  .m4x-button--secondary {
+    background: var(--m4x-color-surface-highlight);
+    color: var(--m4x-color-text);
+  }
+
+  .m4x-button--secondary:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--m4x-color-surface-highlight) 80%, transparent);
+  }
+
+  /* In the dark its inside is a step lighter than the page, so it does not read as a bare ring. */
+  .m4x-button--outline {
+    border-color: light-dark(
+      var(--m4x-color-border),
+      color-mix(in srgb, var(--m4x-color-text) 15%, transparent)
+    );
+    background: light-dark(
+      var(--m4x-color-surface),
+      color-mix(in srgb, var(--m4x-color-text) 9%, transparent)
+    );
+    color: var(--m4x-color-text);
+  }
+
+  .m4x-button--outline:hover:not(:disabled) {
+    background: light-dark(
+      var(--m4x-color-surface-hover),
+      color-mix(in srgb, var(--m4x-color-text) 14%, transparent)
+    );
+  }
+
+  .m4x-button--ghost {
+    background: transparent;
+    color: var(--m4x-color-text);
+  }
+
+  .m4x-button--ghost:hover:not(:disabled) {
+    background: light-dark(
+      var(--m4x-color-surface-hover),
+      color-mix(in srgb, var(--m4x-color-surface-hover) 50%, transparent)
+    );
+  }
+
+  /* A tint of the danger color, not a solid block of it. */
+  .m4x-button--danger {
+    background: light-dark(
+      color-mix(in srgb, var(--m4x-color-danger) 10%, transparent),
+      color-mix(in srgb, var(--m4x-color-danger) 20%, transparent)
+    );
+    color: var(--m4x-color-danger);
+  }
+
+  .m4x-button--danger:hover:not(:disabled) {
+    background: light-dark(
+      color-mix(in srgb, var(--m4x-color-danger) 20%, transparent),
+      color-mix(in srgb, var(--m4x-color-danger) 30%, transparent)
+    );
+  }
+
+  .m4x-button--danger:focus-visible {
+    border-color: color-mix(in srgb, var(--m4x-color-danger) 40%, transparent);
+    outline-color: color-mix(in srgb, var(--m4x-color-danger) 30%, transparent);
+  }
+
+  /* A press nudges it down, as in shadcn/ui. One that opens a popup stays put under it. */
+  .m4x-button:active:not(:disabled, [aria-disabled='true'], [aria-haspopup]) {
+    translate: 0 1px;
+  }
+
+  .m4x-button--small {
+    --m4x-icon-size: 0.875rem;
+
+    gap: var(--m4x-spacing-1);
+    min-height: var(--m4x-control-size-small);
+    padding: 0 calc(var(--m4x-spacing-1) * 2.5);
+    font-size: calc(var(--m4x-font-size-sm) * 0.92);
+  }
+
+  .m4x-button--medium {
+    min-height: var(--m4x-control-size-medium);
+    padding: 0 var(--m4x-spacing-3);
+  }
+
+  .m4x-button--large {
+    min-height: var(--m4x-control-size-large);
+    padding: 0 calc(var(--m4x-spacing-1) * 3.5);
+  }
+
+  /* Less room beside an icon, which brings its own. */
+  .m4x-button--small:has(> .m4x-button__content > svg) {
+    padding-inline: var(--m4x-spacing-2);
+  }
+
+  .m4x-button--medium:has(> .m4x-button__content > svg) {
+    padding-inline: calc(var(--m4x-spacing-1) * 2.5);
+  }
+
+  .m4x-button--large:has(> .m4x-button__content > svg) {
+    padding-inline: var(--m4x-spacing-3);
+  }
+
+  .m4x-button--icon {
+    width: var(--m4x-control-size-medium);
+    min-width: var(--m4x-control-size-medium);
+    min-height: var(--m4x-control-size-medium);
+    padding: 0;
+    aspect-ratio: 1;
+  }
+
+  .m4x-button--icon-small {
+    width: var(--m4x-control-size-small);
+    min-width: var(--m4x-control-size-small);
+    min-height: var(--m4x-control-size-small);
+    padding: 0;
+    aspect-ratio: 1;
+  }
+
+  .m4x-button--icon-large {
+    width: var(--m4x-control-size-large);
+    min-width: var(--m4x-control-size-large);
+    min-height: var(--m4x-control-size-large);
+    padding: 0;
+    aspect-ratio: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-button {
+      transition: none;
+    }
+
+    .m4x-button:active {
+      translate: none;
+    }
+  }
+}

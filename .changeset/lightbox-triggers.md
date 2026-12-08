@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': minor
+'@dotm4x/ui': minor
 ---
 
 Breaking: `Lightbox` no longer takes `items`. Each `Lightbox.Trigger` declares its picture with

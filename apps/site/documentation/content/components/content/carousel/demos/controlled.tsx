@@ -1,4 +1,4 @@
-import { Button, Carousel } from '@rayscale/frontier'
+import { Button, Carousel } from '@dotm4x/ui'
 import { useState } from 'react'
 
 const slides = ['One', 'Two', 'Three', 'Four', 'Five']
@@ -8,10 +8,10 @@ const slide = {
   alignItems: 'center',
   justifyContent: 'center',
   height: '10rem',
-  border: 'var(--frontier-border-width) solid var(--frontier-color-border)',
-  borderRadius: 'var(--frontier-radius-lg)',
-  fontSize: 'var(--frontier-font-size-3xl)',
-  fontWeight: 'var(--frontier-font-weight-semibold)',
+  border: 'var(--m4x-border-width) solid var(--m4x-color-border)',
+  borderRadius: 'var(--m4x-radius-lg)',
+  fontSize: 'var(--m4x-font-size-3xl)',
+  fontWeight: 'var(--m4x-font-weight-semibold)',
 }
 
 export default function Controlled() {

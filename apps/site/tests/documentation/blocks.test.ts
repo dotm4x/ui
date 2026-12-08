@@ -19,7 +19,7 @@ describe('block pages', () => {
     const demo = readFileSync(join(folder, 'demos/default.tsx'), 'utf8')
     const page = readFileSync(join(folder, 'index.mdx'), 'utf8')
     const list = page.split('\n## Components\n')[1] ?? ''
-    const imported = /import \{([^}]*)\} from '@rayscale\/frontier'/.exec(demo)?.[1] ?? ''
+    const imported = /import \{([^}]*)\} from '@dotm4x\/ui'/.exec(demo)?.[1] ?? ''
     const used = imported
       .split(',')
       .map((part) =>

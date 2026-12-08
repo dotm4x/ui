@@ -13,7 +13,7 @@ import {
   DropdownMenu,
   FileText,
   MorphIcon,
-} from '@rayscale/frontier'
+} from '@dotm4x/ui'
 import { type ReactElement, useState } from 'react'
 
 import { sitePath } from '#/site-path.ts'

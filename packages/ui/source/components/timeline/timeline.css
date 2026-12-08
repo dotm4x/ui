@@ -1,0 +1,156 @@
+@layer m4x {
+  .m4x-timeline {
+    --_indicator: var(--m4x-spacing-6);
+    --_gap: var(--m4x-spacing-3);
+
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family);
+    font-size: var(--m4x-font-size-md);
+    list-style: none;
+  }
+
+  .m4x-timeline__item {
+    --_accent: var(--m4x-color-text-subtle);
+
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--_indicator) minmax(0, 1fr);
+    column-gap: var(--_gap);
+    padding-block-end: var(--m4x-spacing-6);
+  }
+
+  .m4x-timeline__item[data-variant='info'] {
+    --_accent: var(--m4x-color-info);
+  }
+
+  .m4x-timeline__item[data-variant='success'] {
+    --_accent: var(--m4x-color-success);
+  }
+
+  .m4x-timeline__item[data-variant='warning'] {
+    --_accent: var(--m4x-color-warning);
+  }
+
+  .m4x-timeline__item[data-variant='danger'] {
+    --_accent: var(--m4x-color-danger);
+  }
+
+  .m4x-timeline__item:last-child {
+    padding-block-end: 0;
+  }
+
+  /* The line runs from under the indicator to the next one. */
+  .m4x-timeline__item:not(:last-child)::before {
+    position: absolute;
+    inset-block: calc(var(--_indicator) + var(--m4x-spacing-1)) var(--m4x-spacing-1);
+    inset-inline-start: calc((var(--_indicator) - var(--m4x-border-width-subtle)) / 2);
+    inline-size: var(--m4x-border-width-subtle);
+    background: var(--m4x-color-border);
+    content: '';
+  }
+
+  .m4x-timeline__indicator {
+    display: inline-flex;
+    grid-column: 1;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    inline-size: var(--_indicator);
+    block-size: var(--_indicator);
+    color: var(--_accent);
+  }
+
+  /* With no content, the indicator is a dot. */
+  .m4x-timeline__indicator:empty::before {
+    inline-size: var(--m4x-spacing-3);
+    block-size: var(--m4x-spacing-3);
+    border-radius: var(--m4x-radius-full);
+    background: var(--_accent);
+    content: '';
+  }
+
+  /* With an icon, it is a circle around it. */
+  .m4x-timeline__indicator:not(:empty) {
+    border: var(--m4x-border-width-subtle) solid var(--_accent);
+    border-radius: var(--m4x-radius-full);
+    background: var(--m4x-color-surface);
+  }
+
+  .m4x-timeline__indicator > :where(svg) {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+
+  .m4x-timeline__content {
+    display: flex;
+    grid-column: 2;
+    flex-direction: column;
+    gap: var(--m4x-spacing-1);
+    min-inline-size: 0;
+  }
+
+  .m4x-timeline__title {
+    margin: 0;
+    color: var(--m4x-color-text);
+    font-size: inherit;
+    font-weight: var(--m4x-font-weight-semibold);
+    /* The title lines up with the middle of the indicator. */
+    line-height: var(--_indicator);
+  }
+
+  .m4x-timeline__time {
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-sm);
+    line-height: var(--m4x-line-height-normal);
+  }
+
+  .m4x-timeline__description {
+    margin: 0;
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-sm);
+    line-height: var(--m4x-line-height-relaxed);
+  }
+
+  /* Horizontal: the events sit side by side, with the indicator above its text. */
+  .m4x-timeline[data-orientation='horizontal'] {
+    flex-direction: row;
+  }
+
+  .m4x-timeline[data-orientation='horizontal'] .m4x-timeline__item {
+    flex: 1 1 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--_indicator) auto;
+    row-gap: var(--m4x-spacing-2);
+    padding-block-end: 0;
+    padding-inline-end: var(--m4x-spacing-4);
+  }
+
+  .m4x-timeline[data-orientation='horizontal'] .m4x-timeline__item:last-child {
+    padding-inline-end: 0;
+  }
+
+  /* The line runs from beside the indicator to the next one. */
+  .m4x-timeline[data-orientation='horizontal'] .m4x-timeline__item:not(:last-child)::before {
+    inset-block: calc((var(--_indicator) - var(--m4x-border-width-subtle)) / 2) auto;
+    inset-inline: calc(var(--_indicator) + var(--m4x-spacing-1)) var(--m4x-spacing-1);
+    inline-size: auto;
+    block-size: var(--m4x-border-width-subtle);
+  }
+
+  .m4x-timeline[data-orientation='horizontal'] .m4x-timeline__indicator,
+  .m4x-timeline[data-orientation='horizontal'] .m4x-timeline__content {
+    grid-column: 1;
+  }
+
+  .m4x-timeline[data-orientation='horizontal'] .m4x-timeline__content {
+    grid-row: 2;
+  }
+
+  .m4x-timeline[data-orientation='horizontal'] .m4x-timeline__title {
+    line-height: var(--m4x-line-height-tight);
+  }
+}

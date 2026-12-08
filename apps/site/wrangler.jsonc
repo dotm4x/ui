@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "frontier",
+  "name": "dotm4x-ui",
   "compatibility_date": "2026-12-01",
   // Only static files: no code of ours runs for them.
   "assets": { "directory": ".assets", "not_found_handling": "404-page" },
@@ -8,12 +8,10 @@
   "workers_dev": true,
   "env": {
     "production": {
-      "name": "frontier",
+      "name": "dotm4x-ui",
       "workers_dev": false,
-      "routes": [
-        { "pattern": "rayscale.online/frontier", "zone_name": "rayscale.online" },
-        { "pattern": "rayscale.online/frontier/*", "zone_name": "rayscale.online" },
-      ],
+      // The whole subdomain is the site; the MCP server takes `/mcp` on it with a route of its own.
+      "routes": [{ "pattern": "ui.dotm4x.com", "custom_domain": true }],
     },
   },
 }

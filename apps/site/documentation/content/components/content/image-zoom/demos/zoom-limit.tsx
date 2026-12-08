@@ -1,4 +1,4 @@
-import { ImageZoom } from '@rayscale/frontier'
+import { ImageZoom } from '@dotm4x/ui'
 import { useState } from 'react'
 
 const picture =

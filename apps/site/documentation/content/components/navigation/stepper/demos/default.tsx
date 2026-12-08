@@ -1,9 +1,9 @@
-import { Stepper } from '@rayscale/frontier'
+import { Stepper } from '@dotm4x/ui'
 
 const panel = {
   padding: '1rem',
-  border: 'var(--frontier-border-width-subtle) solid var(--frontier-color-border)',
-  borderRadius: 'var(--frontier-radius-lg)',
+  border: 'var(--m4x-border-width-subtle) solid var(--m4x-color-border)',
+  borderRadius: 'var(--m4x-radius-lg)',
 }
 
 export default function Default() {

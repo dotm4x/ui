@@ -156,7 +156,7 @@ export function findIcons(content: Content, query: string, limit = 12): IconMatc
     .map(({ icon }) => ({
       component: icon.component,
       description: icon.description,
-      import: `import { ${icon.component} } from '@rayscale/frontier'`,
+      import: `import { ${icon.component} } from '@dotm4x/ui'`,
     }))
 }
 

@@ -1,0 +1,39 @@
+@layer m4x {
+  .m4x-choice-picker__previews {
+    display: flex;
+    flex: none;
+  }
+
+  .m4x-choice-picker__preview {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    inline-size: var(--m4x-spacing-8);
+    block-size: var(--m4x-spacing-8);
+  }
+
+  .m4x-choice-picker__preview + .m4x-choice-picker__preview {
+    margin-inline-start: calc(var(--m4x-spacing-2) * -1);
+  }
+
+  .m4x-choice-picker__preview > * {
+    max-inline-size: 100%;
+    max-block-size: 100%;
+  }
+
+  .m4x-choice-picker__dialog .m4x-choice-grid__item {
+    align-items: center;
+    text-align: center;
+  }
+
+  .m4x-choice-picker__previews {
+    align-items: center;
+  }
+
+  .m4x-choice-picker__more {
+    margin-inline-start: var(--m4x-spacing-1);
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-sm);
+    font-weight: var(--m4x-font-weight-semibold);
+  }
+}

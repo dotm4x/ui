@@ -1,8 +1,8 @@
-import { Avatar } from '@rayscale/frontier'
+import { Avatar } from '@dotm4x/ui'
 
 export default function Badges() {
   return (
-    <div style={{ display: 'flex', gap: 'var(--frontier-spacing-6)' }}>
+    <div style={{ display: 'flex', gap: 'var(--m4x-spacing-6)' }}>
       <Avatar size="large">
         <Avatar.Fallback>AM</Avatar.Fallback>
         <Avatar.Badge dot aria-label="Online" variant="success" />

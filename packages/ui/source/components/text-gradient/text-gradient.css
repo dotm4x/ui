@@ -1,0 +1,26 @@
+@layer m4x {
+  .m4x-text-gradient {
+    background: linear-gradient(
+        90deg,
+        var(--_colors, var(--m4x-color-info), var(--m4x-color-danger), var(--m4x-color-info))
+      )
+      0 0 / 200% 100%;
+    background-clip: text;
+    color: transparent;
+    box-decoration-break: clone;
+    animation: m4x-text-gradient-slide var(--_time) linear infinite;
+    animation-play-state: var(--_state, running);
+  }
+
+  @keyframes m4x-text-gradient-slide {
+    to {
+      background-position: -200% 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-text-gradient {
+      animation: none;
+    }
+  }
+}

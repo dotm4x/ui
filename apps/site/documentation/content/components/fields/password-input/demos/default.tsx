@@ -1,4 +1,4 @@
-import { PasswordInput } from '@rayscale/frontier'
+import { PasswordInput } from '@dotm4x/ui'
 
 export default function Default() {
   return <PasswordInput label="Password" />

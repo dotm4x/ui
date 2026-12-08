@@ -1,4 +1,4 @@
-import { Button, Card, Checkbox, Input, InputOTP, PasswordInput, Tabs } from '@rayscale/frontier'
+import { Button, Card, Checkbox, Input, InputOTP, PasswordInput, Tabs } from '@dotm4x/ui'
 import { type SyntheticEvent, useState } from 'react'
 
 // The same frame as the sidebar examples. Full screen, it has no edges.
@@ -6,15 +6,15 @@ const frame = {
   display: 'flex',
   inlineSize: '100%',
   blockSize: 'var(--block-height, 40rem)',
-  border: 'var(--block-border, var(--frontier-border-width) solid var(--frontier-color-border))',
-  borderRadius: 'var(--block-radius, var(--frontier-radius-lg))',
+  border: 'var(--block-border, var(--m4x-border-width) solid var(--m4x-color-border))',
+  borderRadius: 'var(--block-radius, var(--m4x-radius-lg))',
   overflow: 'auto',
 }
 
 const column = {
   display: 'flex',
   flexDirection: 'column',
-  gap: 'var(--frontier-spacing-4)',
+  gap: 'var(--m4x-spacing-4)',
 } as const
 
 export default function SignIn() {

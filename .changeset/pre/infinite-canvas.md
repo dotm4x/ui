@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': minor
+'@dotm4x/ui': minor
 ---
 
 Add `InfiniteCanvas` and `useInfiniteCanvas`: a surface to pan and zoom what is on it, with a

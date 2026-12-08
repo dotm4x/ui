@@ -2,11 +2,11 @@ import type { Theme } from './theme.ts'
 
 function accent(light: string, dark: string, onDark: string): Pick<Theme, 'dark' | 'light'> {
   const set = (color: string, on: string, toward: string) => ({
-    '--frontier-color-primary': color,
-    '--frontier-color-on-primary': on,
-    '--frontier-color-primary-hover': `color-mix(in srgb, ${color}, ${toward} 12%)`,
-    '--frontier-color-primary-active': `color-mix(in srgb, ${color}, ${toward} 24%)`,
-    '--frontier-color-focus': color,
+    '--m4x-color-primary': color,
+    '--m4x-color-on-primary': on,
+    '--m4x-color-primary-hover': `color-mix(in srgb, ${color}, ${toward} 12%)`,
+    '--m4x-color-primary-active': `color-mix(in srgb, ${color}, ${toward} 24%)`,
+    '--m4x-color-focus': color,
   })
 
   return { light: set(light, '#ffffff', 'black'), dark: set(dark, onDark, 'white') }
@@ -49,7 +49,7 @@ export function withAccent(theme: Theme, colors: Pick<Theme, 'dark' | 'light'>):
 
 function scale(prefix: string, names: readonly string[], values: readonly string[]) {
   return Object.fromEntries(
-    names.map((name, index) => [`--frontier-${prefix}-${name}`, values[index] ?? '0']),
+    names.map((name, index) => [`--m4x-${prefix}-${name}`, values[index] ?? '0']),
   )
 }
 
@@ -60,7 +60,7 @@ const heights = (values: readonly string[]) =>
 const durations = (values: readonly string[]) =>
   scale('duration', ['fast', 'base', 'medium', 'slow', 'enter', 'exit'], values)
 
-/** A quick choice: the variables each of its answers sets. An empty answer is Frontier's own. */
+/** A quick choice: the variables each of its answers sets. An empty answer is dotm4x/ui's own. */
 export interface Choice {
   label: string
   options: readonly { label: string; value: string; tokens: { [token: string]: string } }[]
@@ -91,17 +91,17 @@ export const typefaces: Choice = {
     {
       label: 'System',
       value: 'system',
-      tokens: { '--frontier-font-family': 'system-ui, sans-serif' },
+      tokens: { '--m4x-font-family': 'system-ui, sans-serif' },
     },
     {
       label: 'Serif',
       value: 'serif',
-      tokens: { '--frontier-font-family': "'Iowan Old Style', Georgia, serif" },
+      tokens: { '--m4x-font-family': "'Iowan Old Style', Georgia, serif" },
     },
     {
       label: 'Mono',
       value: 'mono',
-      tokens: { '--frontier-font-family': 'var(--frontier-font-family-mono)' },
+      tokens: { '--m4x-font-family': 'var(--m4x-font-family-mono)' },
     },
   ],
 }
@@ -131,9 +131,9 @@ export const shadows: Choice = {
         'shadow',
         ['sm', 'md', 'lg'],
         [
-          '0 2px 4px var(--frontier-color-shadow-strong)',
-          '0 6px 16px var(--frontier-color-shadow-strong)',
-          '0 16px 40px var(--frontier-color-shadow-strong)',
+          '0 2px 4px var(--m4x-color-shadow-strong)',
+          '0 6px 16px var(--m4x-color-shadow-strong)',
+          '0 16px 40px var(--m4x-color-shadow-strong)',
         ],
       ),
     },
@@ -207,7 +207,7 @@ function entry(description: string, tags: readonly string[], theme: Theme): Cata
 
 /** The themes the site offers. They are written here: there is nothing to upload to yet. */
 export const catalog: readonly CatalogTheme[] = [
-  entry('The theme Frontier ships with.', ['Minimal'], preset('frontier', 'Ink', [])),
+  entry('The theme dotm4x/ui ships with.', ['Minimal'], preset('m4x', 'Ink', [])),
   entry(
     'A calm blue for products people keep open.',
     ['Minimal', 'Calm'],

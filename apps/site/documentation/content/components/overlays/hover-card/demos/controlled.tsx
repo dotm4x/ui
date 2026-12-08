@@ -1,4 +1,4 @@
-import { Button, HoverCard, Link } from '@rayscale/frontier'
+import { Button, HoverCard, Link } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Controlled() {

@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': patch
+'@dotm4x/ui': patch
 ---
 
 A multi-line Mentions input is no longer a pill, a Card without padding has tighter corners so they do

@@ -7,7 +7,7 @@ import {
   PhoneInput,
   Separator,
   Stepper,
-} from '@rayscale/frontier'
+} from '@dotm4x/ui'
 import { type SyntheticEvent, useState } from 'react'
 
 const products = [
@@ -28,15 +28,15 @@ const money = (value: number) => `$${value.toFixed(2)}`
 const frame = {
   inlineSize: '100%',
   blockSize: 'var(--block-height, 40rem)',
-  border: 'var(--block-border, var(--frontier-border-width) solid var(--frontier-color-border))',
-  borderRadius: 'var(--block-radius, var(--frontier-radius-lg))',
+  border: 'var(--block-border, var(--m4x-border-width) solid var(--m4x-color-border))',
+  borderRadius: 'var(--block-radius, var(--m4x-radius-lg))',
   overflow: 'auto',
 }
 
 const column = {
   display: 'flex',
   flexDirection: 'column',
-  gap: 'var(--frontier-spacing-4)',
+  gap: 'var(--m4x-spacing-4)',
 } as const
 
 export default function Checkout() {
@@ -84,10 +84,10 @@ export default function Checkout() {
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'flex-start',
-          gap: 'var(--frontier-spacing-8)',
+          gap: 'var(--m4x-spacing-8)',
           maxInlineSize: '56rem',
           marginInline: 'auto',
-          padding: 'var(--frontier-spacing-6)',
+          padding: 'var(--m4x-spacing-6)',
         }}
       >
         <form onSubmit={next} style={{ ...column, flex: '2 1 18rem', minInlineSize: 0 }}>

@@ -1,4 +1,4 @@
-import { PhoneInput } from '@rayscale/frontier'
+import { PhoneInput } from '@dotm4x/ui'
 
 export default function Demo() {
   return (

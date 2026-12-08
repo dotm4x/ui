@@ -1,0 +1,67 @@
+import { type CSSProperties, type ReactElement, useMemo } from 'react'
+
+import type { CssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
+import { useLocale } from '../../internal/i18n/context.js'
+
+import { createPieces, resolveDigitGlyphs } from './helpers/digits.js'
+import { NumberFlowDigit } from './parts/digit.js'
+import type { NumberFlowProps } from './types.js'
+
+import './number-flow.css'
+import '../../internal/styles/visually-hidden.css'
+
+export type { NumberFlowProps } from './types.js'
+
+/**
+ * Displays a number that rolls digit by digit when its value changes. The
+ * formatted value is exposed to assistive technology once, and the animated
+ * digits are hidden from it, so intermediate frames are never announced.
+ *
+ * Formatting uses `Intl.NumberFormat`. Grouping, decimal separators, currency,
+ * and percent signs stay static. The initial value renders without animation,
+ * and reduced-motion users get an immediate change.
+ */
+export function NumberFlow({
+  value,
+  format,
+  locale: localeProp,
+  duration,
+  className,
+  style,
+  ...props
+}: NumberFlowProps): ReactElement {
+  const providedLocale = useLocale()
+  const locale = localeProp ?? providedLocale
+  const { formatter, glyphs } = useMemo(
+    () => ({
+      formatter: new Intl.NumberFormat(locale, format),
+      glyphs: resolveDigitGlyphs(locale),
+    }),
+    [locale, format],
+  )
+
+  const formatted = formatter.format(value)
+  const pieces = createPieces(formatter.formatToParts(value), glyphs)
+
+  const classes = ['m4x-number-flow', className].filter(Boolean).join(' ')
+
+  const inlineStyle: CSSProperties & CssCustomProperties = { ...style }
+  if (duration !== undefined) {
+    inlineStyle['--_number-flow-duration'] = `${String(duration)}ms`
+  }
+
+  return (
+    <span {...props} className={classes} style={inlineStyle}>
+      <span className="m4x-number-flow__sr-only m4x-visually-hidden">{formatted}</span>
+      <span className="m4x-number-flow__visual" aria-hidden="true">
+        {pieces.map((piece) =>
+          piece.kind === 'digit' ? (
+            <NumberFlowDigit key={piece.key} digit={piece.digit} glyphs={piece.glyphs} />
+          ) : (
+            <span key={piece.key}>{piece.text}</span>
+          ),
+        )}
+      </span>
+    </span>
+  )
+}

@@ -1,4 +1,4 @@
-import { Button, ImageZoom } from '@rayscale/frontier'
+import { Button, ImageZoom } from '@dotm4x/ui'
 import { useState } from 'react'
 
 const mountains =
@@ -8,7 +8,7 @@ const thumbnail = {
   display: 'block',
   width: '16rem',
   height: 'auto',
-  borderRadius: 'var(--frontier-radius-md)',
+  borderRadius: 'var(--m4x-radius-md)',
 } as const
 
 export default function Controlled() {

@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': minor
+'@dotm4x/ui': minor
 ---
 
 Breaking: `Tour` takes `Tour.Step` children instead of the `steps` prop. A step's `description` is now

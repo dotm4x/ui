@@ -1,4 +1,4 @@
-import { Input, Popover } from '@rayscale/frontier'
+import { Input, Popover } from '@dotm4x/ui'
 
 export default function WithForm() {
   return (

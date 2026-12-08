@@ -1,4 +1,4 @@
-import { Bell, Home, Sidebar } from '@rayscale/frontier'
+import { Bell, Home, Sidebar } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Demo() {
@@ -40,9 +40,7 @@ export default function Demo() {
           <Sidebar.Trigger />
         </Sidebar.Footer>
         <Sidebar.Inset>
-          <main style={{ padding: 'var(--frontier-spacing-6)' }}>
-            {open ? 'Open' : 'Collapsed'}
-          </main>
+          <main style={{ padding: 'var(--m4x-spacing-6)' }}>{open ? 'Open' : 'Collapsed'}</main>
         </Sidebar.Inset>
       </Sidebar>
     </div>

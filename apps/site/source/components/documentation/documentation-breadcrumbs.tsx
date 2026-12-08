@@ -1,6 +1,6 @@
 'use client'
 
-import { Breadcrumb } from '@rayscale/frontier'
+import { Breadcrumb } from '@dotm4x/ui'
 import { usePathname } from 'next/navigation'
 import type { ReactElement } from 'react'
 

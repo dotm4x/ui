@@ -1,5 +1,5 @@
-import * as frontier from '@rayscale/frontier'
-import type { IconComponent, IconMetadata } from '@rayscale/frontier'
+import * as ui from '@dotm4x/ui'
+import type { IconComponent, IconMetadata } from '@dotm4x/ui'
 
 /** A catalog entry combining public icon metadata with its component. */
 export interface IconCatalogEntry {
@@ -15,7 +15,7 @@ export interface IconCatalogEntry {
   searchText: string
 }
 
-const library: { [name: string]: unknown } = frontier
+const library: { [name: string]: unknown } = ui
 
 function isIconComponent(value: unknown): value is IconComponent {
   return typeof value === 'object' && value !== null && 'iconNode' in value
@@ -53,7 +53,7 @@ function toCatalogEntry(metadata: IconMetadata, iconComponent: IconComponent): I
 }
 
 /** Every icon the package exports, sorted by its kebab-case name. */
-export const iconCatalog: IconCatalogEntry[] = frontier.iconMetadata.flatMap((metadata) => {
+export const iconCatalog: IconCatalogEntry[] = ui.iconMetadata.flatMap((metadata) => {
   const iconComponent = getIconComponent(metadata)
 
   return iconComponent ? [toCatalogEntry(metadata, iconComponent)] : []
@@ -102,7 +102,7 @@ export function toSvgMarkup(entry: IconCatalogEntry): string {
 
 /** The import statement that brings one icon into a project. */
 export function toImportStatement(entry: IconCatalogEntry): string {
-  return `import { ${entry.component} } from '@rayscale/frontier'`
+  return `import { ${entry.component} } from '@dotm4x/ui'`
 }
 
 /** The JSX element for one icon. */

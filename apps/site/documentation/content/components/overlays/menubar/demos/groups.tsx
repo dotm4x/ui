@@ -1,4 +1,4 @@
-import { Copy, Download, FileText, Menubar, Trash } from '@rayscale/frontier'
+import { Copy, Download, FileText, Menubar, Trash } from '@dotm4x/ui'
 
 export default function Groups() {
   return (

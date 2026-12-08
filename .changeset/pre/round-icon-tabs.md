@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': minor
+'@dotm4x/ui': minor
 ---
 
 A tab of `Tabs` that holds only an icon or an emoji is now a circle. The category tabs of

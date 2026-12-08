@@ -1,6 +1,6 @@
 'use client'
 
-import { Card } from '@rayscale/frontier'
+import { Card } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import { renderSidebarIcon } from '#/documentation/icons.tsx'

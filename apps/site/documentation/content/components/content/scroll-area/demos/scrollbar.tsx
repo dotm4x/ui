@@ -1,4 +1,4 @@
-import { ScrollArea } from '@rayscale/frontier'
+import { ScrollArea } from '@dotm4x/ui'
 
 export default function Scrollbar() {
   return (

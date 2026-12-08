@@ -1,0 +1,29 @@
+@layer m4x {
+  .m4x-text-roll__letters {
+    display: inline-flex;
+    overflow: hidden;
+    line-height: 1.25;
+    vertical-align: bottom;
+    white-space: pre;
+  }
+
+  /* Each letter has its twin right under it. */
+  .m4x-text-roll__letter {
+    text-shadow: 0 1.25em currentColor;
+    transition: translate var(--m4x-duration-medium) var(--m4x-easing-standard)
+      calc(var(--_at) * 25ms);
+  }
+
+  :where(a, button):is(:hover, :focus-visible) .m4x-text-roll__letter,
+  .m4x-text-roll:hover .m4x-text-roll__letter {
+    translate: 0 -1.25em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-text-roll__letter {
+      transition: none;
+      text-shadow: none;
+      translate: none !important;
+    }
+  }
+}

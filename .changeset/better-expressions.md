@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': minor
+'@dotm4x/ui': minor
 ---
 
 Happy, Sad, Unsure, Thinking, Mad and Love are redrawn, and Laughing, Crying, Sleeping, Starstruck,

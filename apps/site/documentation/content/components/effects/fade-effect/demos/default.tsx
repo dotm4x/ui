@@ -1,4 +1,4 @@
-import { Button, Card, FadeEffect, RotateCcw } from '@rayscale/frontier'
+import { Button, Card, FadeEffect, RotateCcw } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Default() {

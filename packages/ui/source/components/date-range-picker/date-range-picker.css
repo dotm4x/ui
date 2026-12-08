@@ -1,0 +1,66 @@
+@layer m4x {
+  .m4x-date-range-picker {
+    display: flex;
+    align-items: center;
+    gap: var(--m4x-spacing-2);
+    width: 100%;
+    min-width: 0;
+  }
+  .m4x-date-range-picker__trigger {
+    min-width: 0;
+  }
+
+  .m4x-date-range-picker__value {
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--m4x-font-weight-medium);
+  }
+
+  .m4x-date-range-picker__value[data-placeholder] {
+    font-weight: var(--m4x-font-weight-regular);
+  }
+
+  .m4x-date-range-picker__separator {
+    color: var(--m4x-color-text-muted);
+  }
+
+  .m4x-date-range-picker__clear {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: var(--m4x-control-size-large);
+    height: var(--m4x-control-size-large);
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--m4x-radius-lg);
+    background: transparent;
+    color: var(--m4x-color-text-muted);
+    cursor: pointer;
+    transition:
+      background-color var(--m4x-duration-fast) var(--m4x-easing-standard),
+      color var(--m4x-duration-fast) var(--m4x-easing-standard);
+  }
+
+  .m4x-date-range-picker__clear:hover {
+    background: var(--m4x-color-surface-hover);
+    color: var(--m4x-color-text);
+  }
+
+  .m4x-date-range-picker__clear:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 var(--m4x-focus-ring-width) var(--m4x-color-focus-ring);
+  }
+
+  .m4x-date-range-picker__clear > :where(svg) {
+    width: 1.125em;
+    height: 1.125em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-date-range-picker__clear {
+      transition: none;
+    }
+  }
+}

@@ -1,4 +1,4 @@
-import { CheckCircle, CircleX, Info, Timeline, TriangleAlert } from '@rayscale/frontier'
+import { CheckCircle, CircleX, Info, Timeline, TriangleAlert } from '@dotm4x/ui'
 
 export default function Icons() {
   return (

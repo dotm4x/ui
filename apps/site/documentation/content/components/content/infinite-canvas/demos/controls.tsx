@@ -1,4 +1,4 @@
-import { Button, Card, InfiniteCanvas, useInfiniteCanvas } from '@rayscale/frontier'
+import { Button, Card, InfiniteCanvas, useInfiniteCanvas } from '@dotm4x/ui'
 
 function Half() {
   const { zoomTo } = useInfiniteCanvas()

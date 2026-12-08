@@ -1,11 +1,11 @@
 'use client'
 
-import { Button, CopyButton } from '@rayscale/frontier'
+import { Button, CopyButton } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import { sitePath } from '#/site-path.ts'
 
-const install = 'pnpm add @rayscale/frontier'
+const install = 'pnpm add @dotm4x/ui'
 
 export function Hero(): ReactElement {
   return (

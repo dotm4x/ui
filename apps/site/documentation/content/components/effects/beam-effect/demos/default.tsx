@@ -1,4 +1,4 @@
-import { BeamEffect } from '@rayscale/frontier'
+import { BeamEffect } from '@dotm4x/ui'
 
 export default function Default() {
   return (

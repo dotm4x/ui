@@ -1,4 +1,4 @@
-import { Button, Card, InfiniteCanvas } from '@rayscale/frontier'
+import { Button, Card, InfiniteCanvas } from '@dotm4x/ui'
 
 export default function Default() {
   return (

@@ -1,6 +1,6 @@
 'use client'
 
-import { Badge, ChoiceGrid, ControlGroup, Input, Select } from '@rayscale/frontier'
+import { Badge, ChoiceGrid, ControlGroup, Input, Select } from '@dotm4x/ui'
 import Link from 'next/link'
 import { type ReactElement, useMemo, useState } from 'react'
 
@@ -30,7 +30,7 @@ function IconDetail({ entry }: { entry: IconCatalogEntry }): ReactElement {
         </p>
         <HighlightedCode
           language="tsx"
-          code={`import { ${entry.component} } from '@rayscale/frontier'\n\n<${entry.component} />`}
+          code={`import { ${entry.component} } from '@dotm4x/ui'\n\n<${entry.component} />`}
         />
       </div>
     </section>

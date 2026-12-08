@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': minor
+'@dotm4x/ui': minor
 ---
 
 Fields and Select triggers are filled pills with no border until focused or invalid, and cards have

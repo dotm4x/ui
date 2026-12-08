@@ -1,4 +1,4 @@
-import { Field } from '@rayscale/frontier'
+import { Field } from '@dotm4x/ui'
 
 export default function CustomControl() {
   return (

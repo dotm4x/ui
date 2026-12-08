@@ -1,4 +1,4 @@
-import { Smile, Tabs } from '@rayscale/frontier'
+import { Smile, Tabs } from '@dotm4x/ui'
 
 export default function Icons() {
   return (

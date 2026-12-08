@@ -1,4 +1,4 @@
-import { Button, Dialog } from '@rayscale/frontier'
+import { Button, Dialog } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Controlled() {

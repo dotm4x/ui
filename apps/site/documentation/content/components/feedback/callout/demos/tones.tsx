@@ -1,4 +1,4 @@
-import { Callout, Check, CircleX, Info, TriangleAlert } from '@rayscale/frontier'
+import { Callout, Check, CircleX, Info, TriangleAlert } from '@dotm4x/ui'
 
 export default function Tones() {
   return (

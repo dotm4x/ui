@@ -1,6 +1,6 @@
 'use client'
 
-import { ChoiceGrid } from '@rayscale/frontier'
+import { ChoiceGrid } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import { sitePath } from '#/site-path.ts'

@@ -1,4 +1,4 @@
-import { MentionsInput } from '@rayscale/frontier'
+import { MentionsInput } from '@dotm4x/ui'
 import { useState } from 'react'
 
 const people = [

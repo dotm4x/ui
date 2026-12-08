@@ -1,4 +1,4 @@
-import type { Theme } from '@frontier/themes/theme'
+import type { Theme } from '@dotm4x/ui-themes/theme'
 
 export interface History {
   past: readonly Theme[]

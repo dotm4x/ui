@@ -1,4 +1,4 @@
-import { Disclosure } from '@rayscale/frontier'
+import { Disclosure } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Controlled() {

@@ -1,4 +1,4 @@
-import { Button } from '@rayscale/frontier'
+import { Button } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import type { ExampleProps } from '../types.ts'

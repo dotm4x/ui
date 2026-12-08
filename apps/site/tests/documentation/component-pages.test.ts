@@ -30,9 +30,9 @@ describe('similarPages', () => {
 
 describe('installationOf', () => {
   it('adds the optional packages only to the component that needs them', () => {
-    expect(installationOf(date).commands.npm).toBe('npm install @rayscale/frontier')
+    expect(installationOf(date).commands.npm).toBe('npm install @dotm4x/ui')
     expect(installationOf(page('content', 'model-viewer')).commands.npm).toBe(
-      'npm install @rayscale/frontier @google/model-viewer three',
+      'npm install @dotm4x/ui @google/model-viewer three',
     )
   })
 })

@@ -1,6 +1,6 @@
 // The group already says these, so the row does not repeat them.
 const said =
-  /^--frontier-(?:color-|radius-|spacing-|font-size-|font-weight-|line-height-|duration-|easing-|shadow-|blur-)?/
+  /^--m4x-(?:color-|radius-|spacing-|font-size-|font-weight-|line-height-|duration-|easing-|shadow-|blur-)?/
 
 /** A variable as a person would call it. */
 export function tokenLabel(name: string): string {

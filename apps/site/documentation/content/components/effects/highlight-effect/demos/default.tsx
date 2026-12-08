@@ -1,4 +1,4 @@
-import { Button, HighlightEffect } from '@rayscale/frontier'
+import { Button, HighlightEffect } from '@dotm4x/ui'
 
 export default function Default() {
   return (

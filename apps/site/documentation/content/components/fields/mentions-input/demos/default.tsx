@@ -1,4 +1,4 @@
-import { MentionsInput } from '@rayscale/frontier'
+import { MentionsInput } from '@dotm4x/ui'
 
 const people = [
   { id: 'ana', label: 'Ana García', description: 'ana@example.com', insert: '@ana' },

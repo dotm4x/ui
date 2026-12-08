@@ -1,4 +1,4 @@
-import { TableOfContents } from '@rayscale/frontier'
+import { TableOfContents } from '@dotm4x/ui'
 
 export default function RightSide() {
   return (

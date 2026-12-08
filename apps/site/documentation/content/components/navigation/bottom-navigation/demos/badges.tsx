@@ -1,4 +1,4 @@
-import { Bell, BottomNavigation, Home, UserRound } from '@rayscale/frontier'
+import { Bell, BottomNavigation, Home, UserRound } from '@dotm4x/ui'
 
 export default function Badges() {
   return (

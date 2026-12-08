@@ -1,7 +1,7 @@
 'use client'
 
-import * as library from '@rayscale/frontier'
-import { Button, Command, type IconComponent, iconMetadata, Search } from '@rayscale/frontier'
+import * as library from '@dotm4x/ui'
+import { Button, Command, type IconComponent, iconMetadata, Search } from '@dotm4x/ui'
 import { useRouter } from 'next/navigation'
 import { type ReactElement, type ReactNode, useMemo, useState } from 'react'
 

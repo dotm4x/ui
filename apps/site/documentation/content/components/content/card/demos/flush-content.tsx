@@ -1,4 +1,4 @@
-import { Card, ScrollArea } from '@rayscale/frontier'
+import { Card, ScrollArea } from '@dotm4x/ui'
 
 export default function FlushContent() {
   return (

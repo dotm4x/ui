@@ -1,4 +1,4 @@
-import { Menubar, Shortcut } from '@rayscale/frontier'
+import { Menubar, Shortcut } from '@dotm4x/ui'
 
 export default function Default() {
   return (

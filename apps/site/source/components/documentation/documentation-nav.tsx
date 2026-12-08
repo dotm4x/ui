@@ -1,6 +1,6 @@
 'use client'
 
-import { Button, PanelLeft, Sheet, Tree, type TreeNode } from '@rayscale/frontier'
+import { Button, PanelLeft, Sheet, Tree, type TreeNode } from '@dotm4x/ui'
 import { usePathname } from 'next/navigation'
 import { type ReactElement, useMemo, useState } from 'react'
 

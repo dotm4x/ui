@@ -1,0 +1,166 @@
+import { ScrollArea as BaseScrollArea } from '@base-ui/react/scroll-area'
+import {
+  type CSSProperties,
+  forwardRef,
+  type HTMLAttributes,
+  type ReactNode,
+  useCallback,
+  useRef,
+} from 'react'
+
+import { useScrollBlur } from './use-scroll-blur.js'
+
+import './scroll-area.css'
+
+export type ScrollAreaOrientation = 'vertical' | 'horizontal' | 'both'
+
+/** Controls which custom scrollbar orientations are displayed. */
+export type ScrollAreaScrollbar = 'none' | 'vertical' | 'horizontal' | 'both' | 'auto'
+
+/**
+ * `none` shows no edge indicator, `fade` fades the content at edges with hidden content,
+ * and `blur` fades them too, while each item blurs and shrinks as it nears one.
+ */
+export type ScrollAreaEdgeEffect = 'none' | 'fade' | 'blur'
+
+export type ScrollAreaProps = Omit<HTMLAttributes<HTMLDivElement>, 'className' | 'style'> & {
+  /**
+   * Axes that can scroll. Overflow on the other axis is clipped. Defaults to `vertical`.
+   * @default `'vertical'`
+   */
+  orientation?: ScrollAreaOrientation | undefined
+  /**
+   * Which custom scrollbar orientations to show. Defaults to `none`.
+   * Orientation options are limited to the axes enabled by `orientation`.
+   * `auto` shows those bars on hover or while scrolling; legacy `visible` shows
+   * both enabled axes and `hidden` is equivalent to `none`.
+   * @default `'none'`
+   */
+  scrollbar?: ScrollAreaScrollbar | undefined
+  /**
+   * Edge indicator for the sides that have hidden content in the scroll direction. Defaults to `none`.
+   * @default `'none'`
+   */
+  edgeEffect?: ScrollAreaEdgeEffect | undefined
+  /**
+   * Length of the edge effect, such as `"24px"`. Defaults to `24px`, or `40px` for `blur`.
+   * @default `'24px'`
+   */
+  edgeEffectSize?: string | undefined
+  /** Applied to the root wrapper. */
+  className?: string | undefined
+  /** Applied to the root wrapper. */
+  style?: CSSProperties | undefined
+  /**
+   * The scrolling content.
+   */
+  children?: ReactNode | undefined
+}
+
+/**
+ * A native scrollable region with optional custom scrollbars.
+ * `className` and `style` apply to the root wrapper.
+ * All other HTML attributes and the ref apply to the viewport, which becomes
+ * keyboard-focusable when content overflows.
+ */
+export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function ScrollArea(
+  {
+    orientation = 'vertical',
+    scrollbar = 'none',
+    edgeEffect,
+    edgeEffectSize,
+    className,
+    style,
+    children,
+    ...viewportProps
+  },
+  ref,
+) {
+  const verticalAxis = orientation !== 'horizontal'
+  const horizontalAxis = orientation !== 'vertical'
+  const scrollbarMode = scrollbar
+  const showVerticalScrollbar =
+    verticalAxis &&
+    (scrollbarMode === 'vertical' || scrollbarMode === 'both' || scrollbarMode === 'auto')
+  const showHorizontalScrollbar =
+    horizontalAxis &&
+    (scrollbarMode === 'horizontal' || scrollbarMode === 'both' || scrollbarMode === 'auto')
+  const resolvedEdgeEffect: ScrollAreaEdgeEffect = edgeEffect ?? 'none'
+
+  const viewport = useRef<HTMLDivElement>(null)
+  const setViewport = useCallback(
+    (element: HTMLDivElement | null) => {
+      viewport.current = element
+
+      if (typeof ref === 'function') {
+        ref(element)
+      } else if (ref) {
+        ref.current = element
+      }
+    },
+    [ref],
+  )
+  useScrollBlur(viewport, resolvedEdgeEffect === 'blur')
+
+  const rootClassName = [
+    'm4x-scroll-area',
+    scrollbarMode === 'auto' && 'm4x-scroll-area--auto-scrollbar',
+    resolvedEdgeEffect !== 'none' && `m4x-scroll-area--${resolvedEdgeEffect}`,
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ')
+  const rootStyle: CSSProperties = {
+    ...style,
+    ...(edgeEffectSize === undefined ? {} : { '--_scroll-area-edge-size': edgeEffectSize }),
+  }
+  // An axis it does not scroll is left to what surrounds it, so the wheel still moves the page.
+  const viewportStyle: CSSProperties = {
+    ...(verticalAxis ? {} : { overflowY: 'hidden', overscrollBehaviorY: 'auto' }),
+    ...(horizontalAxis ? {} : { overflowX: 'hidden', overscrollBehaviorX: 'auto' }),
+  }
+
+  return (
+    <BaseScrollArea.Root className={rootClassName} style={rootStyle}>
+      <BaseScrollArea.Viewport
+        ref={setViewport}
+        className="m4x-scroll-area__viewport"
+        style={viewportStyle}
+        {...viewportProps}
+      >
+        <BaseScrollArea.Content
+          className={
+            horizontalAxis
+              ? 'm4x-scroll-area__content'
+              : 'm4x-scroll-area__content m4x-scroll-area__content--vertical'
+          }
+          style={horizontalAxis ? undefined : { minWidth: '100%' }}
+        >
+          {children}
+        </BaseScrollArea.Content>
+      </BaseScrollArea.Viewport>
+
+      {showVerticalScrollbar && (
+        <BaseScrollArea.Scrollbar
+          orientation="vertical"
+          className="m4x-scroll-area__scrollbar m4x-scroll-area__scrollbar--vertical"
+        >
+          <BaseScrollArea.Thumb className="m4x-scroll-area__thumb" />
+        </BaseScrollArea.Scrollbar>
+      )}
+
+      {showHorizontalScrollbar && (
+        <BaseScrollArea.Scrollbar
+          orientation="horizontal"
+          className="m4x-scroll-area__scrollbar m4x-scroll-area__scrollbar--horizontal"
+        >
+          <BaseScrollArea.Thumb className="m4x-scroll-area__thumb" />
+        </BaseScrollArea.Scrollbar>
+      )}
+
+      {showVerticalScrollbar && showHorizontalScrollbar && (
+        <BaseScrollArea.Corner className="m4x-scroll-area__corner" />
+      )}
+    </BaseScrollArea.Root>
+  )
+})

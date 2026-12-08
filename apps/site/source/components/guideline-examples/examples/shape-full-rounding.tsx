@@ -1,4 +1,4 @@
-import { Avatar, Badge, Switch } from '@rayscale/frontier'
+import { Avatar, Badge, Switch } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import type { ExampleProps } from '../types.ts'
@@ -15,9 +15,9 @@ export default function ShapeFullRounding({ side }: ExampleProps): ReactElement 
   ) : (
     <div
       style={{
-        background: 'var(--frontier-color-surface-raised)',
-        border: '1px solid var(--frontier-color-border)',
-        borderRadius: 'var(--frontier-radius-full)',
+        background: 'var(--m4x-color-surface-raised)',
+        border: '1px solid var(--m4x-color-border)',
+        borderRadius: 'var(--m4x-radius-full)',
         display: 'grid',
         gap: 12,
         padding: '28px 36px',
@@ -27,9 +27,9 @@ export default function ShapeFullRounding({ side }: ExampleProps): ReactElement 
       <strong>Account details</strong>
       <div
         style={{
-          border: '1px solid var(--frontier-color-border-strong)',
-          borderRadius: 'var(--frontier-radius-full)',
-          color: 'var(--frontier-color-text-muted)',
+          border: '1px solid var(--m4x-color-border-strong)',
+          borderRadius: 'var(--m4x-radius-full)',
+          color: 'var(--m4x-color-text-muted)',
           padding: '8px 16px',
         }}
       >

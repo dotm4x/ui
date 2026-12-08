@@ -1,4 +1,4 @@
-import { Timeline } from '@rayscale/frontier'
+import { Timeline } from '@dotm4x/ui'
 
 export default function Default() {
   return (

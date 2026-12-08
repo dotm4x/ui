@@ -1,0 +1,157 @@
+@layer m4x {
+  .m4x-switch-field {
+    --_switch-width: var(--m4x-spacing-10);
+    --_switch-height: var(--m4x-spacing-6);
+    --_switch-padding: 3px;
+    --_switch-thumb-size: 0.875rem;
+    --_switch-travel: calc(
+      var(--_switch-width) - var(--_switch-thumb-size) - 2 *
+        (var(--m4x-border-width) + var(--_switch-padding))
+    );
+
+    display: inline-flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-1);
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family);
+  }
+
+  .m4x-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--m4x-spacing-3);
+    width: fit-content;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .m4x-switch__control {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 auto;
+    width: var(--_switch-width);
+    height: var(--_switch-height);
+    touch-action: pan-y;
+  }
+
+  .m4x-switch__input {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  .m4x-switch__track {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: var(--_switch-padding);
+    border: var(--m4x-border-width) solid transparent;
+    border-radius: var(--m4x-radius-full);
+    background: var(--m4x-color-border-strong);
+    transition:
+      background-color var(--m4x-duration-base) var(--m4x-easing-standard),
+      box-shadow var(--m4x-duration-base) var(--m4x-easing-standard);
+  }
+
+  .m4x-switch__thumb {
+    width: var(--_switch-thumb-size);
+    height: var(--_switch-thumb-size);
+    flex: 0 0 auto;
+    border-radius: var(--m4x-radius-full);
+    background: var(--m4x-color-surface);
+    box-shadow: var(--m4x-shadow-sm);
+    transition: transform var(--m4x-duration-base) var(--m4x-easing-standard);
+  }
+
+  .m4x-switch__input:checked + .m4x-switch__track {
+    background: var(--m4x-color-primary);
+  }
+
+  .m4x-switch__control[data-dragging] .m4x-switch__track {
+    background: color-mix(
+      in srgb,
+      var(--m4x-color-border-strong) calc(100% - var(--_switch-drag-progress)),
+      var(--m4x-color-primary) var(--_switch-drag-progress)
+    );
+    transition: none;
+  }
+
+  .m4x-switch__input:checked + .m4x-switch__track .m4x-switch__thumb {
+    transform: translateX(var(--_switch-travel));
+  }
+
+  .m4x-switch__control[data-dragging] .m4x-switch__track .m4x-switch__thumb {
+    transform: translateX(var(--_switch-drag-offset, 0));
+    transition: none;
+  }
+
+  .m4x-switch__input:focus-visible + .m4x-switch__track {
+    outline: var(--m4x-focus-width) solid var(--m4x-color-focus);
+    outline-offset: var(--m4x-focus-offset);
+    box-shadow: 0 0 0 var(--m4x-focus-ring-width) var(--m4x-color-focus-ring);
+  }
+
+  .m4x-switch-field[data-invalid] .m4x-switch__track {
+    box-shadow: 0 0 0 var(--m4x-border-width) var(--m4x-color-danger-border);
+  }
+
+  .m4x-switch__input:disabled + .m4x-switch__track {
+    background: var(--m4x-color-disabled);
+  }
+
+  .m4x-switch__input:disabled:checked + .m4x-switch__track {
+    background: var(--m4x-color-primary);
+    opacity: 0.55;
+  }
+
+  .m4x-switch__input:disabled + .m4x-switch__track .m4x-switch__thumb {
+    background: var(--m4x-color-on-disabled);
+  }
+
+  .m4x-switch-field[data-disabled] .m4x-switch {
+    color: var(--m4x-color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  .m4x-switch__label {
+    font-size: var(--m4x-font-size-sm);
+    line-height: var(--m4x-line-height-normal);
+  }
+
+  .m4x-switch__description,
+  .m4x-switch__error {
+    padding-inline-start: calc(var(--_switch-width) + var(--m4x-spacing-3));
+    font-size: var(--m4x-font-size-xs);
+    line-height: var(--m4x-line-height-normal);
+  }
+
+  .m4x-switch__description {
+    color: var(--m4x-color-text-muted);
+  }
+
+  .m4x-switch__error {
+    color: var(--m4x-color-danger);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-switch__track,
+    .m4x-switch__thumb {
+      transition: none;
+    }
+  }
+
+  .m4x-switch__input:checked:dir(rtl) + .m4x-switch__track .m4x-switch__thumb {
+    transform: translateX(calc(var(--_switch-travel) * -1));
+  }
+
+  .m4x-switch__control[data-dragging]:dir(rtl) .m4x-switch__track .m4x-switch__thumb {
+    transform: translateX(calc(var(--_switch-drag-offset, 0px) * -1));
+  }
+}

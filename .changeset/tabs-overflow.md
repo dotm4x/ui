@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': patch
+'@dotm4x/ui': patch
 ---
 
 Space the icon and text of a tab, and keep the selected tab in view when the list scrolls.

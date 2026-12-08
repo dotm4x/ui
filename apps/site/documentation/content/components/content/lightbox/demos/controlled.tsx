@@ -1,4 +1,4 @@
-import { Lightbox } from '@rayscale/frontier'
+import { Lightbox } from '@dotm4x/ui'
 import { useState } from 'react'
 
 const photos = [
@@ -57,7 +57,7 @@ const thumbnail = {
   width: '9rem',
   height: '6rem',
   objectFit: 'cover',
-  borderRadius: 'var(--frontier-radius-md)',
+  borderRadius: 'var(--m4x-radius-md)',
 } as const
 
 function Grid() {

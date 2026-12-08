@@ -1,4 +1,4 @@
-import { ColorPanel } from '@rayscale/frontier'
+import { ColorPanel } from '@dotm4x/ui'
 
 export default function Alpha() {
   return (

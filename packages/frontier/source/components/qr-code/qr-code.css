@@ -1,8 +1,0 @@
-@layer frontier {
-  .frontier-qr-code {
-    display: block;
-    max-inline-size: 100%;
-    block-size: auto;
-    aspect-ratio: 1;
-  }
-}

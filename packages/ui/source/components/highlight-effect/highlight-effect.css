@@ -1,0 +1,14 @@
+@layer m4x {
+  .m4x-highlight-effect {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--m4x-spacing-1);
+  }
+
+  .m4x-highlight-effect > :not(.m4x-animated-highlight) {
+    position: relative;
+    z-index: 1;
+  }
+}

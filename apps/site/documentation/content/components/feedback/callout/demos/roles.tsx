@@ -1,4 +1,4 @@
-import { Callout, CircleX, Info } from '@rayscale/frontier'
+import { Callout, CircleX, Info } from '@dotm4x/ui'
 
 export default function Roles() {
   return (

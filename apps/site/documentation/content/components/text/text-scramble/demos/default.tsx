@@ -1,4 +1,4 @@
-import { Button, RotateCcw, TextScramble } from '@rayscale/frontier'
+import { Button, RotateCcw, TextScramble } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Default() {

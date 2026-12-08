@@ -1,4 +1,4 @@
-import { ArrowRight, Bell, Button, Download, Plus, Settings } from '@rayscale/frontier'
+import { ArrowRight, Bell, Button, Download, Plus, Settings } from '@dotm4x/ui'
 
 export default function Buttons() {
   return (

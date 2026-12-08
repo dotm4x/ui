@@ -1,4 +1,4 @@
-import { Callout, Check } from '@rayscale/frontier'
+import { Callout, Check } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import type { ExampleProps } from '../types.ts'

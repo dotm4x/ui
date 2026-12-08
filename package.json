@@ -1,5 +1,5 @@
 {
-  "name": "frontier-workspace",
+  "name": "dotm4x-ui-workspace",
   "description": "Design system that keeps its behavior in every theme.",
   "license": "MIT",
   "private": true,
@@ -18,14 +18,14 @@
     "format:files": "prettier --write",
     "test": "pnpm -r --if-present test",
     "typecheck": "pnpm -r --if-present typecheck",
-    "storybook": "pnpm --filter @rayscale/frontier storybook",
-    "storybook:build": "pnpm --filter @rayscale/frontier storybook:build",
-    "site": "pnpm --filter @frontier/site dev",
+    "storybook": "pnpm --filter @dotm4x/ui storybook",
+    "storybook:build": "pnpm --filter @dotm4x/ui storybook:build",
+    "site": "pnpm --filter @dotm4x/ui-site dev",
     "changeset": "changeset",
     "release:github": "bash scripts/github-release.sh",
-    "release:version": "changeset version && node scripts/stamp-release-date.mjs && prettier --write .changeset packages/frontier/CHANGELOG.md packages/frontier/package.json packages/frontier/release-dates.json",
+    "release:version": "changeset version && node scripts/stamp-release-date.mjs && prettier --write .changeset packages/ui/CHANGELOG.md packages/ui/package.json packages/ui/release-dates.json",
     "prepare": "husky",
-    "prelint": "pnpm --filter @rayscale/frontier build && pnpm --filter @frontier/mcp generate && pnpm --filter @frontier/site exec next typegen"
+    "prelint": "pnpm --filter @dotm4x/ui build && pnpm --filter @dotm4x/ui-mcp generate && pnpm --filter @dotm4x/ui-site exec next typegen"
   },
   "lint-staged": {
     "*.{js,jsx,cjs,mjs,ts,tsx,cts,mts}": [

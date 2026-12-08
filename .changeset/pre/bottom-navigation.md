@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': minor
+'@dotm4x/ui': minor
 ---
 
 Add `BottomNavigation`: a floating, translucent bar of destinations with a gliding highlight, an

@@ -1,6 +1,6 @@
 'use client'
 
-import { Button, Github, Header, NavigationMenu } from '@rayscale/frontier'
+import { Button, Github, Header, NavigationMenu } from '@dotm4x/ui'
 import { usePathname } from 'next/navigation'
 import type { ReactElement } from 'react'
 
@@ -28,7 +28,7 @@ const guides = [
   {
     label: 'Installation',
     href: '/documentation/installation',
-    text: 'How to add Frontier to your project.',
+    text: 'How to add dotm4x/ui to your project.',
   },
   { label: 'Theming', href: '/documentation/theming', text: 'Make it look like yours.' },
   {
@@ -131,7 +131,7 @@ export function SiteHeader({ search }: SiteHeaderProps): ReactElement {
   return (
     <>
       <Header mode="dynamic" className="site-header">
-        <a className="site-header__brand" href={sitePath('/')} aria-label="Frontier">
+        <a className="site-header__brand" href={sitePath('/')} aria-label="dotm4x/ui">
           <Logo />
         </a>
         {!bottomBar && (
@@ -171,7 +171,7 @@ export function SiteHeader({ search }: SiteHeaderProps): ReactElement {
         <div className="site-header__actions">
           <SiteSearch groups={search} />
           <Button asChild variant="ghost" size="icon">
-            <a aria-label="Frontier on GitHub" href="https://github.com/rayscale/frontier">
+            <a aria-label="dotm4x/ui on GitHub" href="https://github.com/dotm4x/ui">
               <Github size={20} />
             </a>
           </Button>

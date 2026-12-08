@@ -8,10 +8,10 @@ const config: NextConfig = {
   // The site is plain files: every page is rendered at build time.
   output: 'export',
   reactStrictMode: true,
-  // Set to serve the site from a folder of a domain, such as `/frontier`.
+  // Set to serve the site from a folder of a domain, such as `/ui`.
   basePath: process.env.NEXT_PUBLIC_BASE_PATH ?? '',
   // Shared with the MCP server, and kept as TypeScript sources.
-  transpilePackages: ['@frontier/themes'],
+  transpilePackages: ['@dotm4x/ui-themes'],
   // Next blocks the scripts of the dev server for any origin but localhost, so a phone on the local
   // network would get the HTML and no JavaScript. These are the private network ranges.
   allowedDevOrigins: ['192.168.*.*', '10.*.*.*', '172.16.*.*', '*.local'],

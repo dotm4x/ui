@@ -1,15 +1,15 @@
-@layer frontier {
+@layer m4x {
   div.component-gallery {
-    margin-block-start: var(--frontier-spacing-3);
+    margin-block-start: var(--m4x-spacing-3);
   }
 
   .component-gallery__preview {
     position: relative;
     block-size: 10rem;
     overflow: hidden;
-    border: var(--frontier-border-width) solid var(--frontier-color-border);
-    border-radius: var(--frontier-radius-lg);
-    background: var(--frontier-color-surface);
+    border: var(--m4x-border-width) solid var(--m4x-color-border);
+    border-radius: var(--m4x-radius-lg);
+    background: var(--m4x-color-surface);
   }
 
   /* Drawn at a fixed width and then shrunk, centered even when the card is narrower than it. A
@@ -35,7 +35,7 @@
     display: grid;
     block-size: 100%;
     place-items: center;
-    color: var(--frontier-color-text-muted);
-    font-size: var(--frontier-font-size-sm);
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-sm);
   }
 }

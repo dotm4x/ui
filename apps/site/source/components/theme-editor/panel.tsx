@@ -1,6 +1,17 @@
 'use client'
 
 import {
+  Button,
+  ColorPanel,
+  Input,
+  Plus,
+  Popover,
+  Search,
+  SegmentedControl,
+  Tabs,
+  ToggleGroup,
+} from '@dotm4x/ui'
+import {
   accents,
   answerOf,
   type Choice,
@@ -11,19 +22,8 @@ import {
   shadows,
   withAccent,
   withAnswer,
-} from '@frontier/themes/options'
-import type { Mode, Theme } from '@frontier/themes/theme'
-import {
-  Button,
-  ColorPanel,
-  Input,
-  Plus,
-  Popover,
-  Search,
-  SegmentedControl,
-  Tabs,
-  ToggleGroup,
-} from '@rayscale/frontier'
+} from '@dotm4x/ui-themes/options'
+import type { Mode, Theme } from '@dotm4x/ui-themes/theme'
 import { type ReactElement, type ReactNode, useState } from 'react'
 
 import type { Token } from '#/components/token-reference/tokens.ts'
@@ -65,10 +65,8 @@ export function Panel({
   const names = tokens.map(({ name }) => name)
   const found = query.trim() ? searchTokens(names, query) : null
   const variables = { mode, theme, valueOf, onChange: onSet, onPreview }
-  const primary = theme.light['--frontier-color-primary']
-  const accent = accents.find(
-    (item) => item.colors.light['--frontier-color-primary'] === primary,
-  )?.name
+  const primary = theme.light['--m4x-color-primary']
+  const accent = accents.find((item) => item.colors.light['--m4x-color-primary'] === primary)?.name
 
   const segmented = (choice: Choice) => (
     <Section title={choice.label}>
@@ -176,17 +174,17 @@ export function Panel({
             <div className="theme-editor__tab">
               <FontPicker
                 label="Font"
-                value={valueOf('--frontier-font-family')}
+                value={valueOf('--m4x-font-family')}
                 onChange={(value) => {
-                  onSet('--frontier-font-family', value)
+                  onSet('--m4x-font-family', value)
                 }}
               />
               <FontPicker
                 category="monospace"
                 label="Monospace font"
-                value={valueOf('--frontier-font-family-mono')}
+                value={valueOf('--m4x-font-family-mono')}
                 onChange={(value) => {
-                  onSet('--frontier-font-family-mono', value)
+                  onSet('--m4x-font-family-mono', value)
                 }}
               />
               <h2 className="theme-editor__all">All variables</h2>

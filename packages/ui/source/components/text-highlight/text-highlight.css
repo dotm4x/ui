@@ -1,0 +1,22 @@
+@layer m4x {
+  .m4x-text-highlight {
+    padding-inline: 0.15em;
+    border-radius: var(--m4x-radius-sm);
+    background: linear-gradient(
+        var(--_mark, color-mix(in srgb, var(--m4x-color-info) 28%, transparent)) 0 0
+      )
+      no-repeat left center / 0% 100%;
+    box-decoration-break: clone;
+    transition: background-size 0.9s var(--m4x-easing-standard) 0.15s;
+  }
+
+  .m4x-text-highlight[data-seen] {
+    background-size: 100% 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-text-highlight {
+      transition: none;
+    }
+  }
+}

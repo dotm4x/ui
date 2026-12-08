@@ -56,10 +56,10 @@ export function createServer(content: Content, siteUrl: string): McpServer {
       : content.version
 
   const server = new McpServer(
-    { name: 'frontier', version: content.version },
+    { name: 'dotm4x-ui', version: content.version },
     {
       instructions:
-        'Documentation of Frontier, a theme-first React design system (@rayscale/frontier). ' +
+        'Documentation of dotm4x/ui, a theme-first React design system (@dotm4x/ui). ' +
         'Search or list before reading. Guidelines state how an interface behaves; a theme decides how it looks. ' +
         `This describes version ${described}. After writing code, run check_code on it.`,
     },

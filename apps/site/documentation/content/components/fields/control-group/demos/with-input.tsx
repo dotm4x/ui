@@ -1,4 +1,4 @@
-import { Button, ControlGroup, Input } from '@rayscale/frontier'
+import { Button, ControlGroup, Input } from '@dotm4x/ui'
 
 export default function WithInput() {
   return (

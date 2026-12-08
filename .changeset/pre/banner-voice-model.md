@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': minor
+'@dotm4x/ui': minor
 ---
 
 Add `Banner`, `VoiceRecorder` to record voice notes with a live waveform, and `ModelViewer` to turn

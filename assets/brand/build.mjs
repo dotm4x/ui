@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL, URL } from 'node:url'
 
 const kit = fileURLToPath(new URL('.', import.meta.url))
 const root = join(kit, '../..')
-const temp = mkdtempSync(join(tmpdir(), 'frontier-brand-'))
+const temp = mkdtempSync(join(tmpdir(), 'm4x-brand-'))
 const black = '#000000'
 const white = '#fafaf8'
 const slogan = ['Change the look.', 'Keep the behavior.']
@@ -23,7 +23,7 @@ const mark = (fill) => `<path fill="${fill}" transform="rotate(-7 32 32)" d="${s
 const geist = pathToFileURL(
   join(
     root,
-    'packages/frontier/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2',
+    'packages/ui/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2',
   ),
 ).href
 const font = `@font-face{font-family:Geist;src:url(${geist});font-weight:100 900}`
@@ -73,7 +73,7 @@ function outlineWordmark() {
   const pdf = join(temp, 'word.pdf')
   const svg = join(temp, 'word.svg')
   chrome(
-    `<style>${font}@page{size:600px 200px;margin:0}body{margin:0;font:600 100px/200px Geist}</style>Frontier`,
+    `<style>${font}@page{size:600px 200px;margin:0}body{margin:0;font:600 100px/200px Geist}</style>dotm4x/ui`,
     [`--print-to-pdf=${pdf}`],
   )
   execFileSync('pdftocairo', ['-svg', pdf, svg])
@@ -232,10 +232,10 @@ ${inline(lockups.mark(white), 'width:128px;height:128px')}
 )
 
 // The palette of the default theme, read from the tokens.
-const css = readFileSync(join(root, 'packages/frontier/source/styles/tokens/colors.css'), 'utf8')
+const css = readFileSync(join(root, 'packages/ui/source/styles/tokens/colors.css'), 'utf8')
 const declarations = (block) =>
   Object.fromEntries(
-    [...block.matchAll(/--frontier-([a-z0-9-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]),
+    [...block.matchAll(/--m4x-([a-z0-9-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]),
   )
 const [lightCss, darkCss] = css.split('/* Dark mode */')
 const all = declarations(lightCss)
@@ -246,7 +246,7 @@ const resolve = (tokens) =>
       .map(([name, value]) => {
         let out = value
         let reference
-        while ((reference = /^var\(--frontier-([a-z0-9-]+)\)$/.exec(out))) {
+        while ((reference = /^var\(--m4x-([a-z0-9-]+)\)$/.exec(out))) {
           out = tokens[reference[1]] ?? all[reference[1]]
         }
 

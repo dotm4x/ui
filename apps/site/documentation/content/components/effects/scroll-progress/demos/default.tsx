@@ -1,4 +1,4 @@
-import { ScrollArea, ScrollProgress } from '@rayscale/frontier'
+import { ScrollArea, ScrollProgress } from '@dotm4x/ui'
 
 export default function Default() {
   return (

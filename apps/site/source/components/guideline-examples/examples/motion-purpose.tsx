@@ -1,4 +1,4 @@
-import { SegmentedControl } from '@rayscale/frontier'
+import { SegmentedControl } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import type { ExampleProps } from '../types.ts'
@@ -29,9 +29,9 @@ export default function MotionPurpose({ side }: ExampleProps): ReactElement {
       <div
         style={{
           animation: 'guideline-pulse 1.6s ease-in-out infinite',
-          background: 'var(--frontier-color-surface-raised)',
-          border: '1px solid var(--frontier-color-border)',
-          borderRadius: 'var(--frontier-radius-md)',
+          background: 'var(--m4x-color-surface-raised)',
+          border: '1px solid var(--m4x-color-border)',
+          borderRadius: 'var(--m4x-radius-md)',
           padding: '20px 28px',
         }}
       >

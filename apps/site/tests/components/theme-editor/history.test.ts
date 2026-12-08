@@ -1,4 +1,4 @@
-import { emptyTheme } from '@frontier/themes/theme'
+import { emptyTheme } from '@dotm4x/ui-themes/theme'
 import { expect, it } from 'vitest'
 
 import { historyReducer, startHistory } from '../../../source/components/theme-editor/history.ts'

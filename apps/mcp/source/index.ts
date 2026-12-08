@@ -20,7 +20,7 @@ type Handler = ReturnType<typeof createMcpHandler>
 export default {
   async fetch(request: Request, env: Env, context: Parameters<Handler>[2]): Promise<Response> {
     if (new URL(request.url).pathname !== env.mcpPath) {
-      return new Response(`The Frontier MCP server is at ${env.mcpPath}.`, { status: 404 })
+      return new Response(`The dotm4x/ui MCP server is at ${env.mcpPath}.`, { status: 404 })
     }
 
     const refused = await refusal(request, env.limiter)

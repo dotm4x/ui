@@ -1,4 +1,4 @@
-import { BlurEffect, Button, Card, RotateCcw } from '@rayscale/frontier'
+import { BlurEffect, Button, Card, RotateCcw } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Default() {

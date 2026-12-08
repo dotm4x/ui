@@ -1,4 +1,4 @@
-import { Empty, Inbox } from '@rayscale/frontier'
+import { Empty, Inbox } from '@dotm4x/ui'
 
 export default function Variants() {
   return (

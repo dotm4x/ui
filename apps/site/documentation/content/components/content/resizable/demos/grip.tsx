@@ -1,10 +1,10 @@
-import { Resizable } from '@rayscale/frontier'
+import { Resizable } from '@dotm4x/ui'
 
 const frame = {
   width: '100%',
   height: '14rem',
-  border: 'var(--frontier-border-width) solid var(--frontier-color-border)',
-  borderRadius: 'var(--frontier-radius-lg)',
+  border: 'var(--m4x-border-width) solid var(--m4x-color-border)',
+  borderRadius: 'var(--m4x-radius-lg)',
   overflow: 'hidden',
 }
 
@@ -13,7 +13,7 @@ const content = {
   alignItems: 'center',
   justifyContent: 'center',
   height: '100%',
-  fontWeight: 'var(--frontier-font-weight-semibold)',
+  fontWeight: 'var(--m4x-font-weight-semibold)',
 }
 
 export default function Grip() {

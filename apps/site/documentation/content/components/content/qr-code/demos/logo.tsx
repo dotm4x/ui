@@ -1,4 +1,4 @@
-import { QRCode } from '@rayscale/frontier'
+import { QRCode } from '@dotm4x/ui'
 
 export default function Demo() {
   return (
@@ -8,7 +8,7 @@ export default function Demo() {
       logoSize={0.25}
       margin={2}
       size="12rem"
-      value="https://github.com/rayscale/frontier"
+      value="https://github.com/dotm4x/ui"
     />
   )
 }

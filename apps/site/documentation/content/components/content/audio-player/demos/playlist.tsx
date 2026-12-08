@@ -1,4 +1,4 @@
-import { AudioPlayer } from '@rayscale/frontier'
+import { AudioPlayer } from '@dotm4x/ui'
 
 const episode = 'https://stream.mux.com/BV3YZtogl89mg9VcNBhhnHm02Y34zI1nlMuMQfAbl3dM/audio.m4a'
 

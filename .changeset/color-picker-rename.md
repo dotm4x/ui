@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': minor
+'@dotm4x/ui': minor
 ---
 
 Breaking: `ColorPicker`, the area and sliders placed in the page, is now `ColorPanel`. `ColorPicker` is

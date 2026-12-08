@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': patch
+'@dotm4x/ui': patch
 ---
 
 Select and Combobox swap the shown value through a blur as the selection changes, options come

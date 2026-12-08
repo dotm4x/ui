@@ -1,4 +1,4 @@
-import { Sortable } from '@rayscale/frontier'
+import { Sortable } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Default() {

@@ -1,4 +1,4 @@
-import { CalendarDays, Clock, LayoutGrid, SegmentedControl } from '@rayscale/frontier'
+import { CalendarDays, Clock, LayoutGrid, SegmentedControl } from '@dotm4x/ui'
 
 export default function WithIcons() {
   return (

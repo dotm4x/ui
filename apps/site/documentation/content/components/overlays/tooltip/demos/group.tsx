@@ -1,4 +1,4 @@
-import { Button, Tooltip, TooltipGroup } from '@rayscale/frontier'
+import { Button, Tooltip, TooltipGroup } from '@dotm4x/ui'
 
 export default function Group() {
   return (

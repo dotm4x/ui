@@ -1,17 +1,17 @@
 'use client'
 
-import { contrast } from '@frontier/themes/theme'
-import { Button, Check, Popover, TriangleAlert } from '@rayscale/frontier'
+import { Button, Check, Popover, TriangleAlert } from '@dotm4x/ui'
+import { contrast } from '@dotm4x/ui-themes/theme'
 import { memo, type ReactElement } from 'react'
 
 import { toRgb } from './colors.ts'
 
 const pairs: readonly [string, string, string, number][] = [
-  ['Text on surface', '--frontier-color-text', '--frontier-color-surface', 4.5],
-  ['Muted text on surface', '--frontier-color-text-muted', '--frontier-color-surface', 4.5],
-  ['Text on accent', '--frontier-color-on-primary', '--frontier-color-primary', 4.5],
-  ['Text on secondary', '--frontier-color-on-secondary', '--frontier-color-secondary', 4.5],
-  ['Focus on surface', '--frontier-color-focus', '--frontier-color-surface', 3],
+  ['Text on surface', '--m4x-color-text', '--m4x-color-surface', 4.5],
+  ['Muted text on surface', '--m4x-color-text-muted', '--m4x-color-surface', 4.5],
+  ['Text on accent', '--m4x-color-on-primary', '--m4x-color-primary', 4.5],
+  ['Text on secondary', '--m4x-color-on-secondary', '--m4x-color-secondary', 4.5],
+  ['Focus on surface', '--m4x-color-focus', '--m4x-color-surface', 3],
 ]
 
 /** How many of the contrasts a theme must keep it passes, and each of them on demand. */

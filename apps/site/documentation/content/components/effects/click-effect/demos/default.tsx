@@ -1,4 +1,4 @@
-import { Card, ClickEffect } from '@rayscale/frontier'
+import { Card, ClickEffect } from '@dotm4x/ui'
 
 export default function Default() {
   return (

@@ -1,4 +1,4 @@
-import { Folder, Inbox } from '@rayscale/frontier'
+import { Folder, Inbox } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import type { ExampleProps } from '../types.ts'

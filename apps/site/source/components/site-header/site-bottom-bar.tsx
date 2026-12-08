@@ -1,6 +1,6 @@
 'use client'
 
-import { Book, BottomNavigation, LayoutGrid, Palette, Shapes } from '@rayscale/frontier'
+import { Book, BottomNavigation, LayoutGrid, Palette, Shapes } from '@dotm4x/ui'
 import { usePathname } from 'next/navigation'
 import type { ReactElement } from 'react'
 

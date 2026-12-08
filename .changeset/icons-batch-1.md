@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': minor
+'@dotm4x/ui': minor
 ---
 
 Add 123 animated icons: people, security, actions, arrows, files, status, layout, charts, devices,

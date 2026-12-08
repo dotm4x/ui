@@ -1,4 +1,4 @@
-import { Avatar, SpringEffect } from '@rayscale/frontier'
+import { Avatar, SpringEffect } from '@dotm4x/ui'
 
 export default function Default() {
   return (

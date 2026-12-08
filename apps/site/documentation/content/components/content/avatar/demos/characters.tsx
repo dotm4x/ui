@@ -1,4 +1,4 @@
-import { Avatar } from '@rayscale/frontier'
+import { Avatar } from '@dotm4x/ui'
 
 const people = ['Ada', 'Grace', 'Alan', 'Linus', 'Margaret', 'Dennis', 'Barbara', 'Ken']
 

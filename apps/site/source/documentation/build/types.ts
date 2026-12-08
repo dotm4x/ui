@@ -20,7 +20,7 @@ export interface TypeDoc {
 
 type Declaration = ts.InterfaceDeclaration | ts.TypeAliasDeclaration
 
-const librarySource = join(process.cwd(), '..', '..', 'packages', 'frontier', 'source')
+const librarySource = join(process.cwd(), '..', '..', 'packages', 'ui', 'source')
 
 // Only parsed, not type-checked: what a page shows is the type as its author wrote it.
 let declarations: Promise<ReadonlyMap<string, Declaration>> | undefined

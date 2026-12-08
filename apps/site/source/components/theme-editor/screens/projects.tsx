@@ -1,6 +1,6 @@
 'use client'
 
-import { Avatar, Badge, Bell, Button, Input, Plus, Progress, Search } from '@rayscale/frontier'
+import { Avatar, Badge, Bell, Button, Input, Plus, Progress, Search } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import { Panel } from './parts.tsx'

@@ -1,4 +1,4 @@
-import { CheckboxGroup, Fieldset } from '@rayscale/frontier'
+import { CheckboxGroup, Fieldset } from '@dotm4x/ui'
 
 export default function WithChoices() {
   return (

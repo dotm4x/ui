@@ -1,4 +1,4 @@
-import { ToggleGroup } from '@rayscale/frontier'
+import { ToggleGroup } from '@dotm4x/ui'
 
 export default function Multiple() {
   return (

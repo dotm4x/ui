@@ -1,4 +1,4 @@
-import { iconMetadata, iconMetadataByName } from '@rayscale/frontier/icon-metadata'
+import { iconMetadata, iconMetadataByName } from '@dotm4x/ui/icon-metadata'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import type { ReactElement } from 'react'

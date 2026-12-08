@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': minor
+'@dotm4x/ui': minor
 ---
 
 Add text effects: TextTyping, TextRotate, TextHighlight, TextGradient, TextCounter, NumberWheel,

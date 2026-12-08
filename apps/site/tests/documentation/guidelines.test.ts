@@ -13,7 +13,7 @@ describe('guidelines', () => {
   describe('title and description', () => {
     const source = `# Colors
 
-Color in Frontier communicates **roles**. It tells the user [what](./x.md) a surface is for.
+Color in dotm4x/ui communicates **roles**. It tells the user [what](./x.md) a surface is for.
 
 ## Roles
 `
@@ -23,7 +23,7 @@ Color in Frontier communicates **roles**. It tells the user [what](./x.md) a sur
     })
 
     it('takes the first sentence after the title as plain text', () => {
-      expect(guidelineDescription(source)).toBe('Color in Frontier communicates roles.')
+      expect(guidelineDescription(source)).toBe('Color in dotm4x/ui communicates roles.')
     })
 
     it('skips lists and headings when it looks for the first paragraph', () => {

@@ -1,11 +1,11 @@
-import { FileUpload } from '@rayscale/frontier'
+import { FileUpload } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Demo() {
   const [rejected, setRejected] = useState(0)
 
   return (
-    <div style={{ display: 'grid', gap: 'var(--frontier-spacing-4)', width: 'min(100%, 22rem)' }}>
+    <div style={{ display: 'grid', gap: 'var(--m4x-spacing-4)', width: 'min(100%, 22rem)' }}>
       <FileUpload
         maxFileSize={1_000_000}
         minFileSize={1000}

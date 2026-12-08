@@ -1,4 +1,4 @@
-import { Progress } from '@rayscale/frontier'
+import { Progress } from '@dotm4x/ui'
 
 export default function Circular() {
   return (

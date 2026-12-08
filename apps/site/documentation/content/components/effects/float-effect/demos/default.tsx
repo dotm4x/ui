@@ -1,4 +1,4 @@
-import { Card, FloatEffect } from '@rayscale/frontier'
+import { Card, FloatEffect } from '@dotm4x/ui'
 
 export default function Default() {
   return (

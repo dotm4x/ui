@@ -1,4 +1,4 @@
-import { AudioPlayer, Button, useMediaPlayer } from '@rayscale/frontier'
+import { AudioPlayer, Button, useMediaPlayer } from '@dotm4x/ui'
 
 function Restart() {
   const seek = useMediaPlayer((state) => state.seek)

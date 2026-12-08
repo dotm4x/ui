@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': minor
+'@dotm4x/ui': minor
 ---
 
 Add 102 animated icons: calls, devices, places, travel, food, nature, tools, health, media,

@@ -1,0 +1,38 @@
+@layer m4x {
+  .m4x-click-effect {
+    position: relative;
+    display: inline-block;
+  }
+
+  .m4x-click-effect__burst {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .m4x-click-effect__burst > span {
+    position: absolute;
+    inline-size: 2px;
+    block-size: 0.5rem;
+    margin: -0.25rem 0 0 -1px;
+    border-radius: var(--m4x-radius-full);
+    background: var(--_spark, var(--m4x-color-text));
+    animation: m4x-click-spark 0.5s ease-out forwards;
+  }
+
+  @keyframes m4x-click-spark {
+    from {
+      translate: 0;
+      transform: translateY(-0.5rem);
+    }
+
+    to {
+      transform: translateY(-2rem) scaleY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-click-effect__burst {
+      display: none;
+    }
+  }
+}

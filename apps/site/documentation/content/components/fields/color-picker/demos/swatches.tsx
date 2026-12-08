@@ -1,4 +1,4 @@
-import { ColorPicker } from '@rayscale/frontier'
+import { ColorPicker } from '@dotm4x/ui'
 
 export default function Swatches() {
   return (

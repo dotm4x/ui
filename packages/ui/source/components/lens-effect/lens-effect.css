@@ -1,0 +1,42 @@
+@layer m4x {
+  .m4x-lens-effect {
+    position: relative;
+    display: inline-block;
+  }
+
+  .m4x-lens-effect__glass {
+    position: absolute;
+    inset: 0;
+    background: var(--m4x-color-surface);
+    clip-path: circle(var(--_size) at var(--_x, -100%) var(--_y, -100%));
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .m4x-lens-effect__copy {
+    transform: scale(var(--_zoom));
+    transform-origin: var(--_x) var(--_y);
+  }
+
+  .m4x-lens-effect:hover > .m4x-lens-effect__glass {
+    opacity: 1;
+  }
+
+  /* The rim of the glass. */
+  .m4x-lens-effect::after {
+    content: '';
+    position: absolute;
+    top: calc(var(--_y, -100%) - var(--_size));
+    left: calc(var(--_x, -100%) - var(--_size));
+    inline-size: calc(2 * var(--_size));
+    aspect-ratio: 1;
+    border: var(--m4x-border-width) solid var(--m4x-color-border-strong);
+    border-radius: var(--m4x-radius-full);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .m4x-lens-effect:hover::after {
+    opacity: 1;
+  }
+}

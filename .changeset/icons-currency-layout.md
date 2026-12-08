@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': minor
+'@dotm4x/ui': minor
 ---
 
 Add 89 animated icons: currency symbols with their badges and receipts, text alignment, padding and margin,

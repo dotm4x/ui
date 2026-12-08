@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': patch
+'@dotm4x/ui': patch
 ---
 
 New icons: `ArrowLeft`, `ClipboardList`, `Eye`, `EyeOff`, `Lightbulb`, `LogOut`, `MapPin`,

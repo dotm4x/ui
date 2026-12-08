@@ -1,4 +1,4 @@
-import { Menubar } from '@rayscale/frontier'
+import { Menubar } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function CheckboxItems() {

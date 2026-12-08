@@ -1,7 +1,7 @@
 import { googleFontUrls } from './google-fonts.ts'
 
 /**
- * A theme as the editor holds it: only the variables that differ from Frontier. Colors differ in
+ * A theme as the editor holds it: only the variables that differ from dotm4x/ui. Colors differ in
  * light and dark; everything else is shared by both modes.
  */
 export interface Theme {
@@ -15,7 +15,7 @@ export type Mode = 'dark' | 'light'
 
 export const emptyTheme: Theme = { name: 'mine', light: {}, dark: {}, shared: {} }
 
-const prefix = '--frontier-'
+const prefix = '--m4x-'
 
 export function isColorToken(token: string): boolean {
   return token.startsWith(`${prefix}color-`)
@@ -49,7 +49,7 @@ export function toCss(theme: Theme): string {
   const imports = googleFontUrls(theme.shared).map((url) => `@import url('${url}');\n`)
 
   return blocks.length === 0
-    ? '/* Nothing differs from Frontier yet. */\n'
+    ? '/* Nothing differs from dotm4x/ui yet. */\n'
     : [...imports, ...blocks].join('\n')
 }
 
@@ -76,7 +76,7 @@ export function fromCss(css: string): Theme {
       theme.name = name
     }
 
-    for (const [, token = '', raw = ''] of body.matchAll(/(--frontier-[\w-]+)\s*:\s*([^;]+)/g)) {
+    for (const [, token = '', raw = ''] of body.matchAll(/(--m4x-[\w-]+)\s*:\s*([^;]+)/g)) {
       const value = raw.trim()
 
       if (isSafeValue(value)) {

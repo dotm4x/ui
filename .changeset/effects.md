@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': minor
+'@dotm4x/ui': minor
 ---
 
 Add effects that wrap your content: AutoHeight, BlurEffect, ClickEffect, FadeEffect,

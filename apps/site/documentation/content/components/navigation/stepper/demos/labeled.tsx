@@ -1,4 +1,4 @@
-import { Stepper } from '@rayscale/frontier'
+import { Stepper } from '@dotm4x/ui'
 
 export default function Labeled() {
   return (

@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': patch
+'@dotm4x/ui': patch
 ---
 
 Icons of controls that stay in view, such as Select, Combobox, the pickers, Tabs and Disclosure,

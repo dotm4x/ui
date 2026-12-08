@@ -1,4 +1,4 @@
-import { Box, Sidebar } from '@rayscale/frontier'
+import { Box, Sidebar } from '@dotm4x/ui'
 
 const items = [
   {
@@ -16,8 +16,8 @@ const items = [
 const frame = {
   width: '100%',
   height: '28rem',
-  border: 'var(--frontier-border-width) solid var(--frontier-color-border)',
-  borderRadius: 'var(--frontier-radius-lg)',
+  border: 'var(--m4x-border-width) solid var(--m4x-color-border)',
+  borderRadius: 'var(--m4x-radius-lg)',
   overflow: 'hidden',
 }
 
@@ -35,7 +35,7 @@ export default function Tree() {
           <Sidebar.Trigger />
         </Sidebar.Footer>
         <Sidebar.Inset>
-          <main style={{ padding: 'var(--frontier-spacing-6)' }}>
+          <main style={{ padding: 'var(--m4x-spacing-6)' }}>
             <p>A tree of pages inside the sidebar.</p>
           </main>
         </Sidebar.Inset>

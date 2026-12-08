@@ -6,9 +6,9 @@ export default function ShapeNestedRadius({ side }: ExampleProps): ReactElement 
   return (
     <div
       style={{
-        background: 'var(--frontier-color-surface-raised)',
-        border: '1px solid var(--frontier-color-border)',
-        borderRadius: 'var(--frontier-radius-xl)',
+        background: 'var(--m4x-color-surface-raised)',
+        border: '1px solid var(--m4x-color-border)',
+        borderRadius: 'var(--m4x-radius-xl)',
         height: 130,
         padding: 20,
         width: 180,
@@ -16,9 +16,9 @@ export default function ShapeNestedRadius({ side }: ExampleProps): ReactElement 
     >
       <div
         style={{
-          background: 'color-mix(in srgb, var(--frontier-color-primary) 30%, transparent)',
+          background: 'color-mix(in srgb, var(--m4x-color-primary) 30%, transparent)',
           borderRadius:
-            side === 'do' ? 'calc(var(--frontier-radius-xl) - 20px)' : 'var(--frontier-radius-xl)',
+            side === 'do' ? 'calc(var(--m4x-radius-xl) - 20px)' : 'var(--m4x-radius-xl)',
           height: '100%',
         }}
       />

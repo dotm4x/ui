@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': patch
+'@dotm4x/ui': patch
 ---
 
 Pagination and the horizontal Stepper fit narrow screens. Signature pad, the Emoji grid search and the

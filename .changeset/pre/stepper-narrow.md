@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': patch
+'@dotm4x/ui': patch
 ---
 
 The horizontal `Stepper` no longer draws its steps over one another on narrow screens. Titles wrap,

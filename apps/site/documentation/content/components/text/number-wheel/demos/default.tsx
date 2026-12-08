@@ -1,4 +1,4 @@
-import { Button, NumberWheel, RotateCcw } from '@rayscale/frontier'
+import { Button, NumberWheel, RotateCcw } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Default() {

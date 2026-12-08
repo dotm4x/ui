@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': patch
+'@dotm4x/ui': patch
 ---
 
 Read-only fields and Select triggers look like the rest, as in shadcn/ui, instead of taking a

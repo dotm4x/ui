@@ -1,14 +1,5 @@
 'use client'
 
-import { presets, shuffled } from '@frontier/themes/options'
-import {
-  decodeTheme,
-  emptyTheme,
-  encodeTheme,
-  isColorToken,
-  type Mode,
-  type Theme,
-} from '@frontier/themes/theme'
 import {
   Button,
   Dice,
@@ -24,7 +15,16 @@ import {
   Toolbar,
   Tooltip,
   Undo,
-} from '@rayscale/frontier'
+} from '@dotm4x/ui'
+import { presets, shuffled } from '@dotm4x/ui-themes/options'
+import {
+  decodeTheme,
+  emptyTheme,
+  encodeTheme,
+  isColorToken,
+  type Mode,
+  type Theme,
+} from '@dotm4x/ui-themes/theme'
 import {
   type ReactElement,
   useEffect,
@@ -48,7 +48,7 @@ import { ViewPicker } from './view-picker.tsx'
 
 import './theme-editor.css'
 
-const storageKey = 'frontier-theme-editor'
+const storageKey = 'm4x-theme-editor'
 
 const narrowQuery = '(max-width: 60rem)'
 
@@ -214,7 +214,7 @@ export function ThemeEditor({ tokens }: { tokens: readonly Token[] }): ReactElem
         <InfiniteCanvas.Background
           className="theme-editor__paper"
           data-mode={mode}
-          data-theme="frontier"
+          data-theme="m4x"
           style={{ ...theme.shared, ...theme[mode] }}
         />
         <InfiniteCanvas.Content className="theme-editor__board">
@@ -222,7 +222,7 @@ export function ThemeEditor({ tokens }: { tokens: readonly Token[] }): ReactElem
             ref={stage}
             className="theme-editor__stage theme-editor__frame"
             data-mode={mode}
-            data-theme="frontier"
+            data-theme="m4x"
             style={{ ...theme.shared, ...theme[mode] }}
           >
             <Canvas view={view} />

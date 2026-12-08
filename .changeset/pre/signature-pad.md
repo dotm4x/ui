@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': minor
+'@dotm4x/ui': minor
 ---
 
 Add `SignaturePad`, to sign with a mouse, a finger, or a pen, with undo, clear, and form support,

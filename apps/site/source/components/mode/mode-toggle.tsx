@@ -1,6 +1,6 @@
 'use client'
 
-import { Button, Laptop, Moon, Sun } from '@rayscale/frontier'
+import { Button, Laptop, Moon, Sun } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import { type ModePreference, useMode } from './mode-provider.tsx'

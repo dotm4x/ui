@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': patch
+'@dotm4x/ui': patch
 ---
 
 `ImageZoom` flies from what the thumbnail paints, with its padding, `object-fit`, and

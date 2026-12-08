@@ -1,4 +1,4 @@
-import { ColorPanel } from '@rayscale/frontier'
+import { ColorPanel } from '@dotm4x/ui'
 
 const channels = ['red', 'green', 'blue'] as const
 

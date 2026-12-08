@@ -1,4 +1,4 @@
-import { TextRotate } from '@rayscale/frontier'
+import { TextRotate } from '@dotm4x/ui'
 
 export default function Default() {
   return (

@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': minor
+'@dotm4x/ui': minor
 ---
 
 Add Swap, which replaces one piece of content with another. Calendar and Tabs move the same way, and

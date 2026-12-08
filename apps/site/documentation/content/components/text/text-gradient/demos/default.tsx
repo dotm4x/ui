@@ -1,4 +1,4 @@
-import { TextGradient } from '@rayscale/frontier'
+import { TextGradient } from '@dotm4x/ui'
 
 export default function Default() {
   return (

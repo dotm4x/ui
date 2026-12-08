@@ -1,4 +1,4 @@
-import { TextShimmer } from '@rayscale/frontier'
+import { TextShimmer } from '@dotm4x/ui'
 
 export default function Default() {
   return (

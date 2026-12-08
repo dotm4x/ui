@@ -6,7 +6,7 @@ storybook-static/
 .superpowers/
 pnpm-lock.yaml
 
-# Generated icon metadata (see packages/frontier/scripts/generate-icons.ts)
+# Generated icon metadata (see packages/ui/scripts/generate-icons.ts)
 **/source/icons/metadata.generated.ts
 packages/themes/source/google-fonts.json
 apps/mcp/source/content.generated.json

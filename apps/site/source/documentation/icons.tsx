@@ -22,7 +22,7 @@ import {
   Shapes,
   Sparkles,
   SquarePen,
-} from '@rayscale/frontier'
+} from '@dotm4x/ui'
 import type { ReactNode } from 'react'
 
 const sidebarIcons: { [name: string]: IconComponent | undefined } = {

@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': minor
+'@dotm4x/ui': minor
 ---
 
 Choice grid and Choice list mark the chosen item with a soft fill and a round check, instead of a

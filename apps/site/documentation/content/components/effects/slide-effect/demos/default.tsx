@@ -1,4 +1,4 @@
-import { Button, Card, RotateCcw, SlideEffect } from '@rayscale/frontier'
+import { Button, Card, RotateCcw, SlideEffect } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Default() {

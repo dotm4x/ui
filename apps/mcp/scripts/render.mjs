@@ -6,7 +6,7 @@ const kebab = (name) => name.replaceAll(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCa
 
 /** The releases of the changelog, newest first, after the changes that are not released yet. */
 export function readChanges(root) {
-  const changelog = readFileSync(join(root, 'packages/frontier/CHANGELOG.md'), 'utf8')
+  const changelog = readFileSync(join(root, 'packages/ui/CHANGELOG.md'), 'utf8')
   const notes = (block) =>
     block
       .split(/^- /m)
@@ -104,7 +104,7 @@ export function renderPage(body, directory, changes, components, types) {
 /** The blocks of the home page, each as code that stands on its own. */
 export function readBlocks(file) {
   const source = readFileSync(file, 'utf8')
-  const library = /import \{([^}]+)\} from '@rayscale\/frontier'/.exec(source)?.[1] ?? ''
+  const library = /import \{([^}]+)\} from '@dotm4x\/ui'/.exec(source)?.[1] ?? ''
   const exported = library
     .split(',')
     .map((name) => name.trim())
@@ -133,7 +133,7 @@ export function readBlocks(file) {
     return {
       title,
       description,
-      code: `import { ${names.join(', ')} } from '@rayscale/frontier'
+      code: `import { ${names.join(', ')} } from '@dotm4x/ui'
 
 ${used.map(([text]) => `${text}\n`).join('')}export function Example() {
   return (

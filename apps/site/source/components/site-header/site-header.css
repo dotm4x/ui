@@ -1,6 +1,6 @@
-@layer frontier {
+@layer m4x {
   /* The header never paints a surface of its own: the page shows through it. */
-  .frontier-header.site-header:not(.frontier-header--expanded) {
+  .m4x-header.site-header:not(.m4x-header--expanded) {
     --_header-surface: transparent;
 
     box-shadow: none;
@@ -9,17 +9,17 @@
   .site-header__brand {
     display: inline-flex;
     align-items: center;
-    gap: var(--frontier-spacing-2);
-    color: var(--frontier-color-text);
-    font-size: var(--frontier-font-size-lg);
-    font-weight: var(--frontier-font-weight-semibold);
+    gap: var(--m4x-spacing-2);
+    color: var(--m4x-color-text);
+    font-size: var(--m4x-font-size-lg);
+    font-weight: var(--m4x-font-weight-semibold);
     text-decoration: none;
   }
 
   .site-header__actions {
     display: flex;
     align-items: center;
-    gap: var(--frontier-spacing-3);
+    gap: var(--m4x-spacing-3);
   }
 
   /* The header turns compact at 48rem, where the menu button stays beside the actions. */
@@ -51,13 +51,13 @@
   }
 
   .site-header__nav [data-current] {
-    color: var(--frontier-color-text);
+    color: var(--m4x-color-text);
   }
 
   .site-header__guides {
     display: grid;
     grid-template-columns: repeat(2, 15rem);
-    gap: var(--frontier-spacing-1);
+    gap: var(--m4x-spacing-1);
   }
 
   .site-header__guides a {
@@ -69,13 +69,13 @@
   }
 
   .site-header__guide {
-    color: var(--frontier-color-text);
-    font-weight: var(--frontier-font-weight-medium);
+    color: var(--m4x-color-text);
+    font-weight: var(--m4x-font-weight-medium);
   }
 
   .site-header__guide-text {
-    color: var(--frontier-color-text-muted);
-    font-size: var(--frontier-font-size-xs);
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-xs);
   }
 
   /* In the panel of a narrow screen the guides are one list. */

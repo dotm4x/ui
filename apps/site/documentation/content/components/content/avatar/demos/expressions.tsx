@@ -1,4 +1,4 @@
-import { Avatar, Crown, Happy, Love, Mad, Sleepy, Thinking } from '@rayscale/frontier'
+import { Avatar, Crown, Happy, Love, Mad, Sleepy, Thinking } from '@dotm4x/ui'
 
 // An expression of your own is a function, here built on another one.
 const Party = () => ({ ...Happy(), label: 'Celebrating' })

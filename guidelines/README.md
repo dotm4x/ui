@@ -1,8 +1,8 @@
-# Frontier Design Guidelines
+# dotm4x/ui Design Guidelines
 
-Frontier is an interface system that each product dresses in its own theme. It is built for people who use software daily and want it to be clear and responsive. These guidelines describe how Frontier interfaces behave, and what every theme must keep. They describe design intent, not any particular implementation, and they apply to every platform Frontier supports.
+dotm4x/ui is an interface system that each product dresses in its own theme. It is built for people who use software daily and want it to be clear and responsive. These guidelines describe how dotm4x/ui interfaces behave, and what every theme must keep. They describe design intent, not any particular implementation, and they apply to every platform dotm4x/ui supports.
 
-How an interface looks, meaning its colors, typeface, corners, density, depth, and the character of its motion, belongs to a [theme](./foundations/themes.md). [The Frontier theme](./foundations/frontier.md) is the default one.
+How an interface looks, meaning its colors, typeface, corners, density, depth, and the character of its motion, belongs to a [theme](./foundations/themes.md). [The dotm4x/ui theme](./foundations/dotm4x.md) is the default one.
 
 ## How the guidelines are organized
 

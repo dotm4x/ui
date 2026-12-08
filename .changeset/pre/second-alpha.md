@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': minor
+'@dotm4x/ui': minor
 ---
 
 **Breaking:** `Drawer` is renamed to `Sheet`. Update the imports and the part names.

@@ -1,4 +1,4 @@
-import { Checkbox, SegmentedControl, Switch, Toolbar } from '@rayscale/frontier'
+import { Checkbox, SegmentedControl, Switch, Toolbar } from '@dotm4x/ui'
 
 export default function Selection() {
   return (

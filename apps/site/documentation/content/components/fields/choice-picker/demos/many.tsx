@@ -1,4 +1,4 @@
-import { ChoicePicker } from '@rayscale/frontier'
+import { ChoicePicker } from '@dotm4x/ui'
 
 const colors = [
   ['Color', 'Blue', '#2563eb'],

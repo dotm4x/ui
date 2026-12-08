@@ -1,4 +1,4 @@
-import { Calendar } from '@rayscale/frontier'
+import { Calendar } from '@dotm4x/ui'
 
 export default function Limits() {
   return (

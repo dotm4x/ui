@@ -1,8 +1,0 @@
-@layer frontier {
-  .frontier-color-picker__panel {
-    display: grid;
-    gap: var(--frontier-spacing-3);
-    /* Fills the popup, however wide a theme makes it. */
-    min-inline-size: 14rem;
-  }
-}

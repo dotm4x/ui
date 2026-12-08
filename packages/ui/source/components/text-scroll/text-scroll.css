@@ -1,0 +1,16 @@
+@layer m4x {
+  .m4x-text-scroll__word {
+    opacity: 0.2;
+    transition: opacity var(--m4x-duration-medium) var(--m4x-easing-standard);
+  }
+
+  .m4x-text-scroll__word[data-read] {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-text-scroll__word {
+      opacity: 1;
+    }
+  }
+}

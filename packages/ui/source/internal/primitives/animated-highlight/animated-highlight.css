@@ -1,0 +1,12 @@
+@layer m4x {
+  .m4x-animated-highlight {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    border-radius: var(--m4x-radius-md);
+    background: var(--m4x-color-surface-highlight);
+    pointer-events: none;
+    will-change: transform;
+  }
+}

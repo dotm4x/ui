@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': patch
+'@dotm4x/ui': patch
 ---
 
 Stretch the `TableOfContents` indicator over two neighboring entries while the page is between their sections.

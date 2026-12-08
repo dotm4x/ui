@@ -1,7 +1,5 @@
 'use client'
 
-import { catalog, type CatalogTheme, findThemes } from '@frontier/themes/options'
-import { encodeTheme, type Mode, toCss } from '@frontier/themes/theme'
 import {
   Badge,
   Button,
@@ -12,7 +10,9 @@ import {
   SquarePen,
   Switch,
   Tabs,
-} from '@rayscale/frontier'
+} from '@dotm4x/ui'
+import { catalog, type CatalogTheme, findThemes } from '@dotm4x/ui-themes/options'
+import { encodeTheme, type Mode, toCss } from '@dotm4x/ui-themes/theme'
 import { type ReactElement, useState } from 'react'
 
 import { sitePath } from '#/site-path.ts'
@@ -30,7 +30,7 @@ function Preview({ item, mode }: { item: CatalogTheme; mode: Mode }): ReactEleme
       inert
       className="theme-catalog__preview"
       data-mode={mode}
-      data-theme="frontier"
+      data-theme="m4x"
       style={{ ...theme.shared, ...theme[mode] }}
     >
       <div className="theme-catalog__sample">
@@ -85,7 +85,7 @@ export function ThemeCard({ item, mode }: { item: CatalogTheme; mode: Mode }): R
               <SquarePen />
             </a>
           </Button>
-          {/* Frontier itself changes nothing, so it has no stylesheet to take. */}
+          {/* dotm4x/ui itself changes nothing, so it has no stylesheet to take. */}
           {toCss(item.theme) !== '' && (
             <CopyButton label="Copy" value={toCss(item.theme)} variant="primary" />
           )}

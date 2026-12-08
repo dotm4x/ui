@@ -1,0 +1,170 @@
+@layer m4x {
+  .m4x-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-2);
+    width: 100%;
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family);
+  }
+
+  .m4x-field__label {
+    margin: 0;
+    font-size: var(--m4x-font-size-sm);
+    font-weight: var(--m4x-font-weight-semibold);
+    line-height: var(--m4x-line-height-normal);
+  }
+
+  .m4x-field__box {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: var(--m4x-spacing-2);
+    min-height: var(--m4x-control-size-large);
+    padding: 0 var(--m4x-spacing-3);
+    border: var(--m4x-border-width) solid transparent;
+    border-radius: var(--m4x-radius-field);
+    background: color-mix(in srgb, var(--m4x-color-text) 7%, transparent);
+    transition:
+      border-color var(--m4x-duration-fast) var(--m4x-easing-standard),
+      box-shadow var(--m4x-duration-fast) var(--m4x-easing-standard),
+      background-color var(--m4x-duration-fast) var(--m4x-easing-standard);
+  }
+
+  /* A soft ring alone marks the focus: a solid border on top of it was too loud. */
+  .m4x-field__box:focus-within {
+    box-shadow: 0 0 0 calc(var(--m4x-focus-ring-width) / 2) var(--m4x-color-focus-ring);
+  }
+
+  /* A box that is a button: it opens a popup instead of holding an input. */
+  button.m4x-field__box {
+    box-sizing: border-box;
+    inline-size: 100%;
+    margin: 0;
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family);
+    font-size: var(--m4x-font-size-control);
+    line-height: var(--m4x-line-height-normal);
+    text-align: start;
+    cursor: pointer;
+  }
+
+  button.m4x-field__box:hover {
+    background: var(--m4x-color-surface-hover);
+  }
+
+  button.m4x-field__box:focus-visible {
+    outline: none;
+  }
+
+  /* The box lights up on any focus; a button only should for the keyboard. */
+  button.m4x-field__box:focus:not(:focus-visible) {
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  button.m4x-field__box[data-readonly] {
+    cursor: default;
+  }
+
+  button.m4x-field__box:disabled,
+  button.m4x-field__box[data-disabled] {
+    border-color: transparent;
+    background: var(--m4x-color-disabled);
+    box-shadow: none;
+    color: var(--m4x-color-on-disabled);
+    cursor: not-allowed;
+  }
+
+  .m4x-field__value {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .m4x-field__value[data-placeholder] {
+    color: var(--m4x-color-text-subtle);
+  }
+
+  .m4x-field__control {
+    width: 100%;
+    min-width: 0;
+    padding: var(--m4x-spacing-1) 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var(--m4x-font-size-control);
+    /* With its padding and the border of the box, one line fits the control height. */
+    line-height: 1.25rem;
+  }
+
+  .m4x-field__control::placeholder {
+    color: var(--m4x-color-text-subtle);
+    opacity: 1;
+  }
+
+  .m4x-field__control:focus-visible {
+    outline: none;
+  }
+
+  .m4x-field__control:disabled {
+    color: var(--m4x-color-on-disabled);
+    cursor: not-allowed;
+  }
+
+  .m4x-field__icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    color: var(--m4x-color-text-muted);
+  }
+
+  .m4x-field__icon > :where(svg) {
+    width: var(--m4x-icon-size-control);
+    height: var(--m4x-icon-size-control);
+  }
+
+  .m4x-field__description,
+  .m4x-field__error {
+    margin: 0;
+    font-size: var(--m4x-font-size-xs);
+    line-height: var(--m4x-line-height-normal);
+  }
+
+  .m4x-field__description {
+    color: var(--m4x-color-text-muted);
+  }
+
+  .m4x-field__error {
+    color: var(--m4x-color-danger);
+  }
+
+  .m4x-field[data-invalid] .m4x-field__box,
+  .m4x-field[data-invalid] button.m4x-field__box {
+    border-color: var(--m4x-color-danger);
+  }
+
+  .m4x-field[data-invalid] .m4x-field__box:focus-within {
+    box-shadow: 0 0 0 calc(var(--m4x-focus-ring-width) / 2) var(--m4x-color-danger-border);
+  }
+
+  .m4x-field[data-invalid] .m4x-field__icon {
+    color: var(--m4x-color-danger);
+  }
+
+  .m4x-field[data-disabled] .m4x-field__box {
+    border-color: transparent;
+    background: var(--m4x-color-disabled);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-field__box {
+      transition: none;
+    }
+  }
+}

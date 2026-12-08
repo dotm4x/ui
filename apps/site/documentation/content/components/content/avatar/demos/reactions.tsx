@@ -1,4 +1,4 @@
-import { Avatar, Surprised } from '@rayscale/frontier'
+import { Avatar, Surprised } from '@dotm4x/ui'
 
 // A button with no surface of its own: the character is all that shows.
 const bare = { padding: 0, border: 0, background: 'none', cursor: 'pointer', borderRadius: '50%' }

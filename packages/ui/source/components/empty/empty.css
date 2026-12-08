@@ -1,0 +1,97 @@
+@layer m4x {
+  .m4x-empty {
+    --_empty-padding: var(--m4x-spacing-8);
+    --_empty-gap: var(--m4x-spacing-5);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--_empty-gap);
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: var(--_empty-padding);
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family);
+    text-align: center;
+  }
+
+  .m4x-empty--outline {
+    border: var(--m4x-border-width) solid var(--m4x-color-border-subtle);
+    border-radius: var(--m4x-radius-lg);
+  }
+
+  .m4x-empty--surface {
+    border-radius: var(--m4x-radius-lg);
+    background-color: var(--m4x-color-surface-sunken);
+  }
+
+  .m4x-empty--small {
+    --_empty-padding: var(--m4x-spacing-4);
+    --_empty-gap: var(--m4x-spacing-3);
+  }
+
+  .m4x-empty--large {
+    --_empty-padding: var(--m4x-spacing-16);
+    --_empty-gap: var(--m4x-spacing-6);
+  }
+
+  .m4x-empty__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--m4x-spacing-2);
+    max-width: 100%;
+  }
+
+  .m4x-empty__media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+  }
+
+  .m4x-empty__media--icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    box-sizing: border-box;
+    border: var(--m4x-border-width) solid var(--m4x-color-border-subtle);
+    border-radius: var(--m4x-radius-md);
+    background-color: var(--m4x-color-surface-raised);
+    color: var(--m4x-color-text-muted);
+  }
+
+  .m4x-empty__media--icon > svg {
+    width: var(--m4x-icon-size-control);
+    height: var(--m4x-icon-size-control);
+    flex-shrink: 0;
+  }
+
+  .m4x-empty__title {
+    margin: 0;
+    color: var(--m4x-color-text);
+    font-size: var(--m4x-font-size-lg);
+    font-weight: var(--m4x-font-weight-semibold);
+    line-height: var(--m4x-line-height-tight);
+    text-wrap: balance;
+  }
+
+  .m4x-empty__description {
+    margin: 0;
+    max-width: 42ch;
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-sm);
+    line-height: var(--m4x-line-height-relaxed);
+    text-wrap: balance;
+  }
+
+  .m4x-empty__content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--m4x-spacing-2);
+    max-width: 100%;
+  }
+}

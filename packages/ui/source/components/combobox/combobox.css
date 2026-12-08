@@ -1,0 +1,65 @@
+@layer m4x {
+  .m4x-combobox__trigger,
+  .m4x-combobox__clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: var(--m4x-radius-sm);
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .m4x-combobox__trigger:focus-visible,
+  .m4x-combobox__clear:focus-visible {
+    outline: var(--m4x-focus-width) solid var(--m4x-color-focus);
+    outline-offset: var(--m4x-focus-offset);
+  }
+
+  .m4x-combobox__trigger:disabled,
+  .m4x-combobox__clear:disabled {
+    cursor: not-allowed;
+    color: var(--m4x-color-text-disabled);
+  }
+
+  .m4x-combobox__positioner {
+    z-index: var(--m4x-layer-overlay);
+  }
+
+  .m4x-combobox__popup {
+    --_floating-surface-easing: var(--m4x-easing-spring);
+
+    width: var(--anchor-width);
+    overflow: hidden;
+  }
+
+  .m4x-combobox__popup[data-ending-style] {
+    transition-duration: var(--m4x-duration-fast);
+    transition-timing-function: var(--m4x-easing-standard);
+  }
+
+  .m4x-combobox__empty {
+    padding: var(--m4x-spacing-3);
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-sm);
+  }
+
+  /* It stays in the popup to announce itself, so with matches it must take no room. */
+  .m4x-combobox__empty:empty {
+    padding: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-combobox__popup[data-ending-style] {
+      transition: none;
+    }
+  }
+
+  /* These buttons are as tall as a line of text. */
+  .m4x-combobox__trigger,
+  .m4x-combobox__clear {
+    --m4x-icon-size: var(--m4x-icon-size-inline);
+  }
+}

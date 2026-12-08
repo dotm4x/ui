@@ -1,0 +1,25 @@
+@layer m4x {
+  .m4x-text-reveal__word {
+    display: inline-block;
+    animation: m4x-text-reveal var(--m4x-duration-enter) var(--m4x-easing-spring) both;
+  }
+
+  .m4x-text-reveal[data-waiting] .m4x-text-reveal__word {
+    opacity: 0;
+    animation: none;
+  }
+
+  @keyframes m4x-text-reveal {
+    from {
+      opacity: 0;
+      filter: blur(var(--m4x-blur-subtle));
+      transform: translateY(0.3em);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-text-reveal__word {
+      animation: none;
+    }
+  }
+}

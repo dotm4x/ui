@@ -1,4 +1,4 @@
-import { Avatar, HoverCard, Link } from '@rayscale/frontier'
+import { Avatar, HoverCard, Link } from '@dotm4x/ui'
 
 export default function Default() {
   return (
@@ -13,7 +13,7 @@ export default function Default() {
           </Avatar>
           <div style={{ display: 'grid', gap: '0.25rem' }}>
             <strong>Ana Morales</strong>
-            <span style={{ color: 'var(--frontier-color-text-muted)', fontSize: '0.875rem' }}>
+            <span style={{ color: 'var(--m4x-color-text-muted)', fontSize: '0.875rem' }}>
               Designs the system and keeps its tokens honest.
             </span>
           </div>

@@ -211,7 +211,7 @@ importers:
 
   apps/mcp:
     dependencies:
-      '@frontier/themes':
+      '@dotm4x/ui-themes':
         specifier: workspace:*
         version: link:../../packages/themes
       '@modelcontextprotocol/server':
@@ -239,18 +239,18 @@ importers:
 
   apps/site:
     dependencies:
+      '@dotm4x/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      '@dotm4x/ui-themes':
+        specifier: workspace:*
+        version: link:../../packages/themes
       '@faker-js/faker':
         specifier: 10.6.0
         version: 10.6.0
-      '@frontier/themes':
-        specifier: workspace:*
-        version: link:../../packages/themes
       '@mdx-js/mdx':
         specifier: 3.1.1
         version: 3.1.1(supports-color@10.2.2)
-      '@rayscale/frontier':
-        specifier: workspace:*
-        version: link:../../packages/frontier
       next:
         specifier: 16.4.6
         version: 16.4.6(@babel/core@7.29.13(supports-color@10.2.2))(@opentelemetry/api@1.10.0)(@types/node@26.6.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -304,7 +304,16 @@ importers:
         specifier: ^4.170.0
         version: 4.170.0(@types/node@26.6.6)(vitest@5.1.0(@opentelemetry/api@1.10.0)(@types/node@26.6.6)(jsdom@31.0.0)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))
 
-  packages/frontier:
+  packages/themes:
+    devDependencies:
+      '@types/node':
+        specifier: 26.6.6
+        version: 26.6.6
+      vitest:
+        specifier: 5.1.0
+        version: 5.1.0(@opentelemetry/api@1.10.0)(@types/node@26.6.6)(jsdom@31.0.0)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+
+  packages/ui:
     dependencies:
       '@base-ui/react':
         specifier: ^1.9.0
@@ -477,15 +486,6 @@ importers:
         version: 6.0.3
       vitest:
         specifier: ^5.1.0
-        version: 5.1.0(@opentelemetry/api@1.10.0)(@types/node@26.6.6)(jsdom@31.0.0)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
-
-  packages/themes:
-    devDependencies:
-      '@types/node':
-        specifier: 26.6.6
-        version: 26.6.6
-      vitest:
-        specifier: 5.1.0
         version: 5.1.0(@opentelemetry/api@1.10.0)(@types/node@26.6.6)(jsdom@31.0.0)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
 
 packages:

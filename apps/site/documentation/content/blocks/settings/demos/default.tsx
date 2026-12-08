@@ -9,7 +9,7 @@ import {
   Tabs,
   toast,
   ToastProvider,
-} from '@rayscale/frontier'
+} from '@dotm4x/ui'
 import { type SyntheticEvent, useState } from 'react'
 
 const notifications = [
@@ -22,15 +22,15 @@ const notifications = [
 const frame = {
   inlineSize: '100%',
   blockSize: 'var(--block-height, 40rem)',
-  border: 'var(--block-border, var(--frontier-border-width) solid var(--frontier-color-border))',
-  borderRadius: 'var(--block-radius, var(--frontier-radius-lg))',
+  border: 'var(--block-border, var(--m4x-border-width) solid var(--m4x-color-border))',
+  borderRadius: 'var(--block-radius, var(--m4x-radius-lg))',
   overflow: 'auto',
 }
 
 const column = {
   display: 'flex',
   flexDirection: 'column',
-  gap: 'var(--frontier-spacing-4)',
+  gap: 'var(--m4x-spacing-4)',
 } as const
 
 export default function Settings() {
@@ -53,7 +53,7 @@ export default function Settings() {
           ...column,
           maxInlineSize: '36rem',
           marginInline: 'auto',
-          padding: 'var(--frontier-spacing-6)',
+          padding: 'var(--m4x-spacing-6)',
         }}
       >
         <h3 style={{ margin: 0 }}>Settings</h3>

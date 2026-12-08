@@ -1,4 +1,4 @@
-import { Card, ShineEffect } from '@rayscale/frontier'
+import { Card, ShineEffect } from '@dotm4x/ui'
 
 export default function Default() {
   return (

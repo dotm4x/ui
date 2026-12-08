@@ -1,4 +1,4 @@
-import { InputOTP } from '@rayscale/frontier'
+import { InputOTP } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Controlled() {

@@ -1,4 +1,4 @@
-import { Field, Fieldset } from '@rayscale/frontier'
+import { Field, Fieldset } from '@dotm4x/ui'
 
 export default function Default() {
   return (

@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': minor
+'@dotm4x/ui': minor
 ---
 
 Add `AudioPlayer` and `VideoPlayer`, built on Video.js 10 and wavesurfer.js: a waveform, playlists,

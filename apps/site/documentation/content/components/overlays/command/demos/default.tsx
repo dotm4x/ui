@@ -1,4 +1,4 @@
-import { Archive, Button, Command, FilePlus, Settings } from '@rayscale/frontier'
+import { Archive, Button, Command, FilePlus, Settings } from '@dotm4x/ui'
 import { useState } from 'react'
 
 const items = [

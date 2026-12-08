@@ -1,8 +1,8 @@
 'use client'
 
-import { catalog, relatedThemes } from '@frontier/themes/options'
-import { encodeTheme, type Mode, toCss } from '@frontier/themes/theme'
-import { Badge, Button, CopyButton, SegmentedControl, SquarePen, Tabs } from '@rayscale/frontier'
+import { Badge, Button, CopyButton, SegmentedControl, SquarePen, Tabs } from '@dotm4x/ui'
+import { catalog, relatedThemes } from '@dotm4x/ui-themes/options'
+import { encodeTheme, type Mode, toCss } from '@dotm4x/ui-themes/theme'
 import { type ReactElement, useState } from 'react'
 
 import { HighlightedCode } from '#/components/documentation/highlighted-code.tsx'
@@ -95,7 +95,7 @@ export function ThemeDetail({ name }: { name: string }): ReactElement | null {
             <div
               className="theme-editor__stage theme-detail__stage"
               data-mode={mode}
-              data-theme="frontier"
+              data-theme="m4x"
               style={{ ...theme.shared, ...theme[mode] }}
             >
               <Canvas view={view.value} />
@@ -104,7 +104,7 @@ export function ThemeDetail({ name }: { name: string }): ReactElement | null {
         ))}
       </Tabs>
 
-      {/* Frontier itself changes nothing, so it has no stylesheet to take. */}
+      {/* dotm4x/ui itself changes nothing, so it has no stylesheet to take. */}
       {css !== '' && <HighlightedCode code={css} language="css" title={`${theme.name}.css`} />}
 
       {related.length > 0 && (

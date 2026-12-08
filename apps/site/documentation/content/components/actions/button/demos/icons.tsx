@@ -1,4 +1,4 @@
-import { Button, Plus } from '@rayscale/frontier'
+import { Button, Plus } from '@dotm4x/ui'
 
 export default function Icons() {
   return (

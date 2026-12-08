@@ -1,0 +1,164 @@
+@layer m4x {
+  .m4x-image-compare {
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    overflow: hidden;
+    border-radius: var(--m4x-radius-lg);
+    isolation: isolate;
+    user-select: none;
+  }
+
+  .m4x-image-compare__after > * {
+    display: block;
+    inline-size: 100%;
+  }
+
+  .m4x-image-compare__before {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 calc(100% - var(--_image-compare-position)) 0 0);
+    /* The same movement as the divider, so that both arrive together. */
+    transition: clip-path var(--m4x-duration-base) var(--m4x-easing-standard);
+  }
+
+  .m4x-image-compare__before:dir(rtl) {
+    clip-path: inset(0 0 0 calc(100% - var(--_image-compare-position)));
+  }
+
+  .m4x-image-compare__before > * {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  /* A press anywhere moves the divider. A finger can still scroll the page up and down. */
+  .m4x-image-compare__control {
+    position: absolute;
+    inset: 0;
+    cursor: ew-resize;
+    touch-action: pan-y;
+  }
+
+  .m4x-image-compare__track {
+    position: relative;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .m4x-image-compare__thumb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--m4x-control-size-small);
+    block-size: 100%;
+    outline: none;
+    transition:
+      inset-inline-start var(--m4x-duration-base) var(--m4x-easing-standard),
+      bottom var(--m4x-duration-base) var(--m4x-easing-standard);
+  }
+
+  /* The line is white with a shadow, to be seen over light and dark pictures. */
+  .m4x-image-compare__thumb::before {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(50% - var(--m4x-border-width) / 2);
+    inline-size: var(--m4x-border-width);
+    background: var(--m4x-white);
+    box-shadow: var(--m4x-shadow-sm);
+    content: '';
+  }
+
+  .m4x-image-compare__handle {
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--m4x-control-size-small);
+    block-size: var(--m4x-control-size-small);
+    border: var(--m4x-border-width) solid var(--m4x-color-border-strong);
+    border-radius: var(--m4x-radius-full);
+    background: var(--m4x-color-surface);
+    color: var(--m4x-color-text);
+    box-shadow: var(--m4x-shadow-sm);
+    transition:
+      border-color var(--m4x-duration-fast) var(--m4x-easing-standard),
+      scale var(--m4x-duration-fast) var(--m4x-easing-standard);
+  }
+
+  .m4x-image-compare__handle > :where(svg) {
+    flex: none;
+    inline-size: var(--m4x-spacing-3);
+    block-size: var(--m4x-spacing-3);
+  }
+
+  .m4x-image-compare__handle:dir(rtl) > :where(svg) {
+    scale: -1 1;
+  }
+
+  /* Vertical: the picture is cut from the top, and the line lies flat. */
+  .m4x-image-compare--vertical .m4x-image-compare__before {
+    clip-path: inset(0 0 calc(100% - var(--_image-compare-position)) 0);
+  }
+
+  .m4x-image-compare--vertical .m4x-image-compare__control {
+    cursor: ns-resize;
+    touch-action: pan-x;
+  }
+
+  .m4x-image-compare--vertical .m4x-image-compare__thumb {
+    inline-size: 100%;
+    block-size: var(--m4x-control-size-small);
+  }
+
+  .m4x-image-compare--vertical .m4x-image-compare__thumb::before {
+    inset-block: calc(50% - var(--m4x-border-width) / 2) auto;
+    inset-inline: 0;
+    inline-size: auto;
+    block-size: var(--m4x-border-width);
+  }
+
+  .m4x-image-compare--vertical .m4x-image-compare__handle {
+    rotate: 90deg;
+  }
+
+  /* While dragged, the divider stays under the pointer. A press or a key still glides. */
+  .m4x-image-compare[data-moving] .m4x-image-compare__before,
+  .m4x-image-compare[data-moving] .m4x-image-compare__thumb {
+    transition: none;
+  }
+
+  @media (hover: hover) {
+    .m4x-image-compare__control:hover .m4x-image-compare__handle {
+      border-color: var(--m4x-color-primary);
+    }
+  }
+
+  .m4x-image-compare__control:active .m4x-image-compare__handle {
+    scale: 1.05;
+  }
+
+  .m4x-image-compare__thumb:has(input:focus-visible) .m4x-image-compare__handle {
+    outline: var(--m4x-focus-width) solid var(--m4x-color-focus);
+    outline-offset: var(--m4x-focus-offset);
+    box-shadow: 0 0 0 var(--m4x-focus-ring-width) var(--m4x-color-focus-ring);
+  }
+
+  .m4x-image-compare[data-disabled] .m4x-image-compare__control {
+    cursor: default;
+  }
+
+  .m4x-image-compare[data-disabled] .m4x-image-compare__handle {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-image-compare__before,
+    .m4x-image-compare__thumb,
+    .m4x-image-compare__handle {
+      transition: none;
+    }
+  }
+}

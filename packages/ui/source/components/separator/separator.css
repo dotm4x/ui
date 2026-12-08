@@ -1,0 +1,24 @@
+@layer m4x {
+  .m4x-separator {
+    flex: 0 0 auto;
+    align-self: stretch;
+    background: var(--_separator-color, var(--m4x-color-border));
+  }
+
+  .m4x-separator--horizontal {
+    block-size: var(--_separator-thickness, var(--m4x-border-width));
+  }
+
+  .m4x-separator--vertical {
+    block-size: 100%;
+    inline-size: var(--_separator-thickness, var(--m4x-border-width));
+  }
+
+  .m4x-separator--subtle {
+    --_separator-color: var(--m4x-color-border-subtle);
+  }
+
+  .m4x-separator--strong {
+    --_separator-color: var(--m4x-color-border-strong);
+  }
+}

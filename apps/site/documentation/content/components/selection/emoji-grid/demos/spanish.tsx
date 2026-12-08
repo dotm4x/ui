@@ -1,4 +1,4 @@
-import { EmojiGrid } from '@rayscale/frontier'
+import { EmojiGrid } from '@dotm4x/ui'
 
 export default function Spanish() {
   return (

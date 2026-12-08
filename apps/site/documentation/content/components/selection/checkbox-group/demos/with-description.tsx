@@ -1,4 +1,4 @@
-import { CheckboxGroup } from '@rayscale/frontier'
+import { CheckboxGroup } from '@dotm4x/ui'
 
 export default function WithDescription() {
   return (

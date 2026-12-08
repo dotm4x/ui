@@ -14,7 +14,7 @@ import {
   ShoppingCart,
   Sidebar,
   Stat,
-} from '@rayscale/frontier'
+} from '@dotm4x/ui'
 import { useState } from 'react'
 
 interface Order {
@@ -96,8 +96,8 @@ function byWeek(list: Order[]) {
 const frame = {
   inlineSize: '100%',
   blockSize: 'var(--block-height, 40rem)',
-  border: 'var(--block-border, var(--frontier-border-width) solid var(--frontier-color-border))',
-  borderRadius: 'var(--block-radius, var(--frontier-radius-lg))',
+  border: 'var(--block-border, var(--m4x-border-width) solid var(--m4x-color-border))',
+  borderRadius: 'var(--block-radius, var(--m4x-radius-lg))',
   overflow: 'hidden',
 }
 
@@ -152,15 +152,15 @@ export default function Dashboard() {
             style={{
               display: 'flex',
               flexDirection: 'column',
-              gap: 'var(--frontier-spacing-6)',
+              gap: 'var(--m4x-spacing-6)',
               blockSize: '100%',
               minInlineSize: 0,
               overflow: 'auto',
-              padding: 'var(--frontier-spacing-4)',
+              padding: 'var(--m4x-spacing-4)',
               boxSizing: 'border-box',
             }}
           >
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--frontier-spacing-2)' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--m4x-spacing-2)' }}>
               <h3 style={{ margin: 0, marginInlineEnd: 'auto' }}>{title}</h3>
               <Button
                 variant="outline"
@@ -178,7 +178,7 @@ export default function Dashboard() {
                 <div
                   style={{
                     display: 'grid',
-                    gap: 'var(--frontier-spacing-4)',
+                    gap: 'var(--m4x-spacing-4)',
                     gridTemplateColumns: 'repeat(auto-fit, minmax(9rem, 1fr))',
                   }}
                 >

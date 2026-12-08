@@ -1,4 +1,4 @@
-import { Button, Download, Lightbox } from '@rayscale/frontier'
+import { Button, Download, Lightbox } from '@dotm4x/ui'
 
 const photos = [
   {
@@ -56,7 +56,7 @@ const thumbnail = {
   width: '9rem',
   height: '6rem',
   objectFit: 'cover',
-  borderRadius: 'var(--frontier-radius-md)',
+  borderRadius: 'var(--m4x-radius-md)',
 } as const
 
 function Grid() {

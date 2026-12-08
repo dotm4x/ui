@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': patch
+'@dotm4x/ui': patch
 ---
 
 Dragging the indicator of `SegmentedControl`, `Tabs`, or `BottomNavigation` onto a disabled option now reaches it, and returns on release.

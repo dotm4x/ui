@@ -1,4 +1,4 @@
-import { ImageCropper } from '@rayscale/frontier'
+import { ImageCropper } from '@dotm4x/ui'
 
 /** Draws a landscape of three shapes, so that moving and zooming are easy to see. */
 function makePicture(): string {

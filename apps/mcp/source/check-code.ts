@@ -132,7 +132,7 @@ export function checkCode(content: Content, code: string): Problem[] {
   const lineOf = (at: number) => code.slice(0, at).split('\n').length
   const imported = new Map<string, string>()
   const problems: Problem[] = []
-  const imports = /import\s+(?:type\s+)?\{([^}]*)\}\s*from\s*['"]@rayscale\/frontier['"]/g
+  const imports = /import\s+(?:type\s+)?\{([^}]*)\}\s*from\s*['"]@dotm4x\/ui['"]/g
 
   for (const match of code.matchAll(imports)) {
     for (const item of (match[1] ?? '').split(',')) {
@@ -150,7 +150,7 @@ export function checkCode(content: Content, code: string): Problem[] {
       } else {
         problems.push({
           line: lineOf(match.index),
-          message: `\`${name}\` is not exported by @rayscale/frontier.`,
+          message: `\`${name}\` is not exported by @dotm4x/ui.`,
           ...hint(content, [name]),
         })
       }

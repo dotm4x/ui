@@ -1,10 +1,10 @@
-@layer frontier {
+@layer m4x {
   .documentation-page {
     display: grid;
-    gap: var(--frontier-spacing-10);
+    gap: var(--m4x-spacing-10);
     grid-template-columns: minmax(0, 1fr);
     box-sizing: border-box;
-    padding: var(--frontier-spacing-8) var(--frontier-spacing-6) var(--frontier-spacing-16);
+    padding: var(--m4x-spacing-8) var(--m4x-spacing-6) var(--m4x-spacing-16);
   }
 
   @media (min-width: 75rem) {
@@ -16,16 +16,16 @@
 
   .documentation-page__main {
     display: grid;
-    gap: var(--frontier-spacing-8);
+    gap: var(--m4x-spacing-8);
     align-content: start;
     min-inline-size: 0;
   }
 
   .documentation-toc {
     position: sticky;
-    inset-block-start: calc(var(--frontier-spacing-16) + var(--frontier-spacing-4));
+    inset-block-start: calc(var(--m4x-spacing-16) + var(--m4x-spacing-4));
     align-self: start;
-    max-block-size: calc(100dvh - var(--frontier-spacing-16) - var(--frontier-spacing-8));
+    max-block-size: calc(100dvh - var(--m4x-spacing-16) - var(--m4x-spacing-8));
     overflow-y: auto;
   }
 
@@ -37,34 +37,34 @@
 
   .documentation-page-header {
     display: grid;
-    gap: var(--frontier-spacing-3);
+    gap: var(--m4x-spacing-3);
   }
 
   .documentation-page-header__title {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--frontier-spacing-3);
+    gap: var(--m4x-spacing-3);
   }
 
   .documentation-page-header h1 {
     margin: 0;
-    font-size: var(--frontier-font-size-3xl);
-    line-height: var(--frontier-line-height-tight);
+    font-size: var(--m4x-font-size-3xl);
+    line-height: var(--m4x-line-height-tight);
   }
 
   .documentation-page-header__description {
     max-inline-size: 60ch;
     margin: 0;
-    color: var(--frontier-color-text-muted);
-    font-size: var(--frontier-font-size-lg);
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-lg);
   }
 
   .documentation-page-header__tags {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--frontier-spacing-2);
+    gap: var(--m4x-spacing-2);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -72,16 +72,16 @@
 
   .documentation-page-header__source {
     margin-inline-start: auto;
-    font-size: var(--frontier-font-size-sm);
+    font-size: var(--m4x-font-size-sm);
   }
 
   .documentation-prose {
     min-inline-size: 0;
-    line-height: var(--frontier-line-height-relaxed);
+    line-height: var(--m4x-line-height-relaxed);
   }
 
   .documentation-prose > * + * {
-    margin-block-start: var(--frontier-spacing-4);
+    margin-block-start: var(--m4x-spacing-4);
   }
 
   .documentation-prose p,
@@ -92,48 +92,48 @@
 
   /* The text of a page, never the lists a component draws inside a demo: it would reshape it. */
   .documentation-prose :is(ul, ol):not(:where(.documentation-demo__preview *)) {
-    padding-inline-start: var(--frontier-spacing-6);
+    padding-inline-start: var(--m4x-spacing-6);
   }
 
   .documentation-prose li + li:not(:where(.documentation-demo__preview *)) {
-    margin-block-start: var(--frontier-spacing-1);
+    margin-block-start: var(--m4x-spacing-1);
   }
 
   .documentation-prose :is(h2, h3, h4):not(:where(.documentation-demo__preview *)) {
-    scroll-margin-block-start: calc(var(--frontier-spacing-16) + var(--frontier-spacing-4));
-    line-height: var(--frontier-line-height-tight);
+    scroll-margin-block-start: calc(var(--m4x-spacing-16) + var(--m4x-spacing-4));
+    line-height: var(--m4x-line-height-tight);
   }
 
   .documentation-prose h2:not(:where(.documentation-demo__preview *)) {
-    margin-block: var(--frontier-spacing-10) 0;
-    font-size: var(--frontier-font-size-2xl);
+    margin-block: var(--m4x-spacing-10) 0;
+    font-size: var(--m4x-font-size-2xl);
   }
 
   .documentation-prose h3:not(:where(.documentation-demo__preview *)) {
-    margin-block: var(--frontier-spacing-8) 0;
-    font-size: var(--frontier-font-size-xl);
+    margin-block: var(--m4x-spacing-8) 0;
+    font-size: var(--m4x-font-size-xl);
   }
 
   .documentation-prose h4:not(:where(.documentation-demo__preview *)) {
-    margin-block: var(--frontier-spacing-6) 0;
-    font-size: var(--frontier-font-size-lg);
+    margin-block: var(--m4x-spacing-6) 0;
+    font-size: var(--m4x-font-size-lg);
   }
 
   .documentation-prose code:not(pre code) {
     padding: 0.125em 0.375em;
-    border-radius: var(--frontier-radius-xs);
-    background: var(--frontier-color-surface-sunken);
-    font-family: var(--frontier-font-family-mono);
+    border-radius: var(--m4x-radius-xs);
+    background: var(--m4x-color-surface-sunken);
+    font-family: var(--m4x-font-family-mono);
     font-size: 0.875em;
   }
 
   .documentation-heading__anchor {
-    margin-inline-start: var(--frontier-spacing-2);
-    color: var(--frontier-color-text-muted);
-    font-weight: var(--frontier-font-weight-regular);
+    margin-inline-start: var(--m4x-spacing-2);
+    color: var(--m4x-color-text-muted);
+    font-weight: var(--m4x-font-weight-regular);
     text-decoration: none;
     opacity: 0;
-    transition: opacity var(--frontier-duration-fast) var(--frontier-easing-standard);
+    transition: opacity var(--m4x-duration-fast) var(--m4x-easing-standard);
   }
 
   .documentation-heading:hover .documentation-heading__anchor,
@@ -144,19 +144,19 @@
   .documentation-demo__preview {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--frontier-spacing-3);
+    gap: var(--m4x-spacing-3);
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
     min-block-size: 10rem;
-    padding: var(--frontier-spacing-8) var(--frontier-spacing-6);
-    border: var(--frontier-border-width-subtle) solid var(--frontier-color-border);
-    border-radius: var(--frontier-radius-lg);
+    padding: var(--m4x-spacing-8) var(--m4x-spacing-6);
+    border: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
+    border-radius: var(--m4x-radius-lg);
   }
 
   .documentation-page-list {
     display: grid;
-    gap: var(--frontier-spacing-4);
+    gap: var(--m4x-spacing-4);
     grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
     margin: 0;
     padding: 0;
@@ -164,7 +164,7 @@
   }
 
   .documentation-prose > .documentation-page-list {
-    margin-block-start: var(--frontier-spacing-6);
+    margin-block-start: var(--m4x-spacing-6);
   }
 
   .documentation-prose .documentation-page-list > li {
@@ -175,15 +175,15 @@
     block-size: 100%;
   }
 
-  .documentation-page-list__card .frontier-card__title {
+  .documentation-page-list__card .m4x-card__title {
     margin: 0;
-    font-size: var(--frontier-font-size-lg);
+    font-size: var(--m4x-font-size-lg);
   }
 
   .documentation-page-list__group {
     display: grid;
-    gap: var(--frontier-spacing-3);
-    margin-block-start: var(--frontier-spacing-10);
+    gap: var(--m4x-spacing-3);
+    margin-block-start: var(--m4x-spacing-10);
   }
 
   .documentation-page-list__group > .documentation-heading,
@@ -194,14 +194,14 @@
   .documentation-page-list__group-link {
     display: inline-flex;
     align-items: center;
-    gap: var(--frontier-spacing-2);
+    gap: var(--m4x-spacing-2);
     color: inherit;
     text-decoration: none;
   }
 
   .documentation-page-list__group-description {
-    color: var(--frontier-color-text-muted);
-    font-size: var(--frontier-font-size-sm);
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-sm);
   }
 
   @media (prefers-reduced-motion: reduce) {

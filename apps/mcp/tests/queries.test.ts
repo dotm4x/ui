@@ -19,6 +19,6 @@ describe('the content index', () => {
   })
 
   it('finds icons by name with how to import them', () => {
-    expect(findIcons(content, 'search')[0]?.import).toContain("from '@rayscale/frontier'")
+    expect(findIcons(content, 'search')[0]?.import).toContain("from '@dotm4x/ui'")
   })
 })

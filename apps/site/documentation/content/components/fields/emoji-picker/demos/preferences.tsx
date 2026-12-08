@@ -1,4 +1,4 @@
-import { EmojiPicker } from '@rayscale/frontier'
+import { EmojiPicker } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Demo() {

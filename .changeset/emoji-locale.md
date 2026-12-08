@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': patch
+'@dotm4x/ui': patch
 ---
 
 Emoji names and search follow the language, also Arabic and locales such as `es-AR`, `pt-BR`, and

@@ -1,4 +1,4 @@
-import { Card, SpotlightEffect } from '@rayscale/frontier'
+import { Card, SpotlightEffect } from '@dotm4x/ui'
 
 export default function Default() {
   return (

@@ -1,4 +1,4 @@
-import { Card } from '@rayscale/frontier'
+import { Card } from '@dotm4x/ui'
 import type { ReactElement, ReactNode } from 'react'
 
 export function Panel({

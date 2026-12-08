@@ -1,6 +1,6 @@
 name: Publish
 
-# Publishes @rayscale/frontier to npm when main holds a version that npm does not have yet.
+# Publishes @dotm4x/ui to npm when main holds a version that npm does not have yet.
 # The tag and the GitHub release are made afterwards with `pnpm release:github`.
 # It signs in to npm with trusted publishing (OIDC), so no token is stored in the repository.
 # The trusted publisher on npmjs.com must name this file: publish.yml.
@@ -43,7 +43,7 @@ jobs:
 
       - name: Read the version and what is left to do
         id: release
-        working-directory: packages/frontier
+        working-directory: packages/ui
         run: |
           name="$(node -p "require('./package.json').name")"
           version="$(node -p "require('./package.json').version")"
@@ -80,19 +80,19 @@ jobs:
 
       - name: Test
         if: steps.release.outputs.publish == 'true'
-        run: pnpm --filter @rayscale/frontier test
+        run: pnpm --filter @dotm4x/ui test
 
       - name: Type-check
         if: steps.release.outputs.publish == 'true'
-        run: pnpm --filter @rayscale/frontier typecheck
+        run: pnpm --filter @dotm4x/ui typecheck
 
       - name: Build
         if: steps.release.outputs.publish == 'true'
-        run: pnpm --filter @rayscale/frontier build
+        run: pnpm --filter @dotm4x/ui build
 
       - name: Publish
         if: steps.release.outputs.publish == 'true'
-        working-directory: packages/frontier
+        working-directory: packages/ui
         run: |
           npm --version
           npm publish --ignore-scripts --tag "${{ steps.release.outputs.channel }}"

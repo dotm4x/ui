@@ -1,4 +1,4 @@
-import { TextWeight } from '@rayscale/frontier'
+import { TextWeight } from '@dotm4x/ui'
 
 export default function Default() {
   return (

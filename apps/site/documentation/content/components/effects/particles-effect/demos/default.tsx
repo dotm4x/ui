@@ -1,4 +1,4 @@
-import { Button, Heart, ParticlesEffect } from '@rayscale/frontier'
+import { Button, Heart, ParticlesEffect } from '@dotm4x/ui'
 
 export default function Default() {
   return (

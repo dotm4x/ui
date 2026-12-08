@@ -1,4 +1,4 @@
-import { ChevronDown } from '@rayscale/frontier'
+import { ChevronDown } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import type { ExampleProps } from '../types.ts'
@@ -18,7 +18,7 @@ export default function HierarchyDisclosure({ side }: ExampleProps): ReactElemen
         <ChevronDown aria-hidden="true" size={16} />
         <span>Components</span>
         {side === 'dont' ? (
-          <span style={{ color: 'var(--frontier-color-text-muted)', marginInlineStart: 'auto' }}>
+          <span style={{ color: 'var(--m4x-color-text-muted)', marginInlineStart: 'auto' }}>
             opens and goes to the page
           </span>
         ) : null}

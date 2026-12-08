@@ -1,4 +1,4 @@
-import { Button, type ColumnDef, DataTable, type DataTableFeatures } from '@rayscale/frontier'
+import { Button, type ColumnDef, DataTable, type DataTableFeatures } from '@dotm4x/ui'
 
 interface Member {
   name: string

@@ -1,0 +1,147 @@
+@layer m4x {
+  .m4x-avatar {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: var(--_avatar-size);
+    height: var(--_avatar-size);
+    overflow: hidden;
+    box-sizing: border-box;
+    border: var(--m4x-border-width) solid var(--m4x-color-surface);
+    border-radius: var(--m4x-radius-full);
+    background: var(--m4x-color-surface-sunken);
+    color: var(--m4x-color-text-muted);
+    vertical-align: middle;
+  }
+
+  .m4x-avatar--character {
+    overflow: visible;
+    border-color: transparent;
+    border-radius: 0;
+    background: none;
+  }
+
+  .m4x-avatar__fallback.m4x-avatar__fallback--character {
+    padding: 0;
+    overflow: visible;
+    background: none;
+  }
+
+  .m4x-avatar__character {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .m4x-avatar--small {
+    --_avatar-size: var(--m4x-spacing-8);
+  }
+
+  .m4x-avatar--medium {
+    --_avatar-size: var(--m4x-spacing-10);
+  }
+
+  .m4x-avatar--large {
+    --_avatar-size: var(--m4x-spacing-12);
+  }
+
+  .m4x-avatar--extra-large {
+    --_avatar-size: 3.5rem;
+  }
+
+  .m4x-avatar__image,
+  .m4x-avatar__fallback {
+    /* Initials stand for a picture, and are not text to select. */
+    user-select: none;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: inherit;
+  }
+
+  .m4x-avatar__image {
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity var(--m4x-duration-base) var(--m4x-easing-standard);
+  }
+
+  .m4x-avatar__image:not([hidden]) {
+    opacity: 1;
+  }
+
+  .m4x-avatar__fallback {
+    padding: var(--m4x-spacing-1);
+    box-sizing: border-box;
+    background: var(--m4x-color-surface-sunken);
+    color: var(--m4x-color-text-muted);
+    font-family: var(--m4x-font-family);
+    font-size: 0.875em;
+    font-weight: var(--m4x-font-weight-semibold);
+    line-height: var(--m4x-line-height-tight);
+    text-align: center;
+  }
+
+  .m4x-avatar__fallback[hidden],
+  .m4x-avatar__image[hidden] {
+    display: none;
+  }
+
+  .m4x-avatar__fallback--default svg {
+    width: 60%;
+    height: 60%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-avatar__image {
+      transition: none;
+    }
+  }
+
+  .m4x-avatar--badged {
+    overflow: visible;
+  }
+
+  .m4x-badge.m4x-avatar__badge {
+    position: absolute;
+    z-index: 1;
+    box-shadow: 0 0 0 2px var(--m4x-color-surface);
+  }
+
+  /* A point rests on the edge of the circle, which is well inside the corner of its box. */
+  .m4x-badge.m4x-avatar__badge.m4x-badge--dot {
+    inset-inline-end: 6%;
+  }
+
+  .m4x-badge.m4x-avatar__badge--bottom.m4x-badge--dot {
+    inset-block-end: 6%;
+  }
+
+  .m4x-badge.m4x-avatar__badge--top.m4x-badge--dot {
+    inset-block-start: 6%;
+  }
+
+  .m4x-badge.m4x-avatar__badge:not(.m4x-badge--dot) {
+    box-sizing: border-box;
+    min-inline-size: 1rem;
+    block-size: 1rem;
+    padding: 0 0.25rem;
+    inset-inline-end: -0.125rem;
+    font-size: 0.625rem;
+    line-height: 1;
+  }
+
+  .m4x-avatar__badge--bottom {
+    inset-block-end: 0;
+  }
+
+  .m4x-avatar__badge--top {
+    inset-block-start: 0;
+  }
+}

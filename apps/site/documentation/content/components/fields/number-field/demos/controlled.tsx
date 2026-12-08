@@ -1,4 +1,4 @@
-import { NumberField } from '@rayscale/frontier'
+import { NumberField } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Controlled() {

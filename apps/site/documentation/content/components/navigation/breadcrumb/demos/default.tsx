@@ -1,4 +1,4 @@
-import { Breadcrumb } from '@rayscale/frontier'
+import { Breadcrumb } from '@dotm4x/ui'
 
 export default function Default() {
   return (

@@ -1,16 +1,16 @@
-import { GlyphBackground } from '@rayscale/frontier'
+import { GlyphBackground } from '@dotm4x/ui'
 
 export default function Options() {
   return (
     <GlyphBackground
       characters="01"
-      colors={['var(--frontier-color-text)', '#22c55e']}
+      colors={['var(--m4x-color-text)', '#22c55e']}
       fontSize={16}
       style={{
         width: '100%',
         height: '18rem',
-        borderRadius: 'var(--frontier-radius-2xl)',
-        border: 'var(--frontier-border-width-subtle) solid var(--frontier-color-border)',
+        borderRadius: 'var(--m4x-radius-2xl)',
+        border: 'var(--m4x-border-width-subtle) solid var(--m4x-color-border)',
       }}
     >
       <div style={{ display: 'grid', placeItems: 'center', height: '100%' }}>

@@ -7,13 +7,13 @@ tags: [editable, rename, edit in place]
 ## Usage
 
 ```tsx
-import { InlineEdit } from '@rayscale/frontier'
+import { InlineEdit } from '@dotm4x/ui'
 
 export function Example() {
   return (
     <InlineEdit
       label="Project name"
-      defaultValue="Frontier"
+      defaultValue="dotm4x/ui"
       validate={(value) => (value.trim() ? undefined : 'Write a name.')}
       onValueChange={(value) => save(value)}
     />

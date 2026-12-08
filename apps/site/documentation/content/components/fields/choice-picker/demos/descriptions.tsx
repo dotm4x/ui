@@ -1,4 +1,4 @@
-import { ChoicePicker } from '@rayscale/frontier'
+import { ChoicePicker } from '@dotm4x/ui'
 
 export default function Descriptions() {
   return (

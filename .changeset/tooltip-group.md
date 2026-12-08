@@ -1,5 +1,5 @@
 ---
-'@rayscale/frontier': minor
+'@dotm4x/ui': minor
 ---
 
 Add TooltipGroup: the tooltips inside share one popup that travels between triggers. Navigation menu
