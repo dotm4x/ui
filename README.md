@@ -24,7 +24,7 @@ Accessible components and icons with considered defaults. Start with a design th
 - **Ready for your assistant.** An [MCP server](https://ui.dotm4x.com/documentation/agents) lets it read the documentation, build themes, and review what it wrote.
 
 <p align="center">
-  <img src=".github/demo.gif" width="100%" alt="Cards built with dotm4x/ui used with a pointer while the theme changes: a chart, switches, a calendar, sliders, a sign-in form, plans and sharing" />
+  <img src=".github/demo.gif" width="100%" alt="A wall of cards built with dotm4x/ui used with a pointer: forms, a menu, charts, a payout slider, notifications, and a switch to light mode" />
 </p>
 
 ## Requirements
