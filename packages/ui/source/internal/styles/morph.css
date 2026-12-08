@@ -8,6 +8,9 @@
     width: var(--positioner-width);
     height: var(--positioner-height);
     max-width: var(--available-width);
+  }
+
+  .m4x-morph-positioner[data-travel] {
     transition:
       top var(--m4x-duration-enter) var(--m4x-easing-spring),
       left var(--m4x-duration-enter) var(--m4x-easing-spring),

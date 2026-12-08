@@ -58,6 +58,28 @@ function ControlledPopover({ onOpenChange }: { onOpenChange?: (open: boolean) =>
 }
 
 describe('Popover', () => {
+  it('gives the props of Button to the trigger it creates and to one of your own', () => {
+    render(
+      <>
+        <Popover>
+          <Popover.Trigger variant="outline" size="small">
+            Share
+          </Popover.Trigger>
+        </Popover>
+        <Popover>
+          <Popover.Trigger disabled>
+            <Button variant="ghost">More</Button>
+          </Popover.Trigger>
+        </Popover>
+      </>,
+    )
+
+    expect(screen.getByRole('button', { name: 'Share' }).className).toContain(
+      'm4x-button--outline m4x-button--small',
+    )
+    expect(screen.getByRole('button', { name: 'More' }).hasAttribute('disabled')).toBe(true)
+  })
+
   it('exposes every compound part', () => {
     const expectedParts = ['Trigger', 'Content', 'Header', 'Title', 'Description', 'Close']
     const exposedParts = Object.keys(Popover)

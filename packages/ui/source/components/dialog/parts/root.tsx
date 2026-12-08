@@ -1,14 +1,8 @@
 import { Dialog as BaseDialog } from '@base-ui/react/dialog'
-import {
-  cloneElement,
-  isValidElement,
-  type MouseEventHandler,
-  type ReactElement,
-  useRef,
-} from 'react'
+import { cloneElement, type ReactElement, useRef } from 'react'
 
+import { triggerElement } from '../../../internal/helpers/trigger-element.js'
 import { withConsumerClick } from '../../../internal/helpers/with-consumer-click.js'
-import { Button } from '../../button/button.js'
 import { dialogContext, useDialogContext } from '../context.js'
 import type { DialogProps, DialogTriggerProps } from '../types.js'
 
@@ -42,16 +36,10 @@ export function DialogRoot({
   )
 }
 
-export function DialogTrigger({ children }: DialogTriggerProps): ReactElement {
+export function DialogTrigger(props: DialogTriggerProps): ReactElement {
   useDialogContext('Dialog.Trigger')
 
-  const trigger: ReactElement<{ onClick?: MouseEventHandler<HTMLElement> }> = isValidElement<{
-    onClick?: MouseEventHandler<HTMLElement> | undefined
-  }>(children) ? (
-    children
-  ) : (
-    <Button>{children}</Button>
-  )
+  const trigger = triggerElement(props)
 
   return (
     <BaseDialog.Trigger

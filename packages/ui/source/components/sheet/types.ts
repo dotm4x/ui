@@ -31,9 +31,9 @@ export interface SheetProps {
   children?: ReactNode | undefined
 }
 
-/** Props for `Sheet.Trigger`. */
-export interface SheetTriggerProps {
-  /** A single element that opens the sheet. Other content is wrapped in a `Button`. */
+/** Props for `Sheet.Trigger`: those of `Button`, which also reach an element of your own. */
+export type SheetTriggerProps = ButtonProps & {
+  /** A single element that opens the sheet, or the content of a `Button`. */
   children: ReactNode
 }
 

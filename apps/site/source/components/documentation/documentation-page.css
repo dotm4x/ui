@@ -35,6 +35,8 @@
     align-self: start;
     max-block-size: calc(100dvh - var(--m4x-spacing-16) - var(--m4x-spacing-16));
     overflow-y: auto;
+    /* Its end does not hand the wheel over to the page. */
+    overscroll-behavior: contain;
   }
 
   @media (max-width: 74.99rem) {

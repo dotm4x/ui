@@ -6,10 +6,13 @@ import {
   type ReactNode,
   useContext,
   useId,
+  useRef,
   useState,
 } from 'react'
 
+import { atRest } from '../../internal/helpers/at-rest.js'
 import { usePortalContainer } from '../../internal/helpers/portal-container.js'
+import { useTravel } from '../../internal/helpers/use-travel.js'
 
 import '../../internal/styles/morph.css'
 import './tooltip.css'
@@ -41,11 +44,41 @@ export interface TooltipProps {
 const showDelay = 350
 
 interface Shown {
+  id: string
+  element: () => Element | null | undefined
   content: string
   side: TooltipSide
 }
 
 const groupContext = createContext<ReturnType<typeof BaseTooltip.createHandle<Shown>> | null>(null)
+
+function SharedTooltip({ shown }: { shown: Shown | undefined }): ReactElement {
+  const portal = usePortalContainer()
+  const travel = useTravel(shown?.id)
+
+  return (
+    <BaseTooltip.Portal {...portal}>
+      <BaseTooltip.Positioner
+        className="m4x-tooltip__positioner m4x-morph-positioner"
+        anchor={atRest(shown?.element())}
+        data-travel={travel}
+        side={shown?.side ?? 'top'}
+        sideOffset={8}
+      >
+        {/* Each trigger carries its own description, so this is only what is seen. */}
+        <BaseTooltip.Popup
+          aria-hidden="true"
+          className="m4x-tooltip__content m4x-tooltip__content--shared m4x-morph-popup"
+        >
+          <BaseTooltip.Arrow className="m4x-tooltip__arrow" />
+          <BaseTooltip.Viewport className="m4x-morph-viewport">
+            {shown?.content}
+          </BaseTooltip.Viewport>
+        </BaseTooltip.Popup>
+      </BaseTooltip.Positioner>
+    </BaseTooltip.Portal>
+  )
+}
 
 /**
  * Lets the tooltips inside share one popup, which travels from one trigger to the next and changes
@@ -53,32 +86,12 @@ const groupContext = createContext<ReturnType<typeof BaseTooltip.createHandle<Sh
  */
 export function TooltipGroup({ children }: { children: ReactNode }): ReactElement {
   const [handle] = useState(() => BaseTooltip.createHandle<Shown>())
-  const portal = usePortalContainer()
 
   return (
     <groupContext.Provider value={handle}>
       <BaseTooltip.Provider>{children}</BaseTooltip.Provider>
       <BaseTooltip.Root handle={handle}>
-        {({ payload }) => (
-          <BaseTooltip.Portal {...portal}>
-            <BaseTooltip.Positioner
-              className="m4x-tooltip__positioner m4x-morph-positioner"
-              side={payload?.side ?? 'top'}
-              sideOffset={8}
-            >
-              {/* Each trigger carries its own description, so this is only what is seen. */}
-              <BaseTooltip.Popup
-                aria-hidden="true"
-                className="m4x-tooltip__content m4x-tooltip__content--shared m4x-morph-popup"
-              >
-                <BaseTooltip.Arrow className="m4x-tooltip__arrow" />
-                <BaseTooltip.Viewport className="m4x-morph-viewport">
-                  {payload?.content}
-                </BaseTooltip.Viewport>
-              </BaseTooltip.Popup>
-            </BaseTooltip.Positioner>
-          </BaseTooltip.Portal>
-        )}
+        {({ payload }) => <SharedTooltip shown={payload} />}
       </BaseTooltip.Root>
     </groupContext.Provider>
   )
@@ -103,13 +116,19 @@ export function Tooltip({
     : [existingDescribedBy, tooltipId].filter(Boolean).join(' ') || undefined
   const wrapperClassName = ['m4x-tooltip', className].filter(Boolean).join(' ')
   const group = useContext(groupContext)
+  const wrapper = useRef<HTMLSpanElement>(null)
 
   if (group) {
     return (
-      <span className={wrapperClassName}>
+      <span ref={wrapper} className={wrapperClassName}>
         <BaseTooltip.Trigger
           handle={group}
-          payload={{ content, side }}
+          payload={{
+            id: tooltipId,
+            element: () => wrapper.current?.firstElementChild,
+            content,
+            side,
+          }}
           delay={showDelay}
           disabled={disabled}
           render={cloneElement(children, describedBy ? { 'aria-describedby': describedBy } : {})}
@@ -125,7 +144,7 @@ export function Tooltip({
 
   return (
     <BaseTooltip.Root disabled={disabled}>
-      <span className={wrapperClassName}>
+      <span ref={wrapper} className={wrapperClassName}>
         <BaseTooltip.Trigger
           delay={showDelay}
           render={cloneElement(children, describedBy ? { 'aria-describedby': describedBy } : {})}
@@ -133,7 +152,12 @@ export function Tooltip({
       </span>
       {!disabled && (
         <BaseTooltip.Portal keepMounted {...portal}>
-          <BaseTooltip.Positioner className="m4x-tooltip__positioner" side={side} sideOffset={8}>
+          <BaseTooltip.Positioner
+            anchor={() => atRest(wrapper.current?.firstElementChild)}
+            className="m4x-tooltip__positioner"
+            side={side}
+            sideOffset={8}
+          >
             <BaseTooltip.Popup id={tooltipId} role="tooltip" className="m4x-tooltip__content">
               <BaseTooltip.Arrow className="m4x-tooltip__arrow" />
               {content}

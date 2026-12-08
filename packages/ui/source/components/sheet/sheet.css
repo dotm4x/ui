@@ -97,9 +97,11 @@
   .m4x-sheet--bottom[data-ending-style] {
     transform: translate(0, 100%);
   }
-  .m4x-sheet.m4x-sheet.m4x-sheet[data-swiping]:not([data-ending-style]) {
-    transform: none;
-    transition: none;
+  /* `translate` above follows a drag toward the edge, and the size grows on a drag away from it. Base
+     UI also moves the sheet with an inline transform, which would lift it off the edge. */
+  .m4x-sheet[data-swiping]:not([data-ending-style]) {
+    transform: none !important;
+    transition: none !important;
   }
   .m4x-sheet[data-swipe-dismiss] {
     --_sheet-exit-duration: min(

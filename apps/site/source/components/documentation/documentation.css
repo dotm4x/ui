@@ -29,6 +29,8 @@
     /* Already where it sticks, level with the table of contents, so neither travels. */
     margin-block-start: var(--m4x-spacing-12);
     overflow-y: auto;
+    /* Its end does not hand the wheel over to the page. */
+    overscroll-behavior: contain;
   }
 
   /* The reading area is a sheet laid over the page, as in coss ui. */

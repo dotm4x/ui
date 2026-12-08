@@ -20,9 +20,9 @@ export interface DialogProps {
   children?: ReactNode | undefined
 }
 
-/** Props for `Dialog.Trigger`. */
-export interface DialogTriggerProps {
-  /** A single element that opens the dialog. Other content is wrapped in a `Button`. */
+/** Props for `Dialog.Trigger`: those of `Button`, which also reach an element of your own. */
+export type DialogTriggerProps = ButtonProps & {
+  /** A single element that opens the dialog, or the content of a `Button`. */
   children: ReactNode
 }
 

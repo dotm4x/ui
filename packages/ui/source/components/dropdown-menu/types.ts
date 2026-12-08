@@ -1,6 +1,7 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 
 import type { MenuAlign, MenuSide } from '../../internal/primitives/menu/menu.js'
+import type { ButtonProps } from '../button/types.js'
 
 /** Props for the {@link DropdownMenu} root component. */
 export interface DropdownMenuProps {
@@ -17,12 +18,9 @@ export interface DropdownMenuProps {
   children?: ReactNode | undefined
 }
 
-/** Props for `DropdownMenu.Trigger`. */
-export interface DropdownMenuTriggerProps {
-  /**
-   * A single element that opens the menu. Its attributes and `onClick` are
-   * preserved. Any other content is wrapped in a `Button`.
-   */
+/** Props for `DropdownMenu.Trigger`: those of `Button`, which also reach an element of your own. */
+export type DropdownMenuTriggerProps = ButtonProps & {
+  /** A single element that opens the menu, or the content of a `Button`. */
   children: ReactNode
 }
 

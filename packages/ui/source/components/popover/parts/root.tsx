@@ -1,7 +1,7 @@
 import { Popover as BasePopover } from '@base-ui/react/popover'
-import { isValidElement, type ReactElement } from 'react'
+import type { ReactElement } from 'react'
 
-import { Button } from '../../button/button.js'
+import { triggerElement } from '../../../internal/helpers/trigger-element.js'
 import type { PopoverProps, PopoverTriggerProps } from '../types.js'
 
 export function PopoverRoot({
@@ -21,8 +21,6 @@ export function PopoverRoot({
   )
 }
 
-export function PopoverTrigger({ children }: PopoverTriggerProps): ReactElement {
-  const trigger = isValidElement(children) ? children : <Button>{children}</Button>
-
-  return <BasePopover.Trigger render={trigger} />
+export function PopoverTrigger(props: PopoverTriggerProps): ReactElement {
+  return <BasePopover.Trigger render={triggerElement(props)} />
 }

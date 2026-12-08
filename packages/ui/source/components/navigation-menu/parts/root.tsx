@@ -2,6 +2,8 @@ import { NavigationMenu as BaseNavigationMenu } from '@base-ui/react/navigation-
 import { forwardRef, useState } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
+import { isPinned } from '../../../internal/helpers/is-pinned.js'
+import { useTravel } from '../../../internal/helpers/use-travel.js'
 import { navigationMenuContext } from '../context.js'
 import type { NavigationMenuProps } from '../types.js'
 
@@ -25,6 +27,8 @@ export const NavigationMenuRoot = forwardRef<HTMLElement, NavigationMenuProps>(
   ) {
     const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue ?? null)
     const openValue = value !== undefined ? value : uncontrolledValue
+    const travel = useTravel(openValue)
+    const [pinned, setPinned] = useState(false)
 
     const handleValueChange = (nextValue: string | null): void => {
       if (value === undefined) {
@@ -51,7 +55,13 @@ export const NavigationMenuRoot = forwardRef<HTMLElement, NavigationMenuProps>(
         {...props}
         ref={ref}
         value={openValue}
-        onValueChange={handleValueChange}
+        onValueChange={(nextValue, details) => {
+          if (nextValue !== null) {
+            setPinned(isPinned(details.event.target))
+          }
+
+          handleValueChange(nextValue)
+        }}
         delay={delay}
         closeDelay={closeDelay}
         className={classNames('m4x-navigation-menu', className)}
@@ -62,6 +72,8 @@ export const NavigationMenuRoot = forwardRef<HTMLElement, NavigationMenuProps>(
             className="m4x-morph-positioner m4x-navigation-menu__positioner"
             sideOffset={8}
             align="start"
+            data-travel={travel}
+            positionMethod={pinned ? 'fixed' : 'absolute'}
           >
             <BaseNavigationMenu.Popup
               render={<div />}

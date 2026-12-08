@@ -1,4 +1,4 @@
-import { forwardRef, isValidElement } from 'react'
+import { forwardRef } from 'react'
 
 import {
   MenuCheckboxItem,
@@ -14,7 +14,6 @@ import {
   MenuSubmenuTrigger,
   MenuTrigger,
 } from '../../internal/primitives/menu/menu.js'
-import { Button } from '../button/button.js'
 
 import type {
   DropdownMenuCheckboxItemProps,
@@ -46,6 +45,7 @@ export type {
   DropdownMenuTriggerProps,
 } from './types.js'
 import { omitUndefined } from '../../internal/helpers/omit-undefined.js'
+import { triggerElement } from '../../internal/helpers/trigger-element.js'
 
 function DropdownMenuRoot({
   open,
@@ -60,10 +60,8 @@ function DropdownMenuRoot({
   )
 }
 
-function DropdownMenuTrigger({ children }: DropdownMenuTriggerProps) {
-  const trigger = isValidElement(children) ? children : <Button>{children}</Button>
-
-  return <MenuTrigger render={trigger} />
+function DropdownMenuTrigger(props: DropdownMenuTriggerProps) {
+  return <MenuTrigger render={triggerElement(props)} />
 }
 
 const DropdownMenuContent = forwardRef<HTMLDivElement, DropdownMenuContentProps>(

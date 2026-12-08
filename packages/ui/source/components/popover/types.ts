@@ -23,9 +23,9 @@ export interface PopoverProps {
   children?: ReactNode | undefined
 }
 
-/** Props for `Popover.Trigger`. */
-export interface PopoverTriggerProps {
-  /** A single element that toggles the popover. Other content is wrapped in a `Button`. */
+/** Props for `Popover.Trigger`: those of `Button`, which also reach an element of your own. */
+export type PopoverTriggerProps = ButtonProps & {
+  /** A single element that toggles the popover, or the content of a `Button`. */
   children: ReactNode
 }
 

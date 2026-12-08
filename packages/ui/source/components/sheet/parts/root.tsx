@@ -1,14 +1,8 @@
 import { Drawer as BaseDrawer } from '@base-ui/react/drawer'
-import {
-  cloneElement,
-  isValidElement,
-  type MouseEventHandler,
-  type ReactElement,
-  useRef,
-} from 'react'
+import { cloneElement, type ReactElement, useRef } from 'react'
 
+import { triggerElement } from '../../../internal/helpers/trigger-element.js'
 import { withConsumerClick } from '../../../internal/helpers/with-consumer-click.js'
-import { Button } from '../../button/button.js'
 import { sheetContext, useSheetContext } from '../context.js'
 import { swipeDirectionBySide } from '../helpers/swipe.js'
 import { useSheetStack } from '../hooks/use-sheet-stack.js'
@@ -52,16 +46,10 @@ export function SheetRoot({
   )
 }
 
-export function SheetTrigger({ children }: SheetTriggerProps): ReactElement {
+export function SheetTrigger(props: SheetTriggerProps): ReactElement {
   useSheetContext('Sheet.Trigger')
 
-  const trigger: ReactElement<{ onClick?: MouseEventHandler<HTMLElement> }> = isValidElement<{
-    onClick?: MouseEventHandler<HTMLElement>
-  }>(children) ? (
-    children
-  ) : (
-    <Button>{children}</Button>
-  )
+  const trigger = triggerElement(props)
 
   return (
     <BaseDrawer.Trigger

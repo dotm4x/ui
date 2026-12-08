@@ -30,8 +30,7 @@
       background-color var(--m4x-duration-fast) var(--m4x-easing-standard),
       color var(--m4x-duration-fast) var(--m4x-easing-standard),
       border-color var(--m4x-duration-fast) var(--m4x-easing-standard),
-      box-shadow var(--m4x-duration-fast) var(--m4x-easing-standard),
-      translate var(--m4x-duration-fast) var(--m4x-easing-standard);
+      box-shadow var(--m4x-duration-fast) var(--m4x-easing-standard);
   }
 
   .m4x-button:focus-visible {
@@ -83,6 +82,7 @@
 
   .m4x-button--primary:active:not(:disabled),
   .m4x-button--danger:active:not(:disabled) {
+    background: color-mix(in srgb, var(--_fill) 80%, transparent);
     box-shadow: inset 0 1px 0 rgb(0 0 0 / 8%);
   }
 
@@ -93,6 +93,10 @@
 
   .m4x-button--secondary:hover:not(:disabled) {
     background: color-mix(in srgb, var(--m4x-color-text) 8%, transparent);
+  }
+
+  .m4x-button--secondary:active:not(:disabled) {
+    background: color-mix(in srgb, var(--m4x-color-text) 12%, transparent);
   }
 
   .m4x-button--outline {
@@ -106,6 +110,10 @@
     background: color-mix(in srgb, var(--m4x-color-text) 5%, var(--m4x-color-input-background));
   }
 
+  .m4x-button--outline:active:not(:disabled) {
+    background: color-mix(in srgb, var(--m4x-color-text) 9%, var(--m4x-color-input-background));
+  }
+
   .m4x-button--ghost {
     background: transparent;
     color: var(--m4x-color-text);
@@ -115,8 +123,12 @@
     background: color-mix(in srgb, var(--m4x-color-text) 5%, transparent);
   }
 
-  /* A press nudges it down, as in shadcn/ui. One that opens a popup stays put under it. */
-  .m4x-button:active:not(:disabled, [aria-disabled='true'], [aria-haspopup]) {
+  .m4x-button--ghost:active:not(:disabled) {
+    background: color-mix(in srgb, var(--m4x-color-text) 9%, transparent);
+  }
+
+  /* A press nudges it down, as in shadcn/ui. */
+  .m4x-button:active:not(:disabled, [aria-disabled='true']) {
     translate: 0 1px;
   }
 
