@@ -25,6 +25,10 @@
       "import": "./dist/index.js"
     },
     "./styles.css": "./dist/styles/index.css",
+    "./icons": {
+      "types": "./dist/icons/generated.d.ts",
+      "import": "./dist/icons/generated.js"
+    },
     "./icon-metadata": {
       "types": "./dist/icons/metadata.generated.d.ts",
       "import": "./dist/icons/metadata.generated.js"

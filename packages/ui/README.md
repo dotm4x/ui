@@ -92,6 +92,7 @@ export default defineConfig({
 | -------------------------- | ------------------------------------------------------- |
 | `@dotm4x/ui`               | Components, icons, and their types.                     |
 | `@dotm4x/ui/styles.css`    | Design tokens, the font face, and component styles.     |
+| `@dotm4x/ui/icons`         | The icon components alone, to look them up by name.     |
 | `@dotm4x/ui/icon-metadata` | Descriptive data of every icon, without the components. |
 
 ## Development
