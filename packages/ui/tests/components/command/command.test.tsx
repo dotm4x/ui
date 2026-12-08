@@ -231,3 +231,42 @@ describe('Command before anything is typed', () => {
     })
   })
 })
+
+describe('Command ranking', () => {
+  it('runs the first command with Enter as soon as it opens', async () => {
+    const user = userEvent.setup()
+    const onSelect = vi.fn()
+    render(<Command.Dialog defaultOpen items={createItems(onSelect)} />)
+
+    await screen.findByRole('dialog')
+    await user.keyboard('{Enter}')
+
+    expect(onSelect).toHaveBeenCalledOnce()
+  })
+
+  it('puts what is named after the query first, in its group too', async () => {
+    const user = userEvent.setup()
+    const entry = (label: string, keywords: string[] = []): CommandItem => ({
+      value: label,
+      label,
+      keywords,
+    })
+    render(
+      <Command.Dialog
+        defaultOpen
+        items={[
+          { label: 'Guides', items: [entry('Forms', ['select a value'])] },
+          { label: 'Components', items: [entry('Multi select'), entry('Select')] },
+        ]}
+      />,
+    )
+
+    await user.type(await screen.findByRole('combobox'), 'select')
+
+    expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual([
+      'Select',
+      'Multi select',
+      'Forms',
+    ])
+  })
+})

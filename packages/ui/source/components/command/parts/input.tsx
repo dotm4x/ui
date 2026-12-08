@@ -4,7 +4,6 @@ import { forwardRef } from 'react'
 import { Search } from '../../../icons/index.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { useMessages } from '../../../internal/i18n/messages.js'
-import { Input } from '../../input/input.js'
 import { messages } from '../messages.js'
 import type { CommandInputProps } from '../types.js'
 
@@ -16,11 +15,12 @@ export const CommandInput = forwardRef<HTMLInputElement, CommandInputProps>(func
 
   return (
     <div className={classNames('m4x-command__input', className)}>
+      <Search aria-hidden="true" />
       <BaseAutocomplete.Input
         ref={ref}
         aria-label={text.search}
         placeholder={text.search}
-        render={<Input leadingIcon={<Search aria-hidden="true" />} />}
+        className="m4x-command__field"
         {...props}
       />
     </div>
