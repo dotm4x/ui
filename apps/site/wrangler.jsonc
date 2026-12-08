@@ -8,10 +8,13 @@
   "workers_dev": true,
   // Lets `wrangler preview` publish a preview of a branch.
   "previews": {},
+  // Gives each preview an address. Without it here too, a production deploy turns them off.
+  "preview_urls": true,
   "env": {
     "production": {
       "name": "ui",
       "workers_dev": false,
+      "preview_urls": true,
       // The whole subdomain is the site; the MCP server takes `/mcp` on it with a route of its own.
       "routes": [{ "pattern": "ui.dotm4x.com", "custom_domain": true }],
     },
