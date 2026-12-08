@@ -129,7 +129,6 @@ export const TimePicker = forwardRef<HTMLInputElement, TimePickerProps>(function
           />
           <Popover.Trigger>
             <button
-              data-icon-press=""
               aria-label={text.chooseTime}
               className="m4x-time-picker__open"
               disabled={disabled || readOnly}

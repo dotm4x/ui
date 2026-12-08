@@ -181,7 +181,6 @@ const Item = forwardRef<HTMLElement, BottomNavigationItemProps>(function BottomN
         // A link would otherwise be picked up by the browser's own drag.
         draggable={false}
         className={classNames('m4x-bottom-navigation__item', className)}
-        data-icon-press=""
         onClick={(event: never) => {
           onClick?.(event)
           bar.choose(value)
@@ -205,7 +204,6 @@ const Accessory = forwardRef<HTMLButtonElement, BottomNavigationAccessoryProps>(
         {...props}
         ref={ref}
         className={classNames('m4x-bottom-navigation__accessory', className)}
-        data-icon-press=""
         type={type}
       />
     )
@@ -301,7 +299,6 @@ const Search = forwardRef<HTMLInputElement, BottomNavigationSearchProps>(
             aria-expanded={false}
             aria-label={label}
             className="m4x-bottom-navigation__search-trigger"
-            data-icon-press=""
             type="button"
             onClick={() => {
               bar.setSearchOpen(true)

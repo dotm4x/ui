@@ -24,7 +24,7 @@ export const Disclosure = forwardRef<HTMLDivElement, DisclosureProps>(function D
 ) {
   return (
     <Collapsible {...props} ref={ref} className={classNames('m4x-disclosure', className)}>
-      <Collapsible.Trigger className="m4x-disclosure__trigger" data-icon-press="">
+      <Collapsible.Trigger className="m4x-disclosure__trigger">
         <span className="m4x-disclosure__title">{title}</span>
         <ChevronDown aria-hidden="true" className="m4x-disclosure__chevron" />
       </Collapsible.Trigger>

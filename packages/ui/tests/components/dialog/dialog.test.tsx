@@ -562,8 +562,6 @@ describe('Dialog close icon', () => {
     )
     await user.click(screen.getByRole('button', { name: 'Open' }))
 
-    expect(await screen.findByRole('button', { name: /close/i })).not.toHaveAttribute(
-      'data-icon-press',
-    )
+    expect(await screen.findByRole('button', { name: /close/i })).toHaveAttribute('data-icon-hover')
   })
 })

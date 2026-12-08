@@ -231,7 +231,7 @@ export function Variables({
               setOpen(next ? [...open, group.id] : open.filter((id) => id !== group.id))
             }}
           >
-            <Collapsible.Trigger className="theme-editor__group" data-icon-press="">
+            <Collapsible.Trigger className="theme-editor__group">
               <span>{group.title}</span>
               {changed > 0 && <small>{changed} changed</small>}
               <ChevronDown />

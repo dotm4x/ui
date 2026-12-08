@@ -47,7 +47,7 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(func
             <BaseDialog.Close
               render={
                 <Button
-                  data-icon-press={undefined}
+                  data-icon-hover=""
                   variant="ghost"
                   size="icon"
                   className="m4x-dialog__close-button"

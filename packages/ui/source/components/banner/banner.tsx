@@ -108,7 +108,7 @@ export const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
             {actions && <div className="m4x-banner__actions">{actions}</div>}
             {dismissible && (
               <Button
-                data-icon-press={undefined}
+                data-icon-hover=""
                 className="m4x-banner__dismiss"
                 variant="ghost"
                 size="icon-small"

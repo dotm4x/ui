@@ -20,7 +20,7 @@ export function BreadcrumbDropdown({ label, children }: BreadcrumbDropdownProps)
   return (
     <DropdownMenu>
       <DropdownMenu.Trigger>
-        <button type="button" className="m4x-breadcrumb__trigger" data-icon-press="">
+        <button type="button" className="m4x-breadcrumb__trigger">
           {label}
           <ChevronDown aria-hidden="true" />
         </button>

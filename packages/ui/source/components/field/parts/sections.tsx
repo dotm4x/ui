@@ -43,7 +43,6 @@ export const FieldBox = forwardRef<HTMLElement, FieldBoxProps>(function FieldBox
     render,
     ref,
     props: {
-      'data-icon-press': '',
       ...props,
       className: classNames('m4x-field__box', className),
     },

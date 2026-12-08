@@ -50,7 +50,7 @@ export function PageActions({
     <div className="page-actions">
       <ControlGroup aria-label="Page actions">
         <Button
-          size="medium"
+          size="small"
           variant="outline"
           onClick={() => {
             navigator.clipboard
@@ -69,7 +69,7 @@ export function PageActions({
         </Button>
         <DropdownMenu>
           <DropdownMenu.Trigger>
-            <Button size="medium" variant="outline" aria-label="More page actions">
+            <Button size="icon-small" variant="outline" aria-label="More page actions">
               <ChevronDown />
             </Button>
           </DropdownMenu.Trigger>
@@ -102,14 +102,19 @@ export function PageActions({
         </DropdownMenu>
       </ControlGroup>
       {previous && (
-        <Button asChild variant="outline" aria-label={`Previous page: ${previous.label}`}>
+        <Button
+          asChild
+          size="icon-small"
+          variant="outline"
+          aria-label={`Previous page: ${previous.label}`}
+        >
           <a href={sitePath(previous.href)}>
             <ArrowLeft />
           </a>
         </Button>
       )}
       {next && (
-        <Button asChild variant="outline" aria-label={`Next page: ${next.label}`}>
+        <Button asChild size="icon-small" variant="outline" aria-label={`Next page: ${next.label}`}>
           <a href={sitePath(next.href)}>
             <ArrowRight />
           </a>

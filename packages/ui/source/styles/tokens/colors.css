@@ -85,10 +85,6 @@
   --m4x-color-border-subtle: rgb(0 0 0 / 5%);
   --m4x-color-border-disabled: var(--m4x-gray-200);
 
-  /* The edge and the inside of a field, and of anything outlined like one. */
-  --m4x-color-input: rgb(0 0 0 / 10%);
-  --m4x-color-input-background: #ffffff;
-
   --m4x-color-focus: var(--m4x-gray-900);
   --m4x-color-focus-ring: rgb(163 163 163 / 45%);
 
@@ -158,9 +154,6 @@
   --m4x-color-border-strong: rgb(255 255 255 / 12%);
   --m4x-color-border-subtle: rgb(255 255 255 / 5%);
   --m4x-color-border-disabled: var(--m4x-gray-800);
-
-  --m4x-color-input: rgb(255 255 255 / 8%);
-  --m4x-color-input-background: rgb(255 255 255 / 2.5%);
 
   --m4x-color-focus: var(--m4x-gray-100);
   --m4x-color-focus-ring: rgb(115 115 115 / 45%);

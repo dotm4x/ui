@@ -26,7 +26,6 @@ export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
     return (
       <BaseSelect.Trigger
         ref={ref}
-        data-icon-press=""
         className={classNames('m4x-select__trigger m4x-field__box', className)}
         {...props}
       />

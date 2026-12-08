@@ -118,21 +118,6 @@ describe('Button', () => {
     expect(link).toHaveAttribute('href', 'https://github.com')
     expect(link).toHaveClass('m4x-button', 'm4x-button--outline')
   })
-
-  // The icon styles read this to move on a press only, never on hover.
-  it('marks itself, rendered either way, to animate its icon only when pressed', () => {
-    render(
-      <>
-        <Button>Save</Button>
-        <Button asChild>
-          <a href="/docs">Docs</a>
-        </Button>
-      </>,
-    )
-
-    expect(screen.getByRole('button', { name: 'Save' })).toHaveAttribute('data-icon-press')
-    expect(screen.getByRole('link', { name: 'Docs' })).toHaveAttribute('data-icon-press')
-  })
 })
 
 describe('Button ref', () => {

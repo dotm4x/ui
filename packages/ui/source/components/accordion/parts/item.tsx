@@ -20,7 +20,6 @@ export function AccordionItem({
           className="m4x-accordion__trigger"
           data-accordion-trigger
           // The chevron says open or closed; moving as the pointer passes only distracts.
-          data-icon-press=""
         >
           <span className="m4x-accordion__title">{title}</span>
           <ChevronDown className="m4x-accordion__chevron" aria-hidden="true" />

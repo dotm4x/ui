@@ -62,7 +62,6 @@ export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(function Toggle
 
   return (
     <BaseToggle
-      data-icon-press=""
       {...props}
       ref={ref}
       render={

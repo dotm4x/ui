@@ -40,7 +40,7 @@ export const CalloutRoot = forwardRef<HTMLDivElement, CalloutProps>(function Cal
       {children}
       {onDismiss && (
         <Button
-          data-icon-press={undefined}
+          data-icon-hover=""
           aria-label={dismissLabel}
           className="m4x-callout__dismiss"
           size="icon-small"

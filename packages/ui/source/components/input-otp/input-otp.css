@@ -28,9 +28,10 @@
     min-width: 0;
     width: var(--_slot-size);
     aspect-ratio: 1;
-    border: var(--m4x-border-width) solid transparent;
+    border: var(--m4x-border-width) solid var(--m4x-color-input);
     border-radius: var(--m4x-radius-field);
-    background: color-mix(in srgb, var(--m4x-color-text) 7%, transparent);
+    background: var(--m4x-color-input-background);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
     font-size: var(--m4x-font-size-lg);
     font-weight: var(--m4x-font-weight-medium);
     line-height: var(--m4x-line-height-normal);
@@ -75,7 +76,7 @@
   }
 
   .m4x-field[data-disabled] .m4x-input-otp__slot {
-    border-color: transparent;
+    box-shadow: none;
     background: var(--m4x-color-disabled);
     color: var(--m4x-color-on-disabled);
   }

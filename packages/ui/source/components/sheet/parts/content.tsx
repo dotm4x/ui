@@ -62,7 +62,7 @@ export const SheetContent = forwardRef<HTMLDivElement, SheetContentProps>(functi
     <BaseDrawer.Close
       render={
         <Button
-          data-icon-press={undefined}
+          data-icon-hover=""
           variant="ghost"
           size="icon"
           className="m4x-sheet__close-button"

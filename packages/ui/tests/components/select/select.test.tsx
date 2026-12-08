@@ -336,13 +336,6 @@ describe('Select value change', () => {
   })
 })
 
-describe('Select icon', () => {
-  it('moves on a press, not on hover', () => {
-    render(<BasicSelect />)
-    expect(screen.getByRole('combobox', { name: 'Fruit' })).toHaveAttribute('data-icon-press')
-  })
-})
-
 describe('Select check', () => {
   it('does not animate the mark of the chosen option', async () => {
     const user = userEvent.setup()

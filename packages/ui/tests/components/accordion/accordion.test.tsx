@@ -429,17 +429,4 @@ describe('Accordion', () => {
   it('exposes Accordion as the root component', () => {
     expect(Accordion).toBe(Accordion)
   })
-
-  // The icon styles read this to leave the chevron still on hover.
-  it('marks its trigger so the chevron does not move on hover', () => {
-    render(
-      <Accordion type="single">
-        <Accordion.Item title="Shipping" value="shipping">
-          Content
-        </Accordion.Item>
-      </Accordion>,
-    )
-
-    expect(screen.getByRole('button', { name: 'Shipping' })).toHaveAttribute('data-icon-press')
-  })
 })

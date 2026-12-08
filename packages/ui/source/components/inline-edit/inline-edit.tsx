@@ -189,7 +189,7 @@ export const InlineEdit = forwardRef<HTMLSpanElement, InlineEditProps>(function 
               <Check />
             </Button>
             <Button
-              data-icon-press={undefined}
+              data-icon-hover=""
               variant="ghost"
               size="icon-small"
               aria-label={text.cancel}
