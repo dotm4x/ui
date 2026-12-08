@@ -342,3 +342,15 @@ describe('Select icon', () => {
     expect(screen.getByRole('combobox', { name: 'Fruit' })).toHaveAttribute('data-icon-press')
   })
 })
+
+describe('Select check', () => {
+  it('does not animate the mark of the chosen option', async () => {
+    const user = userEvent.setup()
+    render(<BasicSelect defaultValue="apple" />)
+
+    await user.click(screen.getByRole('combobox', { name: 'Fruit' }))
+    const chosen = await screen.findByRole('option', { name: 'Apple' })
+
+    expect(chosen.querySelector('.frontier-icon')).toHaveAttribute('data-icon-still')
+  })
+})

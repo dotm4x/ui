@@ -1,0 +1,33 @@
+---
+title: Dither
+description: Waves drawn in pixels, the way old screens shaded.
+tags: [background]
+---
+
+## Usage
+
+```tsx
+import { DitherBackground } from '@rayscale/frontier'
+
+export function Hero() {
+  return (
+    <DitherBackground>
+      <h1>Your content</h1>
+    </DitherBackground>
+  )
+}
+```
+
+It uses only the surface and text colors.
+
+## Examples
+
+### Default
+
+The content sits over the background and stays usable.
+
+<Demo name="default" />
+
+## API
+
+<ApiProps of="DitherBackground" />

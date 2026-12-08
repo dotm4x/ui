@@ -125,11 +125,15 @@
     background: var(--frontier-color-surface-highlight);
   }
 
-  /* The open one and the one under the pointer sit on a soft pill, as a selected tab does. */
-  .frontier-navigation-menu__list .frontier-navigation-menu__trigger:hover:not(:disabled),
-  .frontier-navigation-menu__list .frontier-navigation-menu__trigger[aria-expanded='true'],
-  .frontier-navigation-menu__list > li > .frontier-navigation-menu__link:hover {
-    background: var(--frontier-color-surface-highlight);
+  .frontier-navigation-menu__bar {
+    position: relative;
+    display: flex;
+    min-width: 0;
+  }
+
+  /* A soft pill, as under a selected tab, which travels between the items. */
+  .frontier-navigation-menu__pill {
+    border-radius: var(--frontier-radius-full);
   }
 
   @media (prefers-reduced-motion: reduce) {

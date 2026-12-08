@@ -55,7 +55,7 @@ const Item = forwardRef<HTMLButtonElement, ChoiceListItemProps>(function ChoiceL
         <>
           {children}
           {href === undefined && (
-            <Check aria-hidden="true" className="frontier-choice-list__check" />
+            <Check aria-hidden="true" className="frontier-choice-list__check" data-icon-still="" />
           )}
         </>
       )}

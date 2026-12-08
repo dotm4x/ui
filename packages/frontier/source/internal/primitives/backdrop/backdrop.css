@@ -1,0 +1,32 @@
+@layer frontier {
+  .frontier-backdrop {
+    --_x: 50%;
+    --_y: 50%;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .frontier-backdrop__layer {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .frontier-backdrop__content {
+    position: relative;
+    height: 100%;
+  }
+
+  .frontier-backdrop__draw,
+  .frontier-backdrop__draw > canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}

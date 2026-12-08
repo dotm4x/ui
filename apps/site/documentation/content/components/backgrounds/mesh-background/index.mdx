@@ -1,0 +1,33 @@
+---
+title: Mesh
+description: Patches of color that melt into one another.
+tags: [background]
+---
+
+## Usage
+
+```tsx
+import { MeshBackground } from '@rayscale/frontier'
+
+export function Hero() {
+  return (
+    <MeshBackground>
+      <h1>Your content</h1>
+    </MeshBackground>
+  )
+}
+```
+
+One patch of color follows the pointer.
+
+## Examples
+
+### Default
+
+The content sits over the background and stays usable.
+
+<Demo name="default" />
+
+## API
+
+<ApiProps of="MeshBackground" />

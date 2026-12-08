@@ -448,7 +448,8 @@
 
   /* An icon with its own animation plays it from code. The control that holds it only cues it,
      with an animation that does nothing but report that it started. `data-icon-cue` cues it from
-     code (`play`), or holds back a press (`rest`) so that a later `play` starts over. */
+     code (`play`), or holds back a press (`rest`) so that a later `play` starts over. An icon that
+     only shows a state, such as the check of a chosen option, is marked `data-icon-still`. */
   @media (prefers-reduced-motion: no-preference) {
     :is(
         button,
@@ -467,7 +468,7 @@
         [data-icon-cue='play'],
         :is(:hover, :focus-visible, [data-highlighted]):not([data-icon-press])
       ):not([data-icon-cue='rest'], :disabled, [aria-disabled='true'], [data-disabled])
-      .frontier-icon[data-own] {
+      .frontier-icon[data-own]:not([data-icon-still], [data-icon-still] *) {
       animation: frontier-icon-cue 1ms;
     }
 

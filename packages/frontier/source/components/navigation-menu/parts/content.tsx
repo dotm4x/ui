@@ -11,6 +11,7 @@ import type {
   NavigationMenuTriggerProps,
 } from '../types.js'
 
+import { mark } from './mark.js'
 import { StackedContent, StackedTrigger } from './stacked.js'
 
 export const NavigationMenuTrigger = forwardRef<HTMLButtonElement, NavigationMenuTriggerProps>(
@@ -42,14 +43,7 @@ export const NavigationMenuTrigger = forwardRef<HTMLButtonElement, NavigationMen
   },
 )
 
-/** Marks the link under the pointer or with the focus, for the highlight to travel to. */
-function mark(content: HTMLElement, target: EventTarget | null): void {
-  const link = target instanceof Element ? target.closest('.frontier-navigation-menu__link') : null
-
-  for (const item of content.querySelectorAll('.frontier-navigation-menu__link')) {
-    item.toggleAttribute('data-highlighted', item === link)
-  }
-}
+const links = '.frontier-navigation-menu__link'
 
 export const NavigationMenuContent = forwardRef<HTMLDivElement, NavigationMenuContentProps>(
   function NavigationMenuContent(
@@ -81,19 +75,19 @@ export const NavigationMenuContent = forwardRef<HTMLDivElement, NavigationMenuCo
         )}
         onPointerOver={(event) => {
           onPointerOver?.(event)
-          mark(event.currentTarget, event.target)
+          mark(event.currentTarget, event.target, links)
         }}
         onPointerLeave={(event) => {
           onPointerLeave?.(event)
-          mark(event.currentTarget, null)
+          mark(event.currentTarget, null, links)
         }}
         onFocus={(event) => {
           onFocus?.(event)
-          mark(event.currentTarget, event.target)
+          mark(event.currentTarget, event.target, links)
         }}
         onBlur={(event) => {
           onBlur?.(event)
-          mark(event.currentTarget, event.relatedTarget)
+          mark(event.currentTarget, event.relatedTarget, links)
         }}
       >
         <AnimatedHighlight className="frontier-navigation-menu__highlight" />

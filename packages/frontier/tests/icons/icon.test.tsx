@@ -15,7 +15,7 @@ describe('Icon', () => {
 
     expect(icon).toHaveAttribute('viewBox', '0 0 24 24')
     expect(icon).toHaveAttribute('aria-hidden', 'true')
-    expect(icon?.querySelector('path')).toHaveAttribute('d', 'M20 6 9 17l-5-5')
+    expect(icon?.querySelector('path')).toHaveAttribute('d', 'm4 12 5 5L20 6')
   })
 
   it('sizes the icon from the size prop and defaults to 24', () => {

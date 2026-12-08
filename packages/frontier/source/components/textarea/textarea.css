@@ -8,7 +8,7 @@
     box-sizing: border-box;
     min-height: 0;
     padding: var(--frontier-spacing-2) var(--frontier-spacing-3);
-    border-radius: calc(var(--frontier-radius-lg) - var(--frontier-border-width));
+    border-radius: calc(var(--frontier-radius-field) - var(--frontier-border-width));
     resize: vertical;
   }
 

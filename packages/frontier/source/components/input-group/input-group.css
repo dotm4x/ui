@@ -15,7 +15,7 @@
   .frontier-input-group__textarea {
     align-self: stretch;
     min-height: 0;
-    border-radius: calc(var(--frontier-radius-lg) - var(--frontier-border-width));
+    border-radius: calc(var(--frontier-radius-field) - var(--frontier-border-width));
     resize: none;
   }
 

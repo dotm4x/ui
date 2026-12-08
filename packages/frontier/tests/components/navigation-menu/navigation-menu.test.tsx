@@ -197,19 +197,6 @@ describe('NavigationMenu', () => {
     })
   })
 
-  it('does not render a background highlight when a navigation item is hovered', async () => {
-    const user = userEvent.setup()
-    render(<SiteNavigation />)
-
-    const trigger = screen.getByRole('button', { name: 'Products' })
-    await user.hover(trigger)
-
-    expect(trigger).not.toHaveAttribute('data-highlighted')
-    expect(
-      screen.getByRole('navigation', { name: 'Main' }).querySelector('[data-highlighted]'),
-    ).not.toBeInTheDocument()
-  })
-
   it('does not open a disabled trigger', async () => {
     const user = userEvent.setup()
     render(
@@ -598,5 +585,22 @@ describe('NavigationMenu stacked layout', () => {
     render(<StackedNavigation />)
 
     expect(screen.getByRole('navigation')).not.toHaveAttribute('data-reveal')
+  })
+})
+
+describe('NavigationMenu bar highlight', () => {
+  it('marks the item under the pointer for the highlight to follow', async () => {
+    const user = userEvent.setup()
+    render(<GroupedNavigation />)
+    const trigger = screen.getByRole('button', { name: 'Resources' })
+
+    await user.hover(trigger)
+    expect(trigger).toHaveAttribute('data-highlighted')
+    expect(trigger.closest('.frontier-navigation-menu__bar')).toContainElement(
+      document.querySelector('.frontier-navigation-menu__pill'),
+    )
+
+    await user.unhover(trigger)
+    expect(trigger).not.toHaveAttribute('data-highlighted')
   })
 })

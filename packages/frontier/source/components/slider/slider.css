@@ -95,12 +95,11 @@
   .frontier-slider__thumb {
     position: absolute;
     display: block;
-    width: var(--frontier-spacing-5);
-    height: var(--frontier-spacing-5);
-    border: var(--frontier-border-width) solid var(--frontier-color-border-strong);
+    width: var(--frontier-spacing-4);
+    height: var(--frontier-spacing-4);
+    border: 0;
     border-radius: var(--frontier-radius-full);
-    background: var(--frontier-color-surface);
-    box-shadow: var(--frontier-shadow-sm);
+    background: var(--frontier-color-primary);
     cursor: grab;
     transition:
       inset-inline-start var(--frontier-duration-base) var(--frontier-easing-standard),
@@ -237,7 +236,7 @@
   }
 
   .frontier-slider[data-invalid] .frontier-slider__thumb {
-    border-color: var(--frontier-color-danger);
+    background: var(--frontier-color-danger);
   }
 
   @media (prefers-reduced-motion: reduce) {

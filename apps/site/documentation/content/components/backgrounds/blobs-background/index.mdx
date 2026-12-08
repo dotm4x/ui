@@ -1,0 +1,33 @@
+---
+title: Blobs
+description: Characters that bounce off one another and can be thrown.
+tags: [background]
+---
+
+## Usage
+
+```tsx
+import { BlobsBackground } from '@rayscale/frontier'
+
+export function Hero() {
+  return (
+    <BlobsBackground>
+      <h1>Your content</h1>
+    </BlobsBackground>
+  )
+}
+```
+
+Drag one and let it go. Pass `seeds` to choose who they are.
+
+## Examples
+
+### Default
+
+The content sits over the background and stays usable.
+
+<Demo name="default" />
+
+## API
+
+<ApiProps of="BlobsBackground" />

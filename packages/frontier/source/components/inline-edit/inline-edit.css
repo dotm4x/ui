@@ -18,7 +18,7 @@
     margin: 0;
     padding: var(--frontier-spacing-1) var(--frontier-spacing-2);
     border: var(--frontier-border-width) solid transparent;
-    border-radius: var(--frontier-radius-md);
+    border-radius: var(--frontier-radius-field);
     background: transparent;
     color: inherit;
     font: inherit;

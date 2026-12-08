@@ -9,3 +9,15 @@
   --frontier-radius-2xl: 1.5rem;
   --frontier-radius-full: 9999px;
 }
+
+/*
+ * The corner of every field: half the height of one, so a single row is a pill and a taller field
+ * keeps the same curve. Declared where themes are, so it follows their `full` radius.
+ */
+:root,
+[data-theme] {
+  --frontier-radius-field: min(
+    var(--frontier-radius-full),
+    calc(var(--frontier-control-size-large) / 2)
+  );
+}

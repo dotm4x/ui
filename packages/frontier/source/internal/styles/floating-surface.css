@@ -8,7 +8,7 @@
   .frontier-floating-surface {
     background: var(--frontier-color-surface-floating);
     color: var(--frontier-color-text);
-    border-radius: var(--frontier-radius-lg);
+    border-radius: calc(var(--frontier-radius-xl) + var(--frontier-spacing-1));
     box-shadow: var(--frontier-shadow-md);
     transform-origin: var(--transform-origin);
     font-family: var(--frontier-font-family);

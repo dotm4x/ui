@@ -306,7 +306,7 @@ export const MenuCheckboxItem = forwardRef<HTMLDivElement, MenuCheckboxItemProps
         {...props}
       >
         <BaseMenu.CheckboxItemIndicator className="frontier-menu__item-indicator" keepMounted>
-          <Check aria-hidden="true" />
+          <Check aria-hidden="true" data-icon-still="" />
         </BaseMenu.CheckboxItemIndicator>
         {children}
       </BaseMenu.CheckboxItem>

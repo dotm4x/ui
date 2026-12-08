@@ -60,6 +60,8 @@ export interface IconTrack {
   keyframes: {
     transform?: string[]
     opacity?: number[]
+    /** How much of the stroke is drawn, from 0 to 1. */
+    pathLength?: number[]
   }
   /** Which shapes move, by their order in the drawing. All of them by default. */
   parts?: number[]

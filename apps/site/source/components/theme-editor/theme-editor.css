@@ -34,7 +34,9 @@
     color: var(--frontier-color-danger);
   }
 
-  .theme-editor__preset {
+  /* Two classes, to win over the full width of a field box; and it keeps it in a crowded toolbar. */
+  .theme-editor .theme-editor__preset {
+    flex: 0 0 auto;
     inline-size: 10rem;
     text-transform: capitalize;
   }
@@ -201,7 +203,8 @@
     display: grid;
     grid-template-columns: fit-content(7rem) var(--frontier-control-size-small) minmax(0, 1fr);
     gap: var(--frontier-spacing-1);
-    padding-block-end: var(--frontier-spacing-3);
+    /* Room for the focus ring of a field, which the collapsing section would otherwise cut. */
+    padding: var(--frontier-spacing-1) var(--frontier-spacing-1) var(--frontier-spacing-3);
   }
 
   /* One line per variable: its name, a slot to undo it, and its value. */

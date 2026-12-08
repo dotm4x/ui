@@ -23,7 +23,7 @@
     width: 100%;
     padding: var(--frontier-spacing-6);
     border: var(--frontier-border-width) dashed var(--frontier-color-border-strong);
-    border-radius: var(--frontier-radius-lg);
+    border-radius: var(--frontier-radius-field);
     background-color: var(--frontier-color-surface);
     text-align: center;
     cursor: pointer;

@@ -24,7 +24,7 @@ export const SelectItem = forwardRef<HTMLDivElement, SelectItemProps>(function S
         {children}
       </BaseSelect.ItemText>
       <BaseSelect.ItemIndicator className="frontier-select__item-indicator frontier-option__indicator">
-        <Check aria-hidden="true" />
+        <Check aria-hidden="true" data-icon-still="" />
       </BaseSelect.ItemIndicator>
     </BaseSelect.Item>
   )

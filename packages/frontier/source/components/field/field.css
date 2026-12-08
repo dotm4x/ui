@@ -23,17 +23,12 @@
     min-height: var(--frontier-control-size-large);
     padding: 0 var(--frontier-spacing-3);
     border: var(--frontier-border-width) solid transparent;
-    border-radius: var(--frontier-radius-full);
+    border-radius: var(--frontier-radius-field);
     background: color-mix(in srgb, var(--frontier-color-text) 7%, transparent);
     transition:
       border-color var(--frontier-duration-fast) var(--frontier-easing-standard),
       box-shadow var(--frontier-duration-fast) var(--frontier-easing-standard),
       background-color var(--frontier-duration-fast) var(--frontier-easing-standard);
-  }
-
-  /* Several lines do not fit in a pill. */
-  .frontier-field__box:has(textarea) {
-    border-radius: var(--frontier-radius-xl);
   }
 
   /* A soft ring alone marks the focus: a solid border on top of it was too loud. */

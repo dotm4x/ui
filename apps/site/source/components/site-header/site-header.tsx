@@ -34,7 +34,7 @@ const guides = [
   {
     label: 'Agents',
     href: '/documentation/agents',
-    text: 'Let your assistant read the documentation.',
+    text: 'Connect your assistant with the MCP server.',
   },
   {
     label: 'Accessibility',
@@ -90,6 +90,12 @@ const categories = [
     href: '/documentation/components/selection',
     text: 'Controls that choose on, off, or an option.',
   },
+  {
+    label: 'Backgrounds',
+    href: '/documentation/components/backgrounds',
+    text: 'Decoration behind your content.',
+  },
+  { label: 'Text', href: '/documentation/components/text', text: 'Ways for words to arrive.' },
 ]
 
 /** The links that open a panel instead of going to a page. */

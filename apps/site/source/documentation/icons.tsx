@@ -5,6 +5,7 @@ import {
   Bell,
   Book,
   Bot,
+  CaseSensitive,
   CheckCircle,
   Clock,
   Compass,
@@ -12,6 +13,7 @@ import {
   FileText,
   Home,
   type IconComponent,
+  Image,
   Layers,
   LayoutDashboard,
   LayoutGrid,
@@ -33,6 +35,7 @@ const sidebarIcons: { [name: string]: IconComponent | undefined } = {
   download: Download,
   'file-text': FileText,
   home: Home,
+  image: Image,
   layers: Layers,
   'layout-grid': LayoutGrid,
   'layout-dashboard': LayoutDashboard,
@@ -40,6 +43,7 @@ const sidebarIcons: { [name: string]: IconComponent | undefined } = {
   pointer: Pointer,
   shapes: Shapes,
   'square-pen': SquarePen,
+  'case-sensitive': CaseSensitive,
 }
 
 /** Renders the sidebar icon named in a page's frontmatter, if the site knows it. */

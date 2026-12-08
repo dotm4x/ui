@@ -1,0 +1,26 @@
+@layer frontier {
+  .frontier-text-reveal__word {
+    display: inline-block;
+    animation: frontier-text-reveal var(--frontier-duration-enter) var(--frontier-easing-spring)
+      both;
+  }
+
+  .frontier-text-reveal[data-waiting] .frontier-text-reveal__word {
+    opacity: 0;
+    animation: none;
+  }
+
+  @keyframes frontier-text-reveal {
+    from {
+      opacity: 0;
+      filter: blur(var(--frontier-blur-subtle));
+      transform: translateY(0.3em);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .frontier-text-reveal__word {
+      animation: none;
+    }
+  }
+}

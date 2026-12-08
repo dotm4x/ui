@@ -1,17 +1,13 @@
 import type { IconOwnMotion } from '../../types.js'
 
 export const ownMotion: IconOwnMotion = {
-  // The check ducks and punches out.
+  // It is drawn from its short arm to the long one, swelling a little on the way.
   animation: [
     {
       keyframes: {
-        transform: [
-          'scale(1) rotate(0deg)',
-          'scale(0.65) rotate(-18deg)',
-          'scale(1.35) rotate(10deg)',
-          'scale(0.92) rotate(-3deg)',
-          'scale(1) rotate(0deg)',
-        ],
+        pathLength: [0, 1],
+        opacity: [0, 1],
+        transform: ['scale(1)', 'scale(1.1)', 'scale(1)'],
       },
       duration: 0.75,
     },
