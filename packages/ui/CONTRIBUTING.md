@@ -505,9 +505,7 @@ publishing, so the repository holds no npm token, and it does nothing unless the
 `PUBLISH_ENABLED` is `true`.
 
 4. Once npm serves the version, run `pnpm release:github`. It tags the commit `v<version>` and
-   creates the GitHub release from the CHANGELOG. It needs `gh` signed in as a repository admin.
-   The ruleset "Protect release tags" must let that admin create `v*` tags: without a bypass for
-   administrators the command is refused.
+   creates the GitHub release from the CHANGELOG. It needs `gh` signed in with write access.
 
 The merge also deploys the site and the MCP server. A change outside `packages/ui` needs no
 changeset: it is deployed, and nothing is published.
