@@ -1,5 +1,6 @@
 import type { FC } from 'react'
 
+import { CommandFooter } from './parts/footer.js'
 import {
   CommandEmpty,
   CommandGroupLabel,
@@ -17,6 +18,7 @@ export type {
   CommandDialogProps,
   CommandEmptyProps,
   CommandFilter,
+  CommandFooterProps,
   CommandGroup,
   CommandGroupLabelProps,
   CommandGroupProps,
@@ -36,6 +38,8 @@ export interface CommandComponent extends FC<CommandRootProps> {
   Input: typeof CommandInput
   /** Renders the list of commands. */
   List: typeof CommandList
+  /** A strip under the list. Without children it says that Enter opens the command. */
+  Footer: typeof CommandFooter
   /** Renders a selectable item in the command list. */
   Item: typeof CommandItemPart
   /** Renders content shown when no commands match the query. */
@@ -56,6 +60,7 @@ export const Command: CommandComponent = Object.assign(CommandRoot, {
   Dialog: CommandDialog,
   Input: CommandInput,
   List: CommandList,
+  Footer: CommandFooter,
   Item: CommandItemPart,
   Empty: CommandEmpty,
   Group: CommandGroupPart,

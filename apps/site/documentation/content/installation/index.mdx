@@ -74,6 +74,40 @@ claude mcp add --transport http dotm4x-ui https://ui.dotm4x.com/mcp
 
 [Agents](/documentation/agents) has the steps for other tools.
 
+## Messages you may see
+
+Neither of these means something is wrong with your installation.
+
+### Warnings about `use client` in Vite
+
+A build can print hundreds of warnings that the `use client` directive may not be preserved. Most
+come from dependencies, such as Base UI and Motion, and the app works as it should. To hide them:
+
+```ts
+// vite.config.ts
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  build: {
+    rolldownOptions: {
+      onwarn(warning, warn) {
+        if (warning.code !== 'MODULE_LEVEL_DIRECTIVE') warn(warning)
+      },
+    },
+  },
+})
+```
+
+### A type error in `MotionStyle`
+
+With `skipLibCheck` set to `false`, TypeScript can report that `MotionStyle` cannot extend two types
+at once. It comes from the types of Motion. The templates of Vite and Next.js set `skipLibCheck` to
+`true`, which is the way around it:
+
+```json
+{ "compilerOptions": { "skipLibCheck": true } }
+```
+
 ## Test with Vitest
 
 The components import their own stylesheets. When Vitest loads the package with Node, tell Vite to

@@ -132,6 +132,9 @@ export type CommandItemProps = Omit<ComponentPropsWithoutRef<'div'>, 'children' 
 
 export type CommandEmptyProps = ComponentPropsWithoutRef<'div'>
 
+/** Props for `Command.Footer`, the strip under the list that says what the keys do. */
+export type CommandFooterProps = ComponentPropsWithoutRef<'div'>
+
 export type CommandGroupProps = WithStringClassName<
   ComponentPropsWithoutRef<typeof BaseAutocomplete.Group>
 >

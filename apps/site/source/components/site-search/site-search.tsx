@@ -1,7 +1,7 @@
 'use client'
 
 import * as library from '@dotm4x/ui'
-import { Button, Command, type IconComponent, iconMetadata, Search } from '@dotm4x/ui'
+import { Button, Command, type IconComponent, iconMetadata, Search, Shortcut } from '@dotm4x/ui'
 import { useRouter } from 'next/navigation'
 import { type ReactElement, type ReactNode, useMemo, useState } from 'react'
 
@@ -42,8 +42,8 @@ export function SiteSearch({ groups }: { groups: readonly SearchGroup[] }): Reac
       items: group.items.map((entry) => ({
         value: entry.href,
         label: entry.label,
-        description: entry.description,
-        keywords: entry.keywords,
+        // One line each: what a description says still finds the page.
+        keywords: [...(entry.keywords ?? []), entry.description ?? ''],
         icon: render(group.label, entry.icon),
         onSelect: () => {
           setOpen(false)
@@ -78,6 +78,9 @@ export function SiteSearch({ groups }: { groups: readonly SearchGroup[] }): Reac
         <Command.Input placeholder="Search components, guides, and icons" />
         <Command.List />
         <Command.Empty>Nothing matches. Try a shorter word.</Command.Empty>
+        <Command.Footer>
+          Go to page <Shortcut>↵</Shortcut>
+        </Command.Footer>
       </Command.Dialog>
     </>
   )

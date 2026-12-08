@@ -488,23 +488,29 @@ change.
 
 ## Releases
 
-Releases use [Changesets](https://github.com/changesets/changesets).
+Releases use [Changesets](https://github.com/changesets/changesets). Everything starts on `develop`
+and reaches `main` through a pull request.
 
 1. A change that people who use the package will notice needs a changeset. Run `pnpm changeset`,
-   write what changed, and commit the file with the change.
+   choose `patch` for a fix or `minor` for something new, write one line for whoever uses the
+   library, and commit the file with the change.
 2. To release, run `pnpm release:version` on `develop`. It sets the next `version`, writes
-   [CHANGELOG.md](./CHANGELOG.md), and marks the changesets as released. Commit the result.
+   [CHANGELOG.md](./CHANGELOG.md), and marks the changesets as released. Commit and push the result.
 3. Open a pull request from `develop` to `main` and merge it once the checks pass.
 
 The merge runs [publish.yml](../../.github/workflows/publish.yml). When npm does not have the
-version yet, it tests, builds, and publishes the package. Run the workflow again by hand if it
-fails halfway. It signs in with npm trusted publishing, so the repository holds no npm token.
-The workflow does nothing until the repository variable `PUBLISH_ENABLED` is `true`, which is set
-once npm trusts it.
+version yet, it tests, builds, and publishes the package; npm can take a few more minutes to serve
+the download. Run the workflow again by hand if it fails halfway. It signs in with npm trusted
+publishing, so the repository holds no npm token, and it does nothing unless the repository variable
+`PUBLISH_ENABLED` is `true`.
 
-4. Once the run passes, run `pnpm release:github`. It tags the commit `v<version>` and creates the
-   GitHub release from the CHANGELOG. It needs `gh` signed in as a repository admin, because only
-   an admin can create `v*` tags.
+4. Once npm serves the version, run `pnpm release:github`. It tags the commit `v<version>` and
+   creates the GitHub release from the CHANGELOG. It needs `gh` signed in as a repository admin.
+   The ruleset "Protect release tags" must let that admin create `v*` tags: without a bypass for
+   administrators the command is refused.
+
+The merge also deploys the site and the MCP server. A change outside `packages/ui` needs no
+changeset: it is deployed, and nothing is published.
 
 The repository is in prerelease mode (`.changeset/pre.json`): versions are `x.y.z-alpha.n`. Leave
 it with `pnpm changeset pre exit`. Until there is a stable version, each alpha goes out under the

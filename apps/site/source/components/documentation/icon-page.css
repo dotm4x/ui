@@ -1,9 +1,14 @@
 @layer m4x {
+  /* The same room inside the sheet as every other page. */
   .icon-page {
     display: grid;
     gap: var(--m4x-spacing-10);
+    box-sizing: border-box;
+    inline-size: 100%;
     max-inline-size: 52rem;
     min-inline-size: 0;
+    margin-inline: auto;
+    padding: var(--m4x-spacing-8) var(--m4x-spacing-6) var(--m4x-spacing-16);
   }
 
   .icon-page h1,
@@ -61,7 +66,8 @@
 
   .icon-page__controls {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    /* Wide enough for the four color names, or one control under the other. */
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
     gap: var(--m4x-spacing-4);
   }
 

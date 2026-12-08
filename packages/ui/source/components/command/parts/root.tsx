@@ -5,11 +5,12 @@ import { useMessages } from '../../../internal/i18n/messages.js'
 import { AutoSize } from '../../../internal/primitives/auto-size/auto-size.js'
 import { Dialog } from '../../dialog/dialog.js'
 import { commandContext, type CommandContextValue } from '../context.js'
-import { isGroupedCommandList, matchesCommandQuery } from '../helpers/filter.js'
+import { isGroupedCommandList, matchesCommandQuery, rankCommands } from '../helpers/filter.js'
 import { useCommandShortcut } from '../hooks/use-command-shortcut.js'
 import { messages } from '../messages.js'
 import type { CommandDialogProps, CommandRootProps } from '../types.js'
 
+import { CommandFooter } from './footer.js'
 import { CommandEmpty } from './group.js'
 import { CommandInput } from './input.js'
 import { CommandList } from './list.js'
@@ -41,18 +42,31 @@ export function CommandRoot({
           <CommandInput />
           <CommandList />
           <CommandEmpty />
+          <CommandFooter />
         </>
       )}
     </AutoSize>
   )
 
-  // The list is always on show. Otherwise it counts as closed until typed in, and nothing highlights.
-  const root = isGroupedCommandList(items) ? (
-    <BaseAutocomplete.Root open inline items={items} filter={filter} limit={limit}>
+  const [query, setQuery] = useState('')
+  const ranked = useMemo(() => rankCommands(items, query), [items, query])
+  // The list is always on show, or it would count as closed until typed in. Its first command is
+  // highlighted from the start, so Enter runs it.
+  const listProps = {
+    open: true,
+    inline: true,
+    autoHighlight: 'always',
+    filter,
+    limit,
+    onValueChange: setQuery,
+  } as const
+
+  const root = isGroupedCommandList(ranked) ? (
+    <BaseAutocomplete.Root {...listProps} items={ranked}>
       {content}
     </BaseAutocomplete.Root>
   ) : (
-    <BaseAutocomplete.Root open inline items={items} filter={filter} limit={limit}>
+    <BaseAutocomplete.Root {...listProps} items={ranked}>
       {content}
     </BaseAutocomplete.Root>
   )
