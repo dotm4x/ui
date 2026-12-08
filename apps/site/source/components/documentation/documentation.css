@@ -1,6 +1,6 @@
 @layer m4x {
   .documentation-layout {
-    --_nav-offset: calc(var(--m4x-spacing-16) + var(--m4x-spacing-4));
+    --_nav-offset: calc(var(--m4x-spacing-16) + var(--m4x-spacing-12));
     --_trail-height: 2rem;
 
     display: grid;
@@ -26,11 +26,8 @@
     inset-block-start: var(--_nav-offset);
     box-sizing: border-box;
     max-block-size: calc(100dvh - var(--_nav-offset) - var(--m4x-spacing-4));
-    /* Starts level with the table of contents: below the trail and the page's top padding, less the
-       inner padding of a tree row. */
-    margin-block-start: calc(
-      var(--m4x-spacing-4) + var(--_trail-height) + var(--m4x-spacing-8) - var(--m4x-spacing-2)
-    );
+    /* Already where it sticks, level with the table of contents, so neither travels. */
+    margin-block-start: var(--m4x-spacing-12);
     overflow-y: auto;
   }
 

@@ -1,7 +1,7 @@
 @layer m4x {
-  /* The header never paints a surface of its own: the page shows through it. */
+  /* It stays at the top, painted as the page so nothing shows through it. */
   .m4x-header.site-header:not(.m4x-header--expanded) {
-    --_header-surface: transparent;
+    --_header-surface: var(--m4x-color-background);
 
     box-shadow: none;
   }
@@ -49,6 +49,10 @@
     text-decoration: none;
   }
 
+  .site-header__brand .wordmark {
+    font-size: 1.5rem;
+  }
+
   .site-header__actions {
     display: flex;
     align-items: center;
@@ -83,7 +87,9 @@
     }
   }
 
+  /* A trigger of the section one is in is filled as a current link is. */
   .site-header__nav [data-current] {
+    background: color-mix(in srgb, var(--m4x-color-text) 7%, transparent);
     color: var(--m4x-color-text);
   }
 

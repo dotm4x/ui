@@ -130,7 +130,7 @@ export function SiteHeader({ search }: SiteHeaderProps): ReactElement {
 
   return (
     <>
-      <Header mode="dynamic" className="site-header">
+      <Header mode="fixed" className="site-header">
         <a className="site-header__brand" href={sitePath('/')} aria-label="dotm4x/ui">
           <Wordmark />
         </a>

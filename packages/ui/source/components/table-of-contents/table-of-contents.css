@@ -80,7 +80,8 @@
     position: absolute;
     inset-block: 20%;
     inset-inline-start: 0;
-    width: var(--m4x-border-width);
+    /* As thick as the rail of a tree and a sidebar. */
+    width: 2px;
     border-radius: var(--m4x-radius-full);
     background-color: var(--m4x-color-primary);
   }

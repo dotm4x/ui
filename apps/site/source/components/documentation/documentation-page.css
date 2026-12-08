@@ -27,11 +27,13 @@
     min-inline-size: 0;
   }
 
+  /* The same line as the tree beside the sheet. */
   .documentation-toc {
     position: sticky;
-    inset-block-start: calc(var(--m4x-spacing-16) + var(--m4x-spacing-4));
+    inset-block-start: calc(var(--m4x-spacing-16) + var(--m4x-spacing-12));
+    margin-block-start: calc(-1 * (2rem + var(--m4x-spacing-8)));
     align-self: start;
-    max-block-size: calc(100dvh - var(--m4x-spacing-16) - var(--m4x-spacing-8));
+    max-block-size: calc(100dvh - var(--m4x-spacing-16) - var(--m4x-spacing-16));
     overflow-y: auto;
   }
 
