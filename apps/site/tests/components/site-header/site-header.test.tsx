@@ -16,7 +16,7 @@ afterEach(cleanup)
 describe('SiteHeader', () => {
   it('opens the guides from Documentation, with the current one marked', async () => {
     const user = userEvent.setup()
-    render(<SiteHeader search={[]} />)
+    render(<SiteHeader />)
 
     await user.click(screen.getByRole('button', { name: 'Documentation' }))
 
@@ -29,7 +29,7 @@ describe('SiteHeader', () => {
 
   it('opens the categories from Components', async () => {
     const user = userEvent.setup()
-    render(<SiteHeader search={[]} />)
+    render(<SiteHeader />)
 
     await user.click(screen.getByRole('button', { name: 'Components' }))
 

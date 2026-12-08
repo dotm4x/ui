@@ -1,57 +1,45 @@
 'use client'
 
-import * as library from '@dotm4x/ui'
-import { Button, Command, type IconComponent, iconMetadata, Search, Shortcut } from '@dotm4x/ui'
-import { useRouter } from 'next/navigation'
-import { type ReactElement, type ReactNode, useMemo, useState } from 'react'
-
-import { renderSidebarIcon } from '#/documentation/icons.tsx'
-import type { SearchGroup } from '#/documentation/search-entries.ts'
+import { Button, Search } from '@dotm4x/ui'
+import dynamic from 'next/dynamic'
+import { type ReactElement, useEffect, useState } from 'react'
 
 import './site-search.css'
 
+const load = () => import('./search-dialog.tsx')
+// A failed early load is not an error: opening the palette asks for it again.
+const preload = () => void load().catch(() => undefined)
+const SearchDialog = dynamic(() => load().then((module) => module.SearchDialog), { ssr: false })
+
 /** Finds any page or icon: a button in the header, and `⌘K` or `Ctrl K` from anywhere. */
-export function SiteSearch({ groups }: { groups: readonly SearchGroup[] }): ReactElement {
-  const router = useRouter()
-  const [open, setOpen] = useState(false)
+export function SiteSearch(): ReactElement {
+  // Nothing until someone asks, so the palette is not downloaded with the page.
+  const [open, setOpen] = useState<boolean>()
 
-  const items = useMemo(() => {
-    const icons: SearchGroup = {
-      label: 'Icons',
-      items: iconMetadata.map((icon) => ({
-        // Each icon is shown as itself.
-        icon: icon.component,
-        label: icon.component,
-        href: `/documentation/icons/${icon.name}`,
-        description: icon.description,
-      })),
-    }
-
-    const render = (group: string, name: string | undefined): ReactNode => {
-      if (group !== 'Icons') {
-        return renderSidebarIcon(name)
+  useEffect(() => {
+    // On the window, after the document: a palette in the page that takes the keys goes first.
+    const toggle = (event: KeyboardEvent) => {
+      if (
+        event.key.toLowerCase() !== 'k' ||
+        !(event.metaKey || event.ctrlKey) ||
+        event.altKey ||
+        event.shiftKey ||
+        event.repeat ||
+        event.defaultPrevented
+      ) {
+        return
       }
 
-      const Icon = (library as unknown as { [key: string]: IconComponent | undefined })[name ?? '']
-
-      return Icon ? <Icon aria-hidden="true" /> : undefined
+      event.preventDefault()
+      setOpen((current) => !current)
     }
 
-    return [...groups, icons].map((group) => ({
-      label: group.label,
-      items: group.items.map((entry) => ({
-        value: entry.href,
-        label: entry.label,
-        // One line each: what a description says still finds the page.
-        keywords: [...(entry.keywords ?? []), entry.description ?? ''],
-        icon: render(group.label, entry.icon),
-        onSelect: () => {
-          setOpen(false)
-          router.push(entry.href)
-        },
-      })),
-    }))
-  }, [groups, router])
+    window.addEventListener('keydown', toggle)
+
+    return () => {
+      window.removeEventListener('keydown', toggle)
+    }
+  }, [])
 
   return (
     <>
@@ -63,25 +51,12 @@ export function SiteSearch({ groups }: { groups: readonly SearchGroup[] }): Reac
         onClick={() => {
           setOpen(true)
         }}
+        onPointerEnter={preload}
       >
         <Search />
         <span className="site-search__text">Search</span>
       </Button>
-      <Command.Dialog
-        items={items}
-        label="Search"
-        // The icons alone are over a thousand rows, too many to render at once.
-        limit={50}
-        open={open}
-        onOpenChange={setOpen}
-      >
-        <Command.Input placeholder="Search components, guides, and icons" />
-        <Command.List />
-        <Command.Empty>Nothing matches. Try a shorter word.</Command.Empty>
-        <Command.Footer>
-          Go to page <Shortcut>↵</Shortcut>
-        </Command.Footer>
-      </Command.Dialog>
+      {open === undefined ? null : <SearchDialog open={open} onOpenChange={setOpen} />}
     </>
   )
 }

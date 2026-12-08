@@ -9,10 +9,11 @@ import { DocumentationPager } from '#/components/documentation/documentation-pag
 import { createMdxComponents } from '#/components/documentation/mdx-components.tsx'
 import { PageActions } from '#/components/documentation/page-actions.tsx'
 import { SimilarComponents } from '#/components/documentation/similar-components.tsx'
+import { JsonLd } from '#/components/json-ld/index.ts'
 import { compilePage } from '#/documentation/compile.ts'
 import { installationOf, isComponentPage, similarPages } from '#/documentation/component-pages.ts'
 import { markdownPath, pageMarkdown } from '#/documentation/markdown.ts'
-import { getNeighbours } from '#/documentation/navigation.ts'
+import { getBreadcrumbs, getNeighbours } from '#/documentation/navigation.ts'
 import { findPage, loadDocumentation } from '#/documentation/pages.ts'
 import { siteUrl } from '#/documentation/site-url.ts'
 
@@ -58,9 +59,10 @@ export default async function Page({ params }: Props): Promise<ReactElement> {
   const { documentation, page } = await resolvePage(params)
   const Content = await compilePage(page)
   const path = markdownPath(page)
+  const neighbours = getNeighbours(documentation.readingOrder, page.path)
   const actions = (
     <PageActions
-      {...getNeighbours(documentation.readingOrder, page.path)}
+      {...neighbours}
       markdown={await pageMarkdown(page)}
       path={path}
       url={`${siteUrl}${path}`}
@@ -70,8 +72,20 @@ export default async function Page({ params }: Props): Promise<ReactElement> {
   return (
     <DocumentationPageFrame
       header={<DocumentationPageHeader page={page} actions={actions} />}
-      pager={<DocumentationPager path={page.path} readingOrder={documentation.readingOrder} />}
+      pager={<DocumentationPager {...neighbours} />}
     >
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: getBreadcrumbs(documentation.pages, page.path).map((crumb, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: crumb.label,
+            item: `${siteUrl}${crumb.href}`,
+          })),
+        }}
+      />
       {isComponentPage(page) ? <ComponentInstallation {...installationOf(page)} /> : null}
       <Content components={createMdxComponents(page, documentation.pages)} />
       {isComponentPage(page) ? (

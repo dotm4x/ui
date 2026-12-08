@@ -15,7 +15,6 @@ import { Wordmark } from '#/components/logo/index.ts'
 import { ModeToggle } from '#/components/mode/index.ts'
 import { SiteSearch } from '#/components/site-search/index.ts'
 import { renderSidebarIcon } from '#/documentation/icons.tsx'
-import type { SearchGroup } from '#/documentation/search-entries.ts'
 import { sitePath } from '#/site-path.ts'
 
 import { useNarrow } from './use-narrow.ts'
@@ -186,12 +185,8 @@ function SitePanel({
   )
 }
 
-export interface SiteHeaderProps {
-  search: readonly SearchGroup[]
-}
-
 /** The header of every page. It collapses its links into a panel on narrow screens. */
-export function SiteHeader({ search }: SiteHeaderProps): ReactElement {
+export function SiteHeader(): ReactElement {
   const pathname = usePathname()
   const current = currentLink(pathname)
   const narrow = useNarrow()
@@ -234,7 +229,7 @@ export function SiteHeader({ search }: SiteHeaderProps): ReactElement {
           </Header.NavigationMenu>
         )}
         <div className="site-header__actions">
-          <SiteSearch groups={search} />
+          <SiteSearch />
           <Button asChild variant="ghost" size="icon">
             <a aria-label="dotm4x/ui on GitHub" href="https://github.com/dotm4x/ui">
               <Github size={20} />

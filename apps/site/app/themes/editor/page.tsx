@@ -3,8 +3,6 @@ import type { ReactElement } from 'react'
 
 import { SiteHeader } from '#/components/site-header/index.ts'
 import { ThemeEditorSection } from '#/components/theme-editor/index.ts'
-import { loadDocumentation } from '#/documentation/pages.ts'
-import { searchGroups } from '#/documentation/search-entries.ts'
 
 export const metadata: Metadata = {
   title: 'Theme editor',
@@ -12,12 +10,10 @@ export const metadata: Metadata = {
 }
 
 /** The theme editor takes the whole window: no sidebar and no footer. */
-export default async function Page(): Promise<ReactElement> {
-  const { pages } = await loadDocumentation()
-
+export default function Page(): ReactElement {
   return (
     <>
-      <SiteHeader search={searchGroups(pages)} />
+      <SiteHeader />
       <main aria-label="Theme editor">
         <ThemeEditorSection />
       </main>

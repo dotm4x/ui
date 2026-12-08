@@ -8,7 +8,6 @@ import type { DocumentationPage } from '#/documentation/types.ts'
 
 import { ApiProps } from './api-props.tsx'
 import { ApiType, ApiTypes } from './api-types.tsx'
-import AvatarEditor from './avatar-editor.tsx'
 import { ClientTab, ClientTabs } from './client-tabs.tsx'
 import { Demo } from './demo.tsx'
 import { Action } from './documentation-action.tsx'
@@ -24,7 +23,7 @@ import {
   DocumentationTableHeader,
   DocumentationTableRow,
 } from './documentation-table.tsx'
-import IconGallery from './icon-gallery.tsx'
+import { AvatarEditor, IconGallery } from './lazy.tsx'
 import { PackageManagerTabs } from './package-manager-tabs.tsx'
 import { PageList } from './page-list.tsx'
 

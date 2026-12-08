@@ -3,19 +3,14 @@
 import { Pager } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
-import { getNeighbours } from '#/documentation/navigation.ts'
+import type { getNeighbours } from '#/documentation/navigation.ts'
 import { sitePath } from '#/site-path.ts'
 
 /** Links to the pages before and after the current one. */
 export function DocumentationPager({
-  path,
-  readingOrder,
-}: {
-  path: string
-  readingOrder: { label: string; href: string }[]
-}): ReactElement | null {
-  const { previous, next } = getNeighbours(readingOrder, path)
-
+  previous,
+  next,
+}: ReturnType<typeof getNeighbours>): ReactElement | null {
   if (!previous && !next) {
     return null
   }

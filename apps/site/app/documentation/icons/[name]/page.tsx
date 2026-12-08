@@ -25,7 +25,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {}
   }
 
-  return { title: metadata.component, description: metadata.description }
+  // Over a thousand pages of a line each would crowd out the rest: the gallery is the one to find.
+  return {
+    title: metadata.component,
+    description: metadata.description,
+    robots: { index: false, follow: true },
+  }
 }
 
 export default async function Page({ params }: Props): Promise<ReactElement> {

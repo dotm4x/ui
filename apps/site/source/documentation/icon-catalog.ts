@@ -1,5 +1,6 @@
-import * as ui from '@dotm4x/ui'
 import type { IconComponent, IconMetadata } from '@dotm4x/ui'
+import { iconMetadata } from '@dotm4x/ui/icon-metadata'
+import * as icons from '@dotm4x/ui/icons'
 
 /** A catalog entry combining public icon metadata with its component. */
 export interface IconCatalogEntry {
@@ -15,7 +16,7 @@ export interface IconCatalogEntry {
   searchText: string
 }
 
-const library: { [name: string]: unknown } = ui
+const library: { [name: string]: unknown } = icons
 
 function isIconComponent(value: unknown): value is IconComponent {
   return typeof value === 'object' && value !== null && 'iconNode' in value
@@ -53,7 +54,7 @@ function toCatalogEntry(metadata: IconMetadata, iconComponent: IconComponent): I
 }
 
 /** Every icon the package exports, sorted by its kebab-case name. */
-export const iconCatalog: IconCatalogEntry[] = ui.iconMetadata.flatMap((metadata) => {
+export const iconCatalog: IconCatalogEntry[] = iconMetadata.flatMap((metadata) => {
   const iconComponent = getIconComponent(metadata)
 
   return iconComponent ? [toCatalogEntry(metadata, iconComponent)] : []
