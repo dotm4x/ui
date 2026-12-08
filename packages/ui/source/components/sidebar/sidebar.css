@@ -1,10 +1,13 @@
 @layer m4x {
   .m4x-sidebar-layout,
   .m4x-sidebar {
-    --_sidebar-duration: var(--m4x-duration-medium);
+    /* Slow, fast, slow, the same both ways: starting at full speed reads as a jump. */
+    --_sidebar-duration: 400ms;
     --_stagger-step: calc(var(--m4x-duration-fast) / 4);
-    --_sidebar-easing: var(--m4x-easing-standard);
+    --_sidebar-easing: cubic-bezier(0.75, 0, 0.25, 1);
     --_sidebar-label-duration: var(--m4x-duration-fast);
+    /* The text comes back once there is room for it. It leaves at once. */
+    --_sidebar-label-delay: calc(var(--_sidebar-duration) / 2);
     --_sidebar-label-easing: ease-out;
     --_sidebar-label-blur: 2px;
     --_sidebar-visibility-duration: var(--m4x-duration-fast);
@@ -21,7 +24,17 @@
 
   .m4x-sidebar {
     /* The tree of a collapsed sidebar reads it too. */
-    --_sidebar-collapsed-width: 3rem;
+    --_sidebar-collapsed-width: 3.5rem;
+    /* What sits before an icon in a row: it centers the icon in the collapsed rail, and stays the
+       same when open, so no icon moves while the width does. Lengths only: a percentage would follow
+       the width in motion and swing the icons. */
+    --_sidebar-icon-inset: calc(
+      (
+          var(--_sidebar-collapsed-width) - var(--m4x-border-width) * 3 - var(--m4x-spacing-2) * 2 -
+            var(--m4x-icon-size-control)
+        ) /
+        2
+    );
 
     position: sticky;
     inset-block-start: 0;
@@ -52,6 +65,11 @@
     max-inline-size: 35%;
   }
 
+  /* The width heads for what the cap allows: the cap alone would cut the motion short. */
+  .m4x-sidebar-layout[data-contained] .m4x-sidebar[data-state='expanded'] {
+    width: min(16rem, 35%);
+  }
+
   .m4x-sidebar-layout[data-contained] .m4x-sidebar__inset {
     min-height: 0;
     overflow: auto;
@@ -62,21 +80,20 @@
   }
 
   .m4x-sidebar[data-state='collapsed'] {
-    width: var(--_sidebar-collapsed-width, 3rem);
+    width: var(--_sidebar-collapsed-width);
   }
 
   .m4x-sidebar__header,
   .m4x-sidebar__footer {
     box-sizing: border-box;
     flex: none;
-    padding: var(--m4x-spacing-3);
+    padding: var(--m4x-spacing-3) var(--m4x-spacing-2);
   }
 
   .m4x-sidebar__header {
     display: flex;
     flex-direction: column;
     gap: var(--m4x-spacing-2);
-    transition: padding var(--_sidebar-duration) var(--_sidebar-easing);
   }
 
   .m4x-sidebar__brand {
@@ -84,11 +101,11 @@
     align-items: center;
     min-width: 0;
     gap: var(--m4x-spacing-3);
-    padding-inline: var(--m4x-spacing-2);
+    padding-inline-start: calc(var(--_sidebar-icon-inset) + var(--m4x-border-width));
+    overflow: hidden;
     color: var(--m4x-color-text);
     font-size: var(--m4x-font-size-sm);
     font-weight: var(--m4x-font-weight-semibold);
-    transition: padding var(--_sidebar-duration) var(--_sidebar-easing);
   }
 
   .m4x-sidebar__brand-icon,
@@ -123,11 +140,10 @@
     flex-direction: column;
     gap: var(--m4x-spacing-5);
     min-height: 0;
-    padding: var(--m4x-spacing-4) var(--m4x-spacing-3);
+    padding: var(--m4x-spacing-4) var(--m4x-spacing-2);
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
-    transition: padding var(--_sidebar-duration) var(--_sidebar-easing);
   }
 
   .m4x-sidebar__group {
@@ -149,9 +165,8 @@
     transition:
       margin-block-start var(--_sidebar-duration) var(--_sidebar-easing),
       opacity var(--_sidebar-label-duration) var(--_sidebar-label-easing)
-        var(--_sidebar-label-duration),
-      filter var(--_sidebar-label-duration) var(--_sidebar-label-easing)
-        var(--_sidebar-label-duration);
+        var(--_sidebar-label-delay),
+      filter var(--_sidebar-label-duration) var(--_sidebar-label-easing) var(--_sidebar-label-delay);
   }
 
   .m4x-sidebar__group-action {
@@ -161,7 +176,7 @@
     z-index: 1;
     transition:
       opacity var(--_sidebar-label-duration) var(--_sidebar-label-easing)
-        var(--_sidebar-label-duration),
+        var(--_sidebar-label-delay),
       visibility 0s linear 0s;
   }
 
@@ -207,7 +222,9 @@
     min-width: 0;
     min-height: var(--m4x-spacing-10);
     gap: var(--m4x-spacing-3);
-    padding: var(--m4x-spacing-2) var(--m4x-spacing-3);
+    padding-block: var(--m4x-spacing-2);
+    padding-inline: var(--_sidebar-icon-inset) var(--m4x-spacing-3);
+    overflow: hidden;
     border: var(--m4x-border-width) solid transparent;
     border-radius: var(--m4x-radius-sm);
     background: transparent;
@@ -219,9 +236,6 @@
     text-decoration: none;
     cursor: pointer;
     transition:
-      width var(--_sidebar-duration) var(--_sidebar-easing),
-      height var(--_sidebar-duration) var(--_sidebar-easing),
-      padding var(--_sidebar-duration) var(--_sidebar-easing),
       background-color var(--m4x-duration-fast) var(--m4x-easing-standard),
       border-color var(--m4x-duration-fast) var(--m4x-easing-standard),
       color var(--m4x-duration-fast) var(--m4x-easing-standard);
@@ -345,7 +359,7 @@
     justify-content: flex-start;
     gap: var(--m4x-spacing-3);
     /* It has no border, which the items do, so the padding makes up for it. */
-    padding-inline-start: calc(var(--m4x-spacing-3) + var(--m4x-border-width));
+    padding-inline-start: calc(var(--_sidebar-icon-inset) + var(--m4x-border-width));
     font-size: var(--m4x-font-size-sm);
     font-weight: var(--m4x-font-weight-regular);
   }
@@ -362,9 +376,8 @@
     transition:
       transform var(--m4x-duration-base) var(--m4x-easing-standard),
       opacity var(--_sidebar-label-duration) var(--_sidebar-label-easing)
-        var(--_sidebar-label-duration),
-      filter var(--_sidebar-label-duration) var(--_sidebar-label-easing)
-        var(--_sidebar-label-duration);
+        var(--_sidebar-label-delay),
+      filter var(--_sidebar-label-duration) var(--_sidebar-label-easing) var(--_sidebar-label-delay);
   }
 
   .m4x-sidebar__submenu-trigger[aria-expanded='true'] .m4x-sidebar__submenu-chevron {
@@ -376,13 +389,12 @@
     border-inline-start: var(--m4x-border-width) solid var(--m4x-color-border-strong);
     transition:
       opacity var(--_sidebar-label-duration) var(--_sidebar-label-easing)
-        var(--_sidebar-label-duration),
-      filter var(--_sidebar-label-duration) var(--_sidebar-label-easing)
-        var(--_sidebar-label-duration);
+        var(--_sidebar-label-delay),
+      filter var(--_sidebar-label-duration) var(--_sidebar-label-easing) var(--_sidebar-label-delay);
   }
 
   .m4x-sidebar__submenu .m4x-collapsible__content {
-    transition: grid-template-rows var(--_sidebar-duration) var(--m4x-easing-emphasized-decelerate);
+    transition: grid-template-rows var(--_sidebar-duration) var(--_sidebar-easing);
   }
 
   /* The sliding marker takes over from the bar each item draws before the page runs. */
@@ -403,16 +415,15 @@
   .m4x-sidebar__item-label {
     transition:
       opacity var(--_sidebar-label-duration) var(--_sidebar-label-easing)
-        var(--_sidebar-label-duration),
-      filter var(--_sidebar-label-duration) var(--_sidebar-label-easing)
-        var(--_sidebar-label-duration);
+        var(--_sidebar-label-delay),
+      filter var(--_sidebar-label-duration) var(--_sidebar-label-easing) var(--_sidebar-label-delay);
   }
 
   .m4x-sidebar__menu-action,
   .m4x-sidebar__menu-badge {
     transition:
       opacity var(--_sidebar-label-duration) var(--_sidebar-label-easing)
-        var(--_sidebar-label-duration),
+        var(--_sidebar-label-delay),
       visibility 0s linear 0s;
   }
 
@@ -527,7 +538,6 @@
     display: flex;
     flex-direction: column;
     gap: var(--m4x-spacing-2);
-    transition: padding var(--_sidebar-duration) var(--_sidebar-easing);
   }
 
   .m4x-sidebar__trigger {
@@ -633,40 +643,23 @@
     transition-delay: 0ms, var(--_sidebar-visibility-duration);
   }
 
-  .m4x-sidebar[data-state='collapsed'] .m4x-sidebar__brand,
-  .m4x-sidebar[data-state='collapsed'] .m4x-sidebar__item,
-  .m4x-sidebar[data-state='collapsed'] .m4x-sidebar__submenu-trigger {
-    padding-inline: max(
-      var(--m4x-spacing-2),
-      calc((100% - 1.25rem - var(--m4x-border-width) - var(--m4x-border-width)) / 2)
-    );
+  /* Rows keep their height and their start; only what follows the icon is cut off. */
+  .m4x-sidebar[data-state='collapsed'] .m4x-sidebar__menu-item > .m4x-sidebar__item,
+  .m4x-sidebar[data-state='collapsed'] .m4x-sidebar__menu-item .m4x-sidebar__submenu-trigger {
+    padding-inline-end: 0;
   }
 
-  .m4x-sidebar[data-state='collapsed'] .m4x-sidebar__item,
-  .m4x-sidebar[data-state='collapsed'] .m4x-sidebar__submenu-trigger {
-    min-height: 0;
-    max-height: calc(
-      var(--_sidebar-collapsed-width, 3rem) - var(--m4x-spacing-1) - var(--m4x-spacing-1) -
-        var(--m4x-border-width)
-    );
-    aspect-ratio: 1;
+  .m4x-sidebar .m4x-tree__row {
+    padding-inline-start: var(--_sidebar-icon-inset);
   }
 
-  .m4x-sidebar[data-state='collapsed'] .m4x-sidebar__submenu-trigger > .m4x-button__content {
-    transform: translateX(calc(50% - 0.625rem));
-    transition: transform var(--_sidebar-duration) var(--_sidebar-easing);
-  }
-
-  .m4x-sidebar[data-state='collapsed'] .m4x-sidebar__content {
-    padding-inline: var(--m4x-spacing-1);
-  }
-
-  .m4x-sidebar[data-state='collapsed'] .m4x-sidebar__header {
-    padding-inline: var(--m4x-spacing-1);
-  }
-
-  .m4x-sidebar[data-state='collapsed'] .m4x-sidebar__footer {
-    padding-inline: var(--m4x-spacing-1);
+  /* A compact tree on its own centers its icons, which would swing them across a moving rail. */
+  .m4x-sidebar .m4x-tree--compact .m4x-tree__row {
+    justify-content: flex-start;
+    min-height: var(--m4x-spacing-10);
+    max-height: none;
+    aspect-ratio: auto;
+    padding-inline: var(--_sidebar-icon-inset) 0;
   }
 
   .m4x-sidebar__mobile-sheet .m4x-sheet__body {
@@ -687,13 +680,6 @@
 
   .m4x-sidebar__mobile-sheet .m4x-sidebar__rail {
     display: none;
-  }
-
-  /* Closing is quicker than opening: the transition takes the values of the
-     state the element moves into. */
-  .m4x-sidebar[data-state='collapsed'] {
-    --_sidebar-duration: var(--m4x-duration-base);
-    --_sidebar-easing: var(--m4x-easing-standard);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -728,13 +714,9 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .m4x-sidebar__header,
-    .m4x-sidebar__brand,
-    .m4x-sidebar__content,
     .m4x-sidebar__group-label,
     .m4x-sidebar__brand-label,
     .m4x-sidebar__item-label,
-    .m4x-sidebar__footer,
     .m4x-sidebar[data-collapsible='icon'] [data-sidebar='group-action'],
     .m4x-sidebar[data-collapsible='icon'] [data-sidebar='menu-action'],
     .m4x-sidebar[data-collapsible='icon'] [data-sidebar='menu-badge'],
@@ -745,8 +727,7 @@
     .m4x-sidebar[data-collapsible='icon'] .m4x-sidebar__submenu-content,
     .m4x-sidebar[data-collapsible='icon'] .m4x-sidebar__group-action,
     .m4x-sidebar[data-collapsible='icon'] .m4x-sidebar__menu-action,
-    .m4x-sidebar[data-collapsible='icon'] .m4x-sidebar__menu-badge,
-    .m4x-sidebar[data-state='collapsed'] .m4x-sidebar__submenu-trigger > .m4x-button__content {
+    .m4x-sidebar[data-collapsible='icon'] .m4x-sidebar__menu-badge {
       transition: none;
     }
 
