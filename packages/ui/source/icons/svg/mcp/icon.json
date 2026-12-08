@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "mcp",
+  "description": "A plug on its way into a socket, for a Model Context Protocol connection.",
+  "keywords": ["mcp", "model context protocol", "connect", "server"],
+  "categories": ["code"],
+  "aliases": [],
+  "useCases": ["Connecting an assistant to a server."]
+}

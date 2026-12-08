@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "skill",
+  "description": "An open book with a spark, for something an assistant has learned.",
+  "keywords": ["skill", "agent", "learn", "instructions"],
+  "categories": ["code"],
+  "aliases": [],
+  "useCases": ["An agent skill."]
+}
