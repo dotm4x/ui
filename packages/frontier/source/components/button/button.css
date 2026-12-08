@@ -4,7 +4,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--frontier-spacing-2);
+    gap: calc(var(--frontier-spacing-1) * 1.5);
 
     --frontier-icon-size: 1rem;
 
@@ -35,8 +35,12 @@
   }
 
   .frontier-button:focus-visible {
-    outline: var(--frontier-focus-width) solid var(--frontier-color-focus);
-    outline-offset: var(--frontier-focus-offset);
+    outline: var(--frontier-focus-ring-width) solid var(--frontier-color-focus-ring);
+    outline-offset: 0;
+  }
+
+  .frontier-button[aria-invalid='true'] {
+    border-color: var(--frontier-color-danger);
   }
 
   .frontier-button:disabled,
@@ -58,97 +62,108 @@
   }
 
   .frontier-button--primary:hover:not(:disabled) {
-    background: var(--frontier-color-primary-hover);
+    background: color-mix(in srgb, var(--frontier-color-primary) 80%, transparent);
   }
 
-  .frontier-button--primary:active:not(:disabled) {
-    background: var(--frontier-color-primary-active);
-  }
   .frontier-button--secondary {
-    background: var(--frontier-color-secondary);
-    color: var(--frontier-color-on-secondary);
+    background: var(--frontier-color-surface-highlight);
+    color: var(--frontier-color-text);
   }
 
   .frontier-button--secondary:hover:not(:disabled) {
-    background: var(--frontier-color-secondary-hover);
+    background: color-mix(in srgb, var(--frontier-color-surface-highlight) 80%, transparent);
   }
 
-  .frontier-button--secondary:active:not(:disabled) {
-    background: var(--frontier-color-secondary-active);
-  }
+  /* In the dark its inside is a step lighter than the page, so it does not read as a bare ring. */
   .frontier-button--outline {
-    border-color: var(--frontier-color-border-strong);
-    background: transparent;
+    border-color: light-dark(
+      var(--frontier-color-border),
+      color-mix(in srgb, var(--frontier-color-text) 15%, transparent)
+    );
+    background: light-dark(
+      var(--frontier-color-surface),
+      color-mix(in srgb, var(--frontier-color-text) 9%, transparent)
+    );
     color: var(--frontier-color-text);
   }
 
   .frontier-button--outline:hover:not(:disabled) {
-    background: var(--frontier-color-surface-hover);
+    background: light-dark(
+      var(--frontier-color-surface-hover),
+      color-mix(in srgb, var(--frontier-color-text) 14%, transparent)
+    );
   }
 
-  .frontier-button--outline:active:not(:disabled) {
-    background: var(--frontier-color-surface-active);
-  }
   .frontier-button--ghost {
     background: transparent;
     color: var(--frontier-color-text);
   }
 
   .frontier-button--ghost:hover:not(:disabled) {
-    background: var(--frontier-color-surface-hover);
+    background: light-dark(
+      var(--frontier-color-surface-hover),
+      color-mix(in srgb, var(--frontier-color-surface-hover) 50%, transparent)
+    );
   }
 
-  .frontier-button--ghost:active:not(:disabled) {
-    background: var(--frontier-color-surface-active);
-  }
+  /* A tint of the danger color, not a solid block of it. */
   .frontier-button--danger {
-    border-color: var(--frontier-color-danger-border);
-    background: transparent;
+    background: light-dark(
+      color-mix(in srgb, var(--frontier-color-danger) 10%, transparent),
+      color-mix(in srgb, var(--frontier-color-danger) 20%, transparent)
+    );
     color: var(--frontier-color-danger);
   }
 
   .frontier-button--danger:hover:not(:disabled) {
-    border-color: var(--frontier-color-danger);
-    background: var(--frontier-color-danger-subtle);
+    background: light-dark(
+      color-mix(in srgb, var(--frontier-color-danger) 20%, transparent),
+      color-mix(in srgb, var(--frontier-color-danger) 30%, transparent)
+    );
   }
 
-  .frontier-button--danger:active:not(:disabled) {
-    background: var(--frontier-color-danger-border);
+  .frontier-button--danger:focus-visible {
+    border-color: color-mix(in srgb, var(--frontier-color-danger) 40%, transparent);
+    outline-color: color-mix(in srgb, var(--frontier-color-danger) 30%, transparent);
   }
 
-  .frontier-button--link {
-    min-height: auto;
-    padding: 0;
-    border-color: transparent;
-    border-radius: var(--frontier-radius-md);
-    background: transparent;
-    color: var(--frontier-color-primary);
-    text-underline-offset: var(--frontier-spacing-1);
-  }
-
-  .frontier-button--link:hover:not(:disabled) {
-    text-decoration: underline;
-  }
   /* A press nudges it down, as in shadcn/ui. One that opens a popup stays put under it. */
   .frontier-button:active:not(:disabled, [aria-disabled='true'], [aria-haspopup]) {
     translate: 0 1px;
   }
 
   .frontier-button--small {
-    gap: calc(var(--frontier-spacing-1) * 1.5);
+    --frontier-icon-size: 0.875rem;
+
+    gap: var(--frontier-spacing-1);
     min-height: var(--frontier-control-size-small);
-    padding: calc(var(--frontier-spacing-1) / 2) var(--frontier-spacing-3);
+    padding: 0 calc(var(--frontier-spacing-1) * 2.5);
+    font-size: calc(var(--frontier-font-size-sm) * 0.92);
   }
 
   .frontier-button--medium {
     min-height: var(--frontier-control-size-medium);
-    padding: calc(var(--frontier-spacing-1) / 2) var(--frontier-spacing-4);
+    padding: 0 var(--frontier-spacing-3);
   }
 
   .frontier-button--large {
     min-height: var(--frontier-control-size-large);
-    padding: calc(var(--frontier-spacing-1) / 2) var(--frontier-spacing-6);
+    padding: 0 calc(var(--frontier-spacing-1) * 3.5);
   }
+
+  /* Less room beside an icon, which brings its own. */
+  .frontier-button--small:has(> .frontier-button__content > svg) {
+    padding-inline: var(--frontier-spacing-2);
+  }
+
+  .frontier-button--medium:has(> .frontier-button__content > svg) {
+    padding-inline: calc(var(--frontier-spacing-1) * 2.5);
+  }
+
+  .frontier-button--large:has(> .frontier-button__content > svg) {
+    padding-inline: var(--frontier-spacing-3);
+  }
+
   .frontier-button--icon {
     width: var(--frontier-control-size-medium);
     min-width: var(--frontier-control-size-medium);

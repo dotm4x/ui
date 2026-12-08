@@ -13,6 +13,7 @@
   /* What is outlined elsewhere is a fill here, darker than a chosen tab. */
   .frontier-control-group > :is(.frontier-button--outline, .frontier-control-group__text) {
     border-color: transparent;
+    box-shadow: none;
     background: color-mix(
       in srgb,
       var(--frontier-color-surface-highlight) 65%,
