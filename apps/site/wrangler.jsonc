@@ -6,6 +6,8 @@
   "assets": { "directory": ".assets", "not_found_handling": "404-page" },
   // A plain deploy goes to workers.dev only, to be looked at before it takes the domain.
   "workers_dev": true,
+  // Lets `wrangler preview` publish a preview of a branch.
+  "previews": {},
   "env": {
     "production": {
       "name": "ui",
