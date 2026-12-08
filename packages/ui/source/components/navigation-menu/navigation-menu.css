@@ -195,6 +195,15 @@
     white-space: normal;
   }
 
+  /* A card alone in its column takes the whole of it, and its picture the room that is left. */
+  .m4x-navigation-menu__aside > .m4x-navigation-menu__featured:only-child {
+    flex: 1;
+  }
+
+  .m4x-navigation-menu__featured:only-child > .m4x-navigation-menu__media {
+    flex: 1;
+  }
+
   .m4x-navigation-menu__media {
     display: grid;
     place-items: center;

@@ -153,6 +153,7 @@ function SitePanel({
             {options.map(({ label, icon, href, text }) => (
               <NavigationMenu.Link
                 key={href}
+                className={href === featured.href ? 'site-header__promoted' : undefined}
                 href={sitePath(href)}
                 active={pathname === href}
                 icon={renderSidebarIcon(icon)}

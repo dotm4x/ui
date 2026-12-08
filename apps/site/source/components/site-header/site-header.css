@@ -100,6 +100,17 @@
     }
   }
 
+  .site-header__panel .m4x-navigation-menu__aside {
+    inline-size: 18rem;
+  }
+
+  /* What the card shows is not listed again beside it. */
+  @media (width >= 70rem) {
+    .site-header__panel .site-header__promoted {
+      display: none;
+    }
+  }
+
   /* The card beside the columns only where there is room for it. */
   @media (width < 70rem) {
     .site-header__panel .m4x-navigation-menu__aside {
