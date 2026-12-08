@@ -1,0 +1,71 @@
+@layer frontier {
+  .frontier-menubar {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    gap: var(--frontier-spacing-1);
+    padding: calc(var(--frontier-spacing-1) / 2);
+    border-radius: var(--frontier-radius-full);
+    background: color-mix(
+      in srgb,
+      var(--frontier-color-surface-highlight) 65%,
+      var(--frontier-color-surface)
+    );
+    color: var(--frontier-color-text);
+    font-family: var(--frontier-font-family);
+  }
+
+  .frontier-menubar__trigger {
+    position: relative;
+    z-index: 1;
+    min-height: var(--frontier-control-size-small);
+    margin: 0;
+    padding-inline: var(--frontier-spacing-3);
+    border: 0;
+    border-radius: var(--frontier-radius-full);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var(--frontier-font-size-sm);
+    font-weight: var(--frontier-font-weight-medium);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .frontier-menubar > .frontier-animated-highlight {
+    border-radius: var(--frontier-radius-full);
+    background: var(--frontier-color-surface-active);
+  }
+
+  .frontier-menubar__trigger:focus-visible {
+    outline: var(--frontier-focus-width) solid var(--frontier-color-focus);
+    outline-offset: var(--frontier-focus-offset-inset);
+  }
+
+  .frontier-menubar__trigger[data-disabled] {
+    color: var(--frontier-color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  /* The popup only carries the surface: the padding and the width belong to what is in it, which
+     keeps them while the popup is still changing size. */
+  .frontier-menubar__popup.frontier-menubar__popup {
+    max-width: var(--available-width);
+    padding: 0;
+    border: var(--frontier-border-width-subtle) solid var(--frontier-color-border-subtle);
+  }
+
+  .frontier-menubar__content > .frontier-animated-highlight {
+    border-radius: var(--frontier-radius-xl);
+  }
+
+  .frontier-menubar__content {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-width: 13rem;
+    padding: var(--frontier-spacing-1);
+  }
+}

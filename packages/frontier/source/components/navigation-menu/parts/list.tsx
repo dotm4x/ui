@@ -2,11 +2,11 @@ import { NavigationMenu as BaseNavigationMenu } from '@base-ui/react/navigation-
 import { forwardRef, useId } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
+import { mark } from '../../../internal/helpers/mark.js'
 import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
 import { useNavigationMenuContext } from '../context.js'
 import type { NavigationMenuItemProps, NavigationMenuListProps } from '../types.js'
 
-import { mark } from './mark.js'
 import { StackedItem, StackedList } from './stacked.js'
 
 const items = '.frontier-navigation-menu__trigger, .frontier-navigation-menu__link'

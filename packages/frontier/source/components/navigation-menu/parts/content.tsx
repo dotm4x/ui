@@ -3,6 +3,7 @@ import { forwardRef } from 'react'
 
 import { ChevronDown } from '../../../icons/index.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
+import { mark } from '../../../internal/helpers/mark.js'
 import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
 import { useNavigationMenuContext } from '../context.js'
 import type {
@@ -11,7 +12,6 @@ import type {
   NavigationMenuTriggerProps,
 } from '../types.js'
 
-import { mark } from './mark.js'
 import { StackedContent, StackedTrigger } from './stacked.js'
 
 export const NavigationMenuTrigger = forwardRef<HTMLButtonElement, NavigationMenuTriggerProps>(
