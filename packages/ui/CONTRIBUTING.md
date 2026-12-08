@@ -499,6 +499,8 @@ Releases use [Changesets](https://github.com/changesets/changesets).
 The merge runs [publish.yml](../../.github/workflows/publish.yml). When npm does not have the
 version yet, it tests, builds, and publishes the package. Run the workflow again by hand if it
 fails halfway. It signs in with npm trusted publishing, so the repository holds no npm token.
+The workflow does nothing until the repository variable `PUBLISH_ENABLED` is `true`, which is set
+once npm trusts it.
 
 4. Once the run passes, run `pnpm release:github`. It tags the commit `v<version>` and creates the
    GitHub release from the CHANGELOG. It needs `gh` signed in as a repository admin, because only

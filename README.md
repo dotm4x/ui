@@ -13,7 +13,7 @@
 Components, motion, themes, and illustrations for every state.
 
 > [!WARNING]
-> dotm4x/ui is in alpha. Components, tokens, and APIs are still changing.
+> dotm4x/ui is in alpha. Components, tokens, and APIs are still changing, and the package is not on npm yet.
 
 ## Why dotm4x/ui
 

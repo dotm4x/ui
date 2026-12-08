@@ -54,7 +54,7 @@ apps/site/
 
 ## Deployment
 
-The `dotm4x-ui` Worker serves the site at `ui.dotm4x.com`. It is connected to this
+The `ui` Worker serves the site at `ui.dotm4x.com`. It is connected to this
 repository with Workers Builds, so a push to `main` builds and deploys it, with no token kept in
 GitHub.
 

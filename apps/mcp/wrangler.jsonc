@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "dotm4x-ui-mcp",
+  "name": "ui-mcp",
   "main": "source/index.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
@@ -13,7 +13,7 @@
   // `wrangler deploy --env production` takes the route on the domain. Nothing here is inherited.
   "env": {
     "production": {
-      "name": "dotm4x-ui-mcp",
+      "name": "ui-mcp",
       "workers_dev": false,
       "routes": [{ "pattern": "ui.dotm4x.com/mcp", "zone_name": "dotm4x.com" }],
       "vars": { "siteUrl": "https://ui.dotm4x.com", "mcpPath": "/mcp" },

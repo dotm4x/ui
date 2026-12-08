@@ -22,8 +22,9 @@ permissions:
 jobs:
   publish:
     name: Publish to npm
-    # A manual run can start on any branch. Only main is published.
-    if: github.ref == 'refs/heads/main'
+    # A manual run can start on any branch. Only main is published, and only once npm is set up:
+    # add the repository variable PUBLISH_ENABLED with the value true.
+    if: github.ref == 'refs/heads/main' && vars.PUBLISH_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository

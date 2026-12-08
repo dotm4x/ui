@@ -29,7 +29,7 @@ The theme tools use `@dotm4x/ui-themes`, as the editor of the site does, so they
 
 ## Deployment
 
-The `dotm4x-ui-mcp` Worker answers at `ui.dotm4x.com/mcp`. It is connected to this
+The `ui-mcp` Worker answers at `ui.dotm4x.com/mcp`. It is connected to this
 repository with Workers Builds, so a push to `main` builds and deploys it, with no token kept in
 GitHub. Its content comes from the repository, so merge to `main` only what is being released.
 
