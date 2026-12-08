@@ -67,7 +67,7 @@ const panels: { [href: string]: Panel | undefined } = {
       {
         title: 'Learn more',
         options: [
-          option('Agents', 'bot', '/agents', 'Connect your assistant with MCP.'),
+          option('Agents', 'bot', '/agents', 'MCP server, skills, and llms.txt.'),
           option('Accessibility', 'accessibility', '/accessibility', 'Usable by everyone.'),
           option('Changelog', 'clock', '/changelog', 'What changed, by version.'),
         ],

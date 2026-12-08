@@ -1,0 +1,40 @@
+---
+title: Skills
+description: Teach your assistant to follow the guidelines.
+order: 2
+icon: skill
+---
+
+A skill is a set of instructions an assistant reads when a task calls for it. The dotm4x/ui skill
+makes it build interfaces the way the guidelines ask.
+
+## Install
+
+```bash
+npx skills add dotm4x/ui
+```
+
+It works with the assistants that read [Agent Skills](https://agentskills.io), such as Claude Code and
+Codex. [Connect the MCP server](/documentation/agents/mcp) too: the skill asks it for the details, so
+it does not go out of date.
+
+## What it does
+
+When you ask for a screen, a form, or a theme, the assistant:
+
+1. Finds the one thing the person comes to do.
+2. Reads the guidelines that apply.
+3. Uses the components, blocks, and examples that exist.
+4. Writes it with tokens, with its loading, empty, and error states.
+5. Checks the code and goes through the review checklist before saying it is done.
+
+## Try it
+
+- "Build a settings screen with dotm4x/ui."
+- "Review this form against the dotm4x/ui guidelines."
+- "Add the empty and error states to this table."
+
+## Read it
+
+The whole skill is one file,
+[on GitHub](https://github.com/dotm4x/ui/blob/main/skills/dotm4x-ui/SKILL.md).

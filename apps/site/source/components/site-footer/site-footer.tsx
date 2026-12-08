@@ -34,6 +34,7 @@ const sections = [
     links: [
       ['Guidelines', '/documentation/guidelines'],
       ['Agents', '/documentation/agents'],
+      ['Credits', '/documentation/credits'],
       ['llms.txt', '/llms.txt'],
       ['npm', 'https://www.npmjs.com/package/@dotm4x/ui'],
       ['MIT License', 'https://github.com/dotm4x/ui/blob/main/LICENSE'],

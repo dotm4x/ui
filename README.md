@@ -22,7 +22,7 @@ Components, motion, themes, and illustrations for every state.
 - **From buttons to editors.** Everyday controls, and also the hard ones: rich text, video, signatures, 3D models.
 - **Icons that move.** Every icon has its own animation, and can turn into another.
 - **Every state is drawn.** [Illustrations](https://ui.dotm4x.com/documentation/components/illustrations) for what is empty, broken, offline, or not built yet.
-- **Ready for your assistant.** An [MCP server](https://ui.dotm4x.com/documentation/agents) lets it read the documentation, build themes, and review what it wrote.
+- **Ready for your assistant.** An [MCP server](https://ui.dotm4x.com/documentation/agents/mcp) lets it read the documentation, build themes, and review what it wrote.
 
 <p align="center">
   <img src=".github/demo.gif" width="100%" alt="A wall of cards built with dotm4x/ui used with a pointer: forms, a menu, charts, a payout slider, notifications, and a switch to light mode" />
@@ -115,7 +115,7 @@ The [editor](https://ui.dotm4x.com/themes/editor) writes this file for you, and 
 claude mcp add --transport http dotm4x-ui https://ui.dotm4x.com/mcp
 ```
 
-[Other assistants](https://ui.dotm4x.com/documentation/agents) take the same address.
+[Other assistants](https://ui.dotm4x.com/documentation/agents/mcp) take the same address.
 
 ## Contributing
 
