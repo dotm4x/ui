@@ -72,7 +72,12 @@ describe('check_code', () => {
   })
 
   it('explains a removed name with the release notes', () => {
-    const [problem] = checkCode(content, wrap('Select', '<Select.Root />'))
+    // Its own notes: which names have been removed depends on the releases made so far.
+    const released = [{ version: '1.0.0', notes: ['`Select.Root` is gone: use `Select`.'] }]
+    const [problem] = checkCode(
+      { ...content, changes: released },
+      wrap('Select', '<Select.Root />'),
+    )
 
     expect(problem?.notes?.join()).toContain('.Root')
   })

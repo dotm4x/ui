@@ -27,7 +27,6 @@ export function Hero(): ReactElement {
         <code>{install}</code>
         <CopyButton label="Copy the install command" showLabel={false} value={install} />
       </div>
-      <p className="hero__note">Not on npm yet. The first version is on its way.</p>
     </section>
   )
 }

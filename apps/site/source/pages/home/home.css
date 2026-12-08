@@ -47,12 +47,6 @@
     gap: var(--m4x-spacing-3);
   }
 
-  .hero__note {
-    margin: 0;
-    color: var(--m4x-color-text-muted);
-    font-size: var(--m4x-font-size-xs);
-  }
-
   .hero__install {
     display: flex;
     align-items: center;
