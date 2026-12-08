@@ -1,0 +1,44 @@
+@layer frontier {
+  .frontier-gradient-background__paint {
+    --_first: var(--_a, color-mix(in srgb, var(--frontier-color-info) 55%, transparent));
+    --_second: var(
+      --_b,
+      color-mix(
+        in srgb,
+        color-mix(in srgb, var(--frontier-color-info), var(--frontier-color-danger)) 55%,
+        transparent
+      )
+    );
+    --_third: var(--_c, color-mix(in srgb, var(--frontier-color-danger) 45%, transparent));
+
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      -45deg,
+      var(--_first),
+      var(--_second),
+      var(--_third),
+      var(--_second),
+      var(--_first)
+    );
+    background-size: 300% 300%;
+    animation: frontier-gradient-slide var(--_time) ease-in-out infinite alternate;
+    animation-play-state: var(--_state, running);
+  }
+
+  @keyframes frontier-gradient-slide {
+    from {
+      background-position: 0% 50%;
+    }
+
+    to {
+      background-position: 100% 50%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .frontier-gradient-background__paint {
+      animation: none;
+    }
+  }
+}

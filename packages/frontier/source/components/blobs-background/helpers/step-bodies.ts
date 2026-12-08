@@ -13,13 +13,19 @@ const gravity = 900
 const bounce = 0.7
 
 /** Moves the bodies a moment on: they fall, bounce off the walls and push one another apart. */
-export function stepBodies(bodies: Body[], width: number, height: number, delta: number): void {
+export function stepBodies(
+  bodies: Body[],
+  width: number,
+  height: number,
+  delta: number,
+  pull = 1,
+): void {
   for (const body of bodies) {
     if (body.held) {
       continue
     }
 
-    body.vy += gravity * delta
+    body.vy += gravity * pull * delta
     body.x += body.vx * delta
     body.y += body.vy * delta
   }

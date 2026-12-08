@@ -2,6 +2,7 @@ import { forwardRef } from 'react'
 
 import { classNames } from '../../internal/helpers/class-names.js'
 import { Backdrop } from '../../internal/primitives/backdrop/backdrop.js'
+import { token } from '../../internal/primitives/backdrop/colors.js'
 import { ShaderLayer } from '../../internal/primitives/backdrop/shader-layer.js'
 
 import type { TopographyBackgroundProps } from './types.js'
@@ -26,19 +27,29 @@ void main() {
   float away = abs(fract(h + 0.5) - 0.5) / max(length(slope), 0.002);
   float major = step(mod(floor(h + 0.5), 4.0), 0.5);
   float line = 1.0 - smoothstep(0.4 + major * 0.8, 1.6 + major * 0.8, away);
-  gl_FragColor = vec4(mix(u_surface, u_text, line * (0.18 + 0.22 * major)), 1.0);
+  gl_FragColor = vec4(mix(u_surface, u_a, line * (0.18 + 0.22 * major)), 1.0);
 }
 `
 
+const palette = [token('text')]
+
 /** Contour lines of a map that breathes and sinks under the pointer. */
 export const TopographyBackground = forwardRef<HTMLDivElement, TopographyBackgroundProps>(
-  function TopographyBackground({ className, ...props }, ref) {
+  function TopographyBackground({ className, colors, speed, interactive, ...props }, ref) {
     return (
       <Backdrop
         {...props}
         ref={ref}
         className={classNames('frontier-topography-background', className)}
-        layer={<ShaderLayer fragment={fragment} />}
+        layer={
+          <ShaderLayer
+            fragment={fragment}
+            palette={palette}
+            colors={colors}
+            speed={speed}
+            interactive={interactive}
+          />
+        }
       />
     )
   },

@@ -2,4 +2,4 @@
 '@rayscale/frontier': minor
 ---
 
-Add animated backgrounds drawn with WebGL (Silk, Topography, Mesh, Plasma, Smoke, Ripple, Dither, Glyph, Metaballs, Warp, Rays, Retro grid, Black hole), canvas ones (Constellation, Fireflies, Confetti) and Blobs.
+Add animated backgrounds drawn with WebGL (Silk, Topography, Mesh, Smoke, Ripple, Dither, Glyph, Metaballs, Rays, Bubble), canvas ones (Constellation, Fireflies, Confetti, Hexagon) Blobs and a CSS Gradient.

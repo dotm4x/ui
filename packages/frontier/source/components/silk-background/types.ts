@@ -1,4 +1,6 @@
 import type { ComponentPropsWithoutRef } from 'react'
 
+import type { BackdropOptions } from '../../internal/primitives/backdrop/types.js'
+
 /** Props for {@link SilkBackground}. */
-export type SilkBackgroundProps = ComponentPropsWithoutRef<'div'>
+export type SilkBackgroundProps = ComponentPropsWithoutRef<'div'> & BackdropOptions

@@ -14,13 +14,26 @@ const names = ['Ada', 'Grace', 'Alan', 'Linus', 'Margaret', 'Dennis', 'Barbara',
 
 /** Characters that bounce off one another and can be thrown. */
 export const BlobsBackground = forwardRef<HTMLDivElement, BlobsBackgroundProps>(
-  function BlobsBackground({ seeds = names, className, ...props }, ref) {
+  function BlobsBackground(
+    {
+      seeds = names,
+      expression,
+      accessories,
+      cast,
+      gravity,
+      speed,
+      interactive,
+      className,
+      ...props
+    },
+    ref,
+  ) {
     return (
       <Backdrop
         {...props}
         ref={ref}
         className={classNames('frontier-blobs-background', className)}
-        layer={<Pen seeds={seeds} />}
+        layer={<Pen {...{ seeds, expression, accessories, cast, gravity, speed, interactive }} />}
       />
     )
   },

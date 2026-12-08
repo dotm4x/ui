@@ -1,0 +1,39 @@
+---
+title: Hexagon
+description: A grid of hexagons that light up under the pointer.
+tags: [background]
+---
+
+## Usage
+
+```tsx
+import { HexagonBackground } from '@rayscale/frontier'
+
+export function Hero() {
+  return (
+    <HexagonBackground>
+      <h1>Your content</h1>
+    </HexagonBackground>
+  )
+}
+```
+
+The pointer leaves a trail of lit cells, and a press sends a wave across them.
+
+## Examples
+
+### Default
+
+The content sits over the background and stays usable.
+
+<Demo name="default" />
+
+### Options
+
+Smaller cells, in blue.
+
+<Demo name="options" />
+
+## API
+
+<ApiProps of="HexagonBackground" />

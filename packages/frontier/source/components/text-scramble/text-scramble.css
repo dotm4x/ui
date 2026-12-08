@@ -1,0 +1,5 @@
+@layer frontier {
+  .frontier-text-scramble {
+    font-family: var(--frontier-font-family-mono);
+  }
+}

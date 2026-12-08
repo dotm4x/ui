@@ -6,11 +6,11 @@
   }
 
   .frontier-dots-background {
-    --_dot: color-mix(in srgb, var(--frontier-color-text) 18%, transparent);
+    --_dot: var(--_rest, color-mix(in srgb, var(--frontier-color-text) 18%, transparent));
   }
 
   .frontier-dots-background__lit {
-    --_dot: var(--frontier-color-text);
+    --_dot: var(--_lit, var(--frontier-color-text));
 
     position: absolute;
     inset: 0;

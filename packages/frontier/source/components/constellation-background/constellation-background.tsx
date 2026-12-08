@@ -3,7 +3,7 @@ import { forwardRef } from 'react'
 import { classNames } from '../../internal/helpers/class-names.js'
 import { Backdrop } from '../../internal/primitives/backdrop/backdrop.js'
 import { CanvasLayer, type Scene } from '../../internal/primitives/backdrop/canvas-layer.js'
-import { rgb } from '../../internal/primitives/backdrop/colors.js'
+import { token } from '../../internal/primitives/backdrop/colors.js'
 
 import type { ConstellationBackgroundProps } from './types.js'
 
@@ -14,9 +14,9 @@ const reach = 110
 const constellation: Scene = () => {
   let dots: { x: number; y: number; vx: number; vy: number }[] = []
 
-  return ({ context, width, height, delta, pointer, colors }) => {
+  return ({ context, width, height, delta, pointer, colors, count: wanted }) => {
     // One point for each patch of room, so a small background is not crowded.
-    const count = Math.min(140, Math.round((width * height) / 5500))
+    const count = wanted ?? Math.min(140, Math.round((width * height) / 5500))
 
     if (dots.length !== count) {
       dots = Array.from({ length: count }, () => ({
@@ -27,7 +27,7 @@ const constellation: Scene = () => {
       }))
     }
 
-    const ink = rgb(colors.text)
+    const ink = colors[0] ?? 'currentColor'
     context.fillStyle = ink
     context.strokeStyle = ink
 
@@ -66,15 +66,29 @@ const constellation: Scene = () => {
   }
 }
 
+const palette = [token('text')]
+
 /** Points joined by lines, drawn to the pointer. */
 export const ConstellationBackground = forwardRef<HTMLDivElement, ConstellationBackgroundProps>(
-  function ConstellationBackground({ className, ...props }, ref) {
+  function ConstellationBackground(
+    { className, colors, speed, interactive, count, ...props },
+    ref,
+  ) {
     return (
       <Backdrop
         {...props}
         ref={ref}
         className={classNames('frontier-constellation-background', className)}
-        layer={<CanvasLayer scene={constellation} />}
+        layer={
+          <CanvasLayer
+            scene={constellation}
+            palette={palette}
+            colors={colors}
+            speed={speed}
+            interactive={interactive}
+            count={count}
+          />
+        }
       />
     )
   },

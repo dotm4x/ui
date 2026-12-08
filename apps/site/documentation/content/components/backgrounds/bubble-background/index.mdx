@@ -1,0 +1,39 @@
+---
+title: Bubble
+description: Large soft bubbles of color that drift, with one that follows the pointer.
+tags: [background]
+---
+
+## Usage
+
+```tsx
+import { BubbleBackground } from '@rayscale/frontier'
+
+export function Hero() {
+  return (
+    <BubbleBackground>
+      <h1>Your content</h1>
+    </BubbleBackground>
+  )
+}
+```
+
+One of the bubbles follows the pointer.
+
+## Examples
+
+### Default
+
+The content sits over the background and stays usable.
+
+<Demo name="default" />
+
+### Options
+
+Three colors of your own, at half the speed.
+
+<Demo name="options" />
+
+## API
+
+<ApiProps of="BubbleBackground" />

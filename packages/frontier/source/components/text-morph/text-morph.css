@@ -1,0 +1,7 @@
+@layer frontier {
+  .frontier-text-morph__letters {
+    position: relative;
+    display: inline-flex;
+    white-space: pre;
+  }
+}

@@ -4,9 +4,18 @@ import { animateFrames, useOnScreen } from '../../internal/primitives/backdrop/u
 import { Character } from '../avatar/character/character.js'
 
 import { type Body, stepBodies } from './helpers/step-bodies.js'
+import type { BlobsOptions } from './types.js'
 
 /** The box the characters live in. They are moved by hand, so React does not render each frame. */
-export function Pen({ seeds }: { seeds: readonly string[] }): ReactElement {
+export function Pen({
+  seeds,
+  expression,
+  accessories,
+  cast,
+  gravity = 1,
+  speed = 1,
+  interactive = true,
+}: BlobsOptions & { seeds: readonly string[] }): ReactElement {
   const ref = useRef<HTMLSpanElement>(null)
   const bodies = useRef<Body[]>([])
   const onScreen = useOnScreen(ref)
@@ -68,7 +77,10 @@ export function Pen({ seeds }: { seeds: readonly string[] }): ReactElement {
     }
 
     // shortcut: on touch a drag also scrolls the page; set `touch-action` per blob if it matters.
-    root.addEventListener('pointerdown', grab)
+    if (interactive) {
+      root.addEventListener('pointerdown', grab)
+    }
+
     window.addEventListener('pointermove', drag)
     window.addEventListener('pointerup', drop)
     window.addEventListener('pointercancel', drop)
@@ -88,7 +100,7 @@ export function Pen({ seeds }: { seeds: readonly string[] }): ReactElement {
             held: false,
           },
       )
-      stepBodies(bodies.current, width, height, delta)
+      stepBodies(bodies.current, width, height, delta * speed, gravity)
       bodies.current.forEach((body, index) => {
         const blob = blobs[index]
 
@@ -106,7 +118,7 @@ export function Pen({ seeds }: { seeds: readonly string[] }): ReactElement {
       window.removeEventListener('pointerup', drop)
       window.removeEventListener('pointercancel', drop)
     }
-  }, [onScreen, seeds])
+  }, [gravity, interactive, onScreen, seeds, speed])
 
   return (
     <span ref={ref} className="frontier-backdrop__draw">
@@ -117,7 +129,14 @@ export function Pen({ seeds }: { seeds: readonly string[] }): ReactElement {
           // Not all the same size, or they stack like coins.
           style={{ width: `${String(2.75 + (index % 3) * 0.75)}rem` }}
         >
-          <Character animated lookAt="pointer" seed={seed} />
+          <Character
+            animated
+            accessories={accessories}
+            cast={cast}
+            expression={expression}
+            lookAt={interactive ? 'pointer' : undefined}
+            seed={seed}
+          />
         </span>
       ))}
     </span>

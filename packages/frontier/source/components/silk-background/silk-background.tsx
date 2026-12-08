@@ -2,6 +2,7 @@ import { forwardRef } from 'react'
 
 import { classNames } from '../../internal/helpers/class-names.js'
 import { Backdrop } from '../../internal/primitives/backdrop/backdrop.js'
+import { token } from '../../internal/primitives/backdrop/colors.js'
 import { ShaderLayer } from '../../internal/primitives/backdrop/shader-layer.js'
 
 import type { SilkBackgroundProps } from './types.js'
@@ -20,21 +21,31 @@ void main() {
     p.y += 0.5 / k * cos(k * 1.4 * p.x + t * 1.3);
   }
   float fold = 0.5 + 0.5 * sin(2.6 * (p.x + p.y));
-  vec3 color = mix(u_surface, u_info, 0.08 + 0.55 * fold * fold);
-  color = mix(color, mix(u_info, u_surface, 0.7), pow(fold, 10.0));
+  vec3 color = mix(u_surface, u_a, 0.08 + 0.55 * fold * fold);
+  color = mix(color, mix(u_a, u_surface, 0.7), pow(fold, 10.0));
   gl_FragColor = vec4(color, 1.0);
 }
 `
 
+const palette = [token('info')]
+
 /** Folds of silk that flow and give way to the pointer. */
 export const SilkBackground = forwardRef<HTMLDivElement, SilkBackgroundProps>(
-  function SilkBackground({ className, ...props }, ref) {
+  function SilkBackground({ className, colors, speed, interactive, ...props }, ref) {
     return (
       <Backdrop
         {...props}
         ref={ref}
         className={classNames('frontier-silk-background', className)}
-        layer={<ShaderLayer fragment={fragment} />}
+        layer={
+          <ShaderLayer
+            fragment={fragment}
+            palette={palette}
+            colors={colors}
+            speed={speed}
+            interactive={interactive}
+          />
+        }
       />
     )
   },

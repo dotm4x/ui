@@ -3,7 +3,6 @@ import { forwardRef } from 'react'
 import { classNames } from '../../internal/helpers/class-names.js'
 import { Backdrop } from '../../internal/primitives/backdrop/backdrop.js'
 import { CanvasLayer, type Scene } from '../../internal/primitives/backdrop/canvas-layer.js'
-import { rgb } from '../../internal/primitives/backdrop/colors.js'
 
 import type { FirefliesBackgroundProps } from './types.js'
 
@@ -12,8 +11,8 @@ export type { FirefliesBackgroundProps } from './types.js'
 const fireflies: Scene = () => {
   let flies: { x: number; y: number; vx: number; vy: number; phase: number }[] = []
 
-  return ({ context, width, height, time, delta, pointer, colors }) => {
-    const count = Math.min(60, Math.round((width * height) / 9000))
+  return ({ context, width, height, time, delta, pointer, colors, count: wanted }) => {
+    const count = wanted ?? Math.min(60, Math.round((width * height) / 9000))
 
     if (flies.length !== count) {
       flies = Array.from({ length: count }, () => ({
@@ -25,12 +24,7 @@ const fireflies: Scene = () => {
       }))
     }
 
-    // A warm green: the success color pulled toward yellow.
-    const glow = rgb([
-      Math.min(1, colors.success[0] + 0.45),
-      Math.min(1, colors.success[1] + 0.1),
-      colors.success[2] * 0.5,
-    ])
+    const glow = colors[0] ?? 'currentColor'
     context.fillStyle = glow
     context.shadowColor = glow
 
@@ -63,15 +57,26 @@ const fireflies: Scene = () => {
   }
 }
 
+const palette = ['color-mix(in srgb, var(--frontier-color-success), #ffd000 55%)']
+
 /** Fireflies that wander and flee the pointer. */
 export const FirefliesBackground = forwardRef<HTMLDivElement, FirefliesBackgroundProps>(
-  function FirefliesBackground({ className, ...props }, ref) {
+  function FirefliesBackground({ className, colors, speed, interactive, count, ...props }, ref) {
     return (
       <Backdrop
         {...props}
         ref={ref}
         className={classNames('frontier-fireflies-background', className)}
-        layer={<CanvasLayer scene={fireflies} />}
+        layer={
+          <CanvasLayer
+            scene={fireflies}
+            palette={palette}
+            colors={colors}
+            speed={speed}
+            interactive={interactive}
+            count={count}
+          />
+        }
       />
     )
   },

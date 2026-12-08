@@ -1,0 +1,31 @@
+@layer frontier {
+  .frontier-text-gradient {
+    background: linear-gradient(
+        90deg,
+        var(
+          --_colors,
+          var(--frontier-color-info),
+          var(--frontier-color-danger),
+          var(--frontier-color-info)
+        )
+      )
+      0 0 / 200% 100%;
+    background-clip: text;
+    color: transparent;
+    box-decoration-break: clone;
+    animation: frontier-text-gradient-slide var(--_time) linear infinite;
+    animation-play-state: var(--_state, running);
+  }
+
+  @keyframes frontier-text-gradient-slide {
+    to {
+      background-position: -200% 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .frontier-text-gradient {
+      animation: none;
+    }
+  }
+}

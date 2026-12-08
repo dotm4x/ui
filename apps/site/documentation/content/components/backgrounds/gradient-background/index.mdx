@@ -1,0 +1,35 @@
+---
+title: Gradient
+description: A gradient that slides slowly from one color to the next.
+tags: [background, gradient]
+---
+
+## Usage
+
+```tsx
+import { GradientBackground } from '@rayscale/frontier'
+
+export function Example() {
+  return <GradientBackground>Your content</GradientBackground>
+}
+```
+
+It is plain CSS, so it costs next to nothing. Give see-through colors to let the surface show.
+
+## Examples
+
+### Default
+
+The content sits over the sliding colors.
+
+<Demo name="default" />
+
+### Options
+
+Three colors of your own, sliding twice as fast.
+
+<Demo name="options" />
+
+## API
+
+<ApiProps of="GradientBackground" />

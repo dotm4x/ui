@@ -3,7 +3,7 @@ import { forwardRef } from 'react'
 import { classNames } from '../../internal/helpers/class-names.js'
 import { Backdrop } from '../../internal/primitives/backdrop/backdrop.js'
 import { CanvasLayer, type Scene } from '../../internal/primitives/backdrop/canvas-layer.js'
-import { rgb } from '../../internal/primitives/backdrop/colors.js'
+import { token } from '../../internal/primitives/backdrop/colors.js'
 
 import type { ConfettiBackgroundProps } from './types.js'
 
@@ -19,8 +19,8 @@ interface Piece {
   tint: number
 }
 
-function burst(x: number, y: number): Piece[] {
-  return Array.from({ length: 70 }, (_, index) => {
+function burst(x: number, y: number, count: number): Piece[] {
+  return Array.from({ length: count }, (_, index) => {
     const angle = Math.random() * Math.PI * 2
     const speed = 60 + Math.random() * 260
 
@@ -31,7 +31,7 @@ function burst(x: number, y: number): Piece[] {
       vy: Math.sin(angle) * speed - 180,
       spin: Math.random() * Math.PI,
       turn: (Math.random() - 0.5) * 14,
-      tint: index % 4,
+      tint: index,
     }
   })
 }
@@ -41,22 +41,20 @@ const confetti: Scene = () => {
   let seen = 0
   let welcomed = false
 
-  return ({ context, width, height, delta, pointer, colors }) => {
+  return ({ context, width, height, delta, pointer, colors, count = 70 }) => {
     if (!welcomed && width > 0) {
-      pieces = burst(width / 2, height * 0.55)
+      pieces = burst(width / 2, height * 0.55, count)
       welcomed = true
     }
 
     for (const press of pointer.presses) {
       if (press.at > seen) {
-        pieces.push(...burst(press.x, press.y))
+        pieces.push(...burst(press.x, press.y, count))
         seen = press.at
       }
     }
 
     pieces = pieces.filter((piece) => piece.y < height + 20)
-
-    const tints = [colors.info, colors.success, colors.danger, colors.text].map(rgb)
 
     for (const piece of pieces) {
       // Paper falls slowly: the air holds it back.
@@ -69,22 +67,33 @@ const confetti: Scene = () => {
       context.save()
       context.translate(piece.x, piece.y)
       context.rotate(piece.spin)
-      context.fillStyle = tints[piece.tint] ?? 'currentColor'
+      context.fillStyle = colors[piece.tint % colors.length] ?? 'currentColor'
       context.fillRect(-4, -2.5 * Math.cos(piece.spin * 2), 8, 5 * Math.cos(piece.spin * 2))
       context.restore()
     }
   }
 }
 
+const palette = [token('info'), token('success'), token('danger'), token('text')]
+
 /** Confetti that bursts wherever you press. */
 export const ConfettiBackground = forwardRef<HTMLDivElement, ConfettiBackgroundProps>(
-  function ConfettiBackground({ className, ...props }, ref) {
+  function ConfettiBackground({ className, colors, speed, interactive, count, ...props }, ref) {
     return (
       <Backdrop
         {...props}
         ref={ref}
         className={classNames('frontier-confetti-background', className)}
-        layer={<CanvasLayer scene={confetti} />}
+        layer={
+          <CanvasLayer
+            scene={confetti}
+            palette={palette}
+            colors={colors}
+            speed={speed}
+            interactive={interactive}
+            count={count}
+          />
+        }
       />
     )
   },

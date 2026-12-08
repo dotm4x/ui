@@ -2,6 +2,7 @@ import { forwardRef } from 'react'
 
 import { classNames } from '../../internal/helpers/class-names.js'
 import { Backdrop } from '../../internal/primitives/backdrop/backdrop.js'
+import { token } from '../../internal/primitives/backdrop/colors.js'
 import { ShaderLayer } from '../../internal/primitives/backdrop/shader-layer.js'
 
 import type { DitherBackgroundProps } from './types.js'
@@ -23,19 +24,29 @@ void main() {
   float d = distance(p, u_pointer / u_size.y);
   v += u_inside * 0.7 * exp(-d * d * 30.0);
   float on = step(bayer8(cell) + 0.02, v);
-  gl_FragColor = vec4(mix(u_surface, u_text, on * 0.8), 1.0);
+  gl_FragColor = vec4(mix(u_surface, u_a, on * 0.8), 1.0);
 }
 `
 
+const palette = [token('text')]
+
 /** Waves drawn in pixels, the way old screens shaded. */
 export const DitherBackground = forwardRef<HTMLDivElement, DitherBackgroundProps>(
-  function DitherBackground({ className, ...props }, ref) {
+  function DitherBackground({ className, colors, speed, interactive, ...props }, ref) {
     return (
       <Backdrop
         {...props}
         ref={ref}
         className={classNames('frontier-dither-background', className)}
-        layer={<ShaderLayer fragment={fragment} />}
+        layer={
+          <ShaderLayer
+            fragment={fragment}
+            palette={palette}
+            colors={colors}
+            speed={speed}
+            interactive={interactive}
+          />
+        }
       />
     )
   },

@@ -2,6 +2,7 @@ import { forwardRef } from 'react'
 
 import { classNames } from '../../internal/helpers/class-names.js'
 import { Backdrop } from '../../internal/primitives/backdrop/backdrop.js'
+import { token } from '../../internal/primitives/backdrop/colors.js'
 import { ShaderLayer } from '../../internal/primitives/backdrop/shader-layer.js'
 
 import type { MetaballsBackgroundProps } from './types.js'
@@ -34,22 +35,32 @@ void main() {
   vec2 tilt = -slope / (field * field) * 0.13;
   vec3 normal = normalize(vec3(tilt, 1.0));
   float sheen = 0.5 + 0.5 * sin(normal.y * 4.0 + normal.x * 2.5);
-  vec3 metal = mix(u_text, u_surface, 0.15 + 0.55 * sheen);
+  vec3 metal = mix(u_a, u_surface, 0.15 + 0.55 * sheen);
   metal += pow(max(dot(normal, normalize(vec3(-0.5, 0.7, 0.6))), 0.0), 24.0) * 0.7;
-  metal = mix(metal, u_info, 0.12);
+  metal = mix(metal, u_b, 0.12);
   gl_FragColor = vec4(mix(u_surface, metal, smoothstep(0.97, 1.05, field)), 1.0);
 }
 `
 
+const palette = [token('text'), token('info')]
+
 /** Drops of mercury that merge and come apart. */
 export const MetaballsBackground = forwardRef<HTMLDivElement, MetaballsBackgroundProps>(
-  function MetaballsBackground({ className, ...props }, ref) {
+  function MetaballsBackground({ className, colors, speed, interactive, ...props }, ref) {
     return (
       <Backdrop
         {...props}
         ref={ref}
         className={classNames('frontier-metaballs-background', className)}
-        layer={<ShaderLayer fragment={fragment} />}
+        layer={
+          <ShaderLayer
+            fragment={fragment}
+            palette={palette}
+            colors={colors}
+            speed={speed}
+            interactive={interactive}
+          />
+        }
       />
     )
   },

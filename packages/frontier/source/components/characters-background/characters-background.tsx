@@ -26,7 +26,19 @@ const places = [
 
 /** Characters that float around the content and watch the pointer. */
 export const CharactersBackground = forwardRef<HTMLDivElement, CharactersBackgroundProps>(
-  function CharactersBackground({ seeds = names, className, ...props }, ref) {
+  function CharactersBackground(
+    {
+      seeds = names,
+      expression,
+      accessories,
+      cast,
+      speed = 1,
+      interactive = true,
+      className,
+      ...props
+    },
+    ref,
+  ) {
     return (
       <Backdrop
         {...props}
@@ -38,11 +50,20 @@ export const CharactersBackground = forwardRef<HTMLDivElement, CharactersBackgro
             left: `${String(left)}%`,
             top: `${String(top)}%`,
             animationDelay: `${String(index * -1.3)}s`,
+            animationDuration: `${String(7 / (speed || 1))}s`,
+            animationPlayState: speed === 0 ? 'paused' : undefined,
           }
 
           return (
             <span key={seed} style={style}>
-              <Character animated lookAt="pointer" seed={seed} />
+              <Character
+                animated
+                accessories={accessories}
+                cast={cast}
+                expression={expression}
+                lookAt={interactive ? 'pointer' : undefined}
+                seed={seed}
+              />
             </span>
           )
         })}

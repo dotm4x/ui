@@ -2,6 +2,7 @@ import { forwardRef } from 'react'
 
 import { classNames } from '../../internal/helpers/class-names.js'
 import { Backdrop } from '../../internal/primitives/backdrop/backdrop.js'
+import { token } from '../../internal/primitives/backdrop/colors.js'
 import { ShaderLayer } from '../../internal/primitives/backdrop/shader-layer.js'
 
 import type { RippleBackgroundProps } from './types.js'
@@ -28,21 +29,31 @@ void main() {
   }
   float d = distance(p, u_pointer / u_size.y);
   h += u_inside * 0.4 * sin(d * 70.0 - u_time * 9.0) * exp(-d * 10.0);
-  vec3 color = mix(u_surface, u_info, clamp(0.2 + 0.3 * h, 0.0, 1.0));
-  color = mix(color, mix(u_info, u_surface, 0.8), smoothstep(0.35, 0.9, h));
+  vec3 color = mix(u_surface, u_a, clamp(0.2 + 0.3 * h, 0.0, 1.0));
+  color = mix(color, mix(u_a, u_surface, 0.8), smoothstep(0.35, 0.9, h));
   gl_FragColor = vec4(color, 1.0);
 }
 `
 
+const palette = [token('info')]
+
 /** Water where drops fall, and every press leaves waves. */
 export const RippleBackground = forwardRef<HTMLDivElement, RippleBackgroundProps>(
-  function RippleBackground({ className, ...props }, ref) {
+  function RippleBackground({ className, colors, speed, interactive, ...props }, ref) {
     return (
       <Backdrop
         {...props}
         ref={ref}
         className={classNames('frontier-ripple-background', className)}
-        layer={<ShaderLayer fragment={fragment} />}
+        layer={
+          <ShaderLayer
+            fragment={fragment}
+            palette={palette}
+            colors={colors}
+            speed={speed}
+            interactive={interactive}
+          />
+        }
       />
     )
   },
