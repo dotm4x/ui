@@ -1,4 +1,4 @@
-import type { TDocumentationPage } from './types.js'
+import type { DocumentationPage } from './types.ts'
 
 /** Turns a camelCase demo name, as written in a page, into its file name. */
 export function toKebabCase(name: string): string {
@@ -7,7 +7,7 @@ export function toKebabCase(name: string): string {
 
 /** Where a demo lives: the folder of its page, relative to the content directory, and its file. */
 export function demoLocation(
-  page: TDocumentationPage,
+  page: DocumentationPage,
   name: string,
 ): { directory: string; file: string } {
   const directory = page.file.split('/').slice(0, -1).join('/')

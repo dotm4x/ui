@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "asterisk",
+  "description": "An asterisk.",
+  "keywords": ["asterisk", "required", "star"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": []
+}

@@ -1,4 +1,4 @@
-import { Button, Dialog } from '@rayscale/frontier'
+import { Button, Dialog } from '@dotm4x/ui'
 
 export default function Default() {
   return (

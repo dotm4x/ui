@@ -1,48 +1,68 @@
-@layer frontier {
-  /* The header never paints a surface of its own: the page shows through it. */
-  .frontier-header.site-header:not(.frontier-header--expanded) {
-    --_header-surface: transparent;
+@layer m4x {
+  /* It stays at the top, painted as the page so nothing shows through it. */
+  .m4x-header.site-header:not(.m4x-header--expanded) {
+    --_header-surface: var(--m4x-color-background);
 
     box-shadow: none;
+  }
+
+  /* Where the two guide lines of the page stand, as in coss ui. */
+  :root {
+    --site-rail: max(var(--m4x-spacing-4), calc((100vw - 90rem) / 2));
+  }
+
+  @media (width > 48rem) {
+    .m4x-header.site-header:not(.m4x-header--expanded) {
+      padding-inline: calc(var(--site-rail) + var(--m4x-spacing-8));
+      border-block-end: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
+    }
+
+    .m4x-header.site-header:not(.m4x-header--expanded)::before,
+    .m4x-header.site-header:not(.m4x-header--expanded)::after {
+      content: '';
+      position: absolute;
+      inset-block-end: -4.5px;
+      width: 0.5rem;
+      height: 0.5rem;
+      box-sizing: border-box;
+      border: var(--m4x-border-width-subtle) solid var(--m4x-color-border-strong);
+      border-radius: 2px;
+      background: var(--m4x-color-background);
+    }
+
+    .m4x-header.site-header:not(.m4x-header--expanded)::before {
+      left: calc(var(--site-rail) - 0.25rem);
+    }
+
+    .m4x-header.site-header:not(.m4x-header--expanded)::after {
+      right: calc(var(--site-rail) - 0.25rem);
+    }
   }
 
   .site-header__brand {
     display: inline-flex;
     align-items: center;
-    gap: var(--frontier-spacing-2);
-    color: var(--frontier-color-text);
-    font-size: var(--frontier-font-size-lg);
-    font-weight: var(--frontier-font-weight-semibold);
+    gap: var(--m4x-spacing-2);
+    color: var(--m4x-color-text);
+    font-size: var(--m4x-font-size-lg);
+    font-weight: var(--m4x-font-weight-semibold);
     text-decoration: none;
+  }
+
+  .site-header__brand .wordmark {
+    font-size: 1.5rem;
   }
 
   .site-header__actions {
     display: flex;
     align-items: center;
-    gap: var(--frontier-spacing-3);
+    gap: var(--m4x-spacing-3);
   }
 
-  .site-header__github {
-    color: var(--frontier-color-text-muted);
-    font-size: var(--frontier-font-size-sm);
-    text-decoration: none;
-  }
-
-  .site-header__github:hover {
-    color: var(--frontier-color-text);
-  }
-
-  .site-header__github {
-    display: inline-flex;
-  }
-
-  /* Centered on the bar, whatever the brand and the actions measure. The header turns
-     compact at 48rem, where the menu button stays beside the actions. */
+  /* The header turns compact at 48rem, where the menu button stays beside the actions. */
   @media (width > 48rem) {
     .site-header .site-header__nav {
-      position: absolute;
-      inset-inline-start: 50%;
-      translate: -50%;
+      margin-inline: auto;
     }
 
     .site-header__actions {
@@ -50,10 +70,51 @@
     }
   }
 
+  /* Centered on the bar, whatever the brand and the actions measure. Narrower than this it would
+     run under the actions, so it sits between them. */
+  @media (width > 64rem) {
+    .site-header .site-header__nav {
+      position: absolute;
+      inset-inline-start: 50%;
+      translate: -50%;
+    }
+  }
+
   /* Room under every page, so the floating bar never covers its end. */
   @media (width <= 48rem) {
     body:has(.site-bottom-bar) {
       padding-block-end: calc(6rem + env(safe-area-inset-bottom, 0px));
+    }
+  }
+
+  /* A trigger of the section one is in is filled as a current link is. */
+  .site-header__nav [data-current] {
+    background: color-mix(in srgb, var(--m4x-color-text) 7%, transparent);
+    color: var(--m4x-color-text);
+  }
+
+  /* Below this the bar has no room for them; the panels, which are elsewhere, keep theirs. */
+  @media (width < 75rem) {
+    .site-header__nav .m4x-navigation-menu__icon {
+      display: none;
+    }
+  }
+
+  .site-header__panel .m4x-navigation-menu__aside {
+    inline-size: 18rem;
+  }
+
+  /* What the card shows is not listed again beside it. */
+  @media (width >= 70rem) {
+    .site-header__panel .site-header__promoted {
+      display: none;
+    }
+  }
+
+  /* The card beside the columns only where there is room for it. */
+  @media (width < 70rem) {
+    .site-header__panel .m4x-navigation-menu__aside {
+      display: none;
     }
   }
 }

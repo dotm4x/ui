@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "regex",
+  "description": "A pattern.",
+  "keywords": ["regex", "pattern", "search"],
+  "categories": ["code"],
+  "aliases": [],
+  "useCases": []
+}

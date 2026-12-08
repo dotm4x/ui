@@ -1,4 +1,4 @@
-import { AlertDialog, Button } from '@rayscale/frontier'
+import { AlertDialog, Button } from '@dotm4x/ui'
 
 export default function Default() {
   return (

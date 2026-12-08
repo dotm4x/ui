@@ -28,8 +28,8 @@ describe('theme tools', () => {
   })
 
   it('says what is wrong with a stylesheet, and rejects choices it does not know', () => {
-    expect(checkTheme("[data-theme='x'] { --frontier-color-primary: #2563eb; }", tokens)).toContain(
-      '--frontier-color-primary is not declared for the dark mode.',
+    expect(checkTheme("[data-theme='x'] { --m4x-color-primary: #2563eb; }", tokens)).toContain(
+      '--m4x-color-primary is not declared for the dark mode.',
     )
     expect(() => createTheme({ name: 'x', accent: 'red;}' }, tokens, site)).toThrow('hex color')
     expect(() => createTheme({ name: 'x', font: 'No Such Font' }, tokens, site)).toThrow('No font')
@@ -38,9 +38,7 @@ describe('theme tools', () => {
 
 describe('guides', () => {
   it('installs the version the content describes, and lists what to review', () => {
-    expect(installGuide(generated, 'npm')).toContain(
-      `npm install @rayscale/frontier@${generated.version}`,
-    )
+    expect(installGuide(generated, 'npm')).toContain(`npm install @dotm4x/ui@${generated.version}`)
     expect(reviewChecklist('forms')).toContain('patterns/forms')
     expect(reviewChecklist()).toContain('## accessibility')
   })

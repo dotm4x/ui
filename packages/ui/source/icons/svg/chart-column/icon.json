@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "chart-column",
+  "description": "A column chart.",
+  "keywords": ["chart column", "bar", "statistics"],
+  "categories": ["content"],
+  "aliases": ["bar-chart"],
+  "useCases": []
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "cooking-pot",
+  "description": "A pot.",
+  "keywords": ["cooking pot", "kitchen", "food"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": []
+}

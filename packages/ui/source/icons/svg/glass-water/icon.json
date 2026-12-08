@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "glass-water",
+  "description": "A glass of water.",
+  "keywords": ["glass water", "drink"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": []
+}

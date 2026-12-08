@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "message-square-heart",
+  "description": "A loved message.",
+  "keywords": ["message square heart", "love"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": []
+}

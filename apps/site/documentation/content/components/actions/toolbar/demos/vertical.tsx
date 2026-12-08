@@ -1,4 +1,4 @@
-import { Toolbar } from '@rayscale/frontier'
+import { Toolbar } from '@dotm4x/ui'
 
 export default function Vertical() {
   return (

@@ -1,0 +1,47 @@
+---
+title: Unavailable
+description: A server whose plug does not reach the wall.
+tags: [illustration, drawing]
+---
+
+## Usage
+
+A drawing goes in `Illustration.Media`, with the words that explain it. The same for all of them.
+
+```tsx
+import { Illustration, UnavailableDrawing } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <Illustration>
+      <Illustration.Media>
+        <UnavailableDrawing />
+      </Illustration.Media>
+      <Illustration.Title>We cannot reach the server</Illustration.Title>
+      <Illustration.Description>
+        Your changes are kept. Try again in a moment.
+      </Illustration.Description>
+    </Illustration>
+  )
+}
+```
+
+Use it for what cannot be reached: a lost connection, or a service that is off. Pass `animate={false}` to keep it still.
+
+## Examples
+
+### Default
+
+In an illustration, with its words.
+
+<Demo name="default" />
+
+### On its own
+
+The drawing alone, held still. Name it with `aria-label` when it is the only thing that says it.
+
+<Demo name="still" />
+
+## API
+
+<ApiProps of="UnavailableDrawing" />

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "codex",
+  "description": "The Codex logo.",
+  "keywords": ["codex", "brand", "logo"],
+  "categories": ["brands"],
+  "aliases": [],
+  "useCases": ["link or action for Codex"]
+}

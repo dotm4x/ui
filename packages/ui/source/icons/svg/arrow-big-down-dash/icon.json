@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "arrow-big-down-dash",
+  "description": "A big arrow going down, from a line.",
+  "keywords": ["arrow big down dash", "down"],
+  "categories": ["arrows"],
+  "aliases": [],
+  "useCases": []
+}

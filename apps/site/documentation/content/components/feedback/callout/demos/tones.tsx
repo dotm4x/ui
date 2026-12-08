@@ -1,9 +1,9 @@
-import { Callout, Check, CircleX, Info, TriangleAlert } from '@rayscale/frontier'
+import { Callout, Check, CircleX, Info, TriangleAlert } from '@dotm4x/ui'
 
 export default function Tones() {
   return (
     <div style={{ display: 'grid', gap: 12 }}>
-      <Callout tone="info">
+      <Callout variant="info">
         <Callout.Icon>
           <Info />
         </Callout.Icon>
@@ -12,7 +12,7 @@ export default function Tones() {
           <p>Something people may want to know.</p>
         </Callout.Content>
       </Callout>
-      <Callout tone="success">
+      <Callout variant="success">
         <Callout.Icon>
           <Check />
         </Callout.Icon>
@@ -21,7 +21,7 @@ export default function Tones() {
           <p>The change was saved.</p>
         </Callout.Content>
       </Callout>
-      <Callout tone="warning">
+      <Callout variant="warning">
         <Callout.Icon>
           <TriangleAlert />
         </Callout.Icon>
@@ -30,7 +30,7 @@ export default function Tones() {
           <p>Check this before you continue.</p>
         </Callout.Content>
       </Callout>
-      <Callout tone="danger">
+      <Callout variant="danger">
         <Callout.Icon>
           <CircleX />
         </Callout.Icon>

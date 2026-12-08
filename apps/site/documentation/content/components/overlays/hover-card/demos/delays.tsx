@@ -1,4 +1,4 @@
-import { Button, HoverCard } from '@rayscale/frontier'
+import { Button, HoverCard } from '@dotm4x/ui'
 
 export default function Delays() {
   return (

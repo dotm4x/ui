@@ -1,0 +1,34 @@
+@layer m4x {
+  .m4x-number-flow {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .m4x-number-flow__visual {
+    display: inline;
+  }
+  .m4x-number-flow__digit {
+    display: inline-block;
+    height: 1lh;
+    overflow: hidden;
+    vertical-align: top;
+  }
+
+  .m4x-number-flow__strip {
+    display: block;
+    text-align: center;
+    transform: translate3d(0, calc(var(--_number-flow-digit, 0) * -10%), 0);
+    transition: transform var(--_number-flow-duration, var(--m4x-duration-base))
+      var(--m4x-easing-spring);
+  }
+
+  .m4x-number-flow__glyph {
+    display: block;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-number-flow__strip {
+      transition: none;
+    }
+  }
+}

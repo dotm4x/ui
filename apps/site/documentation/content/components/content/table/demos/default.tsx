@@ -1,4 +1,4 @@
-import { Table } from '@rayscale/frontier'
+import { Table } from '@dotm4x/ui'
 
 const payments = [
   { email: 'ana@example.com', amount: '$120.00', status: 'Paid' },

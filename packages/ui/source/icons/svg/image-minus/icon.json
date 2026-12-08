@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "image-minus",
+  "description": "Removes a picture.",
+  "keywords": ["image minus", "photo"],
+  "categories": ["content"],
+  "aliases": [],
+  "useCases": []
+}

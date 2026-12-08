@@ -4,19 +4,19 @@
     {
       "name": "site",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["--filter", "@frontier/site", "dev"],
+      "runtimeArgs": ["--filter", "@dotm4x/ui-site", "dev"],
       "port": 3000
     },
     {
       "name": "storybook",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["--filter", "@rayscale/frontier", "storybook", "--no-open"],
+      "runtimeArgs": ["--filter", "@dotm4x/ui", "storybook", "--no-open"],
       "port": 6006
     },
     {
       "name": "mcp",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["--filter", "@frontier/mcp", "dev"],
+      "runtimeArgs": ["--filter", "@dotm4x/ui-mcp", "dev"],
       "port": 8787
     }
   ]

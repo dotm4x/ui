@@ -1,4 +1,4 @@
-import { Button, ControlGroup } from '@rayscale/frontier'
+import { Button, ControlGroup } from '@dotm4x/ui'
 
 export default function Vertical() {
   return (

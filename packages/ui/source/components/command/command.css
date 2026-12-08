@@ -1,0 +1,107 @@
+@layer m4x {
+  .m4x-command__dialog .m4x-dialog__body {
+    gap: 0;
+    padding: 0;
+  }
+
+  .m4x-command__input {
+    padding: var(--m4x-spacing-4) var(--m4x-spacing-4) var(--m4x-spacing-2);
+  }
+
+  .m4x-command__list-frame {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 0 var(--m4x-spacing-4) var(--m4x-spacing-4);
+  }
+
+  .m4x-command__list {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    max-height: min(24rem, 60dvh);
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    list-style: none;
+  }
+
+  .m4x-command__group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .m4x-command__group-label {
+    padding: var(--m4x-spacing-2) var(--m4x-spacing-3) var(--m4x-spacing-1);
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-xs);
+    font-weight: var(--m4x-font-weight-semibold);
+  }
+
+  .m4x-command__item {
+    box-sizing: border-box;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--m4x-spacing-3);
+    min-height: var(--m4x-item-height);
+    padding: var(--m4x-spacing-1) var(--m4x-spacing-3);
+    border-radius: var(--m4x-radius-md);
+    font-size: var(--m4x-font-size-control);
+    line-height: var(--m4x-line-height-tight);
+    cursor: pointer;
+    user-select: none;
+    overflow-wrap: anywhere;
+  }
+
+  .m4x-command__item[data-disabled] {
+    color: var(--m4x-color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  .m4x-command__item-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    color: var(--m4x-color-text-muted);
+  }
+
+  .m4x-command__item-text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .m4x-command__item-description {
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-sm);
+  }
+
+  .m4x-command__item-shortcut {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: var(--m4x-spacing-1);
+    margin-inline-start: auto;
+  }
+
+  .m4x-command__empty {
+    padding: var(--m4x-spacing-3) var(--m4x-spacing-4) var(--m4x-spacing-4);
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-sm);
+  }
+
+  /* It stays in the page to announce itself, so without a message it takes no room. */
+  .m4x-command__empty:empty {
+    padding: 0;
+  }
+
+  .m4x-command__separator {
+    height: 1px;
+    margin: var(--m4x-spacing-1) 0;
+    background: var(--m4x-color-border-subtle);
+  }
+}

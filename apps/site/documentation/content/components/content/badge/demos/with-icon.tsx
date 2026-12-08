@@ -1,4 +1,4 @@
-import { Badge, Check } from '@rayscale/frontier'
+import { Badge, Check } from '@dotm4x/ui'
 
 export default function WithIcon() {
   return (

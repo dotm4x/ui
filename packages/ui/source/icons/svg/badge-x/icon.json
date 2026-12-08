@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "badge-x",
+  "description": "A rejected badge.",
+  "keywords": ["badge x", "seal"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": []
+}

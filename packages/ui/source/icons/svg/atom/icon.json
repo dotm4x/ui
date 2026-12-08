@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "atom",
+  "description": "An atom.",
+  "keywords": ["atom", "science", "physics"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": []
+}

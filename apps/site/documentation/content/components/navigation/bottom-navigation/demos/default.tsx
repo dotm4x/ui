@@ -1,4 +1,4 @@
-import { Bell, BottomNavigation, Home, Plus, Search, UserRound } from '@rayscale/frontier'
+import { Bell, BottomNavigation, Home, Plus, Search, UserRound } from '@dotm4x/ui'
 
 export default function Default() {
   return (

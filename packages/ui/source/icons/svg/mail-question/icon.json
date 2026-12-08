@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "mail-question",
+  "description": "An unknown email.",
+  "keywords": ["mail question", "email"],
+  "categories": ["communication"],
+  "aliases": ["mail-question-mark"],
+  "useCases": []
+}

@@ -1,0 +1,15 @@
+@layer m4x {
+  /* A small label for one thing among others. It keeps the height of the line it is in. */
+  .m4x-chip {
+    display: inline-block;
+    padding-inline: var(--m4x-spacing-2);
+    border-radius: var(--m4x-radius-sm);
+    background: var(--m4x-color-info-subtle);
+    box-shadow: inset 0 0 0 var(--m4x-border-width-subtle) var(--m4x-color-info-border);
+    color: var(--m4x-color-info);
+    font-weight: var(--m4x-font-weight-medium);
+    line-height: inherit;
+    white-space: nowrap;
+    cursor: default;
+  }
+}

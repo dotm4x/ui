@@ -1,0 +1,325 @@
+@layer m4x {
+  .m4x-emoji-grid {
+    --_emoji-grid-cell: 2rem;
+
+    box-sizing: content-box;
+    display: flex;
+    flex-direction: column;
+    inline-size: calc(
+      var(--_emoji-grid-columns) * var(--_emoji-grid-cell) + 2 * var(--m4x-spacing-2)
+    );
+    max-inline-size: 100%;
+    overflow: hidden;
+    border: var(--m4x-border-width) solid var(--m4x-color-border);
+    border-radius: var(--m4x-radius-lg);
+    background: var(--m4x-color-surface);
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family);
+    font-size: var(--m4x-font-size-sm);
+    isolation: isolate;
+    /* It is a keyboard of pictures: a drag over it must not select them as text. */
+    user-select: none;
+  }
+
+  .m4x-emoji-grid__search {
+    display: flex;
+    align-items: center;
+    gap: var(--m4x-spacing-2);
+    margin: var(--m4x-spacing-2);
+    padding-inline: var(--m4x-spacing-3);
+    border: var(--m4x-border-width) solid transparent;
+    border-radius: var(--m4x-radius-field);
+    background: color-mix(in srgb, var(--m4x-color-text) 7%, transparent);
+    transition:
+      border-color var(--m4x-duration-fast) var(--m4x-easing-standard),
+      box-shadow var(--m4x-duration-fast) var(--m4x-easing-standard);
+  }
+
+  .m4x-emoji-grid__search:focus-within {
+    box-shadow: 0 0 0 calc(var(--m4x-focus-ring-width) / 2) var(--m4x-color-focus-ring);
+  }
+
+  .m4x-emoji-grid__search > :where(svg) {
+    flex: none;
+    inline-size: var(--m4x-icon-size-control);
+    block-size: var(--m4x-icon-size-control);
+    color: var(--m4x-color-text-muted);
+  }
+
+  .m4x-emoji-grid__input {
+    inline-size: 100%;
+    min-inline-size: 0;
+    block-size: var(--m4x-control-size-small);
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    user-select: text;
+  }
+
+  .m4x-emoji-grid__input::placeholder {
+    color: var(--m4x-color-text-subtle);
+  }
+
+  /* The tabs share the width. The doubled class wins over the look of a toolbar on its own. */
+  .m4x-emoji-grid__categories.m4x-emoji-grid__categories,
+  .m4x-emoji-grid__categories-placeholder {
+    position: relative;
+    display: grid;
+    flex: none;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    align-items: stretch;
+    box-sizing: content-box;
+    gap: 0;
+    inline-size: auto;
+    block-size: var(--_emoji-grid-cell);
+    padding: 0 var(--m4x-spacing-2) var(--m4x-spacing-1);
+    border: 0;
+    border-block-end: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  /* The mark behind the tab of the category in view, which slides from one to another. */
+  .m4x-emoji-grid__mark {
+    position: absolute;
+    display: grid;
+    inset-block: 0 var(--m4x-spacing-1);
+    inset-inline-start: var(--m4x-spacing-2);
+    inline-size: calc((100% - 2 * var(--m4x-spacing-2)) / var(--_emoji-grid-categories));
+    place-items: center;
+    translate: calc(var(--_emoji-grid-category) * 100%) 0;
+    transition: translate var(--m4x-duration-enter) var(--m4x-easing-spring);
+  }
+
+  /* A circle, also when the tabs are narrower than they are tall. */
+  .m4x-emoji-grid__mark::before {
+    inline-size: min(100%, var(--_emoji-grid-cell));
+    border-radius: var(--m4x-radius-full);
+    background: var(--m4x-color-surface-active);
+    content: '';
+    aspect-ratio: 1;
+  }
+
+  .m4x-emoji-grid__mark:dir(rtl) {
+    translate: calc(var(--_emoji-grid-category) * -100%) 0;
+  }
+
+  .m4x-emoji-grid__categories .m4x-emoji-grid__category {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: min(100%, var(--_emoji-grid-cell));
+    min-inline-size: 0;
+    min-block-size: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--m4x-radius-md);
+    background: none;
+    aspect-ratio: 1;
+    place-self: center;
+    font-size: var(--m4x-font-size-md);
+    line-height: 1;
+    cursor: pointer;
+    filter: grayscale(1);
+    opacity: 0.65;
+    transition:
+      filter var(--m4x-duration-base) var(--m4x-easing-standard),
+      opacity var(--m4x-duration-base) var(--m4x-easing-standard),
+      scale var(--m4x-duration-base) var(--m4x-easing-spring);
+  }
+
+  .m4x-emoji-grid__categories .m4x-emoji-grid__category:hover,
+  .m4x-emoji-grid__categories .m4x-emoji-grid__category[aria-current='true'] {
+    filter: none;
+    opacity: 1;
+  }
+
+  .m4x-emoji-grid__categories .m4x-emoji-grid__category:active {
+    scale: 0.9;
+  }
+
+  .m4x-emoji-grid__categories .m4x-emoji-grid__category:focus-visible {
+    outline: var(--m4x-focus-width) solid var(--m4x-color-focus);
+    outline-offset: var(--m4x-focus-offset-inset);
+  }
+
+  .m4x-emoji-grid__categories .m4x-emoji-grid__category[data-disabled] {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .m4x-emoji-grid__recent {
+    flex: none;
+  }
+
+  .m4x-emoji-grid__heading {
+    /* The list gives it the height it measured, which counts the padding. */
+    box-sizing: border-box;
+    padding: var(--m4x-spacing-2) var(--m4x-spacing-3) var(--m4x-spacing-1);
+    background: var(--m4x-color-surface);
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-xs);
+    font-weight: var(--m4x-font-weight-semibold);
+    line-height: var(--m4x-line-height-normal);
+  }
+
+  .m4x-emoji-grid__viewport {
+    position: relative;
+    block-size: 16rem;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    outline: none;
+  }
+
+  .m4x-emoji-grid__list {
+    padding-block-end: var(--m4x-spacing-2);
+  }
+
+  .m4x-emoji-grid__row {
+    display: flex;
+    padding-inline: var(--m4x-spacing-2);
+    scroll-margin-block: var(--m4x-spacing-2);
+  }
+
+  .m4x-emoji-grid__recent > .m4x-emoji-grid__row {
+    position: relative;
+  }
+
+  .m4x-emoji-grid__emoji {
+    position: relative;
+    /* Over the highlight that glides from one emoji to the next. */
+    z-index: 1;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--_emoji-grid-cell, var(--m4x-control-size-small));
+    block-size: var(--_emoji-grid-cell, var(--m4x-control-size-small));
+    padding: 0;
+    border: 0;
+    /* The highlight takes this shape. */
+    border-radius: var(--m4x-radius-md);
+    background: transparent;
+    font-family: var(--frimousse-emoji-font);
+    font-size: var(--m4x-font-size-lg);
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  /*
+   * In the list each cell takes its share of what the scrollbar leaves, also in a row that is not
+   * full, and stays square so that it is a circle.
+   */
+  .m4x-emoji-grid__viewport .m4x-emoji-grid__emoji {
+    flex: 0 0 calc(100% / var(--_emoji-grid-columns));
+    min-inline-size: 0;
+    block-size: auto;
+    aspect-ratio: 1;
+  }
+
+  /* The tones have no highlight of their own. */
+  .m4x-emoji-grid__tones .m4x-emoji-grid__emoji:hover,
+  .m4x-emoji-grid__emoji[aria-pressed='true'] {
+    background: var(--m4x-color-surface-sunken);
+  }
+
+  .m4x-emoji-grid__emoji:focus-visible {
+    outline: var(--m4x-focus-width) solid var(--m4x-color-focus);
+    outline-offset: var(--m4x-focus-offset-inset);
+  }
+
+  .m4x-emoji-grid__loading,
+  .m4x-emoji-grid__empty {
+    position: absolute;
+    inset: 0;
+  }
+
+  .m4x-emoji-grid__loading {
+    display: grid;
+    grid-template-columns: repeat(var(--_emoji-grid-columns), minmax(0, 1fr));
+    grid-auto-rows: var(--_emoji-grid-cell);
+    align-content: start;
+    padding-inline: var(--m4x-spacing-2);
+    overflow: hidden;
+  }
+
+  /* A circle in the middle of each cell, where an emoji will be. */
+  .m4x-emoji-grid__placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .m4x-emoji-grid__placeholder-heading {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    padding-inline-start: var(--m4x-spacing-1);
+  }
+
+  .m4x-emoji-grid__empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--m4x-color-text-muted);
+  }
+
+  .m4x-emoji-grid__footer {
+    display: flex;
+    align-items: center;
+    gap: var(--m4x-spacing-2);
+    padding: var(--m4x-spacing-2);
+    border-block-start: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
+  }
+
+  .m4x-emoji-grid__preview {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--m4x-spacing-2);
+    min-inline-size: 0;
+    padding-inline-start: var(--m4x-spacing-1);
+    color: var(--m4x-color-text-muted);
+  }
+
+  .m4x-emoji-grid__preview-emoji {
+    flex: none;
+    font-size: var(--m4x-font-size-xl);
+    line-height: 1;
+  }
+
+  .m4x-emoji-grid__preview-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .m4x-emoji-grid__preview-label::first-letter {
+    text-transform: uppercase;
+  }
+
+  .m4x-emoji-grid__tone-trigger {
+    font-size: var(--m4x-font-size-lg);
+  }
+
+  /* The tones open in a row, no wider than they need. */
+  .m4x-emoji-grid__tones.m4x-emoji-grid__tones {
+    display: flex;
+    inline-size: auto;
+    padding: var(--m4x-spacing-1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-emoji-grid__search,
+    .m4x-emoji-grid__mark,
+    .m4x-emoji-grid__categories .m4x-emoji-grid__category {
+      transition: none;
+    }
+  }
+}

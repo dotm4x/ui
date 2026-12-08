@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "wifi-off",
+  "description": "No connection.",
+  "keywords": ["wifi off", "offline"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": []
+}

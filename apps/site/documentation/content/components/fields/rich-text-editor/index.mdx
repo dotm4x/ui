@@ -1,12 +1,13 @@
 ---
 title: Rich text editor
 description: Writes formatted text and stores it as Markdown, HTML, or JSON.
+tags: [wysiwyg, markdown, editor]
 ---
 
 ## Usage
 
 ```tsx
-import { RichTextEditor } from '@rayscale/frontier'
+import { RichTextEditor } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export function Example() {
@@ -23,7 +24,21 @@ page, render the Markdown or HTML there. Clean HTML that people wrote before sho
 
 ### Default
 
+Type as in any editor, use `/` to add blocks, and select text to format it.
+
 <Demo name="default" />
+
+### Messages and states
+
+`description` and `error` explain the field, and `readOnly` shows the text without editing it.
+
+<Demo name="states" />
+
+### Image upload
+
+`onImageUpload` receives the file and returns the address to insert. This example keeps the image in the page.
+
+<Demo name="images" />
 
 ## Formats
 
@@ -53,26 +68,22 @@ Without children the editor shows `Toolbar`, `Content`, `Footer`, `BubbleMenu`, 
 Give children to choose them and their order. `Toolbar` takes `History`, `BlockType`, `Marks`,
 `Clear`, `Color`, `Align`, `Link`, `Image`, `Insert`, `Emoji`, and `Source` the same way.
 
-## API reference
+## Types
+
+<ApiTypes />
+
+## Parts
 
 It accepts the attributes of a `div`. `ref` is forwarded to it.
 
-| Prop            | Type                              | Default      | Description                    |
-| --------------- | --------------------------------- | ------------ | ------------------------------ |
-| `format`        | `'markdown' \| 'html' \| 'json'`  | `'markdown'` | The format of the value.       |
-| `value`         | `string`                          | —            | The document, when controlled. |
-| `defaultValue`  | `string`                          | —            | The first document.            |
-| `onValueChange` | `(value: string) => void`         | —            | Called after each change.      |
-| `onImageUpload` | `(file: File) => Promise<string>` | —            | Stores an image file.          |
-| `placeholder`   | `string`                          | —            | Text of an empty document.     |
-| `label`         | `ReactNode`                       | —            | Visible label.                 |
-| `description`   | `ReactNode`                       | —            | Helper text.                   |
-| `error`         | `ReactNode`                       | —            | Error message.                 |
-| `invalid`       | `boolean`                         | `false`      | Marks it as invalid.           |
-| `disabled`      | `boolean`                         | `false`      | Turns it off.                  |
-| `readOnly`      | `boolean`                         | `false`      | Stops changes.                 |
-| `name`          | `string`                          | —            | Field name in a form.          |
-| `labels`        | `Partial<TRichTextEditorLabels>`  | —            | Translations.                  |
+<ApiProps of="RichTextEditor" />
+
+## Keyboard
+
+| Key        | Action                             |
+| ---------- | ---------------------------------- |
+| Tab        | Moves into the toolbar as one stop |
+| Arrow keys | Move through the toolbar           |
 
 ## Accessibility
 

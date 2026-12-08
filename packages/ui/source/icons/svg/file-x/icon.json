@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "file-x",
+  "description": "A rejected file.",
+  "keywords": ["file x", "document"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": []
+}

@@ -1,12 +1,13 @@
 ---
 title: Input
 description: A text field with a label, a hint, and an error that stay with the control.
+tags: [text field, textbox]
 ---
 
 ## Usage
 
 ```tsx
-import { Input } from '@rayscale/frontier'
+import { Input } from '@dotm4x/ui'
 
 export function Example() {
   return <Input label="Email" type="email" />
@@ -18,6 +19,8 @@ An input is where someone types or edits a value, so it keeps focus while they t
 ## Examples
 
 ### Default
+
+The label names the field and the placeholder shows an example. Do not use the placeholder in place of the label.
 
 <Demo name="default" />
 
@@ -41,24 +44,17 @@ Put an icon before or after the value. The icons are decorative, so they are hid
 
 ### Disabled and read only
 
+Disabled and read only fields.
+
 <Demo name="disabled" />
 
-## API reference
+## Parts
 
 ### Input
 
 Renders a native `<input>` with an optional label, description, error, and icons. It forwards its ref and the attributes of the input. The table lists the props `Input` adds.
 
-| Prop                      | Type        | Default | Description                                                                  |
-| ------------------------- | ----------- | ------- | ---------------------------------------------------------------------------- |
-| `description`             | `ReactNode` | —       | Helper text associated with the input for assistive technology.              |
-| `error`                   | `ReactNode` | —       | Error message associated with the input. It also marks the input invalid.    |
-| `invalid`                 | `boolean`   | `false` | Marks the input as invalid even when no error is shown.                      |
-| `label`                   | `ReactNode` | —       | Visible label associated with the input.                                     |
-| `leadingIcon`             | `ReactNode` | —       | Content shown before the value.                                              |
-| `leadingIconInteractive`  | `boolean`   | `false` | Keeps the leading content available to assistive technology, for a control.  |
-| `trailingIcon`            | `ReactNode` | —       | Content shown after the value.                                               |
-| `trailingIconInteractive` | `boolean`   | `false` | Keeps the trailing content available to assistive technology, for a control. |
+<ApiProps of="Input" />
 
 ## Accessibility
 

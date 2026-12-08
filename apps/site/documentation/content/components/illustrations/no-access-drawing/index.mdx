@@ -1,0 +1,47 @@
+---
+title: No access
+description: A padlock that will not take the key.
+tags: [illustration, drawing]
+---
+
+## Usage
+
+A drawing goes in `Illustration.Media`, with the words that explain it. The same for all of them.
+
+```tsx
+import { Illustration, NoAccessDrawing } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <Illustration>
+      <Illustration.Media>
+        <NoAccessDrawing />
+      </Illustration.Media>
+      <Illustration.Title>You do not have access</Illustration.Title>
+      <Illustration.Description>
+        Ask an owner of the workspace to let you in.
+      </Illustration.Description>
+    </Illustration>
+  )
+}
+```
+
+Use it for what someone may not open. Pass `animate={false}` to keep it still.
+
+## Examples
+
+### Default
+
+In an illustration, with its words.
+
+<Demo name="default" />
+
+### On its own
+
+The drawing alone, held still. Name it with `aria-label` when it is the only thing that says it.
+
+<Demo name="still" />
+
+## API
+
+<ApiProps of="NoAccessDrawing" />

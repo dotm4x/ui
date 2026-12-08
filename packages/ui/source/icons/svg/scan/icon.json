@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "scan",
+  "description": "Scans.",
+  "keywords": ["scan", "camera", "read"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": []
+}

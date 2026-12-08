@@ -1,0 +1,53 @@
+@layer m4x {
+  .m4x-description-list {
+    display: grid;
+    gap: var(--m4x-spacing-4);
+    container-type: inline-size;
+    inline-size: 100%;
+    margin: 0;
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family);
+    font-size: var(--m4x-font-size-sm);
+    line-height: var(--m4x-line-height-normal);
+  }
+
+  .m4x-description-list__item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-1);
+    min-inline-size: 0;
+  }
+
+  .m4x-description-list__term {
+    color: var(--m4x-color-text-muted);
+  }
+
+  .m4x-description-list__details {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .m4x-description-list[data-divided] {
+    row-gap: 0;
+  }
+
+  .m4x-description-list[data-divided] > .m4x-description-list__item {
+    padding-block: var(--m4x-spacing-3);
+    border-block-end: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
+  }
+
+  @container (inline-size >= 24rem) {
+    .m4x-description-list--horizontal > .m4x-description-list__item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: var(--m4x-spacing-4);
+      align-items: baseline;
+    }
+
+    .m4x-description-list[data-columns='2'],
+    .m4x-description-list[data-columns='3'] {
+      /* A container cannot size its own columns, so the items flow into them. */
+      grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    }
+  }
+}

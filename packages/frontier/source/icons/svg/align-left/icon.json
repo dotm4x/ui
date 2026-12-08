@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "align-left",
-  "description": "Aligns text to the left.",
-  "keywords": ["align", "left", "editor"],
-  "categories": ["formatting"],
-  "aliases": [],
-  "useCases": ["aligns text to the left"]
-}

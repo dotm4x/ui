@@ -1,4 +1,4 @@
-import { AudioPlayer } from '@rayscale/frontier'
+import { AudioPlayer } from '@dotm4x/ui'
 
 export default function Default() {
   return (

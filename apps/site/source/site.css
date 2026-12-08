@@ -1,8 +1,8 @@
-@layer frontier {
+@layer m4x {
   body {
-    background: var(--frontier-color-background);
-    color: var(--frontier-color-text);
-    line-height: var(--frontier-line-height-normal);
+    background: var(--m4x-color-background);
+    color: var(--m4x-color-text);
+    line-height: var(--m4x-line-height-normal);
   }
 
   a {

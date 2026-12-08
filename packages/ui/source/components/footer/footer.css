@@ -1,0 +1,77 @@
+@layer m4x {
+  .m4x-footer {
+    box-sizing: border-box;
+    inline-size: 100%;
+    padding: var(--m4x-spacing-8) var(--m4x-spacing-4) var(--m4x-spacing-6);
+    background: var(--m4x-color-surface);
+    border-block-start: var(--m4x-border-width) solid var(--m4x-color-border-subtle);
+    color: var(--m4x-color-text);
+    font-size: var(--m4x-font-size-sm);
+    line-height: var(--m4x-line-height-normal);
+    overflow-wrap: anywhere;
+  }
+
+  .m4x-footer--transparent {
+    background: transparent;
+    border-block-start: 0;
+  }
+
+  .m4x-footer__content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: var(--m4x-spacing-8) var(--m4x-spacing-6);
+  }
+
+  .m4x-footer__brand {
+    grid-column: 1 / -1;
+    min-inline-size: 0;
+  }
+
+  .m4x-footer__section {
+    display: grid;
+    align-content: start;
+    gap: var(--m4x-spacing-3);
+    min-inline-size: 0;
+  }
+
+  .m4x-footer__section ul,
+  .m4x-footer__section ol {
+    display: grid;
+    gap: var(--m4x-spacing-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .m4x-footer__heading {
+    margin: 0;
+    color: var(--m4x-color-text);
+    font-size: var(--m4x-font-size-sm);
+    font-weight: var(--m4x-font-weight-semibold);
+    line-height: var(--m4x-line-height-tight);
+  }
+
+  .m4x-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--m4x-spacing-4);
+    margin-block-start: var(--m4x-spacing-8);
+    padding-block-start: var(--m4x-spacing-6);
+    border-block-start: var(--m4x-border-width) solid var(--m4x-color-border-subtle);
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-xs);
+  }
+
+  .m4x-footer .m4x-link {
+    color: var(--m4x-color-text);
+    font-size: var(--m4x-font-size-sm);
+  }
+
+  .m4x-footer .m4x-link__text {
+    color: var(--m4x-color-text);
+    text-decoration-thickness: 2px;
+    text-underline-offset: var(--m4x-spacing-1);
+  }
+}

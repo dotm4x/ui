@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "folder-search",
+  "description": "Searches a folder.",
+  "keywords": ["folder search", "find"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": []
+}

@@ -1,7 +1,7 @@
-import { Button } from '@rayscale/frontier'
+import { Button } from '@dotm4x/ui'
 import { type ReactElement, useState } from 'react'
 
-import type { TExampleProps } from '../types.js'
+import type { ExampleProps } from '../types.ts'
 
 const keyframes = `
 @keyframes guideline-wrong-place { from { opacity: 0; transform: translateX(-56px); } }
@@ -10,7 +10,7 @@ const keyframes = `
 }
 `
 
-export default function MotionFirstFrame({ side }: TExampleProps): ReactElement {
+export default function MotionFirstFrame({ side }: ExampleProps): ReactElement {
   const [run, setRun] = useState(0)
 
   return (
@@ -22,10 +22,10 @@ export default function MotionFirstFrame({ side }: TExampleProps): ReactElement 
         style={{
           animation:
             side === 'dont' && run > 0 ? 'guideline-wrong-place 700ms ease-out' : undefined,
-          background: 'var(--frontier-color-surface-raised)',
-          border: '1px solid var(--frontier-color-border)',
-          borderRadius: 'var(--frontier-radius-md)',
-          boxShadow: 'var(--frontier-shadow-sm)',
+          background: 'var(--m4x-color-surface-raised)',
+          border: '1px solid var(--m4x-color-border)',
+          borderRadius: 'var(--m4x-radius-md)',
+          boxShadow: 'var(--m4x-shadow-sm)',
           padding: '16px 24px',
         }}
       >

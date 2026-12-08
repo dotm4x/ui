@@ -1,4 +1,4 @@
-import { Badge, Callout, Info } from '@rayscale/frontier'
+import { Badge, Callout, Info } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 const contents = ['Introduction', 'Installation', 'Theming', 'Tokens', 'Dark mode']
@@ -18,7 +18,7 @@ export function Typography(): ReactElement {
           everything that uses it follows, in <strong>light</strong> and in <em>dark</em>.
         </p>
         <pre>
-          <code>{`[data-theme='mine'] {\n  --frontier-color-primary: #2563eb;\n}`}</code>
+          <code>{`[data-theme='mine'] {\n  --m4x-color-primary: #2563eb;\n}`}</code>
         </pre>
         <Callout>
           <Callout.Icon>
@@ -84,8 +84,8 @@ export function Colors(): ReactElement {
               <li key={back}>
                 <div
                   style={{
-                    background: `var(--frontier-color-${back})`,
-                    color: `var(--frontier-color-${front})`,
+                    background: `var(--m4x-color-${back})`,
+                    color: `var(--m4x-color-${front})`,
                   }}
                 >
                   Aa
@@ -101,7 +101,7 @@ export function Colors(): ReactElement {
         <h2>Charts</h2>
         <div className="screen-ramp">
           {['primary', 'chart-2', 'chart-3', 'chart-4', 'chart-5', 'chart-6'].map((name) => (
-            <span key={name} style={{ background: `var(--frontier-color-${name})` }}>
+            <span key={name} style={{ background: `var(--m4x-color-${name})` }}>
               <small>{name}</small>
             </span>
           ))}

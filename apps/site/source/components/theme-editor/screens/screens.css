@@ -1,12 +1,12 @@
 /* The example screens: a theme is judged on something that looks like a product. */
-@layer frontier {
+@layer m4x {
   .screen-frame {
     container-type: inline-size;
   }
 
   .screen {
-    color: var(--frontier-color-text);
-    font-size: var(--frontier-font-size-sm);
+    color: var(--m4x-color-text);
+    font-size: var(--m4x-font-size-sm);
   }
 
   .screen h1,
@@ -23,28 +23,28 @@
   }
 
   .screen-muted {
-    color: var(--frontier-color-text-muted);
+    color: var(--m4x-color-text-muted);
   }
 
   .screen-figure {
-    font-size: var(--frontier-font-size-2xl);
-    font-weight: var(--frontier-font-weight-bold);
+    font-size: var(--m4x-font-size-2xl);
+    font-weight: var(--m4x-font-weight-bold);
     line-height: 1.1;
   }
 
   .screen-panel {
     display: grid;
     align-content: start;
-    gap: var(--frontier-spacing-3);
+    gap: var(--m4x-spacing-3);
     min-inline-size: 0;
-    padding: var(--frontier-spacing-5);
-    background: var(--frontier-color-surface);
+    padding: var(--m4x-spacing-5);
+    background: var(--m4x-color-surface);
   }
 
   .screen-stack {
     display: grid;
     align-content: start;
-    gap: var(--frontier-spacing-3);
+    gap: var(--m4x-spacing-3);
     min-inline-size: 0;
   }
 
@@ -53,7 +53,7 @@
   .screen-stepper {
     display: flex;
     align-items: center;
-    gap: var(--frontier-spacing-2);
+    gap: var(--m4x-spacing-2);
   }
 
   .screen-bar {
@@ -63,13 +63,13 @@
 
   .screen-stepper {
     justify-content: center;
-    gap: var(--frontier-spacing-5);
+    gap: var(--m4x-spacing-5);
   }
 
   .screen-cards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-    gap: var(--frontier-spacing-4);
+    gap: var(--m4x-spacing-4);
     align-items: stretch;
   }
 
@@ -77,58 +77,58 @@
   .screen-app {
     display: flex;
     overflow: hidden;
-    border: var(--frontier-border-width-subtle) solid var(--frontier-color-border-subtle);
-    border-radius: var(--frontier-radius-xl);
-    background: var(--frontier-color-surface);
+    border: var(--m4x-border-width-subtle) solid var(--m4x-color-border-subtle);
+    border-radius: var(--m4x-radius-xl);
+    background: var(--m4x-color-surface);
   }
 
   .screen-side {
     display: grid;
     flex: 0 0 11rem;
     align-content: start;
-    gap: var(--frontier-spacing-1);
-    padding: var(--frontier-spacing-4);
+    gap: var(--m4x-spacing-1);
+    padding: var(--m4x-spacing-4);
   }
 
   .screen-app > .screen-side {
-    border-inline-end: var(--frontier-border-width-subtle) solid var(--frontier-color-border-subtle);
+    border-inline-end: var(--m4x-border-width-subtle) solid var(--m4x-color-border-subtle);
   }
 
   .screen-side strong {
-    padding: var(--frontier-spacing-2);
+    padding: var(--m4x-spacing-2);
   }
 
   .screen-side span {
-    padding: var(--frontier-spacing-2);
-    border-radius: var(--frontier-radius-sm);
-    color: var(--frontier-color-text-muted);
+    padding: var(--m4x-spacing-2);
+    border-radius: var(--m4x-radius-sm);
+    color: var(--m4x-color-text-muted);
   }
 
   .screen-side span[data-active='true'] {
-    background: var(--frontier-color-surface-active);
-    color: var(--frontier-color-text);
-    font-weight: var(--frontier-font-weight-medium);
+    background: var(--m4x-color-surface-active);
+    color: var(--m4x-color-text);
+    font-weight: var(--m4x-font-weight-medium);
   }
 
   .screen-main {
     display: grid;
     flex: 1;
     align-content: start;
-    gap: var(--frontier-spacing-4);
+    gap: var(--m4x-spacing-4);
     min-inline-size: 0;
-    padding: var(--frontier-spacing-5);
+    padding: var(--m4x-spacing-5);
   }
 
   .screen-figures {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-    gap: var(--frontier-spacing-3);
+    gap: var(--m4x-spacing-3);
   }
 
   .screen-split {
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    gap: var(--frontier-spacing-5);
+    gap: var(--m4x-spacing-5);
   }
 
   .screen-empty {
@@ -148,22 +148,22 @@
 
   .screen-table th,
   .screen-table td {
-    padding: var(--frontier-spacing-3) var(--frontier-spacing-2);
-    border-block-end: var(--frontier-border-width-subtle) solid var(--frontier-color-border-subtle);
+    padding: var(--m4x-spacing-3) var(--m4x-spacing-2);
+    border-block-end: var(--m4x-border-width-subtle) solid var(--m4x-color-border-subtle);
     text-align: start;
     white-space: nowrap;
   }
 
   .screen-pricing {
     display: grid;
-    gap: var(--frontier-spacing-8);
-    padding: var(--frontier-spacing-6);
-    border-radius: var(--frontier-radius-xl);
-    background: var(--frontier-color-surface);
+    gap: var(--m4x-spacing-8);
+    padding: var(--m4x-spacing-6);
+    border-radius: var(--m4x-radius-xl);
+    background: var(--m4x-color-surface);
   }
 
   .screen-pricing h2 {
-    font-size: var(--frontier-font-size-3xl);
+    font-size: var(--m4x-font-size-3xl);
   }
 
   .screen-plans {
@@ -174,83 +174,82 @@
   .screen-plans section {
     display: grid;
     grid-template-rows: auto auto 1fr auto;
-    gap: var(--frontier-spacing-4);
-    padding: var(--frontier-spacing-4);
-    border-inline-start: var(--frontier-border-width-subtle) solid
-      var(--frontier-color-border-subtle);
+    gap: var(--m4x-spacing-4);
+    padding: var(--m4x-spacing-4);
+    border-inline-start: var(--m4x-border-width-subtle) solid var(--m4x-color-border-subtle);
   }
 
   .screen-plans section[data-featured='true'] {
-    border-radius: var(--frontier-radius-lg);
-    background: var(--frontier-color-surface-highlight);
+    border-radius: var(--m4x-radius-lg);
+    background: var(--m4x-color-surface-highlight);
   }
 
   .screen-plans ul {
     display: grid;
     align-content: start;
-    gap: var(--frontier-spacing-2);
+    gap: var(--m4x-spacing-2);
   }
 
   .screen-plans li {
     display: flex;
-    gap: var(--frontier-spacing-2);
+    gap: var(--m4x-spacing-2);
   }
 
   .screen-plans li svg {
     flex: none;
     inline-size: 1rem;
     block-size: 1rem;
-    color: var(--frontier-color-primary);
+    color: var(--m4x-color-primary);
   }
 
   .screen-store {
     display: grid;
-    gap: var(--frontier-spacing-4);
-    padding: var(--frontier-spacing-4);
-    border-radius: var(--frontier-radius-xl);
-    background: var(--frontier-color-surface);
+    gap: var(--m4x-spacing-4);
+    padding: var(--m4x-spacing-4);
+    border-radius: var(--m4x-radius-xl);
+    background: var(--m4x-color-surface);
   }
 
   .screen-notice {
-    padding: var(--frontier-spacing-2);
-    border-radius: var(--frontier-radius-sm);
-    background: var(--frontier-color-primary);
-    color: var(--frontier-color-on-primary);
+    padding: var(--m4x-spacing-2);
+    border-radius: var(--m4x-radius-sm);
+    background: var(--m4x-color-primary);
+    color: var(--m4x-color-on-primary);
     text-align: center;
   }
 
   .screen-brand {
-    font-size: var(--frontier-font-size-xl);
+    font-size: var(--m4x-font-size-xl);
   }
 
   .screen-hero {
     display: grid;
     justify-items: start;
     align-content: end;
-    gap: var(--frontier-spacing-3);
+    gap: var(--m4x-spacing-3);
     min-block-size: 14rem;
-    padding: var(--frontier-spacing-6);
-    border-radius: var(--frontier-radius-lg);
+    padding: var(--m4x-spacing-6);
+    border-radius: var(--m4x-radius-lg);
     background: linear-gradient(
       120deg,
-      color-mix(in srgb, var(--frontier-color-primary) 30%, var(--frontier-color-surface)),
-      var(--frontier-color-surface-sunken)
+      color-mix(in srgb, var(--m4x-color-primary) 30%, var(--m4x-color-surface)),
+      var(--m4x-color-surface-sunken)
     );
   }
 
   .screen-hero h2 {
-    font-size: var(--frontier-font-size-3xl);
+    font-size: var(--m4x-font-size-3xl);
   }
 
   ul.screen-products {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
-    gap: var(--frontier-spacing-5);
+    gap: var(--m4x-spacing-5);
   }
 
   .screen-products li {
     display: grid;
-    gap: var(--frontier-spacing-1);
+    gap: var(--m4x-spacing-1);
   }
 
   .screen-photo {
@@ -258,21 +257,21 @@
     display: grid;
     place-items: center;
     aspect-ratio: 1;
-    border-radius: var(--frontier-radius-lg);
-    background: var(--frontier-color-surface-sunken);
+    border-radius: var(--m4x-radius-lg);
+    background: var(--m4x-color-surface-sunken);
   }
 
-  .screen-photo .frontier-badge {
+  .screen-photo .m4x-badge {
     position: absolute;
-    inset-block-start: var(--frontier-spacing-3);
-    inset-inline-start: var(--frontier-spacing-3);
+    inset-block-start: var(--m4x-spacing-3);
+    inset-inline-start: var(--m4x-spacing-3);
   }
 
   /* A shoe, drawn from two shapes in the color of the product. */
   .screen-photo > span:last-child {
     inline-size: 70%;
     block-size: 28%;
-    border-block-end: 0.5rem solid var(--frontier-color-border);
+    border-block-end: 0.5rem solid var(--m4x-color-border);
     border-radius: 45% 60% 1rem 1rem / 100% 80% 1rem 1rem;
     background: currentColor;
   }
@@ -282,80 +281,80 @@
     grid-template-columns: 1fr 1fr;
     overflow: hidden;
     min-block-size: 34rem;
-    border-radius: var(--frontier-radius-xl);
-    background: var(--frontier-color-surface);
+    border-radius: var(--m4x-radius-xl);
+    background: var(--m4x-color-surface);
   }
 
   .screen-signin aside {
     display: grid;
     align-content: space-between;
-    padding: var(--frontier-spacing-8);
-    background: var(--frontier-color-primary);
-    color: var(--frontier-color-on-primary);
+    padding: var(--m4x-spacing-8);
+    background: var(--m4x-color-primary);
+    color: var(--m4x-color-on-primary);
   }
 
   .screen-signin blockquote {
     margin: 0;
-    font-size: var(--frontier-font-size-xl);
+    font-size: var(--m4x-font-size-xl);
   }
 
   .screen-signin footer {
-    margin-block-start: var(--frontier-spacing-3);
-    font-size: var(--frontier-font-size-sm);
+    margin-block-start: var(--m4x-spacing-3);
+    font-size: var(--m4x-font-size-sm);
   }
 
   .screen-signin > .screen-stack {
     align-content: center;
     inline-size: min(20rem, 100%);
     margin-inline: auto;
-    padding: var(--frontier-spacing-6);
+    padding: var(--m4x-spacing-6);
     box-sizing: border-box;
   }
 
   .screen-or {
-    color: var(--frontier-color-text-muted);
+    color: var(--m4x-color-text-muted);
     text-align: center;
   }
 
   .screen-danger {
-    border-color: var(--frontier-color-danger-border);
+    border-color: var(--m4x-color-danger-border);
   }
 
   .screen-docs {
     display: flex;
-    gap: var(--frontier-spacing-6);
-    padding: var(--frontier-spacing-8);
-    border-radius: var(--frontier-radius-xl);
-    background: var(--frontier-color-surface);
+    gap: var(--m4x-spacing-6);
+    padding: var(--m4x-spacing-8);
+    border-radius: var(--m4x-radius-xl);
+    background: var(--m4x-color-surface);
   }
 
   .screen-docs article {
     display: grid;
     flex: 1;
     justify-items: start;
-    gap: var(--frontier-spacing-4);
+    gap: var(--m4x-spacing-4);
     min-inline-size: 0;
     max-inline-size: 38rem;
-    font-size: var(--frontier-font-size-md);
-    line-height: var(--frontier-line-height-normal);
+    font-size: var(--m4x-font-size-md);
+    line-height: var(--m4x-line-height-normal);
   }
 
   .screen-docs h1 {
-    font-size: var(--frontier-font-size-3xl);
+    font-size: var(--m4x-font-size-3xl);
   }
 
   .screen-docs h2 {
-    margin-block-start: var(--frontier-spacing-4);
-    font-size: var(--frontier-font-size-xl);
+    margin-block-start: var(--m4x-spacing-4);
+    font-size: var(--m4x-font-size-xl);
   }
 
   .screen-lead {
-    color: var(--frontier-color-text-muted);
-    font-size: var(--frontier-font-size-lg);
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-lg);
   }
 
   .screen-docs a {
-    color: var(--frontier-color-primary);
+    color: var(--m4x-color-primary);
   }
 
   .screen-docs pre {
@@ -363,46 +362,46 @@
     overflow: auto;
     inline-size: 100%;
     margin: 0;
-    padding: var(--frontier-spacing-4);
-    border-radius: var(--frontier-radius-md);
-    background: var(--frontier-color-surface-sunken);
-    font-family: var(--frontier-font-family-mono);
-    font-size: var(--frontier-font-size-sm);
+    padding: var(--m4x-spacing-4);
+    border-radius: var(--m4x-radius-md);
+    background: var(--m4x-color-surface-sunken);
+    font-family: var(--m4x-font-family-mono);
+    font-size: var(--m4x-font-size-sm);
   }
 
   .screen-docs article ul {
-    padding-inline-start: var(--frontier-spacing-5);
+    padding-inline-start: var(--m4x-spacing-5);
     list-style: disc;
   }
 
   .screen-docs blockquote {
     margin: 0;
-    padding-inline-start: var(--frontier-spacing-4);
-    border-inline-start: 3px solid var(--frontier-color-primary);
-    color: var(--frontier-color-text-muted);
+    padding-inline-start: var(--m4x-spacing-4);
+    border-inline-start: 3px solid var(--m4x-color-primary);
+    color: var(--m4x-color-text-muted);
   }
 
   ul.screen-palette {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
-    gap: var(--frontier-spacing-3);
+    gap: var(--m4x-spacing-3);
   }
 
   .screen-palette li {
     display: grid;
-    gap: var(--frontier-spacing-1);
-    padding: var(--frontier-spacing-2);
-    border-radius: var(--frontier-radius-lg);
-    background: var(--frontier-color-surface);
+    gap: var(--m4x-spacing-1);
+    padding: var(--m4x-spacing-2);
+    border-radius: var(--m4x-radius-lg);
+    background: var(--m4x-color-surface);
   }
 
   .screen-palette li > div {
     display: grid;
     place-items: center;
     block-size: 5rem;
-    border: var(--frontier-border-width-subtle) solid var(--frontier-color-border-subtle);
-    border-radius: var(--frontier-radius-md);
-    font-size: var(--frontier-font-size-2xl);
+    border: var(--m4x-border-width-subtle) solid var(--m4x-color-border-subtle);
+    border-radius: var(--m4x-radius-md);
+    font-size: var(--m4x-font-size-2xl);
   }
 
   .screen-ramp {
@@ -410,7 +409,7 @@
     grid-auto-flow: column;
     grid-auto-columns: 1fr;
     overflow: hidden;
-    border-radius: var(--frontier-radius-lg);
+    border-radius: var(--m4x-radius-lg);
   }
 
   .screen-ramp span {
@@ -420,9 +419,9 @@
   }
 
   .screen-ramp small {
-    padding: var(--frontier-spacing-1);
-    background: var(--frontier-color-surface);
-    color: var(--frontier-color-text);
+    padding: var(--m4x-spacing-1);
+    background: var(--m4x-color-surface);
+    color: var(--m4x-color-text);
   }
 
   /* The canvas may be narrow: the editor's panel takes part of the window. */

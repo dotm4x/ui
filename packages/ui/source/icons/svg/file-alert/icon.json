@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "file-alert",
+  "description": "A file with a problem.",
+  "keywords": ["file alert", "warning"],
+  "categories": ["files"],
+  "aliases": ["file-exclamation-point", "file-warning"],
+  "useCases": []
+}

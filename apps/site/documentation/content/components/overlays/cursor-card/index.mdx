@@ -1,12 +1,13 @@
 ---
 title: Cursor card
 description: A card that opens when the cursor enters a zone and moves with the cursor.
+tags: [follow cursor, preview]
 ---
 
 ## Usage
 
 ```tsx
-import { CursorCard } from '@rayscale/frontier'
+import { CursorCard } from '@dotm4x/ui'
 
 export function Example() {
   return (
@@ -26,9 +27,20 @@ A cursor card shows information about the spot under the cursor, such as the val
 
 Give the content a function and it receives the position of the cursor inside the zone, so the card can show the value that belongs to that position. For a label anchored to a fixed element, use a [tooltip](/documentation/components/tooltip), and for richer content that people can move into, a [hover card](/documentation/components/hover-card).
 
+## Anatomy
+
+```tsx
+<CursorCard>
+  <CursorCard.Zone />
+  <CursorCard.Content />
+</CursorCard>
+```
+
 ## Examples
 
 ### Default
+
+The card appears while the pointer is inside the zone and follows it until it leaves.
 
 <Demo name="default" />
 
@@ -50,22 +62,13 @@ Read the cursor position to pick the value under the cursor. Here each seventh o
 
 <Demo name="delay" />
 
-## API reference
+## Parts
 
 ### CursorCard
 
 Holds the open state and shares it with its parts. It renders no element of its own.
 
-| Prop           | Type                      | Default  | Description                                                                            |
-| -------------- | ------------------------- | -------- | -------------------------------------------------------------------------------------- |
-| `children`     | `ReactNode`               | —        | The parts of the cursor card.                                                          |
-| `closeDelay`   | `number`                  | `0`      | Time to wait after the cursor leaves the zone before the card closes, in milliseconds. |
-| `defaultOpen`  | `boolean`                 | `false`  | Whether the card starts open.                                                          |
-| `disabled`     | `boolean`                 | `false`  | Prevents the card from opening.                                                        |
-| `followAxis`   | `'both' \| 'x' \| 'y'`    | `'both'` | Axis along which the card follows the cursor.                                          |
-| `onOpenChange` | `(open: boolean) => void` | —        | Called with the requested state when it opens or closes.                               |
-| `open`         | `boolean`                 | —        | Whether the card is open, in controlled mode.                                          |
-| `openDelay`    | `number`                  | `0`      | Time to wait after the cursor enters the zone before the card opens, in milliseconds.  |
+<ApiProps of="CursorCard" />
 
 ### CursorCard.Zone
 
@@ -75,15 +78,13 @@ Marks the region where the card follows the cursor. Pass one element, and it kee
 
 Renders the card. It accepts the attributes of a `<div>`, except `children`.
 
-| Prop          | Type                                                   | Default    | Description                                                           |
-| ------------- | ------------------------------------------------------ | ---------- | --------------------------------------------------------------------- |
-| `align`       | `'start' \| 'center' \| 'end'`                         | `'start'`  | Alignment along the chosen side.                                      |
-| `alignOffset` | `number`                                               | `0`        | Shift along the aligned edge, in pixels.                              |
-| `children`    | `ReactNode \| (position: CursorPosition) => ReactNode` | —          | Content of the card, or a function that receives the cursor position. |
-| `side`        | `'top' \| 'right' \| 'bottom' \| 'left'`               | `'bottom'` | Side of the cursor where the card appears.                            |
-| `sideOffset`  | `number`                                               | `12`       | Distance between the cursor and the card, in pixels.                  |
+<ApiProps of="CursorCard.Content" />
 
 `CursorPosition` has four numbers: `x` and `y` are the distance from the top left corner of the zone, and `width` and `height` are the size of the zone, so `x / width` is how far across the cursor is.
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

@@ -1,0 +1,7 @@
+@layer m4x {
+  .m4x-text-morph__letters {
+    position: relative;
+    display: inline-flex;
+    white-space: pre;
+  }
+}

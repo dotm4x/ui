@@ -1,1 +1,1 @@
-export { ThemeEditorSection } from './theme-editor-section.js'
+export { ThemeEditorSection } from './theme-editor-section.tsx'

@@ -1,12 +1,13 @@
 ---
 title: Video player
 description: Plays video with chapters, thumbnails, captions, quality, full screen, and casting.
+tags: [media, movie, player]
 ---
 
 ## Usage
 
 ```tsx
-import { VideoPlayer } from '@rayscale/frontier'
+import { VideoPlayer } from '@dotm4x/ui'
 
 export function Example() {
   return (
@@ -23,6 +24,8 @@ seek buttons and the volume.
 ## Examples
 
 ### Default
+
+Point it at a video and give it a `title`. The controls cover playback, sound, and full screen.
 
 <Demo name="default" />
 
@@ -62,22 +65,30 @@ no end shows a button that jumps to the live edge.
 The casting button appears when the browser finds a device, such as AirPlay in Safari. Google Cast
 needs the `@videojs/google-cast` extension.
 
-## API reference
+### Speeds and skip
+
+`playbackRates` lists the speeds, `seekSeconds` sets how far the arrows skip, and `artist` and `artwork` describe the video to the system controls.
+
+<Demo name="options" />
+
+## Parts
 
 ### VideoPlayer
 
-| Prop            | Type                          | Default | Description                                |
-| --------------- | ----------------------------- | ------- | ------------------------------------------ |
-| `src`           | `string`                      | —       | Address of the video.                      |
-| `poster`        | `string`                      | —       | Image shown before it plays.               |
-| `title`         | `string`                      | —       | Name of what plays, and of the player.     |
-| `artist`        | `string`                      | —       | Author, for the system's media controls.   |
-| `artwork`       | `string`                      | —       | Image for the system's media controls.     |
-| `seekSeconds`   | `number`                      | `10`    | Seconds that buttons, keys, and taps move. |
-| `playbackRates` | `number[]`                    | —       | Speeds in the menu.                        |
-| `labels`        | `Partial<TMediaPlayerLabels>` | —       | Translations of the accessible names.      |
+<ApiProps of="VideoPlayer" />
 
 `autoPlay`, `loop`, `muted`, `preload`, and `crossOrigin` go to the `<video>` element.
+
+## Types
+
+<ApiTypes />
+
+## Keyboard
+
+| Key               | Action               |
+| ----------------- | -------------------- |
+| Space, K          | Play or pause        |
+| Left, Right, J, L | Skip back or forward |
 
 ## Accessibility
 

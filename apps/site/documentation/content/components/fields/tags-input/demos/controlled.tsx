@@ -1,4 +1,4 @@
-import { TagsInput } from '@rayscale/frontier'
+import { TagsInput } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Controlled() {

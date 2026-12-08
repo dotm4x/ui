@@ -1,0 +1,17 @@
+/*
+ * The edge and the inside of a field, and of anything outlined like one. They are worked out from the
+ * theme's own surface and text, so a theme gets them without saying anything. Declared where themes
+ * and modes are, or they would keep the values of the root.
+ */
+:root,
+[data-theme],
+[data-mode] {
+  --m4x-color-input: light-dark(
+    color-mix(in srgb, var(--m4x-color-text) 12%, transparent),
+    color-mix(in srgb, var(--m4x-color-text) 8%, transparent)
+  );
+  --m4x-color-input-background: light-dark(
+    var(--m4x-color-surface),
+    color-mix(in srgb, var(--m4x-color-text) 2.5%, transparent)
+  );
+}

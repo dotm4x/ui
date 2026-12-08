@@ -1,4 +1,4 @@
-import { InputGroup } from '@rayscale/frontier'
+import { InputGroup } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function WithCounter() {

@@ -1,41 +1,91 @@
 ---
 title: Installation
-description: Add the package, import the styles, and render your first component.
+description: Add the package, import its styles, and render your first component.
 order: 10
 icon: download
 ---
 
-The package includes the components, the icons, and the styles. React and React DOM 18 or 19 are required as peer dependencies.
+Components, icons, illustrations, and styles come in one package. It needs React and React DOM 19,
+and a bundler that understands CSS imports, such as the one in Vite or Next.js.
 
-<Callout title="Work in progress">
-  The package is at version 0.0.0 and its API is still changing.
-</Callout>
+<Callout title="Alpha">The package is in alpha: its API can change between versions.</Callout>
 
 ## Add the package
 
 <PackageManagerTabs
-  pnpm="pnpm add @rayscale/frontier"
-  npm="npm install @rayscale/frontier"
-  yarn="yarn add @rayscale/frontier"
-  bun="bun add @rayscale/frontier"
+  pnpm="pnpm add @dotm4x/ui"
+  npm="npm install @dotm4x/ui"
+  yarn="yarn add @dotm4x/ui"
+  bun="bun add @dotm4x/ui"
 />
 
 ## Import the styles
 
-Import the stylesheet once, in the entry point of your application:
+Import the stylesheet once, where your application starts. It holds the design tokens and the styles
+of every component.
 
 ```tsx
-import '@rayscale/frontier/styles.css'
+import '@dotm4x/ui/styles.css'
 ```
 
-It includes the design tokens, and the component styles. The default mode is light. Set `data-mode="dark"` on the root element to switch every color role to its dark value.
+In Next.js that is `app/layout.tsx`; in a Vite app, `main.tsx`.
 
 ## Render a component
 
 ```tsx
-import { Button } from '@rayscale/frontier'
+import { Button } from '@dotm4x/ui'
 
 export function Example() {
   return <Button>Save</Button>
 }
+```
+
+In the Next.js App Router, if it reports that a component needs a Client Component, add
+`'use client'` to the file that uses it.
+
+## Choose the mode
+
+The default is light. This switches every color to its dark value:
+
+```html
+<html data-mode="dark"></html>
+```
+
+## Use a theme
+
+Import your theme after the styles of the package, and name it on the page or on a region:
+
+```tsx
+import '@dotm4x/ui/styles.css'
+import './acme-theme.css'
+```
+
+```html
+<html data-theme="acme"></html>
+```
+
+[Theming](/documentation/theming) says what a theme may change.
+
+## Connect your assistant
+
+```bash
+claude mcp add --transport http dotm4x-ui https://ui.dotm4x.com/mcp
+```
+
+[Agents](/documentation/agents) has the steps for other tools.
+
+## Test with Vitest
+
+The components import their own stylesheets. When Vitest loads the package with Node, tell Vite to
+process it:
+
+```ts
+// vitest.config.ts
+import { defineConfig } from 'vitest/config'
+
+export default defineConfig({
+  test: {
+    server: { deps: { inline: ['@dotm4x/ui'] } },
+  },
+})
 ```

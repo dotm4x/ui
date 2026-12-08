@@ -1,0 +1,89 @@
+@layer m4x {
+  /* The text and the controls under it share one box. */
+  .m4x-mentions-input__box {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .m4x-mentions-input__area {
+    position: relative;
+    display: flex;
+  }
+
+  .m4x-mentions-input__input {
+    box-sizing: border-box;
+    min-block-size: calc(var(--_rows) * 1lh + var(--m4x-spacing-4));
+    line-height: var(--m4x-line-height-relaxed);
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  .m4x-mentions-input__input--single {
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  .m4x-mentions-input__placeholder {
+    position: absolute;
+    inset-block-start: var(--m4x-spacing-2);
+    inset-inline: 0;
+    overflow: hidden;
+    color: var(--m4x-color-text-subtle);
+    font-size: var(--m4x-font-size-control);
+    line-height: var(--m4x-line-height-relaxed);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    pointer-events: none;
+  }
+
+  .m4x-mentions-input__footer {
+    display: flex;
+    align-items: center;
+    gap: var(--m4x-spacing-2);
+    padding-block-end: var(--m4x-spacing-2);
+  }
+
+  /* The editor writes each paragraph as a block. */
+  .m4x-mentions-input__input > p {
+    margin: 0;
+  }
+
+  /* The popup shares its look with Select: the same surface, list, and options. */
+  .m4x-mentions-input__popup {
+    min-inline-size: calc(var(--m4x-spacing-16) * 3);
+    max-inline-size: min(24rem, var(--available-width));
+    padding: var(--m4x-spacing-2);
+  }
+
+  .m4x-mentions-input__list {
+    gap: var(--m4x-spacing-1);
+  }
+
+  .m4x-mentions-input__item {
+    gap: var(--m4x-spacing-3);
+    padding-block: var(--m4x-spacing-2);
+  }
+
+  .m4x-mentions-input__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    color: var(--m4x-color-text-muted);
+  }
+
+  .m4x-mentions-input__text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--m4x-spacing-1);
+    min-inline-size: 0;
+  }
+
+  .m4x-mentions-input__description {
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-sm);
+    line-height: var(--m4x-line-height-normal);
+  }
+}

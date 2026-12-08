@@ -1,0 +1,45 @@
+---
+title: Declined
+description: A card that a reader hands back.
+tags: [illustration, drawing]
+---
+
+## Usage
+
+A drawing goes in `Illustration.Media`, with the words that explain it. The same for all of them.
+
+```tsx
+import { DeclinedDrawing, Illustration } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <Illustration>
+      <Illustration.Media>
+        <DeclinedDrawing />
+      </Illustration.Media>
+      <Illustration.Title>The payment was declined</Illustration.Title>
+      <Illustration.Description>Nothing was charged. Try another card.</Illustration.Description>
+    </Illustration>
+  )
+}
+```
+
+Use it for a payment that was declined. Pass `animate={false}` to keep it still.
+
+## Examples
+
+### Default
+
+In an illustration, with its words.
+
+<Demo name="default" />
+
+### On its own
+
+The drawing alone, held still. Name it with `aria-label` when it is the only thing that says it.
+
+<Demo name="still" />
+
+## API
+
+<ApiProps of="DeclinedDrawing" />

@@ -1,4 +1,4 @@
-import { Avatar } from '@rayscale/frontier'
+import { Avatar } from '@dotm4x/ui'
 
 export default function Fallback() {
   return (

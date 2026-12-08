@@ -1,0 +1,156 @@
+@layer m4x {
+  /* One element casts the dim over the page, and glides from one target to the next. */
+  .m4x-tour__spotlight {
+    position: fixed;
+    z-index: var(--m4x-layer-overlay);
+    inset-block-start: var(--_tour-y);
+    left: var(--_tour-x);
+    inline-size: var(--_tour-width);
+    block-size: var(--_tour-height);
+    border-radius: var(--m4x-radius-lg);
+    box-shadow: 0 0 0 200vmax var(--m4x-color-overlay);
+    pointer-events: none;
+    transition:
+      opacity var(--m4x-duration-enter) var(--m4x-easing-standard),
+      inset-block-start var(--m4x-duration-enter) var(--m4x-easing-spring),
+      left var(--m4x-duration-enter) var(--m4x-easing-spring),
+      inline-size var(--m4x-duration-enter) var(--m4x-easing-spring),
+      block-size var(--m4x-duration-enter) var(--m4x-easing-spring);
+  }
+
+  .m4x-tour__spotlight[data-starting-style],
+  .m4x-tour__spotlight[data-ending-style] {
+    opacity: 0;
+  }
+
+  .m4x-tour__spotlight[data-ending-style] {
+    transition-duration: var(--m4x-duration-exit);
+  }
+
+  /* With nothing to light up, the whole page is dimmed. */
+  .m4x-tour__spotlight[data-empty] {
+    inset-block-start: 50%;
+    left: 50%;
+    inline-size: 0;
+    block-size: 0;
+  }
+
+  .m4x-tour__positioner {
+    z-index: var(--m4x-layer-overlay);
+  }
+
+  /* With no element to sit beside, Base UI keeps the card hidden, so the middle is set here. */
+  .m4x-tour__positioner--centered {
+    position: fixed !important;
+    inset: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: none;
+  }
+
+  .m4x-tour {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-4);
+    inline-size: min(20rem, calc(100vw - var(--m4x-spacing-8)));
+    max-block-size: calc(100dvh - var(--m4x-spacing-8));
+    padding: var(--m4x-spacing-4);
+    overflow: auto;
+    border: var(--m4x-border-width) solid var(--m4x-color-border);
+    pointer-events: auto;
+  }
+
+  /*
+   * The card grows out of its element when the tour opens and in each step, and shrinks back before
+   * it moves on or closes.
+   */
+  .m4x-tour.m4x-floating-surface {
+    transition:
+      opacity var(--m4x-duration-enter) var(--m4x-easing-spring),
+      transform var(--m4x-duration-enter) var(--m4x-easing-spring),
+      filter var(--m4x-duration-enter) var(--m4x-easing-spring);
+  }
+
+  .m4x-tour.m4x-floating-surface:is(
+      [data-starting-style],
+      [data-ending-style],
+      .m4x-tour--leaving
+    ) {
+    opacity: 0;
+    filter: blur(var(--m4x-blur-subtle));
+    transform: scale(0.9);
+  }
+
+  .m4x-tour.m4x-floating-surface:is([data-ending-style], .m4x-tour--leaving) {
+    transition-duration: var(--m4x-duration-exit);
+  }
+
+  .m4x-tour--leaving {
+    pointer-events: none;
+  }
+
+  .m4x-tour__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-1);
+  }
+
+  .m4x-tour__title {
+    margin: 0;
+    font-size: var(--m4x-font-size-md);
+    font-weight: var(--m4x-font-weight-semibold);
+    line-height: var(--m4x-line-height-tight);
+  }
+
+  .m4x-tour__description {
+    margin: 0;
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-sm);
+    line-height: var(--m4x-line-height-normal);
+  }
+
+  .m4x-tour__dots {
+    display: flex;
+    gap: var(--m4x-spacing-1);
+  }
+
+  .m4x-tour__dot {
+    inline-size: var(--m4x-spacing-2);
+    block-size: var(--m4x-spacing-2);
+    border-radius: var(--m4x-radius-full);
+    background: var(--m4x-color-border);
+    transition:
+      inline-size var(--m4x-duration-medium) var(--m4x-easing-standard),
+      background-color var(--m4x-duration-medium) var(--m4x-easing-standard);
+  }
+
+  /* The dot of the current step stretches into a short bar. */
+  .m4x-tour__dot[data-current] {
+    inline-size: var(--m4x-spacing-6);
+    background: var(--m4x-color-primary);
+  }
+
+  .m4x-tour__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--m4x-spacing-2);
+  }
+
+  /* Skip sits apart from the buttons that move along the tour. */
+  .m4x-tour__actions > .m4x-tour__skip {
+    margin-inline-end: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-tour__spotlight,
+    .m4x-tour.m4x-floating-surface,
+    .m4x-tour__dot {
+      transition: none;
+    }
+  }
+}

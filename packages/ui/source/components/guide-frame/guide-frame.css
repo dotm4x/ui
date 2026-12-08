@@ -1,0 +1,151 @@
+@layer m4x {
+  .m4x-guide-frame {
+    --_line: var(--m4x-color-border);
+
+    position: relative;
+    display: grid;
+    /* Room for the lines, so they never push the page sideways. */
+    margin: var(--_extend);
+  }
+
+  .m4x-guide-frame__cell {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: var(--m4x-spacing-6);
+  }
+
+  /* Placed against the grid lines without taking a place in the grid. */
+  .m4x-guide-frame__line,
+  .m4x-guide-frame__mark {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .m4x-guide-frame__line {
+    background: var(--_line);
+  }
+
+  .m4x-guide-frame__line--vertical {
+    inset-block: calc(-1 * var(--_extend));
+    left: 0;
+    width: var(--m4x-border-width-subtle);
+  }
+
+  .m4x-guide-frame__line--vertical[data-end] {
+    right: 0;
+    left: auto;
+  }
+
+  .m4x-guide-frame__line--horizontal {
+    inset-inline: calc(-1 * var(--_extend));
+    top: 0;
+    height: var(--m4x-border-width-subtle);
+    overflow: hidden;
+  }
+
+  .m4x-guide-frame__line--horizontal[data-end] {
+    top: auto;
+    bottom: 0;
+  }
+
+  .m4x-guide-frame__mark {
+    top: 0;
+    left: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    translate: -50% -50%;
+    transition:
+      background-color var(--m4x-duration-base) var(--m4x-easing-standard),
+      border-color var(--m4x-duration-base) var(--m4x-easing-standard),
+      box-shadow var(--m4x-duration-base) var(--m4x-easing-standard);
+  }
+
+  .m4x-guide-frame__mark[data-end-x] {
+    right: 0;
+    left: auto;
+    translate: 50% -50%;
+  }
+
+  .m4x-guide-frame__mark[data-end-y] {
+    top: auto;
+    bottom: 0;
+    translate: -50% 50%;
+  }
+
+  .m4x-guide-frame__mark[data-end-x][data-end-y] {
+    translate: 50% 50%;
+  }
+
+  .m4x-guide-frame__mark--square,
+  .m4x-guide-frame__mark--dot {
+    border: var(--m4x-border-width-subtle) solid var(--m4x-color-border-strong);
+    border-radius: 2px;
+    background: var(--m4x-color-background);
+  }
+
+  .m4x-guide-frame__mark--dot {
+    border-radius: var(--m4x-radius-full);
+    background: var(--m4x-color-text-subtle);
+  }
+
+  .m4x-guide-frame__mark--cross {
+    width: 0.75rem;
+    height: 0.75rem;
+    background:
+      linear-gradient(var(--m4x-color-text-subtle) 0 0) center / 100% 1px no-repeat,
+      linear-gradient(var(--m4x-color-text-subtle) 0 0) center / 1px 100% no-repeat;
+  }
+
+  .m4x-guide-frame__mark[data-lit] {
+    border-color: var(--m4x-color-info);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--m4x-color-info) 18%, transparent);
+  }
+
+  /* Drawn in: each line grows from its start once the frame is seen. */
+  .m4x-guide-frame[data-animate='draw'] > .m4x-guide-frame__line {
+    transform-origin: top left;
+    transition: scale 0.9s var(--m4x-easing-standard);
+  }
+
+  .m4x-guide-frame[data-animate='draw']:not([data-seen]) > .m4x-guide-frame__line--horizontal {
+    scale: 0 1;
+  }
+
+  .m4x-guide-frame[data-animate='draw']:not([data-seen]) > .m4x-guide-frame__line--vertical {
+    scale: 1 0;
+  }
+
+  .m4x-guide-frame[data-animate='beam'] > .m4x-guide-frame__line--horizontal::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: 30%;
+    background: linear-gradient(90deg, transparent, var(--m4x-color-info), transparent);
+    translate: -100% 0;
+    animation: m4x-guide-frame-beam 5s ease-in-out infinite;
+  }
+
+  /* Every other line a moment later, so they do not march together. */
+  .m4x-guide-frame[data-animate='beam'] > .m4x-guide-frame__line--horizontal[data-end]::after {
+    animation-delay: 2.5s;
+  }
+
+  @keyframes m4x-guide-frame-beam {
+    60%,
+    100% {
+      translate: 340% 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-guide-frame > .m4x-guide-frame__line {
+      scale: none !important;
+      transition: none !important;
+    }
+
+    .m4x-guide-frame[data-animate='beam'] > .m4x-guide-frame__line--horizontal::after {
+      display: none;
+    }
+  }
+}

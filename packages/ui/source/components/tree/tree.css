@@ -1,0 +1,333 @@
+@layer m4x {
+  .m4x-tree {
+    --_tree-duration: var(--m4x-duration-medium);
+    --_stagger-step: calc(var(--m4x-duration-fast) / 4);
+    --_tree-easing: var(--m4x-easing-emphasized-decelerate);
+    --_tree-label-duration: var(--m4x-duration-fast);
+    --_tree-label-easing: ease-out;
+    --_tree-label-blur: 2px;
+    --_tree-compact-size: 3.5rem;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-1);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family);
+    list-style: none;
+  }
+
+  .m4x-tree-root {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .m4x-tree__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .m4x-tree__row {
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    min-height: var(--m4x-spacing-10);
+    gap: var(--m4x-spacing-3);
+    padding: var(--m4x-spacing-2) var(--m4x-spacing-3);
+    border: var(--m4x-border-width) solid transparent;
+    border-radius: var(--m4x-radius-sm);
+    background: transparent;
+    color: var(--m4x-color-text-muted);
+    font: inherit;
+    font-size: var(--m4x-font-size-sm);
+    line-height: var(--m4x-line-height-normal);
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--m4x-duration-fast) var(--m4x-easing-standard),
+      border-color var(--m4x-duration-fast) var(--m4x-easing-standard),
+      color var(--m4x-duration-fast) var(--m4x-easing-standard);
+  }
+
+  .m4x-tree__row--branch {
+    padding-inline-end: var(--m4x-spacing-8);
+  }
+
+  .m4x-tree__row--branch[aria-expanded='true'] {
+    color: var(--m4x-color-text);
+  }
+
+  .m4x-tree__row:hover:not(:disabled):not([aria-disabled='true']):not([data-highlighted]) {
+    background: var(--m4x-color-surface-hover);
+    color: var(--m4x-color-text);
+  }
+
+  .m4x-tree__row:focus-visible {
+    outline: var(--m4x-focus-width) solid var(--m4x-color-focus);
+    outline-offset: var(--m4x-focus-offset);
+  }
+
+  .m4x-tree__row:disabled,
+  .m4x-tree__row[aria-disabled='true'] {
+    color: var(--m4x-color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  .m4x-tree__row[aria-current='page'] {
+    color: var(--m4x-color-text);
+    font-weight: var(--m4x-font-weight-semibold);
+  }
+
+  /* The current row is marked by a segment of the guide line that leads to it, which glides along
+     the lines to the new row. Until it can be measured, which needs the page to be running, the row
+     draws the marker itself. */
+  .m4x-tree-root:not([data-current-indicator]) .m4x-tree__row[aria-current='page']::before {
+    position: absolute;
+    inset-block: var(--m4x-spacing-2);
+    inset-inline-start: 0;
+    width: 2px;
+    border-radius: var(--m4x-radius-md);
+    background: var(--m4x-color-primary);
+    content: '';
+  }
+
+  .m4x-tree__row[data-highlighted] {
+    background: transparent;
+  }
+
+  .m4x-tree__icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--m4x-icon-size-control);
+    height: var(--m4x-icon-size-control);
+    color: inherit;
+  }
+
+  .m4x-tree__icon > svg {
+    width: var(--m4x-icon-size-control);
+    height: var(--m4x-icon-size-control);
+  }
+
+  .m4x-tree__label {
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition:
+      max-width var(--_tree-duration) var(--_tree-easing),
+      opacity var(--_tree-label-duration) var(--_tree-label-easing) var(--_tree-label-duration),
+      filter var(--_tree-label-duration) var(--_tree-label-easing) var(--_tree-label-duration);
+  }
+
+  .m4x-tree__chevron {
+    position: absolute;
+    inset-inline-end: var(--m4x-spacing-3);
+    width: var(--m4x-icon-size-inline);
+    height: var(--m4x-icon-size-inline);
+    transition:
+      transform var(--m4x-duration-base) var(--m4x-easing-standard),
+      opacity var(--_tree-label-duration) var(--_tree-label-easing) var(--_tree-label-duration),
+      filter var(--_tree-label-duration) var(--_tree-label-easing) var(--_tree-label-duration);
+  }
+
+  .m4x-tree__row--branch[aria-expanded='true'] .m4x-tree__chevron {
+    transform: rotate(180deg);
+  }
+
+  .m4x-tree__branch {
+    min-width: 0;
+  }
+
+  .m4x-tree__group-content {
+    margin-inline-start: var(--m4x-spacing-3);
+    border-inline-start: var(--m4x-border-width) solid var(--m4x-color-border-strong);
+  }
+
+  .m4x-tree__group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-1);
+    min-width: 0;
+    margin: 0;
+    padding-block: var(--m4x-spacing-1);
+    padding-inline-start: var(--m4x-spacing-2);
+    list-style: none;
+  }
+
+  .m4x-tree__group[hidden] {
+    display: none;
+  }
+
+  .m4x-tree__branch > .m4x-collapsible__content {
+    transition: grid-template-rows var(--_tree-duration) var(--_tree-easing);
+  }
+
+  .m4x-tree__item > .m4x-tooltip,
+  .m4x-tree__branch > .m4x-tooltip {
+    display: flex;
+    width: 100%;
+  }
+
+  .m4x-tree__branch[data-tree-stagger] [data-open] .m4x-tree__item {
+    animation: m4x-tree-submenu-enter var(--m4x-duration-enter)
+      var(--m4x-easing-emphasized-decelerate) backwards;
+  }
+
+  .m4x-tree__branch[data-tree-stagger] [data-open] .m4x-tree__item:nth-child(1) {
+    animation-delay: calc(var(--_stagger-step) * 0);
+  }
+
+  .m4x-tree__branch[data-tree-stagger] [data-open] .m4x-tree__item:nth-child(2) {
+    animation-delay: calc(var(--_stagger-step) * 1);
+  }
+
+  .m4x-tree__branch[data-tree-stagger] [data-open] .m4x-tree__item:nth-child(3) {
+    animation-delay: calc(var(--_stagger-step) * 2);
+  }
+
+  .m4x-tree__branch[data-tree-stagger] [data-open] .m4x-tree__item:nth-child(4) {
+    animation-delay: calc(var(--_stagger-step) * 3);
+  }
+
+  .m4x-tree__branch[data-tree-stagger] [data-open] .m4x-tree__item:nth-child(5) {
+    animation-delay: calc(var(--_stagger-step) * 4);
+  }
+
+  .m4x-tree__branch[data-tree-stagger] [data-open] .m4x-tree__item:nth-child(n + 6) {
+    animation-delay: calc(var(--_stagger-step) * 5);
+  }
+
+  @keyframes m4x-tree-submenu-enter {
+    from {
+      opacity: 0;
+      filter: blur(var(--m4x-blur-subtle));
+      transform: translateX(var(--m4x-spacing-2));
+    }
+
+    to {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateX(0);
+    }
+  }
+
+  /* While the panel closes, Base UI keeps it mounted with data-ending-style until
+     the animations finish. The exit mirrors the enter and runs bottom to top. */
+  .m4x-tree__branch[data-tree-stagger] [data-ending-style] .m4x-tree__item {
+    animation: m4x-tree-submenu-exit var(--m4x-duration-exit)
+      var(--m4x-easing-emphasized-accelerate) forwards;
+  }
+
+  .m4x-tree__branch[data-tree-stagger] [data-ending-style] .m4x-tree__item:nth-last-child(1) {
+    animation-delay: calc(var(--_stagger-step) * 0);
+  }
+
+  .m4x-tree__branch[data-tree-stagger] [data-ending-style] .m4x-tree__item:nth-last-child(2) {
+    animation-delay: calc(var(--_stagger-step) * 1);
+  }
+
+  .m4x-tree__branch[data-tree-stagger] [data-ending-style] .m4x-tree__item:nth-last-child(3) {
+    animation-delay: calc(var(--_stagger-step) * 2);
+  }
+
+  .m4x-tree__branch[data-tree-stagger] [data-ending-style] .m4x-tree__item:nth-last-child(4) {
+    animation-delay: calc(var(--_stagger-step) * 3);
+  }
+
+  .m4x-tree__branch[data-tree-stagger] [data-ending-style] .m4x-tree__item:nth-last-child(5) {
+    animation-delay: calc(var(--_stagger-step) * 4);
+  }
+
+  .m4x-tree__branch[data-tree-stagger] [data-ending-style] .m4x-tree__item:nth-last-child(n + 6) {
+    animation-delay: calc(var(--_stagger-step) * 5);
+  }
+
+  /* Hold the panel open while the items leave, so the collapse does not clip the exit. */
+  .m4x-tree__branch[data-tree-stagger] > .m4x-collapsible__content[data-ending-style] {
+    transition-delay: calc(var(--_stagger-step) * 5 + var(--m4x-duration-exit));
+  }
+
+  @keyframes m4x-tree-submenu-exit {
+    from {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateX(0);
+    }
+
+    to {
+      opacity: 0;
+      filter: blur(var(--m4x-blur-subtle));
+      transform: translateX(var(--m4x-spacing-2));
+    }
+  }
+
+  .m4x-tree--compact .m4x-tree__row {
+    justify-content: center;
+    gap: 0;
+    min-height: 0;
+    max-height: calc(
+      var(--_sidebar-collapsed-width, var(--_tree-compact-size)) - var(--m4x-spacing-1) -
+        var(--m4x-spacing-1) - var(--m4x-border-width)
+    );
+    aspect-ratio: 1;
+    padding-inline: 0;
+    overflow: hidden;
+  }
+
+  .m4x-tree--compact .m4x-tree__label {
+    max-width: 0;
+    opacity: 0;
+    filter: blur(var(--_tree-label-blur));
+  }
+
+  .m4x-tree--compact .m4x-tree__chevron {
+    opacity: 0;
+    filter: blur(var(--_tree-label-blur));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-tree__row,
+    .m4x-tree__label,
+    .m4x-tree__chevron,
+    .m4x-tree__branch > .m4x-collapsible__content {
+      transition: none;
+    }
+
+    .m4x-tree__branch[data-tree-stagger] [data-open] .m4x-tree__item,
+    .m4x-tree__branch[data-tree-stagger] [data-ending-style] .m4x-tree__item {
+      animation: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-tree__branch[data-tree-stagger] [data-open] .m4x-tree__item:nth-child(1),
+    .m4x-tree__branch[data-tree-stagger] [data-open] .m4x-tree__item:nth-child(2),
+    .m4x-tree__branch[data-tree-stagger] [data-open] .m4x-tree__item:nth-child(3),
+    .m4x-tree__branch[data-tree-stagger] [data-open] .m4x-tree__item:nth-child(4),
+    .m4x-tree__branch[data-tree-stagger] [data-open] .m4x-tree__item:nth-child(5),
+    .m4x-tree__branch[data-tree-stagger] [data-open] .m4x-tree__item:nth-child(n + 6),
+    .m4x-tree__branch[data-tree-stagger] [data-ending-style] .m4x-tree__item:nth-last-child(1),
+    .m4x-tree__branch[data-tree-stagger] [data-ending-style] .m4x-tree__item:nth-last-child(2),
+    .m4x-tree__branch[data-tree-stagger] [data-ending-style] .m4x-tree__item:nth-last-child(3),
+    .m4x-tree__branch[data-tree-stagger] [data-ending-style] .m4x-tree__item:nth-last-child(4),
+    .m4x-tree__branch[data-tree-stagger] [data-ending-style] .m4x-tree__item:nth-last-child(5),
+    .m4x-tree__branch[data-tree-stagger] [data-ending-style] .m4x-tree__item:nth-last-child(n + 6) {
+      animation-delay: 0s;
+    }
+  }
+}

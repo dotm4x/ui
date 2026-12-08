@@ -1,4 +1,4 @@
-import { Dialog } from '@rayscale/frontier'
+import { Dialog } from '@dotm4x/ui'
 
 export default function Sizes() {
   return (

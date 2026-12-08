@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "droplet-off",
+  "description": "Droplet is off.",
+  "keywords": ["droplet off", "droplet", "off", "disabled"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": []
+}

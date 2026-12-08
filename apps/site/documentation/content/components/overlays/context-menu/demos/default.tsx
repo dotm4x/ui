@@ -1,9 +1,9 @@
-import { ContextMenu } from '@rayscale/frontier'
+import { ContextMenu } from '@dotm4x/ui'
 
 export default function Default() {
   return (
     <ContextMenu>
-      <ContextMenu.Trigger style={{ padding: 'var(--frontier-spacing-8)', textAlign: 'center' }}>
+      <ContextMenu.Trigger style={{ padding: 'var(--m4x-spacing-8)', textAlign: 'center' }}>
         Right-click here
       </ContextMenu.Trigger>
       <ContextMenu.Content>

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "pilcrow",
+  "description": "A paragraph.",
+  "keywords": ["pilcrow", "paragraph"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": []
+}

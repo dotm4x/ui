@@ -1,4 +1,4 @@
-import { Carousel } from '@rayscale/frontier'
+import { Carousel } from '@dotm4x/ui'
 
 const slides = ['One', 'Two', 'Three', 'Four', 'Five']
 
@@ -7,15 +7,15 @@ const slide = {
   alignItems: 'center',
   justifyContent: 'center',
   height: '10rem',
-  border: 'var(--frontier-border-width) solid var(--frontier-color-border)',
-  borderRadius: 'var(--frontier-radius-lg)',
-  fontSize: 'var(--frontier-font-size-3xl)',
-  fontWeight: 'var(--frontier-font-weight-semibold)',
+  border: 'var(--m4x-border-width) solid var(--m4x-color-border)',
+  borderRadius: 'var(--m4x-radius-lg)',
+  fontSize: 'var(--m4x-font-size-3xl)',
+  fontWeight: 'var(--m4x-font-weight-semibold)',
 }
 
 export default function Loop() {
   return (
-    <Carousel.Root aria-label="Photos" loop>
+    <Carousel aria-label="Photos" loop>
       <Carousel.Content>
         {slides.map((name, index) => (
           <Carousel.Item key={name} aria-label={`${String(index + 1)} of ${String(slides.length)}`}>
@@ -26,6 +26,6 @@ export default function Loop() {
       <Carousel.Previous />
       <Carousel.Next />
       <Carousel.Dots />
-    </Carousel.Root>
+    </Carousel>
   )
 }

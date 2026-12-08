@@ -1,0 +1,17 @@
+@layer m4x {
+  .m4x-magnetic-effect {
+    display: inline-block;
+    /* Room around the content, so it starts to lean before the pointer is on it. */
+    padding: var(--m4x-spacing-4);
+  }
+
+  .m4x-magnetic-effect__content {
+    transition: translate var(--m4x-duration-medium) var(--m4x-easing-standard);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-magnetic-effect__content {
+      translate: none !important;
+    }
+  }
+}

@@ -1,9 +1,9 @@
-import { Button, Empty, FolderOpen } from '@rayscale/frontier'
+import { Button, Empty, FolderOpen } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
-import type { TExampleProps } from '../types.js'
+import type { ExampleProps } from '../types.ts'
 
-export default function WritingEmpty({ side }: TExampleProps): ReactElement {
+export default function WritingEmpty({ side }: ExampleProps): ReactElement {
   return side === 'do' ? (
     <Empty>
       <Empty.Header>

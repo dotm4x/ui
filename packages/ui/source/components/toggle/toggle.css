@@ -1,0 +1,90 @@
+@layer m4x {
+  .m4x-toggle {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--m4x-spacing-2);
+
+    min-height: var(--m4x-control-size-medium);
+    padding: calc(var(--m4x-spacing-1) / 2) var(--m4x-spacing-4);
+
+    border: var(--m4x-border-width) solid transparent;
+    border-radius: var(--m4x-radius-field);
+    background: transparent;
+    color: var(--m4x-color-text);
+
+    font-family: var(--m4x-font-family);
+    font-size: var(--m4x-font-size-sm);
+    font-weight: var(--m4x-font-weight-medium);
+    line-height: var(--m4x-line-height-normal);
+    text-align: center;
+    white-space: nowrap;
+
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+      background-color var(--m4x-duration-fast) var(--m4x-easing-standard),
+      color var(--m4x-duration-fast) var(--m4x-easing-standard),
+      border-color var(--m4x-duration-fast) var(--m4x-easing-standard),
+      box-shadow var(--m4x-duration-fast) var(--m4x-easing-standard);
+  }
+
+  .m4x-toggle:focus-visible {
+    outline: var(--m4x-focus-width) solid var(--m4x-color-focus);
+    outline-offset: var(--m4x-focus-offset);
+  }
+
+  .m4x-toggle:disabled,
+  .m4x-toggle[data-disabled] {
+    pointer-events: none;
+    opacity: 0.5;
+    color: var(--m4x-color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  .m4x-toggle--default:not([data-pressed]):hover:not(:disabled) {
+    /* Half the fill, or hovering would look chosen. */
+    background: color-mix(in srgb, var(--m4x-color-surface-hover) 50%, transparent);
+  }
+
+  /* Chosen is filled as a tab is: darker than the secondary color. */
+  .m4x-toggle--default[data-pressed] {
+    background: color-mix(in srgb, var(--m4x-color-text) 8%, transparent);
+    color: var(--m4x-color-text);
+  }
+
+  .m4x-toggle--outline {
+    border-color: var(--m4x-color-input);
+    background: var(--m4x-color-input-background);
+  }
+
+  .m4x-toggle--outline:not([data-pressed]):hover:not(:disabled) {
+    background: color-mix(in srgb, var(--m4x-color-surface-hover) 50%, transparent);
+  }
+
+  .m4x-toggle--outline[data-pressed] {
+    background: color-mix(in srgb, var(--m4x-color-text) 8%, transparent);
+    color: var(--m4x-color-text);
+  }
+
+  .m4x-toggle--small {
+    min-height: var(--m4x-control-size-small);
+    padding: calc(var(--m4x-spacing-1) / 2) var(--m4x-spacing-3);
+    font-size: var(--m4x-font-size-xs);
+  }
+
+  .m4x-toggle--large {
+    min-height: var(--m4x-control-size-large);
+    padding: calc(var(--m4x-spacing-1) / 2) var(--m4x-spacing-6);
+    font-size: var(--m4x-font-size-control);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-toggle {
+      transition: none;
+    }
+  }
+}

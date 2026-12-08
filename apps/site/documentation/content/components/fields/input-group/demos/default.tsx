@@ -1,4 +1,4 @@
-import { ArrowUp, Button, InputGroup, Plus } from '@rayscale/frontier'
+import { ArrowUp, Button, InputGroup, Plus } from '@dotm4x/ui'
 
 export default function Default() {
   return (

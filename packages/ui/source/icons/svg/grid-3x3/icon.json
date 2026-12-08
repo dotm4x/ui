@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "grid-3x3",
+  "description": "A three by three grid.",
+  "keywords": ["grid 3x3", "table"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": []
+}

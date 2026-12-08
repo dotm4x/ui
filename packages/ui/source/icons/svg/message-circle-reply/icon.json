@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "message-circle-reply",
+  "description": "Replies in a chat.",
+  "keywords": ["message circle reply", "chat"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": []
+}

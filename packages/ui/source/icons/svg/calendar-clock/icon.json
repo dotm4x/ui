@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "calendar-clock",
+  "description": "An event at a time.",
+  "keywords": ["calendar clock", "schedule"],
+  "categories": ["time"],
+  "aliases": [],
+  "useCases": []
+}

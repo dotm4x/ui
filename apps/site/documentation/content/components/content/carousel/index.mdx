@@ -1,16 +1,17 @@
 ---
 title: Carousel
 description: A row or a column of slides that people drag, step through, or jump through.
+tags: [slider, gallery, slides]
 ---
 
 ## Usage
 
 ```tsx
-import { Carousel } from '@rayscale/frontier'
+import { Carousel } from '@dotm4x/ui'
 
 export function Example() {
   return (
-    <Carousel.Root aria-label="Photos">
+    <Carousel aria-label="Photos">
       <Carousel.Content>
         <Carousel.Item aria-label="1 of 3">One</Carousel.Item>
         <Carousel.Item aria-label="2 of 3">Two</Carousel.Item>
@@ -18,7 +19,7 @@ export function Example() {
       </Carousel.Content>
       <Carousel.Previous />
       <Carousel.Next />
-    </Carousel.Root>
+    </Carousel>
   )
 }
 ```
@@ -28,6 +29,19 @@ A carousel shows a set of slides in a limited space, such as photos, cards, or t
 Use a carousel when the slides are alike and people can skip any of them. Do not put content in it that people must read to finish a task, because a slide that is out of view is easy to miss.
 
 The carousel fills the width of its container. The previous and next buttons sit over the slides, so leave a little room around the carousel if you do not want them to cover content, or move them with a class.
+
+## Anatomy
+
+```tsx
+<Carousel>
+  <Carousel.Content>
+    <Carousel.Item />
+  </Carousel.Content>
+  <Carousel.Previous />
+  <Carousel.Next />
+  <Carousel.Dots />
+</Carousel>
+```
 
 ## Examples
 
@@ -67,23 +81,13 @@ Pass `index` and `onIndexChange` to keep the current slide in the page, so that 
 
 <Demo name="controlled" />
 
-## API reference
+## Parts
 
-### Carousel.Root
+### Carousel
 
 Renders a `<div>` with `role="region"` and `aria-roledescription="carousel"`. It forwards its ref and the attributes of a `div`, except `defaultValue`. Give it an `aria-label`, and set `dir="rtl"` for right-to-left languages.
 
-| Prop             | Type                           | Default        | Description                                                                         |
-| ---------------- | ------------------------------ | -------------- | ----------------------------------------------------------------------------------- |
-| `align`          | `'start' \| 'center' \| 'end'` | `'start'`      | Where the current slide rests inside the viewport.                                  |
-| `defaultIndex`   | `number`                       | `0`            | Slide that is current at the start, in uncontrolled mode.                           |
-| `dragFree`       | `boolean`                      | `false`        | Lets people drag the slides freely and rest between them instead of snapping.       |
-| `index`          | `number`                       | —              | Position of the current slide, starting at 0, in controlled mode.                   |
-| `loop`           | `boolean`                      | `false`        | Continues from the last slide to the first, and the other way around.               |
-| `onIndexChange`  | `(index: number) => void`      | —              | Called with the position of the slide that became current.                          |
-| `orientation`    | `'horizontal' \| 'vertical'`   | `'horizontal'` | Direction in which the slides sit side by side.                                     |
-| `slidesPerView`  | `number`                       | `1`            | How many slides share the width, or the height when vertical. It can be fractional. |
-| `slidesToScroll` | `number`                       | `1`            | How many slides one step moves.                                                     |
+<ApiProps of="Carousel" />
 
 ### Carousel.Content
 
@@ -101,9 +105,18 @@ Render the buttons that move to the previous or the next slide. They take the pr
 
 Renders a row of buttons, one for each slide, that jump straight to it. The button of the current slide has `aria-current="true"`. It forwards its ref and the attributes of a `div`, except `children`.
 
-| Prop       | Type                                       | Default                    | Description                     |
-| ---------- | ------------------------------------------ | -------------------------- | ------------------------------- |
-| `getLabel` | `(index: number, count: number) => string` | `Go to slide 1`, and so on | Names the button of each slide. |
+<ApiProps of="Carousel.Dots" />
+
+## Types
+
+<ApiTypes />
+
+## Keyboard
+
+| Key         | Action                      |
+| ----------- | --------------------------- |
+| Left, Right | Move the carousel           |
+| Up, Down    | Move it when it is vertical |
 
 ## Accessibility
 

@@ -1,4 +1,4 @@
-import { ImageZoom } from '@rayscale/frontier'
+import { ImageZoom } from '@dotm4x/ui'
 
 const pictures = [
   {
@@ -19,7 +19,7 @@ const thumbnail = {
   display: 'block',
   width: '9rem',
   height: 'auto',
-  borderRadius: 'var(--frontier-radius-md)',
+  borderRadius: 'var(--m4x-radius-md)',
 } as const
 
 export default function Gallery() {

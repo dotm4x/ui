@@ -1,11 +1,11 @@
-import { Field } from '@rayscale/frontier'
+import { Field } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
-import type { TExampleProps } from '../types.js'
+import type { ExampleProps } from '../types.ts'
 
-export default function FormsLabel({ side }: TExampleProps): ReactElement {
+export default function FormsLabel({ side }: ExampleProps): ReactElement {
   return (
-    <Field.Root>
+    <Field>
       {side === 'do' ? <Field.Label>Email address</Field.Label> : null}
       <Field.Box>
         <Field.Control
@@ -16,6 +16,6 @@ export default function FormsLabel({ side }: TExampleProps): ReactElement {
       {side === 'do' ? (
         <Field.Description>Use the address you signed up with.</Field.Description>
       ) : null}
-    </Field.Root>
+    </Field>
   )
 }

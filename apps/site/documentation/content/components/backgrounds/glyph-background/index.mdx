@@ -1,0 +1,39 @@
+---
+title: Glyph
+description: A field of characters that comes out of the dark and answers the pointer.
+tags: [background]
+---
+
+## Usage
+
+```tsx
+import { GlyphBackground } from '@dotm4x/ui'
+
+export function Hero() {
+  return (
+    <GlyphBackground>
+      <h1>Your content</h1>
+    </GlyphBackground>
+  )
+}
+```
+
+The pointer lights the letters, and a press sends a wave through them.
+
+## Examples
+
+### Default
+
+The content sits over the background and stays usable.
+
+<Demo name="default" />
+
+### Options
+
+Only zeros and ones, larger, lit in green.
+
+<Demo name="options" />
+
+## API
+
+<ApiProps of="GlyphBackground" />

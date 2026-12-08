@@ -1,9 +1,10 @@
-import { Resizable } from '@rayscale/frontier'
+import { Resizable } from '@dotm4x/ui'
 
 const frame = {
+  width: '100%',
   height: '14rem',
-  border: 'var(--frontier-border-width) solid var(--frontier-color-border)',
-  borderRadius: 'var(--frontier-radius-lg)',
+  border: 'var(--m4x-border-width) solid var(--m4x-color-border)',
+  borderRadius: 'var(--m4x-radius-lg)',
   overflow: 'hidden',
 }
 
@@ -12,13 +13,13 @@ const content = {
   alignItems: 'center',
   justifyContent: 'center',
   height: '100%',
-  fontWeight: 'var(--frontier-font-weight-semibold)',
+  fontWeight: 'var(--m4x-font-weight-semibold)',
 }
 
 export default function Vertical() {
   return (
     <div style={frame}>
-      <Resizable.Root orientation="vertical">
+      <Resizable orientation="vertical">
         <Resizable.Panel defaultSize={30} minSize={15}>
           <div style={content}>Header</div>
         </Resizable.Panel>
@@ -26,7 +27,7 @@ export default function Vertical() {
         <Resizable.Panel defaultSize={70} minSize={15}>
           <div style={content}>Content</div>
         </Resizable.Panel>
-      </Resizable.Root>
+      </Resizable>
     </div>
   )
 }

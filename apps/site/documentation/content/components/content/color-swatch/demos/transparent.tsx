@@ -1,4 +1,4 @@
-import { ColorSwatch } from '@rayscale/frontier'
+import { ColorSwatch } from '@dotm4x/ui'
 
 export default function Transparent() {
   return (
@@ -8,7 +8,7 @@ export default function Transparent() {
           key={alpha}
           color={`rgb(37 99 235 / ${String(alpha)}%)`}
           label={`Blue at ${String(alpha)}%`}
-          size="lg"
+          size="large"
         />
       ))}
     </div>

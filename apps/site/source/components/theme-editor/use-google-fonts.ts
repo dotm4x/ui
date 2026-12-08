@@ -1,4 +1,4 @@
-import { googleFontUrls } from '@frontier/themes/google-fonts'
+import { googleFontUrls } from '@dotm4x/ui-themes/google-fonts'
 import { useEffect } from 'react'
 
 /** Loads the Google families the theme asks for. A sheet once added stays: undo may want it back. */

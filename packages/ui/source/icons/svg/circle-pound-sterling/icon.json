@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "circle-pound-sterling",
+  "description": "A pound sterling coin.",
+  "keywords": ["circle pound sterling", "money", "currency"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": []
+}

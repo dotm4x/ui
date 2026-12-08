@@ -1,0 +1,48 @@
+@layer m4x {
+  .m4x-marquee-effect {
+    --_gap: var(--m4x-spacing-6);
+
+    display: flex;
+    gap: var(--_gap);
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 10% 90%, transparent);
+  }
+
+  .m4x-marquee-effect__row {
+    display: flex;
+    flex: 0 0 auto;
+    justify-content: space-around;
+    align-items: center;
+    gap: var(--_gap);
+    min-inline-size: 100%;
+    animation: m4x-marquee-scroll var(--_time) linear infinite;
+  }
+
+  .m4x-marquee-effect[data-reverse] > * {
+    animation-direction: reverse;
+  }
+
+  .m4x-marquee-effect[data-pause]:is(:hover, :focus-within) > * {
+    animation-play-state: paused;
+  }
+
+  @keyframes m4x-marquee-scroll {
+    to {
+      translate: calc(-100% - var(--_gap)) 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-marquee-effect {
+      overflow-x: auto;
+    }
+
+    .m4x-marquee-effect__row {
+      animation: none;
+    }
+
+    .m4x-marquee-effect__row[aria-hidden] {
+      display: none;
+    }
+  }
+}

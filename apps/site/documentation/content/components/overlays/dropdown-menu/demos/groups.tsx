@@ -1,4 +1,4 @@
-import { DropdownMenu } from '@rayscale/frontier'
+import { DropdownMenu } from '@dotm4x/ui'
 
 export default function Groups() {
   return (

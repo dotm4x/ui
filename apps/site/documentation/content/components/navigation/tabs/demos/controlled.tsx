@@ -1,4 +1,4 @@
-import { Tabs } from '@rayscale/frontier'
+import { Tabs } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Controlled() {

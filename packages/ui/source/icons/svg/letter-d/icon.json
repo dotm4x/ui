@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "letter-d",
+  "description": "The letter D.",
+  "keywords": ["letter d", "letter d", "D", "alphabet"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": []
+}

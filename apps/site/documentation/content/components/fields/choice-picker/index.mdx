@@ -1,0 +1,90 @@
+---
+title: Choice picker
+description: A field that shows the choice with a small picture, and opens the options to see them.
+tags: [gallery, preview, picker, template]
+---
+
+## Usage
+
+```tsx
+import { ChoicePicker } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <ChoicePicker label="Theme">
+      <ChoicePicker.Option value="ocean" preview={<img src="/ocean.png" alt="" />}>
+        Ocean
+      </ChoicePicker.Option>
+      <ChoicePicker.Option value="forest">Forest</ChoicePicker.Option>
+    </ChoicePicker>
+  )
+}
+```
+
+Use it when people choose better by seeing, such as a theme, a template, or an icon. For a short list of words, use a [select](/documentation/components/select).
+
+## Anatomy
+
+```tsx
+<ChoicePicker>
+  <ChoicePicker.Option />
+  <ChoicePicker.Group>
+    <ChoicePicker.Option />
+  </ChoicePicker.Group>
+</ChoicePicker>
+```
+
+## Examples
+
+### Default
+
+Choosing an option closes the dialog and shows it in the field.
+
+<Demo name="default" />
+
+### Categories
+
+Each `ChoicePicker.Group` is a category with its own tab. With `type="multiple"`, the value is a list with at most one option of each category. Pressing the chosen one again takes it off.
+
+<Demo name="groups" />
+
+### Descriptions and staying open
+
+An option can carry a `description`. With `closeOnSelect={false}` the dialog stays after a choice, and a Done button, written in the language, closes it. With `type="multiple"` it stays by default.
+
+<Demo name="descriptions" />
+
+### Many choices
+
+The field stacks up to `maxPreviews` pictures and counts the rest, as `+2`.
+
+<Demo name="many" />
+
+## Parts
+
+### ChoicePicker
+
+<ApiProps of="ChoicePicker" />
+
+### ChoicePicker.Option
+
+An option. Place it directly inside the picker or a group.
+
+<ApiProps of="ChoicePicker.Option" />
+
+### ChoicePicker.Group
+
+<ApiProps of="ChoicePicker.Group" />
+
+## Keyboard
+
+| Key          | Action                   |
+| ------------ | ------------------------ |
+| Enter, Space | Open, or choose          |
+| Arrow keys   | Move between the options |
+| Escape       | Close                    |
+
+## Accessibility
+
+- The `label` names the field and the dialog.
+- The previews of the field are decoration: the names of what is chosen are written beside them.

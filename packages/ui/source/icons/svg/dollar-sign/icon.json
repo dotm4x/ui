@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "dollar-sign",
+  "description": "Dollars.",
+  "keywords": ["dollar sign", "currency"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": []
+}

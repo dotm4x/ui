@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "package-x",
+  "description": "A package that failed.",
+  "keywords": ["package x", "box"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": []
+}

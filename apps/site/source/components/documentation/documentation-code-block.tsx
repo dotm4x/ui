@@ -1,8 +1,8 @@
 import { Children, isValidElement, type ReactElement, type ReactNode } from 'react'
 
-import { HighlightedCode } from './highlighted-code.js'
+import { HighlightedCode } from './highlighted-code.tsx'
 
-interface TCodeProps {
+interface CodeProps {
   className?: string
   children?: ReactNode
 }
@@ -11,7 +11,7 @@ interface TCodeProps {
 export function extractCode(children: ReactNode): { code: string; language: string } {
   const [child] = Children.toArray(children)
 
-  if (!isValidElement<TCodeProps>(child)) {
+  if (!isValidElement<CodeProps>(child)) {
     return { code: '', language: 'text' }
   }
 

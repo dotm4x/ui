@@ -1,4 +1,4 @@
-import { Callout, CircleX, Info } from '@rayscale/frontier'
+import { Callout, CircleX, Info } from '@dotm4x/ui'
 
 export default function Roles() {
   return (
@@ -12,7 +12,7 @@ export default function Roles() {
           <p>Announced politely when it appears.</p>
         </Callout.Content>
       </Callout>
-      <Callout role="alert" tone="danger">
+      <Callout role="alert" variant="danger">
         <Callout.Icon>
           <CircleX />
         </Callout.Icon>

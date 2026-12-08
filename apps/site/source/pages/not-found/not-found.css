@@ -1,21 +1,14 @@
-@layer frontier {
+@layer m4x {
   .not-found {
     display: grid;
-    justify-items: center;
-    gap: var(--frontier-spacing-4);
     box-sizing: border-box;
     min-block-size: 60dvh;
-    padding: var(--frontier-spacing-16) var(--frontier-spacing-6);
-    text-align: center;
+    padding: var(--m4x-spacing-8) var(--m4x-spacing-6) var(--m4x-spacing-16);
     align-content: center;
   }
 
-  .not-found h1,
-  .not-found p {
-    margin: 0;
-  }
-
-  .not-found p {
-    color: var(--frontier-color-text-muted);
+  .m4x-illustration__title.not-found__title {
+    font-size: var(--m4x-font-size-2xl);
+    font-weight: var(--m4x-font-weight-semibold);
   }
 }

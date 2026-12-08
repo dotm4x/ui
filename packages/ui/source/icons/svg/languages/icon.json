@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "languages",
+  "description": "Languages.",
+  "keywords": ["languages", "translate", "i18n"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": []
+}

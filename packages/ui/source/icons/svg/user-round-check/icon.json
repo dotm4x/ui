@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "user-round-check",
+  "description": "A confirmed account.",
+  "keywords": ["user round check", "verified"],
+  "categories": ["account"],
+  "aliases": ["user-check-2"],
+  "useCases": []
+}

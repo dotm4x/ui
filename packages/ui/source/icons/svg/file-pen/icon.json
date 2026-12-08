@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "file-pen",
+  "description": "Edits a file.",
+  "keywords": ["file pen", "document"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": []
+}

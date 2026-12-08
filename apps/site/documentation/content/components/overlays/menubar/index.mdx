@@ -1,0 +1,113 @@
+---
+title: Menubar
+description: A row of menus, as at the top of a desktop application.
+tags: [menu, menubar, actions]
+---
+
+## Usage
+
+```tsx
+import { Menubar } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <Menubar aria-label="Editor">
+      <Menubar.Menu label="File">
+        <Menubar.Item>New</Menubar.Item>
+        <Menubar.Item>Open</Menubar.Item>
+      </Menubar.Menu>
+      <Menubar.Menu label="Edit">
+        <Menubar.Item>Undo</Menubar.Item>
+      </Menubar.Menu>
+    </Menubar>
+  )
+}
+```
+
+Use a menubar for the many commands of an editor or a tool. Once one menu is open, pointing at another, or pressing the left and right arrows, moves the same popup there. For one button with actions, use a [dropdown menu](/documentation/components/dropdown-menu). To move between pages, use a [navigation menu](/documentation/components/navigation-menu).
+
+## Anatomy
+
+```tsx
+<Menubar>
+  <Menubar.Menu>
+    <Menubar.Item />
+    <Menubar.Separator />
+    <Menubar.CheckboxItem />
+    <Menubar.Group>
+      <Menubar.GroupLabel />
+      <Menubar.Item />
+    </Menubar.Group>
+    <Menubar.RadioGroup>
+      <Menubar.RadioItem />
+    </Menubar.RadioGroup>
+    <Menubar.Submenu>
+      <Menubar.SubmenuTrigger />
+      <Menubar.SubmenuContent>
+        <Menubar.Item />
+      </Menubar.SubmenuContent>
+    </Menubar.Submenu>
+  </Menubar.Menu>
+</Menubar>
+```
+
+## Examples
+
+### Default
+
+Open one menu and move across the bar: the popup travels, changes size and swaps its content.
+
+<Demo name="default" />
+
+### Groups and icons
+
+A group with its label keeps related commands together.
+
+<Demo name="groups" />
+
+### Checkbox items
+
+A checkbox item turns an option on or off, and keeps the menu open.
+
+<Demo name="checkboxItems" />
+
+### Radio items
+
+Radio items choose one value from a set.
+
+<Demo name="radioItems" />
+
+### Submenu
+
+A menu inside a menu.
+
+<Demo name="submenu" />
+
+### Disabled
+
+One item, or a whole menu, can be turned off.
+
+<Demo name="disabled" />
+
+## API
+
+<ApiProps of="Menubar" />
+
+`Menubar.Menu` takes these:
+
+| Prop       | Type        | Default | Description                          |
+| ---------- | ----------- | ------- | ------------------------------------ |
+| `label`    | `ReactNode` |         | The name shown in the bar.           |
+| `children` | `ReactNode` |         | The items of the menu.               |
+| `disabled` | `boolean`   | `false` | Whether this menu can not be opened. |
+
+The items take the same props as those of a [dropdown menu](/documentation/components/dropdown-menu).
+
+## Keyboard
+
+| Key                                  | Action                                  |
+| ------------------------------------ | --------------------------------------- |
+| <kbd>Left</kbd> and <kbd>Right</kbd> | Move to the menu beside.                |
+| <kbd>Down</kbd> or <kbd>Enter</kbd>  | Open the menu and go to its first item. |
+| <kbd>Up</kbd> and <kbd>Down</kbd>    | Move through the items.                 |
+| <kbd>Esc</kbd>                       | Close the menu and return to the bar.   |

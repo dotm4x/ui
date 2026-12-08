@@ -1,21 +1,21 @@
-import { Field, Fieldset } from '@rayscale/frontier'
+import { Field, Fieldset } from '@dotm4x/ui'
 
 export default function Default() {
   return (
-    <Fieldset.Root>
+    <Fieldset>
       <Fieldset.Legend>Contact</Fieldset.Legend>
-      <Field.Root>
+      <Field>
         <Field.Label>Email</Field.Label>
         <Field.Box>
           <Field.Control type="email" />
         </Field.Box>
-      </Field.Root>
-      <Field.Root>
+      </Field>
+      <Field>
         <Field.Label>Phone</Field.Label>
         <Field.Box>
           <Field.Control type="tel" />
         </Field.Box>
-      </Field.Root>
-    </Fieldset.Root>
+      </Field>
+    </Fieldset>
   )
 }

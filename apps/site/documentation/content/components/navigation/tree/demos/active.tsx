@@ -1,4 +1,4 @@
-import { Tree } from '@rayscale/frontier'
+import { Tree } from '@dotm4x/ui'
 import { useState } from 'react'
 
 const items = [

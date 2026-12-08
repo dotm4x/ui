@@ -1,9 +1,9 @@
 'use client'
 
-import { Tabs } from '@rayscale/frontier'
+import { Tabs } from '@dotm4x/ui'
 import { lazy, type ReactElement, Suspense, useMemo } from 'react'
 
-import { HighlightedCode } from './highlighted-code.js'
+import { HighlightedCode } from './highlighted-code.tsx'
 
 /** The tabs of a demo: the live example and its source. The example loads in the browser. */
 export function DemoView({
@@ -18,7 +18,13 @@ export function DemoView({
   source: string
 }): ReactElement {
   const Example = useMemo(
-    () => lazy(() => import(`../../../documentation/content/${directory}/demos/${file}`)),
+    () =>
+      // The root page has no folder of its own, and the bundler needs a path for each case.
+      lazy(() =>
+        directory
+          ? import(`../../../documentation/content/${directory}/demos/${file}`)
+          : import(`../../../documentation/content/demos/${file}`),
+      ),
     [directory, file],
   )
 

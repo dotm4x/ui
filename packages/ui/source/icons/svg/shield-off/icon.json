@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "shield-off",
+  "description": "Protection turned off.",
+  "keywords": ["shield off", "disabled"],
+  "categories": ["security"],
+  "aliases": [],
+  "useCases": []
+}

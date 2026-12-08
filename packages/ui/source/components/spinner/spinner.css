@@ -1,0 +1,40 @@
+@layer m4x {
+  .m4x-spinner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    color: currentColor;
+    font-family: var(--m4x-font-family);
+  }
+
+  .m4x-spinner__icon {
+    width: 1em;
+    height: 1em;
+    animation: m4x-spinner-rotate var(--m4x-duration-slow) linear infinite;
+  }
+
+  .m4x-spinner--small {
+    font-size: var(--m4x-font-size-sm);
+  }
+
+  .m4x-spinner--medium {
+    font-size: var(--m4x-font-size-lg);
+  }
+
+  .m4x-spinner--large {
+    font-size: var(--m4x-font-size-2xl);
+  }
+
+  @keyframes m4x-spinner-rotate {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-spinner__icon {
+      animation: none;
+    }
+  }
+}

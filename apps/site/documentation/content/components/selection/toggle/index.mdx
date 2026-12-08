@@ -1,12 +1,13 @@
 ---
 title: Toggle
 description: A button that stays pressed or not, for one independent on or off value.
+tags: [pressed, button]
 ---
 
 ## Usage
 
 ```tsx
-import { Toggle } from '@rayscale/frontier'
+import { Toggle } from '@dotm4x/ui'
 
 export function Example() {
   return <Toggle>Bold</Toggle>
@@ -19,6 +20,8 @@ Use a toggle for a value that is on or off and takes effect at once, such as a f
 
 ### Default
 
+It shows whether it is pressed, and a screen reader says so too.
+
 <Demo name="default" />
 
 ### Icon only
@@ -29,9 +32,13 @@ Give a toggle that holds only an icon an `aria-label`.
 
 ### Variants
 
+`variant` draws it with or without an outline.
+
 <Demo name="variants" />
 
 ### Sizes
+
+`size` makes it small, medium, or large.
 
 <Demo name="sizes" />
 
@@ -43,23 +50,27 @@ Pass `pressed` and `onPressedChange` to keep the state in your component.
 
 ### Disabled
 
+Disabled, pressed or not.
+
 <Demo name="disabled" />
 
-## API reference
+## Parts
 
 ### Toggle
 
 Renders a `<button>` that keeps a pressed state. It forwards its ref and the attributes of a button, except `aria-pressed` and `value`. The table lists the props `Toggle` adds.
 
-| Prop              | Type                             | Default     | Description                                                  |
-| ----------------- | -------------------------------- | ----------- | ------------------------------------------------------------ |
-| `children`        | `ReactNode`                      | —           | Content of the toggle.                                       |
-| `value`           | `string`                         | —           | Unique value, when the toggle is used inside a toggle group. |
-| `pressed`         | `boolean`                        | —           | Whether the toggle is pressed, in controlled mode.           |
-| `defaultPressed`  | `boolean`                        | `false`     | Whether the toggle starts pressed, in uncontrolled mode.     |
-| `onPressedChange` | `(pressed: boolean) => void`     | —           | Called when the pressed state changes.                       |
-| `variant`         | `'default' \| 'outline'`         | `'default'` | Visual appearance.                                           |
-| `size`            | `'small' \| 'medium' \| 'large'` | `'medium'`  | Visual size.                                                 |
+<ApiProps of="Toggle" />
+
+## Types
+
+<ApiTypes />
+
+## Keyboard
+
+| Key          | Action           |
+| ------------ | ---------------- |
+| Enter, Space | Press or release |
 
 ## Accessibility
 

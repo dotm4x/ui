@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "align-horizontal-justify-center",
+  "description": "Aligns items to a vertical line.",
+  "keywords": ["align horizontal justify center", "distribute"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": []
+}

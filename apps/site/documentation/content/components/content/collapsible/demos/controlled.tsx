@@ -1,4 +1,4 @@
-import { Button, Collapsible } from '@rayscale/frontier'
+import { Button, Collapsible } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Controlled() {

@@ -1,10 +1,12 @@
 'use client'
 
-import { Book, BottomNavigation, LayoutGrid, Palette, Shapes } from '@rayscale/frontier'
+import { Book, BottomNavigation, LayoutGrid, Palette, Shapes } from '@dotm4x/ui'
 import { usePathname } from 'next/navigation'
 import type { ReactElement } from 'react'
 
-import { useNarrow } from './use-narrow.js'
+import { sitePath } from '#/site-path.ts'
+
+import { useNarrow } from './use-narrow.ts'
 
 // Four, so each keeps its label on a phone. Home is the logo, and "Docs" is what fits.
 const destinations = [
@@ -40,7 +42,7 @@ export function SiteBottomBar(): ReactElement | null {
     >
       <BottomNavigation.List>
         {destinations.map(({ label, href, icon }) => (
-          <BottomNavigation.Item key={href} href={href} icon={icon} value={href}>
+          <BottomNavigation.Item key={href} href={sitePath(href)} icon={icon} value={href}>
             {label}
           </BottomNavigation.Item>
         ))}

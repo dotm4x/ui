@@ -4,10 +4,10 @@ import {
   modeVariables,
   parseBlocks,
   reportMode,
-} from '@frontier/themes/check'
-import { googleFontValue } from '@frontier/themes/google-fonts'
+} from '@dotm4x/ui-themes/check'
+import { googleFontValue } from '@dotm4x/ui-themes/google-fonts'
 // The themes package owns the rules of a theme; this only puts them behind tools.
-import fonts from '@frontier/themes/google-fonts.json'
+import fonts from '@dotm4x/ui-themes/google-fonts.json'
 import {
   accents,
   catalog,
@@ -19,10 +19,10 @@ import {
   typefaces,
   withAccent,
   withAnswer,
-} from '@frontier/themes/options'
-import { encodeTheme, fromCss, toCss, toThemeName, type TTheme } from '@frontier/themes/theme'
+} from '@dotm4x/ui-themes/options'
+import { encodeTheme, fromCss, type Theme, toCss, toThemeName } from '@dotm4x/ui-themes/theme'
 
-export interface TThemeRequest {
+export interface ThemeRequest {
   name: string
   accent?: string | undefined
   font?: string | undefined
@@ -32,7 +32,7 @@ export interface TThemeRequest {
   motion?: string | undefined
 }
 
-export interface TThemeResult {
+export interface ThemeResult {
   css: string
   /** Opens the theme in the editor of the site. */
   preview: string
@@ -65,7 +65,7 @@ export function checkTheme(css: string, tokens: string): string[] {
   return problems
 }
 
-function result(theme: TTheme, tokens: string, siteUrl: string): TThemeResult {
+function result(theme: Theme, tokens: string, siteUrl: string): ThemeResult {
   const css = toCss(theme)
 
   return {
@@ -75,13 +75,13 @@ function result(theme: TTheme, tokens: string, siteUrl: string): TThemeResult {
   }
 }
 
-export function getTheme(name: string, tokens: string, siteUrl: string): TThemeResult | undefined {
+export function getTheme(name: string, tokens: string, siteUrl: string): ThemeResult | undefined {
   const found = catalog.find(({ theme }) => theme.name === name)
 
   return found && result(found.theme, tokens, siteUrl)
 }
 
-function accentOf(wanted: string): Pick<TTheme, 'dark' | 'light'> {
+function accentOf(wanted: string): Pick<Theme, 'dark' | 'light'> {
   const named = accents.find((item) => item.name.toLowerCase() === wanted.toLowerCase())
 
   if (named) {
@@ -97,7 +97,7 @@ function accentOf(wanted: string): Pick<TTheme, 'dark' | 'light'> {
   return customAccent(wanted)
 }
 
-function typefaceOf(theme: TTheme, wanted: string): TTheme {
+function typefaceOf(theme: Theme, wanted: string): Theme {
   if (typefaces.options.some((option) => option.value === wanted)) {
     return withAnswer(theme, typefaces, wanted)
   }
@@ -115,12 +115,12 @@ function typefaceOf(theme: TTheme, wanted: string): TTheme {
 
   return {
     ...theme,
-    shared: { ...theme.shared, '--frontier-font-family': googleFontValue(family, category) },
+    shared: { ...theme.shared, '--m4x-font-family': googleFontValue(family, category) },
   }
 }
 
-export function createTheme(request: TThemeRequest, tokens: string, siteUrl: string): TThemeResult {
-  let theme: TTheme = { name: toThemeName(request.name), light: {}, dark: {}, shared: {} }
+export function createTheme(request: ThemeRequest, tokens: string, siteUrl: string): ThemeResult {
+  let theme: Theme = { name: toThemeName(request.name), light: {}, dark: {}, shared: {} }
 
   if (request.accent) {
     theme = withAccent(theme, accentOf(request.accent))
@@ -147,7 +147,7 @@ export function createTheme(request: TThemeRequest, tokens: string, siteUrl: str
   if (built.problems.some((problem) => problem.startsWith('light: on-primary on primary'))) {
     const readable = {
       ...theme,
-      light: { ...theme.light, '--frontier-color-on-primary': '#0b0b0b' },
+      light: { ...theme.light, '--m4x-color-on-primary': '#0b0b0b' },
     }
 
     return result(readable, tokens, siteUrl)

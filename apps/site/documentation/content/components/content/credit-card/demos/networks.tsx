@@ -1,6 +1,6 @@
-import { CreditCard, type TCreditCardBrand } from '@rayscale/frontier'
+import { CreditCard, type CreditCardBrand } from '@dotm4x/ui'
 
-const brands: readonly TCreditCardBrand[] = [
+const brands: readonly CreditCardBrand[] = [
   'visa',
   'mastercard',
   'amex',

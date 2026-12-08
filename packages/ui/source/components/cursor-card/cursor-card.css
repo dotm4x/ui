@@ -1,0 +1,16 @@
+@layer m4x {
+  .m4x-cursor-card__positioner {
+    z-index: var(--m4x-layer-tooltip);
+  }
+
+  .m4x-cursor-card {
+    box-sizing: border-box;
+    width: max-content;
+    max-width: min(20rem, calc(100vw - var(--m4x-spacing-8)));
+    padding: var(--m4x-spacing-2) var(--m4x-spacing-3);
+    border: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
+    font-size: var(--m4x-font-size-sm);
+    line-height: var(--m4x-line-height-normal);
+    pointer-events: none;
+  }
+}

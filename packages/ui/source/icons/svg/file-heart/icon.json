@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "file-heart",
+  "description": "A favorite file.",
+  "keywords": ["file heart", "love"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": []
+}

@@ -1,14 +1,5 @@
 'use client'
 
-import { presets, shuffled } from '@frontier/themes/options'
-import {
-  decodeTheme,
-  emptyTheme,
-  encodeTheme,
-  isColorToken,
-  type TMode,
-  type TTheme,
-} from '@frontier/themes/theme'
 import {
   Button,
   Dice,
@@ -24,7 +15,16 @@ import {
   Toolbar,
   Tooltip,
   Undo,
-} from '@rayscale/frontier'
+} from '@dotm4x/ui'
+import { presets, shuffled } from '@dotm4x/ui-themes/options'
+import {
+  decodeTheme,
+  emptyTheme,
+  encodeTheme,
+  isColorToken,
+  type Mode,
+  type Theme,
+} from '@dotm4x/ui-themes/theme'
 import {
   type ReactElement,
   useEffect,
@@ -34,21 +34,21 @@ import {
   useSyncExternalStore,
 } from 'react'
 
-import type { TToken } from '#/components/token-reference/tokens.js'
+import type { Token } from '#/components/token-reference/tokens.ts'
 
-import { Canvas, type TView } from './canvas.js'
-import { ContrastBadge } from './contrast-badge.js'
-import { ExportSheet } from './export-sheet.js'
-import { historyReducer, startHistory } from './history.js'
-import { ImportDialog } from './import-dialog.js'
-import { Panel } from './panel.js'
-import { useGoogleFonts } from './use-google-fonts.js'
-import { useSmoothChange } from './use-smooth-change.js'
-import { ViewPicker } from './view-picker.js'
+import { Canvas, type View } from './canvas.tsx'
+import { ContrastBadge } from './contrast-badge.tsx'
+import { ExportSheet } from './export-sheet.tsx'
+import { historyReducer, startHistory } from './history.ts'
+import { ImportDialog } from './import-dialog.tsx'
+import { Panel } from './panel.tsx'
+import { useGoogleFonts } from './use-google-fonts.ts'
+import { useSmoothChange } from './use-smooth-change.ts'
+import { ViewPicker } from './view-picker.tsx'
 
 import './theme-editor.css'
 
-const storageKey = 'frontier-theme-editor'
+const storageKey = 'm4x-theme-editor'
 
 const narrowQuery = '(max-width: 60rem)'
 
@@ -74,7 +74,7 @@ function useNarrow(): boolean {
  * The themes to open with, oldest first: the saved one, then the one the address holds. So a shared
  * or catalogue theme leaves the visitor's own one step back.
  */
-function restore(): readonly TTheme[] {
+function restore(): readonly Theme[] {
   const shared = /#theme=(.+)$/.exec(window.location.hash)?.[1]
   let saved: string | null = null
 
@@ -91,15 +91,22 @@ function restore(): readonly TTheme[] {
 
   return [saved, shared]
     .map((text) => (text ? decodeTheme(text) : undefined))
-    .filter(Boolean) as TTheme[]
+    .filter(Boolean) as Theme[]
 }
 
 /** Builds a theme, shows it on real components, and writes its stylesheet. */
-export function ThemeEditor({ tokens }: { tokens: readonly TToken[] }): ReactElement {
+/** A minified stylesheet writes `360ms` as `.36s`; the editor's sliders count in milliseconds. */
+function asWritten(name: string, value: string): string {
+  return name.includes('duration') && /\ds$/.test(value) && !value.endsWith('ms')
+    ? `${String(Number.parseFloat(value) * 1000)}ms`
+    : value
+}
+
+export function ThemeEditor({ tokens }: { tokens: readonly Token[] }): ReactElement {
   const [history, dispatch] = useReducer(historyReducer, emptyTheme, startHistory)
   const theme = history.present
-  const [mode, setMode] = useState<TMode>('light')
-  const [view, setView] = useState<TView>('cards')
+  const [mode, setMode] = useState<Mode>('light')
+  const [view, setView] = useState<View>('cards')
   const [computed, setComputed] = useState<{ [token: string]: string }>({})
   const stage = useRef<HTMLDivElement>(null)
   const restored = useRef(false)
@@ -108,7 +115,7 @@ export function ThemeEditor({ tokens }: { tokens: readonly TToken[] }): ReactEle
   const smooth = useSmoothChange(stage)
   useGoogleFonts(theme.shared)
 
-  const change = (next: TTheme) => {
+  const change = (next: Theme) => {
     smooth()
     dispatch({ type: 'change', theme: next, at: Date.now() })
   }
@@ -129,7 +136,9 @@ export function ThemeEditor({ tokens }: { tokens: readonly TToken[] }): ReactEle
       if (stage.current) {
         const style = getComputedStyle(stage.current)
         setComputed(
-          Object.fromEntries(tokens.map(({ name }) => [name, style.getPropertyValue(name).trim()])),
+          Object.fromEntries(
+            tokens.map(({ name }) => [name, asWritten(name, style.getPropertyValue(name).trim())]),
+          ),
         )
       }
 
@@ -181,7 +190,7 @@ export function ThemeEditor({ tokens }: { tokens: readonly TToken[] }): ReactEle
   )
 
   const controls = (
-    <ScrollArea className="theme-editor__panel">
+    <ScrollArea className="theme-editor__panel" scrollbar="vertical">
       <div className="theme-editor__panel-body">
         <Panel
           mode={mode}
@@ -200,12 +209,12 @@ export function ThemeEditor({ tokens }: { tokens: readonly TToken[] }): ReactEle
   const preview = (
     <div className="theme-editor__canvas">
       {/* Keyed by the view, so each one starts fitted. */}
-      <InfiniteCanvas.Root key={view} aria-label="Preview canvas" fitOnMount>
+      <InfiniteCanvas key={view} aria-label="Preview canvas" fitOnMount>
         {/* The paper and its dots take the theme; the controls stay part of the tool. */}
         <InfiniteCanvas.Background
           className="theme-editor__paper"
           data-mode={mode}
-          data-theme="frontier"
+          data-theme="m4x"
           style={{ ...theme.shared, ...theme[mode] }}
         />
         <InfiniteCanvas.Content className="theme-editor__board">
@@ -213,14 +222,14 @@ export function ThemeEditor({ tokens }: { tokens: readonly TToken[] }): ReactEle
             ref={stage}
             className="theme-editor__stage theme-editor__frame"
             data-mode={mode}
-            data-theme="frontier"
+            data-theme="m4x"
             style={{ ...theme.shared, ...theme[mode] }}
           >
             <Canvas view={view} />
           </div>
         </InfiniteCanvas.Content>
         <InfiniteCanvas.Controls />
-      </InfiniteCanvas.Root>
+      </InfiniteCanvas>
     </div>
   )
 
@@ -228,7 +237,7 @@ export function ThemeEditor({ tokens }: { tokens: readonly TToken[] }): ReactEle
     <div className="theme-editor">
       <div className="theme-editor__bar">
         <Toolbar aria-label="Theme" className="theme-editor__toolbar">
-          <Select.Root
+          <Select
             value={presets.some((preset) => preset.name === theme.name) ? theme.name : null}
             onValueChange={(name) => {
               const preset = presets.find((item) => item.name === name)
@@ -251,7 +260,7 @@ export function ThemeEditor({ tokens }: { tokens: readonly TToken[] }): ReactEle
                 ))}
               </Select.List>
             </Select.Content>
-          </Select.Root>
+          </Select>
           {icon('Random', <Dice />, () => {
             change(shuffled('mine', Math.random))
           })}
@@ -287,7 +296,13 @@ export function ThemeEditor({ tokens }: { tokens: readonly TToken[] }): ReactEle
         <div className="theme-editor__actions">
           <SegmentedControl
             aria-label="Mode"
-            options={[
+            size="small"
+            value={mode}
+            onValueChange={(next) => {
+              setMode(next)
+            }}
+          >
+            {[
               {
                 label: (
                   <>
@@ -306,13 +321,12 @@ export function ThemeEditor({ tokens }: { tokens: readonly TToken[] }): ReactEle
                 ),
                 value: 'dark',
               },
-            ]}
-            size="small"
-            value={mode}
-            onChange={(next) => {
-              setMode(next)
-            }}
-          />
+            ].map(({ label, ...option }) => (
+              <SegmentedControl.Item key={option.value} {...option}>
+                {label}
+              </SegmentedControl.Item>
+            ))}
+          </SegmentedControl>
           <ContrastBadge computed={computed} />
           <ImportDialog onChange={change} />
           <ExportSheet theme={theme} onChange={change} />
@@ -325,7 +339,7 @@ export function ThemeEditor({ tokens }: { tokens: readonly TToken[] }): ReactEle
           {controls}
         </div>
       ) : (
-        <Resizable.Root className="theme-editor__split">
+        <Resizable className="theme-editor__split">
           <Resizable.Panel defaultSize="400px" maxSize="560px" minSize="320px">
             {controls}
           </Resizable.Panel>
@@ -333,7 +347,7 @@ export function ThemeEditor({ tokens }: { tokens: readonly TToken[] }): ReactEle
           <Resizable.Panel>
             <div className="theme-editor__view">{preview}</div>
           </Resizable.Panel>
-        </Resizable.Root>
+        </Resizable>
       )}
     </div>
   )

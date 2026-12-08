@@ -1,0 +1,39 @@
+---
+title: Ripple
+description: Water where drops fall, and every press leaves waves.
+tags: [background]
+---
+
+## Usage
+
+```tsx
+import { RippleBackground } from '@dotm4x/ui'
+
+export function Hero() {
+  return (
+    <RippleBackground>
+      <h1>Your content</h1>
+    </RippleBackground>
+  )
+}
+```
+
+Press anywhere on it to drop something in.
+
+## Examples
+
+### Default
+
+The content sits over the background and stays usable.
+
+<Demo name="default" />
+
+### Options
+
+Rain only: the pointer is left alone.
+
+<Demo name="options" />
+
+## API
+
+<ApiProps of="RippleBackground" />

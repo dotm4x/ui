@@ -1,0 +1,46 @@
+import {
+  PaginationFirst,
+  PaginationLast,
+  PaginationNext,
+  PaginationPrevious,
+} from './parts/controls.js'
+import { PaginationItems } from './parts/items.js'
+import { PaginationRoot } from './parts/root.js'
+import type { PaginationProps } from './types.js'
+
+import './pagination.css'
+
+export type {
+  PaginationControlProps,
+  PaginationItemsProps,
+  PaginationProps,
+  PaginationSize,
+} from './types.js'
+
+export interface PaginationComponent extends React.ForwardRefExoticComponent<
+  PaginationProps & React.RefAttributes<HTMLElement>
+> {
+  /** Renders the button that jumps directly to the first page. */
+  First: typeof PaginationFirst
+  /** Renders the button that moves to the previous page. */
+  Previous: typeof PaginationPrevious
+  /**
+   * The numbered pages around the current page, with ellipses for omitted
+   * pages. The current page is marked with `aria-current` and tracked by a
+   * single animated indicator.
+   */
+  Items: typeof PaginationItems
+  /** Renders the button that moves to the next page. */
+  Next: typeof PaginationNext
+  /** Renders the button that jumps directly to the last page. */
+  Last: typeof PaginationLast
+}
+
+/** Page navigation for a controlled page. Compound: compose `Pagination.Items` with the page controls. */
+export const Pagination: PaginationComponent = Object.assign(PaginationRoot, {
+  First: PaginationFirst,
+  Previous: PaginationPrevious,
+  Items: PaginationItems,
+  Next: PaginationNext,
+  Last: PaginationLast,
+})

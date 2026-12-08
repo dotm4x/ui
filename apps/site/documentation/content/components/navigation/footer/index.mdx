@@ -1,12 +1,13 @@
 ---
 title: Footer
 description: The bottom of a page, with the brand, groups of links, and the closing line.
+tags: [site footer, links]
 ---
 
 ## Usage
 
 ```tsx
-import { Footer } from '@rayscale/frontier'
+import { Footer } from '@dotm4x/ui'
 
 export function Example() {
   return (
@@ -28,13 +29,31 @@ export function Example() {
 
 Use a footer once per page, at the end. `Footer.Content` holds the brand and the sections of links, and `Footer.Bottom` holds the closing line, such as a license or legal links.
 
+## Anatomy
+
+```tsx
+<Footer>
+  <Footer.Content>
+    <Footer.Brand />
+    <Footer.Section>
+      <Footer.Heading />
+    </Footer.Section>
+  </Footer.Content>
+  <Footer.Bottom />
+</Footer>
+```
+
 ## Examples
 
 ### Default
 
+Compose it from the brand, the groups of links, and the closing line your page needs.
+
 <Demo name="default" />
 
 ### Transparent
+
+`transparent` drops the surface.
 
 <Demo name="transparent" />
 
@@ -44,16 +63,13 @@ Use a footer once per page, at the end. `Footer.Content` holds the brand and the
 
 <Demo name="headingLevel" />
 
-## API reference
+## Parts
 
 ### Footer
 
 Renders a `<footer>`. It accepts the attributes of a footer.
 
-| Prop          | Type        | Default | Description                                   |
-| ------------- | ----------- | ------- | --------------------------------------------- |
-| `transparent` | `boolean`   | `false` | Renders the footer without a background.      |
-| `children`    | `ReactNode` | —       | Usually `Footer.Content` and `Footer.Bottom`. |
+<ApiProps of="Footer" />
 
 ### Footer.Content
 
@@ -71,9 +87,7 @@ Holds a heading and a group of links. It renders a `<div>` and accepts its attri
 
 Renders the heading of a section.
 
-| Prop | Type                                                   | Default | Description        |
-| ---- | ------------------------------------------------------ | ------- | ------------------ |
-| `as` | `'h2' \| 'h3' \| 'h4' \| 'h5' \| 'h6' \| 'p' \| 'div'` | `'h2'`  | Element to render. |
+<ApiProps of="Footer.Heading" />
 
 ### Footer.Bottom
 

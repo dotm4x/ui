@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-arrow-right",
+  "description": "Goes right, in a square.",
+  "keywords": ["square arrow right", "right"],
+  "categories": ["arrows"],
+  "aliases": ["arrow-right-square"],
+  "useCases": []
+}

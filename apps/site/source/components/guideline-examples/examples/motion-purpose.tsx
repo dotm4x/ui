@@ -1,7 +1,7 @@
-import { SegmentedControl } from '@rayscale/frontier'
+import { SegmentedControl } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
-import type { TExampleProps } from '../types.js'
+import type { ExampleProps } from '../types.ts'
 
 const options = [
   { label: 'Day', value: 'day' },
@@ -14,18 +14,24 @@ const keyframes = `
 @media (prefers-reduced-motion: reduce) { [style*='guideline-pulse'] { animation: none !important; } }
 `
 
-export default function MotionPurpose({ side }: TExampleProps): ReactElement {
+export default function MotionPurpose({ side }: ExampleProps): ReactElement {
   return side === 'do' ? (
-    <SegmentedControl label="Period" options={options} defaultValue="week" />
+    <SegmentedControl label="Period" defaultValue="week">
+      {options.map(({ label, ...option }) => (
+        <SegmentedControl.Item key={option.value} {...option}>
+          {label}
+        </SegmentedControl.Item>
+      ))}
+    </SegmentedControl>
   ) : (
     <>
       <style>{keyframes}</style>
       <div
         style={{
           animation: 'guideline-pulse 1.6s ease-in-out infinite',
-          background: 'var(--frontier-color-surface-raised)',
-          border: '1px solid var(--frontier-color-border)',
-          borderRadius: 'var(--frontier-radius-md)',
+          background: 'var(--m4x-color-surface-raised)',
+          border: '1px solid var(--m4x-color-border)',
+          borderRadius: 'var(--m4x-radius-md)',
           padding: '20px 28px',
         }}
       >

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "shield",
+  "description": "Protection.",
+  "keywords": ["shield", "protect", "safe"],
+  "categories": ["security"],
+  "aliases": [],
+  "useCases": []
+}

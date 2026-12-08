@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "eject",
+  "description": "Ejects.",
+  "keywords": ["eject", "remove"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": []
+}

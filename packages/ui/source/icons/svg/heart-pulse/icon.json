@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "heart-pulse",
+  "description": "A heartbeat.",
+  "keywords": ["heart pulse", "health"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": []
+}

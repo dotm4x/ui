@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "keyboard-off",
+  "description": "Keyboard off.",
+  "keywords": ["keyboard off", "disabled"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": []
+}

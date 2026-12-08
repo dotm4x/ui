@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "rocket",
+  "description": "A launch.",
+  "keywords": ["rocket", "launch", "start"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": []
+}

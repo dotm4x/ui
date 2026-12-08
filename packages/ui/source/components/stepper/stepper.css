@@ -1,0 +1,219 @@
+@layer m4x {
+  .m4x-stepper {
+    --_indicator-size: calc(var(--m4x-spacing-6) + var(--m4x-spacing-1));
+    --_gap: var(--m4x-spacing-3);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-6);
+    /* Held to the room it has, so that the list scrolls instead of spilling out both sides. */
+    min-width: 0;
+    max-width: 100%;
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family);
+  }
+
+  .m4x-stepper[data-orientation='vertical'] {
+    flex-direction: row;
+    gap: var(--m4x-spacing-8);
+    align-items: flex-start;
+  }
+
+  .m4x-stepper__list {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Titles wrap, and a step is never narrower than its longest word. When the steps still do not
+     fit, the list scrolls instead of drawing one over another. The padding keeps the focus ring. */
+  .m4x-stepper[data-orientation='horizontal'] .m4x-stepper__list {
+    margin: calc(-1 * var(--m4x-spacing-1));
+    padding: var(--m4x-spacing-1);
+    overflow-x: auto;
+  }
+
+  .m4x-stepper[data-orientation='vertical'] .m4x-stepper__list {
+    flex: 0 0 auto;
+    flex-direction: column;
+  }
+
+  .m4x-stepper__item {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+  }
+
+  .m4x-stepper__item:last-child {
+    flex: 0 1 auto;
+  }
+
+  .m4x-stepper[data-orientation='vertical'] .m4x-stepper__item {
+    display: block;
+    flex: 0 0 auto;
+    padding-block-end: var(--m4x-spacing-6);
+  }
+
+  .m4x-stepper[data-orientation='vertical'] .m4x-stepper__item:last-child {
+    padding-block-end: 0;
+  }
+
+  .m4x-stepper__item:not(:last-child)::after {
+    content: '';
+    flex: 1 1 auto;
+    min-width: var(--m4x-spacing-8);
+    height: var(--m4x-border-width);
+    margin-inline: var(--_gap);
+    background: var(--m4x-color-border-strong);
+    transition: background-color var(--m4x-duration-base) var(--m4x-easing-standard);
+  }
+
+  .m4x-stepper[data-orientation='vertical'] .m4x-stepper__item:not(:last-child)::after {
+    position: absolute;
+    inset-block: calc(var(--_indicator-size) + var(--m4x-spacing-1)) var(--m4x-spacing-1);
+    inset-inline-start: calc((var(--_indicator-size) - var(--m4x-border-width)) / 2);
+    min-width: 0;
+    height: auto;
+    margin: 0;
+    width: var(--m4x-border-width);
+  }
+
+  .m4x-stepper__item[data-status='completed']:not(:last-child)::after {
+    background: var(--m4x-color-primary);
+  }
+
+  .m4x-stepper__step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr);
+    column-gap: var(--_gap);
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--m4x-radius-md);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+  }
+
+  button.m4x-stepper__step {
+    cursor: pointer;
+  }
+
+  button.m4x-stepper__step:focus-visible {
+    outline: var(--m4x-focus-width) solid var(--m4x-color-focus);
+    outline-offset: var(--m4x-focus-offset);
+  }
+
+  button.m4x-stepper__step:disabled {
+    color: var(--m4x-color-on-disabled);
+    cursor: not-allowed;
+  }
+
+  .m4x-stepper__indicator {
+    display: inline-flex;
+    grid-row: 1 / -1;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: var(--_indicator-size);
+    height: var(--_indicator-size);
+    border: var(--m4x-border-width-subtle) solid var(--m4x-color-border-strong);
+    border-radius: 50%;
+    background: var(--m4x-color-surface);
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-sm);
+    font-weight: var(--m4x-font-weight-medium);
+    line-height: 1;
+    transition:
+      background-color var(--m4x-duration-base) var(--m4x-easing-standard),
+      border-color var(--m4x-duration-base) var(--m4x-easing-standard),
+      color var(--m4x-duration-base) var(--m4x-easing-standard);
+  }
+
+  .m4x-stepper__indicator > :where(svg) {
+    width: var(--m4x-icon-size-inline);
+    height: var(--m4x-icon-size-inline);
+  }
+
+  .m4x-stepper__item[data-status='completed'] .m4x-stepper__indicator,
+  .m4x-stepper__item[data-status='current'] .m4x-stepper__indicator {
+    border-color: var(--m4x-color-primary);
+    background: var(--m4x-color-primary);
+    color: var(--m4x-color-on-primary);
+  }
+
+  .m4x-stepper__item[data-status='upcoming']
+    button.m4x-stepper__step:hover:not(:disabled)
+    .m4x-stepper__indicator {
+    background: var(--m4x-color-surface-hover);
+  }
+
+  button.m4x-stepper__step:disabled .m4x-stepper__indicator {
+    border-color: var(--m4x-color-border-disabled);
+    background: var(--m4x-color-disabled);
+    color: var(--m4x-color-on-disabled);
+  }
+
+  .m4x-stepper__title {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: var(--m4x-font-size-sm);
+    font-weight: var(--m4x-font-weight-medium);
+    line-height: var(--m4x-line-height-normal);
+  }
+
+  .m4x-stepper__item[data-status='upcoming'] .m4x-stepper__title {
+    color: var(--m4x-color-text-muted);
+  }
+
+  .m4x-stepper__description {
+    grid-column: 2;
+    grid-row: 3;
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-xs);
+    line-height: var(--m4x-line-height-normal);
+  }
+
+  .m4x-stepper__panel {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .m4x-stepper__panel[hidden] {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-stepper__indicator,
+    .m4x-stepper__item:not(:last-child)::after {
+      transition: none;
+    }
+  }
+
+  /* On a phone only the current step keeps its words in view; the others are still read out. */
+  @media (max-width: 30rem) {
+    .m4x-stepper[data-orientation='horizontal'] {
+      --_gap: var(--m4x-spacing-2);
+    }
+
+    .m4x-stepper[data-orientation='horizontal'] .m4x-stepper__item:not(:last-child)::after {
+      min-width: var(--m4x-spacing-3);
+    }
+
+    .m4x-stepper[data-orientation='horizontal']
+      .m4x-stepper__item:not([data-status='current'])
+      :is(.m4x-stepper__title, .m4x-stepper__description) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+}

@@ -1,4 +1,4 @@
-import { CopyButton } from '@rayscale/frontier'
+import { CopyButton } from '@dotm4x/ui'
 
 export default function Variants() {
   return (

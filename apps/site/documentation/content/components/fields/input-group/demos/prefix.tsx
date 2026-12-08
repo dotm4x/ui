@@ -1,4 +1,4 @@
-import { Button, Copy, Info, InputGroup } from '@rayscale/frontier'
+import { Button, Copy, Info, InputGroup } from '@dotm4x/ui'
 
 export default function Prefix() {
   return (
@@ -6,7 +6,7 @@ export default function Prefix() {
       <InputGroup.Addon>
         <InputGroup.Text>https://</InputGroup.Text>
       </InputGroup.Addon>
-      <InputGroup.Input placeholder="github.com/frontier" />
+      <InputGroup.Input placeholder="github.com/dotm4x" />
       <InputGroup.Addon align="end">
         <Button variant="ghost" size="icon-small" aria-label="More information">
           <Info aria-hidden="true" />

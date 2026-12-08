@@ -1,4 +1,4 @@
-import { Button, Callout, CheckCircle } from '@rayscale/frontier'
+import { Button, Callout, CheckCircle } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Dismissible() {
@@ -19,7 +19,7 @@ export default function Dismissible() {
 
   return (
     <Callout
-      tone="success"
+      variant="success"
       role="status"
       onDismiss={() => {
         setVisible(false)

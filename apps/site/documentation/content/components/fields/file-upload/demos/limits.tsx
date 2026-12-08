@@ -1,4 +1,4 @@
-import { FileUpload } from '@rayscale/frontier'
+import { FileUpload } from '@dotm4x/ui'
 import { useState } from 'react'
 
 function Uploader({
@@ -24,7 +24,7 @@ function Uploader({
       maxFiles={maxFiles}
       maxFileSize={maxFileSize}
       value={files}
-      onFilesChange={setFiles}
+      onValueChange={setFiles}
     >
       {mode === 'dropzone' || mode === 'media' ? <FileUpload.Dropzone /> : <FileUpload.Trigger />}
       <FileUpload.List>

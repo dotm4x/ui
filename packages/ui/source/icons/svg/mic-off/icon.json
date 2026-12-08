@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "mic-off",
+  "description": "Microphone off.",
+  "keywords": ["mic off", "mute"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": []
+}

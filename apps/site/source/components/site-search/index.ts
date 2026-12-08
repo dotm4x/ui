@@ -1,1 +1,1 @@
-export { SiteSearch } from './site-search.js'
+export { SiteSearch } from './site-search.tsx'

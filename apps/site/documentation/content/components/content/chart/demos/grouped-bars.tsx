@@ -1,4 +1,4 @@
-import { Chart } from '@rayscale/frontier'
+import { Chart } from '@dotm4x/ui'
 
 const data = [
   { day: 'Mon', visits: 120, signups: 24 },
@@ -12,7 +12,7 @@ const data = [
 
 export default function GroupedBars() {
   return (
-    <Chart.Root
+    <Chart
       data={data}
       xKey="day"
       config={{ visits: { label: 'Visits' }, signups: { label: 'Sign-ups' } }}
@@ -26,6 +26,6 @@ export default function GroupedBars() {
         <Chart.Bar dataKey="signups" />
         <Chart.Tooltip />
       </Chart.Plot>
-    </Chart.Root>
+    </Chart>
   )
 }

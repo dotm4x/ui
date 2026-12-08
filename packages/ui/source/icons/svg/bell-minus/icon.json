@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "bell-minus",
+  "description": "Removes a notification.",
+  "keywords": ["bell minus", "unsubscribe"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": []
+}

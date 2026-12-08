@@ -1,4 +1,4 @@
-import { Card } from '@rayscale/frontier'
+import { Card } from '@dotm4x/ui'
 
 export default function SemanticElement() {
   return (

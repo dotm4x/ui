@@ -1,12 +1,13 @@
 ---
 title: Input OTP
 description: A one-time code field that shows one character per slot.
+tags: [verification, code, pin, 2fa]
 ---
 
 ## Usage
 
 ```tsx
-import { InputOTP } from '@rayscale/frontier'
+import { InputOTP } from '@dotm4x/ui'
 
 export function Example() {
   return <InputOTP label="Verification code" />
@@ -18,6 +19,8 @@ An input OTP takes a short code, such as the one sent by email or text message. 
 ## Examples
 
 ### Default
+
+Typing moves to the next slot, and pasting a whole code fills them all at once.
 
 <Demo name="default" />
 
@@ -53,27 +56,17 @@ An error appears under the slots and marks the input invalid.
 
 ### Disabled and read only
 
+Disabled and read only codes.
+
 <Demo name="disabled" />
 
-## API reference
+## Parts
 
 ### InputOTP
 
 Renders one native `<input>` with a slot for each character, and an optional label, description, and error. It forwards its ref and the attributes of the input, except `children`, `maxLength`, `minLength`, `onChange`, `size`, and `type`. The table lists the props `InputOTP` adds or changes.
 
-| Prop            | Type                      | Default     | Description                                                                         |
-| --------------- | ------------------------- | ----------- | ----------------------------------------------------------------------------------- |
-| `description`   | `ReactNode`               | —           | Helper text linked to the input.                                                    |
-| `error`         | `ReactNode`               | —           | Error message linked to the input. It also marks the input invalid.                 |
-| `groups`        | `readonly number[]`       | —           | Characters in each group. The sizes must add up to `length`, or one group is shown. |
-| `invalid`       | `boolean`                 | `false`     | Marks the input invalid even when no error is shown.                                |
-| `label`         | `ReactNode`               | —           | Visible label linked to the input.                                                  |
-| `length`        | `number`                  | `6`         | Number of characters in the code. It must be a positive whole number.               |
-| `onValueChange` | `(value: string) => void` | —           | Called with the characters entered so far each time the code changes.               |
-| `onComplete`    | `(value: string) => void` | —           | Called with the complete code once every slot is filled.                            |
-| `pattern`       | `string`                  | `'^\\d+$'`  | Regular expression source that accepted characters must match.                      |
-| `value`         | `string`                  | —           | Code in controlled mode. Use `defaultValue` for uncontrolled mode.                  |
-| `inputMode`     | `string`                  | `'numeric'` | Keyboard shown on touch devices.                                                    |
+<ApiProps of="InputOTP" />
 
 ## Accessibility
 

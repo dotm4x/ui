@@ -1,4 +1,4 @@
-import { BottomNavigation, Home, Plus, Search, UserRound } from '@rayscale/frontier'
+import { BottomNavigation, Home, Plus, Search, UserRound } from '@dotm4x/ui'
 import { useRef } from 'react'
 
 const payments = ['Music', 'Design tool', 'Taxi', 'Notes', 'Flights', 'Hosting', 'Cloud', 'Films']

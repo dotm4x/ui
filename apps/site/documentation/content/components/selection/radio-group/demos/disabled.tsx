@@ -1,4 +1,4 @@
-import { RadioGroup } from '@rayscale/frontier'
+import { RadioGroup } from '@dotm4x/ui'
 
 export default function Disabled() {
   return (

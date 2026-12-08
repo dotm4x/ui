@@ -1,0 +1,14 @@
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/zoom-out/animation.js'
+import type { IconNode } from '../../types.js'
+
+const iconNode: IconNode = [
+  ['circle', { cx: 11, cy: 11, r: 7 }],
+  ['path', { d: 'M16 16l5 5' }],
+  ['path', { d: 'M8 11h6' }],
+]
+
+/**
+ * Makes smaller.
+ */
+export const ZoomOut = createAnimatedIcon({ name: 'ZoomOut', iconNode, ...ownMotion })

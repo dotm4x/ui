@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "bell-x",
+  "description": "A dismissed notification.",
+  "keywords": ["bell x", "notification"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": []
+}

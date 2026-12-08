@@ -3,27 +3,27 @@ import { join } from 'node:path'
 
 import type { ReactElement } from 'react'
 
-import { createHeading } from '#/components/documentation/documentation-heading.js'
+import { createHeading } from '#/components/documentation/documentation-heading.tsx'
 
-import { TokenList, type TTokenKind } from './token-list.js'
-import { readTokens, type TToken } from './tokens.js'
+import { type TokenKind, TokenList } from './token-list.tsx'
+import { readTokens, type Token } from './tokens.ts'
 
 import './token-reference.css'
 
 const GroupHeading = createHeading('h3')
 
-interface TGroup {
+interface Group {
   title: string
   note: string
   file: string
-  kind: TTokenKind
+  kind: TokenKind
   /** Keeps only some of the variables of the file. */
   only?: ((name: string) => boolean) | undefined
 }
 
-const isRole = (name: string) => name.startsWith('--frontier-color-')
+const isRole = (name: string) => name.startsWith('--m4x-color-')
 
-const groups: readonly TGroup[] = [
+const groups: readonly Group[] = [
   {
     title: 'Color roles',
     note: 'What components paint with, in light and dark. A theme sets every one of them.',
@@ -75,12 +75,12 @@ const groups: readonly TGroup[] = [
   { title: 'Layers', note: 'What stacks above what.', file: 'layers.css', kind: 'layer' },
 ]
 
-const tokensFolder = ['..', '..', 'packages', 'frontier', 'source', 'styles', 'tokens']
+const tokensFolder = ['..', '..', 'packages', 'ui', 'source', 'styles', 'tokens']
 
 /** Every variable of the styles, read from the package as the site is built. */
 export async function TokenReference(): Promise<ReactElement> {
   const loaded = await Promise.all(
-    groups.map(async (group): Promise<TGroup & { tokens: TToken[] }> => {
+    groups.map(async (group): Promise<Group & { tokens: Token[] }> => {
       const css = await readFile(join(process.cwd(), ...tokensFolder, group.file), 'utf8')
 
       return {

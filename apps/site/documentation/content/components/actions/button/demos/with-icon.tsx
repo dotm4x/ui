@@ -1,4 +1,4 @@
-import { ArrowRight, Button, Plus } from '@rayscale/frontier'
+import { ArrowRight, Button, Plus } from '@dotm4x/ui'
 
 export default function WithIcon() {
   return (

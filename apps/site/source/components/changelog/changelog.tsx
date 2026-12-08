@@ -5,13 +5,10 @@ import { evaluate } from '@mdx-js/mdx'
 import type { MDXComponents } from 'mdx/types'
 import type { ReactElement } from 'react'
 import * as runtime from 'react/jsx-runtime'
-import rehypeSlug from 'rehype-slug'
 import remarkGfm from 'remark-gfm'
 
-/** The changelog of the package, without its title and the commit each entry came from. */
-export function readableChangelog(markdown: string): string {
-  return markdown.replace(/^# .*\n/, '').replaceAll(/^- [0-9a-f]{7,40}: /gm, '- ')
-}
+import { parseChangelog } from './parse-changelog.ts'
+import { type Release, ReleaseTimeline } from './release-timeline.tsx'
 
 /** What changed in each version, read from the package as the site is built. */
 export async function Changelog({
@@ -19,14 +16,31 @@ export async function Changelog({
 }: {
   components: MDXComponents
 }): Promise<ReactElement> {
-  const file = join(process.cwd(), '..', '..', 'packages', 'frontier', 'CHANGELOG.md')
-  const source = readableChangelog(await readFile(file, 'utf8'))
-  const { default: Content } = await evaluate(source, {
-    ...runtime,
-    format: 'md',
-    rehypePlugins: [rehypeSlug],
-    remarkPlugins: [remarkGfm],
-  })
+  const library = join(process.cwd(), '..', '..', 'packages', 'ui')
+  const dates = JSON.parse(await readFile(join(library, 'release-dates.json'), 'utf8')) as {
+    [version: string]: string | undefined
+  }
+  const render = async (markdown: string): Promise<ReactElement> => {
+    const { default: Content } = await evaluate(markdown, {
+      ...runtime,
+      format: 'md',
+      remarkPlugins: [remarkGfm],
+    })
 
-  return <Content components={components} />
+    return <Content components={components} />
+  }
+
+  const releases: Release[] = await Promise.all(
+    parseChangelog(await readFile(join(library, 'CHANGELOG.md'), 'utf8')).map(
+      async ({ version, groups }) => ({
+        version,
+        date: dates[version],
+        groups: await Promise.all(
+          groups.map(async ({ kind, body }) => ({ kind, content: await render(body) })),
+        ),
+      }),
+    ),
+  )
+
+  return <ReleaseTimeline releases={releases} />
 }

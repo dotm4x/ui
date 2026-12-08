@@ -1,12 +1,13 @@
 ---
 title: Breadcrumb
 description: Shows where the current page sits in a hierarchy, with a link to every level above it.
+tags: [trail, path, hierarchy]
 ---
 
 ## Usage
 
 ```tsx
-import { Breadcrumb } from '@rayscale/frontier'
+import { Breadcrumb } from '@dotm4x/ui'
 
 export function Example() {
   return (
@@ -21,9 +22,22 @@ export function Example() {
 
 Use a breadcrumb on pages that sit several levels deep, so people can see where they are and go back up. List the items from the root to the current page, and mark the last one with `current`.
 
+## Anatomy
+
+```tsx
+<Breadcrumb>
+  <Breadcrumb.Item />
+  <Breadcrumb.Dropdown>
+    <Breadcrumb.DropdownItem />
+  </Breadcrumb.Dropdown>
+</Breadcrumb>
+```
+
 ## Examples
 
 ### Default
+
+Every level is a link except the last one, which marks the current page.
 
 <Demo name="default" />
 
@@ -45,36 +59,31 @@ Set `maxVisibleItems` to replace the middle items with a button that opens a men
 
 <Demo name="dropdown" />
 
-## API reference
+## Parts
 
 ### Breadcrumb
 
 Renders a `<nav>` that holds an ordered list. It accepts the attributes of a `<nav>`.
 
-| Prop              | Type        | Default | Description                                                                                                            |
-| ----------------- | ----------- | ------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `separator`       | `ReactNode` | chevron | Shown between the items, and hidden from assistive technology.                                                         |
-| `maxVisibleItems` | `number`    | —       | Collapses the middle items when there are more items than this. Values below 3 count as 3. Omit it to show every item. |
-| `children`        | `ReactNode` | —       | `Breadcrumb.Item` and `Breadcrumb.Dropdown` entries, from the root to the current page.                                |
+<ApiProps of="Breadcrumb" />
 
 ### Breadcrumb.Item
 
 Renders one level of the trail.
 
-| Prop       | Type        | Default | Description                                                    |
-| ---------- | ----------- | ------- | -------------------------------------------------------------- |
-| `href`     | `string`    | —       | Destination of the item. An item without one is shown as text. |
-| `current`  | `boolean`   | `false` | Marks the item as the current page. It is not a link.          |
-| `children` | `ReactNode` | —       | Label of the item.                                             |
+<ApiProps of="Breadcrumb.Item" />
 
 ### Breadcrumb.Dropdown
 
 Renders an item that opens a menu of destinations.
 
-| Prop    | Type                                            | Default | Description                            |
-| ------- | ----------------------------------------------- | ------- | -------------------------------------- |
-| `label` | `ReactNode`                                     | —       | Label of the item that opens the menu. |
-| `items` | `readonly { label: ReactNode; href: string }[]` | —       | The destinations in the menu.          |
+<ApiProps of="Breadcrumb.Dropdown" />
+
+### Breadcrumb.DropdownItem
+
+One destination of the menu.
+
+<ApiProps of="Breadcrumb.DropdownItem" />
 
 ## Accessibility
 

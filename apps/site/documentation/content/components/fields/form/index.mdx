@@ -1,12 +1,13 @@
 ---
 title: Form
 description: A native form with the styles of the system, which leaves validation and submission to the browser.
+tags: [validation, submit]
 ---
 
 ## Usage
 
 ```tsx
-import { Button, Form, Input } from '@rayscale/frontier'
+import { Button, Form, Input } from '@dotm4x/ui'
 
 export function Example() {
   return (
@@ -24,6 +25,8 @@ export function Example() {
 
 ### Default
 
+Submitting checks the required fields first, and the browser points to the one that needs attention.
+
 <Demo name="default" />
 
 ### Browser validation
@@ -32,7 +35,7 @@ Native attributes such as `required`, `type`, `min`, and `max` validate the form
 
 <Demo name="validation" />
 
-## API reference
+## Parts
 
 ### Form
 

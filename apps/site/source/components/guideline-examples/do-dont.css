@@ -1,34 +1,34 @@
-@layer frontier {
+@layer m4x {
   .do-dont {
     display: grid;
-    gap: var(--frontier-spacing-4);
+    gap: var(--m4x-spacing-4);
   }
 
   .do-dont__pair {
     display: grid;
-    gap: var(--frontier-spacing-4);
+    gap: var(--m4x-spacing-4);
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   }
 
   .do-dont__card {
     display: flex;
     flex-direction: column;
-    gap: var(--frontier-spacing-3);
+    gap: var(--m4x-spacing-3);
     box-sizing: border-box;
-    padding: var(--frontier-spacing-4);
-    border: var(--frontier-border-width) solid var(--_do-dont-border);
-    border-radius: var(--frontier-radius-lg);
-    background: var(--frontier-color-surface);
+    padding: var(--m4x-spacing-4);
+    border: var(--m4x-border-width) solid var(--_do-dont-border);
+    border-radius: var(--m4x-radius-lg);
+    background: var(--m4x-color-surface);
   }
 
   .do-dont__card--do {
-    --_do-dont-border: var(--frontier-color-success-border);
-    --_do-dont-accent: var(--frontier-color-success);
+    --_do-dont-border: var(--m4x-color-success-border);
+    --_do-dont-accent: var(--m4x-color-success);
   }
 
   .do-dont__card--dont {
-    --_do-dont-border: var(--frontier-color-danger-border);
-    --_do-dont-accent: var(--frontier-color-danger);
+    --_do-dont-border: var(--m4x-color-danger-border);
+    --_do-dont-accent: var(--m4x-color-danger);
   }
 
   .do-dont__card--dont {
@@ -38,31 +38,31 @@
   .do-dont__label {
     display: inline-flex;
     align-items: center;
-    gap: var(--frontier-spacing-2);
+    gap: var(--m4x-spacing-2);
     margin: 0;
     color: var(--_do-dont-accent);
-    font-size: var(--frontier-font-size-sm);
-    font-weight: var(--frontier-font-weight-semibold);
+    font-size: var(--m4x-font-size-sm);
+    font-weight: var(--m4x-font-weight-semibold);
   }
 
   .do-dont__preview {
     display: flex;
     flex: 1;
     flex-wrap: wrap;
-    gap: var(--frontier-spacing-3);
+    gap: var(--m4x-spacing-3);
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
     min-block-size: 8rem;
-    padding: var(--frontier-spacing-4);
-    border-radius: var(--frontier-radius-md);
-    background: var(--frontier-color-surface-sunken);
+    padding: var(--m4x-spacing-4);
+    border-radius: var(--m4x-radius-md);
+    background: var(--m4x-color-surface-sunken);
   }
 
   .do-dont__caption {
     margin: 0;
-    color: var(--frontier-color-text);
-    font-size: var(--frontier-font-size-sm);
-    line-height: var(--frontier-line-height-normal);
+    color: var(--m4x-color-text);
+    font-size: var(--m4x-font-size-sm);
+    line-height: var(--m4x-line-height-normal);
   }
 }

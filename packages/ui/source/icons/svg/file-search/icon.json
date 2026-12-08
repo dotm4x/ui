@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "file-search",
+  "description": "Searches a file.",
+  "keywords": ["file search", "find"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": []
+}

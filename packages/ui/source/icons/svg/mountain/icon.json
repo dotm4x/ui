@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "mountain",
+  "description": "A mountain.",
+  "keywords": ["mountain", "peak"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": []
+}

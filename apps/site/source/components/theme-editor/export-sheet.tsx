@@ -1,20 +1,20 @@
 'use client'
 
-import { encodeTheme, toCss, toThemeName, type TTheme } from '@frontier/themes/theme'
-import { Button, CopyButton, Input, Sheet, Upload } from '@rayscale/frontier'
+import { Button, CopyButton, Input, Sheet, Upload } from '@dotm4x/ui'
+import { encodeTheme, type Theme, toCss, toThemeName } from '@dotm4x/ui-themes/theme'
 import { type ReactElement, useState } from 'react'
 
-import { HighlightedCode } from '#/components/documentation/highlighted-code.js'
+import { HighlightedCode } from '#/components/documentation/highlighted-code.tsx'
 
-import { downloadCss } from './download.js'
+import { downloadCss } from './download.ts'
 
 /** The stylesheet of the theme: copy, download, or share. */
 export function ExportSheet({
   theme,
   onChange,
 }: {
-  theme: TTheme
-  onChange: (theme: TTheme) => void
+  theme: Theme
+  onChange: (theme: Theme) => void
 }): ReactElement {
   const [open, setOpen] = useState(false)
   const css = toCss(theme)

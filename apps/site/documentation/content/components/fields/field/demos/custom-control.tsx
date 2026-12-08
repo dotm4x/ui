@@ -1,8 +1,8 @@
-import { Field } from '@rayscale/frontier'
+import { Field } from '@dotm4x/ui'
 
 export default function CustomControl() {
   return (
-    <Field.Root>
+    <Field>
       <Field.Label>Message</Field.Label>
       <Field.Box>
         <Field.Control render={<textarea rows={3} />} placeholder="Write a message" />
@@ -10,6 +10,6 @@ export default function CustomControl() {
       <Field.Description>
         Use the render prop to put another element in the control.
       </Field.Description>
-    </Field.Root>
+    </Field>
   )
 }

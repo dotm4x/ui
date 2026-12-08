@@ -21,7 +21,7 @@ export function googleFamily(value: string): string | undefined {
 /** The stylesheets of the Google families a theme uses. */
 export function googleFontUrls(values: { [token: string]: string }): readonly string[] {
   const families = Object.entries(values).flatMap(([token, value]) =>
-    token.startsWith('--frontier-font-family') ? (googleFamily(value) ?? []) : [],
+    token.startsWith('--m4x-font-family') ? (googleFamily(value) ?? []) : [],
   )
 
   // The first version of the API skips a weight a family does not have, instead of failing.

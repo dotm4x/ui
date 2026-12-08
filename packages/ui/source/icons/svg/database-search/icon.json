@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "database-search",
+  "description": "Searches data.",
+  "keywords": ["database search", "query"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": []
+}

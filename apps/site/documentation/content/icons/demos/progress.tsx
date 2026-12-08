@@ -1,4 +1,4 @@
-import { Button, LoaderCircle } from '@rayscale/frontier'
+import { Button, LoaderCircle } from '@dotm4x/ui'
 
 export default function Progress() {
   return (

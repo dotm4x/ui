@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "spell-check",
+  "description": "Checks spelling.",
+  "keywords": ["spell check", "proofread"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": []
+}

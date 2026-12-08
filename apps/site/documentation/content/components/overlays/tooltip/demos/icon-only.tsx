@@ -1,4 +1,4 @@
-import { Button, Plus, Tooltip } from '@rayscale/frontier'
+import { Button, Plus, Tooltip } from '@dotm4x/ui'
 
 export default function IconOnly() {
   return (

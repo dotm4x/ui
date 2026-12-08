@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "external-link",
+  "description": "Opens somewhere else.",
+  "keywords": ["external link", "open", "new tab"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": []
+}

@@ -1,4 +1,4 @@
-import { DatePicker } from '@rayscale/frontier'
+import { DatePicker } from '@dotm4x/ui'
 
 export default function Format() {
   return (

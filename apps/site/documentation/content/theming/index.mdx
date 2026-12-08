@@ -1,13 +1,13 @@
 ---
 title: Theming
-description: Give the interface your own look with a theme, without changing how it works.
+description: Make it look like yours.
 order: 15
 icon: palette
 ---
 
-Frontier is theme first. The [design language](/documentation/guidelines) says what every interface does, and a theme decides what it looks like. Change the theme and nothing works differently.
+**A theme changes the look, and everything keeps working the same.** What stays fixed is written in the [guidelines](/documentation/guidelines).
 
-<Callout>[Open the theme editor](/themes/editor)</Callout>
+<Action href="/themes/editor">Open the theme editor</Action>
 
 ## Choose a theme
 
@@ -22,7 +22,7 @@ The [theme editor](/themes/editor) starts from any theme. Pick the accent, typef
 Import the stylesheet of the theme after the styles of the package, and name the theme on the root or on any region.
 
 ```tsx
-import '@rayscale/frontier/styles.css'
+import '@dotm4x/ui/styles.css'
 import './acme.css'
 ```
 
@@ -30,7 +30,7 @@ import './acme.css'
 <html data-theme="acme" data-mode="dark"></html>
 ```
 
-Both attributes go on the same element. `data-theme="frontier"` brings the default theme back inside a region.
+Both attributes go on the same element. `data-theme="m4x"` brings the default theme back inside a region.
 
 ## What a theme decides
 
@@ -45,11 +45,11 @@ A theme states only what it changes and inherits the rest. A color it changes is
 | Shadows and motion           | Behavior, and reduced motion  |
 | The look of focus            | Focus that can always be seen |
 
-See [Themes](/documentation/guidelines/foundations/themes) in the guidelines, and [the Frontier theme](/documentation/guidelines/foundations/frontier), the default one.
+See [Themes](/documentation/guidelines/foundations/themes) in the guidelines, and [the dotm4x/ui theme](/documentation/guidelines/foundations/dotm4x), the default one.
 
 ## Your own styles
 
-The styles of the package are in the `frontier` cascade layer, so a rule of yours in no layer wins over them without more specificity.
+The styles of the package are in the `m4x` cascade layer, so a rule of yours in no layer wins over them without more specificity.
 
 ## Reference for developers
 

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "panel-top-inactive",
+  "description": "A top panel that is off.",
+  "keywords": ["panel top inactive", "sidebar", "disabled"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": []
+}

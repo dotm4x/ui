@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "subscript",
+  "description": "Subscript.",
+  "keywords": ["subscript", "math"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": []
+}

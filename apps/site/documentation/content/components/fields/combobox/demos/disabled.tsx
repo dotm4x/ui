@@ -1,4 +1,4 @@
-import { Combobox } from '@rayscale/frontier'
+import { Combobox } from '@dotm4x/ui'
 
 const fruit = [
   { value: 'apple', label: 'Apple' },
@@ -12,8 +12,9 @@ const fruit = [
 export default function Disabled() {
   return (
     <Combobox items={fruit} disabled defaultValue="lemon">
-      <Combobox.Input label="Fruit" />
-      <Combobox.Trigger />
+      <Combobox.Input label="Fruit">
+        <Combobox.Trigger />
+      </Combobox.Input>
       <Combobox.Content>
         <Combobox.List />
       </Combobox.Content>

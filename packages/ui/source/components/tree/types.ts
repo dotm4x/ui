@@ -1,0 +1,52 @@
+import type { HTMLAttributes, ReactNode } from 'react'
+
+/** A node in a navigation tree. */
+export interface TreeNode {
+  /** Unique, stable identifier used for state and keyboard focus. */
+  id: string
+  /** Visible label. */
+  label: ReactNode
+  /** Optional destination. Leaves with an href render as native links. */
+  href?: string | undefined
+  /** Optional icon displayed before the label. */
+  icon?: ReactNode | undefined
+  /** Nested destinations. Presence makes the node a disclosure branch. */
+  children?: TreeNode[] | undefined
+  /**
+   * Prevents interaction with the node.
+   * @default `false`
+   */
+  disabled?: boolean | undefined
+  /** Plain text used for typeahead when the label is not a string. */
+  textValue?: string | undefined
+}
+
+export type TreeProps = Omit<HTMLAttributes<HTMLUListElement>, 'children'> & {
+  /** Top-level nodes. */
+  items: TreeNode[]
+  /** Current destination, matched against `TreeNode.id`. */
+  activeId?: string | undefined
+  /** Expanded node ids in controlled mode. */
+  expandedIds?: string[] | undefined
+  /** Initial expanded node ids in uncontrolled mode. */
+  defaultExpandedIds?: string[] | undefined
+  /** Called whenever a branch is expanded or collapsed. */
+  onExpandedChange?: ((ids: string[]) => void) | undefined
+  /**
+   * Expands the ancestors of `activeId`. Defaults to `true`.
+   * @default `true`
+   */
+  autoExpandActive?: boolean | undefined
+  /**
+   * Enables tooltips for icon-only presentation. `Sidebar.Tree` sets it from
+   * the sidebar's collapsed state.
+   * @default `false`
+   */
+  compact?: boolean | undefined
+  /** Called when a link destination is activated. */
+  onNavigate?: ((node: TreeNode) => void) | undefined
+  /** Called when a branch is clicked in compact mode. */
+  onCompactBranchClick?: (() => void) | undefined
+  /** Called when an action leaf without an href is activated. */
+  onAction?: ((node: TreeNode) => void) | undefined
+}

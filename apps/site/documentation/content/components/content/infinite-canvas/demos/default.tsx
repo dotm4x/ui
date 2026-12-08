@@ -1,8 +1,8 @@
-import { Button, Card, InfiniteCanvas } from '@rayscale/frontier'
+import { Button, Card, InfiniteCanvas } from '@dotm4x/ui'
 
 export default function Default() {
   return (
-    <InfiniteCanvas.Root style={{ height: '22rem' }}>
+    <InfiniteCanvas style={{ height: '22rem' }}>
       <InfiniteCanvas.Background />
       <InfiniteCanvas.Content>
         <Card style={{ margin: '2rem', padding: '1.5rem' }}>
@@ -10,6 +10,6 @@ export default function Default() {
         </Card>
       </InfiniteCanvas.Content>
       <InfiniteCanvas.Controls />
-    </InfiniteCanvas.Root>
+    </InfiniteCanvas>
   )
 }

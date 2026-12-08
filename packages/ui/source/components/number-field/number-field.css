@@ -1,0 +1,24 @@
+@layer m4x {
+  .m4x-number-field {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The buttons sit close to the border, as part of the box. */
+  .m4x-number-field__box--sides,
+  .m4x-number-field__box--end {
+    gap: var(--m4x-spacing-1);
+    padding-inline: var(--m4x-spacing-1);
+  }
+
+  .m4x-number-field__box--end {
+    padding-inline-start: var(--m4x-spacing-3);
+  }
+
+  .m4x-number-field__box--sides .m4x-number-field {
+    text-align: center;
+  }
+
+  .m4x-number-field__button {
+    flex: none;
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "circle-alert",
+  "description": "An alert.",
+  "keywords": ["circle alert", "circle"],
+  "categories": ["status"],
+  "aliases": ["alert-circle", "circle-exclamation-point"],
+  "useCases": []
+}

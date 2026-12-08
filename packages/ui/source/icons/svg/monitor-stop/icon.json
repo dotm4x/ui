@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "monitor-stop",
+  "description": "Stops on a screen.",
+  "keywords": ["monitor stop", "display"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": []
+}

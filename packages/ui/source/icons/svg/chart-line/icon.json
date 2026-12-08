@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "chart-line",
+  "description": "A line chart.",
+  "keywords": ["chart line", "graph", "statistics"],
+  "categories": ["content"],
+  "aliases": ["line-chart"],
+  "useCases": []
+}

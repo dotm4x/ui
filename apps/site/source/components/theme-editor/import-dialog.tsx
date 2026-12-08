@@ -1,11 +1,11 @@
 'use client'
 
-import { fromCss, type TTheme } from '@frontier/themes/theme'
-import { Button, Dialog, Download, Textarea } from '@rayscale/frontier'
+import { Button, Dialog, Download, Textarea } from '@dotm4x/ui'
+import { fromCss, type Theme } from '@dotm4x/ui-themes/theme'
 import { type ReactElement, useState } from 'react'
 
 /** Takes a stylesheet somebody already has, to keep editing it. */
-export function ImportDialog({ onChange }: { onChange: (theme: TTheme) => void }): ReactElement {
+export function ImportDialog({ onChange }: { onChange: (theme: Theme) => void }): ReactElement {
   const [open, setOpen] = useState(false)
   const [pasted, setPasted] = useState('')
 

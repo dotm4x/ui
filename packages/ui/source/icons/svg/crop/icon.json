@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "crop",
+  "description": "Crops.",
+  "keywords": ["crop", "trim"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": []
+}

@@ -1,21 +1,21 @@
-import { googleFontUrls } from './google-fonts.js'
+import { googleFontUrls } from './google-fonts.ts'
 
 /**
- * A theme as the editor holds it: only the variables that differ from Frontier. Colors differ in
+ * A theme as the editor holds it: only the variables that differ from dotm4x/ui. Colors differ in
  * light and dark; everything else is shared by both modes.
  */
-export interface TTheme {
+export interface Theme {
   name: string
   light: { [token: string]: string }
   dark: { [token: string]: string }
   shared: { [token: string]: string }
 }
 
-export type TMode = 'dark' | 'light'
+export type Mode = 'dark' | 'light'
 
-export const emptyTheme: TTheme = { name: 'mine', light: {}, dark: {}, shared: {} }
+export const emptyTheme: Theme = { name: 'mine', light: {}, dark: {}, shared: {} }
 
-const prefix = '--frontier-'
+const prefix = '--m4x-'
 
 export function isColorToken(token: string): boolean {
   return token.startsWith(`${prefix}color-`)
@@ -38,7 +38,7 @@ function block(selector: string, values: { [token: string]: string }): string {
 }
 
 /** The stylesheet of a theme, to import after the styles of the package. */
-export function toCss(theme: TTheme): string {
+export function toCss(theme: Theme): string {
   const selector = `[data-theme='${toThemeName(theme.name)}']`
   const blocks = [
     block(selector, { ...theme.shared, ...theme.light }),
@@ -49,7 +49,7 @@ export function toCss(theme: TTheme): string {
   const imports = googleFontUrls(theme.shared).map((url) => `@import url('${url}');\n`)
 
   return blocks.length === 0
-    ? '/* Nothing differs from Frontier yet. */\n'
+    ? '/* Nothing differs from dotm4x/ui yet. */\n'
     : [...imports, ...blocks].join('\n')
 }
 
@@ -64,8 +64,8 @@ export function isSafeValue(value: string): boolean {
  * Reads a stylesheet back into a theme. Only variables of the system are taken, from the block
  * whose selector says dark or not.
  */
-export function fromCss(css: string): TTheme {
-  const theme: TTheme = { name: 'mine', light: {}, dark: {}, shared: {} }
+export function fromCss(css: string): Theme {
+  const theme: Theme = { name: 'mine', light: {}, dark: {}, shared: {} }
   const plain = css.replaceAll(/\/\*[\s\S]*?\*\//g, '')
 
   for (const [, selector = '', body = ''] of plain.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
@@ -76,7 +76,7 @@ export function fromCss(css: string): TTheme {
       theme.name = name
     }
 
-    for (const [, token = '', raw = ''] of body.matchAll(/(--frontier-[\w-]+)\s*:\s*([^;]+)/g)) {
+    for (const [, token = '', raw = ''] of body.matchAll(/(--m4x-[\w-]+)\s*:\s*([^;]+)/g)) {
       const value = raw.trim()
 
       if (isSafeValue(value)) {
@@ -91,11 +91,11 @@ export function fromCss(css: string): TTheme {
 }
 
 /** A theme as text for an address. */
-export function encodeTheme(theme: TTheme): string {
+export function encodeTheme(theme: Theme): string {
   return encodeURIComponent(toCss(theme))
 }
 
-export function decodeTheme(text: string): TTheme | undefined {
+export function decodeTheme(text: string): Theme | undefined {
   try {
     const theme = fromCss(decodeURIComponent(text))
     const size = [theme.light, theme.dark, theme.shared].flatMap(Object.keys).length
@@ -106,11 +106,11 @@ export function decodeTheme(text: string): TTheme | undefined {
   }
 }
 
-export type TRgb = readonly [number, number, number]
+export type Rgb = readonly [number, number, number]
 
 /** How much two colors stand apart, from 1 to 21, as WCAG measures it. */
-export function contrast(a: TRgb, b: TRgb): number {
-  const luminance = (color: TRgb) => {
+export function contrast(a: Rgb, b: Rgb): number {
+  const luminance = (color: Rgb) => {
     const [r, g, bl] = color.map((channel) => {
       const part = channel / 255
 

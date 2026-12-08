@@ -1,0 +1,29 @@
+---
+title: Reveal
+description: Text whose words come into focus one after another.
+tags: [animation, blur, entrance]
+---
+
+## Usage
+
+```tsx
+import { TextReveal } from '@dotm4x/ui'
+
+export function Example() {
+  return <TextReveal>A design system you can make your own.</TextReveal>
+}
+```
+
+It plays when it appears. Screen readers get the sentence at once.
+
+## Examples
+
+### Default
+
+The words come into focus one after another as they appear. Give it a new `key` to play it again, as the button does.
+
+<Demo name="default" />
+
+## API
+
+<ApiProps of="TextReveal" />

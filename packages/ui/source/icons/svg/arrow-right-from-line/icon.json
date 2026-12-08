@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "arrow-right-from-line",
+  "description": "Leaves a line to the right.",
+  "keywords": ["arrow right from line", "start"],
+  "categories": ["arrows"],
+  "aliases": [],
+  "useCases": []
+}

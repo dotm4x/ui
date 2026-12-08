@@ -1,0 +1,163 @@
+@layer m4x {
+  .m4x-image-zoom__trigger {
+    display: inline-block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--m4x-radius-md);
+    background: none;
+    color: inherit;
+    cursor: zoom-in;
+    font: inherit;
+    line-height: 0;
+  }
+
+  .m4x-image-zoom__trigger:focus-visible {
+    outline: var(--m4x-focus-width) solid var(--m4x-color-focus);
+    outline-offset: var(--m4x-focus-offset);
+  }
+
+  /* The image in the page stays where it is, empty, while its copy is over the screen. */
+  .m4x-image-zoom__trigger[data-active] > :where(img) {
+    visibility: hidden;
+  }
+
+  .m4x-image-zoom__backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--m4x-layer-overlay);
+    background-color: var(--m4x-color-overlay);
+    backdrop-filter: blur(var(--m4x-blur-medium));
+    /* Only the opacity changes. A blur that changes size is costly to draw, and it stutters. */
+    transition: opacity var(--m4x-duration-enter) var(--m4x-easing-standard);
+  }
+
+  .m4x-image-zoom__backdrop[data-starting-style],
+  .m4x-image-zoom__backdrop[data-ending-style] {
+    opacity: 0;
+  }
+
+  .m4x-image-zoom__backdrop[data-ending-style] {
+    transition-duration: var(--m4x-duration-exit);
+  }
+
+  .m4x-image-zoom {
+    /* The image leaves room for the toolbar above it and the caption under it, and it is never huge. */
+    --_max-inline: min(calc(100vw - var(--m4x-spacing-16)), 72rem);
+    --_max-block: min(calc(100dvh - var(--m4x-spacing-16) * 3 - var(--_extra-block, 0px)), 56rem);
+
+    position: fixed;
+    inset: 0;
+    z-index: var(--m4x-layer-overlay);
+    display: grid;
+    box-sizing: border-box;
+    padding-block-end: var(--_extra-block, 0px);
+    place-items: center;
+    overflow: hidden;
+    outline: none;
+    font-family: var(--m4x-font-family);
+    /* While it closes, the popup stays visible for as long as the image takes to fly back. */
+    transition: visibility var(--m4x-duration-exit);
+  }
+
+  .m4x-image-zoom[data-ending-style] {
+    visibility: hidden;
+  }
+
+  /* The frame carries the flight from the trigger to the middle of the screen, and back. */
+  .m4x-image-zoom__frame {
+    display: block;
+    line-height: 0;
+  }
+
+  /* The image itself carries the zoom. */
+  .m4x-image-zoom__image {
+    display: block;
+    inline-size: min(
+      var(--_natural-width, var(--_max-inline)),
+      var(--_max-inline),
+      calc(var(--_max-block) * var(--_ratio, 1))
+    );
+    max-block-size: var(--_max-block);
+    max-inline-size: var(--_max-inline);
+    block-size: auto;
+    border-radius: var(--m4x-radius-md);
+    /* The large shadow, drawn around what the picture paints, not around its box. A drop shadow
+       takes half the blur of a box shadow. */
+    filter: drop-shadow(0 2px 4px var(--m4x-color-shadow-strong));
+    cursor: zoom-in;
+    object-fit: contain;
+    touch-action: none;
+    user-select: none;
+    will-change: transform;
+    transition: transform var(--m4x-duration-medium) var(--m4x-easing-standard);
+  }
+
+  .m4x-image-zoom[data-zoomed] .m4x-image-zoom__image {
+    cursor: grab;
+  }
+
+  .m4x-image-zoom__image[data-dragging] {
+    cursor: grabbing;
+    transition: none;
+  }
+
+  .m4x-image-zoom__toolbar {
+    position: fixed;
+    inset-inline: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--m4x-spacing-1);
+    inline-size: fit-content;
+    margin-inline: auto;
+    padding: var(--m4x-spacing-1);
+    border-radius: var(--m4x-radius-field);
+    transition: opacity var(--m4x-duration-enter) var(--m4x-easing-standard);
+  }
+
+  .m4x-image-zoom__toolbar[data-placement='top'] {
+    inset-block-start: var(--m4x-spacing-4);
+  }
+
+  .m4x-image-zoom__toolbar[data-placement='bottom'] {
+    inset-block-end: var(--m4x-spacing-4);
+  }
+
+  .m4x-image-zoom__caption {
+    position: fixed;
+    inset-block-end: var(--m4x-spacing-4);
+    inset-inline: 0;
+    inline-size: fit-content;
+    max-inline-size: min(36rem, var(--_max-inline));
+    margin: 0 auto;
+    padding: var(--m4x-spacing-2) var(--m4x-spacing-4);
+    border-radius: var(--m4x-radius-lg);
+    font-size: var(--m4x-font-size-sm);
+    line-height: var(--m4x-line-height-relaxed);
+    text-align: center;
+    transition: opacity var(--m4x-duration-enter) var(--m4x-easing-standard);
+  }
+
+  .m4x-image-zoom[data-starting-style] .m4x-image-zoom__toolbar,
+  .m4x-image-zoom[data-ending-style] .m4x-image-zoom__toolbar,
+  .m4x-image-zoom[data-starting-style] .m4x-image-zoom__caption,
+  .m4x-image-zoom[data-ending-style] .m4x-image-zoom__caption {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-image-zoom,
+    .m4x-image-zoom__backdrop,
+    .m4x-image-zoom__image,
+    .m4x-image-zoom__toolbar,
+    .m4x-image-zoom__caption {
+      transition: none;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .m4x-image-zoom__backdrop {
+      backdrop-filter: none;
+    }
+  }
+}

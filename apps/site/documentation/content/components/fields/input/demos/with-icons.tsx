@@ -1,4 +1,4 @@
-import { AtSign, Input, Search } from '@rayscale/frontier'
+import { AtSign, Input, Search } from '@dotm4x/ui'
 
 export default function WithIcons() {
   return (

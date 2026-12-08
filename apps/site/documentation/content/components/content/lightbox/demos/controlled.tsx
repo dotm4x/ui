@@ -1,4 +1,4 @@
-import { Lightbox } from '@rayscale/frontier'
+import { Lightbox } from '@dotm4x/ui'
 import { useState } from 'react'
 
 const photos = [
@@ -57,14 +57,20 @@ const thumbnail = {
   width: '9rem',
   height: '6rem',
   objectFit: 'cover',
-  borderRadius: 'var(--frontier-radius-md)',
+  borderRadius: 'var(--m4x-radius-md)',
 } as const
 
 function Grid() {
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', maxWidth: '30rem' }}>
       {photos.map((photo) => (
-        <Lightbox.Trigger key={photo.id} value={photo.id}>
+        <Lightbox.Trigger
+          key={photo.id}
+          caption={photo.caption}
+          src={photo.src}
+          thumbnail={photo.thumbnail}
+          value={photo.id}
+        >
           <img alt={photo.alt} src={photo.thumbnail} style={thumbnail} />
         </Lightbox.Trigger>
       ))}
@@ -78,7 +84,7 @@ export default function Controlled() {
   return (
     <div style={{ display: 'grid', gap: '1rem', justifyItems: 'start' }}>
       <span>Shown picture: {value}</span>
-      <Lightbox items={photos} value={value} onValueChange={setValue}>
+      <Lightbox value={value} onValueChange={setValue}>
         <Grid />
         <Lightbox.Content />
       </Lightbox>

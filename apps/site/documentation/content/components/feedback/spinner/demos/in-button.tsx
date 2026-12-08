@@ -1,4 +1,4 @@
-import { Button, Spinner } from '@rayscale/frontier'
+import { Button, Spinner } from '@dotm4x/ui'
 
 export default function InButton() {
   return (

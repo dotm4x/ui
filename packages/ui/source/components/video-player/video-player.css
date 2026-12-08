@@ -1,0 +1,124 @@
+@layer m4x {
+  .m4x-video-player {
+    display: block;
+    container-type: inline-size;
+    inline-size: 100%;
+    overflow: hidden;
+    border-radius: var(--m4x-radius-lg);
+    background: var(--m4x-black);
+    aspect-ratio: 16 / 9;
+  }
+
+  .m4x-video-player > :where(video) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+  }
+
+  .m4x-video-player[data-fullscreen] {
+    border-radius: 0;
+    aspect-ratio: auto;
+  }
+
+  .m4x-video-player:not([data-controls]) {
+    cursor: none;
+  }
+
+  /* Captions drawn by the browser move above the controls while they show. */
+  .m4x-video-player[data-controls] > video::-webkit-media-text-track-container {
+    translate: 0 calc(-2 * var(--m4x-control-size-large));
+  }
+
+  .m4x-video-player .m4x-video-player__start {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    border-radius: var(--m4x-radius-full);
+  }
+
+  .m4x-video-player > .m4x-media__spinner {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    color: var(--m4x-white);
+    pointer-events: none;
+  }
+
+  .m4x-video-player > .m4x-media__error {
+    position: absolute;
+    inset: 0;
+    background: var(--m4x-color-overlay);
+    color: var(--m4x-white);
+  }
+
+  .m4x-video-player__controls {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline: 0;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--m4x-spacing-1);
+    padding: var(--m4x-spacing-8) var(--m4x-spacing-3) var(--m4x-spacing-2);
+    /* A shade that keeps the controls readable over any picture. */
+    background: linear-gradient(transparent, rgb(0 0 0 / 75%));
+    color: var(--m4x-color-text);
+    opacity: 0;
+    translate: 0 var(--m4x-spacing-2);
+    pointer-events: none;
+    transition:
+      opacity var(--m4x-duration-exit) var(--m4x-easing-standard),
+      translate var(--m4x-duration-exit) var(--m4x-easing-standard);
+  }
+
+  /* Keyboard focus inside keeps them on screen. */
+  .m4x-video-player__controls[data-visible],
+  .m4x-video-player__controls:has(:focus-visible) {
+    opacity: 1;
+    translate: 0 0;
+    pointer-events: auto;
+    transition-duration: var(--m4x-duration-enter);
+  }
+
+  /* Over a picture the handles are solid, so that they do not vanish into dark frames. */
+  .m4x-video-player__controls .m4x-media__seek-slider,
+  .m4x-video-player__controls .m4x-media__volume-slider {
+    --m4x-color-surface: var(--m4x-color-primary);
+  }
+
+  /* The seek bar takes a row of its own; composed controls follow it side by side. */
+  .m4x-video-player__controls > .m4x-media__timeline {
+    flex-basis: 100%;
+  }
+
+  .m4x-video-player__row {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--m4x-spacing-1);
+  }
+
+  .m4x-video-player__options {
+    display: flex;
+    align-items: center;
+    gap: var(--m4x-spacing-1);
+    margin-inline-start: auto;
+  }
+
+  /* A narrow player keeps what cannot be done by touching the picture. */
+  @container (inline-size < 32rem) {
+    .m4x-video-player__controls .m4x-media__seek,
+    .m4x-video-player__controls .m4x-media__volume {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-video-player__controls {
+      translate: none;
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,24 @@
+@layer m4x {
+  .m4x-text-rotate {
+    display: inline-grid;
+    vertical-align: bottom;
+  }
+
+  .m4x-text-rotate > span {
+    grid-area: 1 / 1;
+    transition:
+      opacity var(--m4x-duration-medium) var(--m4x-easing-standard),
+      filter var(--m4x-duration-medium) var(--m4x-easing-standard),
+      translate var(--m4x-duration-medium) var(--m4x-easing-standard);
+  }
+
+  .m4x-text-rotate > [aria-hidden='true'] {
+    opacity: 0;
+    filter: blur(4px);
+    translate: 0 0.6em;
+  }
+
+  .m4x-text-rotate > [data-past] {
+    translate: 0 -0.6em;
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "navigation-arrow-off",
+  "description": "Heading off.",
+  "keywords": ["navigation arrow off", "gps"],
+  "categories": ["navigation"],
+  "aliases": ["navigation-2-off", "navigation-off"],
+  "useCases": []
+}

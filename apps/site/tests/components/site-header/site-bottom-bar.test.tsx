@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { beforeEach, expect, it, vi } from 'vitest'
 
-import { SiteBottomBar } from '../../../source/components/site-header/site-bottom-bar.js'
+import { SiteBottomBar } from '../../../source/components/site-header/site-bottom-bar.tsx'
 
 const path = vi.hoisted(() => ({ value: '/' }))
 

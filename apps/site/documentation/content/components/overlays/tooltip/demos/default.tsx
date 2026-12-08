@@ -1,4 +1,4 @@
-import { Button, Tooltip } from '@rayscale/frontier'
+import { Button, Tooltip } from '@dotm4x/ui'
 
 export default function Default() {
   return (

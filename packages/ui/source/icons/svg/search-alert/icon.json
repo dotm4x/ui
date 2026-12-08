@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "search-alert",
+  "description": "A search problem.",
+  "keywords": ["search alert", "find"],
+  "categories": ["actions"],
+  "aliases": ["search-exclamation-point"],
+  "useCases": []
+}

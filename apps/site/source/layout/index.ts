@@ -1,1 +1,1 @@
-export * from './landing-layout.js'
+export * from './landing-layout.tsx'

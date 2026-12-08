@@ -1,0 +1,17 @@
+@layer m4x {
+  .m4x-text-typing__cursor {
+    display: inline-block;
+    inline-size: 0.08em;
+    block-size: 1em;
+    margin-inline-start: 0.08em;
+    vertical-align: -0.12em;
+    background: currentColor;
+    animation: m4x-text-typing-blink 1s steps(2, jump-none) infinite;
+  }
+
+  @keyframes m4x-text-typing-blink {
+    to {
+      opacity: 0;
+    }
+  }
+}

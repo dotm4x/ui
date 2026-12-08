@@ -1,0 +1,265 @@
+@layer m4x {
+  .m4x-model-viewer {
+    position: relative;
+    inline-size: 100%;
+    aspect-ratio: 4 / 3;
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family);
+    font-size: var(--m4x-font-size-sm);
+  }
+
+  /* A dialog shown inline: the looks the browser gives one are taken away. */
+  .m4x-model-viewer__stage {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: none;
+    block-size: 100%;
+    max-block-size: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: var(--m4x-border-width) solid var(--m4x-color-border);
+    border-radius: var(--m4x-radius-lg);
+    background: var(--m4x-color-surface-sunken);
+    color: inherit;
+  }
+
+  /* The full view has no box: the model floats over the page, which is dimmed and blurred. */
+  .m4x-model-viewer__stage:modal {
+    position: fixed;
+    inset: 0;
+    inline-size: 100vw;
+    block-size: 100dvh;
+    padding-block: var(--m4x-spacing-16);
+    overflow: hidden;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    outline: none;
+  }
+
+  .m4x-model-viewer__stage::backdrop {
+    background: var(--m4x-color-overlay);
+    backdrop-filter: blur(var(--m4x-blur-medium));
+    animation: m4x-model-viewer-dim var(--m4x-duration-enter) var(--m4x-easing-standard);
+  }
+
+  .m4x-model-viewer__stage[data-leaving]::backdrop {
+    animation: m4x-model-viewer-undim var(--m4x-duration-exit) var(--m4x-easing-standard) forwards;
+  }
+
+  /* Only the model: nothing frames it in the page. */
+  .m4x-model-viewer[data-appearance='plain'] > .m4x-model-viewer__stage:not(:modal) {
+    overflow: visible;
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .m4x-model-viewer[data-expand-on-click]
+    > .m4x-model-viewer__stage:not(:modal)
+    > .m4x-model-viewer__model {
+    cursor: zoom-in;
+  }
+
+  /* The box comes back softly when the full view closes. */
+  .m4x-model-viewer__stage:not(:modal) {
+    animation: m4x-model-viewer-frame var(--m4x-duration-base) var(--m4x-easing-standard);
+  }
+
+  /* It is fitted as the viewer fits the model, in whichever box it is over. */
+  .m4x-model-viewer__picture {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  .m4x-model-viewer__stage:modal > .m4x-model-viewer__picture {
+    inset-block-start: var(--m4x-spacing-16);
+    block-size: calc(100% - 2 * var(--m4x-spacing-16));
+  }
+
+  .m4x-model-viewer__keyboard {
+    position: absolute;
+    inset-block-start: var(--m4x-spacing-3);
+    inset-inline-end: var(--m4x-spacing-3);
+    border-radius: var(--m4x-radius-md);
+    background: var(--m4x-color-surface);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .m4x-model-viewer__keyboard:focus-within {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .m4x-model-viewer__model {
+    --poster-color: transparent;
+
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    background: transparent;
+  }
+
+  .m4x-model-viewer__loading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: var(--m4x-spacing-6);
+    pointer-events: none;
+  }
+
+  .m4x-model-viewer__loading > img {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+  }
+
+  .m4x-model-viewer__error {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--m4x-spacing-4);
+    background: var(--m4x-color-surface-sunken);
+    color: var(--m4x-color-danger);
+    text-align: center;
+  }
+
+  .m4x-model-viewer__controls {
+    position: absolute;
+    inset-block-end: var(--m4x-spacing-3);
+    inset-inline-end: var(--m4x-spacing-3);
+    display: flex;
+    gap: var(--m4x-spacing-1);
+    padding: var(--m4x-spacing-1);
+    border: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
+    border-radius: var(--m4x-radius-field);
+    background: var(--m4x-color-surface);
+    box-shadow: var(--m4x-shadow-sm);
+  }
+
+  .m4x-model-viewer .m4x-model-viewer__button {
+    border-radius: var(--m4x-radius-md);
+  }
+
+  .m4x-model-viewer .m4x-model-viewer__variants {
+    position: absolute;
+    inset-block-start: var(--m4x-spacing-3);
+    inset-inline-start: var(--m4x-spacing-3);
+    max-inline-size: calc(100% - 2 * var(--m4x-spacing-3));
+    overflow-x: auto;
+  }
+
+  .m4x-model-viewer .m4x-model-viewer__ar {
+    position: absolute;
+    inset-block-end: var(--m4x-spacing-3);
+    inset-inline-start: var(--m4x-spacing-3);
+    gap: var(--m4x-spacing-2);
+  }
+
+  .m4x-model-viewer__hotspot {
+    inline-size: var(--m4x-spacing-5);
+    block-size: var(--m4x-spacing-5);
+    padding: 0;
+    border: var(--m4x-border-width) solid var(--m4x-color-surface);
+    border-radius: var(--m4x-radius-full);
+    background: var(--m4x-color-primary);
+    box-shadow: var(--m4x-shadow-md);
+    cursor: pointer;
+    transition:
+      opacity var(--m4x-duration-base) var(--m4x-easing-standard),
+      scale var(--m4x-duration-base) var(--m4x-easing-spring);
+  }
+
+  .m4x-model-viewer__hotspot:hover {
+    scale: 1.2;
+  }
+
+  .m4x-model-viewer__hotspot:focus-visible {
+    outline: var(--m4x-focus-width) solid var(--m4x-color-focus);
+    outline-offset: var(--m4x-focus-offset);
+  }
+
+  /* A point on the far side of the model fades, and cannot be pressed. */
+  .m4x-model-viewer__hotspot:not([data-visible], [data-facing='always']) {
+    opacity: 0.15;
+    pointer-events: none;
+  }
+
+  .m4x-model-viewer__stage:modal > .m4x-model-viewer__controls,
+  .m4x-model-viewer__stage:modal > .m4x-model-viewer__variants {
+    animation: m4x-model-viewer-dim var(--m4x-duration-enter) var(--m4x-easing-standard);
+  }
+
+  /* In the full view the controls gather in the middle, away from the model. */
+  .m4x-model-viewer__stage:modal > .m4x-model-viewer__controls {
+    inset-block-end: var(--m4x-spacing-4);
+    inset-inline: 0;
+    inline-size: fit-content;
+    margin-inline: auto;
+  }
+
+  .m4x-model-viewer .m4x-model-viewer__stage:modal > .m4x-model-viewer__variants {
+    inset-block-start: var(--m4x-spacing-4);
+    inset-inline: 0;
+    inline-size: fit-content;
+    margin-inline: auto;
+  }
+
+  .m4x-model-viewer__stage[data-leaving] > .m4x-model-viewer__controls,
+  .m4x-model-viewer__stage[data-leaving] > .m4x-model-viewer__variants {
+    opacity: 0;
+    transition: opacity var(--m4x-duration-exit) var(--m4x-easing-standard);
+  }
+
+  @keyframes m4x-model-viewer-frame {
+    from {
+      border-color: transparent;
+      background-color: transparent;
+    }
+  }
+
+  @keyframes m4x-model-viewer-dim {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes m4x-model-viewer-undim {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .m4x-model-viewer__stage::backdrop {
+      backdrop-filter: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-model-viewer__stage,
+    .m4x-model-viewer__stage::backdrop,
+    .m4x-model-viewer__stage > * {
+      animation: none;
+    }
+
+    .m4x-model-viewer__hotspot {
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "landmark",
+  "description": "A bank.",
+  "keywords": ["landmark", "bank", "government"],
+  "categories": ["commerce"],
+  "aliases": ["university"],
+  "useCases": []
+}

@@ -1,0 +1,33 @@
+---
+title: Shine
+description: A band of light that sweeps across the content.
+tags: [effect, animation]
+---
+
+## Usage
+
+```tsx
+import { ShineEffect } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <ShineEffect>
+      <Card>Your content</Card>
+    </ShineEffect>
+  )
+}
+```
+
+It plays under the pointer, or on its own with `loop`. Match its corners to the content with `border-radius`.
+
+## Examples
+
+### Default
+
+The effect in a short example.
+
+<Demo name="default" />
+
+## API
+
+<ApiProps of="ShineEffect" />

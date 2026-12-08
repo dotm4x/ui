@@ -1,0 +1,28 @@
+@layer m4x {
+  .m4x-spring-effect {
+    position: relative;
+    display: inline-block;
+  }
+
+  .m4x-spring-effect__coil {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: visible;
+    fill: none;
+    stroke: var(--m4x-color-border-strong);
+    stroke-width: 2px;
+    pointer-events: none;
+  }
+
+  .m4x-spring-effect__content {
+    position: relative;
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .m4x-spring-effect__content:active {
+    cursor: grabbing;
+  }
+}

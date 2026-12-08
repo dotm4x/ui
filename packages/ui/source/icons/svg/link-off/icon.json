@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "link-off",
+  "description": "A broken link.",
+  "keywords": ["link off", "unlink"],
+  "categories": ["actions"],
+  "aliases": ["link-2-off", "link-horizontal-off", "unlink", "unlink-2"],
+  "useCases": []
+}

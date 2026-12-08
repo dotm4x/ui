@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "file-check",
+  "description": "A checked file.",
+  "keywords": ["file check", "document"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": []
+}

@@ -1,13 +1,14 @@
 'use client'
 
-import { catalog, relatedThemes } from '@frontier/themes/options'
-import { encodeTheme, type TMode, toCss } from '@frontier/themes/theme'
-import { Badge, Button, CopyButton, SegmentedControl, SquarePen, Tabs } from '@rayscale/frontier'
+import { Badge, Button, CopyButton, SegmentedControl, SquarePen, Tabs } from '@dotm4x/ui'
+import { catalog, relatedThemes } from '@dotm4x/ui-themes/options'
+import { encodeTheme, type Mode, toCss } from '@dotm4x/ui-themes/theme'
 import { type ReactElement, useState } from 'react'
 
-import { HighlightedCode } from '#/components/documentation/highlighted-code.js'
-import { ThemeCard } from '#/components/theme-catalog/theme-catalog.js'
-import { Canvas } from '#/components/theme-editor/canvas.js'
+import { HighlightedCode } from '#/components/documentation/highlighted-code.tsx'
+import { ThemeCard } from '#/components/theme-catalog/theme-catalog.tsx'
+import { Canvas } from '#/components/theme-editor/canvas.tsx'
+import { sitePath } from '#/site-path.ts'
 
 import '#/components/theme-editor/theme-editor.css'
 import './theme-detail.css'
@@ -20,7 +21,7 @@ const views = [
 
 /** One theme of the catalogue: what it looks like, and its stylesheet. */
 export function ThemeDetail({ name }: { name: string }): ReactElement | null {
-  const [mode, setMode] = useState<TMode>('light')
+  const [mode, setMode] = useState<Mode>('light')
   const item = catalog.find(({ theme }) => theme.name === name)
 
   if (!item) {
@@ -33,7 +34,7 @@ export function ThemeDetail({ name }: { name: string }): ReactElement | null {
 
   return (
     <div className="theme-detail">
-      <a className="theme-detail__back" href="/themes">
+      <a className="theme-detail__back" href={sitePath('/themes')}>
         All themes
       </a>
       <header className="theme-detail__heading">
@@ -53,7 +54,7 @@ export function ThemeDetail({ name }: { name: string }): ReactElement | null {
             <a
               data-native
               aria-label={`Customize ${theme.name}`}
-              href={`/themes/editor#theme=${encodeTheme(theme)}`}
+              href={sitePath(`/themes/editor#theme=${encodeTheme(theme)}`)}
             >
               <SquarePen />
             </a>
@@ -73,23 +74,28 @@ export function ThemeDetail({ name }: { name: string }): ReactElement | null {
           </Tabs.List>
           <SegmentedControl
             aria-label="Preview mode"
-            options={[
-              { label: 'Light', value: 'light' },
-              { label: 'Dark', value: 'dark' },
-            ]}
             size="small"
             value={mode}
-            onChange={(next) => {
+            onValueChange={(next) => {
               setMode(next)
             }}
-          />
+          >
+            {[
+              { label: 'Light', value: 'light' },
+              { label: 'Dark', value: 'dark' },
+            ].map(({ label, ...option }) => (
+              <SegmentedControl.Item key={option.value} {...option}>
+                {label}
+              </SegmentedControl.Item>
+            ))}
+          </SegmentedControl>
         </div>
         {views.map((view) => (
           <Tabs.Content key={view.value} value={view.value}>
             <div
               className="theme-editor__stage theme-detail__stage"
               data-mode={mode}
-              data-theme="frontier"
+              data-theme="m4x"
               style={{ ...theme.shared, ...theme[mode] }}
             >
               <Canvas view={view.value} />
@@ -98,7 +104,7 @@ export function ThemeDetail({ name }: { name: string }): ReactElement | null {
         ))}
       </Tabs>
 
-      {/* Frontier itself changes nothing, so it has no stylesheet to take. */}
+      {/* dotm4x/ui itself changes nothing, so it has no stylesheet to take. */}
       {css !== '' && <HighlightedCode code={css} language="css" title={`${theme.name}.css`} />}
 
       {related.length > 0 && (

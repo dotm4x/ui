@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "users",
+  "description": "A group of people.",
+  "keywords": ["users", "team", "group"],
+  "categories": ["people"],
+  "aliases": ["users-2"],
+  "useCases": []
+}

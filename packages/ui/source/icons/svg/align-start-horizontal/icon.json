@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "align-start-horizontal",
+  "description": "Aligns to the top.",
+  "keywords": ["align start horizontal", "distribute"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": []
+}

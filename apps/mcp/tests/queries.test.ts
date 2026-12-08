@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 
 import generated from '../source/content.generated.json'
-import type { TContent } from '../source/content.js'
+import type { Content } from '../source/content.js'
 import { findComponent, findIcons, getGuideline, searchDocs } from '../source/queries.js'
 
-const content = generated satisfies TContent
+const content = generated satisfies Content
 
 describe('the content index', () => {
   it('holds the guidelines, the components with their demos, and the icons', () => {
@@ -19,6 +19,6 @@ describe('the content index', () => {
   })
 
   it('finds icons by name with how to import them', () => {
-    expect(findIcons(content, 'search')[0]?.import).toContain("from '@rayscale/frontier'")
+    expect(findIcons(content, 'search')[0]?.import).toContain("from '@dotm4x/ui'")
   })
 })

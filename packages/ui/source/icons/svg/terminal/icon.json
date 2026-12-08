@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "terminal",
+  "description": "A command line.",
+  "keywords": ["terminal", "console", "shell"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": []
+}

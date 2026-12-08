@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "scale",
+  "description": "Scales.",
+  "keywords": ["scale", "law", "balance"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": []
+}

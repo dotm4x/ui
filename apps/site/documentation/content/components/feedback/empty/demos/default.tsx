@@ -1,4 +1,4 @@
-import { Button, Empty, FolderOpen, Plus } from '@rayscale/frontier'
+import { Button, Empty, FolderOpen, Plus } from '@dotm4x/ui'
 
 export default function Default() {
   return (

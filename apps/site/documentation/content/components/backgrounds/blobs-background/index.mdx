@@ -1,0 +1,43 @@
+---
+title: Blobs
+description: Characters that bounce off one another and can be thrown.
+tags: [background]
+---
+
+## Usage
+
+```tsx
+import { BlobsBackground } from '@dotm4x/ui'
+
+export function Hero() {
+  return (
+    <BlobsBackground>
+      <h1>Your content</h1>
+    </BlobsBackground>
+  )
+}
+```
+
+Drag one and let it go. Pass `seeds` to choose who they are.
+
+## Examples
+
+### Default
+
+The content sits over the background and stays usable.
+
+<Demo name="default" />
+
+### Options
+
+Five happy characters that float, since nothing pulls them down.
+
+<Demo name="options" />
+
+## API
+
+<ApiProps of="BlobsBackground" />
+
+## Types
+
+<ApiTypes />

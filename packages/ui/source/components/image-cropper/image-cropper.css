@@ -1,0 +1,112 @@
+@layer m4x {
+  .m4x-image-cropper {
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-3);
+    inline-size: 100%;
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family);
+  }
+
+  .m4x-image-cropper__frame {
+    position: relative;
+    aspect-ratio: var(--_image-cropper-aspect);
+    overflow: hidden;
+    border-radius: var(--m4x-radius-lg);
+    background: var(--m4x-color-surface-sunken);
+    cursor: grab;
+    user-select: none;
+    /* Fingers move and pinch the picture, they do not scroll the page. */
+    touch-action: none;
+  }
+
+  .m4x-image-cropper__frame:active {
+    cursor: grabbing;
+  }
+
+  .m4x-image-cropper__frame:focus-visible {
+    outline: var(--m4x-focus-width) solid var(--m4x-color-focus);
+    outline-offset: var(--m4x-focus-offset);
+  }
+
+  .m4x-image-cropper__image {
+    position: absolute;
+    max-inline-size: none;
+    max-block-size: none;
+    pointer-events: none;
+  }
+
+  /* Lines of thirds help to compose while the picture moves. */
+  .m4x-image-cropper__grid {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        to right,
+        transparent calc(100% / 3),
+        rgb(255 255 255 / 60%) calc(100% / 3),
+        rgb(255 255 255 / 60%) calc(100% / 3 + 1px),
+        transparent calc(100% / 3 + 1px),
+        transparent calc(200% / 3),
+        rgb(255 255 255 / 60%) calc(200% / 3),
+        rgb(255 255 255 / 60%) calc(200% / 3 + 1px),
+        transparent calc(200% / 3 + 1px)
+      ),
+      linear-gradient(
+        to bottom,
+        transparent calc(100% / 3),
+        rgb(255 255 255 / 60%) calc(100% / 3),
+        rgb(255 255 255 / 60%) calc(100% / 3 + 1px),
+        transparent calc(100% / 3 + 1px),
+        transparent calc(200% / 3),
+        rgb(255 255 255 / 60%) calc(200% / 3),
+        rgb(255 255 255 / 60%) calc(200% / 3 + 1px),
+        transparent calc(200% / 3 + 1px)
+      );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--m4x-duration-base) var(--m4x-easing-standard);
+  }
+
+  .m4x-image-cropper__frame[data-moving] .m4x-image-cropper__grid,
+  .m4x-image-cropper__frame:focus-visible .m4x-image-cropper__grid {
+    opacity: 1;
+  }
+
+  .m4x-image-cropper__mask {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  /* The circle that is kept stays clear, and what falls outside it is dimmed. */
+  .m4x-image-cropper--circle .m4x-image-cropper__mask {
+    border: var(--m4x-border-width) solid var(--m4x-white);
+    border-radius: 50%;
+    box-shadow: 0 0 0 100vmax var(--m4x-color-overlay);
+  }
+
+  .m4x-image-cropper__zoom {
+    display: flex;
+    align-items: center;
+    gap: var(--m4x-spacing-3);
+    color: var(--m4x-color-text-muted);
+  }
+
+  .m4x-image-cropper__zoom > :where(svg) {
+    flex: none;
+    inline-size: var(--m4x-icon-size-control);
+    block-size: var(--m4x-icon-size-control);
+  }
+
+  .m4x-image-cropper[data-disabled] .m4x-image-cropper__frame {
+    cursor: default;
+    opacity: 0.55;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-image-cropper__grid {
+      transition: none;
+    }
+  }
+}

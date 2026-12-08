@@ -1,16 +1,12 @@
 'use client'
 
-import { TableOfContents } from '@rayscale/frontier'
+import { TableOfContents } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
-import type { THeadingBranch } from '#/documentation/headings.js'
+import type { HeadingBranch } from '#/documentation/headings.ts'
 
 /** The sections of the current page, with the active one tracked as the page scrolls. */
-export function DocumentationToc({
-  headings,
-}: {
-  headings: THeadingBranch[]
-}): ReactElement | null {
+export function DocumentationToc({ headings }: { headings: HeadingBranch[] }): ReactElement | null {
   if (headings.length === 0) {
     return null
   }

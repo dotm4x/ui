@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "github",
+  "description": "The GitHub logo.",
+  "keywords": ["github", "brand", "logo"],
+  "categories": ["brands"],
+  "aliases": [],
+  "useCases": ["link or action for GitHub"]
+}

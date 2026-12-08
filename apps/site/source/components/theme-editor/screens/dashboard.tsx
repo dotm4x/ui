@@ -1,9 +1,9 @@
 'use client'
 
-import { Badge, Button, Chart, Plus, SegmentedControl } from '@rayscale/frontier'
+import { Badge, Button, Chart, Plus, SegmentedControl } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
-import { money, Panel } from './parts.js'
+import { money, Panel } from './parts.tsx'
 
 const figures = [
   ['Revenue', money(48250), '+12.5%', 'Up this month'],
@@ -64,18 +64,19 @@ export function Dashboard(): ReactElement {
         <Panel>
           <div className="screen-bar">
             <strong>Total visitors</strong>
-            <SegmentedControl
-              aria-label="Period"
-              defaultValue="quarter"
-              options={[
+            <SegmentedControl aria-label="Period" defaultValue="quarter" size="small">
+              {[
                 { label: '3 months', value: 'quarter' },
                 { label: '30 days', value: 'month' },
                 { label: '7 days', value: 'week' },
-              ]}
-              size="small"
-            />
+              ].map(({ label, ...option }) => (
+                <SegmentedControl.Item key={option.value} {...option}>
+                  {label}
+                </SegmentedControl.Item>
+              ))}
+            </SegmentedControl>
           </div>
-          <Chart.Root
+          <Chart
             data={visitors}
             xKey="week"
             config={{ desktop: { label: 'Desktop' }, mobile: { label: 'Mobile' } }}
@@ -87,7 +88,7 @@ export function Dashboard(): ReactElement {
               <Chart.Area dataKey="mobile" />
               <Chart.Tooltip />
             </Chart.Plot>
-          </Chart.Root>
+          </Chart>
         </Panel>
         <Panel className="screen-scroll">
           <table className="screen-table">

@@ -1,12 +1,13 @@
 ---
 title: Context menu
 description: A list of actions for an area of the page, opened with a right click or a long press.
+tags: [right click, menu]
 ---
 
 ## Usage
 
 ```tsx
-import { ContextMenu } from '@rayscale/frontier'
+import { ContextMenu } from '@dotm4x/ui'
 
 export function Example() {
   return (
@@ -23,36 +24,65 @@ export function Example() {
 
 Use a context menu for shortcuts to actions on an area, such as a file or a canvas. It opens at the pointer. Never make it the only way to reach an action, because many people will not find it. Offer the same actions in a visible place too, such as a [dropdown menu](/documentation/components/dropdown-menu).
 
+## Anatomy
+
+```tsx
+<ContextMenu>
+  <ContextMenu.Trigger />
+  <ContextMenu.Content>
+    <ContextMenu.Item />
+    <ContextMenu.CheckboxItem />
+    <ContextMenu.Separator />
+    <ContextMenu.RadioGroup>
+      <ContextMenu.RadioItem />
+    </ContextMenu.RadioGroup>
+    <ContextMenu.Group>
+      <ContextMenu.GroupLabel />
+      <ContextMenu.Item />
+    </ContextMenu.Group>
+    <ContextMenu.Submenu>
+      <ContextMenu.SubmenuTrigger />
+      <ContextMenu.Content>
+        <ContextMenu.Item />
+      </ContextMenu.Content>
+    </ContextMenu.Submenu>
+  </ContextMenu.Content>
+</ContextMenu>
+```
+
 ## Examples
 
 ### Default
+
+The menu opens where the pointer is, and Escape or a press outside closes it.
 
 <Demo name="default" />
 
 ### Groups and separators
 
+Actions in groups, divided by separators.
+
 <Demo name="groups" />
 
 ### Checkbox and radio items
+
+Items that stay checked, one or several.
 
 <Demo name="checkboxAndRadio" />
 
 ### Submenu
 
+A menu inside a menu.
+
 <Demo name="submenu" />
 
-## API reference
+## Parts
 
 ### ContextMenu
 
-Holds the open state and shares it with its parts. `ContextMenu.Root` is the same component. It renders no element of its own.
+Holds the open state and shares it with its parts. `ContextMenu` is the same component. It renders no element of its own.
 
-| Prop           | Type                      | Default | Description                                              |
-| -------------- | ------------------------- | ------- | -------------------------------------------------------- |
-| `open`         | `boolean`                 | —       | Whether the menu is open, in controlled mode.            |
-| `defaultOpen`  | `boolean`                 | `false` | Whether the menu starts open.                            |
-| `onOpenChange` | `(open: boolean) => void` | —       | Called with the requested state when it opens or closes. |
-| `children`     | `ReactNode`               | —       | The trigger and the content.                             |
+<ApiProps of="ContextMenu" />
 
 ### ContextMenu.Trigger
 
@@ -66,39 +96,25 @@ Renders the menu at the pointer. It accepts the attributes of a `<div>`.
 
 Renders an action. Choosing it closes the menu. It accepts the attributes of a `<div>`, such as `onClick`.
 
-| Prop       | Type      | Default | Description                             |
-| ---------- | --------- | ------- | --------------------------------------- |
-| `disabled` | `boolean` | `false` | Keeps the item visible but unavailable. |
+<ApiProps of="ContextMenu.Item" />
 
 ### ContextMenu.CheckboxItem
 
 Renders an item that turns an option on or off. It keeps the menu open.
 
-| Prop              | Type                         | Default | Description                                     |
-| ----------------- | ---------------------------- | ------- | ----------------------------------------------- |
-| `checked`         | `boolean`                    | —       | Whether it is on, in controlled mode.           |
-| `defaultChecked`  | `boolean`                    | `false` | Whether it starts on, in uncontrolled mode.     |
-| `onCheckedChange` | `(checked: boolean) => void` | —       | Called with the new state when it is activated. |
-| `disabled`        | `boolean`                    | `false` | Keeps the item visible but unavailable.         |
+<ApiProps of="ContextMenu.CheckboxItem" />
 
 ### ContextMenu.RadioGroup
 
 Groups radio items so exactly one is selected. It accepts the attributes of a `<div>`.
 
-| Prop            | Type                      | Default | Description                           |
-| --------------- | ------------------------- | ------- | ------------------------------------- |
-| `value`         | `string`                  | —       | Selected value, in controlled mode.   |
-| `defaultValue`  | `string`                  | —       | Value selected at the start.          |
-| `onValueChange` | `(value: string) => void` | —       | Called with the newly selected value. |
+<ApiProps of="ContextMenu.RadioGroup" />
 
 ### ContextMenu.RadioItem
 
 Renders one choice of a radio group. It keeps the menu open.
 
-| Prop       | Type      | Default | Description                                  |
-| ---------- | --------- | ------- | -------------------------------------------- |
-| `value`    | `string`  | —       | Value that the item stands for in its group. |
-| `disabled` | `boolean` | `false` | Keeps the item visible but unavailable.      |
+<ApiProps of="ContextMenu.RadioItem" />
 
 ### ContextMenu.Group, ContextMenu.GroupLabel, ContextMenu.Separator
 
@@ -108,19 +124,19 @@ Group related items, label the group, and draw a line between sets. They accept 
 
 Holds the state of a nested menu. It contains a `ContextMenu.SubmenuTrigger` and a `ContextMenu.Content`.
 
-| Prop           | Type                      | Default | Description                                      |
-| -------------- | ------------------------- | ------- | ------------------------------------------------ |
-| `open`         | `boolean`                 | —       | Whether the submenu is open, in controlled mode. |
-| `defaultOpen`  | `boolean`                 | `false` | Whether the submenu starts open.                 |
-| `onOpenChange` | `(open: boolean) => void` | —       | Called when the submenu opens or closes.         |
+<ApiProps of="ContextMenu.Submenu" />
 
 ### ContextMenu.SubmenuTrigger
 
 Renders an item that opens a submenu, with a chevron.
 
-| Prop       | Type      | Default | Description                        |
-| ---------- | --------- | ------- | ---------------------------------- |
-| `disabled` | `boolean` | `false` | Prevents the submenu from opening. |
+<ApiProps of="ContextMenu.SubmenuTrigger" />
+
+## Keyboard
+
+| Key    | Action |
+| ------ | ------ |
+| Escape | Close  |
 
 ## Accessibility
 

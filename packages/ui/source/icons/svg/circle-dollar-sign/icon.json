@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "circle-dollar-sign",
+  "description": "A coin.",
+  "keywords": ["circle dollar sign", "money", "price"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": []
+}

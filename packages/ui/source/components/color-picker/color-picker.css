@@ -1,0 +1,8 @@
+@layer m4x {
+  .m4x-color-picker__panel {
+    display: grid;
+    gap: var(--m4x-spacing-3);
+    /* Fills the popup, however wide a theme makes it. */
+    min-inline-size: 14rem;
+  }
+}

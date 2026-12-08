@@ -1,17 +1,18 @@
 ---
 title: Timeline
 description: A list of events in the order they happened, joined by a line.
+tags: [history, steps, activity]
 ---
 
 ## Usage
 
 ```tsx
-import { Timeline } from '@rayscale/frontier'
+import { Timeline } from '@dotm4x/ui'
 
 export function Example() {
   return (
     <Timeline aria-label="Order history">
-      <Timeline.Item tone="success">
+      <Timeline.Item variant="success">
         <Timeline.Indicator />
         <Timeline.Content>
           <Timeline.Title>Delivered</Timeline.Title>
@@ -34,11 +35,26 @@ A timeline shows what happened and when, such as the history of an order, the ac
 
 Put the newest event first or last, but keep one order for the whole list. A timeline only shows events. To show where someone is in a process they move through, use a [stepper](/documentation/components/stepper).
 
+## Anatomy
+
+```tsx
+<Timeline>
+  <Timeline.Item>
+    <Timeline.Indicator />
+    <Timeline.Content>
+      <Timeline.Title />
+      <Timeline.Time />
+      <Timeline.Description />
+    </Timeline.Content>
+  </Timeline.Item>
+</Timeline>
+```
+
 ## Examples
 
 ### Default
 
-Without content, the indicator is a dot. Its color follows the `tone` of the event.
+Without content, the indicator is a dot. Its color follows the `variant` of the event.
 
 <Demo name="default" />
 
@@ -60,23 +76,19 @@ Set `orientation="horizontal"` to put the events side by side, with the line acr
 
 <Demo name="tones" />
 
-## API reference
+## Parts
 
 ### Timeline
 
 Renders an `<ol>`. It forwards its ref and the attributes of an `ol`. Give it an `aria-label` that says what the events are.
 
-| Prop          | Type                         | Default      | Description                                                           |
-| ------------- | ---------------------------- | ------------ | --------------------------------------------------------------------- |
-| `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | Whether the events are stacked, or side by side with the line across. |
+<ApiProps of="Timeline" />
 
 ### Timeline.Item
 
 Renders one event as an `<li>`. It forwards its ref and the attributes of an `li`.
 
-| Prop   | Type                                                        | Default     | Description                                   |
-| ------ | ----------------------------------------------------------- | ----------- | --------------------------------------------- |
-| `tone` | `'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'neutral'` | Meaning of the event, as the indicator color. |
+<ApiProps of="Timeline.Item" />
 
 ### Timeline.Indicator
 
@@ -98,10 +110,14 @@ Says when the event happened. It renders a `<time>` and takes its attributes. Pa
 
 Gives the details of the event. It renders a `<p>`.
 
+## Types
+
+<ApiTypes />
+
 ## Accessibility
 
-<Callout title="Say the tone in the text">
-  The indicator is hidden from assistive technology and its color is not enough to tell the tone.
+<Callout title="Say the variant in the text">
+  The indicator is hidden from assistive technology and its color is not enough to tell the variant.
   Write it in the title, such as "Deployment failed", so everyone gets it.
 </Callout>
 

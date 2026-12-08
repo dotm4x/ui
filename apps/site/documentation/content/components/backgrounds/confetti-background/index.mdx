@@ -1,0 +1,39 @@
+---
+title: Confetti
+description: Confetti that bursts wherever you press.
+tags: [background]
+---
+
+## Usage
+
+```tsx
+import { ConfettiBackground } from '@dotm4x/ui'
+
+export function Hero() {
+  return (
+    <ConfettiBackground>
+      <h1>Your content</h1>
+    </ConfettiBackground>
+  )
+}
+```
+
+It bursts once on arrival, then on every press.
+
+## Examples
+
+### Default
+
+The content sits over the background and stays usable.
+
+<Demo name="default" />
+
+### Options
+
+One family of colors, and more pieces.
+
+<Demo name="options" />
+
+## API
+
+<ApiProps of="ConfettiBackground" />

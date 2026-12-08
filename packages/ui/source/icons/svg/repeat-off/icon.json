@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "repeat-off",
+  "description": "Repeat is off.",
+  "keywords": ["repeat off", "repeat", "off", "disabled"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": []
+}

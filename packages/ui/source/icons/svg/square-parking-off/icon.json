@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-parking-off",
+  "description": "Square parking is off.",
+  "keywords": ["square parking off", "square parking", "off", "disabled"],
+  "categories": ["status"],
+  "aliases": ["parking-square-off"],
+  "useCases": []
+}

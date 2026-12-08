@@ -1,0 +1,81 @@
+@layer m4x {
+  .m4x-voice-recorder {
+    inline-size: 100%;
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family);
+    font-size: var(--m4x-font-size-sm);
+  }
+
+  .m4x-voice-recorder__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--m4x-spacing-2);
+    box-sizing: border-box;
+    padding: var(--m4x-spacing-3);
+    border: var(--m4x-border-width) solid var(--m4x-color-border);
+    border-radius: var(--m4x-radius-lg);
+    background: var(--m4x-color-surface);
+  }
+
+  .m4x-voice-recorder__start {
+    gap: var(--m4x-spacing-2);
+  }
+
+  .m4x-voice-recorder__dot {
+    flex: none;
+    inline-size: var(--m4x-spacing-2);
+    block-size: var(--m4x-spacing-2);
+    border-radius: var(--m4x-radius-full);
+    background: var(--m4x-color-danger);
+    animation: m4x-voice-recorder-blink var(--m4x-duration-slow) var(--m4x-easing-standard) infinite
+      alternate;
+  }
+
+  .m4x-voice-recorder[data-status='paused'] .m4x-voice-recorder__dot {
+    background: var(--m4x-color-text-subtle);
+    animation: none;
+  }
+
+  .m4x-voice-recorder__time {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The wave takes its color from here, and room only while recording. */
+  .m4x-voice-recorder__wave {
+    flex: 0;
+    min-inline-size: 0;
+    color: var(--m4x-color-text);
+  }
+
+  .m4x-voice-recorder:is([data-status='recording'], [data-status='paused'])
+    .m4x-voice-recorder__wave {
+    flex: 1 1 6rem;
+  }
+
+  .m4x-voice-recorder__playback {
+    flex: 1 1 6rem;
+    min-inline-size: 0;
+  }
+
+  .m4x-voice-recorder__preview.m4x-voice-recorder__preview {
+    padding: var(--m4x-spacing-3);
+  }
+
+  .m4x-voice-recorder__error {
+    color: var(--m4x-color-danger);
+    font-size: var(--m4x-font-size-xs);
+  }
+
+  @keyframes m4x-voice-recorder-blink {
+    to {
+      opacity: 0.25;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-voice-recorder__dot {
+      animation: none;
+    }
+  }
+}

@@ -1,0 +1,107 @@
+@layer m4x {
+  .m4x-data-table {
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-4);
+    width: 100%;
+    min-width: 0;
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family);
+  }
+
+  .m4x-data-table__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--m4x-spacing-3);
+  }
+
+  .m4x-data-table__filter {
+    flex: 1 1 14rem;
+    max-width: 24rem;
+  }
+
+  .m4x-data-table__view-options {
+    margin-inline-start: auto;
+  }
+
+  .m4x-data-table__column-title {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--m4x-control-size-small);
+    font-weight: var(--m4x-font-weight-semibold);
+  }
+
+  .m4x-data-table__sort-button {
+    margin-inline-start: calc(-1 * var(--m4x-spacing-2));
+    font-weight: var(--m4x-font-weight-semibold);
+  }
+
+  .m4x-data-table__sort-icons {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--m4x-icon-size-control);
+    color: var(--m4x-color-text-subtle);
+    line-height: 1;
+  }
+
+  .m4x-data-table__sort-icons > svg {
+    display: block;
+    flex: none;
+  }
+
+  .m4x-data-table__pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--m4x-spacing-3);
+  }
+
+  .m4x-data-table__selection,
+  .m4x-data-table__page-info,
+  .m4x-data-table__page-size {
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-sm);
+    line-height: var(--m4x-line-height-normal);
+  }
+
+  .m4x-data-table__pagination-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--m4x-spacing-4);
+    /* The controls stay at the end when there is no selection count before them. */
+    margin-inline-start: auto;
+  }
+
+  .m4x-data-table__page-size {
+    display: flex;
+    align-items: center;
+    gap: var(--m4x-spacing-2);
+    white-space: nowrap;
+  }
+
+  /* The list is as wide as its trigger, and two digits must fit next to the check mark. */
+  .m4x-data-table__page-size .m4x-select__trigger {
+    min-width: 5.5rem;
+  }
+
+  .m4x-data-table__pagination .m4x-pagination {
+    margin: 0;
+  }
+
+  @media (max-width: 48rem) {
+    .m4x-data-table__pagination {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .m4x-data-table__pagination-controls {
+      align-items: flex-start;
+      flex-direction: column;
+      margin-inline-start: 0;
+    }
+  }
+}

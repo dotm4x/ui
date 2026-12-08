@@ -1,0 +1,68 @@
+@layer m4x {
+  .m4x-meter {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: var(--m4x-spacing-3);
+    inline-size: 100%;
+    min-inline-size: 0;
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family);
+    font-size: var(--m4x-font-size-sm);
+    line-height: var(--m4x-line-height-normal);
+  }
+
+  .m4x-meter--small {
+    --_meter-size: var(--m4x-spacing-1);
+  }
+
+  .m4x-meter--medium {
+    --_meter-size: var(--m4x-spacing-2);
+  }
+
+  .m4x-meter--large {
+    --_meter-size: var(--m4x-spacing-3);
+  }
+
+  .m4x-meter__label {
+    grid-column: 1;
+    margin-block-end: var(--m4x-spacing-2);
+    font-weight: var(--m4x-font-weight-semibold);
+  }
+
+  .m4x-meter__value {
+    grid-column: 2;
+    margin-block-end: var(--m4x-spacing-2);
+    color: var(--m4x-color-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The same bar as a linear Progress. */
+  .m4x-meter__track {
+    position: relative;
+    grid-column: 1 / -1;
+    block-size: var(--_meter-thickness, var(--_meter-size));
+    overflow: hidden;
+    border-radius: var(--_meter-radius, var(--m4x-radius-full));
+    background: var(--_meter-track-color, var(--m4x-color-border));
+  }
+
+  .m4x-meter__indicator {
+    border-radius: inherit;
+    background: var(--_meter-color, var(--m4x-color-primary));
+    transition: inline-size var(--m4x-duration-slow) var(--m4x-easing-standard);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-meter__indicator {
+      transition: none;
+    }
+  }
+
+  .m4x-meter--success {
+    --_meter-color: var(--m4x-color-success);
+  }
+
+  .m4x-meter--danger {
+    --_meter-color: var(--m4x-color-danger);
+  }
+}

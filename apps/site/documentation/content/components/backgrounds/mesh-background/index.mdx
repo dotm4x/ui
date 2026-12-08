@@ -1,0 +1,39 @@
+---
+title: Mesh
+description: Patches of color that melt into one another.
+tags: [background]
+---
+
+## Usage
+
+```tsx
+import { MeshBackground } from '@dotm4x/ui'
+
+export function Hero() {
+  return (
+    <MeshBackground>
+      <h1>Your content</h1>
+    </MeshBackground>
+  )
+}
+```
+
+One patch of color follows the pointer.
+
+## Examples
+
+### Default
+
+The content sits over the background and stays usable.
+
+<Demo name="default" />
+
+### Options
+
+Four colors, one for each patch.
+
+<Demo name="options" />
+
+## API
+
+<ApiProps of="MeshBackground" />

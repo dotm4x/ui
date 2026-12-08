@@ -1,6 +1,6 @@
 # Themes
 
-A theme is a named set of values that decides how an interface looks. The guidelines decide how it works. Every interface has a theme, and [the Frontier theme](./frontier.md) is the default one. Light and dark are [modes](./colors.md#two-modes-one-meaning) of a theme, not themes of their own, so every theme defines both.
+A theme is a named set of values that decides how an interface looks. The guidelines decide how it works. Every interface has a theme, and [the dotm4x/ui theme](./dotm4x.md) is the default one. Light and dark are [modes](./colors.md#two-modes-one-meaning) of a theme, not themes of their own, so every theme defines both.
 
 ## What a theme decides
 

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "umbrella-off",
+  "description": "Umbrella is off.",
+  "keywords": ["umbrella off", "umbrella", "off", "disabled"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": []
+}

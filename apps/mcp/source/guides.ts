@@ -1,27 +1,27 @@
-import type { TContent } from './content.js'
+import type { Content } from './content.js'
 
 /** How to add the package to an application and use it. */
-export function installGuide(content: TContent, manager = 'pnpm'): string {
+export function installGuide(content: Content, manager = 'pnpm'): string {
   const add = manager === 'npm' ? 'npm install' : `${manager} add`
 
-  return `# Install Frontier
+  return `# Install dotm4x/ui
 
-React and React DOM 18 or 19 are required.
+React and React DOM 19 are required.
 
 \`\`\`bash
-${add} @rayscale/frontier@${content.version}
+${add} @dotm4x/ui@${content.version}
 \`\`\`
 
 Import the stylesheet once, in the entry point:
 
 \`\`\`tsx
-import '@rayscale/frontier/styles.css'
+import '@dotm4x/ui/styles.css'
 \`\`\`
 
 Import components and icons from the package:
 
 \`\`\`tsx
-import { Button, Check } from '@rayscale/frontier'
+import { Button, Check } from '@dotm4x/ui'
 
 export function Save() {
   return (

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "map-folded",
+  "description": "A map.",
+  "keywords": ["map folded", "atlas"],
+  "categories": ["navigation"],
+  "aliases": ["map"],
+  "useCases": []
+}

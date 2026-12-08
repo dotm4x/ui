@@ -1,4 +1,4 @@
-import { Callout, Info } from '@rayscale/frontier'
+import { Callout, Info } from '@dotm4x/ui'
 
 export default function Default() {
   return (

@@ -1,11 +1,11 @@
-import { Field } from '@rayscale/frontier'
+import { Field } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
-import type { TExampleProps } from '../types.js'
+import type { ExampleProps } from '../types.ts'
 
-export default function FormsValidationTiming({ side }: TExampleProps): ReactElement {
+export default function FormsValidationTiming({ side }: ExampleProps): ReactElement {
   return (
-    <Field.Root invalid={side === 'dont'}>
+    <Field invalid={side === 'dont'}>
       <Field.Label>Email address</Field.Label>
       <Field.Box>
         <Field.Control defaultValue="a" />
@@ -15,6 +15,6 @@ export default function FormsValidationTiming({ side }: TExampleProps): ReactEle
       ) : (
         <Field.Description>We check it when you leave the field.</Field.Description>
       )}
-    </Field.Root>
+    </Field>
   )
 }

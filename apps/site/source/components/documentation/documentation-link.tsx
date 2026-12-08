@@ -1,9 +1,11 @@
 'use client'
 
-import { Link } from '@rayscale/frontier'
+import { Link } from '@dotm4x/ui'
 import type { ComponentPropsWithoutRef, ReactElement } from 'react'
 
+import { sitePath } from '#/site-path.ts'
+
 /** The links of a page, rendered with the link component. */
-export function DocumentationLink(props: ComponentPropsWithoutRef<'a'>): ReactElement {
-  return <Link {...props} />
+export function DocumentationLink({ href, ...props }: ComponentPropsWithoutRef<'a'>): ReactElement {
+  return <Link {...props} href={href === undefined ? undefined : sitePath(href)} />
 }

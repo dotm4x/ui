@@ -2,7 +2,7 @@ import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { ModeProvider, ModeToggle, useMode } from '../../../source/components/mode/index.js'
+import { ModeProvider, ModeToggle, useMode } from '../../../source/components/mode/index.ts'
 
 function stubSystem(dark: boolean): { change: (next: boolean) => void } {
   let matches = dark
@@ -65,7 +65,7 @@ describe('mode', () => {
 
   it('restores a stored preference', () => {
     stubSystem(true)
-    window.localStorage.setItem('frontier-mode', 'light')
+    window.localStorage.setItem('m4x-mode', 'light')
 
     render(
       <ModeProvider>
@@ -79,7 +79,7 @@ describe('mode', () => {
 
   it('ignores a stored value it does not know', () => {
     stubSystem(false)
-    window.localStorage.setItem('frontier-mode', 'sepia')
+    window.localStorage.setItem('m4x-mode', 'sepia')
 
     render(
       <ModeProvider>
@@ -108,7 +108,7 @@ describe('mode', () => {
   it('cycles light, dark, and system from the toggle and remembers the choice', async () => {
     const user = userEvent.setup()
     stubSystem(false)
-    window.localStorage.setItem('frontier-mode', 'light')
+    window.localStorage.setItem('m4x-mode', 'light')
 
     render(
       <ModeProvider>
@@ -119,7 +119,7 @@ describe('mode', () => {
 
     await user.click(screen.getByRole('button', { name: /mode/i }))
     expect(screen.getByText('dark:dark')).toBeInTheDocument()
-    expect(window.localStorage.getItem('frontier-mode')).toBe('dark')
+    expect(window.localStorage.getItem('m4x-mode')).toBe('dark')
 
     await user.click(screen.getByRole('button', { name: /mode/i }))
     expect(screen.getByText('system:light')).toBeInTheDocument()
@@ -130,7 +130,7 @@ describe('mode', () => {
 
   it('names the current mode and the next one on the toggle', () => {
     stubSystem(false)
-    window.localStorage.setItem('frontier-mode', 'light')
+    window.localStorage.setItem('m4x-mode', 'light')
 
     render(
       <ModeProvider>

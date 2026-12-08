@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "triangle-alert",
+  "description": "Warns about a risk or a problem.",
+  "keywords": ["warning", "alert", "caution"],
+  "categories": ["status"],
+  "aliases": ["alert-triangle", "triangle-exclamation-point"],
+  "useCases": ["warning message"]
+}

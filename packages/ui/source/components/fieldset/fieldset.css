@@ -1,0 +1,26 @@
+@layer m4x {
+  .m4x-fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-3);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family);
+  }
+
+  .m4x-fieldset__legend {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-size: var(--m4x-font-size-sm);
+    font-weight: var(--m4x-font-weight-semibold);
+    line-height: var(--m4x-line-height-normal);
+  }
+
+  .m4x-fieldset[data-disabled] .m4x-fieldset__legend {
+    color: var(--m4x-color-on-disabled);
+  }
+}

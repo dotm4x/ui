@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "align-horizontal-space-around",
+  "description": "Spaces horizontally around.",
+  "keywords": ["align horizontal space around", "distribute"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": []
+}

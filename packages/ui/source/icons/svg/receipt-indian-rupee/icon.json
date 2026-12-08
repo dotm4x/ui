@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "receipt-indian-rupee",
+  "description": "A indian rupee receipt.",
+  "keywords": ["receipt indian rupee", "bill", "currency"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": []
+}

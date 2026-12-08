@@ -1,14 +1,14 @@
-import { Stepper } from '@rayscale/frontier'
+import { Stepper } from '@dotm4x/ui'
 
 const panel = {
   padding: '1rem',
-  border: 'var(--frontier-border-width) solid var(--frontier-color-border)',
-  borderRadius: 'var(--frontier-radius-lg)',
+  border: 'var(--m4x-border-width-subtle) solid var(--m4x-color-border)',
+  borderRadius: 'var(--m4x-radius-lg)',
 }
 
 export default function Default() {
   return (
-    <Stepper.Root defaultValue={2}>
+    <Stepper defaultValue={2}>
       <Stepper.List aria-label="Account setup">
         <Stepper.Item value={1}>
           <Stepper.Indicator />
@@ -35,6 +35,6 @@ export default function Default() {
       <Stepper.Panel value={4} style={panel}>
         Check your details before you finish.
       </Stepper.Panel>
-    </Stepper.Root>
+    </Stepper>
   )
 }

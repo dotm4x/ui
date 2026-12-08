@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "list-checks",
+  "description": "A checklist.",
+  "keywords": ["list", "checks", "editor"],
+  "categories": ["formatting"],
+  "aliases": ["list-check"],
+  "useCases": ["a checklist"]
+}

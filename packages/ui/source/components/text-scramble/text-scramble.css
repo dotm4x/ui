@@ -1,0 +1,5 @@
+@layer m4x {
+  .m4x-text-scramble {
+    font-family: var(--m4x-font-family-mono);
+  }
+}

@@ -1,0 +1,56 @@
+@layer m4x {
+  .m4x-menu__positioner {
+    z-index: var(--m4x-layer-overlay);
+  }
+
+  .m4x-menu__popup {
+    min-width: 10rem;
+    max-width: min(20rem, var(--available-width));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .m4x-menu__item:focus-visible {
+    outline: var(--m4x-focus-width) solid var(--m4x-color-focus);
+    outline-offset: var(--m4x-focus-offset-inset);
+  }
+
+  .m4x-menu__item--selectable {
+    padding-inline-start: calc(var(--m4x-spacing-3) * 2 + var(--m4x-spacing-4));
+  }
+
+  .m4x-menu__item-indicator {
+    position: absolute;
+    inset-inline-start: var(--m4x-spacing-3);
+    top: 50%;
+    display: inline-flex;
+    translate: 0 -50%;
+    color: var(--m4x-color-text);
+    opacity: 1;
+    scale: 1;
+    transition:
+      opacity var(--m4x-duration-fast) var(--m4x-easing-standard),
+      scale var(--m4x-duration-fast) var(--m4x-easing-standard);
+  }
+
+  .m4x-menu__item-indicator[data-unchecked] {
+    opacity: 0;
+    scale: 0.6;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-menu__item-indicator {
+      transition: none;
+    }
+  }
+
+  .m4x-menu__item > .m4x-shortcut {
+    margin-inline-start: auto;
+  }
+
+  .m4x-menu__submenu-chevron {
+    flex-shrink: 0;
+    margin-inline-start: auto;
+    color: var(--m4x-color-text-muted);
+  }
+}

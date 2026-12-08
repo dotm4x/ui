@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "step-forward",
+  "description": "One step ahead.",
+  "keywords": ["step forward", "frame"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": []
+}

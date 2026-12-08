@@ -3,19 +3,19 @@ import { expect, it } from 'vitest'
 import {
   groupTokens,
   searchTokens,
-  type TTabId,
-} from '../../../source/components/theme-editor/token-groups.js'
+  type TabId,
+} from '../../../source/components/theme-editor/token-groups.ts'
 
 const names = [
-  '--frontier-color-primary',
-  '--frontier-color-shadow',
-  '--frontier-font-size-md',
-  '--frontier-radius-md',
-  '--frontier-easing-spring',
-  '--frontier-blur-medium',
-  '--frontier-something-new',
+  '--m4x-color-primary',
+  '--m4x-color-shadow',
+  '--m4x-font-size-md',
+  '--m4x-radius-md',
+  '--m4x-easing-spring',
+  '--m4x-blur-medium',
+  '--m4x-something-new',
 ]
-const tabs: TTabId[] = ['colors', 'typography', 'layout', 'effects']
+const tabs: TabId[] = ['colors', 'typography', 'layout', 'effects']
 
 it('puts every variable in exactly one tab', () => {
   const placed = tabs.flatMap((tab) => groupTokens(names, tab).flatMap((group) => group.names))
@@ -25,7 +25,7 @@ it('puts every variable in exactly one tab', () => {
 
 it('narrows a tab to the query', () => {
   expect(groupTokens(names, 'colors', 'PRIM').flatMap((group) => group.names)).toEqual([
-    '--frontier-color-primary',
+    '--m4x-color-primary',
   ])
 })
 

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "badge-pound-sterling",
+  "description": "A pound sterling badge.",
+  "keywords": ["badge pound sterling", "price", "currency"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": []
+}

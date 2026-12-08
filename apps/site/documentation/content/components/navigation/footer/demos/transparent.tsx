@@ -1,4 +1,4 @@
-import { Footer } from '@rayscale/frontier'
+import { Footer } from '@dotm4x/ui'
 
 export default function Transparent() {
   return (

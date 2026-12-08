@@ -3,7 +3,10 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { iconMetadata } from '../../../packages/frontier/source/icons/metadata.generated.ts'
+import { iconMetadata } from '../../../packages/ui/source/icons/metadata.generated.ts'
+
+import { extractApi } from './extract-api.mjs'
+import { readBlocks, readChanges, renderPage } from './render.mjs'
 
 const root = fileURLToPath(new URL('../../..', import.meta.url))
 const guidelinesRoot = join(root, 'guidelines')
@@ -41,6 +44,9 @@ function parsePage(source) {
   return { meta, body: body.trim() }
 }
 
+const libraryRoot = join(root, 'packages/ui')
+const changes = readChanges(root)
+const api = extractApi(libraryRoot)
 const pages = []
 const components = []
 
@@ -51,7 +57,8 @@ for (const file of files(pagesRoot).filter((name) => name.endsWith('.mdx'))) {
     path,
     title: meta.title ?? path,
     description: meta.description ?? '',
-    body,
+    // The server reads text: demos, the changelog, and other tags become what they show.
+    body: renderPage(body, join(pagesRoot, path), changes, api.components, api.types),
   }
   const [, group, name] = /^components\/([^/]+)\/([^/]+)$/.exec(path) ?? []
 
@@ -82,16 +89,26 @@ const icons = iconMetadata.map(({ component, name, description, keywords, aliase
   keywords: [...keywords, ...aliases.map((alias) => alias.name ?? alias)],
 }))
 
-const tokensRoot = join(root, 'packages/frontier/source/styles/tokens')
+const tokensRoot = join(root, 'packages/ui/source/styles/tokens')
 const tokens = files(tokensRoot)
   .filter((file) => file.endsWith('.css'))
   .map((file) => readFileSync(join(tokensRoot, file), 'utf8'))
   .join('\n')
-const { version } = JSON.parse(readFileSync(join(root, 'packages/frontier/package.json'), 'utf8'))
+const { version } = JSON.parse(readFileSync(join(root, 'packages/ui/package.json'), 'utf8'))
 
 writeFileSync(
   new URL('../source/content.generated.json', import.meta.url),
-  JSON.stringify({ guidelines, pages, components, icons, tokens, version }),
+  JSON.stringify({
+    guidelines,
+    pages,
+    components,
+    icons,
+    tokens,
+    version,
+    changes,
+    blocks: readBlocks(join(root, 'apps/site/source/pages/home/blocks.tsx')),
+    api,
+  }),
 )
 console.log(
   `${guidelines.length} guidelines, ${pages.length} pages, ${components.length} components, ${icons.length} icons`,

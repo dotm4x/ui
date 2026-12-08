@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "reply",
+  "description": "Replies.",
+  "keywords": ["reply", "answer"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": []
+}

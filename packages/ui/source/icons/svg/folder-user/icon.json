@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "folder-user",
+  "description": "A folder of a person.",
+  "keywords": ["folder user", "profile"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": []
+}

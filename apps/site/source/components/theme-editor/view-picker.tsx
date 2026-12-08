@@ -1,16 +1,9 @@
 'use client'
 
-import {
-  Button,
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  ChoiceGrid,
-  Dialog,
-} from '@rayscale/frontier'
+import { Button, ChevronDown, ChevronLeft, ChevronRight, ChoiceGrid, Dialog } from '@dotm4x/ui'
 import { type CSSProperties, type ReactElement, useState } from 'react'
 
-import { type TView, views } from './view-list.js'
+import { type View, views } from './view-list.ts'
 
 function Thumb({
   view,
@@ -26,7 +19,7 @@ function Thumb({
       aria-hidden="true"
       className="theme-editor__thumb"
       data-mode={mode}
-      data-theme="frontier"
+      data-theme="m4x"
       style={style}
     >
       {view.blocks.map(([column, row, width, height, paint], index) => (
@@ -53,8 +46,8 @@ export function ViewPicker({
   mode,
   style,
 }: {
-  value: TView
-  onChange: (view: TView) => void
+  value: View
+  onChange: (view: View) => void
   mode: 'dark' | 'light'
   /** The variables of the theme, for the thumbnails. */
   style: CSSProperties
@@ -62,7 +55,7 @@ export function ViewPicker({
   const [open, setOpen] = useState(false)
   // Thumbnails take the theme's colors only: its corners and sizes would turn them into blobs.
   const colors = Object.fromEntries(
-    Object.entries(style).filter(([token]) => token.startsWith('--frontier-color-')),
+    Object.entries(style).filter(([token]) => token.startsWith('--m4x-color-')),
   )
   const index = views.findIndex((view) => view.value === value)
   const current = views[index] ?? views[0]

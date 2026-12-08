@@ -1,4 +1,4 @@
-import { Button } from '@rayscale/frontier'
+import { Button } from '@dotm4x/ui'
 
 export default function Sizes() {
   return (

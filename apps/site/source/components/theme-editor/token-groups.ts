@@ -1,13 +1,13 @@
-export type TTabId = 'colors' | 'effects' | 'layout' | 'typography'
+export type TabId = 'colors' | 'effects' | 'layout' | 'typography'
 
-export interface TTokenGroup {
+export interface TokenGroup {
   id: string
   title: string
   names: readonly string[]
 }
 
 // First match wins, so a name lands in exactly one group.
-const rules: readonly [TTabId, string, RegExp][] = [
+const rules: readonly [TabId, string, RegExp][] = [
   ['colors', 'Primary', /color-(?:on-)?primary/],
   ['colors', 'Secondary', /color-(?:on-)?secondary/],
   ['colors', 'Surfaces', /color-(?:surface|background)/],
@@ -15,28 +15,28 @@ const rules: readonly [TTabId, string, RegExp][] = [
   ['colors', 'Borders and focus', /color-(?:border|focus)/],
   ['colors', 'Status', /color-(?:on-)?(?:danger|success|warning|info)/],
   ['colors', 'Charts', /color-chart/],
-  ['colors', 'More colors', /--frontier-color-/],
-  ['typography', 'Families', /--frontier-font-family/],
-  ['typography', 'Sizes', /--frontier-font-size/],
-  ['typography', 'Weights', /--frontier-font-weight/],
-  ['typography', 'Line height', /--frontier-line-height/],
-  ['layout', 'Corners', /--frontier-radius/],
-  ['layout', 'Spacing', /--frontier-spacing/],
-  ['layout', 'Control sizes', /--frontier-(?:control-size|icon-size|item-height)/],
-  ['layout', 'Borders and focus', /--frontier-(?:border|focus)/],
-  ['effects', 'Shadows', /--frontier-shadow/],
-  ['effects', 'Blur', /--frontier-blur/],
-  ['effects', 'Durations', /--frontier-duration/],
-  ['effects', 'Easing', /--frontier-easing/],
+  ['colors', 'More colors', /--m4x-color-/],
+  ['typography', 'Families', /--m4x-font-family/],
+  ['typography', 'Sizes', /--m4x-font-size/],
+  ['typography', 'Weights', /--m4x-font-weight/],
+  ['typography', 'Line height', /--m4x-line-height/],
+  ['layout', 'Corners', /--m4x-radius/],
+  ['layout', 'Spacing', /--m4x-spacing/],
+  ['layout', 'Control sizes', /--m4x-(?:control-size|icon-size|item-height)/],
+  ['layout', 'Borders and focus', /--m4x-(?:border|focus)/],
+  ['effects', 'Shadows', /--m4x-shadow/],
+  ['effects', 'Blur', /--m4x-blur/],
+  ['effects', 'Durations', /--m4x-duration/],
+  ['effects', 'Easing', /--m4x-easing/],
   ['effects', 'The rest', /./],
 ]
 
 /** The variables of one tab, by group, narrowed to the names that hold the query. */
 export function groupTokens(
   names: readonly string[],
-  tab: TTabId,
+  tab: TabId,
   query = '',
-): readonly TTokenGroup[] {
+): readonly TokenGroup[] {
   const wanted = query.trim().toLowerCase()
   const owner = (name: string) => rules.findIndex(([, , match]) => match.test(name))
 
@@ -51,7 +51,7 @@ export function groupTokens(
     .map(({ id, title, names: held }) => ({ id, title, names: held }))
 }
 
-const tabTitles: readonly [TTabId, string][] = [
+const tabTitles: readonly [TabId, string][] = [
   ['colors', 'Colors'],
   ['typography', 'Typography'],
   ['layout', 'Layout'],
@@ -59,7 +59,7 @@ const tabTitles: readonly [TTabId, string][] = [
 ]
 
 /** The matches of every tab, each group saying where it comes from. */
-export function searchTokens(names: readonly string[], query: string): readonly TTokenGroup[] {
+export function searchTokens(names: readonly string[], query: string): readonly TokenGroup[] {
   return tabTitles.flatMap(([tab, tabTitle]) =>
     groupTokens(names, tab, query).map((group) => ({
       ...group,

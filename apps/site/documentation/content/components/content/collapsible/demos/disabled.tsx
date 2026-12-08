@@ -1,4 +1,4 @@
-import { Collapsible } from '@rayscale/frontier'
+import { Collapsible } from '@dotm4x/ui'
 
 export default function Disabled() {
   return (

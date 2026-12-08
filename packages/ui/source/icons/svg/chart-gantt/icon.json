@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "chart-gantt",
+  "description": "A plan in time.",
+  "keywords": ["chart gantt", "graph"],
+  "categories": ["charts"],
+  "aliases": ["gantt-chart"],
+  "useCases": []
+}

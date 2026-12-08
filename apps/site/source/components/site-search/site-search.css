@@ -1,9 +1,9 @@
-@layer frontier {
+@layer m4x {
   .site-search {
-    gap: var(--frontier-spacing-2);
+    gap: var(--m4x-spacing-2);
   }
 
-  @media (max-width: 48rem) {
+  @media (max-width: 64rem) {
     .site-search__text {
       display: none;
     }

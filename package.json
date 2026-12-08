@@ -1,6 +1,6 @@
 {
-  "name": "frontier-workspace",
-  "description": "A design language for the web.",
+  "name": "dotm4x-ui-workspace",
+  "description": "Components, motion, themes, and illustrations for every state.",
   "license": "MIT",
   "private": true,
   "type": "module",
@@ -10,26 +10,27 @@
   },
   "scripts": {
     "build": "pnpm -r --if-present build",
-    "lint": "pnpm build && eslint .",
-    "lint:fix": "pnpm build && eslint . --fix",
-    "lint:files": "eslint",
+    "lint": "oxlint --type-aware",
+    "lint:fix": "pnpm run prelint && oxlint --type-aware --fix",
+    "lint:files": "oxlint --type-aware",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "format:files": "prettier --write",
     "test": "pnpm -r --if-present test",
     "typecheck": "pnpm -r --if-present typecheck",
-    "storybook": "pnpm --filter @rayscale/frontier storybook",
-    "storybook:build": "pnpm --filter @rayscale/frontier storybook:build",
-    "site": "pnpm --filter @frontier/site dev",
+    "storybook": "pnpm --filter @dotm4x/ui storybook",
+    "storybook:build": "pnpm --filter @dotm4x/ui storybook:build",
+    "site": "pnpm --filter @dotm4x/ui-site dev",
     "changeset": "changeset",
     "release:github": "bash scripts/github-release.sh",
-    "release:version": "changeset version && prettier --write .changeset packages/frontier/CHANGELOG.md packages/frontier/package.json",
-    "prepare": "husky"
+    "release:version": "changeset version && node scripts/stamp-release-date.mjs && prettier --write .changeset packages/ui/CHANGELOG.md packages/ui/package.json packages/ui/release-dates.json",
+    "prepare": "husky",
+    "prelint": "pnpm --filter @dotm4x/ui build && pnpm --filter @dotm4x/ui-mcp generate && pnpm --filter @dotm4x/ui-site exec next typegen"
   },
   "lint-staged": {
-    "*.{js,cjs,mjs,ts,cts,mts}": [
+    "*.{js,jsx,cjs,mjs,ts,tsx,cts,mts}": [
       "prettier --write",
-      "eslint --fix"
+      "oxlint --fix --no-error-on-unmatched-pattern"
     ],
     "*.{json,jsonc,md,yml,yaml,css}": "prettier --write"
   },
@@ -37,19 +38,16 @@
     "@changesets/cli": "^3.0.3",
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
-    "@eslint/js": "^10.0.1",
     "@stylistic/eslint-plugin": "5.10.0",
-    "@typescript-eslint/parser": "8.72.1",
     "eslint": "^10.14.0",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-import-resolver-typescript": "^4.4.5",
     "eslint-plugin-import-x": "^4.18.0",
     "eslint-plugin-perfectionist": "5.13.0",
-    "globals": "^17.14.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.0",
+    "oxlint": "1.96.0",
+    "oxlint-plugin-eslint": "1.96.0",
+    "oxlint-tsgolint": "7.0.2009",
     "prettier": "^3.9.10",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.72.1"
+    "typescript": "^6.0.3"
   }
 }

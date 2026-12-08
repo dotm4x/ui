@@ -1,12 +1,13 @@
 ---
 title: Shortcut
 description: Shows a single keyboard key, so keys can be combined to show a shortcut.
+tags: [kbd, keyboard, hotkey]
 ---
 
 ## Usage
 
 ```tsx
-import { Shortcut } from '@rayscale/frontier'
+import { Shortcut } from '@dotm4x/ui'
 
 export function Example() {
   return (
@@ -23,17 +24,23 @@ Use a shortcut to show which key does something, in text or next to a command. E
 
 ### Default
 
+Wrap the name of one key. It reads as keyboard input, so it stands apart from the text around it.
+
 <Demo name="default" />
 
 ### Combination
+
+Several keys side by side make a combination.
 
 <Demo name="combination" />
 
 ### In text
 
+Keys inside a sentence.
+
 <Demo name="inText" />
 
-## API reference
+## Parts
 
 ### Shortcut
 

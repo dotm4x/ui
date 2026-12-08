@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "fan",
+  "description": "A fan.",
+  "keywords": ["fan", "cooling"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": []
+}

@@ -1,0 +1,13 @@
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/brain/animation.js'
+import type { IconNode } from '../../types.js'
+
+const iconNode: IconNode = [
+  ['path', { d: 'M12 5a3 3 0 0 0-6 1 3.5 3.5 0 0 0-2 5.5A3.5 3.5 0 0 0 6 17a3 3 0 0 0 6 1z' }],
+  ['path', { d: 'M12 5a3 3 0 0 1 6 1 3.5 3.5 0 0 1 2 5.5A3.5 3.5 0 0 1 18 17a3 3 0 0 1-6 1z' }],
+]
+
+/**
+ * A brain.
+ */
+export const Brain = createAnimatedIcon({ name: 'Brain', iconNode, ...ownMotion })

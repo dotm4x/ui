@@ -1,0 +1,75 @@
+---
+title: Illustration
+description: A drawing in a guide frame, with the words that explain it.
+tags: [illustration, empty, soon]
+---
+
+## Usage
+
+```tsx
+import { BuildingDrawing, Button, Illustration } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <Illustration>
+      <Illustration.Media>
+        <BuildingDrawing />
+      </Illustration.Media>
+      <Illustration.Title>Billing is being built</Illustration.Title>
+      <Illustration.Description>It arrives in the next release.</Illustration.Description>
+      <Illustration.Actions>
+        <Button variant="outline">Tell me when</Button>
+      </Illustration.Actions>
+    </Illustration>
+  )
+}
+```
+
+Use it where a page or a panel has nothing to show yet. The title says what is missing and the description what to expect; a drawing alone says neither, so keep at least the title. `Illustration.Media` takes any drawing: one of the ready ones, your own `Blueprint`, or an image.
+
+## Anatomy
+
+```tsx
+<Illustration>
+  <Illustration.Media />
+  <Illustration.Title />
+  <Illustration.Description />
+  <Illustration.Actions />
+</Illustration>
+```
+
+## Examples
+
+### Default
+
+A page that is still being built.
+
+<Demo name="default" />
+
+### Other states
+
+Choose the drawing that matches what is going on.
+
+<Demo name="states" />
+
+## API
+
+### Illustration
+
+<ApiProps of="Illustration" />
+
+### Illustration.Media
+
+<ApiProps of="Illustration.Media" />
+
+### Illustration.Title
+
+<ApiProps of="Illustration.Title" />
+
+### Illustration.Description
+
+<ApiProps of="Illustration.Description" />
+
+### Illustration.Actions
+
+<ApiProps of="Illustration.Actions" />

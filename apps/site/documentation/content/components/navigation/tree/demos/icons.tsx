@@ -1,4 +1,4 @@
-import { Folder, Home, Settings, Tree } from '@rayscale/frontier'
+import { Folder, Home, Settings, Tree } from '@dotm4x/ui'
 
 const items = [
   { id: 'home', label: 'Home', href: '#', icon: <Home aria-hidden="true" /> },

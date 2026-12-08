@@ -1,38 +1,54 @@
 ---
 title: Description list
 description: Names and values of one thing, such as an order or a profile.
+tags: [details, key value, metadata]
 ---
 
 ## Usage
 
 ```tsx
-import { DescriptionList } from '@rayscale/frontier'
+import { DescriptionList } from '@dotm4x/ui'
 
 export function Example() {
   return (
-    <DescriptionList.Root>
+    <DescriptionList>
       <DescriptionList.Item>
         <DescriptionList.Term>Plan</DescriptionList.Term>
         <DescriptionList.Details>Team</DescriptionList.Details>
       </DescriptionList.Item>
-    </DescriptionList.Root>
+    </DescriptionList>
   )
 }
+```
+
+## Anatomy
+
+```tsx
+<DescriptionList>
+  <DescriptionList.Item>
+    <DescriptionList.Term />
+    <DescriptionList.Details />
+  </DescriptionList.Item>
+</DescriptionList>
 ```
 
 ## Examples
 
 ### Default
 
+Each name sits with its value, so a screen reader reads them as pairs. Dividers help the eye follow a long list.
+
 <Demo name="default" />
 
-## API reference
+### Orientation and columns
+
+`orientation` puts each term above its value, `columns` places the pairs side by side, and `divided` draws lines between them.
+
+<Demo name="columns" />
+
+## Parts
 
 It renders a native `<dl>` with `DescriptionList.Item`, `DescriptionList.Term`, and
 `DescriptionList.Details`.
 
-| Prop of `Root` | Type                         | Default        | Description                                           |
-| -------------- | ---------------------------- | -------------- | ----------------------------------------------------- |
-| `orientation`  | `'horizontal' \| 'vertical'` | `'horizontal'` | Where details go. Narrow lists stack.                 |
-| `columns`      | `1 \| 2 \| 3`                | `1`            | More than one lets a vertical list flow into columns. |
-| `divided`      | `boolean`                    | `false`        | Lines between items.                                  |
+<ApiProps of="DescriptionList" />

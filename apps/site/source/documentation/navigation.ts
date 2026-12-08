@@ -1,17 +1,17 @@
 import type {
-  TDocumentationBreadcrumb,
-  TDocumentationNavigationNode,
-  TDocumentationNeighbour,
-  TDocumentationPage,
-} from './types.js'
+  DocumentationBreadcrumb,
+  DocumentationNavigationNode,
+  DocumentationNeighbour,
+  DocumentationPage,
+} from './types.ts'
 
 const rootPath = '/documentation'
 
-interface TTrieNode {
+interface TrieNode {
   segment: string
   path: string
-  children: Map<string, TTrieNode>
-  page?: TDocumentationPage | undefined
+  children: Map<string, TrieNode>
+  page?: DocumentationPage | undefined
 }
 
 function segmentsOf(path: string): string[] {
@@ -24,11 +24,11 @@ function sentenceCase(segment: string): string {
   return words.charAt(0).toUpperCase() + words.slice(1)
 }
 
-function createTrieNode(segment: string, path: string): TTrieNode {
+function createTrieNode(segment: string, path: string): TrieNode {
   return { segment, path, children: new Map() }
 }
 
-function insert(root: TTrieNode, page: TDocumentationPage): void {
+function insert(root: TrieNode, page: DocumentationPage): void {
   let node = root
 
   for (const segment of segmentsOf(page.treePath ?? page.path)) {
@@ -43,11 +43,11 @@ function insert(root: TTrieNode, page: TDocumentationPage): void {
   node.page = page
 }
 
-function orderOf(node: TDocumentationNavigationNode, orders: Map<string, number>): number {
+function orderOf(node: DocumentationNavigationNode, orders: Map<string, number>): number {
   return orders.get(node.id) ?? Number.POSITIVE_INFINITY
 }
 
-function sortNodes(nodes: TDocumentationNavigationNode[], orders: Map<string, number>): void {
+function sortNodes(nodes: DocumentationNavigationNode[], orders: Map<string, number>): void {
   nodes.sort((a, b) => {
     const difference = orderOf(a, orders) - orderOf(b, orders)
 
@@ -59,10 +59,10 @@ function sortNodes(nodes: TDocumentationNavigationNode[], orders: Map<string, nu
   })
 }
 
-function toNode(trie: TTrieNode, orders: Map<string, number>): TDocumentationNavigationNode {
+function toNode(trie: TrieNode, orders: Map<string, number>): DocumentationNavigationNode {
   const { page } = trie
   const label = page?.frontmatter.title ?? sentenceCase(trie.segment)
-  const base: TDocumentationNavigationNode = { id: trie.path, label }
+  const base: DocumentationNavigationNode = { id: trie.path, label }
 
   if (page?.frontmatter.icon) {
     base.icon = page.frontmatter.icon
@@ -96,7 +96,7 @@ function toNode(trie: TTrieNode, orders: Map<string, number>): TDocumentationNav
  * section that also has a page of its own gets an `Overview` leaf first, so
  * a row never toggles and navigates at once.
  */
-export function buildNavigationTree(pages: TDocumentationPage[]): TDocumentationNavigationNode[] {
+export function buildNavigationTree(pages: DocumentationPage[]): DocumentationNavigationNode[] {
   const root = createTrieNode('', rootPath)
   const orders = new Map<string, number>()
   const visible = pages.filter((page) => page.frontmatter.sidebar !== false)
@@ -111,7 +111,7 @@ export function buildNavigationTree(pages: TDocumentationPage[]): TDocumentation
   const nodes = [...root.children.values()].map((child) => toNode(child, orders))
 
   if (rootPage) {
-    const rootNode: TDocumentationNavigationNode = {
+    const rootNode: DocumentationNavigationNode = {
       id: rootPage.path,
       label: rootPage.frontmatter.title,
       href: rootPage.path,
@@ -132,9 +132,9 @@ export function buildNavigationTree(pages: TDocumentationPage[]): TDocumentation
 
 /** Lists the destinations of the tree in reading order. */
 export function listNavigationLeaves(
-  tree: TDocumentationNavigationNode[],
-): (TDocumentationNavigationNode & { href: string })[] {
-  const leaves: (TDocumentationNavigationNode & { href: string })[] = []
+  tree: DocumentationNavigationNode[],
+): (DocumentationNavigationNode & { href: string })[] {
+  const leaves: (DocumentationNavigationNode & { href: string })[] = []
 
   for (const node of tree) {
     if (node.href !== undefined) {
@@ -153,14 +153,14 @@ export function listNavigationLeaves(
 export function getNeighbours(
   leaves: { label: string; href: string }[],
   path: string,
-): { previous?: TDocumentationNeighbour; next?: TDocumentationNeighbour } {
+): { previous?: DocumentationNeighbour; next?: DocumentationNeighbour } {
   const index = leaves.findIndex((leaf) => leaf.href === path)
 
   if (index === -1) {
     return {}
   }
 
-  const result: { previous?: TDocumentationNeighbour; next?: TDocumentationNeighbour } = {}
+  const result: { previous?: DocumentationNeighbour; next?: DocumentationNeighbour } = {}
   const previous = leaves[index - 1]
   const next = leaves[index + 1]
 
@@ -177,10 +177,10 @@ export function getNeighbours(
 
 /** Lists the trail from the documentation root to a page. */
 export function getBreadcrumbs(
-  pages: TDocumentationPage[],
+  pages: DocumentationPage[],
   path: string,
-): TDocumentationBreadcrumb[] {
-  const trail: TDocumentationBreadcrumb[] = [{ label: 'Documentation', href: rootPath }]
+): DocumentationBreadcrumb[] {
+  const trail: DocumentationBreadcrumb[] = [{ label: 'Documentation', href: rootPath }]
   const placed = pages.find((page) => page.path === path)?.treePath ?? path
   let current = rootPath
 

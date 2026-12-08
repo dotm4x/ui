@@ -1,0 +1,95 @@
+@layer m4x {
+  .m4x-sortable {
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-2);
+    margin: 0;
+    padding: 0;
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family);
+    font-size: var(--m4x-font-size-sm);
+    list-style: none;
+  }
+
+  .m4x-sortable--horizontal {
+    flex-direction: row;
+  }
+
+  .m4x-sortable__item {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: var(--m4x-spacing-2);
+    min-block-size: var(--m4x-control-size-large);
+    padding-block: var(--m4x-spacing-1);
+    padding-inline: var(--m4x-spacing-1) var(--m4x-spacing-3);
+    border: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
+    border-radius: var(--m4x-radius-lg);
+    background: var(--m4x-color-surface);
+    box-shadow: var(--m4x-shadow-sm);
+    user-select: none;
+    transition:
+      border-color var(--m4x-duration-fast) var(--m4x-easing-standard),
+      box-shadow var(--m4x-duration-fast) var(--m4x-easing-standard);
+  }
+
+  /* The item in the hand lifts over the others. */
+  .m4x-sortable__item[data-dragging] {
+    z-index: 1;
+    border-color: var(--m4x-color-focus);
+    box-shadow: var(--m4x-shadow-lg);
+  }
+
+  .m4x-sortable__handle {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--m4x-control-size-small);
+    block-size: var(--m4x-control-size-small);
+    padding: 0;
+    border: 0;
+    border-radius: var(--m4x-radius-md);
+    background: none;
+    color: var(--m4x-color-text-subtle);
+    cursor: grab;
+    /* A finger on the handle drags the item, it does not scroll the page. */
+    touch-action: none;
+  }
+
+  .m4x-sortable__handle:hover {
+    color: var(--m4x-color-text);
+  }
+
+  .m4x-sortable__handle:focus-visible {
+    outline: var(--m4x-focus-width) solid var(--m4x-color-focus);
+    outline-offset: var(--m4x-focus-offset-inset);
+  }
+
+  .m4x-sortable__item[data-dragging] .m4x-sortable__handle {
+    color: var(--m4x-color-text);
+    cursor: grabbing;
+  }
+
+  .m4x-sortable__handle:disabled {
+    color: var(--m4x-color-on-disabled);
+    cursor: not-allowed;
+  }
+
+  .m4x-sortable__handle > :where(svg) {
+    inline-size: var(--m4x-icon-size-control);
+    block-size: var(--m4x-icon-size-control);
+  }
+
+  .m4x-sortable__content {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-sortable__item {
+      transition: none;
+    }
+  }
+}

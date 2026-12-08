@@ -1,0 +1,14 @@
+:root {
+  /* Spacing */
+  --m4x-spacing-0: 0;
+  --m4x-spacing-1: 0.25rem;
+  --m4x-spacing-2: 0.5rem;
+  --m4x-spacing-3: 0.75rem;
+  --m4x-spacing-4: 1rem;
+  --m4x-spacing-5: 1.25rem;
+  --m4x-spacing-6: 1.5rem;
+  --m4x-spacing-8: 2rem;
+  --m4x-spacing-10: 2.5rem;
+  --m4x-spacing-12: 3rem;
+  --m4x-spacing-16: 4rem;
+}

@@ -1,4 +1,4 @@
-import { CursorCard } from '@rayscale/frontier'
+import { CursorCard } from '@dotm4x/ui'
 
 const week = [
   { day: 'Mon', visits: 120 },
@@ -20,8 +20,8 @@ export default function Values() {
             alignItems: 'flex-end',
             justifyContent: 'space-around',
             height: '10rem',
-            border: 'var(--frontier-border-width) dashed var(--frontier-color-border-strong)',
-            borderRadius: 'var(--frontier-radius-lg)',
+            border: 'var(--m4x-border-width) dashed var(--m4x-color-border-strong)',
+            borderRadius: 'var(--m4x-radius-lg)',
           }}
         >
           {week.map(({ day, visits }) => (
@@ -31,8 +31,8 @@ export default function Values() {
               style={{
                 width: '1.5rem',
                 height: `${String(visits / 2.5)}%`,
-                borderRadius: 'var(--frontier-radius-md)',
-                background: 'var(--frontier-color-primary)',
+                borderRadius: 'var(--m4x-radius-md)',
+                background: 'var(--m4x-color-primary)',
               }}
             />
           ))}

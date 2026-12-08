@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "flask-round",
+  "description": "A round flask.",
+  "keywords": ["flask round", "lab", "potion"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": []
+}

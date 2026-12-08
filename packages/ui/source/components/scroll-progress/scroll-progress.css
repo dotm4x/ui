@@ -1,0 +1,15 @@
+@layer m4x {
+  .m4x-scroll-progress {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    block-size: 0.1875rem;
+    background: var(--m4x-color-info);
+    transform: scaleX(var(--_read, 0));
+    transform-origin: left;
+  }
+
+  [dir='rtl'] .m4x-scroll-progress {
+    transform-origin: right;
+  }
+}

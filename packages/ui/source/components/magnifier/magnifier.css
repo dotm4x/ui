@@ -1,0 +1,5 @@
+@layer m4x {
+  .m4x-magnifier {
+    cursor: crosshair;
+  }
+}

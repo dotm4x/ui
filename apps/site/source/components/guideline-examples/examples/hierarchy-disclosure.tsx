@@ -1,7 +1,7 @@
-import { ChevronDown } from '@rayscale/frontier'
+import { ChevronDown } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
-import type { TExampleProps } from '../types.js'
+import type { ExampleProps } from '../types.ts'
 
 const rowStyle = {
   alignItems: 'center',
@@ -11,14 +11,14 @@ const rowStyle = {
   padding: '6px 12px',
 } as const
 
-export default function HierarchyDisclosure({ side }: TExampleProps): ReactElement {
+export default function HierarchyDisclosure({ side }: ExampleProps): ReactElement {
   return (
     <div style={{ display: 'grid', gap: 4, width: '100%' }}>
       <div style={rowStyle}>
         <ChevronDown aria-hidden="true" size={16} />
         <span>Components</span>
         {side === 'dont' ? (
-          <span style={{ color: 'var(--frontier-color-text-muted)', marginInlineStart: 'auto' }}>
+          <span style={{ color: 'var(--m4x-color-text-muted)', marginInlineStart: 'auto' }}>
             opens and goes to the page
           </span>
         ) : null}

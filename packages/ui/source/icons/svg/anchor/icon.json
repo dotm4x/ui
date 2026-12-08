@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "anchor",
+  "description": "An anchor.",
+  "keywords": ["anchor", "harbor"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": []
+}

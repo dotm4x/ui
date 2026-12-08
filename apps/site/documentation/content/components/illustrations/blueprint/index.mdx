@@ -1,0 +1,85 @@
+---
+title: Blueprint
+description: The primitive of the drawings, whose shapes and dimensions ease to what you give them.
+tags: [illustration, svg, primitive]
+---
+
+## Usage
+
+```tsx
+import { Blueprint } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <Blueprint width={8} height={4}>
+      <Blueprint.Shape x={0} y={0} width={8} height={4} radius={2} guides points />
+      <Blueprint.Dimension from={[0, -0.75]} to={[8, -0.75]} />
+    </Blueprint>
+  )
+}
+```
+
+Everything is measured in units from the top left corner. A dimension writes its own length. Change the numbers and each part eases to them: a pill becomes a circle, and the measures count along.
+
+A drawing is decoration unless you name it with `aria-label`.
+
+## Anatomy
+
+```tsx
+<Blueprint>
+  <Blueprint.Shape />
+  <Blueprint.Cross />
+  <Blueprint.Dimension />
+  <Blueprint.Sector />
+  <Blueprint.Line />
+  <Blueprint.Path />
+  <Blueprint.Layer>
+    <Blueprint.Shape />
+  </Blueprint.Layer>
+  <Blueprint.Label />
+</Blueprint>
+```
+
+## Examples
+
+### Morphing
+
+The same parts with other numbers.
+
+<Demo name="default" />
+
+### Parts
+
+Shapes, a sector, a center mark, and notes.
+
+<Demo name="parts" />
+
+## API
+
+### Blueprint
+
+<ApiProps of="Blueprint" />
+
+### Blueprint.Shape
+
+<ApiProps of="Blueprint.Shape" />
+
+### Blueprint.Dimension
+
+<ApiProps of="Blueprint.Dimension" />
+
+### Blueprint.Path
+
+<ApiProps of="Blueprint.Path" />
+
+### Blueprint.Sector
+
+<ApiProps of="Blueprint.Sector" />
+
+### Blueprint.Layer
+
+<ApiProps of="Blueprint.Layer" />
+
+## Types
+
+<ApiTypes />

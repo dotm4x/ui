@@ -1,0 +1,27 @@
+:root,
+[data-theme='m4x'] {
+  /* Font family */
+  --m4x-font-family: 'Geist Variable', system-ui, sans-serif;
+  --m4x-font-family-mono:
+    'Geist Mono Variable', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Font sizes */
+  --m4x-font-size-xs: 0.75rem;
+  --m4x-font-size-sm: 0.875rem;
+  --m4x-font-size-md: 1rem;
+  --m4x-font-size-lg: 1.125rem;
+  --m4x-font-size-xl: 1.25rem;
+  --m4x-font-size-2xl: 1.5rem;
+  --m4x-font-size-3xl: 2rem;
+
+  /* Font weights */
+  --m4x-font-weight-regular: 400;
+  --m4x-font-weight-medium: 500;
+  --m4x-font-weight-semibold: 600;
+  --m4x-font-weight-bold: 700;
+
+  /* Line heights */
+  --m4x-line-height-tight: 1.2;
+  --m4x-line-height-normal: 1.5;
+  --m4x-line-height-relaxed: 1.7;
+}

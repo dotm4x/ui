@@ -1,12 +1,13 @@
 ---
 title: Radio group
 description: Lets people choose exactly one option from a short list, with all the options in view.
+tags: [radio, single choice, options]
 ---
 
 ## Usage
 
 ```tsx
-import { RadioGroup } from '@rayscale/frontier'
+import { RadioGroup } from '@dotm4x/ui'
 
 export function Example() {
   return (
@@ -20,9 +21,19 @@ export function Example() {
 
 Use a radio group when exactly one option applies and the list is short enough to show every option. For a longer list, use a [select](/documentation/components/select). The options are native radios that share one name, so the group works inside a form.
 
+## Anatomy
+
+```tsx
+<RadioGroup>
+  <RadioGroup.Item />
+</RadioGroup>
+```
+
 ## Examples
 
 ### Default
+
+Choosing one clears the others. The arrow keys move the choice.
 
 <Demo name="default" />
 
@@ -50,34 +61,30 @@ Disable the whole group, or only one option.
 
 <Demo name="disabled" />
 
-## API reference
+## Parts
 
 ### RadioGroup
 
 Renders a `<fieldset>` with the label as its legend. It forwards its ref and the attributes of a fieldset, except `defaultValue`, `name`, `onChange`, and `value`. The table lists the props `RadioGroup` adds.
 
-| Prop            | Type                             | Default      | Description                                                     |
-| --------------- | -------------------------------- | ------------ | --------------------------------------------------------------- |
-| `name`          | `string`                         | generated    | Form name shared by every option.                               |
-| `label`         | `ReactNode`                      | —            | Visible label of the group, shown as its legend.                |
-| `description`   | `ReactNode`                      | —            | Helper text associated with the group.                          |
-| `defaultValue`  | `string`                         | —            | Option selected at the start, in uncontrolled mode.             |
-| `value`         | `string`                         | —            | Selected option, in controlled mode.                            |
-| `onValueChange` | `(value: string) => void`        | —            | Called with the new value when the selection changes.           |
-| `disabled`      | `boolean`                        | `false`      | Disables every option of the group.                             |
-| `required`      | `boolean`                        | `false`      | Requires an option to be selected before the form is submitted. |
-| `orientation`   | `'horizontal' \| 'vertical'`     | `'vertical'` | Direction in which the options are laid out.                    |
-| `size`          | `'small' \| 'medium' \| 'large'` | `'medium'`   | Size of the options.                                            |
+<ApiProps of="RadioGroup" />
 
 ### RadioGroup.Item
 
 Renders one native radio with its label and description. It forwards its ref and the attributes of an input, except `checked`, `defaultChecked`, `name`, `size`, and `type`.
 
-| Prop          | Type        | Default | Description                                                |
-| ------------- | ----------- | ------- | ---------------------------------------------------------- |
-| `value`       | `string`    | —       | Value submitted with the form when the option is selected. |
-| `label`       | `ReactNode` | —       | Visible label of the option.                               |
-| `description` | `ReactNode` | —       | Helper text associated with the option.                    |
+<ApiProps of="RadioGroup.Item" />
+
+## Types
+
+<ApiTypes />
+
+## Keyboard
+
+| Key        | Action               |
+| ---------- | -------------------- |
+| Arrow keys | Move and select      |
+| Home, End  | First or last option |
 
 ## Accessibility
 

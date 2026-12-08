@@ -1,20 +1,23 @@
 ---
 title: Tour
 description: A guided walk that lights up one element of the page at a time.
+tags: [onboarding, walkthrough, guide]
 ---
 
 ## Usage
 
 ```tsx
-import { Tour } from '@rayscale/frontier'
-
-const steps = [
-  { title: 'Welcome', description: 'A short walk through this page.' },
-  { target: '#search', title: 'Search', description: 'Find anything from here.' },
-]
+import { Tour } from '@dotm4x/ui'
 
 export function Example() {
-  return <Tour defaultOpen steps={steps} />
+  return (
+    <Tour defaultOpen>
+      <Tour.Step title="Welcome">A short walk through this page.</Tour.Step>
+      <Tour.Step target="#search" title="Search">
+        Find anything from here.
+      </Tour.Step>
+    </Tour>
+  )
 }
 ```
 
@@ -22,39 +25,47 @@ A tour shows new people around: it dims the page except the element of the step,
 
 A step points at an element with a CSS selector or a ref. A step without a target, or whose element is not on the page, shows its card in the middle of the screen. The tour scrolls an element into view when it is out of it.
 
+## Anatomy
+
+```tsx
+<Tour />
+```
+
 ## Examples
 
 ### Default
 
+Each step points at one element and explains it. People can go forward, go back, or leave at any time.
+
 <Demo name="default" />
 
-## API reference
+### Steps in your words
+
+`step` and `onStepChange` follow where the person is, `onFinish` runs at the end, `labels` changes the words, and `spotlightPadding` widens the lit area.
+
+<Demo name="controlled" />
+
+## Parts
 
 ### Tour
 
-| Prop               | Type                      | Default    | Description                                       |
-| ------------------ | ------------------------- | ---------- | ------------------------------------------------- |
-| `steps`            | `readonly TTourStep[]`    | —          | The stops, in order.                              |
-| `open`             | `boolean`                 | —          | Open state in controlled mode.                    |
-| `defaultOpen`      | `boolean`                 | `false`    | Starts open.                                      |
-| `onOpenChange`     | `(open: boolean) => void` | —          | Called when the tour closes.                      |
-| `step`             | `number`                  | —          | Current step in controlled mode, from 0.          |
-| `defaultStep`      | `number`                  | `0`        | Step where it starts.                             |
-| `onStepChange`     | `(step: number) => void`  | —          | Called with the step it moves to.                 |
-| `onFinish`         | `() => void`              | —          | Called from the button of the last step.          |
-| `labels`           | `Partial<TTourLabels>`    | In English | `back`, `next`, `finish`, `skip`, and `progress`. |
-| `spotlightPadding` | `number`                  | `8`        | Pixels between the element and the dim.           |
-| `className`        | `string`                  | —          | Class of the card.                                |
+<ApiProps of="Tour" />
 
-### TTourStep
+### Tour.Step
 
-| Property      | Type                                     | Default    | Description                       |
-| ------------- | ---------------------------------------- | ---------- | --------------------------------- |
-| `title`       | `ReactNode`                              | —          | Heading of the card.              |
-| `description` | `ReactNode`                              | —          | What the step explains.           |
-| `target`      | `string \| RefObject<Element \| null>`   | —          | The element to light up.          |
-| `side`        | `'top' \| 'right' \| 'bottom' \| 'left'` | `'bottom'` | Side of the element for the card. |
-| `align`       | `'start' \| 'center' \| 'end'`           | `'center'` | How the card lines up with it.    |
+One stop. Place the steps directly inside the tour, or in a list.
+
+<ApiProps of="Tour.Step" />
+
+## Types
+
+<ApiTypes />
+
+## Keyboard
+
+| Key    | Action |
+| ------ | ------ |
+| Escape | Close  |
 
 ## Accessibility
 

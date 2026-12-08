@@ -1,12 +1,13 @@
 ---
 title: Date range picker
 description: A field that opens a calendar so people can choose a start date and an end date.
+tags: [range, period, calendar, date]
 ---
 
 ## Usage
 
 ```tsx
-import { DateRangePicker } from '@rayscale/frontier'
+import { DateRangePicker } from '@dotm4x/ui'
 
 export function Example() {
   return <DateRangePicker aria-label="Trip dates" />
@@ -18,6 +19,8 @@ Use a date range picker for a period, such as a trip, a booking, or a report. Pe
 ## Examples
 
 ### Default
+
+The first press sets the start and the second sets the end, with the days between them marked.
 
 <Demo name="default" />
 
@@ -35,9 +38,17 @@ Set `clearable` to show a button that clears the range.
 
 ### Limits
 
+The limits restrict which days can be chosen.
+
 <Demo name="limits" />
 
-## API reference
+### Blocked days, language, and states
+
+`isDateDisabled` blocks days, `locale` writes the dates in a language, and `readOnly` and `disabled` stop the changes.
+
+<Demo name="restrictions" />
+
+## Parts
 
 ### DateRangePicker
 
@@ -45,24 +56,18 @@ Renders a `<button>` that opens a calendar. It forwards its ref and the attribut
 
 A range is an object with a `start` and an `end`, each one a `Date` or `null`.
 
-| Prop             | Type                                         | Default                 | Description                                                                  |
-| ---------------- | -------------------------------------------- | ----------------------- | ---------------------------------------------------------------------------- |
-| `value`          | `{ start: Date \| null; end: Date \| null }` | —                       | Selected range, in controlled mode.                                          |
-| `defaultValue`   | `{ start: Date \| null; end: Date \| null }` | no selection            | Range selected at the start, in uncontrolled mode.                           |
-| `onValueChange`  | `(range: Range) => void`                     | —                       | Called each time a range is completed or cleared.                            |
-| `open`           | `boolean`                                    | —                       | Whether the calendar is open, in controlled mode.                            |
-| `defaultOpen`    | `boolean`                                    | `false`                 | Whether the calendar starts open.                                            |
-| `onOpenChange`   | `(open: boolean) => void`                    | —                       | Called when the calendar opens or closes.                                    |
-| `disabled`       | `boolean`                                    | `false`                 | Disables the button, so the calendar cannot open.                            |
-| `readOnly`       | `boolean`                                    | `false`                 | Shows the range without letting people change it.                            |
-| `clearable`      | `boolean`                                    | `false`                 | Shows a button that clears the range.                                        |
-| `minDate`        | `Date`                                       | —                       | Earliest date that can be chosen.                                            |
-| `maxDate`        | `Date`                                       | —                       | Latest date that can be chosen.                                              |
-| `isDateDisabled` | `(date: Date) => boolean`                    | —                       | Returns `true` for dates that cannot be chosen. A range cannot include them. |
-| `placeholder`    | `string`                                     | `'Select a date range'` | Text shown while no range is selected.                                       |
-| `locale`         | `string`                                     | locale of the user      | Locale of the calendar and of the dates.                                     |
-| `weekStartsOn`   | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6`            | `0`                     | First day of the week, where `0` is Sunday.                                  |
-| `formatDate`     | `(date: Date) => string`                     | locale format           | Formats each date shown in the button.                                       |
+<ApiProps of="DateRangePicker" />
+
+## Types
+
+<ApiTypes />
+
+## Keyboard
+
+| Key          | Action         |
+| ------------ | -------------- |
+| Enter, Space | Open the popup |
+| Escape       | Close it       |
 
 ## Accessibility
 

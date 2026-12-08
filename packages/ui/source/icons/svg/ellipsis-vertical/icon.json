@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "ellipsis-vertical",
+  "description": "More options.",
+  "keywords": ["ellipsis vertical", "menu", "more"],
+  "categories": ["actions"],
+  "aliases": ["more-vertical"],
+  "useCases": []
+}

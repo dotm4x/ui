@@ -2,7 +2,7 @@
 
 This page lists the concrete values behind the foundations. Each category links back to its guideline, which explains when and why to use these values. Use the names here, not raw numbers, when designing.
 
-These are the values of [the Frontier theme](./frontier.md), not rules. Another theme sets its own values for what [Themes](./themes.md) lets it decide.
+These are the values of [the dotm4x/ui theme](./dotm4x.md), not rules. Another theme sets its own values for what [Themes](./themes.md) lets it decide.
 
 Pixel values assume a root size of 16 px.
 
@@ -30,14 +30,14 @@ Pixel values assume a root size of 16 px.
 
 | Role               | Light          | Dark           |
 | ------------------ | -------------- | -------------- |
-| Primary            | `#171717`      | `#f5f5f5`      |
-| On primary         | `#ffffff`      | `#171717`      |
-| Primary hover      | `#262626`      | `#e5e5e5`      |
-| Primary active     | `#404040`      | `#d4d4d4`      |
-| Secondary          | `#e5e5e5`      | `#404040`      |
-| On secondary       | `#171717`      | `#f5f5f5`      |
-| Secondary hover    | `#f5f5f5`      | `#525252`      |
-| Secondary active   | `#d4d4d4`      | `#737373`      |
+| Primary            | `#262626`      | `#f5f5f5`      |
+| On primary         | `#fafafa`      | `#262626`      |
+| Primary hover      | `#3a3a3a`      | `#e0e0e0`      |
+| Primary active     | `#4a4a4a`      | `#cccccc`      |
+| Secondary          | `#f5f5f5`      | `#202020`      |
+| On secondary       | `#262626`      | `#f5f5f5`      |
+| Secondary hover    | `#efefef`      | `#262626`      |
+| Secondary active   | `#e8e8e8`      | `#2e2e2e`      |
 | Danger             | `#b91c1c`      | `#f87171`      |
 | Danger subtle      | `#fef2f2`      | `#450a0a`      |
 | Danger border      | `#fecaca`      | `#7f1d1d`      |
@@ -50,30 +50,32 @@ Pixel values assume a root size of 16 px.
 | Information        | `#1e40af`      | `#93c5fd`      |
 | Information subtle | `#eff6ff`      | `#172554`      |
 | Information border | `#bfdbfe`      | `#1e40af`      |
-| Background         | `#ffffff`      | `#000000`      |
-| Surface            | `#ffffff`      | `#171717`      |
-| Raised surface     | `#ffffff`      | `#262626`      |
-| Floating surface   | `#ffffff`      | `#171717`      |
-| Sunken surface     | `#fafafa`      | `#0a0a0a`      |
-| Surface hover      | `#f5f5f5`      | `#262626`      |
-| Surface active     | `#e5e5e5`      | `#404040`      |
-| Highlight          | `#f5f5f5`      | `#262626`      |
+| Background         | `#fafafa`      | `#111111`      |
+| Surface            | `#ffffff`      | `#141414`      |
+| Raised surface     | `#ffffff`      | `#191919`      |
+| Floating surface   | `#ffffff`      | `#1b1b1b`      |
+| Sunken surface     | `#f7f7f7`      | `#0f0f0f`      |
+| Surface hover      | `#f5f5f5`      | `#1f1f1f`      |
+| Surface active     | `#ececec`      | `#2a2a2a`      |
+| Highlight          | `#f2f2f2`      | `#252525`      |
 | Overlay            | Black, 50%     | Black, 70%     |
-| Text               | `#171717`      | `#f5f5f5`      |
-| Text muted         | `#525252`      | `#a3a3a3`      |
+| Text               | `#262626`      | `#f5f5f5`      |
+| Text muted         | `#686868`      | `#8f8f8f`      |
 | Text subtle        | `#737373`      | `#737373`      |
 | Text disabled      | `#a3a3a3`      | `#525252`      |
 | Text inverse       | `#ffffff`      | `#171717`      |
-| Border             | `#e5e5e5`      | `#262626`      |
-| Border strong      | `#d4d4d4`      | `#404040`      |
-| Border subtle      | `#f5f5f5`      | `#171717`      |
+| Border             | Black, 8%      | White, 7%      |
+| Border strong      | Black, 13%     | White, 12%     |
+| Border subtle      | Black, 5%      | White, 5%      |
 | Border disabled    | `#e5e5e5`      | `#262626`      |
+| Field border       | Text, 12%      | Text, 8%       |
+| Field background   | Surface        | Text, 2.5%     |
 | Focus              | `#171717`      | `#f5f5f5`      |
-| Focus ring         | `#171717`, 20% | `#ffffff`, 25% |
+| Focus ring         | `#a3a3a3`, 45% | `#737373`, 45% |
 | Disabled           | `#f5f5f5`      | `#262626`      |
 | On disabled        | `#a3a3a3`      | `#737373`      |
-| Shadow             | Black, 5%      | Black, 20%     |
-| Strong shadow      | Black, 10%     | Black, 40%     |
+| Shadow             | Black, 5%      | Black, 12%     |
+| Strong shadow      | Black, 8%      | Black, 24%     |
 
 ## Spacing
 
@@ -93,21 +95,22 @@ Pixel values assume a root size of 16 px.
 
 ## Radius
 
-| Step | Size    |
-| ---- | ------- |
-| XS   | 4 px    |
-| SM   | 8 px    |
-| MD   | 12 px   |
-| LG   | 16 px   |
-| XL   | 24 px   |
-| 2XL  | 32 px   |
-| Full | 9999 px |
+| Step              | Size    |
+| ----------------- | ------- |
+| XS                | 4 px    |
+| SM                | 6 px    |
+| MD                | 8 px    |
+| LG                | 10 px   |
+| XL                | 14 px   |
+| 2XL               | 16 px   |
+| Full              | 9999 px |
+| Field, and button | 10 px   |
 
 ## Borders
 
 | Token                | Width |
 | -------------------- | ----- |
-| Default border width | 2 px  |
+| Default border width | 1 px  |
 | Subtle border width  | 1 px  |
 
 ## Focus
@@ -125,9 +128,9 @@ Pixel values assume a root size of 16 px.
 
 | Token  | Size  |
 | ------ | ----- |
-| Small  | 32 px |
-| Medium | 40 px |
-| Large  | 44 px |
+| Small  | 28 px |
+| Medium | 36 px |
+| Large  | 40 px |
 
 ### Item height
 
@@ -137,11 +140,11 @@ Pixel values assume a root size of 16 px.
 
 ## Shadows
 
-| Step   | Layers                                                                                       |
-| ------ | -------------------------------------------------------------------------------------------- |
-| Small  | Offset 0, 1 px; blur 2 px; shadow color                                                      |
-| Medium | Offset 0, 1 px; blur 3 px; strong shadow color, plus offset 0, 1 px; blur 2 px; shadow color |
-| Large  | Offset 0, 2 px; blur 8 px; strong shadow color                                               |
+| Step   | Layers                                                                                                        |
+| ------ | ------------------------------------------------------------------------------------------------------------- |
+| Small  | Offset 0, 1 px; blur 2 px; shadow color                                                                       |
+| Medium | Offset 0, 4 px; blur 6 px; spread -4 px, plus offset 0, 10 px; blur 15 px; spread -3 px; strong shadow color  |
+| Large  | Offset 0, 8 px; blur 10 px; spread -6 px, plus offset 0, 20 px; blur 25 px; spread -5 px; strong shadow color |
 
 ## Blur
 
@@ -240,7 +243,7 @@ A movement returns to rest in the Exit duration.
 
 | Token  | Value                                                      |
 | ------ | ---------------------------------------------------------- |
-| Family | Outfit, with the system font and a sans-serif fallback     |
+| Family | Geist, with the system font and a sans-serif fallback      |
 | Mono   | Geist Mono, with the system monospace font as the fallback |
 
 ### Sizes

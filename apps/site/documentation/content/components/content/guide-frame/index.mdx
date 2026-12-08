@@ -1,0 +1,49 @@
+---
+title: Guide frame
+description: Guide lines around content, as on a drawing board.
+tags: [layout, grid, lines, decoration]
+---
+
+## Usage
+
+```tsx
+import { GuideFrame } from '@dotm4x/ui'
+
+export function Example() {
+  return <GuideFrame>Your content</GuideFrame>
+}
+```
+
+The lines run past the block and cross at the corners. They are decoration, hidden from assistive technology, and take no part in the layout beyond the room they are given.
+
+## Anatomy
+
+```tsx
+<GuideFrame>
+  <GuideFrame.Cell />
+</GuideFrame>
+```
+
+## Examples
+
+### Default
+
+One block, framed.
+
+<Demo name="default" />
+
+### Grid
+
+Cells share their lines. On narrow screens they stack.
+
+<Demo name="grid" />
+
+### Alive
+
+The lines draw themselves in, or carry a light, and the marks answer the pointer.
+
+<Demo name="alive" />
+
+## API
+
+<ApiProps of="GuideFrame" />

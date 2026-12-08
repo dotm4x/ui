@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "chart-column-increasing",
+  "description": "Growing columns.",
+  "keywords": ["chart column increasing", "growth"],
+  "categories": ["charts"],
+  "aliases": [],
+  "useCases": []
+}

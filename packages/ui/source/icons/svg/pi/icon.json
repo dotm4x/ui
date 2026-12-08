@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "pi",
+  "description": "Pi.",
+  "keywords": ["pi", "math"],
+  "categories": ["code"],
+  "aliases": [],
+  "useCases": []
+}

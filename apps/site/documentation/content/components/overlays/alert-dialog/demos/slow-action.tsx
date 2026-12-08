@@ -1,4 +1,4 @@
-import { AlertDialog, Button } from '@rayscale/frontier'
+import { AlertDialog, Button } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function SlowAction() {

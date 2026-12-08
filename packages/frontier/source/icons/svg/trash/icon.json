@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "trash",
-  "description": "Deletes something.",
-  "keywords": ["delete", "remove", "bin"],
-  "categories": ["actions"],
-  "aliases": [],
-  "useCases": ["deletes something"]
-}

@@ -1,11 +1,11 @@
 'use client'
 
-import { Tabs } from '@rayscale/frontier'
+import { Tabs } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
-import { HighlightedCode } from './highlighted-code.js'
+import { HighlightedCode } from './highlighted-code.tsx'
 
-interface TPackageManagerTabsProps {
+interface PackageManagerTabsProps {
   pnpm: string
   npm: string
   yarn: string
@@ -15,7 +15,7 @@ interface TPackageManagerTabsProps {
 const managers = ['pnpm', 'npm', 'yarn', 'bun'] as const
 
 /** A command shown for each package manager. */
-export function PackageManagerTabs(props: TPackageManagerTabsProps): ReactElement {
+export function PackageManagerTabs(props: PackageManagerTabsProps): ReactElement {
   return (
     <Tabs defaultValue="pnpm" className="documentation-package-manager-tabs">
       <Tabs.List aria-label="Package manager">

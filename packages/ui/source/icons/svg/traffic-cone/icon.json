@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "traffic-cone",
+  "description": "Works ahead.",
+  "keywords": ["traffic cone", "construction"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": []
+}

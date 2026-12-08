@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-text-align-middle-center",
+  "description": "Text aligned middle center.",
+  "keywords": ["square text align middle center", "align"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": []
+}

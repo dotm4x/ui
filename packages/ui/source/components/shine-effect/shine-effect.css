@@ -1,0 +1,43 @@
+@layer m4x {
+  .m4x-shine-effect {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    border-radius: var(--m4x-radius-2xl);
+  }
+
+  .m4x-shine-effect::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 35%,
+      color-mix(in srgb, var(--m4x-color-text) 22%, transparent),
+      transparent 65%
+    );
+    translate: -100% 0;
+    pointer-events: none;
+  }
+
+  .m4x-shine-effect:hover::after {
+    animation: m4x-shine-sweep 0.9s ease-out;
+  }
+
+  .m4x-shine-effect[data-loop]::after {
+    animation: m4x-shine-sweep 2.8s ease-in-out infinite;
+  }
+
+  @keyframes m4x-shine-sweep {
+    60%,
+    100% {
+      translate: 100% 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-shine-effect::after {
+      display: none;
+    }
+  }
+}

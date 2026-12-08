@@ -1,0 +1,33 @@
+---
+title: Highlight
+description: A surface that glides to whichever child is under the pointer.
+tags: [effect, animation]
+---
+
+## Usage
+
+```tsx
+import { HighlightEffect } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <HighlightEffect>
+      <Card>Your content</Card>
+    </HighlightEffect>
+  )
+}
+```
+
+Each direct child is one stop, and keyboard focus moves it too.
+
+## Examples
+
+### Default
+
+The effect in a short example.
+
+<Demo name="default" />
+
+## API
+
+<ApiProps of="HighlightEffect" />

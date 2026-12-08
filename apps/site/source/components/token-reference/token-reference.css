@@ -1,12 +1,12 @@
-@layer frontier {
+@layer m4x {
   .token-list {
     display: grid;
     gap: 0;
     margin: 0;
     padding: 0;
     overflow: hidden;
-    border: var(--frontier-border-width) solid var(--frontier-color-border);
-    border-radius: var(--frontier-radius-lg);
+    border: var(--m4x-border-width) solid var(--m4x-color-border);
+    border-radius: var(--m4x-radius-lg);
     list-style: none;
   }
 
@@ -14,13 +14,13 @@
     display: grid;
     grid-template-columns: 5rem minmax(0, 1fr) auto;
     align-items: center;
-    gap: var(--frontier-spacing-3);
+    gap: var(--m4x-spacing-3);
     margin: 0;
-    padding: var(--frontier-spacing-2) var(--frontier-spacing-3);
+    padding: var(--m4x-spacing-2) var(--m4x-spacing-3);
   }
 
   .token + .token {
-    border-block-start: var(--frontier-border-width) solid var(--frontier-color-border);
+    border-block-start: var(--m4x-border-width) solid var(--m4x-color-border);
   }
 
   .token__preview {
@@ -31,15 +31,15 @@
 
   .token__modes {
     display: flex;
-    gap: var(--frontier-spacing-1);
+    gap: var(--m4x-spacing-1);
   }
 
   /* Each mode sits on its own surface, as it would in an app. */
   .token__modes > span {
     display: flex;
-    padding: var(--frontier-spacing-1);
-    border-radius: var(--frontier-radius-sm);
-    background: var(--frontier-color-surface);
+    padding: var(--m4x-spacing-1);
+    border-radius: var(--m4x-radius-sm);
+    background: var(--m4x-color-surface);
   }
 
   .token__box {
@@ -47,18 +47,18 @@
     box-sizing: border-box;
     inline-size: 1.75rem;
     block-size: 1.75rem;
-    border: var(--frontier-border-width) solid var(--frontier-color-border);
-    border-radius: var(--frontier-radius-sm);
+    border: var(--m4x-border-width) solid var(--m4x-color-border);
+    border-radius: var(--m4x-radius-sm);
   }
 
   .token__bar {
     display: block;
     block-size: 0.75rem;
-    background: var(--frontier-color-primary);
+    background: var(--m4x-color-primary);
   }
 
   .token__type {
-    font-size: var(--frontier-font-size-lg);
+    font-size: var(--m4x-font-size-lg);
     line-height: 1.2;
   }
 
@@ -69,21 +69,21 @@
   }
 
   .token__value {
-    color: var(--frontier-color-text-muted);
-    font-size: var(--frontier-font-size-xs);
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-xs);
   }
 
   .token__control {
     display: block;
     inline-size: 3rem;
-    border-radius: var(--frontier-radius-sm);
-    background: var(--frontier-color-primary);
+    border-radius: var(--m4x-radius-sm);
+    background: var(--m4x-color-primary);
   }
 
   .token__line {
     display: block;
     inline-size: 3.5rem;
-    border-block-start: 0 solid var(--frontier-color-text);
+    border-block-start: 0 solid var(--m4x-color-text);
   }
 
   .token__preview:has(.token__focus) {
@@ -94,11 +94,11 @@
     display: block;
     inline-size: 2.5rem;
     block-size: 1.5rem;
-    margin: var(--frontier-spacing-1);
-    border-radius: var(--frontier-radius-sm);
-    background: var(--frontier-color-surface-sunken);
-    outline: var(--frontier-focus-width) solid var(--frontier-color-focus);
-    outline-offset: var(--frontier-focus-offset);
+    margin: var(--m4x-spacing-1);
+    border-radius: var(--m4x-radius-sm);
+    background: var(--m4x-color-surface-sunken);
+    outline: var(--m4x-focus-width) solid var(--m4x-color-focus);
+    outline-offset: var(--m4x-focus-offset);
   }
 
   /* Two squares: the second one sits on the layer of the variable. */
@@ -114,21 +114,21 @@
     position: absolute;
     inline-size: 1.75rem;
     block-size: 1.75rem;
-    border: var(--frontier-border-width) solid var(--frontier-color-text);
-    border-radius: var(--frontier-radius-sm);
-    background: var(--frontier-color-surface);
+    border: var(--m4x-border-width) solid var(--m4x-color-text);
+    border-radius: var(--m4x-radius-sm);
+    background: var(--m4x-color-surface);
   }
 
   .token__layers > span:last-child {
     inset-block-start: 0.75rem;
     inset-inline-start: 1rem;
-    background: var(--frontier-color-primary);
+    background: var(--m4x-color-primary);
   }
 
   .token__blur {
     position: relative;
-    font-size: var(--frontier-font-size-xl);
-    font-weight: var(--frontier-font-weight-bold);
+    font-size: var(--m4x-font-size-xl);
+    font-weight: var(--m4x-font-weight-bold);
   }
 
   .token__blur > span {
@@ -142,8 +142,8 @@
     display: block;
     inline-size: 4rem;
     block-size: 0.75rem;
-    border-radius: var(--frontier-radius-full);
-    background: var(--frontier-color-surface-sunken);
+    border-radius: var(--m4x-radius-full);
+    background: var(--m4x-color-surface-sunken);
   }
 
   .token__dot {
@@ -152,7 +152,7 @@
     inset-inline-start: 0;
     inline-size: 0.75rem;
     border-radius: 50%;
-    background: var(--frontier-color-primary);
+    background: var(--m4x-color-primary);
     transition-property: inset-inline-start;
   }
 

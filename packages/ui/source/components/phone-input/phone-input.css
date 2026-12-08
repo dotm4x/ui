@@ -1,0 +1,26 @@
+@layer m4x {
+  .m4x-phone-input .m4x-phone-input__country {
+    gap: var(--m4x-spacing-1);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .m4x-phone-input__flag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--m4x-spacing-5);
+    font-size: var(--m4x-font-size-lg);
+    line-height: 1;
+  }
+
+  /* Short enough to open above or below the field without covering it. */
+  .m4x-phone-input__list.m4x-phone-input__list {
+    max-block-size: min(16rem, 40dvh);
+  }
+
+  .m4x-phone-input__popup.m4x-phone-input__popup {
+    inline-size: min(20rem, 90vw);
+    /* The search and the list bring their own. */
+    padding: 0;
+  }
+}

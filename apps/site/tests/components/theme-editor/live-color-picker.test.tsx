@@ -1,8 +1,8 @@
-import { ColorPicker } from '@rayscale/frontier'
+import { ColorPanel } from '@dotm4x/ui'
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 
-import { LiveColorPicker } from '../../../source/components/theme-editor/live-color-picker.js'
+import { LiveColorPicker } from '../../../source/components/theme-editor/live-color-picker.tsx'
 
 afterEach(() => {
   vi.useRealTimers()
@@ -15,7 +15,7 @@ it('previews every step and commits only the color it stops on', () => {
 
   render(
     <LiveColorPicker value="#000000" onCommit={commit} onPreview={preview}>
-      <ColorPicker.Slider channel="hue" />
+      <ColorPanel.Slider channel="hue" />
     </LiveColorPicker>,
   )
   const slider = screen.getByRole('slider')

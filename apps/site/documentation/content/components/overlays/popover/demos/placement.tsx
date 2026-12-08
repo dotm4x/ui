@@ -1,4 +1,4 @@
-import { Popover } from '@rayscale/frontier'
+import { Popover } from '@dotm4x/ui'
 
 export default function Placement() {
   return (

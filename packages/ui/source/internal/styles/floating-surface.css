@@ -1,0 +1,36 @@
+@layer m4x {
+  /* The positioned element is what stacks, so the layer goes on it and not on the popup inside.
+     It has no specificity: a popup that needs another layer sets its own. */
+  :where(.m4x-floating-positioner) {
+    z-index: var(--m4x-layer-overlay);
+  }
+
+  .m4x-floating-surface {
+    background: var(--m4x-color-surface-floating);
+    color: var(--m4x-color-text);
+    border: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
+    border-radius: var(--m4x-radius-lg);
+    box-shadow: var(--m4x-shadow-lg);
+    transform-origin: var(--transform-origin);
+    font-family: var(--m4x-font-family);
+    transition:
+      opacity var(--m4x-duration-base) var(--_floating-surface-easing, var(--m4x-easing-standard)),
+      transform var(--m4x-duration-base) var(--_floating-surface-easing, var(--m4x-easing-standard));
+  }
+
+  .m4x-floating-surface[data-starting-style],
+  .m4x-floating-surface[data-ending-style] {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  .m4x-floating-surface[data-ending-style] {
+    transition-duration: var(--m4x-duration-fast);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-floating-surface {
+      transition: none;
+    }
+  }
+}

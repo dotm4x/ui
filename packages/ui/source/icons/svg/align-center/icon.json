@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "align-center",
+  "description": "Centers text.",
+  "keywords": ["align", "center", "editor"],
+  "categories": ["formatting"],
+  "aliases": ["text-align-center"],
+  "useCases": ["centers text"]
+}

@@ -1,4 +1,4 @@
-import { Pagination } from '@rayscale/frontier'
+import { Pagination } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function FirstLast() {

@@ -1,4 +1,4 @@
-import { Input } from '@rayscale/frontier'
+import { Input } from '@dotm4x/ui'
 
 export default function WithError() {
   return (

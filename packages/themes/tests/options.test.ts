@@ -11,8 +11,8 @@ import {
   shuffled,
   withAccent,
   withAnswer,
-} from '../source/options.js'
-import { emptyTheme, fromCss, toCss } from '../source/theme.js'
+} from '../source/options.ts'
+import { emptyTheme, fromCss, toCss } from '../source/theme.ts'
 
 describe('theme editor choices', () => {
   it('answers a choice and says which answer a theme holds', () => {
@@ -20,24 +20,22 @@ describe('theme editor choices', () => {
 
     expect(answerOf(emptyTheme, corners)).toBe('default')
     expect(answerOf(sharp, corners)).toBe('none')
-    expect(answerOf({ ...sharp, shared: { '--frontier-radius-lg': '3px' } }, corners)).toBe(
-      undefined,
-    )
+    expect(answerOf({ ...sharp, shared: { '--m4x-radius-lg': '3px' } }, corners)).toBe(undefined)
     expect(withAnswer(sharp, corners, 'default').shared).toEqual({})
   })
 
   it('swaps the accent without losing other colors', () => {
-    const own = { ...emptyTheme, light: { '--frontier-color-text': '#111' } }
+    const own = { ...emptyTheme, light: { '--m4x-color-text': '#111' } }
     const blue = withAccent(own, accents[1]?.colors ?? { light: {}, dark: {} })
     const back = withAccent(blue, { light: {}, dark: {} })
 
-    expect(blue.light['--frontier-color-primary']).toBe('#1d4ed8')
-    expect(back.light).toEqual({ '--frontier-color-text': '#111' })
+    expect(blue.light['--m4x-color-primary']).toBe('#1d4ed8')
+    expect(back.light).toEqual({ '--m4x-color-text': '#111' })
   })
 
   it('builds presets and random themes from the same choices', () => {
     expect(presets[0]).toMatchObject({ light: {}, dark: {}, shared: {} })
-    expect(shuffled('x', () => 0).shared['--frontier-radius-lg']).toBe('0')
+    expect(shuffled('x', () => 0).shared['--m4x-radius-lg']).toBe('0')
   })
 
   it('offers themes that have their own name and survive their stylesheet', () => {

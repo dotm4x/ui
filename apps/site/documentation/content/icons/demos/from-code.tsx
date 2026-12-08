@@ -1,6 +1,6 @@
 'use client'
 
-import { Bell, Button, useIconAnimation } from '@rayscale/frontier'
+import { Bell, Button, useIconAnimation } from '@dotm4x/ui'
 
 export default function FromCode() {
   const bell = useIconAnimation()

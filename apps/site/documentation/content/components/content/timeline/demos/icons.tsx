@@ -1,9 +1,9 @@
-import { CheckCircle, CircleX, Info, Timeline, TriangleAlert } from '@rayscale/frontier'
+import { CheckCircle, CircleX, Info, Timeline, TriangleAlert } from '@dotm4x/ui'
 
 export default function Icons() {
   return (
     <Timeline aria-label="Deployment">
-      <Timeline.Item tone="success">
+      <Timeline.Item variant="success">
         <Timeline.Indicator>
           <CheckCircle />
         </Timeline.Indicator>
@@ -12,7 +12,7 @@ export default function Icons() {
           <Timeline.Time dateTime="2025-03-04T10:12">10:12</Timeline.Time>
         </Timeline.Content>
       </Timeline.Item>
-      <Timeline.Item tone="warning">
+      <Timeline.Item variant="warning">
         <Timeline.Indicator>
           <TriangleAlert />
         </Timeline.Indicator>
@@ -21,7 +21,7 @@ export default function Icons() {
           <Timeline.Description>The tests took twice as long as usual.</Timeline.Description>
         </Timeline.Content>
       </Timeline.Item>
-      <Timeline.Item tone="danger">
+      <Timeline.Item variant="danger">
         <Timeline.Indicator>
           <CircleX />
         </Timeline.Indicator>
@@ -30,7 +30,7 @@ export default function Icons() {
           <Timeline.Description>A check on the build did not pass.</Timeline.Description>
         </Timeline.Content>
       </Timeline.Item>
-      <Timeline.Item tone="info">
+      <Timeline.Item variant="info">
         <Timeline.Indicator>
           <Info />
         </Timeline.Indicator>

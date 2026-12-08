@@ -1,4 +1,4 @@
-import { Empty, SearchX } from '@rayscale/frontier'
+import { Empty, SearchX } from '@dotm4x/ui'
 
 export default function NoActions() {
   return (

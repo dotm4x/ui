@@ -1,0 +1,25 @@
+@layer m4x {
+  .m4x-dots-background .m4x-backdrop__layer,
+  .m4x-dots-background__lit {
+    background-image: radial-gradient(var(--_dot) 1.5px, transparent 1.5px);
+    background-size: 1.25rem 1.25rem;
+  }
+
+  .m4x-dots-background {
+    --_dot: var(--_rest, color-mix(in srgb, var(--m4x-color-text) 18%, transparent));
+  }
+
+  .m4x-dots-background__lit {
+    --_dot: var(--_lit, var(--m4x-color-text));
+
+    position: absolute;
+    inset: 0;
+    mask-image: radial-gradient(8rem circle at var(--_x) var(--_y), #000, transparent);
+    opacity: 0;
+    transition: opacity var(--m4x-duration-medium) var(--m4x-easing-standard);
+  }
+
+  .m4x-dots-background:hover .m4x-dots-background__lit {
+    opacity: 1;
+  }
+}

@@ -1,13 +1,13 @@
 'use client'
 
-import { ColorPicker } from '@rayscale/frontier'
+import { ColorPanel } from '@dotm4x/ui'
 import { type ReactElement, type ReactNode, useRef, useState } from 'react'
 
 /** How long a color has to stay still before the editor takes it. */
 const settle = 150
 
 /**
- * A color picker that is cheap to drag. Every step only redraws the picker and calls `onPreview`,
+ * A color panel that is cheap to drag. Every step only redraws the picker and calls `onPreview`,
  * which paints without React; `onCommit` waits for the color to stay still.
  */
 export function LiveColorPicker({
@@ -26,7 +26,7 @@ export function LiveColorPicker({
   const waiting = useRef<ReturnType<typeof setTimeout>>(undefined)
 
   return (
-    <ColorPicker.Root
+    <ColorPanel
       value={draft ?? value}
       onValueChange={(color) => {
         setDraft(color)
@@ -39,6 +39,6 @@ export function LiveColorPicker({
       }}
     >
       {children}
-    </ColorPicker.Root>
+    </ColorPanel>
   )
 }

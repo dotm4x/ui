@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "sliders-vertical",
+  "description": "Adjusts values.",
+  "keywords": ["sliders vertical", "settings", "mixer"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": []
+}

@@ -1,0 +1,88 @@
+---
+title: Choice list
+description: Rows to choose one of, each with a name and a line about it.
+tags: [options, select, radio, rows]
+---
+
+## Usage
+
+```tsx
+import { ChoiceList } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <ChoiceList aria-label="Delivery" defaultValue="standard" style={{ inlineSize: '100%' }}>
+      <ChoiceList.Item value="standard">
+        <ChoiceList.Title>Standard</ChoiceList.Title>
+        <ChoiceList.Description>5 days, free</ChoiceList.Description>
+      </ChoiceList.Item>
+      <ChoiceList.Item value="express">
+        <ChoiceList.Title>Express</ChoiceList.Title>
+        <ChoiceList.Description>2 days, $12.00</ChoiceList.Description>
+      </ChoiceList.Item>
+    </ChoiceList>
+  )
+}
+```
+
+Use it when each option needs a line of explanation. To choose by looking, use a [choice grid](/documentation/components/choice-grid); for a field of a form, a [radio group](/documentation/components/radio-group).
+
+## Anatomy
+
+```tsx
+<ChoiceList>
+  <ChoiceList.Item>
+    <ChoiceList.Title />
+    <ChoiceList.Description />
+    <ChoiceList.Media />
+  </ChoiceList.Item>
+</ChoiceList>
+```
+
+## Examples
+
+### Default
+
+The chosen row carries a ring and a check.
+
+<Demo name="default" />
+
+### With icons
+
+Put an icon or a picture in `ChoiceList.Media`.
+
+<Demo name="media" />
+
+### Links
+
+With `href`, a row goes somewhere and has no chosen state.
+
+<Demo name="links" />
+
+## Parts
+
+### ChoiceList
+
+A group of rows. It forwards its ref and the attributes of a `div`.
+
+<ApiProps of="ChoiceList" />
+
+### ChoiceList.Item
+
+<ApiProps of="ChoiceList.Item" />
+
+### ChoiceList.Media
+
+An icon or a picture at the start.
+
+### ChoiceList.Title
+
+The name of the option.
+
+### ChoiceList.Description
+
+A line under the name.
+
+## Accessibility
+
+Name the list with `aria-label`. The chosen row is a pressed button, and the arrows move between rows. A row with `href` needs its own `aria-label`.

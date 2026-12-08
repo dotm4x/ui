@@ -1,24 +1,25 @@
 ---
 title: Fieldset
 description: Groups related fields under one legend, so they read as a single set.
+tags: [group, legend, form]
 ---
 
 ## Usage
 
 ```tsx
-import { Field, Fieldset } from '@rayscale/frontier'
+import { Field, Fieldset } from '@dotm4x/ui'
 
 export function Example() {
   return (
-    <Fieldset.Root>
+    <Fieldset>
       <Fieldset.Legend>Contact</Fieldset.Legend>
-      <Field.Root>
+      <Field>
         <Field.Label>Email</Field.Label>
         <Field.Box>
           <Field.Control type="email" />
         </Field.Box>
-      </Field.Root>
-    </Fieldset.Root>
+      </Field>
+    </Fieldset>
   )
 }
 ```
@@ -28,6 +29,8 @@ Use a fieldset when several controls answer one question or belong to one part o
 ## Examples
 
 ### Default
+
+The legend names the whole set, and a screen reader announces it with each field inside.
 
 <Demo name="default" />
 
@@ -43,9 +46,9 @@ Disabling the fieldset disables every control inside it.
 
 <Demo name="disabled" />
 
-## API reference
+## Parts
 
-### Fieldset.Root
+### Fieldset
 
 Renders a native `<fieldset>`. It forwards its ref and accepts the attributes of a fieldset. `Fieldset` is the same component.
 

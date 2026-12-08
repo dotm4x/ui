@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "gap-vertical",
+  "description": "Vertical gap.",
+  "keywords": ["gap vertical", "spacing"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": []
+}

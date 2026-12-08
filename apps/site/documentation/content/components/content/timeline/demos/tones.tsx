@@ -1,15 +1,15 @@
-import { Timeline } from '@rayscale/frontier'
+import { Timeline } from '@dotm4x/ui'
 
 const tones = ['neutral', 'info', 'success', 'warning', 'danger'] as const
 
 export default function Tones() {
   return (
     <Timeline aria-label="Tones">
-      {tones.map((tone) => (
-        <Timeline.Item key={tone} tone={tone}>
+      {tones.map((variant) => (
+        <Timeline.Item key={variant} variant={variant}>
           <Timeline.Indicator />
           <Timeline.Content>
-            <Timeline.Title>{tone}</Timeline.Title>
+            <Timeline.Title>{variant}</Timeline.Title>
           </Timeline.Content>
         </Timeline.Item>
       ))}

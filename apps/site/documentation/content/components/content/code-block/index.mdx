@@ -1,17 +1,18 @@
 ---
 title: Code block
 description: Shows a piece of code with an optional title, a copy button, and line numbers.
+tags: [syntax, snippet, highlight]
 ---
 
 ## Usage
 
 ```tsx
-import { CodeBlock } from '@rayscale/frontier'
+import { CodeBlock } from '@dotm4x/ui'
 
 export function Example() {
   return (
     <CodeBlock>
-      <CodeBlock.Content>pnpm add @rayscale/frontier</CodeBlock.Content>
+      <CodeBlock.Content>pnpm add @dotm4x/ui</CodeBlock.Content>
     </CodeBlock>
   )
 }
@@ -19,9 +20,28 @@ export function Example() {
 
 Use a code block for commands and examples that people read or copy. Add a header with a title and a copy button when the code is long enough to be reused.
 
+## Anatomy
+
+```tsx
+<CodeBlock>
+  <CodeBlock.Header>
+    <CodeBlock.Title />
+    <CodeBlock.Actions>
+      <CodeBlock.CopyButton />
+    </CodeBlock.Actions>
+  </CodeBlock.Header>
+  <CodeBlock.Content>
+    <CodeBlock.Line />
+  </CodeBlock.Content>
+  <CodeBlock.Footer />
+</CodeBlock>
+```
+
 ## Examples
 
 ### Default
+
+The header holds the title and the copy button, which copies the code exactly as it is written.
 
 <Demo name="default" />
 
@@ -39,22 +59,23 @@ Use `CodeBlock.Line` to mark lines as added, removed, or highlighted.
 
 ### Wrap
 
+`wrap` breaks long lines instead of scrolling them.
+
 <Demo name="wrap" />
 
 ### Footer
 
+A footer under the code.
+
 <Demo name="footer" />
 
-## API reference
+## Parts
 
 ### CodeBlock
 
 Renders the container. It accepts the attributes of a `<div>`.
 
-| Prop      | Type                         | Default     | Description           |
-| --------- | ---------------------------- | ----------- | --------------------- |
-| `variant` | `'default' \| 'destructive'` | `'default'` | Tone of the block.    |
-| `size`    | `'default' \| 'sm'`          | `'default'` | Density of the block. |
+<ApiProps of="CodeBlock" />
 
 ### CodeBlock.Header
 
@@ -64,9 +85,7 @@ Groups the title and the actions. It renders a `<div>` and accepts its attribute
 
 Renders the title.
 
-| Prop | Type                                             | Default | Description              |
-| ---- | ------------------------------------------------ | ------- | ------------------------ |
-| `as` | `'div' \| 'span' \| 'p' \| 'h2' \| 'h3' \| 'h4'` | `'div'` | Element that it renders. |
+<ApiProps of="CodeBlock.Title" />
 
 ### CodeBlock.Actions
 
@@ -80,25 +99,21 @@ A [copy button](/documentation/components/copy-button) for the code. It takes th
 
 Renders the code in a `<pre>`. It accepts the attributes of a `<pre>`, except `children`.
 
-| Prop          | Type        | Default | Description                                                 |
-| ------------- | ----------- | ------- | ----------------------------------------------------------- |
-| `children`    | `ReactNode` | —       | A code string, or a list of `CodeBlock.Line` elements.      |
-| `wrap`        | `boolean`   | —       | Wraps long lines instead of scrolling.                      |
-| `lineNumbers` | `boolean`   | —       | Numbers each line when `children` is a string.              |
-| `startLine`   | `number`    | `1`     | Number of the first line.                                   |
-| `tabIndex`    | `number`    | `0`     | Makes the content focusable, so the keyboard can scroll it. |
+<ApiProps of="CodeBlock.Content" />
 
 ### CodeBlock.Line
 
 Renders one line of code.
 
-| Prop      | Type                                                 | Default     | Description          |
-| --------- | ---------------------------------------------------- | ----------- | -------------------- |
-| `variant` | `'default' \| 'added' \| 'removed' \| 'highlighted'` | `'default'` | Meaning of the line. |
+<ApiProps of="CodeBlock.Line" />
 
 ### CodeBlock.Footer
 
 Holds a note under the code. It renders a `<div>` and accepts its attributes.
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

@@ -1,0 +1,15 @@
+import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { ownMotion } from '../../svg/split/animation.js'
+import type { IconNode } from '../../types.js'
+
+const iconNode: IconNode = [
+  ['path', { d: 'M12 20v-8L5 5' }],
+  ['path', { d: 'M12 12l7-7' }],
+  ['path', { d: 'M4 10V4h6' }],
+  ['path', { d: 'M14 4h6v6' }],
+]
+
+/**
+ * Divides in two.
+ */
+export const Split = createAnimatedIcon({ name: 'Split', iconNode, ...ownMotion })

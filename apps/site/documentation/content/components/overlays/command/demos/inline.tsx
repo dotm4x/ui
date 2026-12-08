@@ -1,4 +1,4 @@
-import { Command } from '@rayscale/frontier'
+import { Command } from '@dotm4x/ui'
 
 const items = [
   { value: 'new', label: 'New note' },

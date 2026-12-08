@@ -1,14 +1,14 @@
-import { Stepper } from '@rayscale/frontier'
+import { Stepper } from '@dotm4x/ui'
 
 const panel = {
   padding: '1rem',
-  border: 'var(--frontier-border-width) solid var(--frontier-color-border)',
-  borderRadius: 'var(--frontier-radius-lg)',
+  border: 'var(--m4x-border-width-subtle) solid var(--m4x-color-border)',
+  borderRadius: 'var(--m4x-radius-lg)',
 }
 
 export default function Vertical() {
   return (
-    <Stepper.Root orientation="vertical" defaultValue={3}>
+    <Stepper orientation="vertical" defaultValue={3}>
       <Stepper.List aria-label="Order status">
         <Stepper.Item value={1}>
           <Stepper.Indicator />
@@ -34,6 +34,6 @@ export default function Vertical() {
       <Stepper.Panel value={3} style={panel}>
         Your order is on its way to you.
       </Stepper.Panel>
-    </Stepper.Root>
+    </Stepper>
   )
 }

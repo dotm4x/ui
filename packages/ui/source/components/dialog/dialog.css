@@ -1,0 +1,137 @@
+@layer m4x {
+  .m4x-dialog {
+    --_dialog-width: 32rem;
+
+    position: fixed;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    translate: -50% -50%;
+    z-index: var(--m4x-layer-overlay);
+    box-sizing: border-box;
+    width: min(var(--_dialog-width), calc(100vw - var(--m4x-spacing-8)));
+    max-height: calc(100dvh - var(--m4x-spacing-8));
+    margin: 0;
+    padding: 0;
+    border: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
+    border-radius: var(--m4x-radius-2xl);
+    background: var(--m4x-color-surface-floating);
+    color: var(--m4x-color-text);
+    box-shadow: var(--m4x-shadow-lg);
+    overflow: auto;
+    overscroll-behavior: contain;
+    font-family: var(--m4x-font-family);
+    transition:
+      opacity var(--m4x-duration-base) var(--m4x-easing-standard),
+      transform var(--m4x-duration-base) var(--m4x-easing-standard);
+  }
+
+  .m4x-dialog[data-starting-style],
+  .m4x-dialog[data-ending-style] {
+    opacity: 0;
+    /* It grows from its own middle, which is the middle of the screen. */
+    transform: scale(0.95);
+  }
+
+  .m4x-dialog__backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--m4x-layer-overlay);
+    background-color: var(--m4x-color-overlay);
+    backdrop-filter: blur(var(--m4x-blur-subtle));
+    transition:
+      opacity var(--m4x-duration-base) var(--m4x-easing-standard),
+      backdrop-filter var(--m4x-duration-base) var(--m4x-easing-standard);
+  }
+
+  .m4x-dialog__backdrop[data-starting-style],
+  .m4x-dialog__backdrop[data-ending-style] {
+    opacity: 0;
+    backdrop-filter: blur(var(--m4x-blur-none));
+  }
+
+  .m4x-dialog--small {
+    --_dialog-width: 24rem;
+  }
+
+  .m4x-dialog--medium {
+    --_dialog-width: 32rem;
+  }
+
+  .m4x-dialog--large {
+    --_dialog-width: 48rem;
+  }
+
+  .m4x-dialog__body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-4);
+    padding: var(--m4x-spacing-6);
+  }
+
+  .m4x-dialog__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-1);
+  }
+
+  .m4x-dialog__body:has(.m4x-dialog__close-button) > .m4x-dialog__header {
+    padding-inline-end: var(--m4x-spacing-8);
+  }
+
+  .m4x-dialog__title {
+    margin: 0;
+    color: var(--m4x-color-text);
+    font-size: var(--m4x-font-size-lg);
+    font-weight: var(--m4x-font-weight-semibold);
+    line-height: var(--m4x-line-height-tight);
+  }
+
+  .m4x-dialog__description {
+    margin: 0;
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-sm);
+    line-height: var(--m4x-line-height-relaxed);
+  }
+
+  .m4x-dialog__footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--m4x-spacing-2);
+  }
+
+  /*
+   * The actions sit on a strip of their own, out to the edges. Only a dialog with a footer has it,
+   * also when the footer is inside a form.
+   */
+  .m4x-dialog__body:has(.m4x-dialog__footer) {
+    padding-block-end: 0;
+  }
+
+  .m4x-dialog__body .m4x-dialog__footer {
+    margin-block-start: var(--m4x-spacing-2);
+    margin-inline: calc(-1 * var(--m4x-spacing-6));
+    padding: var(--m4x-spacing-4) var(--m4x-spacing-6);
+    border-block-start: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
+    background: color-mix(in srgb, var(--m4x-color-text) 3%, transparent);
+  }
+
+  .m4x-dialog__close-button {
+    position: absolute;
+    inset-block-start: var(--m4x-spacing-3);
+    inset-inline-end: var(--m4x-spacing-3);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-dialog,
+    .m4x-dialog__backdrop {
+      transition: none;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .m4x-dialog__backdrop {
+      backdrop-filter: none;
+    }
+  }
+}

@@ -1,0 +1,18 @@
+@layer m4x {
+  .m4x-float-effect {
+    display: inline-block;
+    animation: m4x-float-bob calc(var(--_time) / 2) ease-in-out infinite alternate;
+  }
+
+  @keyframes m4x-float-bob {
+    to {
+      translate: 0 calc(-1 * var(--_far));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-float-effect {
+      animation: none;
+    }
+  }
+}

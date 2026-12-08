@@ -20,17 +20,19 @@ Run the relevant project's tests and build when its code or configuration change
 `pnpm --filter <project-name> <script>` and check that project's `package.json` for the available
 scripts. Add or update tests for behavior changes and cover relevant edge cases.
 
-`pnpm lint` builds workspace projects first so their dependencies and types resolve on a fresh
-checkout, while `pnpm lint:files` checks files without building. `pnpm format` formats the
-workspace and `pnpm lint:fix` applies available ESLint fixes. Review automated changes before
+`pnpm lint` first builds the library and generates the types that other projects need, so they
+resolve on a fresh checkout, while `pnpm lint:files` checks files without building. `pnpm format` formats the
+workspace and `pnpm lint:fix` applies available Oxlint fixes. Review automated changes before
 submitting them. To check specific files, pass paths to `pnpm format:files <paths>` and
 `pnpm lint:files <paths>`.
+
+`pnpm site` starts the documentation site, and `pnpm storybook` renders the styles and components.
 
 ## Code style
 
 - Write clear, descriptive names. Use PascalCase for types, camelCase for variables, functions,
-  methods, and properties, and descriptive `T`-prefixed PascalCase names such as `TValue` for
-  generic parameters. Do not prefix interface names with `I`.
+  methods, and properties. Name a type for what it is, such as `ButtonProps`, with no prefix; only
+  generic parameters take a `T`, such as `TValue`. Do not prefix interface names with `I`.
 - Prefer natural boolean names such as `active`, `visible`, and `enabled` over redundant
   prefixes such as `is`, `has`, `can`, or `should`.
 - Prefer immutable values and `readonly` properties where practical. Declare class member
@@ -46,18 +48,18 @@ submitting them. To check specific files, pass paths to `pnpm format:files <path
 - Document public behavior, parameters, return values, and relevant edge cases. Keep comments
   useful and avoid duplicating inherited documentation.
 
-[eslint.config.mjs](./eslint.config.mjs) is the authoritative source for lint rules and
+[.oxlintrc.json](./.oxlintrc.json) is the authoritative source for lint rules and
 [.prettierrc.json](./.prettierrc.json) for formatting. Prettier owns token-level formatting;
-ESLint enforces structure and quality, and its stylistic rules only manage blank lines, so the
-two tools never format the same text. Do not add ESLint rules that duplicate Prettier. Omit
+Oxlint enforces structure and quality, and its stylistic rules only manage blank lines, so the
+two tools never format the same text. Do not add lint rules that duplicate Prettier. Omit
 optional semicolons in JavaScript and TypeScript; Prettier retains them where needed for correct
 parsing. `TODO` and `FIXME` comments are reported as warnings, so use them deliberately.
 
 ## Code organization
 
-The conventions below are enforced by ESLint and applied with `pnpm lint:fix`. `.editorconfig`
+The conventions below are enforced by Oxlint and applied with `pnpm lint:fix`. `.editorconfig`
 mirrors the formatting settings for editors, and the checked-in VS Code settings format with
-Prettier and apply ESLint fixes on save.
+Prettier and apply Oxlint fixes on save.
 
 ### Imports and exports
 
@@ -108,12 +110,13 @@ dependencies, or secrets.
 
 Workspace projects follow the same layout: TypeScript sources live under `source/`, tests under
 `tests/` in the same tree as the sources they cover, and each project owns its type-check and build configuration
-next to its `package.json`. Use `.js` extensions in relative imports so the emitted ESM resolves
-at runtime.
+next to its `package.json`. In a package that emits, use `.js` extensions in relative imports so
+the emitted ESM resolves at runtime. In one that runs its sources as they are, such as the site and
+the themes, import the file by its real name, `.ts` or `.tsx`.
 
 ## Commits
 
 Use [Conventional Commits](https://www.conventionalcommits.org/) messages, for example
 `feat: add input validation` or `fix: handle empty input`. The pre-commit hook formats and lints
-staged files, and the commit-message hook checks the message with Commitlint. Keep each commit
+staged files, without the lint rules that need type information (CI runs those), and the commit-message hook checks the message with Commitlint. Keep each commit
 focused on one logical change; do not combine unrelated changes in the same commit.

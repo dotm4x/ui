@@ -1,0 +1,39 @@
+.changelog__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--m4x-spacing-3);
+}
+
+.changelog__heading > h3 {
+  margin: 0;
+  font-size: var(--m4x-font-size-xl);
+}
+
+.changelog__group {
+  margin-block-start: var(--m4x-spacing-4);
+}
+
+.changelog__group > ul {
+  margin-block: var(--m4x-spacing-2) 0;
+}
+
+.changelog__date {
+  grid-column: 2;
+  line-height: var(--m4x-spacing-6);
+  white-space: nowrap;
+}
+
+/* With room, the dates have a column of their own, left of the dots. */
+@media (min-width: 40rem) {
+  .changelog {
+    padding-inline-start: 7.5rem;
+  }
+
+  .changelog__date {
+    position: absolute;
+    /* Placed against the whole item: in a column, it would be measured against that column. */
+    grid-column: auto;
+    inset-block-start: 0;
+    inset-inline-end: calc(100% + var(--m4x-spacing-4));
+  }
+}

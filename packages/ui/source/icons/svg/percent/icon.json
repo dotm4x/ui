@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "percent",
+  "description": "A percent sign.",
+  "keywords": ["percent", "discount", "rate"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": []
+}

@@ -1,19 +1,19 @@
-import { DataTable, DataTableColumnHeader } from '@rayscale/frontier'
-import type { ColumnDef, TDataTableFeatures } from '@rayscale/frontier'
+import { DataTable, DataTableColumnHeader } from '@dotm4x/ui'
+import type { ColumnDef, DataTableFeatures } from '@dotm4x/ui'
 
-interface TPayment {
+interface Payment {
   email: string
   amount: number
   status: string
 }
 
-const payments: TPayment[] = Array.from({ length: 24 }, (_, index) => ({
+const payments: Payment[] = Array.from({ length: 24 }, (_, index) => ({
   email: `user${String(index + 1).padStart(2, '0')}@example.com`,
   amount: 100 + index * 17,
   status: ['Pending', 'Processing', 'Paid', 'Failed'][index % 4] ?? 'Pending',
 }))
 
-const columns: ColumnDef<TDataTableFeatures, TPayment>[] = [
+const columns: ColumnDef<DataTableFeatures, Payment>[] = [
   {
     accessorKey: 'email',
     header: ({ column }) => <DataTableColumnHeader column={column} title="Email" />,

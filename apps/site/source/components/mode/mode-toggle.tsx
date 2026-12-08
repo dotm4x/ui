@@ -1,11 +1,11 @@
 'use client'
 
-import { Button, Laptop, Moon, Sun } from '@rayscale/frontier'
+import { Button, Laptop, Moon, Sun } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
-import { type TModePreference, useMode } from './mode-provider.js'
+import { type ModePreference, useMode } from './mode-provider.tsx'
 
-const order: TModePreference[] = ['light', 'dark', 'system']
+const order: ModePreference[] = ['light', 'dark', 'system']
 
 const icons = {
   light: Sun,

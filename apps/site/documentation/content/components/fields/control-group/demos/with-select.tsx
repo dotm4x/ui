@@ -1,9 +1,9 @@
-import { Button, ControlGroup, Select } from '@rayscale/frontier'
+import { Button, ControlGroup, Select } from '@dotm4x/ui'
 
 export default function WithSelect() {
   return (
     <ControlGroup aria-label="Filter">
-      <Select.Root defaultValue="all">
+      <Select defaultValue="all">
         <Select.Trigger aria-label="Category">
           <Select.Value placeholder="Category" />
           <Select.Icon />
@@ -14,7 +14,7 @@ export default function WithSelect() {
             <Select.Item value="shared">Shared</Select.Item>
           </Select.List>
         </Select.Content>
-      </Select.Root>
+      </Select>
       <Button variant="outline">Apply</Button>
     </ControlGroup>
   )

@@ -1,0 +1,27 @@
+import type { CSSProperties, ReactElement } from 'react'
+
+import type { CssCustomProperties } from '../../../internal/helpers/css-custom-properties.js'
+
+export function NumberFlowDigit({
+  digit,
+  glyphs,
+}: {
+  digit: number
+  glyphs: readonly string[]
+}): ReactElement {
+  const style: CSSProperties & CssCustomProperties = {
+    '--_number-flow-digit': String(digit),
+  }
+
+  return (
+    <span className="m4x-number-flow__digit" data-digit={digit}>
+      <span className="m4x-number-flow__strip" style={style}>
+        {glyphs.map((glyph, index) => (
+          <span key={index} className="m4x-number-flow__glyph">
+            {glyph}
+          </span>
+        ))}
+      </span>
+    </span>
+  )
+}

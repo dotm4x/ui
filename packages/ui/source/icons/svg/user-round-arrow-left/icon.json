@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "user-round-arrow-left",
+  "description": "A person going back.",
+  "keywords": ["user round arrow left", "back"],
+  "categories": ["account"],
+  "aliases": [],
+  "useCases": []
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "align-end-vertical",
+  "description": "Aligns to the right.",
+  "keywords": ["align end vertical", "distribute"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": []
+}

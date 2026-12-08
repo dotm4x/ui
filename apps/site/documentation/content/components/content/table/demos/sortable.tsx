@@ -1,8 +1,8 @@
-import { Table } from '@rayscale/frontier'
+import { Table } from '@dotm4x/ui'
 import type { ComponentProps } from 'react'
 import { useState } from 'react'
 
-type TSort = NonNullable<ComponentProps<typeof Table.Head>['sort']>
+type Sort = NonNullable<ComponentProps<typeof Table.Head>['sort']>
 
 const rows = [
   { name: 'Jorge', age: 31 },
@@ -11,7 +11,7 @@ const rows = [
 ]
 
 export default function Sortable() {
-  const [sort, setSort] = useState<TSort>('ascending')
+  const [sort, setSort] = useState<Sort>('ascending')
   const sorted = [...rows].sort((a, b) =>
     sort === 'ascending' ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name),
   )

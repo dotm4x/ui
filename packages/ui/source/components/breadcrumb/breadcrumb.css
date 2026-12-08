@@ -1,0 +1,76 @@
+@layer m4x {
+  .m4x-breadcrumb__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--m4x-spacing-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--m4x-font-size-sm);
+    color: var(--m4x-color-text-muted);
+  }
+
+  .m4x-breadcrumb__entry {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--m4x-spacing-1);
+    min-width: 0;
+  }
+
+  .m4x-breadcrumb__separator {
+    display: inline-flex;
+    color: var(--m4x-color-text-subtle);
+  }
+
+  .m4x-breadcrumb__link,
+  .m4x-breadcrumb__trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--m4x-spacing-1);
+    border: none;
+    border-radius: var(--m4x-radius-sm);
+    padding: var(--m4x-spacing-1);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .m4x-breadcrumb__link:hover,
+  .m4x-breadcrumb__trigger:hover {
+    color: var(--m4x-color-text);
+    text-decoration: underline;
+  }
+
+  .m4x-breadcrumb__link:focus-visible,
+  .m4x-breadcrumb__trigger:focus-visible {
+    outline: var(--m4x-focus-width) solid var(--m4x-color-focus);
+    outline-offset: var(--m4x-focus-offset);
+  }
+
+  .m4x-breadcrumb__current,
+  .m4x-breadcrumb__text {
+    padding: var(--m4x-spacing-1);
+  }
+
+  .m4x-breadcrumb__current {
+    color: var(--m4x-color-text);
+    font-weight: var(--m4x-font-weight-medium);
+  }
+
+  .m4x-breadcrumb__menu-link {
+    text-decoration: none;
+  }
+
+  /* A trail is small text, so its icons are the smaller step. */
+  .m4x-breadcrumb {
+    --m4x-icon-size: var(--m4x-icon-size-inline);
+  }
+
+  .m4x-breadcrumb__separator > :where(svg) {
+    inline-size: var(--m4x-icon-size-inline);
+    block-size: var(--m4x-icon-size-inline);
+  }
+}

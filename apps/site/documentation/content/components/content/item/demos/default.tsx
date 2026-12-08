@@ -1,8 +1,8 @@
-import { Avatar, Button, Item } from '@rayscale/frontier'
+import { Avatar, Button, Item } from '@dotm4x/ui'
 
 export default function Default() {
   return (
-    <Item.Root variant="outline">
+    <Item variant="outline">
       <Item.Media>
         <Avatar>
           <Avatar.Fallback>AL</Avatar.Fallback>
@@ -17,6 +17,6 @@ export default function Default() {
           Invite
         </Button>
       </Item.Actions>
-    </Item.Root>
+    </Item>
   )
 }

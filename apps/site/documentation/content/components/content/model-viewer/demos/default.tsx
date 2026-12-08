@@ -1,4 +1,4 @@
-import { ModelViewer } from '@rayscale/frontier'
+import { ModelViewer } from '@dotm4x/ui/model-viewer'
 
 export default function Default() {
   return (

@@ -1,4 +1,4 @@
-import { Button, cropImage, ImageCropper, type TImageCropArea } from '@rayscale/frontier'
+import { Button, cropImage, type ImageCropArea, ImageCropper } from '@dotm4x/ui'
 import { useState } from 'react'
 
 /** Draws a landscape of three shapes, so that moving and zooming are easy to see. */
@@ -11,11 +11,11 @@ function makePicture(): string {
 const picture = makePicture()
 
 export default function Avatar() {
-  const [area, setArea] = useState<TImageCropArea | null>(null)
+  const [area, setArea] = useState<ImageCropArea | null>(null)
   const [size, setSize] = useState<number | null>(null)
 
   return (
-    <div style={{ display: 'grid', gap: 'var(--frontier-spacing-3)', width: 'min(22rem, 100%)' }}>
+    <div style={{ display: 'grid', gap: 'var(--m4x-spacing-3)', width: 'min(22rem, 100%)' }}>
       <ImageCropper alt="Landscape" shape="circle" src={picture} onCropChange={setArea} />
       <Button
         disabled={area === null}

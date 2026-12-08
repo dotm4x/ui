@@ -1,11 +1,4 @@
-import {
-  Badge,
-  Button,
-  ColorSwatch,
-  Search,
-  SegmentedControl,
-  ShoppingCart,
-} from '@rayscale/frontier'
+import { Badge, Button, ColorSwatch, Search, SegmentedControl, ShoppingCart } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 const products = [
@@ -23,16 +16,17 @@ export function Store(): ReactElement {
       <p className="screen-notice">Free shipping on orders over $100</p>
       <header className="screen-bar">
         <strong className="screen-brand">fieldwork</strong>
-        <SegmentedControl
-          aria-label="Department"
-          defaultValue="all"
-          options={[
+        <SegmentedControl aria-label="Department" defaultValue="all" size="small">
+          {[
             { label: 'Shop all', value: 'all' },
             { label: 'Men', value: 'men' },
             { label: 'Women', value: 'women' },
-          ]}
-          size="small"
-        />
+          ].map(({ label, ...option }) => (
+            <SegmentedControl.Item key={option.value} {...option}>
+              {label}
+            </SegmentedControl.Item>
+          ))}
+        </SegmentedControl>
         <div className="screen-row">
           <Button aria-label="Search" size="icon-small" variant="ghost">
             <Search />
@@ -70,7 +64,7 @@ export function Store(): ReactElement {
             </div>
             <div className="screen-row">
               {swatches.map((swatch) => (
-                <ColorSwatch key={swatch} color={swatch} label={swatch} size="sm" />
+                <ColorSwatch key={swatch} color={swatch} label={swatch} size="small" />
               ))}
             </div>
           </li>

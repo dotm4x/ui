@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "video-off",
+  "description": "Camera off.",
+  "keywords": ["video off", "mute"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": []
+}

@@ -1,0 +1,433 @@
+@layer m4x {
+  .m4x-navigation-menu {
+    min-width: 0;
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family);
+  }
+
+  .m4x-navigation-menu {
+    position: relative;
+  }
+
+  .m4x-navigation-menu__group {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-1);
+    min-width: 0;
+  }
+
+  .m4x-navigation-menu__list {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: var(--m4x-spacing-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .m4x-navigation-menu__item {
+    position: relative;
+    display: flex;
+    min-width: 0;
+  }
+
+  .m4x-navigation-menu__trigger,
+  .m4x-navigation-menu__link {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--m4x-spacing-1);
+    box-sizing: border-box;
+    padding: var(--m4x-spacing-2) var(--m4x-spacing-3);
+    border: 0;
+    border-radius: var(--m4x-radius-field);
+    background: transparent;
+    color: var(--m4x-color-text-muted);
+    font: inherit;
+    font-weight: var(--m4x-font-weight-medium);
+    line-height: var(--m4x-line-height-tight);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      color var(--m4x-duration-fast) var(--m4x-easing-standard),
+      background-color var(--m4x-duration-fast) var(--m4x-easing-standard);
+  }
+
+  .m4x-navigation-menu__trigger:hover,
+  .m4x-navigation-menu__link:hover,
+  .m4x-navigation-menu__trigger[aria-expanded='true'] {
+    color: var(--m4x-color-text);
+  }
+
+  /* Where you are is a filled plate, not only brighter words. */
+  .m4x-navigation-menu__link[aria-current='page'],
+  .m4x-navigation-menu__link[data-active] {
+    background: color-mix(in srgb, var(--m4x-color-text) 7%, transparent);
+    color: var(--m4x-color-text);
+  }
+
+  .m4x-navigation-menu__trigger:focus-visible,
+  .m4x-navigation-menu__link:focus-visible {
+    outline: var(--m4x-focus-width) solid var(--m4x-color-focus);
+    outline-offset: var(--m4x-focus-offset);
+  }
+
+  .m4x-navigation-menu__trigger:disabled,
+  .m4x-navigation-menu__trigger[aria-disabled='true'] {
+    color: var(--m4x-color-text-disabled);
+    background: transparent;
+    cursor: not-allowed;
+  }
+
+  .m4x-navigation-menu__icon {
+    --m4x-icon-size: var(--m4x-icon-size-inline);
+
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    /* As tall as one line, so it stays level with a title that has a description under it. */
+    block-size: calc(1em * var(--m4x-line-height-tight));
+  }
+
+  .m4x-navigation-menu__label {
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-1);
+    min-width: 0;
+  }
+
+  .m4x-navigation-menu__trigger:has(> .m4x-navigation-menu__icon),
+  .m4x-navigation-menu__link:has(> .m4x-navigation-menu__icon) {
+    gap: var(--m4x-spacing-2);
+  }
+
+  /* A row even where a panel stacks the content of its links. */
+  .m4x-navigation-menu__content .m4x-navigation-menu__link:has(> .m4x-navigation-menu__icon) {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  /* A title with its description under it. */
+  .m4x-navigation-menu__title {
+    color: var(--m4x-color-text);
+    font-weight: var(--m4x-font-weight-medium);
+  }
+
+  .m4x-navigation-menu__description {
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-xs);
+    font-weight: var(--m4x-font-weight-regular);
+    line-height: var(--m4x-line-height-normal);
+  }
+
+  .m4x-navigation-menu__link:has(.m4x-navigation-menu__description) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--m4x-spacing-1);
+    text-align: start;
+    white-space: normal;
+  }
+
+  /* A panel with columns, and optionally a column aside and a strip below. */
+  .m4x-navigation-menu__content:has(> .m4x-navigation-menu__columns) {
+    display: grid;
+    grid-template-columns: minmax(0, auto) auto;
+    grid-template-areas:
+      'columns aside'
+      'footer aside';
+    padding: 0;
+  }
+
+  .m4x-navigation-menu__columns {
+    grid-area: columns;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 14rem);
+    align-items: start;
+    gap: var(--m4x-spacing-3);
+    padding: var(--m4x-spacing-3);
+  }
+
+  .m4x-navigation-menu__group-label {
+    margin-block-end: var(--m4x-spacing-1);
+    padding: var(--m4x-spacing-2) var(--m4x-spacing-3);
+    border-block-end: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-xs);
+    font-weight: var(--m4x-font-weight-medium);
+  }
+
+  .m4x-navigation-menu__footer {
+    grid-area: footer;
+    display: flex;
+    align-items: center;
+    gap: var(--m4x-spacing-3);
+    padding: var(--m4x-spacing-2) var(--m4x-spacing-3);
+    border-block-start: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
+  }
+
+  .m4x-navigation-menu__aside {
+    grid-area: aside;
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-3);
+    inline-size: 16rem;
+    box-sizing: border-box;
+    padding: var(--m4x-spacing-3);
+    border-inline-start: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
+    background: color-mix(in srgb, var(--m4x-color-text) 3%, transparent);
+  }
+
+  .m4x-navigation-menu__link.m4x-navigation-menu__featured {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--m4x-spacing-1);
+    padding: var(--m4x-spacing-3);
+    border: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
+    background: var(--m4x-color-surface);
+    text-align: start;
+    white-space: normal;
+  }
+
+  /* A card alone in its column takes the whole of it, and its picture the room that is left. */
+  .m4x-navigation-menu__aside > .m4x-navigation-menu__featured:only-child {
+    flex: 1;
+  }
+
+  .m4x-navigation-menu__featured:only-child > .m4x-navigation-menu__media {
+    flex: 1;
+  }
+
+  .m4x-navigation-menu__media {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: var(--m4x-radius-sm);
+    margin-block-end: var(--m4x-spacing-1);
+  }
+
+  .m4x-navigation-menu__media > * {
+    max-inline-size: 100%;
+  }
+
+  .m4x-navigation-menu__action {
+    margin-block-start: var(--m4x-spacing-1);
+    color: var(--m4x-color-text);
+    font-size: var(--m4x-font-size-xs);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .m4x-navigation-menu__trigger-icon {
+    flex: none;
+    transition: transform var(--m4x-duration-base) var(--m4x-easing-standard);
+  }
+
+  .m4x-navigation-menu__trigger[aria-expanded='true'] .m4x-navigation-menu__trigger-icon {
+    transform: rotate(180deg);
+  }
+
+  .m4x-navigation-menu__positioner {
+    z-index: var(--m4x-layer-overlay);
+  }
+
+  /* Rounded as the other popups, with the links one step inside sharing the center. */
+  .m4x-navigation-menu__popup.m4x-floating-surface {
+    border: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
+    border-radius: var(--m4x-radius-lg);
+  }
+
+  .m4x-navigation-menu__viewport {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .m4x-navigation-menu__content {
+    position: relative;
+    padding: var(--m4x-spacing-2);
+  }
+
+  .m4x-navigation-menu__highlight {
+    border-radius: var(--m4x-radius-md);
+  }
+
+  .m4x-navigation-menu__content .m4x-navigation-menu__link {
+    border-radius: var(--m4x-radius-md);
+  }
+
+  .m4x-navigation-menu__content .m4x-navigation-menu__link[data-active] {
+    background: var(--m4x-color-surface-highlight);
+  }
+
+  .m4x-navigation-menu__bar {
+    position: relative;
+    display: flex;
+    min-width: 0;
+  }
+
+  /* A soft pill, as under a selected tab, which travels between the items. */
+  .m4x-navigation-menu__pill {
+    border-radius: var(--m4x-radius-field);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-navigation-menu__trigger-icon {
+      transition: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-navigation-menu__trigger,
+    .m4x-navigation-menu__link {
+      transition: none;
+    }
+  }
+
+  .m4x-navigation-menu--stacked .m4x-navigation-menu__list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--m4x-spacing-1);
+  }
+
+  .m4x-navigation-menu--stacked .m4x-navigation-menu__item {
+    flex-direction: column;
+    --_stagger: 8;
+  }
+
+  .m4x-navigation-menu--stacked .m4x-navigation-menu__trigger,
+  .m4x-navigation-menu--stacked .m4x-navigation-menu__link {
+    inline-size: 100%;
+    min-block-size: var(--m4x-control-size-large);
+    padding: var(--m4x-spacing-2) var(--m4x-spacing-3);
+    border-radius: var(--m4x-radius-field);
+    color: var(--m4x-color-text);
+    font-size: var(--m4x-font-size-md);
+    text-align: start;
+    white-space: normal;
+  }
+
+  .m4x-navigation-menu--stacked .m4x-navigation-menu__trigger-icon {
+    margin-inline-start: auto;
+  }
+
+  .m4x-navigation-menu--stacked .m4x-navigation-menu__trigger:hover,
+  .m4x-navigation-menu--stacked .m4x-navigation-menu__trigger[aria-expanded='true'],
+  .m4x-navigation-menu--stacked .m4x-navigation-menu__link:hover {
+    background: var(--m4x-color-surface-hover);
+  }
+
+  .m4x-navigation-menu--stacked .m4x-navigation-menu__link[aria-current='page'],
+  .m4x-navigation-menu--stacked .m4x-navigation-menu__link[data-active] {
+    background: var(--m4x-color-surface-active);
+    font-weight: var(--m4x-font-weight-semibold);
+  }
+
+  .m4x-navigation-menu__content--stacked {
+    display: grid;
+    grid-template-rows: 0fr;
+    padding: 0;
+    visibility: hidden;
+    transition:
+      grid-template-rows var(--m4x-duration-exit) var(--m4x-easing-emphasized-accelerate),
+      visibility 0s linear var(--m4x-duration-exit);
+  }
+
+  .m4x-navigation-menu__content--stacked[data-open] {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows var(--m4x-duration-enter) var(--m4x-easing-emphasized-decelerate);
+  }
+
+  .m4x-navigation-menu__content-inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-1);
+    min-block-size: 0;
+    padding-inline-start: var(--m4x-spacing-4);
+    overflow: hidden;
+  }
+
+  .m4x-navigation-menu--stacked[data-reveal] .m4x-navigation-menu__item {
+    transition:
+      opacity var(--m4x-duration-fast) var(--m4x-easing-standard),
+      transform var(--m4x-duration-fast) var(--m4x-easing-standard);
+  }
+
+  .m4x-navigation-menu--stacked[data-reveal='out'] .m4x-navigation-menu__item {
+    opacity: 0;
+    transform: translateY(calc(var(--m4x-spacing-2) * -1));
+  }
+
+  .m4x-navigation-menu--stacked[data-reveal='in'] .m4x-navigation-menu__item {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--m4x-duration-enter) var(--m4x-easing-emphasized-decelerate)
+        calc(var(--_stagger) * var(--m4x-duration-fast) / 3),
+      transform var(--m4x-duration-enter) var(--m4x-easing-emphasized-decelerate)
+        calc(var(--_stagger) * var(--m4x-duration-fast) / 3);
+  }
+
+  .m4x-navigation-menu--stacked .m4x-navigation-menu__item:nth-child(1) {
+    --_stagger: 1;
+  }
+
+  .m4x-navigation-menu--stacked .m4x-navigation-menu__item:nth-child(2) {
+    --_stagger: 2;
+  }
+
+  .m4x-navigation-menu--stacked .m4x-navigation-menu__item:nth-child(3) {
+    --_stagger: 3;
+  }
+
+  .m4x-navigation-menu--stacked .m4x-navigation-menu__item:nth-child(4) {
+    --_stagger: 4;
+  }
+
+  .m4x-navigation-menu--stacked .m4x-navigation-menu__item:nth-child(5) {
+    --_stagger: 5;
+  }
+
+  .m4x-navigation-menu--stacked .m4x-navigation-menu__item:nth-child(6) {
+    --_stagger: 6;
+  }
+
+  .m4x-navigation-menu--stacked .m4x-navigation-menu__item:nth-child(7) {
+    --_stagger: 7;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-navigation-menu__content--stacked,
+    .m4x-navigation-menu__content--stacked[data-open],
+    .m4x-navigation-menu--stacked[data-reveal] .m4x-navigation-menu__item,
+    .m4x-navigation-menu--stacked[data-reveal='in'] .m4x-navigation-menu__item {
+      transition: none;
+      transform: none;
+    }
+  }
+
+  /* In the stacked layout a large menu is one column. */
+  .m4x-navigation-menu--stacked .m4x-navigation-menu__columns {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    padding: 0;
+  }
+
+  .m4x-navigation-menu--stacked .m4x-navigation-menu__aside {
+    inline-size: auto;
+    padding-inline: 0;
+    border: 0;
+    background: none;
+  }
+
+  .m4x-navigation-menu--stacked .m4x-navigation-menu__footer {
+    padding-inline: 0;
+  }
+}

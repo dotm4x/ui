@@ -1,0 +1,31 @@
+@layer m4x {
+  .m4x-hover-card {
+    box-sizing: border-box;
+    width: min(20rem, calc(100vw - var(--m4x-spacing-8)));
+    max-height: calc(100dvh - var(--m4x-spacing-8));
+    padding: var(--m4x-spacing-4);
+    border: var(--m4x-border-width) solid var(--m4x-color-border);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .m4x-hover-card[data-side='top'][data-starting-style],
+  .m4x-hover-card[data-side='top'][data-ending-style] {
+    transform: translateY(var(--m4x-spacing-2)) scale(0.96);
+  }
+
+  .m4x-hover-card[data-side='bottom'][data-starting-style],
+  .m4x-hover-card[data-side='bottom'][data-ending-style] {
+    transform: translateY(calc(var(--m4x-spacing-2) * -1)) scale(0.96);
+  }
+
+  .m4x-hover-card[data-side='left'][data-starting-style],
+  .m4x-hover-card[data-side='left'][data-ending-style] {
+    transform: translateX(var(--m4x-spacing-2)) scale(0.96);
+  }
+
+  .m4x-hover-card[data-side='right'][data-starting-style],
+  .m4x-hover-card[data-side='right'][data-ending-style] {
+    transform: translateX(calc(var(--m4x-spacing-2) * -1)) scale(0.96);
+  }
+}

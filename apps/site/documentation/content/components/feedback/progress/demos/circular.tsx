@@ -1,11 +1,11 @@
-import { Progress } from '@rayscale/frontier'
+import { Progress } from '@dotm4x/ui'
 
 export default function Circular() {
   return (
     <>
-      <Progress variant="circular" size="small" value={30} aria-label="Small" />
-      <Progress variant="circular" size="medium" value={60} aria-label="Medium" />
-      <Progress variant="circular" size="large" value={90} aria-label="Large" />
+      <Progress shape="circular" size="small" value={30} aria-label="Small" />
+      <Progress shape="circular" size="medium" value={60} aria-label="Medium" />
+      <Progress shape="circular" size="large" value={90} aria-label="Large" />
     </>
   )
 }

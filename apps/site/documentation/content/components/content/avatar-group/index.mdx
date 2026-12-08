@@ -1,12 +1,13 @@
 ---
 title: Avatar group
 description: Shows several avatars together, overlapped, with a count of those that do not fit.
+tags: [users, stack, faces]
 ---
 
 ## Usage
 
 ```tsx
-import { Avatar, AvatarGroup } from '@rayscale/frontier'
+import { Avatar, AvatarGroup } from '@dotm4x/ui'
 
 export function Example() {
   return (
@@ -26,7 +27,15 @@ Use an avatar group to show who is part of something, such as the members of a p
 
 ## Examples
 
+### Characters
+
+Characters with their names in a `TooltipGroup`: one popup travels from one to the next.
+
+<Demo name="characters" />
+
 ### Default
+
+Wrap the avatars in the group to overlap them. Each keeps its own fallback, so initials show when there is no image.
 
 <Demo name="default" />
 
@@ -38,26 +47,27 @@ Use an avatar group to show who is part of something, such as the members of a p
 
 ### Sizes
 
+`size` sets how large every avatar is.
+
 <Demo name="sizes" />
 
 ### Vertical
 
+`orientation="vertical"` stacks them.
+
 <Demo name="vertical" />
 
-## API reference
+## Parts
 
 ### AvatarGroup
 
 Renders a `<div>` that arranges its children. It accepts the attributes of a `<div>`. The table lists the props `AvatarGroup` adds.
 
-| Prop          | Type                                              | Default        | Description                                                                           |
-| ------------- | ------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------- |
-| `children`    | `ReactNode`                                       | —              | The avatars.                                                                          |
-| `size`        | `'small' \| 'medium' \| 'large' \| 'extra-large'` | `'medium'`     | Size given to every avatar.                                                           |
-| `max`         | `number`                                          | —              | The most avatars shown. The rest are counted. A value of zero or less hides them all. |
-| `spacing`     | `number`                                          | `8`            | How much adjacent avatars overlap, in pixels.                                         |
-| `orientation` | `'horizontal' \| 'vertical'`                      | `'horizontal'` | Direction of the overlap.                                                             |
-| `overflow`    | `ReactNode`                                       | `+N`           | Content that replaces the count of hidden avatars.                                    |
+<ApiProps of="AvatarGroup" />
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

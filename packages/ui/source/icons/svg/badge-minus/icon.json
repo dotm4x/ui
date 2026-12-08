@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "badge-minus",
+  "description": "Removes a badge.",
+  "keywords": ["badge minus", "seal"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": []
+}

@@ -1,4 +1,4 @@
-import { Tabs } from '@rayscale/frontier'
+import { Tabs } from '@dotm4x/ui'
 
 export default function Disabled() {
   return (

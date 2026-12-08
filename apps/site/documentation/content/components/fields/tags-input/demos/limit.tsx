@@ -1,4 +1,4 @@
-import { TagsInput } from '@rayscale/frontier'
+import { TagsInput } from '@dotm4x/ui'
 
 export default function Limit() {
   return (

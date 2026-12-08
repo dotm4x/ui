@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "folder-tree",
+  "description": "Nested folders.",
+  "keywords": ["folder tree", "hierarchy"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": []
+}

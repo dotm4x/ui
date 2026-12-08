@@ -1,16 +1,24 @@
-import { SegmentedControl } from '@rayscale/frontier'
+import { SegmentedControl } from '@dotm4x/ui'
 
-const options = [
-  { label: 'Free', value: 'free' },
-  { label: 'Pro', value: 'pro' },
-  { label: 'Enterprise', value: 'enterprise', disabled: true },
-]
+const plans = (
+  <>
+    <SegmentedControl.Item value="free">Free</SegmentedControl.Item>
+    <SegmentedControl.Item value="pro">Pro</SegmentedControl.Item>
+    <SegmentedControl.Item disabled value="enterprise">
+      Enterprise
+    </SegmentedControl.Item>
+  </>
+)
 
 export default function Disabled() {
   return (
     <>
-      <SegmentedControl label="One option" options={options} defaultValue="free" />
-      <SegmentedControl label="Whole control" options={options} defaultValue="free" disabled />
+      <SegmentedControl label="One option" defaultValue="free">
+        {plans}
+      </SegmentedControl>
+      <SegmentedControl disabled label="Whole control" defaultValue="free">
+        {plans}
+      </SegmentedControl>
     </>
   )
 }

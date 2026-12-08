@@ -1,11 +1,11 @@
-import { SegmentedControl } from '@rayscale/frontier'
-
-const options = [
-  { label: 'Day', value: 'day' },
-  { label: 'Week', value: 'week' },
-  { label: 'Month', value: 'month' },
-]
+import { SegmentedControl } from '@dotm4x/ui'
 
 export default function Default() {
-  return <SegmentedControl label="Period" options={options} defaultValue="week" />
+  return (
+    <SegmentedControl label="Period" defaultValue="week">
+      <SegmentedControl.Item value="day">Day</SegmentedControl.Item>
+      <SegmentedControl.Item value="week">Week</SegmentedControl.Item>
+      <SegmentedControl.Item value="month">Month</SegmentedControl.Item>
+    </SegmentedControl>
+  )
 }

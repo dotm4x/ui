@@ -1,0 +1,108 @@
+@layer m4x {
+  .m4x-rating {
+    /* The filled part. It is at least 3:1 on a surface in both modes. */
+    --_rating-color: light-dark(#b45309, #fbbf24);
+  }
+
+  .m4x-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--m4x-spacing-1);
+    vertical-align: middle;
+  }
+
+  .m4x-rating--small {
+    --_size: var(--m4x-spacing-4);
+  }
+
+  .m4x-rating--medium {
+    --_size: var(--m4x-spacing-6);
+  }
+
+  .m4x-rating--large {
+    --_size: var(--m4x-spacing-8);
+  }
+
+  .m4x-rating__item {
+    position: relative;
+    display: inline-block;
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    border-radius: var(--m4x-radius-xs);
+    transition: scale var(--m4x-duration-fast) var(--m4x-easing-standard);
+  }
+
+  /* Both shapes fill the item. The filled one is cut to the share of the item that is rated. */
+  .m4x-rating__shape {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    display: block;
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    color: var(--m4x-color-border-strong);
+  }
+
+  .m4x-rating__shape :where(svg) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .m4x-rating__shape--filled {
+    inline-size: var(--_fill);
+    overflow: hidden;
+    color: var(--_rating-color);
+    transition: inline-size var(--m4x-duration-base) var(--m4x-easing-standard);
+  }
+
+  .m4x-rating__shape--filled :where(svg) {
+    inline-size: var(--_size);
+    fill: currentColor;
+  }
+
+  /* Each choice covers the item, or half of it when people can give half a shape. */
+  .m4x-rating__choice {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+  }
+
+  .m4x-rating__choice--half {
+    inset-inline-end: 50%;
+  }
+
+  .m4x-rating__choice--half + .m4x-rating__choice--half {
+    inset-inline: 50% 0;
+  }
+
+  .m4x-rating__item:has(input:focus-visible) {
+    outline: var(--m4x-focus-width) solid var(--m4x-color-focus);
+    outline-offset: var(--m4x-focus-offset);
+  }
+
+  @media (hover: hover) {
+    .m4x-rating:not([data-readonly], [data-disabled]) .m4x-rating__item:hover {
+      scale: 1.1;
+    }
+  }
+
+  .m4x-rating[data-readonly] .m4x-rating__item {
+    cursor: default;
+  }
+
+  .m4x-rating[data-disabled] {
+    opacity: 0.55;
+  }
+
+  .m4x-rating[data-disabled] .m4x-rating__choice {
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-rating__item,
+    .m4x-rating__shape--filled {
+      transition: none;
+    }
+  }
+}

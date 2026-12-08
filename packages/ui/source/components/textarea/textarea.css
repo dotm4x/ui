@@ -1,0 +1,23 @@
+@layer m4x {
+  .m4x-textarea__box {
+    align-items: stretch;
+    padding: 0;
+  }
+
+  .m4x-textarea {
+    box-sizing: border-box;
+    min-height: 0;
+    padding: var(--m4x-spacing-2) var(--m4x-spacing-3);
+    border-radius: calc(var(--m4x-radius-field) - var(--m4x-border-width));
+    resize: vertical;
+  }
+
+  .m4x-textarea--fixed {
+    resize: none;
+  }
+
+  .m4x-textarea--auto-size {
+    field-sizing: content;
+    resize: none;
+  }
+}

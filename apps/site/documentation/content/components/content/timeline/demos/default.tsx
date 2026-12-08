@@ -1,9 +1,9 @@
-import { Timeline } from '@rayscale/frontier'
+import { Timeline } from '@dotm4x/ui'
 
 export default function Default() {
   return (
     <Timeline aria-label="Order history">
-      <Timeline.Item tone="success">
+      <Timeline.Item variant="success">
         <Timeline.Indicator />
         <Timeline.Content>
           <Timeline.Title>Delivered</Timeline.Title>

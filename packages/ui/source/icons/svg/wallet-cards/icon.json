@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "wallet-cards",
+  "description": "Cards in a wallet.",
+  "keywords": ["wallet cards", "wallet"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": []
+}

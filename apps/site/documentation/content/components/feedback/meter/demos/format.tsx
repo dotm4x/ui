@@ -1,4 +1,4 @@
-import { Meter } from '@rayscale/frontier'
+import { Meter } from '@dotm4x/ui'
 
 export default function Format() {
   return (

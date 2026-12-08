@@ -1,17 +1,18 @@
 ---
 title: Credit Card
 description: The face of a payment card, with its network logo, number, holder, and expiry.
+tags: [payment, billing, checkout]
 ---
 
 ## Usage
 
 ```tsx
-import { CreditCard } from '@rayscale/frontier'
+import { CreditCard } from '@dotm4x/ui'
 
 export function Example() {
   return (
     <CreditCard
-      issuer="Frontier."
+      issuer="dotm4x/ui."
       number="4242 4242 4242 1234"
       holder="Olivia Rhye"
       expiry="06/28"
@@ -60,30 +61,21 @@ Pass `logo` to show the mark of a network the component has no logo for.
 
 <Demo name="custom-logo" />
 
-## API reference
+## Parts
 
 ### CreditCard
 
 Renders a `<div>` with `role="group"`. It forwards its ref and the attributes of a `div`, except `children`.
 
-| Prop          | Type                                                                                                                    | Default     | Description                                                                 |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------- | ----------- | --------------------------------------------------------------------------- |
-| `number`      | `string`                                                                                                                | —           | Card number. Spaces are ignored and the digits are grouped for the network. |
-| `brand`       | `'auto' \| 'visa' \| 'mastercard' \| 'amex' \| 'discover' \| 'jcb' \| 'unionpay' \| 'diners' \| 'maestro' \| 'generic'` | `'auto'`    | Card network. `auto` reads it from the number.                              |
-| `holder`      | `string`                                                                                                                | —           | Name of the card holder.                                                    |
-| `expiry`      | `string`                                                                                                                | —           | Expiry date as it is printed, for example `06/28`.                          |
-| `issuer`      | `ReactNode`                                                                                                             | —           | Name or mark of the issuer, shown at the top start.                         |
-| `variant`     | `'primary' \| 'inverse' \| 'subtle'`                                                                                    | `'primary'` | Surface treatment.                                                          |
-| `size`        | `'small' \| 'medium' \| 'large'`                                                                                        | `'medium'`  | Width of the card. The type scales with it.                                 |
-| `accent`      | `string`                                                                                                                | —           | Any CSS color. Tints the `primary` variant with a gradient of it.           |
-| `masked`      | `boolean`                                                                                                               | `true`      | Hides every digit but the last four.                                        |
-| `monochrome`  | `boolean`                                                                                                               | `false`     | Draws the logo in the text color instead of its own colors.                 |
-| `contactless` | `boolean`                                                                                                               | `true`      | Shows the contactless symbol.                                               |
-| `logo`        | `ReactNode`                                                                                                             | —           | Replaces the network logo.                                                  |
+<ApiProps of="CreditCard" />
 
 ### detectCreditCardBrand
 
-`detectCreditCardBrand(number: string): TCreditCardBrand` reads the network from the leading digits of a number and returns `'generic'` when it has no match. Use it to pick a brand while someone types.
+`detectCreditCardBrand(number: string): CreditCardBrand` reads the network from the leading digits of a number and returns `'generic'` when it has no match. Use it to pick a brand while someone types.
+
+## Types
+
+<ApiTypes />
 
 ## Logos
 

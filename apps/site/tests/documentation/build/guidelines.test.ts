@@ -4,7 +4,7 @@ import { join, relative } from 'node:path'
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
-import { scanGuidelines } from '../../../source/documentation/build/guidelines.js'
+import { scanGuidelines } from '../../../source/documentation/build/guidelines.ts'
 
 let directory = ''
 
@@ -18,7 +18,7 @@ describe('scanGuidelines', () => {
     directory = await mkdtemp(join(tmpdir(), 'guidelines-'))
     await write(
       'README.md',
-      '# Frontier Design Guidelines\n\nThe guidelines are one system. They have layers.\n\n- [Principles](./principles/README.md) are the values.\n',
+      '# dotm4x/ui Design Guidelines\n\nThe guidelines are one system. They have layers.\n\n- [Principles](./principles/README.md) are the values.\n',
     )
     await write(
       'principles/README.md',

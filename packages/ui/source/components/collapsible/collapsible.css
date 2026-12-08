@@ -1,0 +1,58 @@
+@layer m4x {
+  .m4x-collapsible {
+    min-width: 0;
+    color: inherit;
+    font-family: inherit;
+  }
+  .m4x-collapsible__trigger {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--m4x-radius-xs);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .m4x-collapsible__trigger:focus-visible {
+    outline: var(--m4x-focus-width) solid var(--m4x-color-focus);
+    outline-offset: var(--m4x-focus-offset);
+  }
+
+  .m4x-collapsible__trigger:disabled {
+    color: var(--m4x-color-text-disabled);
+    cursor: not-allowed;
+  }
+  .m4x-collapsible__content {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--m4x-duration-base) var(--m4x-easing-standard);
+  }
+  .m4x-collapsible__content[hidden] {
+    display: none;
+  }
+
+  .m4x-collapsible__content[data-open] {
+    grid-template-rows: 1fr;
+  }
+  .m4x-collapsible__content[data-starting-style] {
+    grid-template-rows: 0fr;
+  }
+
+  .m4x-collapsible__content-inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-collapsible__trigger,
+    .m4x-collapsible__content {
+      transition: none;
+    }
+  }
+}

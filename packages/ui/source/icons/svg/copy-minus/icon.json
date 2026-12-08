@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "copy-minus",
+  "description": "Removes a copy.",
+  "keywords": ["copy minus", "duplicate"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": []
+}

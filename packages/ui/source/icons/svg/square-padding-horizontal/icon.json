@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-padding-horizontal",
+  "description": "Inner space of a box.",
+  "keywords": ["square padding horizontal", "padding", "spacing"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": []
+}

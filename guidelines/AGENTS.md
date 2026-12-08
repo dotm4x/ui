@@ -1,6 +1,6 @@
-# AGENTS.md — Frontier design guidelines
+# AGENTS.md — dotm4x/ui design guidelines
 
-`guidelines/` is the authoritative source of Frontier's design decisions. It is independent of any
+`guidelines/` is the authoritative source of dotm4x/ui's design decisions. It is independent of any
 implementation.
 
 This file covers how to write and change the guidelines. Follow the root `AGENTS.md` for
@@ -61,7 +61,7 @@ Do not redefine shared guidance to match one implementation's incidental behavio
   surface, or shows progress.
 - No rule is duplicated; related documents link to the owner.
 - No rule depends on the look of one theme.
-- The values of the Frontier theme are stated only in `foundations/values.md`.
+- The values of the dotm4x/ui theme are stated only in `foundations/values.md`.
 - No implementation details, class names, or framework APIs.
 - Terminology matches the rest of the guidelines.
 - Each Do and Don't pair sits with the rule that owns it and illustrates a rule that exists.

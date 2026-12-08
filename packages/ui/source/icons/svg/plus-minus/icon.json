@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "plus-minus",
+  "description": "Plus or minus.",
+  "keywords": ["plus minus", "math"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": []
+}

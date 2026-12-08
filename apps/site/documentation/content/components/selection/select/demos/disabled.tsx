@@ -1,9 +1,9 @@
-import { Select } from '@rayscale/frontier'
+import { Select } from '@dotm4x/ui'
 
 export default function Disabled() {
   return (
     <>
-      <Select.Root disabled defaultValue="apple">
+      <Select disabled defaultValue="apple">
         <Select.Label>Whole select</Select.Label>
         <Select.Trigger>
           <Select.Value />
@@ -14,8 +14,8 @@ export default function Disabled() {
             <Select.Item value="apple">Apple</Select.Item>
           </Select.List>
         </Select.Content>
-      </Select.Root>
-      <Select.Root>
+      </Select>
+      <Select>
         <Select.Label>One option</Select.Label>
         <Select.Trigger>
           <Select.Value placeholder="Pick a fruit" />
@@ -30,7 +30,7 @@ export default function Disabled() {
             <Select.Item value="cherry">Cherry</Select.Item>
           </Select.List>
         </Select.Content>
-      </Select.Root>
+      </Select>
     </>
   )
 }

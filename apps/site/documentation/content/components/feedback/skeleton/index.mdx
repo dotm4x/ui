@@ -1,12 +1,13 @@
 ---
 title: Skeleton
 description: A placeholder that holds the place of content while it loads.
+tags: [loading, placeholder, shimmer]
 ---
 
 ## Usage
 
 ```tsx
-import { Skeleton } from '@rayscale/frontier'
+import { Skeleton } from '@dotm4x/ui'
 
 export function Example() {
   return <Skeleton variant="text" width="60%" />
@@ -19,13 +20,19 @@ Use skeletons when you know the shape of what is loading, so the page does not j
 
 ### Default
 
+Shape the placeholders like the content they wait for, so the page does not jump when it arrives.
+
 <Demo name="default" />
 
 ### Variants
 
+`variant` draws text, a circle, or a rectangle.
+
 <Demo name="variants" />
 
 ### Animations
+
+`animation` is a shimmer, a pulse, or none.
 
 <Demo name="animations" />
 
@@ -35,20 +42,17 @@ A skeleton is hidden from assistive technology, so announce the loading state on
 
 <Demo name="layout" />
 
-## API reference
+## Parts
 
 ### Skeleton
 
 Renders a decorative `<span>`. It accepts the attributes of a `<span>`, except `children`. The table lists the props `Skeleton` adds.
 
-| Prop        | Type                                    | Default         | Description                                                                                                    |
-| ----------- | --------------------------------------- | --------------- | -------------------------------------------------------------------------------------------------------------- |
-| `variant`   | `'text' \| 'circular' \| 'rectangular'` | `'rectangular'` | Basic shape. A circular placeholder stays circular when only one dimension is set.                             |
-| `animation` | `'shimmer' \| 'pulse' \| 'none'`        | `'shimmer'`     | Animation of the placeholder.                                                                                  |
-| `width`     | `number \| string`                      | —               | Width. A number is pixels.                                                                                     |
-| `height`    | `number \| string`                      | —               | Height. A number is pixels.                                                                                    |
-| `radius`    | `number \| string`                      | —               | Corner radius. A radius token name uses that token, a number is pixels, and any other string is used as given. |
-| `className` | `string`                                | —               | Additional CSS class.                                                                                          |
+<ApiProps of="Skeleton" />
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

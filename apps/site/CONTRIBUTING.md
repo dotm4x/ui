@@ -1,8 +1,8 @@
 # Contributing to site
 
-`@frontier/site` is the documentation and marketing site of Frontier. It is a Next.js app
+`@dotm4x/ui-site` is the documentation and marketing site of dotm4x/ui. It is a Next.js app
 that exports plain static files, and it uses the components, icons, and styles of
-[`@rayscale/frontier`](../../packages/frontier/README.md).
+[`@dotm4x/ui`](../../packages/ui/README.md).
 
 Follow the workspace [CONTRIBUTING.md](../../CONTRIBUTING.md) and [AGENTS.md](../../AGENTS.md)
 first. This file adds the rules that are specific to the site.
@@ -19,7 +19,7 @@ apps/site/
 │   ├── layout/              # layouts shared by routes
 │   └── pages/               # one folder per screen: home, covers, not found
 ├── app/                     # the routes: layouts, pages, and metadata
-└── next.config.ts           # static export and the `.js` extension alias
+└── next.config.ts           # static export
 ```
 
 Import across the source with the `#/` alias, for example `#/documentation/navigation.js`.
@@ -42,7 +42,7 @@ Keep decisions in these pure modules and test them. Components only render what 
 Next renders every page to HTML while the site is built. The pages in `app/` and the documentation engine run
 on the server; the interactive parts run in the browser too.
 
-- `@rayscale/frontier` is not marked for the server, so a file that imports a component or a hook
+- `@dotm4x/ui` is not marked for the server, so a file that imports a component or a hook
   from it starts with `'use client'`. Do the same for a file that uses hooks or browser APIs.
 - The server reads `documentation/content/`, compiles the MDX, and hands the result to client components as
   children or serializable props. Keep functions and class instances out of those props.
@@ -76,21 +76,27 @@ on the server; the interactive parts run in the browser too.
 - Put one demo per file in `<page>/demos/`, named in kebab-case, such as `with-icon.tsx`, with
   a default export.
 - Reference it by its camelCase name: `<Demo name="withIcon" />`.
+- Every component page has a `default` demo, which its preview draws, and says what each demo
+  shows in a sentence before it. A test checks both.
 - Demos use the real components. They are checked like any other source.
 - A demo is a client component loaded in the browser, so it may use hooks. Do not add a
   `'use client'` line: the file is shown as written in the Code tab.
 
 ### Component pages
 
-Every component page follows the same order: `## Usage`, `## Examples`, `## API reference`, and
-`## Accessibility`.
+Every component page follows the same order: `## Usage`, `## Examples`, `## Parts`, `## Types`
+when its props name any, and `## Accessibility`.
 
-- Give the API reference one `###` subsection per exported icon, written as a dotted path:
-  `### Button`, `### Table.Row`.
-- List the props a part declares in a `Prop | Type | Default | Description` table, in the order of
-  its props type. Summarize inherited attributes in one sentence.
-- Defaults come from the implementation, not from the prose of its comments.
-- Write resolved types, not internal alias names such as `TButtonProps`.
+The site adds `## Installation` above the page and `## More like this` below it, so a page writes
+neither, and no list of related pages. A component kept out of the package entry is named, with the
+packages it needs, in `source/documentation/component-pages.ts`.
+
+- Give `## Parts` one `###` subsection per exported part, written as a dotted path: `### Button`,
+  `### Table.Row`. Say what it renders and which native attributes it takes.
+- Do not write the props by hand: `<ApiProps of="Table.Row" />` reads them from the library, and
+  `<ApiTypes />` under `## Types` shows the types they name.
+- Show the fields of a data type where the page talks about it with `<ApiType name="TourStep" />`.
+- A prop is documented where it is declared, with a JSDoc comment and, when it has one, `@default`.
 
 ## Styles
 
@@ -102,9 +108,9 @@ in a stylesheet next to the component they style, scoped to site classes.
 From the repository root:
 
 ```sh
-pnpm --filter @frontier/site typecheck
-pnpm --filter @frontier/site test
-pnpm --filter @frontier/site build
+pnpm --filter @dotm4x/ui-site typecheck
+pnpm --filter @dotm4x/ui-site test
+pnpm --filter @dotm4x/ui-site build
 pnpm lint
 pnpm format:check
 ```

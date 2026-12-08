@@ -1,4 +1,4 @@
-import { ContextMenu } from '@rayscale/frontier'
+import { ContextMenu } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function CheckboxAndRadio() {
@@ -7,7 +7,7 @@ export default function CheckboxAndRadio() {
 
   return (
     <ContextMenu>
-      <ContextMenu.Trigger style={{ padding: 'var(--frontier-spacing-8)', textAlign: 'center' }}>
+      <ContextMenu.Trigger style={{ padding: 'var(--m4x-spacing-8)', textAlign: 'center' }}>
         Right-click the folder
       </ContextMenu.Trigger>
       <ContextMenu.Content>

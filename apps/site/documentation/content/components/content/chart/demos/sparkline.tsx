@@ -1,4 +1,4 @@
-import { Chart } from '@rayscale/frontier'
+import { Chart } from '@dotm4x/ui'
 
 const data = [
   { month: 'Jan', revenue: 4200 },
@@ -18,7 +18,7 @@ const data = [
 export default function Sparkline() {
   return (
     <div style={{ width: '12rem' }}>
-      <Chart.Root data={data} xKey="month" config={{ revenue: { label: 'Revenue' } }}>
+      <Chart data={data} xKey="month" config={{ revenue: { label: 'Revenue' } }}>
         <Chart.Plot
           aria-label="Revenue trend for the year"
           height={48}
@@ -27,7 +27,7 @@ export default function Sparkline() {
           <Chart.Line dataKey="revenue" />
           <Chart.Tooltip />
         </Chart.Plot>
-      </Chart.Root>
+      </Chart>
     </div>
   )
 }

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "database-zap",
+  "description": "A fast database.",
+  "keywords": ["database zap", "cache"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": []
+}

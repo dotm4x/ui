@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "monitor-down",
+  "description": "Takes to a screen.",
+  "keywords": ["monitor down", "display"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": []
+}

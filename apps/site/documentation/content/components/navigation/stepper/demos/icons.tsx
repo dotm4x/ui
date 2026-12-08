@@ -1,8 +1,8 @@
-import { Check, FileText, Settings, Stepper, UserRound } from '@rayscale/frontier'
+import { Check, FileText, Settings, Stepper, UserRound } from '@dotm4x/ui'
 
 export default function Icons() {
   return (
-    <Stepper.Root defaultValue={2}>
+    <Stepper defaultValue={2}>
       <Stepper.List aria-label="Account setup">
         <Stepper.Item value={1}>
           <Stepper.Indicator>
@@ -29,6 +29,6 @@ export default function Icons() {
           <Stepper.Title>Done</Stepper.Title>
         </Stepper.Item>
       </Stepper.List>
-    </Stepper.Root>
+    </Stepper>
   )
 }

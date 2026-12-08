@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "circle-percent",
+  "description": "A discount.",
+  "keywords": ["circle percent", "sale", "offer"],
+  "categories": ["commerce"],
+  "aliases": ["percent-circle"],
+  "useCases": []
+}

@@ -1,4 +1,4 @@
-import { Separator } from '@rayscale/frontier'
+import { Separator } from '@dotm4x/ui'
 
 export default function Vertical() {
   return (

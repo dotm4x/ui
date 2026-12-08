@@ -1,9 +1,0 @@
-{
-  "$schema": "../../metadata.schema.json",
-  "name": "ellipsis",
-  "description": "Shows that more options are available.",
-  "keywords": ["ellipsis", "more", "dots"],
-  "categories": ["ui"],
-  "aliases": [],
-  "useCases": ["more actions"]
-}

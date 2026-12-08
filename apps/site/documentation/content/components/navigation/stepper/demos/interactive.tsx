@@ -1,10 +1,10 @@
-import { Button, Stepper } from '@rayscale/frontier'
+import { Button, Stepper } from '@dotm4x/ui'
 import { useState } from 'react'
 
 const panel = {
   padding: '1rem',
-  border: 'var(--frontier-border-width) solid var(--frontier-color-border)',
-  borderRadius: 'var(--frontier-radius-lg)',
+  border: 'var(--m4x-border-width-subtle) solid var(--m4x-color-border)',
+  borderRadius: 'var(--m4x-radius-lg)',
 }
 
 export default function Interactive() {
@@ -12,7 +12,7 @@ export default function Interactive() {
 
   return (
     <div style={{ display: 'grid', gap: '1.5rem' }}>
-      <Stepper.Root value={step} onValueChange={setStep}>
+      <Stepper value={step} onValueChange={setStep}>
         <Stepper.List aria-label="Account setup">
           <Stepper.Item value={1}>
             <Stepper.Indicator />
@@ -36,7 +36,7 @@ export default function Interactive() {
         <Stepper.Panel value={3} style={panel}>
           Check your details before you finish.
         </Stepper.Panel>
-      </Stepper.Root>
+      </Stepper>
       <div style={{ display: 'flex', justifyContent: 'space-between' }}>
         <Button
           variant="outline"

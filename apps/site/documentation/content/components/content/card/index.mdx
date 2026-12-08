@@ -1,12 +1,13 @@
 ---
 title: Card
 description: A container that groups related content and actions.
+tags: [container, panel, surface]
 ---
 
 ## Usage
 
 ```tsx
-import { Card } from '@rayscale/frontier'
+import { Card } from '@dotm4x/ui'
 
 export function Example() {
   return (
@@ -23,13 +24,30 @@ export function Example() {
 
 Use a card to group content about one subject, so it reads as a unit. Every part is optional, so use only those you need.
 
+## Anatomy
+
+```tsx
+<Card>
+  <Card.Header>
+    <Card.Title />
+    <Card.Description />
+  </Card.Header>
+  <Card.Content />
+  <Card.Footer />
+</Card>
+```
+
 ## Examples
 
 ### Default
 
+Compose it from `Card.Header`, `Card.Content`, and `Card.Footer`, and use only the parts you need.
+
 <Demo name="default" />
 
 ### Content only
+
+A card that only holds content.
 
 <Demo name="contentOnly" />
 
@@ -45,17 +63,13 @@ Render the card as an `article` or a `section`, and choose the level of the titl
 
 <Demo name="semanticElement" />
 
-## API reference
+## Parts
 
 ### Card
 
 Renders the container. It accepts the attributes of an element, and forwards its ref. The table lists the props `Card` adds.
 
-| Prop       | Type                              | Default     | Description                                         |
-| ---------- | --------------------------------- | ----------- | --------------------------------------------------- |
-| `as`       | `'div' \| 'section' \| 'article'` | `'div'`     | Element that it renders.                            |
-| `padding`  | `'default' \| 'none'`             | `'default'` | Inner padding. `none` lets content reach the edges. |
-| `children` | `ReactNode`                       | —           | The parts of the card.                              |
+<ApiProps of="Card" />
 
 ### Card.Header
 
@@ -65,17 +79,13 @@ Groups the title and the description. It renders a `<div>` and accepts its attri
 
 Renders the title.
 
-| Prop | Type                                                   | Default | Description              |
-| ---- | ------------------------------------------------------ | ------- | ------------------------ |
-| `as` | `'h2' \| 'h3' \| 'h4' \| 'h5' \| 'h6' \| 'p' \| 'div'` | `'h3'`  | Element that it renders. |
+<ApiProps of="Card.Title" />
 
 ### Card.Description
 
 Renders the description.
 
-| Prop | Type           | Default | Description                                           |
-| ---- | -------------- | ------- | ----------------------------------------------------- |
-| `as` | `'p' \| 'div'` | `'p'`   | Element that it renders. Use `div` for block content. |
+<ApiProps of="Card.Description" />
 
 ### Card.Content
 
@@ -84,6 +94,10 @@ Holds the main content. It renders a `<div>` and accepts its attributes.
 ### Card.Footer
 
 Holds the actions. It renders a `<div>` and accepts its attributes.
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

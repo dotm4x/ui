@@ -1,0 +1,13 @@
+@layer m4x {
+  .m4x-current-rail {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: 2px;
+    border-radius: var(--m4x-radius-full);
+    background: var(--m4x-color-primary);
+    pointer-events: none;
+    will-change: transform;
+  }
+}

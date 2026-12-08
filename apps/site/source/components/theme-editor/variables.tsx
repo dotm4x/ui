@@ -1,23 +1,23 @@
 'use client'
 
-import { isColorToken, isSafeValue, type TMode, type TTheme } from '@frontier/themes/theme'
 import {
   Button,
   ChevronDown,
   Collapsible,
-  ColorPicker,
+  ColorPanel,
   ColorSwatch,
   Input,
   Popover,
   RotateCcw,
   Slider,
-} from '@rayscale/frontier'
+} from '@dotm4x/ui'
+import { isColorToken, isSafeValue, type Mode, type Theme } from '@dotm4x/ui-themes/theme'
 import { type ReactElement, useState } from 'react'
 
-import { toHex } from './colors.js'
-import { LiveColorPicker } from './live-color-picker.js'
-import type { TTokenGroup } from './token-groups.js'
-import { rangeOf, tokenLabel } from './token-label.js'
+import { toHex } from './colors.ts'
+import { LiveColorPicker } from './live-color-picker.tsx'
+import type { TokenGroup } from './token-groups.ts'
+import { rangeOf, tokenLabel } from './token-label.ts'
 
 /** A value typed by hand; the theme takes it on Enter or on leaving the field. */
 function TextValue({
@@ -116,9 +116,9 @@ export function Variables({
   onChange,
   onPreview,
 }: {
-  groups: readonly TTokenGroup[]
-  theme: TTheme
-  mode: TMode
+  groups: readonly TokenGroup[]
+  theme: Theme
+  mode: Mode
   /** What the preview shows for a variable. */
   valueOf: (token: string) => string
   onChange: (token: string, value: string | undefined) => void
@@ -149,7 +149,7 @@ export function Variables({
                   size="icon-small"
                   variant="ghost"
                 >
-                  <ColorSwatch color={value || 'transparent'} label={label} size="sm" />
+                  <ColorSwatch color={value || 'transparent'} label={label} size="small" />
                 </Button>
               </Popover.Trigger>
               <Popover.Content align="start" aria-label={label}>
@@ -161,9 +161,9 @@ export function Variables({
                   }}
                 >
                   <div className="theme-editor__picker">
-                    <ColorPicker.Area />
-                    <ColorPicker.Slider channel="hue" />
-                    <ColorPicker.Input label={`${label} color`} />
+                    <ColorPanel.Area />
+                    <ColorPanel.Slider channel="hue" />
+                    <ColorPanel.Input label={`${label} color`} />
                   </div>
                 </LiveColorPicker>
               </Popover.Content>
@@ -231,7 +231,7 @@ export function Variables({
               setOpen(next ? [...open, group.id] : open.filter((id) => id !== group.id))
             }}
           >
-            <Collapsible.Trigger className="theme-editor__group" data-icon-press="">
+            <Collapsible.Trigger className="theme-editor__group">
               <span>{group.title}</span>
               {changed > 0 && <small>{changed} changed</small>}
               <ChevronDown />

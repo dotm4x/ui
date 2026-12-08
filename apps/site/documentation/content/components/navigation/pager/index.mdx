@@ -1,12 +1,13 @@
 ---
 title: Pager
 description: Links to the previous and the next page of a sequence, such as the pages of a guide.
+tags: [previous, next]
 ---
 
 ## Usage
 
 ```tsx
-import { Pager } from '@rayscale/frontier'
+import { Pager } from '@dotm4x/ui'
 
 export function Example() {
   return (
@@ -24,6 +25,8 @@ Use a pager at the end of a page that belongs to a sequence, so people can keep 
 
 ### Default
 
+Place it at the end of a page in a sequence. Each side says which way it goes.
+
 <Demo name="default" />
 
 ### First page
@@ -34,9 +37,11 @@ Without `previous`, only the next destination is shown.
 
 ### Custom labels
 
+Your own words for each direction.
+
 <Demo name="labels" />
 
-## API reference
+## Parts
 
 ### Pager
 
@@ -44,13 +49,11 @@ Renders a `<nav>` with a link for each direction. It accepts the attributes of a
 
 A destination is an object with an `href` and a `label`.
 
-| Prop            | Type                              | Default        | Description                                      |
-| --------------- | --------------------------------- | -------------- | ------------------------------------------------ |
-| `previous`      | `{ href: string; label: string }` | —              | Previous destination. Omit it on the first page. |
-| `next`          | `{ href: string; label: string }` | —              | Next destination. Omit it on the last page.      |
-| `previousLabel` | `string`                          | `'Previous'`   | Label of the previous direction.                 |
-| `nextLabel`     | `string`                          | `'Next'`       | Label of the next direction.                     |
-| `label`         | `string`                          | `'Pagination'` | Accessible name of the navigation landmark.      |
+<ApiProps of="Pager" />
+
+## Types
+
+<ApiTypes />
 
 ## Accessibility
 

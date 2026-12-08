@@ -1,4 +1,4 @@
-import { Accordion } from '@rayscale/frontier'
+import { Accordion } from '@dotm4x/ui'
 
 export default function Disabled() {
   return (
