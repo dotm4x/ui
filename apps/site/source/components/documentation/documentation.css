@@ -4,11 +4,20 @@
     --_trail-height: 2rem;
 
     display: grid;
-    grid-template-columns: 14rem minmax(0, calc(62rem + var(--m4x-spacing-10)));
-    gap: var(--m4x-spacing-6);
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: var(--m4x-spacing-8);
     align-items: start;
-    justify-content: center;
-    padding-inline-start: var(--m4x-spacing-6);
+    padding-inline: calc(var(--site-rail) + var(--m4x-spacing-8)) var(--site-rail);
+  }
+
+  /* The guide lines run down the whole window, outside the tree and the contents. */
+  .documentation-layout::before {
+    content: '';
+    position: fixed;
+    inset-block: 0;
+    inset-inline: var(--site-rail);
+    border-inline: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
+    pointer-events: none;
   }
 
   /* The tree mirrors the table of contents: no surface, sticky at the same height. */
@@ -30,6 +39,7 @@
     min-inline-size: 0;
     flex: 1;
     min-block-size: calc(100dvh - var(--m4x-spacing-16));
+    margin-block-start: var(--m4x-spacing-8);
     margin-inline-end: var(--m4x-spacing-4);
     padding-block-end: var(--m4x-spacing-8);
     border: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
@@ -53,10 +63,42 @@
     display: none;
   }
 
+  /*
+   * With a table of contents beside it, the sheet stops before its column: it is drawn behind, so
+   * the contents stay in the same grid and keep sticking.
+   */
+  @media (min-width: 75rem) {
+    .documentation-layout__inset:has(.documentation-toc) {
+      position: relative;
+      isolation: isolate;
+      margin-inline-end: 0;
+      border: 0;
+      background: none;
+      box-shadow: none;
+    }
+
+    .documentation-layout__inset:has(.documentation-toc)::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: 0 calc(14rem + var(--m4x-spacing-8)) 0 0;
+      border: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
+      border-block-end: 0;
+      border-start-start-radius: var(--m4x-radius-2xl);
+      border-start-end-radius: var(--m4x-radius-2xl);
+      background: var(--m4x-color-surface);
+      box-shadow: var(--m4x-shadow-lg);
+    }
+  }
+
   @media (max-width: 48rem) {
     .documentation-layout {
       display: block;
-      padding-inline-start: 0;
+      padding-inline: 0;
+    }
+
+    .documentation-layout::before {
+      display: none;
     }
 
     .documentation-nav {
@@ -64,6 +106,7 @@
     }
 
     .documentation-layout__inset {
+      margin-block-start: 0;
       margin-inline-end: 0;
       border-inline: 0;
       border-radius: 0;

@@ -10,15 +10,10 @@ import { fileURLToPath, pathToFileURL, URL } from 'node:url'
 const kit = fileURLToPath(new URL('.', import.meta.url))
 const root = join(kit, '../..')
 const temp = mkdtempSync(join(tmpdir(), 'm4x-brand-'))
-const black = '#000000'
-const white = '#fafaf8'
+const black = '#111111'
+const white = '#fafafa'
 const slogan = ['Change the look.', 'Keep the behavior.']
 const tagline = 'Components and icons you can make your own.'
-
-// The mark is the one the site draws, so the two cannot drift apart.
-const logo = readFileSync(join(root, 'apps/site/source/components/logo/logo.tsx'), 'utf8')
-const shape = /d="([^"]+)"/.exec(logo)[1]
-const mark = (fill) => `<path fill="${fill}" transform="rotate(-7 32 32)" d="${shape}"/>`
 
 const geist = pathToFileURL(
   join(
@@ -26,7 +21,13 @@ const geist = pathToFileURL(
     'packages/ui/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2',
   ),
 ).href
-const font = `@font-face{font-family:Geist;src:url(${geist});font-weight:100 900}`
+const mono = pathToFileURL(
+  join(
+    root,
+    'packages/ui/node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2',
+  ),
+).href
+const font = `@font-face{font-family:Geist;src:url(${geist});font-weight:100 900}@font-face{font-family:'Geist Mono';src:url(${mono});font-weight:100 900}`
 
 function chrome(html, flags) {
   const page = join(temp, 'page.html')
@@ -51,12 +52,13 @@ function save(path, content) {
   writeFileSync(join(kit, path), content)
 }
 
-function shoot(path, width, height, body, background = '00000000') {
+function shoot(path, width, height, body, background = '00000000', scale = 1) {
   mkdirSync(join(kit, path, '..'), { recursive: true })
   chrome(
     `<style>${font}*{margin:0;box-sizing:border-box}body{width:${width}px;height:${height}px;overflow:hidden;font-family:Geist}</style>${body}`,
     [
       `--window-size=${width},${height}`,
+      `--force-device-scale-factor=${scale}`,
       `--default-background-color=${background}`,
       `--screenshot=${join(kit, path)}`,
     ],
@@ -68,12 +70,12 @@ function resize(from, path, size) {
   execFileSync('magick', [join(kit, from), '-resize', size, join(kit, path)])
 }
 
-// The wordmark as outlines, so no file depends on the font being installed.
-function outlineWordmark() {
+// Text in the mono face as outlines, so no file depends on the font being installed.
+function outline(text) {
   const pdf = join(temp, 'word.pdf')
   const svg = join(temp, 'word.svg')
   chrome(
-    `<style>${font}@page{size:600px 200px;margin:0}body{margin:0;font:600 100px/200px Geist}</style>dotm4x/ui`,
+    `<style>${font}@page{size:600px 200px;margin:0}body{margin:0;white-space:pre;font:700 100px/200px 'Geist Mono';letter-spacing:-.04em}</style>${text}`,
     [`--print-to-pdf=${pdf}`],
   )
   execFileSync('pdftocairo', ['-svg', pdf, svg])
@@ -81,57 +83,87 @@ function outlineWordmark() {
   const glyphs = new Map(
     [...source.matchAll(/<g id="(glyph[^"]+)">\s*<path d="([^"]+)"/g)].map((m) => [m[1], m[2]]),
   )
-  const letters = [...source.matchAll(/<use xlink:href="#([^"]+)" x="([^"]+)" y="([^"]+)"/g)].map(
-    (m) => ({ d: glyphs.get(m[1]).trim(), x: Number(m[2]), y: Number(m[3]) }),
-  )
-  const xs = []
-  const ys = []
-  for (const { d, x, y } of letters) {
-    const numbers = d.match(/-?[\d.]+/g).map(Number)
-    numbers.forEach((n, i) => (i % 2 === 0 ? xs.push(n + x) : ys.push(n + y)))
-  }
 
-  const left = Math.min(...xs)
-  const top = Math.min(...ys)
-  const capHeight = -Math.min(...letters[0].d.match(/-?[\d.]+/g).map(Number))
-  return {
-    width: Math.max(...xs) - left,
-    height: Math.max(...ys) - top,
-    capHeight,
-    capTop: letters[0].y - capHeight - top,
-    draw: (fill) =>
-      `<g fill="${fill}" transform="translate(${-left} ${-top})">${letters
-        .map(({ d, x, y }) => `<path transform="translate(${x} ${y})" d="${d}"/>`)
-        .join('')}</g>`,
-  }
+  return [...source.matchAll(/<use xlink:href="#([^"]+)" x="([^"]+)" y="([^"]+)"/g)].map((m) => {
+    const d = glyphs.get(m[1]).trim()
+    const [x, y] = [Number(m[2]), Number(m[3])]
+    const numbers = d.match(/-?[\d.]+/g).map(Number)
+    const xs = numbers.filter((_, i) => i % 2 === 0).map((n) => n + x)
+    const ys = numbers.filter((_, i) => i % 2 === 1).map((n) => n + y)
+
+    return {
+      d,
+      x,
+      y,
+      left: Math.min(...xs),
+      right: Math.max(...xs),
+      top: Math.min(...ys),
+      bottom: Math.max(...ys),
+    }
+  })
 }
 
-const word = outlineWordmark()
+const letters = outline('m4x/ui')
+// The letter m sets the measures: the square for the "dot" sits on its baseline.
+const [m] = letters
+const xHeight = m.y - m.top
+const dot = xHeight * 0.36
+const gap = xHeight * 0.2
+const top = Math.min(...letters.map((letter) => letter.top))
+const bottom = Math.max(...letters.map((letter) => letter.bottom))
+// The slash and "ui" step back, as in the header.
+const strength = [1, 1, 1, 0.45, 0.6, 0.6]
+
+const square = (fill) =>
+  `<rect x="${m.left - gap - dot}" y="${m.y - dot}" width="${dot}" height="${dot}" rx="${dot * 0.2}" fill="${fill}"/>`
+const glyph = (fill, { d, x, y }, opacity = 1) =>
+  `<path fill="${fill}" fill-opacity="${opacity}" transform="translate(${x} ${y})" d="${d}"/>`
 
 const svg = (width, height, body) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="${Math.round(width)}" height="${Math.round(height)}" viewBox="0 0 ${+width.toFixed(2)} ${+height.toFixed(2)}">${body}</svg>\n`
 
-// The mark fills 54 of its 64 units. Everything below is measured against that.
-const place = (fill, x, y) => `<g transform="translate(${x - 5} ${y - 5})">${mark(fill)}</g>`
-const scale = 25 / word.capHeight
-const wordWidth = word.width * scale
-const wordAt = (fill, x, y) =>
-  `<g transform="translate(${x} ${y}) scale(${scale})">${word.draw(fill)}</g>`
+const markLeft = m.left - gap - dot
+const markWidth = m.right - markLeft
+
+// The mark, ".m", centred on a point and as wide as asked.
+const mark = (fill, cx, cy, width) => {
+  const scale = width / markWidth
+
+  return `<g transform="translate(${cx} ${cy}) scale(${scale}) translate(${-(markLeft + markWidth / 2)} ${-(m.top + m.y) / 2})">${square(fill)}${glyph(fill, m)}</g>`
+}
+
+const wordWidth = Math.max(...letters.map((letter) => letter.right)) - markLeft
+const wordHeight = bottom - top
+// The whole name, its left edge and top at a point, as tall as asked.
+const name = (fill, x, y, height) => {
+  const scale = height / wordHeight
+
+  return `<g transform="translate(${x} ${y}) scale(${scale}) translate(${-markLeft} ${-top})">${square(fill)}${letters
+    .map((letter, index) => glyph(fill, letter, strength[index]))
+    .join('')}</g>`
+}
+
+// A tile of one color with the mark in the other. The mark takes two thirds, with air around it.
+const tileOf = (back, fill, x, y, size, radius, share = 0.66) =>
+  `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="${radius}" fill="${back}"/>${mark(fill, x + size / 2, y + size / 2, size * share)}`
+
+const nameWidth = (height) => (wordWidth * height) / wordHeight
+const opposite = (fill) => (fill === black ? white : black)
 
 const lockups = {
-  mark: (fill) => svg(54, 54, place(fill, 0, 0)),
-  wordmark: (fill) => svg(wordWidth, word.height * scale, wordAt(fill, 0, 0)),
+  mark: (fill) => svg(54, 54, mark(fill, 27, 27, 50)),
+  wordmark: (fill) => svg(nameWidth(36), 36, name(fill, 0, 0, 36)),
   'lockup-horizontal': (fill) =>
     svg(
-      68.5 + wordWidth,
+      72 + nameWidth(30),
       54,
-      place(fill, 0, 0) + wordAt(fill, 68.5, 27 - 12.5 - word.capTop * scale),
+      tileOf(fill, opposite(fill), 0, 0, 54, 13) + name(fill, 72, 12, 30),
     ),
   'lockup-stacked': (fill) =>
     svg(
-      wordWidth,
-      68 + word.height * scale,
-      place(fill, (wordWidth - 54) / 2, 0) + wordAt(fill, 0, 68),
+      nameWidth(34),
+      124,
+      tileOf(fill, opposite(fill), (nameWidth(34) - 64) / 2, 0, 64, 15) + name(fill, 0, 90, 34),
     ),
 }
 
@@ -157,24 +189,21 @@ for (const [name, draw] of Object.entries(lockups)) {
 }
 
 // Icons. The tile has rounded corners; the full-bleed square is for places that crop it themselves.
-const tile = (radius, size) =>
-  svg(
-    64,
-    64,
-    `<rect width="64" height="64" rx="${radius}" fill="${black}"/><g transform="translate(32 32) scale(${size}) translate(-32 -32)">${mark(white)}</g>`,
-  )
+const tile = (radius, share) => svg(64, 64, tileOf(black, white, 0, 0, 64, radius, share))
 const render = (path, source) =>
   shoot(path, 1024, 1024, inline(source, 'display:block;width:1024px;height:1024px'))
 
-save('icons/favicon.svg', tile(14, 0.82))
-render('icons/icon-1024.png', tile(14, 0.82))
+save('icons/favicon.svg', tile(14, 0.68))
+// The site's own favicon is that file.
+save('../../apps/site/app/icon.svg', tile(14, 0.68))
+render('icons/icon-1024.png', tile(14, 0.66))
 for (const size of [16, 32, 48, 192, 512]) {
   resize('icons/icon-1024.png', `icons/icon-${size}.png`, `${size}x${size}`)
 }
 
-render('icons/square-1024.png', tile(0, 0.72))
+render('icons/square-1024.png', tile(0, 0.62))
 resize('icons/square-1024.png', 'icons/apple-touch-icon.png', '180x180')
-render('icons/maskable-1024.png', tile(0, 0.62))
+render('icons/maskable-1024.png', tile(0, 0.52))
 resize('icons/maskable-1024.png', 'icons/maskable-512.png', '512x512')
 rmSync(join(kit, 'icons/maskable-1024.png'))
 execFileSync('magick', [
@@ -184,40 +213,116 @@ execFileSync('magick', [
 mkdirSync(join(kit, 'social'), { recursive: true })
 copyFileSync(join(kit, 'icons/square-1024.png'), join(kit, 'social/avatar-1024.png'))
 
-// Social pieces.
-const card = (name, top, right) =>
-  `<div class="card ${name}" style="top:${top}px;right:${right}px"><div class="row">Notifications<div class="switch"><i></i></div></div><div class="button">Save</div></div>`
+// Social pieces. They share the look of the site: its ground, its guide lines and its wordmark.
+const dim = '#8f8f8f'
+
+// The same wordmark as the header: a square for the "dot", the name in the mono face.
+const wordmark = (size) =>
+  `<div style="display:flex;align-items:baseline;font:700 ${size}px/1 'Geist Mono';letter-spacing:-.04em;color:${white}"><i style="align-self:flex-end;width:.3em;height:.3em;margin:0 .14em .12em 0;border-radius:.08em;background:currentColor"></i>m4x<span style="margin:0 .12em;font-weight:400;color:#737373">/</span><span style="color:${dim}">ui</span></div>`
+
+// Hairlines that run across the piece, with a square where they cross.
+const guides = (width, height, inset) => {
+  const line = (style) => `<i style="position:absolute;background:#ffffff14;${style}"></i>`
+  const mark = (x, y) =>
+    `<i style="position:absolute;left:${x - 5}px;top:${y - 5}px;width:11px;height:11px;border:1px solid #ffffff2e;border-radius:3px;background:${black}"></i>`
+
+  return [
+    line(`left:${inset}px;top:0;width:1px;height:${height}px`),
+    line(`left:${width - inset}px;top:0;width:1px;height:${height}px`),
+    line(`left:0;top:${inset}px;width:${width}px;height:1px`),
+    line(`left:0;top:${height - inset}px;width:${width}px;height:1px`),
+    ...[inset, width - inset].flatMap((x) => [inset, height - inset].map((y) => mark(x, y))),
+  ].join('')
+}
+
+// The banner: the name on the left, and on the right real pieces of the library laid out on the
+// guide lines, each in a cell of its own. A light runs along one line, as ours can.
+const lines = { x: [48, 600, 916, 1232], y: [48, 320, 592] }
+const cells = lines.y
+  .map((y) => `<i class="h" style="top:${y}px"></i>`)
+  .concat(lines.x.map((x) => `<i class="v" style="left:${x}px"></i>`))
+  .concat(
+    lines.x.flatMap((x) =>
+      lines.y.map((y) =>
+        x === 316 || (x > 48 && x < 600)
+          ? ''
+          : `<i class="k" style="left:${x - 5}px;top:${y - 5}px"></i>`,
+      ),
+    ),
+  )
+  .join('')
+
+const cell = (column, row, body) =>
+  `<div class="cell" style="left:${lines.x[column]}px;top:${lines.y[row]}px;width:${lines.x[column + 1] - lines.x[column]}px;height:${lines.y[row + 1] - lines.y[row]}px">${body}</div>`
+
+// Icons of the library itself, read from where it keeps them.
+const icon = (name) =>
+  `<span class="icon">${readFileSync(join(root, `packages/ui/source/icons/svg/${name}/icon.svg`), 'utf8')}</span>`
+const icons = [
+  'search',
+  'bell',
+  'heart',
+  'copy',
+  'sparkles',
+  'download',
+  'settings',
+  'check',
+  'trash',
+]
 
 const banner = `<style>
-.banner{width:1280px;height:640px;position:relative;background:${black};color:${white}}
-.text{position:absolute;left:80px;top:80px;bottom:80px;display:flex;flex-direction:column;justify-content:space-between}
-h1{font-size:76px;line-height:1.04;font-weight:600;letter-spacing:-.025em}
-h1 span,p{display:block;color:#8a8a86}p{font-size:25px}
-.card{position:absolute;width:340px;padding:24px;display:flex;flex-direction:column;gap:18px;font-size:20px;box-shadow:0 24px 60px #0008;background:var(--bg);color:var(--fg);border-radius:var(--r);border:var(--bw) solid var(--line)}
-.row{display:flex;justify-content:space-between;align-items:center}
-.switch{width:48px;height:28px;padding:3px;border-radius:var(--sr);background:var(--accent);display:flex;justify-content:flex-end}
-.switch i{width:22px;height:22px;border-radius:var(--sr);background:var(--bg)}
-.button{height:46px;border-radius:var(--br);background:var(--accent);color:var(--on);display:grid;place-items:center;font-weight:600;outline:3px solid var(--accent);outline-offset:3px}
-.a{--bg:#fafaf8;--fg:#141414;--accent:#141414;--on:#fafaf8;--line:#e6e6e2;--bw:2px;--r:26px;--br:23px;--sr:14px}
-.b{--bg:#262626;--fg:#fafaf8;--accent:#9db4ff;--on:#101830;--line:#3a3a3a;--bw:1px;--r:12px;--br:8px;--sr:14px}
-.c{--bg:#f3ead8;--fg:#2c2316;--accent:#c2491d;--on:#fff6ea;--line:#2c2316;--bw:2px;--r:0px;--br:0px;--sr:0px}
-</style><div class="banner"><div class="text">
-${inline(lockups['lockup-horizontal'](white), 'width:192px;height:auto')}
-<h1>${slogan[0]}<span>${slogan[1]}</span></h1><p>${tagline}</p></div>
-${card('a', 56, 150)}${card('b', 236, 60)}${card('c', 416, 150)}</div>`
+.banner{width:1280px;height:640px;position:relative;overflow:hidden;background:${black};color:${white}}
+.banner i{font-style:normal}
+.h,.v,.k{position:absolute}.h{left:0;width:1280px;height:1px;background:#ffffff12}.v{top:0;height:640px;width:1px;background:#ffffff12}
+.k{width:11px;height:11px;border:1px solid #ffffff30;border-radius:3px;background:${black}}
+.beam{position:absolute;left:600px;top:319px;width:316px;height:3px;background:linear-gradient(90deg,transparent,#60a5fa,transparent)}
+.lit{position:absolute;left:910px;top:314px;width:13px;height:13px;border:1px solid #93c5fd;border-radius:3px;background:#1e3a5f;box-shadow:0 0 0 7px #60a5fa26}
+.text{position:absolute;left:104px;top:104px;bottom:104px;display:flex;flex-direction:column;justify-content:space-between}
+h1{font-size:50px;line-height:1.12;font-weight:600;letter-spacing:-.03em}h1 span{display:block;color:${dim}}
+.lead{margin-top:18px;font-size:19px;line-height:1.5;color:${dim};width:430px;text-wrap:balance}
+.install{align-self:flex-start;display:flex;gap:12px;padding:13px 18px;border:1px solid #ffffff17;border-radius:10px;background:#ffffff07;font:400 16px 'Geist Mono'}.install i{color:#737373}
+.cell{position:absolute;display:grid;place-items:center}
+.box{width:252px;border:1px solid #ffffff17;border-radius:16px;background:#191919;box-shadow:0 18px 30px -12px #0009;overflow:hidden;font-size:14px}
+.pad{padding:18px}.title{font-size:16px;font-weight:600}.sub{margin-top:6px;color:${dim};font-size:13px;line-height:1.45}
+.foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid #ffffff12;background:#ffffff08}
+.btn{height:32px;padding:0 13px;display:flex;align-items:center;border:1px solid #ffffff1a;border-radius:10px;background:#ffffff08;font-size:13px;font-weight:500}
+.btn.red{border-color:transparent;background:#f8717133;color:#f87171}
+.menu{width:220px;padding:6px;border:1px solid #ffffff17;border-radius:12px;background:#1b1b1b;box-shadow:0 18px 30px -12px #0009;font-size:14px}
+.item{display:flex;justify-content:space-between;padding:9px 11px;border-radius:7px}.item i{color:#737373;font:400 12px 'Geist Mono'}.item.on{background:#ffffff12}
+.sep{height:1px;margin:5px 4px;background:#ffffff12}
+.field{width:252px;display:flex;flex-direction:column;gap:9px;font-size:14px;font-weight:500}
+.input{height:38px;display:flex;align-items:center;padding:0 12px;border:1px solid #737373;border-radius:10px;background:#ffffff07;box-shadow:0 0 0 3px #73737366;font-weight:400}
+.input i{width:1px;height:17px;margin-left:1px;background:${white}}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.switch{width:40px;height:23px;padding:2px;border-radius:99px;background:${white};display:flex;justify-content:flex-end}.switch i{width:19px;height:19px;border-radius:99px;background:#191919}
+.tabs{display:flex;gap:4px;margin-top:18px}.tabs span{padding:7px 13px;border-radius:8px;color:${dim};font-size:13px}.tabs span.on{background:#ffffff12;color:${white}}
+.set{display:grid;grid-template-columns:repeat(3,58px);gap:10px}
+.icon{height:58px;display:grid;place-items:center;border:1px solid #ffffff17;border-radius:12px;background:#191919}.icon svg{width:24px;height:24px}
+</style><div class="banner">${cells}<i class="beam"></i><i class="lit"></i>
+<div class="text">${wordmark(34)}
+<div><h1>${slogan[0]}<span>${slogan[1]}</span></h1><p class="lead">${tagline}</p></div>
+<div class="install"><i>$</i>pnpm add @dotm4x/ui</div></div>
+${cell(1, 0, `<div class="box"><div class="pad"><div class="title">Delete project?</div><div class="sub">Its pages and history go with it.</div></div><div class="foot"><span class="btn">Cancel</span><span class="btn red">Delete</span></div></div>`)}
+${cell(2, 0, `<div class="menu"><div class="item on">New file<i>⌘N</i></div><div class="item">Open<i>⌘O</i></div><div class="item">Share<i>›</i></div><div class="sep"></div><div class="item">Print<i>⌘P</i></div></div>`)}
+${cell(1, 1, `<div class="field">Email<div class="input">ada@m4x.dev<i></i></div><div class="row">Notifications<div class="switch"><i></i></div></div><div class="tabs"><span class="on">Preview</span><span>Code</span></div></div>`)}
+${cell(2, 1, `<div class="set">${icons.map(icon).join('')}</div>`)}
+</div>`
 
 shoot('social/github-social-preview.png', 1280, 640, banner)
+shoot('social/readme-banner.png', 1280, 640, banner, '00000000', 2)
 shoot(
   'social/open-graph.png',
   1200,
   630,
   `<div style="height:630px;display:flex;align-items:center;background:${black}"><div style="zoom:.9375">${banner}</div></div>`,
 )
+// What the site hands to anyone who shares a link, and what the README shows.
+copyFileSync(join(kit, 'social/open-graph.png'), join(root, 'apps/site/app/opengraph-image.png'))
 
 const centered = (width, height, size) =>
-  `<div style="width:${width}px;height:${height}px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${size * 0.9}px;background:${black};color:${white}">
-${inline(lockups['lockup-horizontal'](white), `height:${size * 1.2}px;width:auto`)}
-<div style="font-size:${size}px;font-weight:600;letter-spacing:-.02em">${slogan[0]} <span style="color:#8a8a86">${slogan[1]}</span></div></div>`
+  `<div style="position:relative;width:${width}px;height:${height}px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${size * 0.9}px;background:${black};color:${white}">${guides(width, height, size)}
+${wordmark(size * 1.1)}
+<div style="font-size:${size}px;font-weight:600;letter-spacing:-.02em">${slogan[0]} <span style="color:${dim}">${slogan[1]}</span></div></div>`
 
 shoot('social/x-header.png', 1500, 500, centered(1500, 500, 56))
 shoot('social/linkedin-cover.png', 1584, 396, centered(1584, 396, 48))
@@ -225,10 +330,10 @@ shoot(
   'social/square-post.png',
   1080,
   1080,
-  `<div style="height:1080px;padding:96px;display:flex;flex-direction:column;justify-content:space-between;background:${black};color:${white}">
-${inline(lockups.mark(white), 'width:128px;height:128px')}
-<div style="font-size:100px;line-height:1.04;font-weight:600;letter-spacing:-.025em">${slogan[0]}<span style="display:block;color:#8a8a86">${slogan[1]}</span></div>
-<div style="font-size:36px;color:#8a8a86">${tagline}</div></div>`,
+  `<div style="position:relative;height:1080px;padding:128px;display:flex;flex-direction:column;justify-content:space-between;background:${black};color:${white}">${guides(1080, 1080, 72)}
+${wordmark(76)}
+<div style="font-size:92px;line-height:1.04;font-weight:600;letter-spacing:-.025em">${slogan[0]}<span style="display:block;color:${dim}">${slogan[1]}</span></div>
+<div style="font-size:34px;color:${dim}">${tagline}</div></div>`,
 )
 
 // The palette of the default theme, read from the tokens.

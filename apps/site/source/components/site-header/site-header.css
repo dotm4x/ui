@@ -6,6 +6,39 @@
     box-shadow: none;
   }
 
+  /* Where the two guide lines of the page stand, as in coss ui. */
+  :root {
+    --site-rail: max(var(--m4x-spacing-4), calc((100vw - 90rem) / 2));
+  }
+
+  @media (width > 48rem) {
+    .m4x-header.site-header:not(.m4x-header--expanded) {
+      padding-inline: calc(var(--site-rail) + var(--m4x-spacing-8));
+      border-block-end: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
+    }
+
+    .m4x-header.site-header:not(.m4x-header--expanded)::before,
+    .m4x-header.site-header:not(.m4x-header--expanded)::after {
+      content: '';
+      position: absolute;
+      inset-block-end: -4.5px;
+      width: 0.5rem;
+      height: 0.5rem;
+      box-sizing: border-box;
+      border: var(--m4x-border-width-subtle) solid var(--m4x-color-border-strong);
+      border-radius: 2px;
+      background: var(--m4x-color-background);
+    }
+
+    .m4x-header.site-header:not(.m4x-header--expanded)::before {
+      left: calc(var(--site-rail) - 0.25rem);
+    }
+
+    .m4x-header.site-header:not(.m4x-header--expanded)::after {
+      right: calc(var(--site-rail) - 0.25rem);
+    }
+  }
+
   .site-header__brand {
     display: inline-flex;
     align-items: center;

@@ -9,20 +9,17 @@
   }
 
   /* Only the wall runs from edge to edge. */
-  .hero,
-  .home__places {
+  .home__frame {
     box-sizing: border-box;
-    inline-size: 100%;
-    max-inline-size: 72rem;
+    inline-size: min(100% - var(--m4x-spacing-12), 64rem);
     margin-inline: auto;
-    padding-inline: var(--m4x-spacing-4);
   }
 
   .hero {
     display: grid;
     justify-items: center;
     gap: var(--m4x-spacing-5);
-    padding-block-start: var(--m4x-spacing-8);
+    padding-block: var(--m4x-spacing-6);
     text-align: center;
   }
 
@@ -90,13 +87,7 @@
     gap: var(--m4x-spacing-4);
   }
 
-  .home__places {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-    gap: var(--m4x-spacing-8);
-  }
-
-  .home__places a {
+  .home__place a {
     display: grid;
     align-content: start;
     gap: var(--m4x-spacing-2);
@@ -104,16 +95,16 @@
     text-decoration: none;
   }
 
-  .home__places a:hover strong {
+  .home__place a:hover strong {
     text-decoration: underline;
   }
 
-  .home__places a:focus-visible {
+  .home__place a:focus-visible {
     outline: var(--m4x-focus-width) solid var(--m4x-color-focus);
     outline-offset: var(--m4x-focus-offset);
   }
 
-  .home__places span {
+  .home__place span {
     color: var(--m4x-color-text-muted);
     line-height: var(--m4x-line-height-relaxed);
   }

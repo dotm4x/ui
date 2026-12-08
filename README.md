@@ -1,6 +1,6 @@
 # dotm4x/ui
 
-![dotm4x/ui: change the look, keep the behavior](apps/site/app/opengraph-image.png)
+![dotm4x/ui: change the look, keep the behavior](assets/brand/social/readme-banner.png)
 
 **Change the look. Keep the behavior.**
 

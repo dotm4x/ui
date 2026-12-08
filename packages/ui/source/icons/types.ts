@@ -117,7 +117,7 @@ export interface CreateAnimatedIconOptions extends IconOwnMotion {
   iconNode: IconNode
 }
 
-/** An icon with its own animation, which plays on hover and from code. */
+/** An icon with its own animation, which plays when its control is pressed, and from code. */
 export type AnimatedIconComponent = ForwardRefExoticComponent<
   AnimatedIconProps & RefAttributes<SVGSVGElement>
 > &

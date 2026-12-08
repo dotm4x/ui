@@ -128,6 +128,8 @@ export default function IconGallery({
               return layout === 'split' ? (
                 <ChoiceGrid.Item
                   className="icon-gallery__item"
+                  // The catalogue is where one looks at them move.
+                  data-icon-hover=""
                   key={entry.name}
                   title={entry.description}
                   value={entry.name}
@@ -135,7 +137,12 @@ export default function IconGallery({
                   {content}
                 </ChoiceGrid.Item>
               ) : (
-                <ChoiceGrid.Item asChild className="icon-gallery__item" key={entry.name}>
+                <ChoiceGrid.Item
+                  asChild
+                  className="icon-gallery__item"
+                  data-icon-hover=""
+                  key={entry.name}
+                >
                   <Link href={`/documentation/icons/${entry.name}`} title={entry.description}>
                     {content}
                   </Link>

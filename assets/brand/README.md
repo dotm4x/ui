@@ -7,8 +7,9 @@ The logo, icons, social images, and colors of dotm4x/ui. Everything here is gene
 node assets/brand/build.mjs
 ```
 
-It needs Google Chrome, ImageMagick, and Poppler, and the workspace installed. The mark is read from
-the `Logo` component of the site, and the palette from the color tokens of the package.
+It needs Google Chrome, ImageMagick, and Poppler, and the workspace installed. The mark and the
+wordmark are drawn from the Geist Mono face, and the palette is read from the color tokens of the
+package.
 
 ## What is here
 
@@ -31,38 +32,39 @@ the `Logo` component of the site, and the palette from the color tokens of the p
 
 ## Logo
 
-The mark is a tilted card crossed by a border.
+The wordmark is `.m4x/ui`: a square for the "dot", the name in Geist Mono, and the slash and `ui`
+stepping back. The mark is its beginning, `.m`.
 
-| Use                  | File                                   |
-| -------------------- | -------------------------------------- |
-| Default              | `lockup-horizontal`                    |
-| Narrow or tall space | `lockup-stacked`                       |
-| The name is nearby   | `mark`                                 |
-| The mark is nearby   | `wordmark`                             |
-| Browser tab, app     | `icons/`, the mark on its black square |
+| Use                  | File                                  |
+| -------------------- | ------------------------------------- |
+| Default              | `lockup-horizontal`                   |
+| Narrow or tall space | `lockup-stacked`                      |
+| The name is nearby   | `mark`                                |
+| The mark is nearby   | `wordmark`                            |
+| Browser tab, app     | `icons/`, the mark on its dark square |
 
 - **Color:** black on light backgrounds, white on dark ones. Nothing else.
 - **Clear space:** keep a quarter of the width of the mark free on every side.
 - **Smallest size:** 16 px for the mark, 96 px wide for the horizontal lockup.
-- **Over a photo or a busy surface:** use the icon on its black square.
+- **Over a photo or a busy surface:** use the icon on its dark square.
 
 Do not:
 
 - recolor it, or add a gradient, shadow, or outline;
-- rotate it, stretch it, or straighten the card;
-- close or redraw the line that crosses it;
+- rotate it or stretch it;
+- set the name in another typeface, or move the square;
 - type the name next to the mark in place of the wordmark;
 - change the distance between the mark and the wordmark.
 
 ## Color
 
-The identity is black and white. Color belongs to the product: states, charts, and themes.
+The identity is dark and light, with no hue of its own. Color belongs to the product: states, charts, and themes.
 
 | Name  | Value     | Use                                  |
 | ----- | --------- | ------------------------------------ |
-| Black | `#000000` | Brand backgrounds and the black logo |
-| White | `#fafaf8` | Text and the white logo on black     |
-| Muted | `#8a8a86` | Second line of the slogan, captions  |
+| Black | `#111111` | Brand backgrounds and the black logo |
+| White | `#fafafa` | Text and the white logo on black     |
+| Muted | `#8f8f8f` | Second line of the slogan, captions  |
 
 The full palette of the default theme, in light and dark mode, is in
 [`colors/palette.json`](./colors/palette.json). Interfaces use the tokens of the package, never
@@ -77,6 +79,7 @@ these values copied by hand.
 | Headlines          | Geist      | 600    |
 | Text and interface | Geist      | 400    |
 | Code               | Geist Mono | 400    |
+| Wordmark           | Geist Mono | 700    |
 
 Both are open source (SIL Open Font License) and ship with the package styles. Headlines use tight
 letter spacing, around `-0.025em`.
@@ -84,7 +87,8 @@ letter spacing, around `-0.025em`.
 ## Images
 
 - Show real components, not drawings of an interface, when the piece is about the product.
-- Black background, generous margins, one idea per image.
+- Dark background, generous margins, one idea per image.
+- Guide lines run across the piece, with a small square where they cross.
 - No stock photos, mascots, emojis, or decorative gradients.
 
 ## Writing

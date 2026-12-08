@@ -9,8 +9,14 @@
 
   @media (min-width: 75rem) {
     .documentation-page {
-      grid-template-columns: minmax(0, 48rem) 14rem;
-      justify-content: center;
+      grid-template-columns: minmax(0, 1fr) 14rem;
+      padding-inline-end: var(--m4x-spacing-4);
+    }
+
+    .documentation-page__main {
+      inline-size: 100%;
+      max-inline-size: 48rem;
+      justify-self: center;
     }
   }
 

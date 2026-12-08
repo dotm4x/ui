@@ -1,0 +1,39 @@
+@layer m4x {
+  .wordmark {
+    display: inline-flex;
+    align-items: baseline;
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family-mono);
+    font-size: 1.25rem;
+    font-weight: var(--m4x-font-weight-bold);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .wordmark__dot {
+    align-self: flex-end;
+    width: 0.3em;
+    height: 0.3em;
+    margin-inline-end: 0.14em;
+    margin-block-end: 0.12em;
+    border-radius: 2px;
+    background: currentColor;
+    transition: rotate var(--m4x-duration-base) var(--m4x-easing-standard);
+  }
+
+  /* It turns on its corner under the pointer, as our marks come to life. */
+  a:hover > .wordmark .wordmark__dot {
+    rotate: 45deg;
+  }
+
+  .wordmark__slash {
+    margin-inline: 0.12em;
+    color: var(--m4x-color-text-subtle);
+    font-weight: var(--m4x-font-weight-regular, 400);
+  }
+
+  .wordmark__ui {
+    color: var(--m4x-color-text-muted);
+  }
+}

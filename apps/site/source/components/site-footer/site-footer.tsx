@@ -3,7 +3,7 @@
 import { Button, Footer, Github } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
-import { Logo } from '#/components/logo/index.ts'
+import { Wordmark } from '#/components/logo/index.ts'
 import { ModeToggle } from '#/components/mode/index.ts'
 import { sitePath } from '#/site-path.ts'
 
@@ -45,7 +45,9 @@ export function SiteFooter(): ReactElement {
     <Footer className="site-footer">
       <Footer.Content className="site-footer__content">
         <Footer.Brand className="site-footer__brand">
-          <Logo aria-hidden="false" aria-label="dotm4x/ui" role="img" />
+          <span aria-label="dotm4x/ui" role="img">
+            <Wordmark />
+          </span>
           <p className="site-footer__slogan">Change the look. Keep the behavior.</p>
           <Button asChild size="small">
             <a href={sitePath('/documentation/installation')}>Get started</a>

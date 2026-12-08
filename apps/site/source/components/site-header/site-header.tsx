@@ -4,7 +4,7 @@ import { Button, Github, Header, NavigationMenu } from '@dotm4x/ui'
 import { usePathname } from 'next/navigation'
 import type { ReactElement } from 'react'
 
-import { Logo } from '#/components/logo/index.ts'
+import { Wordmark } from '#/components/logo/index.ts'
 import { ModeToggle } from '#/components/mode/index.ts'
 import { SiteSearch } from '#/components/site-search/index.ts'
 import type { SearchGroup } from '#/documentation/search-entries.ts'
@@ -132,7 +132,7 @@ export function SiteHeader({ search }: SiteHeaderProps): ReactElement {
     <>
       <Header mode="dynamic" className="site-header">
         <a className="site-header__brand" href={sitePath('/')} aria-label="dotm4x/ui">
-          <Logo />
+          <Wordmark />
         </a>
         {!bottomBar && (
           <Header.NavigationMenu className="site-header__nav" label="Main">

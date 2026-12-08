@@ -27,10 +27,9 @@
   }
 
   /* Movement. An icon moves while it is told to with `data-animate`, or while the control that
-     holds it is hovered, focused, pressed, or highlighted. Any button, link, tab, menu item, or
-     option is such a control, and `data-icon-trigger` marks any other. A control with
-     `data-icon-press` moves its icons only while pressed. At rest it is the icon as
-     drawn. */
+     holds it is pressed: a button, link, tab, option or anything marked `data-icon-trigger`. A
+     control with `data-icon-hover` moves it under the pointer and with the focus too. At rest it is
+     the icon as drawn. */
   .m4x-icon[data-motion] > * {
     transform-box: view-box;
     transform-origin: 12px 12px;
@@ -59,7 +58,7 @@
           [role='menuitemradio'],
           [role='option'],
           [data-icon-trigger]
-        ):is(:active, :is(:hover, :focus-visible, [data-highlighted]):not([data-icon-press])):not(
+        ):is(:active, [data-icon-hover]:is(:hover, :focus-visible, [data-highlighted])):not(
           :disabled,
           [aria-disabled='true'],
           [data-disabled]
@@ -85,7 +84,7 @@
           [role='menuitemradio'],
           [role='option'],
           [data-icon-trigger]
-        ):is(:active, :is(:hover, :focus-visible, [data-highlighted]):not([data-icon-press])):not(
+        ):is(:active, [data-icon-hover]:is(:hover, :focus-visible, [data-highlighted])):not(
           :disabled,
           [aria-disabled='true'],
           [data-disabled]
@@ -110,7 +109,7 @@
           [role='menuitemradio'],
           [role='option'],
           [data-icon-trigger]
-        ):is(:active, :is(:hover, :focus-visible, [data-highlighted]):not([data-icon-press])):not(
+        ):is(:active, [data-icon-hover]:is(:hover, :focus-visible, [data-highlighted])):not(
           :disabled,
           [aria-disabled='true'],
           [data-disabled]
@@ -135,7 +134,7 @@
           [role='menuitemradio'],
           [role='option'],
           [data-icon-trigger]
-        ):is(:active, :is(:hover, :focus-visible, [data-highlighted]):not([data-icon-press])):not(
+        ):is(:active, [data-icon-hover]:is(:hover, :focus-visible, [data-highlighted])):not(
           :disabled,
           [aria-disabled='true'],
           [data-disabled]
@@ -160,7 +159,7 @@
           [role='menuitemradio'],
           [role='option'],
           [data-icon-trigger]
-        ):is(:active, :is(:hover, :focus-visible, [data-highlighted]):not([data-icon-press])):not(
+        ):is(:active, [data-icon-hover]:is(:hover, :focus-visible, [data-highlighted])):not(
           :disabled,
           [aria-disabled='true'],
           [data-disabled]
@@ -185,7 +184,7 @@
           [role='menuitemradio'],
           [role='option'],
           [data-icon-trigger]
-        ):is(:active, :is(:hover, :focus-visible, [data-highlighted]):not([data-icon-press])):not(
+        ):is(:active, [data-icon-hover]:is(:hover, :focus-visible, [data-highlighted])):not(
           :disabled,
           [aria-disabled='true'],
           [data-disabled]
@@ -210,7 +209,7 @@
           [role='menuitemradio'],
           [role='option'],
           [data-icon-trigger]
-        ):is(:active, :is(:hover, :focus-visible, [data-highlighted]):not([data-icon-press])):not(
+        ):is(:active, [data-icon-hover]:is(:hover, :focus-visible, [data-highlighted])):not(
           :disabled,
           [aria-disabled='true'],
           [data-disabled]
@@ -235,7 +234,7 @@
           [role='menuitemradio'],
           [role='option'],
           [data-icon-trigger]
-        ):is(:active, :is(:hover, :focus-visible, [data-highlighted]):not([data-icon-press])):not(
+        ):is(:active, [data-icon-hover]:is(:hover, :focus-visible, [data-highlighted])):not(
           :disabled,
           [aria-disabled='true'],
           [data-disabled]
@@ -260,7 +259,7 @@
           [role='menuitemradio'],
           [role='option'],
           [data-icon-trigger]
-        ):is(:active, :is(:hover, :focus-visible, [data-highlighted]):not([data-icon-press])):not(
+        ):is(:active, [data-icon-hover]:is(:hover, :focus-visible, [data-highlighted])):not(
           :disabled,
           [aria-disabled='true'],
           [data-disabled]
@@ -286,7 +285,7 @@
           [role='menuitemradio'],
           [role='option'],
           [data-icon-trigger]
-        ):is(:active, :is(:hover, :focus-visible, [data-highlighted]):not([data-icon-press])):not(
+        ):is(:active, [data-icon-hover]:is(:hover, :focus-visible, [data-highlighted])):not(
           :disabled,
           [aria-disabled='true'],
           [data-disabled]
@@ -311,7 +310,7 @@
           [role='menuitemradio'],
           [role='option'],
           [data-icon-trigger]
-        ):is(:active, :is(:hover, :focus-visible, [data-highlighted]):not([data-icon-press])):not(
+        ):is(:active, [data-icon-hover]:is(:hover, :focus-visible, [data-highlighted])):not(
           :disabled,
           [aria-disabled='true'],
           [data-disabled]
@@ -336,7 +335,7 @@
           [role='menuitemradio'],
           [role='option'],
           [data-icon-trigger]
-        ):is(:active, :is(:hover, :focus-visible, [data-highlighted]):not([data-icon-press])):not(
+        ):is(:active, [data-icon-hover]:is(:hover, :focus-visible, [data-highlighted])):not(
           :disabled,
           [aria-disabled='true'],
           [data-disabled]
@@ -361,7 +360,7 @@
           [role='menuitemradio'],
           [role='option'],
           [data-icon-trigger]
-        ):is(:active, :is(:hover, :focus-visible, [data-highlighted]):not([data-icon-press])):not(
+        ):is(:active, [data-icon-hover]:is(:hover, :focus-visible, [data-highlighted])):not(
           :disabled,
           [aria-disabled='true'],
           [data-disabled]
@@ -465,7 +464,7 @@
       ):is(
         :active,
         [data-icon-cue='play'],
-        :is(:hover, :focus-visible, [data-highlighted]):not([data-icon-press])
+        [data-icon-hover]:is(:hover, :focus-visible, [data-highlighted])
       ):not([data-icon-cue='rest'], :disabled, [aria-disabled='true'], [data-disabled])
       .m4x-icon[data-own]:not([data-icon-still], [data-icon-still] *) {
       animation: m4x-icon-cue 1ms;

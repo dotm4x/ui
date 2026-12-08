@@ -1,1 +1,1 @@
-export * from './logo.tsx'
+export * from './wordmark.tsx'
