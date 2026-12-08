@@ -29,7 +29,7 @@
     width: var(--_slot-size);
     aspect-ratio: 1;
     border: var(--m4x-border-width) solid transparent;
-    border-radius: var(--m4x-radius-full);
+    border-radius: var(--m4x-radius-field);
     background: color-mix(in srgb, var(--m4x-color-text) 7%, transparent);
     font-size: var(--m4x-font-size-lg);
     font-weight: var(--m4x-font-weight-medium);

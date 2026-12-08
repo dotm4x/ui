@@ -25,9 +25,19 @@
     overflow-y: auto;
   }
 
+  /* The reading area is a sheet laid over the page, as in coss ui. */
   .documentation-layout__inset {
     min-inline-size: 0;
     flex: 1;
+    min-block-size: calc(100dvh - var(--m4x-spacing-16));
+    margin-inline-end: var(--m4x-spacing-4);
+    padding-block-end: var(--m4x-spacing-8);
+    border: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
+    border-block-end: 0;
+    border-start-start-radius: var(--m4x-radius-2xl);
+    border-start-end-radius: var(--m4x-radius-2xl);
+    background: var(--m4x-color-surface);
+    box-shadow: var(--m4x-shadow-lg);
   }
 
   .documentation-layout__trail {
@@ -51,6 +61,12 @@
 
     .documentation-nav {
       display: none;
+    }
+
+    .documentation-layout__inset {
+      margin-inline-end: 0;
+      border-inline: 0;
+      border-radius: 0;
     }
 
     .m4x-button.documentation-nav-trigger {

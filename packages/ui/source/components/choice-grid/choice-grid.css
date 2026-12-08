@@ -15,7 +15,7 @@
     min-inline-size: 0;
     padding: var(--m4x-spacing-2);
     border: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
-    border-radius: calc(var(--m4x-radius-xl) + var(--m4x-spacing-1));
+    border-radius: var(--m4x-radius-2xl);
     background: none;
     color: var(--m4x-color-text);
     font: inherit;

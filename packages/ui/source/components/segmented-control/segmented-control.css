@@ -31,7 +31,7 @@
     gap: var(--m4x-border-width);
     isolation: isolate;
     border: var(--m4x-border-width) solid var(--m4x-color-border-subtle);
-    border-radius: var(--m4x-radius-full);
+    border-radius: var(--m4x-radius-field);
     background-color: var(--m4x-color-surface-sunken);
     color: var(--m4x-color-text);
     font-family: var(--m4x-font-family);
@@ -71,7 +71,7 @@
     left: 0;
     height: 100%;
     box-sizing: border-box;
-    border-radius: calc(var(--m4x-radius-full) - var(--m4x-border-width));
+    border-radius: calc(var(--m4x-radius-md) - var(--m4x-border-width));
     background-color: var(--m4x-color-surface-raised);
     box-shadow: var(--m4x-shadow-md);
     pointer-events: none;
@@ -90,7 +90,7 @@
     align-items: center;
     justify-content: center;
     min-width: 0;
-    border-radius: calc(var(--m4x-radius-full) - var(--m4x-border-width));
+    border-radius: calc(var(--m4x-radius-md) - var(--m4x-border-width));
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }

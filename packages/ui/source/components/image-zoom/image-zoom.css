@@ -111,7 +111,7 @@
     inline-size: fit-content;
     margin-inline: auto;
     padding: var(--m4x-spacing-1);
-    border-radius: var(--m4x-radius-full);
+    border-radius: var(--m4x-radius-field);
     transition: opacity var(--m4x-duration-enter) var(--m4x-easing-standard);
   }
 

@@ -11,11 +11,11 @@
 
   /* The corners of the popup and of what sits one step inside it share a center. */
   .m4x-option-popup.m4x-floating-surface {
-    border-radius: calc(var(--m4x-radius-xl) + var(--m4x-spacing-1));
+    border-radius: var(--m4x-radius-lg);
   }
 
   .m4x-option-popup .m4x-animated-highlight {
-    border-radius: var(--m4x-radius-xl);
+    border-radius: var(--m4x-radius-sm);
   }
 
   .m4x-option-list {
@@ -39,7 +39,7 @@
     gap: var(--m4x-spacing-2);
     min-height: var(--m4x-item-height);
     padding: var(--m4x-spacing-1) var(--m4x-spacing-3);
-    border-radius: var(--m4x-radius-xl);
+    border-radius: var(--m4x-radius-sm);
     color: var(--m4x-color-text);
     font-size: var(--m4x-font-size-control);
     line-height: var(--m4x-line-height-tight);

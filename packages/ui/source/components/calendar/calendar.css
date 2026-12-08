@@ -77,7 +77,7 @@
     margin: 0 auto;
     padding: 0;
     border: var(--m4x-border-width-subtle) solid transparent;
-    border-radius: var(--m4x-radius-full);
+    border-radius: var(--m4x-radius-field);
     background: transparent;
     color: inherit;
     font: inherit;
@@ -164,13 +164,13 @@
   }
 
   tr > .m4x-calendar__cell:first-child[data-in-range]::before {
-    border-start-start-radius: var(--m4x-radius-full);
-    border-end-start-radius: var(--m4x-radius-full);
+    border-start-start-radius: var(--m4x-radius-field);
+    border-end-start-radius: var(--m4x-radius-field);
   }
 
   tr > .m4x-calendar__cell:last-child[data-in-range]::before {
-    border-start-end-radius: var(--m4x-radius-full);
-    border-end-end-radius: var(--m4x-radius-full);
+    border-start-end-radius: var(--m4x-radius-field);
+    border-end-end-radius: var(--m4x-radius-field);
   }
   .m4x-calendar__day[data-selected][data-preview] {
     opacity: 0.6;

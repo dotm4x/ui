@@ -20,20 +20,21 @@
     display: flex;
     align-items: center;
     gap: var(--m4x-spacing-2);
-    min-height: var(--m4x-control-size-large);
+    min-height: var(--m4x-control-size-medium);
     padding: 0 var(--m4x-spacing-3);
-    border: var(--m4x-border-width) solid transparent;
+    border: var(--m4x-border-width) solid var(--m4x-color-input);
     border-radius: var(--m4x-radius-field);
-    background: color-mix(in srgb, var(--m4x-color-text) 7%, transparent);
+    background: var(--m4x-color-input-background);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
     transition:
       border-color var(--m4x-duration-fast) var(--m4x-easing-standard),
       box-shadow var(--m4x-duration-fast) var(--m4x-easing-standard),
       background-color var(--m4x-duration-fast) var(--m4x-easing-standard);
   }
 
-  /* A soft ring alone marks the focus: a solid border on top of it was too loud. */
   .m4x-field__box:focus-within {
-    box-shadow: 0 0 0 calc(var(--m4x-focus-ring-width) / 2) var(--m4x-color-focus-ring);
+    border-color: var(--m4x-color-text-subtle);
+    box-shadow: 0 0 0 3px var(--m4x-color-focus-ring);
   }
 
   /* A box that is a button: it opens a popup instead of holding an input. */
@@ -59,7 +60,7 @@
 
   /* The box lights up on any focus; a button only should for the keyboard. */
   button.m4x-field__box:focus:not(:focus-visible) {
-    border-color: transparent;
+    border-color: var(--m4x-color-input);
     box-shadow: none;
   }
 

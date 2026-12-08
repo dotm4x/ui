@@ -102,14 +102,14 @@ export function PageActions({
         </DropdownMenu>
       </ControlGroup>
       {previous && (
-        <Button asChild variant="secondary" aria-label={`Previous page: ${previous.label}`}>
+        <Button asChild variant="outline" aria-label={`Previous page: ${previous.label}`}>
           <a href={sitePath(previous.href)}>
             <ArrowLeft />
           </a>
         </Button>
       )}
       {next && (
-        <Button asChild variant="secondary" aria-label={`Next page: ${next.label}`}>
+        <Button asChild variant="outline" aria-label={`Next page: ${next.label}`}>
           <a href={sitePath(next.href)}>
             <ArrowRight />
           </a>

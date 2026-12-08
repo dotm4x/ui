@@ -8,7 +8,7 @@
     max-inline-size: 100%;
     padding: var(--m4x-spacing-2);
     border: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
-    border-radius: var(--m4x-radius-xl);
+    border-radius: var(--m4x-radius-field);
     background: var(--m4x-color-surface);
     box-shadow: var(--m4x-shadow-sm);
     color: var(--m4x-color-text);

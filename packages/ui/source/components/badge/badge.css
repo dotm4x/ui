@@ -6,7 +6,7 @@
     gap: var(--m4x-spacing-1);
     box-sizing: border-box;
     border: var(--m4x-border-width-subtle) solid transparent;
-    border-radius: var(--m4x-radius-full);
+    border-radius: var(--m4x-radius-sm);
     font-family: var(--m4x-font-family);
     font-weight: var(--m4x-font-weight-medium);
     line-height: var(--m4x-line-height-tight);

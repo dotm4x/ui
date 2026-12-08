@@ -40,7 +40,7 @@
     gap: var(--m4x-spacing-2);
     padding: var(--m4x-spacing-1) var(--m4x-spacing-4);
     border: 0;
-    border-radius: var(--m4x-radius-full);
+    border-radius: var(--m4x-radius-md);
     background: transparent;
     color: var(--m4x-color-text-muted);
     font: inherit;
@@ -94,8 +94,8 @@
     top: 0;
     left: 0;
     height: 100%;
-    border-radius: var(--m4x-radius-full);
-    background-color: var(--m4x-color-surface-highlight);
+    border-radius: var(--m4x-radius-md);
+    background-color: color-mix(in srgb, var(--m4x-color-text) 7%, transparent);
     pointer-events: none;
     will-change: left, top, width, height;
   }

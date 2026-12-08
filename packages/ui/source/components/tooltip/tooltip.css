@@ -14,7 +14,7 @@
     max-width: min(16rem, calc(100vw - var(--m4x-spacing-8)));
     max-height: calc(100vh - var(--m4x-spacing-4));
     padding: var(--m4x-spacing-2) var(--m4x-spacing-3);
-    border-radius: var(--m4x-radius-xl);
+    border-radius: var(--m4x-radius-md);
     /* Of the same tone as the theme, set apart by its edge and shadow. */
     border: var(--m4x-border-width-subtle) solid var(--m4x-color-border-strong);
     background: var(--m4x-color-surface-raised);

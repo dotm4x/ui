@@ -28,7 +28,8 @@
   .m4x-dialog[data-starting-style],
   .m4x-dialog[data-ending-style] {
     opacity: 0;
-    transform: translateY(var(--m4x-spacing-2)) scale(0.98);
+    /* It grows from its own middle, which is the middle of the screen. */
+    transform: scale(0.95);
   }
 
   .m4x-dialog__backdrop {
@@ -98,6 +99,22 @@
     flex-wrap: wrap;
     justify-content: flex-end;
     gap: var(--m4x-spacing-2);
+  }
+
+  /*
+   * The actions sit on a strip of their own, out to the edges. Only a dialog with a footer has it,
+   * also when the footer is inside a form.
+   */
+  .m4x-dialog__body:has(.m4x-dialog__footer) {
+    padding-block-end: 0;
+  }
+
+  .m4x-dialog__body .m4x-dialog__footer {
+    margin-block-start: var(--m4x-spacing-2);
+    margin-inline: calc(-1 * var(--m4x-spacing-6));
+    padding: var(--m4x-spacing-4) var(--m4x-spacing-6);
+    border-block-start: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
+    background: color-mix(in srgb, var(--m4x-color-text) 3%, transparent);
   }
 
   .m4x-dialog__close-button {

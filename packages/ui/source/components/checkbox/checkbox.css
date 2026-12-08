@@ -48,7 +48,7 @@
     aspect-ratio: 1;
     box-sizing: border-box;
     border: var(--m4x-border-width) solid var(--m4x-color-border-strong);
-    border-radius: var(--m4x-radius-full);
+    border-radius: var(--m4x-radius-xs);
     background: var(--m4x-color-surface);
     color: var(--m4x-color-on-primary);
     transition:

@@ -315,7 +315,7 @@
     min-width: var(--m4x-spacing-5);
     min-height: var(--m4x-spacing-5);
     padding-inline: var(--m4x-spacing-1);
-    border-radius: var(--m4x-radius-full);
+    border-radius: var(--m4x-radius-sm);
     background: var(--m4x-color-surface-active);
     color: var(--m4x-color-text-muted);
     font-size: var(--m4x-font-size-xs);

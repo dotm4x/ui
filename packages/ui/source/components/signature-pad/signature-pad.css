@@ -2,9 +2,9 @@
   .m4x-signature-pad__box {
     position: relative;
     overflow: hidden;
-    border: var(--m4x-border-width) solid transparent;
+    border: var(--m4x-border-width) solid var(--m4x-color-input);
     border-radius: var(--m4x-radius-field);
-    background: color-mix(in srgb, var(--m4x-color-text) 7%, transparent);
+    background: var(--m4x-color-input-background);
     transition:
       border-color var(--m4x-duration-fast) var(--m4x-easing-standard),
       box-shadow var(--m4x-duration-fast) var(--m4x-easing-standard);

@@ -5,12 +5,10 @@
     display: inline-flex;
     gap: var(--m4x-spacing-1);
     padding: calc(var(--m4x-spacing-1) / 2);
-    border-radius: var(--m4x-radius-full);
-    background: color-mix(
-      in srgb,
-      var(--m4x-color-surface-highlight) 65%,
-      var(--m4x-color-surface)
-    );
+    border: var(--m4x-border-width) solid var(--m4x-color-input);
+    border-radius: var(--m4x-radius-field);
+    background: var(--m4x-color-input-background);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
     color: var(--m4x-color-text);
     font-family: var(--m4x-font-family);
   }
@@ -22,7 +20,7 @@
     margin: 0;
     padding-inline: var(--m4x-spacing-3);
     border: 0;
-    border-radius: var(--m4x-radius-full);
+    border-radius: var(--m4x-radius-md);
     background: transparent;
     color: inherit;
     font: inherit;
@@ -33,8 +31,8 @@
   }
 
   .m4x-menubar > .m4x-animated-highlight {
-    border-radius: var(--m4x-radius-full);
-    background: var(--m4x-color-surface-active);
+    border-radius: var(--m4x-radius-md);
+    background: color-mix(in srgb, var(--m4x-color-text) 7%, transparent);
   }
 
   .m4x-menubar__trigger:focus-visible {
@@ -56,7 +54,7 @@
   }
 
   .m4x-menubar__content > .m4x-animated-highlight {
-    border-radius: var(--m4x-radius-xl);
+    border-radius: var(--m4x-radius-sm);
   }
 
   .m4x-menubar__content {

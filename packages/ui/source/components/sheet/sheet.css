@@ -51,16 +51,12 @@
     right: 0;
     translate: max(0px, var(--drawer-swipe-movement-x, 0px)) 0;
     --_sheet-stretch: calc(-1 * var(--drawer-swipe-movement-x, 0px));
-    border-top-left-radius: var(--m4x-radius-xl);
-    border-bottom-left-radius: var(--m4x-radius-xl);
   }
 
   .m4x-sheet--left {
     left: 0;
     translate: min(0px, var(--drawer-swipe-movement-x, 0px)) 0;
     --_sheet-stretch: var(--drawer-swipe-movement-x, 0px);
-    border-top-right-radius: var(--m4x-radius-xl);
-    border-bottom-right-radius: var(--m4x-radius-xl);
   }
 
   .m4x-sheet--top,
@@ -74,16 +70,12 @@
     top: 0;
     translate: 0 min(0px, var(--drawer-swipe-movement-y, 0px));
     --_sheet-stretch: var(--drawer-swipe-movement-y, 0px);
-    border-bottom-left-radius: var(--m4x-radius-xl);
-    border-bottom-right-radius: var(--m4x-radius-xl);
   }
 
   .m4x-sheet--bottom {
     bottom: 0;
     translate: 0 max(0px, var(--drawer-swipe-movement-y, 0px));
     --_sheet-stretch: calc(-1 * var(--drawer-swipe-movement-y, 0px));
-    border-top-left-radius: var(--m4x-radius-xl);
-    border-top-right-radius: var(--m4x-radius-xl);
   }
 
   .m4x-sheet--right[data-starting-style],
@@ -205,6 +197,18 @@
     justify-content: flex-end;
     gap: var(--m4x-spacing-2);
     padding: 0 var(--m4x-spacing-3) var(--m4x-spacing-6);
+  }
+
+  /* The same strip as a dialog's: out to the edges of the sheet, past its padding and safe areas. */
+  .m4x-sheet > .m4x-sheet__footer {
+    margin-inline: calc(-1 * (env(safe-area-inset-left) + var(--m4x-spacing-3)))
+      calc(-1 * (env(safe-area-inset-right) + var(--m4x-spacing-3)));
+    margin-block-end: calc(-1 * env(safe-area-inset-bottom));
+    padding: var(--m4x-spacing-4) calc(env(safe-area-inset-right) + var(--m4x-spacing-6))
+      calc(env(safe-area-inset-bottom) + var(--m4x-spacing-4))
+      calc(env(safe-area-inset-left) + var(--m4x-spacing-6));
+    border-block-start: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
+    background: color-mix(in srgb, var(--m4x-color-text) 3%, transparent);
   }
   .m4x-sheet__toolbar {
     flex: none;

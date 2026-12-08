@@ -87,7 +87,7 @@
     position: absolute;
     inset-block-start: var(--m4x-spacing-3);
     inset-inline-end: var(--m4x-spacing-3);
-    border-radius: var(--m4x-radius-full);
+    border-radius: var(--m4x-radius-md);
     background: var(--m4x-color-surface);
     opacity: 0;
     pointer-events: none;
@@ -147,13 +147,13 @@
     gap: var(--m4x-spacing-1);
     padding: var(--m4x-spacing-1);
     border: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
-    border-radius: var(--m4x-radius-full);
+    border-radius: var(--m4x-radius-field);
     background: var(--m4x-color-surface);
     box-shadow: var(--m4x-shadow-sm);
   }
 
   .m4x-model-viewer .m4x-model-viewer__button {
-    border-radius: var(--m4x-radius-full);
+    border-radius: var(--m4x-radius-md);
   }
 
   .m4x-model-viewer .m4x-model-viewer__variants {

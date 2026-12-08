@@ -13,7 +13,7 @@
     padding: var(--m4x-spacing-3) var(--m4x-spacing-4);
     border: var(--m4x-border-width-subtle) solid var(--_callout-border);
     border-inline-start: var(--m4x-border-width) solid var(--_callout-accent);
-    border-radius: var(--m4x-radius-md);
+    border-radius: var(--m4x-radius-xl);
     background-color: var(--_callout-background);
     color: var(--m4x-color-text);
     font-family: var(--m4x-font-family);

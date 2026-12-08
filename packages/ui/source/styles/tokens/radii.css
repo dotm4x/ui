@@ -6,15 +6,12 @@
   --m4x-radius-md: 0.5rem;
   --m4x-radius-lg: 0.625rem;
   --m4x-radius-xl: 0.875rem;
-  --m4x-radius-2xl: 1.5rem;
+  --m4x-radius-2xl: 1rem;
   --m4x-radius-full: 9999px;
 }
 
-/*
- * The corner of every field: half the height of one, so a single row is a pill and a taller field
- * keeps the same curve. Declared where themes are, so it follows their `full` radius.
- */
+/* The corner of every field and button. Declared where themes are, so it follows their radii. */
 :root,
 [data-theme] {
-  --m4x-radius-field: min(var(--m4x-radius-full), calc(var(--m4x-control-size-large) / 2));
+  --m4x-radius-field: var(--m4x-radius-lg);
 }

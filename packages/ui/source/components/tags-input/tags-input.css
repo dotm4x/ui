@@ -3,7 +3,7 @@
     flex-wrap: wrap;
     gap: var(--m4x-spacing-2);
     /* With one row it is as tall as any other field: the padding comes out of the minimum. */
-    min-block-size: calc(var(--m4x-control-size-large) - 2 * var(--m4x-spacing-2));
+    min-block-size: calc(var(--m4x-control-size-medium) - 2 * var(--m4x-spacing-2));
     padding-block: var(--m4x-spacing-2);
     cursor: text;
   }
@@ -48,7 +48,7 @@
     block-size: var(--m4x-spacing-6);
     padding: 0;
     border: 0;
-    border-radius: var(--m4x-radius-full);
+    border-radius: var(--m4x-radius-sm);
     background: none;
     color: inherit;
     cursor: pointer;

@@ -7,9 +7,10 @@
     gap: var(--m4x-spacing-4);
     box-sizing: border-box;
     padding: var(--_card-padding);
-    border: var(--m4x-border-width) solid var(--m4x-color-border-subtle);
+    border: var(--m4x-border-width) solid var(--m4x-color-border);
     border-radius: var(--m4x-radius-2xl);
-    background-color: var(--m4x-color-surface);
+    background-color: var(--m4x-color-surface-raised);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
     color: var(--m4x-color-text);
     font-family: var(--m4x-font-family);
   }

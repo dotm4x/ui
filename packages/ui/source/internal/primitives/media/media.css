@@ -14,7 +14,7 @@
   }
 
   .m4x-media__button {
-    border-radius: var(--m4x-radius-full);
+    border-radius: var(--m4x-radius-md);
   }
 
   .m4x-media__volume {

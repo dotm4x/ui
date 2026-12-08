@@ -65,7 +65,7 @@
     overflow: visible;
     pointer-events: auto;
     border: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
-    border-radius: var(--m4x-radius-md);
+    border-radius: var(--m4x-radius-lg);
     background: var(--m4x-color-surface-raised);
     color: var(--m4x-color-text);
     box-shadow: var(--m4x-shadow-lg);

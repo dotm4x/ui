@@ -8,8 +8,9 @@
   .m4x-floating-surface {
     background: var(--m4x-color-surface-floating);
     color: var(--m4x-color-text);
-    border-radius: calc(var(--m4x-radius-xl) + var(--m4x-spacing-1));
-    box-shadow: var(--m4x-shadow-md);
+    border: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
+    border-radius: var(--m4x-radius-lg);
+    box-shadow: var(--m4x-shadow-lg);
     transform-origin: var(--transform-origin);
     font-family: var(--m4x-font-family);
     transition:

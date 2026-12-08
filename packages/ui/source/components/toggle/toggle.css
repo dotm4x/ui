@@ -10,7 +10,7 @@
     padding: calc(var(--m4x-spacing-1) / 2) var(--m4x-spacing-4);
 
     border: var(--m4x-border-width) solid transparent;
-    border-radius: var(--m4x-radius-full);
+    border-radius: var(--m4x-radius-field);
     background: transparent;
     color: var(--m4x-color-text);
 
@@ -52,12 +52,13 @@
 
   /* Chosen is filled as a tab is: darker than the secondary color. */
   .m4x-toggle--default[data-pressed] {
-    background: var(--m4x-color-surface-highlight);
+    background: color-mix(in srgb, var(--m4x-color-text) 8%, transparent);
     color: var(--m4x-color-text);
   }
 
   .m4x-toggle--outline {
-    border-color: var(--m4x-color-border-strong);
+    border-color: var(--m4x-color-input);
+    background: var(--m4x-color-input-background);
   }
 
   .m4x-toggle--outline:not([data-pressed]):hover:not(:disabled) {
@@ -65,7 +66,7 @@
   }
 
   .m4x-toggle--outline[data-pressed] {
-    background: var(--m4x-color-surface-highlight);
+    background: color-mix(in srgb, var(--m4x-color-text) 8%, transparent);
     color: var(--m4x-color-text);
   }
 

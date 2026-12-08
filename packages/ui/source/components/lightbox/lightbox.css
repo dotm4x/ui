@@ -11,7 +11,7 @@
     position: fixed;
     inset-block: 0;
     margin-block: auto;
-    border-radius: var(--m4x-radius-full);
+    border-radius: var(--m4x-radius-field);
   }
 
   .m4x-lightbox__nav--previous {

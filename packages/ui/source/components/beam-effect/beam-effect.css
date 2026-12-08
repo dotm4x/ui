@@ -5,7 +5,7 @@
     display: inline-block;
     overflow: hidden;
     padding: 1.5px;
-    border-radius: var(--m4x-radius-xl);
+    border-radius: var(--m4x-radius-2xl);
     background: var(--m4x-color-border);
   }
 
@@ -22,7 +22,7 @@
   }
 
   .m4x-beam-effect__content {
-    border-radius: calc(var(--m4x-radius-xl) - 1.5px);
+    border-radius: calc(var(--m4x-radius-2xl) - 1.5px);
     background: var(--m4x-color-surface);
   }
 

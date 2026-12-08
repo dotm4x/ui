@@ -40,7 +40,7 @@
     height: var(--m4x-item-height);
     padding-inline: var(--m4x-spacing-2);
     border: none;
-    border-radius: var(--m4x-radius-full);
+    border-radius: var(--m4x-radius-field);
     background-color: transparent;
     color: inherit;
     font: inherit;

@@ -1,10 +1,10 @@
 :root {
   --m4x-control-size-small: 1.75rem;
-  --m4x-control-size-medium: 2rem;
-  --m4x-control-size-large: 2.25rem;
+  --m4x-control-size-medium: 2.25rem;
+  --m4x-control-size-large: 2.5rem;
   /* Icons: beside small text, inside controls, and on their own. */
   --m4x-icon-size-inline: 1.125rem;
-  --m4x-icon-size-control: 1.25rem;
+  --m4x-icon-size-control: 1.125rem;
   --m4x-icon-size-standalone: 1.5rem;
 
   --m4x-item-height: 2.25rem;

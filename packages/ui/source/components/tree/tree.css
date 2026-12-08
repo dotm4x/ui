@@ -98,7 +98,7 @@
     inset-block: var(--m4x-spacing-2);
     inset-inline-start: 0;
     width: 2px;
-    border-radius: var(--m4x-radius-full);
+    border-radius: var(--m4x-radius-md);
     background: var(--m4x-color-primary);
     content: '';
   }

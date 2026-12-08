@@ -44,7 +44,7 @@
     box-sizing: border-box;
     padding: var(--m4x-spacing-2) var(--m4x-spacing-3);
     border: 0;
-    border-radius: var(--m4x-radius-full);
+    border-radius: var(--m4x-radius-field);
     background: transparent;
     color: var(--m4x-color-text-muted);
     font: inherit;
@@ -99,7 +99,7 @@
   /* Rounded as the other popups, with the links one step inside sharing the center. */
   .m4x-navigation-menu__popup.m4x-floating-surface {
     border: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
-    border-radius: calc(var(--m4x-radius-xl) + var(--m4x-spacing-2));
+    border-radius: var(--m4x-radius-lg);
   }
 
   .m4x-navigation-menu__viewport {
@@ -114,11 +114,11 @@
   }
 
   .m4x-navigation-menu__highlight {
-    border-radius: var(--m4x-radius-xl);
+    border-radius: var(--m4x-radius-md);
   }
 
   .m4x-navigation-menu__content .m4x-navigation-menu__link {
-    border-radius: var(--m4x-radius-xl);
+    border-radius: var(--m4x-radius-md);
   }
 
   .m4x-navigation-menu__content .m4x-navigation-menu__link[data-active] {
@@ -133,7 +133,7 @@
 
   /* A soft pill, as under a selected tab, which travels between the items. */
   .m4x-navigation-menu__pill {
-    border-radius: var(--m4x-radius-full);
+    border-radius: var(--m4x-radius-field);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -165,7 +165,7 @@
     inline-size: 100%;
     min-block-size: var(--m4x-control-size-large);
     padding: var(--m4x-spacing-2) var(--m4x-spacing-3);
-    border-radius: var(--m4x-radius-full);
+    border-radius: var(--m4x-radius-field);
     color: var(--m4x-color-text);
     font-size: var(--m4x-font-size-md);
     text-align: start;
