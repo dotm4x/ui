@@ -52,8 +52,9 @@ jobs:
           # Until there is a stable version, the newest prerelease is `latest`, which is what npm
           # shows and installs. After that, 1.1.0-alpha.0 goes out under the alpha tag.
           channel=latest
-          latest="$(npm view "${name}" dist-tags.latest)"
-          if [[ "${version}" == *-* && "${latest}" != *-* ]]; then
+          # Empty for a package that has never been published.
+          latest="$(npm view "${name}" dist-tags.latest 2>/dev/null || true)"
+          if [[ -n "${latest}" && "${version}" == *-* && "${latest}" != *-* ]]; then
             channel="${version#*-}"
             channel="${channel%%.*}"
           fi

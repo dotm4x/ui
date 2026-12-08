@@ -6,6 +6,8 @@
   "compatibility_flags": ["nodejs_compat"],
   // A plain deploy goes to workers.dev only, to be looked at before it takes the domain.
   "workers_dev": true,
+  // Lets `wrangler preview` publish a preview of a branch.
+  "previews": {},
   "vars": { "siteUrl": "https://ui.dotm4x.com", "mcpPath": "/mcp" },
   "ratelimits": [
     { "name": "limiter", "namespace_id": "1001", "simple": { "limit": 120, "period": 60 } },
