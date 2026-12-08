@@ -1,0 +1,44 @@
+@layer frontier {
+  .frontier-beam-effect {
+    position: relative;
+    isolation: isolate;
+    display: inline-block;
+    overflow: hidden;
+    padding: 1.5px;
+    border-radius: var(--frontier-radius-xl);
+    background: var(--frontier-color-border);
+  }
+
+  .frontier-beam-effect::before {
+    content: '';
+    position: absolute;
+    inset: 50% auto auto 50%;
+    z-index: -1;
+    inline-size: 250%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background: conic-gradient(
+      transparent 70%,
+      var(--_beam, var(--frontier-color-info)),
+      transparent
+    );
+    animation: frontier-beam-turn var(--_time) linear infinite;
+  }
+
+  .frontier-beam-effect__content {
+    border-radius: calc(var(--frontier-radius-xl) - 1.5px);
+    background: var(--frontier-color-surface);
+  }
+
+  @keyframes frontier-beam-turn {
+    to {
+      rotate: 1turn;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .frontier-beam-effect::before {
+      animation: none;
+    }
+  }
+}

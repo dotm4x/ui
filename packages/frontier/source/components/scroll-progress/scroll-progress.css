@@ -1,0 +1,15 @@
+@layer frontier {
+  .frontier-scroll-progress {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    block-size: 0.1875rem;
+    background: var(--frontier-color-info);
+    transform: scaleX(var(--_read, 0));
+    transform-origin: left;
+  }
+
+  [dir='rtl'] .frontier-scroll-progress {
+    transform-origin: right;
+  }
+}

@@ -2,26 +2,13 @@ import { forwardRef, Fragment, useEffect, useRef, useState } from 'react'
 
 import { mergeRefs } from '../../icons/helpers/merge-refs.js'
 import { classNames } from '../../internal/helpers/class-names.js'
+import { scrollerOf } from '../../internal/helpers/scroller-of.js'
 
 import type { TextScrollProps } from './types.js'
 
 import './text-scroll.css'
 
 export type { TextScrollProps } from './types.js'
-
-/** The closest box around the element that scrolls up and down, if the page is not the one. */
-function scrollerOf(element: HTMLElement): HTMLElement | undefined {
-  for (let box = element.parentElement; box; box = box.parentElement) {
-    if (
-      /auto|scroll/.test(getComputedStyle(box).overflowY) &&
-      box.scrollHeight > box.clientHeight
-    ) {
-      return box === document.documentElement || box === document.body ? undefined : box
-    }
-  }
-
-  return undefined
-}
 
 /** Words that light up one by one as the page scrolls past them. */
 export const TextScroll = forwardRef<HTMLSpanElement, TextScrollProps>(function TextScroll(

@@ -1,0 +1,33 @@
+---
+title: Lens
+description: A magnifying glass that follows the pointer over the content.
+tags: [effect, animation]
+---
+
+## Usage
+
+```tsx
+import { LensEffect } from '@rayscale/frontier'
+
+export function Example() {
+  return (
+    <LensEffect>
+      <Card>Your content</Card>
+    </LensEffect>
+  )
+}
+```
+
+Made for pictures and fine detail. The magnified copy is hidden from assistive technology.
+
+## Examples
+
+### Default
+
+The effect in a short example.
+
+<Demo name="default" />
+
+## API
+
+<ApiProps of="LensEffect" />

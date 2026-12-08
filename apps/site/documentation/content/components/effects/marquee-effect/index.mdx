@@ -1,0 +1,33 @@
+---
+title: Marquee
+description: Content that scrolls by in an endless row.
+tags: [effect, animation]
+---
+
+## Usage
+
+```tsx
+import { MarqueeEffect } from '@rayscale/frontier'
+
+export function Example() {
+  return (
+    <MarqueeEffect>
+      <Card>Your content</Card>
+    </MarqueeEffect>
+  )
+}
+```
+
+The copy that closes the loop is hidden from assistive technology and cannot be focused.
+
+## Examples
+
+### Default
+
+The effect in a short example.
+
+<Demo name="default" />
+
+## API
+
+<ApiProps of="MarqueeEffect" />

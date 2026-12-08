@@ -12,6 +12,7 @@ import { SimilarComponents } from '#/components/documentation/similar-components
 import { compilePage } from '#/documentation/compile.ts'
 import { installationOf, isComponentPage, similarPages } from '#/documentation/component-pages.ts'
 import { markdownPath, pageMarkdown } from '#/documentation/markdown.ts'
+import { getNeighbours } from '#/documentation/navigation.ts'
 import { findPage, loadDocumentation } from '#/documentation/pages.ts'
 import { siteUrl } from '#/documentation/site-url.ts'
 
@@ -58,7 +59,12 @@ export default async function Page({ params }: Props): Promise<ReactElement> {
   const Content = await compilePage(page)
   const path = markdownPath(page)
   const actions = (
-    <PageActions markdown={await pageMarkdown(page)} path={path} url={`${siteUrl}${path}`} />
+    <PageActions
+      {...getNeighbours(documentation.readingOrder, page.path)}
+      markdown={await pageMarkdown(page)}
+      path={path}
+      url={`${siteUrl}${path}`}
+    />
   )
 
   return (

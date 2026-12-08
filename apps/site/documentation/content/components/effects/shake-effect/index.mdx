@@ -1,0 +1,33 @@
+---
+title: Shake
+description: Content that shakes its head each time you ask it to.
+tags: [effect, animation]
+---
+
+## Usage
+
+```tsx
+import { ShakeEffect } from '@rayscale/frontier'
+
+export function Example() {
+  return (
+    <ShakeEffect>
+      <Card>Your content</Card>
+    </ShakeEffect>
+  )
+}
+```
+
+Change `trigger` to shake it, such as with a count of failed tries. Say what went wrong in text too.
+
+## Examples
+
+### Default
+
+The effect in a short example.
+
+<Demo name="default" />
+
+## API
+
+<ApiProps of="ShakeEffect" />

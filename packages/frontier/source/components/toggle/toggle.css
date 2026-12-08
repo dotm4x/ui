@@ -46,12 +46,14 @@
   }
 
   .frontier-toggle--default:not([data-pressed]):hover:not(:disabled) {
-    background: var(--frontier-color-surface-hover);
+    /* Half the fill, or hovering would look chosen. */
+    background: color-mix(in srgb, var(--frontier-color-surface-hover) 50%, transparent);
   }
 
+  /* Chosen is filled as a tab is: darker than the secondary color. */
   .frontier-toggle--default[data-pressed] {
-    background: var(--frontier-color-secondary);
-    color: var(--frontier-color-on-secondary);
+    background: var(--frontier-color-surface-highlight);
+    color: var(--frontier-color-text);
   }
 
   .frontier-toggle--outline {
@@ -59,11 +61,12 @@
   }
 
   .frontier-toggle--outline:not([data-pressed]):hover:not(:disabled) {
-    background: var(--frontier-color-surface-hover);
+    background: color-mix(in srgb, var(--frontier-color-surface-hover) 50%, transparent);
   }
 
   .frontier-toggle--outline[data-pressed] {
-    background: var(--frontier-color-surface-active);
+    background: var(--frontier-color-surface-highlight);
+    color: var(--frontier-color-text);
   }
 
   .frontier-toggle--small {

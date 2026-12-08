@@ -1,0 +1,14 @@
+@layer frontier {
+  .frontier-highlight-effect {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--frontier-spacing-1);
+  }
+
+  .frontier-highlight-effect > :not(.frontier-animated-highlight) {
+    position: relative;
+    z-index: 1;
+  }
+}

@@ -20,6 +20,7 @@ import {
   Palette,
   Pointer,
   Shapes,
+  Sparkles,
   SquarePen,
 } from '@rayscale/frontier'
 import type { ReactNode } from 'react'
@@ -44,6 +45,7 @@ const sidebarIcons: { [name: string]: IconComponent | undefined } = {
   shapes: Shapes,
   'square-pen': SquarePen,
   'case-sensitive': CaseSensitive,
+  sparkles: Sparkles,
 }
 
 /** Renders the sidebar icon named in a page's frontmatter, if the site knows it. */

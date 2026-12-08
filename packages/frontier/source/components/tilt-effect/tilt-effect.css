@@ -1,0 +1,16 @@
+@layer frontier {
+  .frontier-tilt-effect {
+    display: inline-block;
+    perspective: 40rem;
+  }
+
+  .frontier-tilt-effect__content {
+    transition: transform var(--frontier-duration-fast) var(--frontier-easing-standard);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .frontier-tilt-effect__content {
+      transform: none !important;
+    }
+  }
+}

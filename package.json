@@ -23,7 +23,7 @@
     "site": "pnpm --filter @frontier/site dev",
     "changeset": "changeset",
     "release:github": "bash scripts/github-release.sh",
-    "release:version": "changeset version && prettier --write .changeset packages/frontier/CHANGELOG.md packages/frontier/package.json",
+    "release:version": "changeset version && node scripts/stamp-release-date.mjs && prettier --write .changeset packages/frontier/CHANGELOG.md packages/frontier/package.json packages/frontier/release-dates.json",
     "prepare": "husky",
     "prelint": "pnpm --filter @rayscale/frontier build && pnpm --filter @frontier/mcp generate && pnpm --filter @frontier/site exec next typegen"
   },

@@ -96,6 +96,11 @@ const categories = [
     text: 'Decoration behind your content.',
   },
   { label: 'Text', href: '/documentation/components/text', text: 'Ways for words to arrive.' },
+  {
+    label: 'Effects',
+    href: '/documentation/components/effects',
+    text: 'Movement for anything inside.',
+  },
 ]
 
 /** The links that open a panel instead of going to a page. */

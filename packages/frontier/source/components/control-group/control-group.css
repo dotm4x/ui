@@ -10,8 +10,18 @@
     flex-direction: column;
   }
 
-  .frontier-control-group > .frontier-button--outline {
-    background: var(--frontier-color-surface);
+  /* What is outlined elsewhere is a fill here, darker than a chosen tab. */
+  .frontier-control-group > :is(.frontier-button--outline, .frontier-control-group__text) {
+    border-color: transparent;
+    background: color-mix(
+      in srgb,
+      var(--frontier-color-surface-highlight) 65%,
+      var(--frontier-color-surface)
+    );
+  }
+
+  .frontier-control-group > .frontier-button--outline:hover:not(:disabled) {
+    background: var(--frontier-color-surface-highlight);
   }
 
   .frontier-control-group
@@ -148,8 +158,7 @@
     align-items: center;
     min-height: var(--frontier-control-size-large);
     padding-inline: var(--frontier-spacing-3);
-    border: var(--frontier-border-width) solid var(--frontier-color-border-strong);
-    background: var(--frontier-color-surface-sunken);
+    border: var(--frontier-border-width) solid transparent;
     color: var(--frontier-color-text-muted);
     font-family: var(--frontier-font-family);
     font-size: var(--frontier-font-size-sm);
@@ -166,10 +175,14 @@
     margin-block-start: var(--frontier-spacing-2);
   }
 
-  /* Beside a field, what is outlined elsewhere is filled like it. */
-  .frontier-control-group:has(> .frontier-field, > .frontier-select__trigger)
-    > :is(.frontier-button--outline, .frontier-control-group__text) {
-    border-color: transparent;
-    background: color-mix(in srgb, var(--frontier-color-text) 12%, transparent);
+  /* With no borders, a hairline tells one part from the next. */
+  .frontier-control-group[data-orientation='horizontal']
+    > :is(.frontier-button--outline, .frontier-control-group__text):not(:first-child) {
+    border-inline-start-color: color-mix(in srgb, var(--frontier-color-text) 14%, transparent);
+  }
+
+  .frontier-control-group[data-orientation='vertical']
+    > :is(.frontier-button--outline, .frontier-control-group__text):not(:first-child) {
+    border-block-start-color: color-mix(in srgb, var(--frontier-color-text) 14%, transparent);
   }
 }

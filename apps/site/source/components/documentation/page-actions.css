@@ -1,0 +1,19 @@
+.page-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--frontier-spacing-2);
+}
+
+/* The arrows are filled like the group beside them. */
+.page-actions > .frontier-button {
+  background: color-mix(
+    in srgb,
+    var(--frontier-color-surface-highlight) 65%,
+    var(--frontier-color-surface)
+  );
+  color: var(--frontier-color-text);
+}
+
+.page-actions > .frontier-button:hover {
+  background: var(--frontier-color-surface-highlight);
+}
