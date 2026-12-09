@@ -1,5 +1,22 @@
 # @dotm4x/ui
 
+## 0.1.0-alpha.3
+
+### Minor Changes
+
+- 3884f9b: `CodeBlock` takes tabs: `CodeBlock.Tabs`, `CodeBlock.TabList`, `CodeBlock.Tab`, and `CodeBlock.Panel` show several codes in one block, with the tabs in its header, and only the panel moves when one is chosen.
+- b4db747: `@dotm4x/ui/icons` is new: the icon components alone, to look them up by name without bringing the
+  rest of the library. Importing icons from `@dotm4x/ui` works as before.
+- 21db3ec: `LensEffect` is gone: it did what `Magnifier` does. To magnify a picture, use `Magnifier`.
+
+### Patch Changes
+
+- 83ffbb4: Two new icons: `Mcp`, a plug on its way into a socket, and `Skill`, an open book with a spark.
+- 0061ff5: The check of a chosen `ChoiceGrid` or `ChoiceList` item grows into place instead of appearing at once.
+- 0061ff5: `SegmentedControl` draws its rail with the field background, like the other controls, and its selected item stands out from it in both modes.
+- fbbf006: `TiltEffect` feels three dimensional: it tips up to the whole of `max`, now 18 degrees by default, lifts,
+  floats what is inside over its surface, and casts a shadow.
+
 ## 0.1.0-alpha.2
 
 ### Minor Changes
