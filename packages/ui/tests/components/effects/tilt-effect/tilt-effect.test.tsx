@@ -13,7 +13,11 @@ it('tips by the whole of `max` at an edge, and comes back when the pointer leave
   )
   const box = screen.getByTestId('tilt')
   box.getBoundingClientRect = () => ({ left: 0, top: 0, width: 200, height: 100 }) as DOMRect
-  const surface = screen.getByText('Card').parentElement as HTMLElement
+  const surface = screen.getByText('Card').parentElement
+
+  if (!surface) {
+    throw new Error('The card has no surface')
+  }
 
   fireEvent.pointerMove(box, { clientX: 200, clientY: 50 })
 
