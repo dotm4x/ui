@@ -15,6 +15,12 @@ describe('Badge', () => {
     )
   })
 
+  it('supports the large size', () => {
+    render(<Badge size="large">Beta</Badge>)
+
+    expect(screen.getByText('Beta')).toHaveClass('m4x-badge--large')
+  })
+
   it.each(['default', 'secondary', 'outline', 'success', 'warning', 'danger', 'info'] as const)(
     'supports the %s variant',
     (variant) => {

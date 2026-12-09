@@ -25,6 +25,10 @@
     --_code-block-padding: var(--m4x-spacing-3);
   }
 
+  .m4x-code-block--large {
+    --_code-block-padding: var(--m4x-spacing-4);
+  }
+
   .m4x-code-block__header {
     display: flex;
     align-items: center;
@@ -99,6 +103,10 @@
 
   .m4x-code-block--small .m4x-code-block__pre {
     font-size: var(--m4x-font-size-xs);
+  }
+
+  .m4x-code-block--large .m4x-code-block__pre {
+    font-size: var(--m4x-font-size-md);
   }
 
   .m4x-code-block__pre:focus-visible {
