@@ -316,7 +316,9 @@ export const content: Sketches = {
   ),
   'qr-code': () => (
     <span className="sketch__qr">
-      {[...'1110111101010111100110001001011101011100101110101'].map((bit, cell) => (
+      {Array.from({ length: 49 }, (_, cell) =>
+        '1110111101010111100110001001011101011100101110101'.charAt(cell),
+      ).map((bit, cell) => (
         <B key={cell} w={8} h={8} r="xs" ink={bit === '1'} />
       ))}
     </span>

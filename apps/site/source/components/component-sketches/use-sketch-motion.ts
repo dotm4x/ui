@@ -28,7 +28,9 @@ export function useSketchMotion(sketch: RefObject<HTMLElement | null>): void {
 
     // Each leaving has a number: a card pointed at again must not be stopped by the one before.
     let left = 0
-    const animations = () => element.getAnimations?.({ subtree: true }) ?? []
+    // Not every browser-like environment has animations to read.
+    const animations = (): Animation[] =>
+      'getAnimations' in element ? element.getAnimations({ subtree: true }) : []
 
     const enter = () => {
       left += 1
@@ -43,18 +45,18 @@ export function useSketchMotion(sketch: RefObject<HTMLElement | null>): void {
     const leave = () => {
       left += 1
       const mine = left
-      const returning = animations().map((animation) => {
+      const returning = animations().flatMap((animation) => {
         const time = inFirstTurn(animation, Number(animation.currentTime ?? 0))
 
         if (time <= 0) {
-          return undefined
+          return []
         }
 
         animation.currentTime = time
         animation.playbackRate = -back
         animation.play()
 
-        return animation.finished
+        return [animation.finished]
       })
 
       // A cancelled animation rejects: the card is gone, and there is nothing left to stop.
