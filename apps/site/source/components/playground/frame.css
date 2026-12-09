@@ -1,0 +1,39 @@
+@layer m4x {
+  .playground-frame {
+    min-block-size: 100dvh;
+    background: var(--m4x-color-background);
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family);
+  }
+
+  .playground-stage {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--m4x-spacing-3);
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-block-size: 100dvh;
+    padding: var(--m4x-spacing-6);
+  }
+
+  .playground-frame > .theme-editor__canvas {
+    block-size: 100dvh;
+  }
+
+  /* A whole screen takes all the width there is, instead of shrinking to what it holds. */
+  .playground-board > .screen,
+  .playground-stage > .screen {
+    flex: 1 1 100%;
+    min-inline-size: 0;
+  }
+
+  /* What is smaller than the board sits in its middle. */
+  .playground-board {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--m4x-spacing-3);
+    align-items: center;
+    justify-content: center;
+  }
+}

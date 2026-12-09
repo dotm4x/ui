@@ -16,6 +16,8 @@ cpSync(`${site}out`, `${site}.assets`, { recursive: true })
 writeFileSync(
   `${site}.assets/_headers`,
   '/_next/static/*\n  Cache-Control: public, max-age=31536000, immutable\n' +
+    // The playground's frame is sandboxed, so its origin is none: without this its files do not load.
+    '  Access-Control-Allow-Origin: *\n' +
     // The preview address is for looking at the site, not for search engines.
     'https://:worker.dotm4x.workers.dev/*\n  X-Robots-Tag: noindex\n',
 )

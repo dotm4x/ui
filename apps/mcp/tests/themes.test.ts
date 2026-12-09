@@ -23,7 +23,7 @@ describe('theme tools', () => {
 
     expect(made.css).toContain("[data-theme='acme-co']")
     expect(made.css).toContain("'Lora', serif")
-    expect(made.preview).toMatch(/^http:\/\/site\/themes\/editor#theme=./)
+    expect(made.preview).toMatch(/^http:\/\/site\/playground#theme=./)
     expect(made.problems.filter((problem) => problem.includes('on-primary'))).toEqual([])
   })
 

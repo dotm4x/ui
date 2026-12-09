@@ -91,7 +91,7 @@ Then name it on the root element, or on any region:
 <html data-theme="acme" data-mode="light"></html>
 ```
 
-The [editor](https://ui.dotm4x.com/themes/editor) writes this file for you, and the [catalogue](https://ui.dotm4x.com/themes) has themes ready to copy.
+The [editor](https://ui.dotm4x.com/playground) writes this file for you, and the [catalogue](https://ui.dotm4x.com/themes) has themes ready to copy.
 
 ## Components
 

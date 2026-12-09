@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 
-import { rangeOf, tokenLabel } from '../../../source/components/theme-editor/token-label.ts'
+import { rangeOf, tokenLabel } from '../../../../source/components/playground/theme/token-label.ts'
 
 it('names a variable without what its group already says', () => {
   expect(tokenLabel('--m4x-color-on-primary')).toBe('On primary')

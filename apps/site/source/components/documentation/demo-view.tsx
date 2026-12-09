@@ -1,7 +1,10 @@
 'use client'
 
-import { Tabs } from '@dotm4x/ui'
+import { Button, SquarePen, Tabs } from '@dotm4x/ui'
 import { lazy, type ReactElement, Suspense, useMemo } from 'react'
+
+import { packCode } from '#/components/playground/share.ts'
+import { sitePath } from '#/site-path.ts'
 
 import { HighlightedCode } from './highlighted-code.tsx'
 
@@ -36,6 +39,22 @@ export function DemoView({
       </Tabs.List>
       <Tabs.Content value="preview">
         <div className="documentation-demo__preview">
+          <Button
+            className="documentation-demo__open"
+            size="small"
+            variant="ghost"
+            onClick={() => {
+              const open = async () => {
+                const code = await packCode(source)
+                window.location.assign(sitePath(`/playground#code=${code}`))
+              }
+
+              open().catch(() => undefined)
+            }}
+          >
+            <SquarePen />
+            Open in playground
+          </Button>
           <Suspense fallback={<p role="status">Loading example…</p>}>
             <Example />
           </Suspense>

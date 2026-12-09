@@ -25,7 +25,7 @@ it('links the four sections and marks the deepest one the visitor is in', () => 
 })
 
 it('stays away from the editor', () => {
-  path.value = '/themes/editor'
+  path.value = '/playground'
   render(<SiteBottomBar />)
 
   expect(screen.queryByRole('navigation')).toBeNull()

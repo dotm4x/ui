@@ -1,7 +1,10 @@
 import { emptyTheme } from '@dotm4x/ui-themes/theme'
 import { expect, it } from 'vitest'
 
-import { historyReducer, startHistory } from '../../../source/components/theme-editor/history.ts'
+import {
+  historyReducer,
+  startHistory,
+} from '../../../../source/components/playground/theme/history.ts'
 
 it('takes a change back and makes it again, with a drag as one step', () => {
   const named = (name: string) => ({ ...emptyTheme, name })

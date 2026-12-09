@@ -4,7 +4,7 @@ import {
   groupTokens,
   searchTokens,
   type TabId,
-} from '../../../source/components/theme-editor/token-groups.ts'
+} from '../../../../source/components/playground/theme/token-groups.ts'
 
 const names = [
   '--m4x-color-primary',

@@ -11,7 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const themes = catalog.map(({ theme }) => `/themes/${theme.name}`)
 
-  return ['/', '/themes', '/themes/editor', ...themes, ...pages.map((page) => page.path)].map(
+  return ['/', '/themes', '/playground', ...themes, ...pages.map((page) => page.path)].map(
     (path) => ({
       url: `${siteUrl}${path}`,
     }),

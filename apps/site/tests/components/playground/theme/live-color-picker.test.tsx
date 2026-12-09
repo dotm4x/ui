@@ -2,7 +2,7 @@ import { ColorPanel } from '@dotm4x/ui'
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 
-import { LiveColorPicker } from '../../../source/components/theme-editor/live-color-picker.tsx'
+import { LiveColorPicker } from '../../../../source/components/playground/theme/live-color-picker.tsx'
 
 afterEach(() => {
   vi.useRealTimers()

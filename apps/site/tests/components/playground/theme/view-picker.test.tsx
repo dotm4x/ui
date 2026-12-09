@@ -1,9 +1,11 @@
-import { render, screen } from '@testing-library/react'
+import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { expect, it, vi } from 'vitest'
+import { afterEach, expect, it, vi } from 'vitest'
 
-import { views } from '../../../source/components/theme-editor/view-list.ts'
-import { ViewPicker } from '../../../source/components/theme-editor/view-picker.tsx'
+import { views } from '../../../../source/components/playground/theme/view-list.ts'
+import { ViewPicker } from '../../../../source/components/playground/theme/view-picker.tsx'
+
+afterEach(cleanup)
 
 it('offers every preview and takes the one chosen', async () => {
   const user = userEvent.setup()
@@ -29,5 +31,6 @@ it('walks through the previews, around both ends', async () => {
   await user.click(screen.getByRole('button', { name: 'Next preview' }))
   await user.click(screen.getByRole('button', { name: 'Previous preview' }))
 
-  expect(change.mock.calls).toEqual([[views[1].value], [views.at(-1)?.value]])
+  // What is written comes before the first screen.
+  expect(change.mock.calls).toEqual([[views[1].value], ['code']])
 })

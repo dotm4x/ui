@@ -151,7 +151,15 @@
     opacity: 1;
   }
 
+  /* In its own corner, over the room above the example. */
+  .documentation-demo__open {
+    position: absolute;
+    inset-block-start: var(--m4x-spacing-2);
+    inset-inline-end: var(--m4x-spacing-2);
+  }
+
   .documentation-demo__preview {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     gap: var(--m4x-spacing-3);
@@ -159,7 +167,7 @@
     justify-content: center;
     box-sizing: border-box;
     min-block-size: 10rem;
-    padding: var(--m4x-spacing-8) var(--m4x-spacing-6);
+    padding: var(--m4x-spacing-12) var(--m4x-spacing-6) var(--m4x-spacing-8);
     border: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
     border-radius: var(--m4x-radius-lg);
   }

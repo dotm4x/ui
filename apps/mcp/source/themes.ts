@@ -70,7 +70,7 @@ function result(theme: Theme, tokens: string, siteUrl: string): ThemeResult {
 
   return {
     css,
-    preview: `${siteUrl}/themes/editor#theme=${encodeTheme(theme)}`,
+    preview: `${siteUrl}/playground#theme=${encodeTheme(theme)}`,
     problems: checkTheme(css, tokens),
   }
 }
@@ -158,7 +158,7 @@ export function createTheme(request: ThemeRequest, tokens: string, siteUrl: stri
 
 /** Reads a stylesheet as the editor would, to open it there. */
 export const previewOf = (css: string, siteUrl: string): string =>
-  `${siteUrl}/themes/editor#theme=${encodeTheme(fromCss(css))}`
+  `${siteUrl}/playground#theme=${encodeTheme(fromCss(css))}`
 
 /** The answers `create_theme` takes for each choice. */
 export const answers = {

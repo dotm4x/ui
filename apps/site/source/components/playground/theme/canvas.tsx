@@ -11,8 +11,6 @@ import { Colors, Typography } from './screens/reference.tsx'
 import { Store } from './screens/store.tsx'
 import type { View } from './view-list.ts'
 
-import './screens/screens.css'
-
 export type { View }
 
 const views: { [view in View]: () => ReactElement } = {

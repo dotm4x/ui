@@ -1,11 +1,18 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
+import type { Metadata } from 'next'
 import type { ReactElement } from 'react'
 
+import { Playground } from '#/components/playground/playground.tsx'
+import { readScreens } from '#/components/playground/screen-sources.ts'
+import { SiteHeader } from '#/components/site-header/index.ts'
 import { readTokens } from '#/components/token-reference/tokens.ts'
 
-import { ThemeEditor } from './theme-editor.tsx'
+export const metadata: Metadata = {
+  title: 'Playground',
+  description: 'Write with dotm4x/ui, make a theme, see it on any screen, and share it.',
+}
 
 const files = [
   'colors',
@@ -22,8 +29,8 @@ const files = [
 
 const folder = ['..', '..', 'packages', 'ui', 'source', 'styles', 'tokens']
 
-/** The editor with every variable it can change, read from the package as the site is built. */
-export async function ThemeEditorSection(): Promise<ReactElement> {
+/** The playground, with every variable a theme can change, read as the site is built. */
+export default async function Page(): Promise<ReactElement> {
   const sheets = await Promise.all(
     files.map((file) => readFile(join(process.cwd(), ...folder, `${file}.css`), 'utf8')),
   )
@@ -32,5 +39,12 @@ export async function ThemeEditorSection(): Promise<ReactElement> {
     ({ name }) => !/^--m4x-(?:gray|white|black)/.test(name),
   )
 
-  return <ThemeEditor tokens={tokens} />
+  return (
+    <>
+      <SiteHeader />
+      <main aria-label="Playground">
+        <Playground screens={await readScreens()} tokens={tokens} />
+      </main>
+    </>
+  )
 }

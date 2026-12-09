@@ -1,6 +1,6 @@
 import { expect, it, vi } from 'vitest'
 
-import { downloadCss } from '../../../source/components/theme-editor/download.ts'
+import { downloadCss } from '../../../../source/components/playground/theme/download.ts'
 
 it('saves the stylesheet under its file name and frees the address', () => {
   const create = vi.fn(() => 'blob:theme')

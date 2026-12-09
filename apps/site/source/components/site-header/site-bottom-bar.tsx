@@ -28,8 +28,8 @@ export function SiteBottomBar(): ReactElement | null {
     .filter(({ href }) => pathname === href || pathname.startsWith(`${href}/`))
     .sort((a, b) => b.href.length - a.href.length)[0]?.href
 
-  // The editor takes the whole window, so nothing floats over it.
-  if (!narrow || pathname === '/themes/editor') {
+  // The playground takes the whole window, so nothing floats over it.
+  if (!narrow || pathname.startsWith('/playground')) {
     return null
   }
 

@@ -6,11 +6,12 @@ import { encodeTheme, type Mode, toCss } from '@dotm4x/ui-themes/theme'
 import { type ReactElement, useState } from 'react'
 
 import { HighlightedCode } from '#/components/documentation/highlighted-code.tsx'
+import { Canvas } from '#/components/playground/theme/canvas.tsx'
 import { ThemeCard } from '#/components/theme-catalog/theme-catalog.tsx'
-import { Canvas } from '#/components/theme-editor/canvas.tsx'
 import { sitePath } from '#/site-path.ts'
 
-import '#/components/theme-editor/theme-editor.css'
+import '#/components/playground/theme/screens/screens.css'
+import '#/components/playground/theme/theme-editor.css'
 import './theme-detail.css'
 
 const views = [
@@ -54,7 +55,7 @@ export function ThemeDetail({ name }: { name: string }): ReactElement | null {
             <a
               data-native
               aria-label={`Customize ${theme.name}`}
-              href={sitePath(`/themes/editor#theme=${encodeTheme(theme)}`)}
+              href={sitePath(`/playground#theme=${encodeTheme(theme)}`)}
             >
               <SquarePen />
             </a>

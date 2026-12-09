@@ -74,10 +74,10 @@ const panels: { [href: string]: Panel | undefined } = {
       },
     ],
     featured: {
-      href: '/themes',
+      href: '/playground',
       title: 'Themes',
       text: 'Change the colors, corners, and type, and copy the result.',
-      action: 'Open the editor',
+      action: 'Open the playground',
       media: <ComponentsDrawing animate={false} />,
     },
     footer: { href: '/documentation/installation', label: 'Get started' },
@@ -190,8 +190,8 @@ export function SiteHeader(): ReactElement {
   const pathname = usePathname()
   const current = currentLink(pathname)
   const narrow = useNarrow()
-  // The bar at the bottom takes over the links there; the editor keeps its menu.
-  const bottomBar = narrow && pathname !== '/themes/editor'
+  // The bar at the bottom takes over the links there; the playground keeps its menu.
+  const bottomBar = narrow && pathname !== '/playground'
 
   return (
     <>

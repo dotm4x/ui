@@ -5,12 +5,33 @@ import { type CSSProperties, type ReactElement, useState } from 'react'
 
 import { type View, views } from './view-list.ts'
 
+/** What the preview shows: what is written, or a screen made to judge a theme. */
+export type Preview = View | 'code'
+
+/** Your own code, drawn like the screens, as lines of it. */
+const own = {
+  value: 'code',
+  label: 'My code',
+  about: 'What you have written',
+  blocks: [
+    [1, 1, 5, 1, 'accent'],
+    [2, 3, 8, 1, 'soft'],
+    [3, 4, 6, 1, 'soft'],
+    [3, 5, 8, 1, 'soft'],
+    [2, 6, 4, 1, 'soft'],
+    [1, 8, 2, 1, 'accent'],
+  ],
+} as const
+
+// Every template, and what you wrote: one list.
+const walk = [own, ...views]
+
 function Thumb({
   view,
   mode,
   style,
 }: {
-  view: (typeof views)[number]
+  view: (typeof walk)[number]
   mode: 'dark' | 'light'
   style: CSSProperties
 }): ReactElement {
@@ -46,21 +67,28 @@ export function ViewPicker({
   mode,
   style,
 }: {
-  value: View
-  onChange: (view: View) => void
   mode: 'dark' | 'light'
+  onChange: (preview: Preview) => void
   /** The variables of the theme, for the thumbnails. */
   style: CSSProperties
+  value: Preview
 }): ReactElement {
   const [open, setOpen] = useState(false)
   // Thumbnails take the theme's colors only: its corners and sizes would turn them into blobs.
   const colors = Object.fromEntries(
     Object.entries(style).filter(([token]) => token.startsWith('--m4x-color-')),
   )
-  const index = views.findIndex((view) => view.value === value)
-  const current = views[index] ?? views[0]
+  const index = walk.findIndex((view) => view.value === value)
+  const current = walk[index] ?? own
+  const close = () => {
+    // Long enough to see the border reach the card.
+    setTimeout(() => {
+      setOpen(false)
+    }, 400)
+  }
+
   const step = (by: number) => {
-    const next = views[(index + by + views.length) % views.length]
+    const next = walk[(index + by + walk.length) % walk.length]
 
     if (next) {
       onChange(next.value)
@@ -94,25 +122,24 @@ export function ViewPicker({
         </Dialog.Trigger>
         <Dialog.Content className="theme-editor__views">
           <Dialog.Header>
-            <Dialog.Title>Previews</Dialog.Title>
-            <Dialog.Description>See your theme on a different kind of screen.</Dialog.Description>
+            <Dialog.Title>Templates</Dialog.Title>
+            <Dialog.Description>
+              Each one is code you can change, with your theme on it.
+            </Dialog.Description>
           </Dialog.Header>
           <ChoiceGrid
-            aria-label="Previews"
+            aria-label="Templates"
             value={value}
             onValueChange={(next) => {
-              const chosen = views.find((view) => view.value === next)
+              const chosen = walk.find((view) => view.value === next)
 
               if (chosen) {
                 onChange(chosen.value)
-                // Long enough to see the border reach the card.
-                setTimeout(() => {
-                  setOpen(false)
-                }, 400)
+                close()
               }
             }}
           >
-            {views.map((view) => (
+            {walk.map((view) => (
               <ChoiceGrid.Item key={view.value} value={view.value}>
                 <ChoiceGrid.Media>
                   <Thumb mode={mode} style={colors} view={view} />
