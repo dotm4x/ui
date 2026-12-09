@@ -11,8 +11,26 @@
     box-sizing: border-box;
     padding-inline: var(--m4x-spacing-4);
     padding-block: var(--m4x-spacing-3);
+    border-radius: var(--_header-radius);
     background: var(--_header-surface);
     border-block-end: var(--m4x-border-width-subtle) solid var(--m4x-color-border-subtle);
+  }
+
+  /* Floating: a centered pill that stays at the top. The pill is the header itself, so its box is
+     the only thing that sits over the page, and its menu panel grows out of its bottom edge. */
+  .m4x-header--floating {
+    --_header-radius: var(--m4x-radius-lg);
+    --_header-max-inline-size: 72rem;
+
+    position: sticky;
+    inset-block-start: var(--m4x-spacing-3);
+    z-index: var(--m4x-layer-sticky);
+    inline-size: min(100% - var(--m4x-spacing-8), var(--_header-max-inline-size));
+    margin-inline: auto;
+    margin-block-start: var(--m4x-spacing-3);
+    padding-inline: var(--m4x-spacing-4);
+    border: var(--m4x-border-width-subtle) solid var(--m4x-color-border-subtle);
+    box-shadow: var(--m4x-shadow-md);
   }
 
   .m4x-header--fixed,
@@ -51,6 +69,84 @@
     transform: translateY(-100%);
     transition-duration: var(--m4x-duration-exit);
     transition-timing-function: var(--m4x-easing-emphasized-accelerate);
+  }
+
+  /* Surfaces, blur, elevation, and radius are chosen by props, so they come after the scroll states
+     they replace. The open menu comes last: its panel stays readable whatever the header is. */
+  .m4x-header--surface-solid {
+    --_header-surface: var(--m4x-color-surface);
+  }
+
+  .m4x-header--surface-transparent {
+    --_header-surface: transparent;
+
+    border-block-end-color: transparent;
+  }
+
+  .m4x-header--surface-glass {
+    --_header-surface: color-mix(in srgb, var(--m4x-color-surface-floating) 80%, transparent);
+
+    backdrop-filter: blur(var(--m4x-blur-medium));
+  }
+
+  .m4x-header--blur-none {
+    backdrop-filter: none;
+  }
+
+  .m4x-header--blur-subtle {
+    backdrop-filter: blur(var(--m4x-blur-subtle));
+  }
+
+  .m4x-header--blur-medium {
+    backdrop-filter: blur(var(--m4x-blur-medium));
+  }
+
+  .m4x-header--blur-strong {
+    backdrop-filter: blur(var(--m4x-blur-strong));
+  }
+
+  .m4x-header--blur-intense {
+    backdrop-filter: blur(var(--m4x-blur-intense));
+  }
+
+  .m4x-header--elevation-none {
+    box-shadow: none;
+  }
+
+  .m4x-header--elevation-small {
+    box-shadow: var(--m4x-shadow-sm);
+  }
+
+  .m4x-header--elevation-medium {
+    box-shadow: var(--m4x-shadow-md);
+  }
+
+  .m4x-header--elevation-large {
+    box-shadow: var(--m4x-shadow-lg);
+  }
+
+  .m4x-header--radius-none {
+    --_header-radius: 0;
+  }
+
+  .m4x-header--radius-small {
+    --_header-radius: var(--m4x-radius-sm);
+  }
+
+  .m4x-header--radius-medium {
+    --_header-radius: var(--m4x-radius-md);
+  }
+
+  .m4x-header--radius-large {
+    --_header-radius: var(--m4x-radius-lg);
+  }
+
+  .m4x-header--radius-extra-large {
+    --_header-radius: var(--m4x-radius-xl);
+  }
+
+  .m4x-header--radius-full {
+    --_header-radius: var(--m4x-radius-full);
   }
 
   .m4x-header--expanded {
@@ -192,8 +288,12 @@
   }
 
   @media (prefers-reduced-transparency: reduce) {
-    .m4x-header--scrolled {
+    .m4x-header {
       backdrop-filter: none;
+    }
+
+    .m4x-header--surface-glass {
+      --_header-surface: var(--m4x-color-surface-floating);
     }
   }
 }

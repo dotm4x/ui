@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   Header,
   Header as PublicHeader,
+  useHeaderScroll,
 } from '../../../../source/components/navigation/header/index.js'
 import { NavigationMenu } from '../../../../source/components/navigation/navigation-menu/index.js'
 
@@ -447,5 +448,44 @@ describe('a dynamic Header in a scroll container', () => {
 
     scrollTo(160)
     expect(header).toHaveClass('m4x-header--scrolled')
+  })
+})
+
+describe('Header appearance', () => {
+  it('renders floating as a pill with the header surface', () => {
+    render(
+      <Header mode="floating" data-testid="header">
+        <button>Action</button>
+      </Header>,
+    )
+
+    const header = screen.getByTestId('header')
+    expect(header).toHaveAttribute('data-mode', 'floating')
+    expect(header).toHaveClass('m4x-header', 'm4x-header--floating')
+  })
+
+  it('turns surface, blur, elevation, and radius into classes', () => {
+    render(
+      <Header surface="glass" blur="strong" elevation="large" radius="full" data-testid="header">
+        <button>Action</button>
+      </Header>,
+    )
+
+    expect(screen.getByTestId('header')).toHaveClass(
+      'm4x-header--surface-glass',
+      'm4x-header--blur-strong',
+      'm4x-header--elevation-large',
+      'm4x-header--radius-full',
+    )
+  })
+
+  it('leaves the classes of a plain header unchanged', () => {
+    render(<Header data-testid="header">Plain</Header>)
+
+    expect(screen.getByTestId('header').className).toBe('m4x-header m4x-header--normal')
+  })
+
+  it('exports the scroll hook and its state type for custom headers', () => {
+    expect(typeof useHeaderScroll).toBe('function')
   })
 })
