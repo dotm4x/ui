@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Tags the published commit of main and creates its GitHub release from the CHANGELOG. The
-# repository lets only an admin create v* tags, so this runs on your machine, not in the workflow.
+# Tags the published commit of main and creates its GitHub release from the CHANGELOG. It runs on
+# your machine, once npm serves the version.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

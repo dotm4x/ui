@@ -2,13 +2,13 @@ import type { MDXComponents } from 'mdx/types'
 
 import { Changelog } from '#/components/changelog/index.ts'
 import { ComponentGallery } from '#/components/component-gallery/index.ts'
+import { Contributors } from '#/components/contributors/index.ts'
 import { DoDont } from '#/components/guideline-examples/index.ts'
 import { TokenReference } from '#/components/token-reference/index.ts'
 import type { DocumentationPage } from '#/documentation/types.ts'
 
 import { ApiProps } from './api-props.tsx'
 import { ApiType, ApiTypes } from './api-types.tsx'
-import AvatarEditor from './avatar-editor.tsx'
 import { ClientTab, ClientTabs } from './client-tabs.tsx'
 import { Demo } from './demo.tsx'
 import { Action } from './documentation-action.tsx'
@@ -24,7 +24,7 @@ import {
   DocumentationTableHeader,
   DocumentationTableRow,
 } from './documentation-table.tsx'
-import IconGallery from './icon-gallery.tsx'
+import { AvatarEditor, IconGallery } from './lazy.tsx'
 import { PackageManagerTabs } from './package-manager-tabs.tsx'
 import { PageList } from './page-list.tsx'
 
@@ -61,6 +61,7 @@ export function createMdxComponents(
     PageList: () => <PageList current={page} pages={pages} />,
     IconGallery,
     AvatarEditor,
+    Contributors,
     ApiProps,
     ApiType,
     ApiTypes: () => <ApiTypes page={page} />,

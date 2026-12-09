@@ -9,10 +9,24 @@ interface HighlightedCodeProps {
   title?: string | undefined
 }
 
-/** A code block with syntax highlighting and a copy button. */
-export function HighlightedCode({ code, language, title }: HighlightedCodeProps): ReactElement {
+/** The lines of a code with syntax highlighting, for a block that has its own header. */
+export function HighlightedContent({
+  code,
+  language,
+}: Pick<HighlightedCodeProps, 'code' | 'language'>): ReactElement {
   const lines = useHighlightedCode(code, language)
 
+  return (
+    <CodeBlock.Content>
+      {lines.map((line, index) => (
+        <CodeBlock.Line key={index}>{line}</CodeBlock.Line>
+      ))}
+    </CodeBlock.Content>
+  )
+}
+
+/** A code block with syntax highlighting and a copy button. */
+export function HighlightedCode({ code, language, title }: HighlightedCodeProps): ReactElement {
   return (
     <CodeBlock className="documentation-code">
       <CodeBlock.Header>
@@ -21,11 +35,7 @@ export function HighlightedCode({ code, language, title }: HighlightedCodeProps)
           <CodeBlock.CopyButton value={code} />
         </CodeBlock.Actions>
       </CodeBlock.Header>
-      <CodeBlock.Content>
-        {lines.map((line, index) => (
-          <CodeBlock.Line key={index}>{line}</CodeBlock.Line>
-        ))}
-      </CodeBlock.Content>
+      <HighlightedContent code={code} language={language} />
     </CodeBlock>
   )
 }

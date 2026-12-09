@@ -23,7 +23,7 @@
     "site": "pnpm --filter @dotm4x/ui-site dev",
     "changeset": "changeset",
     "release:github": "bash scripts/github-release.sh",
-    "release:version": "changeset version && node scripts/stamp-release-date.mjs && prettier --write .changeset packages/ui/CHANGELOG.md packages/ui/package.json packages/ui/release-dates.json",
+    "release:version": "changeset version && node scripts/stamp-release-date.mjs && node scripts/stamp-contributors.mjs && prettier --write .changeset packages/ui/CHANGELOG.md packages/ui/package.json packages/ui/release-dates.json apps/site/documentation/contributors.json",
     "prepare": "husky",
     "prelint": "pnpm --filter @dotm4x/ui build && pnpm --filter @dotm4x/ui-mcp generate && pnpm --filter @dotm4x/ui-site exec next typegen"
   },

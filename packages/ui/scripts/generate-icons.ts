@@ -185,13 +185,13 @@ function generateComponent({
     .join('\n')
 
   const factory = animated ? 'createAnimatedIcon' : 'createIcon'
-  const factoryFile = animated ? 'create-animated-icon' : 'create-icon'
+  const factoryFile = animated ? 'animated-icon/create-animated-icon' : 'icon/create-icon'
   const motionImport = animated
     ? `import { ownMotion } from '../../svg/${name}/animation.js'\n`
     : ''
   const options = animated ? ', ...ownMotion' : ''
 
-  return `import { ${factory} } from '../../${factoryFile}.js'
+  return `import { ${factory} } from '../../primitives/${factoryFile}.js'
 ${motionImport}import type { IconNode } from '../../types.js'
 
 const iconNode: IconNode = [

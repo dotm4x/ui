@@ -7,7 +7,7 @@ const sourceRoot = path.join(import.meta.dirname, '../../source')
 
 describe('cascade layer', () => {
   it('holds every rule of the components, the icons, and what they share', () => {
-    const outside = ['components', 'icons', 'internal'].flatMap((folder) =>
+    const outside = ['components', 'icons'].flatMap((folder) =>
       readdirSync(path.join(sourceRoot, folder), { encoding: 'utf8', recursive: true })
         .filter((file) => file.endsWith('.css'))
         .filter((file) => {

@@ -17,12 +17,16 @@ import {
   Layers,
   LayoutDashboard,
   LayoutGrid,
+  ListTree,
+  Mcp,
   Palette,
   Pointer,
   Ruler,
   Shapes,
+  Skill,
   Sparkles,
   SquarePen,
+  Users,
 } from '@dotm4x/ui'
 import type { ReactNode } from 'react'
 
@@ -36,6 +40,10 @@ const sidebarIcons: { [name: string]: IconComponent | undefined } = {
   compass: Compass,
   download: Download,
   'file-text': FileText,
+  users: Users,
+  skill: Skill,
+  mcp: Mcp,
+  'list-tree': ListTree,
   home: Home,
   image: Image,
   layers: Layers,

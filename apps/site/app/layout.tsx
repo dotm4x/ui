@@ -19,6 +19,8 @@ export const metadata: Metadata = {
     template: '%s · dotm4x/ui',
   },
   description,
+  // Each page names its own address as the one to index.
+  alternates: { canonical: './' },
   openGraph: { siteName: 'dotm4x/ui', type: 'website', description },
   twitter: { card: 'summary_large_image' },
 }

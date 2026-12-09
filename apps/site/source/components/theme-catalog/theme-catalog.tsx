@@ -80,7 +80,7 @@ export function ThemeCard({ item, mode }: { item: CatalogTheme; mode: Mode }): R
             <a
               data-native
               aria-label={`Customize ${item.theme.name}`}
-              href={sitePath(`/themes/editor#theme=${encodeTheme(item.theme)}`)}
+              href={sitePath(`/playground#theme=${encodeTheme(item.theme)}`)}
             >
               <SquarePen />
             </a>
@@ -110,8 +110,8 @@ export function ThemeCatalog(): ReactElement {
           <p>A theme changes colors, type, corners, and motion. The components stay the same.</p>
         </div>
         <Button asChild>
-          <a data-native href={sitePath('/themes/editor')}>
-            Make your own
+          <a data-native href={sitePath('/playground')}>
+            Create your own theme
           </a>
         </Button>
       </header>

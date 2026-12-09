@@ -1,9 +1,7 @@
-export { createAnimatedIcon } from './create-animated-icon.js'
-export { createIcon } from './create-icon.js'
 export * from './generated.js'
-export { Icon } from './icon.js'
+export * from './hooks/index.js'
 export { iconMetadata, iconMetadataByName } from './metadata.generated.js'
-export { MorphIcon } from './morph-icon.js'
+export * from './primitives/index.js'
 export type {
   AnimatedIconComponent,
   AnimatedIconProps,
@@ -23,4 +21,3 @@ export type {
   IconTrack,
   MorphIconProps,
 } from './types.js'
-export { useIconAnimation } from './use-icon-animation.js'

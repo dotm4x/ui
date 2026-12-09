@@ -3,11 +3,11 @@ import { useState } from 'react'
 
 const steps = (
   <>
-    <Tour.Step target="#demo-tour-save" title="Guardar">
-      Guarda tu trabajo aquí.
+    <Tour.Step target="#demo-tour-save" title="Save">
+      Keep your work here.
     </Tour.Step>
-    <Tour.Step target="#demo-tour-send" title="Enviar">
-      Compártelo cuando esté listo.
+    <Tour.Step target="#demo-tour-send" title="Send">
+      Share it when it is ready.
     </Tour.Step>
   </>
 )
@@ -31,10 +31,10 @@ export default function Demo() {
           setOpen(true)
         }}
       >
-        {finished ? 'Repetir' : 'Empezar'}
+        {finished ? 'Replay' : 'Start'}
       </Button>
       <Tour
-        labels={{ back: 'Atrás', next: 'Siguiente', finish: 'Listo', skip: 'Saltar' }}
+        labels={{ back: 'Previous', next: 'Continue', finish: 'Got it', skip: 'Not now' }}
         open={open}
         spotlightPadding={12}
         step={step}

@@ -30,6 +30,13 @@ export interface DocumentationPage {
   treePath?: string | undefined
 }
 
+/** The part of a page that places it in the tree and the trail. */
+export interface NavigationPage {
+  frontmatter: Pick<DocumentationFrontmatter, 'title' | 'icon' | 'order' | 'status' | 'sidebar'>
+  path: DocumentationPage['path']
+  treePath?: DocumentationPage['treePath']
+}
+
 /** A node of the navigation tree. */
 export interface DocumentationNavigationNode {
   /** Stable identifier. It is the page path, or `<path>#overview` for an overview leaf. */

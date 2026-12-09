@@ -16,7 +16,7 @@ afterEach(cleanup)
 describe('SiteHeader', () => {
   it('opens the guides from Documentation, with the current one marked', async () => {
     const user = userEvent.setup()
-    render(<SiteHeader search={[]} />)
+    render(<SiteHeader />)
 
     await user.click(screen.getByRole('button', { name: 'Documentation' }))
 
@@ -29,7 +29,7 @@ describe('SiteHeader', () => {
 
   it('opens the categories from Components', async () => {
     const user = userEvent.setup()
-    render(<SiteHeader search={[]} />)
+    render(<SiteHeader />)
 
     await user.click(screen.getByRole('button', { name: 'Components' }))
 
@@ -37,5 +37,15 @@ describe('SiteHeader', () => {
       'href',
       '/documentation/components/overlays',
     )
+  })
+
+  it('gathers the playground and the themes under Create', async () => {
+    const user = userEvent.setup()
+    render(<SiteHeader />)
+
+    await user.click(screen.getByRole('button', { name: 'Create' }))
+
+    expect(await screen.findByRole('link', { name: /^Themes/ })).toHaveAttribute('href', '/themes')
+    expect(screen.getByRole('link', { name: /^Playground/ })).toHaveAttribute('href', '/playground')
   })
 })

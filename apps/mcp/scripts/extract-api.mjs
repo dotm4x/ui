@@ -15,7 +15,9 @@ export function extractApi(libraryRoot, { locations = false } = {}) {
     { ...ts.sys, onUnRecoverableConfigFileDiagnostic: () => {} },
   )
   // The package entry, and the components kept out of it for their optional dependencies.
-  const entries = ['index.ts', 'components/model-viewer/index.ts'].map((file) => join(source, file))
+  const entries = ['index.ts', 'components/content/model-viewer/index.ts'].map((file) =>
+    join(source, file),
+  )
   const program = ts.createProgram(entries, config.options)
   const checker = program.getTypeChecker()
   const roots = entries.map((entry) => checker.getSymbolAtLocation(program.getSourceFile(entry)))
@@ -147,7 +149,7 @@ export function extractApi(libraryRoot, { locations = false } = {}) {
 
     if (
       !(symbol.flags & ts.SymbolFlags.Value) ||
-      !/\/source\/(components|illustrations)\//.test(file)
+      !/\/source\/components\/(?!internal\/)/.test(file)
     ) {
       continue
     }

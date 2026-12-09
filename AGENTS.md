@@ -9,6 +9,6 @@
   could not be run or failures that remain.
 - Do not suppress type or lint errors as a shortcut; address their cause.
 - Do not add `Co-authored-by` trailers to commit messages.
-- Place tests under `tests/`, next to `source/`, mirroring it: `source/components/button/button.tsx`
-  is tested in `tests/components/button/button.test.tsx`. Add cases to the existing test file instead
+- Place tests under `tests/`, next to `source/`, mirroring it: `source/components/actions/button/button.tsx`
+  is tested in `tests/components/actions/button/button.test.tsx`. Add cases to the existing test file instead
   of creating redundant ones.

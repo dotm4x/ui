@@ -1,0 +1,203 @@
+import { forwardRef, useId, useMemo, useState } from 'react'
+
+import { CalendarRange, X } from '../../../icons/index.js'
+import { resolveLabelledBy } from '../../internal/helpers/resolve-labelled-by.js'
+import { useLocale } from '../../internal/i18n/context.js'
+import { useMessages } from '../../internal/i18n/messages.js'
+import { Popover } from '../../overlays/popover/popover.js'
+import { Calendar } from '../../selection/calendar/calendar.js'
+import { Field } from '../field/field.js'
+
+import { compareDays, emptyRange, isSpanOpen } from './helpers/range.js'
+import { messages } from './messages.js'
+import type { DateRange, DateRangePickerProps } from './types.js'
+
+import './date-range-picker.css'
+
+export type { DateRange, DateRangePickerProps } from './types.js'
+
+/**
+ * A date range field that opens a range {@link Calendar} in a {@link Popover}.
+ * The first click picks the start date and the second picks the end date. The
+ * range is reported and the calendar closes once both dates are chosen.
+ */
+export const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProps>(
+  function DateRangePicker(
+    {
+      value: valueProp,
+      defaultValue = emptyRange,
+      onValueChange,
+      open: openProp,
+      defaultOpen = false,
+      onOpenChange,
+      disabled = false,
+      readOnly = false,
+      clearable = false,
+      minDate,
+      maxDate,
+      isDateDisabled,
+      placeholder: placeholderProp,
+      locale: localeProp,
+      weekStartsOn,
+      formatDate,
+      className,
+      'aria-label': ariaLabel,
+      'aria-labelledby': ariaLabelledBy,
+      ...props
+    },
+    ref,
+  ) {
+    const providedLocale = useLocale()
+    const locale = localeProp ?? providedLocale
+    const text = useMessages(messages)
+    const placeholder = placeholderProp ?? text.selectRange
+
+    const labelId = useId()
+    const valueId = useId()
+    const [internalValue, setInternalValue] = useState(defaultValue)
+    const [internalOpen, setInternalOpen] = useState(defaultOpen)
+    const [pendingStart, setPendingStart] = useState<Date | null>(null)
+
+    const valueControlled = valueProp !== undefined
+    const value = valueControlled ? valueProp : internalValue
+    const interactive = !disabled && !readOnly
+    const openState = interactive && (openProp ?? internalOpen)
+
+    const formatter = useMemo(
+      () => new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }),
+      [locale],
+    )
+    const formatDay = (day: Date) => formatDate?.(day) ?? formatter.format(day)
+    const displayStart = pendingStart ?? value.start
+    const displayEnd = pendingStart ? null : value.end
+    const anchor = pendingStart ?? (value.end ? null : value.start)
+    const selection = pendingStart !== null || value.start !== null || value.end !== null
+
+    let displayText = placeholder
+
+    if (displayStart) {
+      displayText = displayEnd
+        ? `${formatDay(displayStart)} – ${formatDay(displayEnd)}`
+        : formatDay(displayStart)
+    }
+
+    const isBlocked = (day: Date) =>
+      (minDate !== undefined && compareDays(day, minDate) < 0) ||
+      (maxDate !== undefined && compareDays(day, maxDate) > 0) ||
+      isDateDisabled?.(day) === true
+
+    const setOpen = (nextOpen: boolean) => {
+      if (!interactive) {
+        return
+      }
+
+      if (!nextOpen) {
+        setPendingStart(null)
+      }
+
+      if (openProp === undefined) {
+        setInternalOpen(nextOpen)
+      }
+
+      onOpenChange?.(nextOpen)
+    }
+
+    const commit = (range: DateRange) => {
+      if (!valueControlled) {
+        setInternalValue(range)
+      }
+
+      setPendingStart(null)
+      onValueChange?.(range)
+    }
+
+    const handlePick = (day: Date) => {
+      if (anchor === null || compareDays(day, anchor) < 0 || !isSpanOpen(anchor, day, isBlocked)) {
+        setPendingStart(day)
+        return
+      }
+
+      commit({ start: anchor, end: day })
+      setOpen(false)
+    }
+
+    const handleClear = () => {
+      commit(emptyRange)
+    }
+
+    const classes = ['m4x-date-range-picker__trigger', className].filter(Boolean).join(' ')
+    const labelledBy = resolveLabelledBy(ariaLabel, ariaLabelledBy, labelId, valueId)
+
+    return (
+      <>
+        {ariaLabel && (
+          <span id={labelId} hidden>
+            {ariaLabel}
+          </span>
+        )}
+        <div className="m4x-date-range-picker">
+          <Popover open={openState} onOpenChange={setOpen}>
+            <Popover.Trigger>
+              <Field.Box
+                ref={ref}
+                className={classes}
+                render={
+                  <button
+                    {...props}
+                    disabled={disabled}
+                    aria-labelledby={labelledBy}
+                    data-readonly={readOnly || undefined}
+                    type="button"
+                  />
+                }
+              >
+                <span className="m4x-field__icon m4x-date-range-picker__icon" aria-hidden="true">
+                  <CalendarRange />
+                </span>
+                <span
+                  id={valueId}
+                  className="m4x-field__value m4x-date-range-picker__value"
+                  data-placeholder={selection ? undefined : ''}
+                >
+                  {displayStart && displayEnd ? (
+                    <>
+                      {formatDay(displayStart)}
+                      <span className="m4x-date-range-picker__separator">{' – '}</span>
+                      {formatDay(displayEnd)}
+                    </>
+                  ) : (
+                    displayText
+                  )}
+                </span>
+              </Field.Box>
+            </Popover.Trigger>
+            <Popover.Content aria-label={text.chooseRange} align="start">
+              <Calendar
+                value={null}
+                onValueChange={handlePick}
+                rangeStart={displayStart}
+                rangeEnd={displayEnd}
+                defaultMonth={displayStart ?? undefined}
+                minDate={minDate}
+                maxDate={maxDate}
+                isDateDisabled={isDateDisabled}
+                locale={locale}
+                weekStartsOn={weekStartsOn}
+              />
+            </Popover.Content>
+          </Popover>
+          {clearable && interactive && selection && (
+            <button
+              type="button"
+              className="m4x-date-range-picker__clear"
+              aria-label={text.clearRange}
+              onClick={handleClear}
+            >
+              <X aria-hidden="true" />
+            </button>
+          )}
+        </div>
+      </>
+    )
+  },
+)

@@ -4,10 +4,10 @@ export default function Demo() {
   return (
     <div style={{ display: 'grid', gap: 'var(--m4x-spacing-4)', width: 'min(100%, 22rem)' }}>
       <DatePicker
-        aria-label="Fecha en día laborable"
+        aria-label="Weekday date"
         isDateDisabled={(day) => day.getDay() === 0 || day.getDay() === 6}
-        locale="es"
-        placeholder="Elige un día laborable"
+        locale="en-GB"
+        placeholder="Pick a weekday"
       />
       <DatePicker readOnly aria-label="Read only" placeholder="Read only" />
       <DatePicker disabled aria-label="Disabled" placeholder="Disabled" />

@@ -1,4 +1,4 @@
-import { createAnimatedIcon } from '../../create-animated-icon.js'
+import { createAnimatedIcon } from '../../primitives/animated-icon/create-animated-icon.js'
 import { ownMotion } from '../../svg/chevrons-from-axis-horizontal/animation.js'
 import type { IconNode } from '../../types.js'
 

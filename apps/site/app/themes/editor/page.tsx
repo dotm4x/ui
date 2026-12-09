@@ -1,26 +1,24 @@
 import type { Metadata } from 'next'
 import type { ReactElement } from 'react'
 
-import { SiteHeader } from '#/components/site-header/index.ts'
-import { ThemeEditorSection } from '#/components/theme-editor/index.ts'
-import { loadDocumentation } from '#/documentation/pages.ts'
-import { searchGroups } from '#/documentation/search-entries.ts'
+import { sitePath } from '#/site-path.ts'
 
 export const metadata: Metadata = {
   title: 'Theme editor',
-  description: 'Build a theme for dotm4x/ui, see it on real components, and take its stylesheet.',
+  robots: { index: false, follow: true },
 }
 
-/** The theme editor takes the whole window: no sidebar and no footer. */
-export default async function Page(): Promise<ReactElement> {
-  const { pages } = await loadDocumentation()
+// The editor is part of the playground now. Links kept elsewhere carry their theme after `#`,
+// which a plain redirect would lose, so the page sends the whole address on.
+const move = `location.replace(${JSON.stringify(sitePath('/playground'))} + location.hash)`
 
+export default function Page(): ReactElement {
   return (
-    <>
-      <SiteHeader search={searchGroups(pages)} />
-      <main aria-label="Theme editor">
-        <ThemeEditorSection />
-      </main>
-    </>
+    <main>
+      <script>{move}</script>
+      <p>
+        The theme editor is now in the <a href={sitePath('/playground')}>playground</a>.
+      </p>
+    </main>
   )
 }

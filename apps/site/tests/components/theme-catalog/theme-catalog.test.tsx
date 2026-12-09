@@ -4,7 +4,7 @@ import { expect, it } from 'vitest'
 
 import { ThemeCard } from '../../../source/components/theme-catalog/theme-catalog.tsx'
 
-it('links Customize to the editor with the theme', () => {
+it('links Customize to the playground with the theme', () => {
   const item = catalog.find(({ theme }) => theme.name === 'ocean')
 
   if (!item) {
@@ -14,6 +14,6 @@ it('links Customize to the editor with the theme', () => {
   render(<ThemeCard item={item} mode="light" />)
 
   expect(screen.getByRole('link', { name: 'Customize ocean' }).getAttribute('href')).toMatch(
-    /^\/themes\/editor#theme=./,
+    /^\/playground#theme=./,
   )
 })

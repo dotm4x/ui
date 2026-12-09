@@ -15,19 +15,18 @@ import { Wordmark } from '#/components/logo/index.ts'
 import { ModeToggle } from '#/components/mode/index.ts'
 import { SiteSearch } from '#/components/site-search/index.ts'
 import { renderSidebarIcon } from '#/documentation/icons.tsx'
-import type { SearchGroup } from '#/documentation/search-entries.ts'
 import { sitePath } from '#/site-path.ts'
 
 import { useNarrow } from './use-narrow.ts'
 
 import './site-header.css'
 
-const links = [
+const links: { label: string; icon: string; href: string; also?: string }[] = [
   { label: 'Home', icon: 'home', href: '/' },
   { label: 'Documentation', icon: 'book', href: '/documentation' },
   { label: 'Components', icon: 'layout-grid', href: '/documentation/components' },
   { label: 'Icons', icon: 'shapes', href: '/documentation/icons' },
-  { label: 'Themes', icon: 'palette', href: '/themes' },
+  { label: 'Create', icon: 'square-pen', href: '/playground', also: '/themes' },
 ]
 
 interface Option {
@@ -39,8 +38,8 @@ interface Option {
 
 interface Panel {
   columns: { title: string; options: Option[] }[]
-  featured: { href: string; title: string; text: string; action: string; media: ReactElement }
-  footer: { href: string; label: string }
+  featured?: { href: string; title: string; text: string; action: string; media: ReactElement }
+  footer?: { href: string; label: string }
 }
 
 const option = (label: string, icon: string, path: string, text: string): Option => ({
@@ -68,9 +67,9 @@ const panels: { [href: string]: Panel | undefined } = {
       {
         title: 'Learn more',
         options: [
-          option('Agents', 'bot', '/agents', 'Connect your assistant with MCP.'),
+          option('Guidelines', 'book', '/guidelines', 'Principles, foundations, and patterns.'),
           option('Accessibility', 'accessibility', '/accessibility', 'Usable by everyone.'),
-          option('Changelog', 'clock', '/changelog', 'What changed, by version.'),
+          option('Agents', 'bot', '/agents', 'MCP server, skills, and llms.txt.'),
         ],
       },
     ],
@@ -78,7 +77,7 @@ const panels: { [href: string]: Panel | undefined } = {
       href: '/themes',
       title: 'Themes',
       text: 'Change the colors, corners, and type, and copy the result.',
-      action: 'Open the editor',
+      action: 'See the themes',
       media: <ComponentsDrawing animate={false} />,
     },
     footer: { href: '/documentation/installation', label: 'Get started' },
@@ -121,13 +120,30 @@ const panels: { [href: string]: Panel | undefined } = {
     },
     footer: { href: '/documentation/components', label: 'All components' },
   },
+  '/playground': {
+    columns: [
+      {
+        title: 'Make it yours',
+        options: [
+          {
+            label: 'Playground',
+            icon: 'square-pen',
+            href: '/playground',
+            text: 'Try the library with your own code.',
+          },
+          { label: 'Themes', icon: 'palette', href: '/themes', text: 'Ready looks to start from.' },
+        ],
+      },
+    ],
+  },
 }
 
 /** The link the visitor is in: the longest one that the path starts with. */
 function currentLink(pathname: string): string | undefined {
   return links
-    .filter(({ href }) => pathname === href || pathname.startsWith(`${href}/`))
-    .sort((a, b) => b.href.length - a.href.length)[0]?.href
+    .flatMap(({ href, also }) => [href, ...(also ? [also] : [])].map((path) => ({ href, path })))
+    .filter(({ path }) => pathname === path || pathname.startsWith(`${path}/`))
+    .sort((a, b) => b.path.length - a.path.length)[0]?.href
 }
 
 /** The inside of a panel: its columns, the card beside them, and the link under them. */
@@ -153,7 +169,7 @@ function SitePanel({
             {options.map(({ label, icon, href, text }) => (
               <NavigationMenu.Link
                 key={href}
-                className={href === featured.href ? 'site-header__promoted' : undefined}
+                className={href === featured?.href ? 'site-header__promoted' : undefined}
                 href={sitePath(href)}
                 active={pathname === href}
                 icon={renderSidebarIcon(icon)}
@@ -166,37 +182,37 @@ function SitePanel({
           </NavigationMenu.Group>
         ))}
       </NavigationMenu.Columns>
-      <NavigationMenu.Aside>
-        <NavigationMenu.Featured
-          href={sitePath(featured.href)}
-          media={featured.media}
-          description={featured.text}
-          action={featured.action}
-          closeOnClick
-        >
-          {featured.title}
-        </NavigationMenu.Featured>
-      </NavigationMenu.Aside>
-      <NavigationMenu.Footer>
-        <NavigationMenu.Link href={sitePath(footer.href)} closeOnClick>
-          {footer.label}
-        </NavigationMenu.Link>
-      </NavigationMenu.Footer>
+      {featured && (
+        <NavigationMenu.Aside>
+          <NavigationMenu.Featured
+            href={sitePath(featured.href)}
+            media={featured.media}
+            description={featured.text}
+            action={featured.action}
+            closeOnClick
+          >
+            {featured.title}
+          </NavigationMenu.Featured>
+        </NavigationMenu.Aside>
+      )}
+      {footer && (
+        <NavigationMenu.Footer>
+          <NavigationMenu.Link href={sitePath(footer.href)} closeOnClick>
+            {footer.label}
+          </NavigationMenu.Link>
+        </NavigationMenu.Footer>
+      )}
     </NavigationMenu.Content>
   )
 }
 
-export interface SiteHeaderProps {
-  search: readonly SearchGroup[]
-}
-
 /** The header of every page. It collapses its links into a panel on narrow screens. */
-export function SiteHeader({ search }: SiteHeaderProps): ReactElement {
+export function SiteHeader(): ReactElement {
   const pathname = usePathname()
   const current = currentLink(pathname)
   const narrow = useNarrow()
-  // The bar at the bottom takes over the links there; the editor keeps its menu.
-  const bottomBar = narrow && pathname !== '/themes/editor'
+  // The bar at the bottom takes over the links there; the playground keeps its menu.
+  const bottomBar = narrow && pathname !== '/playground'
 
   return (
     <>
@@ -234,7 +250,7 @@ export function SiteHeader({ search }: SiteHeaderProps): ReactElement {
           </Header.NavigationMenu>
         )}
         <div className="site-header__actions">
-          <SiteSearch groups={search} />
+          <SiteSearch />
           <Button asChild variant="ghost" size="icon">
             <a aria-label="dotm4x/ui on GitHub" href="https://github.com/dotm4x/ui">
               <Github size={20} />

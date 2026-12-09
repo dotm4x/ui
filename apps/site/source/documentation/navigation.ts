@@ -2,7 +2,7 @@ import type {
   DocumentationBreadcrumb,
   DocumentationNavigationNode,
   DocumentationNeighbour,
-  DocumentationPage,
+  NavigationPage,
 } from './types.ts'
 
 const rootPath = '/documentation'
@@ -11,7 +11,7 @@ interface TrieNode {
   segment: string
   path: string
   children: Map<string, TrieNode>
-  page?: DocumentationPage | undefined
+  page?: NavigationPage | undefined
 }
 
 function segmentsOf(path: string): string[] {
@@ -28,7 +28,7 @@ function createTrieNode(segment: string, path: string): TrieNode {
   return { segment, path, children: new Map() }
 }
 
-function insert(root: TrieNode, page: DocumentationPage): void {
+function insert(root: TrieNode, page: NavigationPage): void {
   let node = root
 
   for (const segment of segmentsOf(page.treePath ?? page.path)) {
@@ -96,7 +96,7 @@ function toNode(trie: TrieNode, orders: Map<string, number>): DocumentationNavig
  * section that also has a page of its own gets an `Overview` leaf first, so
  * a row never toggles and navigates at once.
  */
-export function buildNavigationTree(pages: DocumentationPage[]): DocumentationNavigationNode[] {
+export function buildNavigationTree(pages: NavigationPage[]): DocumentationNavigationNode[] {
   const root = createTrieNode('', rootPath)
   const orders = new Map<string, number>()
   const visible = pages.filter((page) => page.frontmatter.sidebar !== false)
@@ -176,10 +176,7 @@ export function getNeighbours(
 }
 
 /** Lists the trail from the documentation root to a page. */
-export function getBreadcrumbs(
-  pages: DocumentationPage[],
-  path: string,
-): DocumentationBreadcrumb[] {
+export function getBreadcrumbs(pages: NavigationPage[], path: string): DocumentationBreadcrumb[] {
   const trail: DocumentationBreadcrumb[] = [{ label: 'Documentation', href: rootPath }]
   const placed = pages.find((page) => page.path === path)?.treePath ?? path
   let current = rootPath

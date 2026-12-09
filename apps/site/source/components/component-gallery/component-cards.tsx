@@ -3,6 +3,7 @@
 import { ChoiceGrid } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
+import { ComponentSketch, sketches } from '#/components/component-sketches/index.ts'
 import { sitePath } from '#/site-path.ts'
 
 import { ComponentPreview } from './component-preview.tsx'
@@ -26,7 +27,12 @@ export function ComponentCards({
     <ChoiceGrid aria-labelledby={labelledBy} className="component-gallery" minItemWidth="14rem">
       {cards.map(({ path, title, directory, file }) => (
         <ChoiceGrid.Item key={path} aria-label={title} href={sitePath(path)}>
-          <ComponentPreview directory={directory} file={file} />
+          {/* The illustrations are drawings already, so they show themselves. */}
+          {sketches[path.slice(path.lastIndexOf('/') + 1)] ? (
+            <ComponentSketch name={path.slice(path.lastIndexOf('/') + 1)} />
+          ) : (
+            <ComponentPreview directory={directory} file={file} />
+          )}
           <ChoiceGrid.Title>{title}</ChoiceGrid.Title>
         </ChoiceGrid.Item>
       ))}

@@ -46,9 +46,9 @@ Public components compose through public APIs. They never depend on another comp
   context, internal types—is private to that component.
 - Keep external interaction primitives, when used, behind a component-owned wrapper. Do not expose
   their props, state, or types as the public API.
-- Place code shared by two or more components in `source/internal/`; keep component-specific code
+- Place code shared by two or more components in `source/components/internal/`; keep component-specific code
   inside the component folder. Do not create a third location for the same concern.
-- Inside `source/internal/`, shared functions and hooks (class joining, behavior shared by native
+- Inside `source/components/internal/`, shared functions and hooks (class joining, behavior shared by native
   inputs) go in `helpers/`, and shared presentational pieces that render markup and own a
   stylesheet (the required marker) go in `primitives/{name}/`. Internal code follows the component
   rules: kebab-case files, no barrels, and no export from the package entry.
@@ -117,9 +117,7 @@ or coordinated state. Do not recreate that behavior by hand.
 ```text
 packages/ui/
 ├── source/
-│   ├── components/        # public components
-│   ├── illustrations/     # drawings and the primitive they are made with
-│   ├── internal/          # code shared by two or more components
+│   ├── components/        # public components, by the group of their documentation page
 │   │   ├── helpers/       # shared functions and hooks
 │   │   └── primitives/    # shared presentational pieces with their own styles
 │   ├── styles/            # stylesheet entry, fonts, tokens, and system stories
@@ -131,10 +129,13 @@ packages/ui/
 └── package.json
 ```
 
-Use `source/components/{component}/` for a public component:
+Use `source/components/{group}/{component}/` for a public component. The group is the one of its
+documentation page, such as `actions` or `fields`. `components/illustrations/` holds the drawings and
+`components/internal/` what two or more components share. A new component is exported by the
+`index.ts` of its group, and the groups by `components/index.ts`:
 
 ```text
-source/components/{component}/
+source/components/{group}/{component}/
 ├── {component}.tsx
 ├── {component}.css
 ├── {component}.stories.tsx
@@ -147,12 +148,12 @@ source/components/{component}/
 ```
 
 Tests live under `tests/`, which mirrors `source/`: a component at
-`source/components/button/button.tsx` has its tests at `tests/components/button/button.test.tsx`.
+`source/components/actions/button/button.tsx` has its tests at `tests/components/actions/button/button.test.tsx`.
 
 - Only create files the component needs.
 - Keep implementation, stylesheet, story, and public entry at the component root.
 - Split only along a real boundary. Never split by line count.
-- Keep public components in `source/components`; keep shared internal code in `source/internal`.
+- Keep public components in `source/components`; keep shared internal code in `source/components/internal`.
 - Do not add barrels inside `parts/`, `helpers/`, or `hooks/`.
 - Re-export public types from the component's `index.ts` to avoid cycles.
 
@@ -190,7 +191,7 @@ Follow the workspace naming rules. Package-specific names follow the same conven
 
 ## Styles and tokens
 
-The one exception is the character of `Avatar` (`components/avatar/character/`): it is somebody's
+The one exception is the character of `Avatar` (`components/content/avatar/character/`): it is somebody's
 identity, so its colors, shapes, and timings are fixed on purpose and no theme changes them.
 
 The styles in `source/styles/` implement the guidelines and are the only source of values.
@@ -220,7 +221,7 @@ The styles in `source/styles/` implement the guidelines and are the only source 
 ### Current and hovered
 
 - Only hover and highlight paint a background. The current or chosen item is marked without one:
-  text weight and the sliding marker (`internal/primitives/current-rail`) or a ring.
+  text weight and the sliding marker (`components/internal/primitives/current-rail`) or a ring.
 - `AnimatedHighlight` goes inside the element that scrolls, so it moves and clips with its items.
 - Do not add scroll snapping to lists that people scroll with a wheel.
 
@@ -242,7 +243,8 @@ Icons live in `source/icons` and are exported from the package entry. They belon
 the component that first needed them.
 
 - Add an icon as `source/icons/svg/{name}/icon.svg` plus an `icon.json` that satisfies
-  `source/icons/metadata.schema.json`. That pair is the only source: the React components, the
+  `source/icons/metadata.schema.json`. The code behind the set is in `source/icons/primitives/`,
+  `hooks/`, `helpers/`, and `stories/`. That pair is the only source: the React components, the
   barrel, and the metadata module are generated from it.
 - Every icon is a micro-interaction: its parts move, each doing what it is. The head of an arrow
   leads its shaft, a lock drops its shackle, a mark (plus, minus, check, cross) answers inside its
@@ -281,8 +283,8 @@ Vite.
 
 ### Location and shape
 
-- Component stories live at `source/components/{component}/{component}.stories.tsx`.
-- Foundation and system reference stories may live under `source/styles/`.
+- Component stories live at `source/components/{group}/{component}/{component}.stories.tsx`.
+- Foundation and system reference stories may live under `source/styles/stories/`.
 - Use CSF and `satisfies Meta<typeof Component>` for component stories.
 - Add `tags: ['autodocs']` to component metadata.
 - Provide `args` and `argTypes` for meaningful public props. Do not expose private props.
@@ -495,7 +497,8 @@ and reaches `main` through a pull request.
    choose `patch` for a fix or `minor` for something new, write one line for whoever uses the
    library, and commit the file with the change.
 2. To release, run `pnpm release:version` on `develop`. It sets the next `version`, writes
-   [CHANGELOG.md](./CHANGELOG.md), and marks the changesets as released. Commit and push the result.
+   [CHANGELOG.md](./CHANGELOG.md), marks the changesets as released, and refreshes the contributors of the
+   credits page from GitHub. Commit and push the result.
 3. Open a pull request from `develop` to `main` and merge it once the checks pass.
 
 The merge runs [publish.yml](../../.github/workflows/publish.yml). When npm does not have the
@@ -505,9 +508,7 @@ publishing, so the repository holds no npm token, and it does nothing unless the
 `PUBLISH_ENABLED` is `true`.
 
 4. Once npm serves the version, run `pnpm release:github`. It tags the commit `v<version>` and
-   creates the GitHub release from the CHANGELOG. It needs `gh` signed in as a repository admin.
-   The ruleset "Protect release tags" must let that admin create `v*` tags: without a bypass for
-   administrators the command is refused.
+   creates the GitHub release from the CHANGELOG. It needs `gh` signed in with write access.
 
 The merge also deploys the site and the MCP server. A change outside `packages/ui` needs no
 changeset: it is deployed, and nothing is published.

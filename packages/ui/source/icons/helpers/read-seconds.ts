@@ -1,4 +1,4 @@
-import { readDuration } from '../../internal/helpers/read-duration.js'
+import { readDuration } from '../../components/internal/helpers/read-duration.js'
 
 /** A duration token in seconds, as the element sees it, or the fallback without styles. */
 export function readSeconds(element: Element, token: string, fallback: number): number {
