@@ -1,16 +1,50 @@
 @layer m4x {
   .m4x-tilt-effect {
     display: inline-block;
-    perspective: 40rem;
+    /* Near enough that the far side visibly shrinks. */
+    perspective: 32rem;
   }
 
+  /* From -1 to 1 across the box, so the edges tip by the whole of `max`. */
   .m4x-tilt-effect__content {
-    transition: transform var(--m4x-duration-fast) var(--m4x-easing-standard);
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform var(--m4x-duration-enter) var(--m4x-easing-spring);
+  }
+
+  .m4x-tilt-effect__content[data-tilting] {
+    transform: rotateX(calc(var(--_max) * var(--_y) * -1)) rotateY(calc(var(--_max) * var(--_x)))
+      scale3d(1.05, 1.05, 1.05);
+    transition-duration: var(--m4x-duration-fast);
+    transition-timing-function: var(--m4x-easing-standard);
+  }
+
+  /* What is inside the surface stands over it, and shifts against it as it tips. */
+  .m4x-tilt-effect__content > * {
+    transform-style: preserve-3d;
+    transition: box-shadow var(--m4x-duration-enter) var(--m4x-easing-standard);
+  }
+
+  .m4x-tilt-effect__content > * > * {
+    transition: transform var(--m4x-duration-enter) var(--m4x-easing-spring);
+  }
+
+  .m4x-tilt-effect__content[data-tilting] > * > * {
+    transform: translateZ(1.5rem);
+  }
+
+  /* The shadow falls on the side that rises. */
+  .m4x-tilt-effect__content[data-tilting] > * {
+    box-shadow: calc(var(--_x) * 1.25rem) calc(var(--_y) * 1.25rem + 1.5rem) 2.5rem -0.75rem
+      color-mix(in srgb, var(--m4x-color-mask) 40%, transparent);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .m4x-tilt-effect__content {
-      transform: none !important;
+    .m4x-tilt-effect__content,
+    .m4x-tilt-effect__content[data-tilting],
+    .m4x-tilt-effect__content[data-tilting] > * > * {
+      transform: none;
+      transition: none;
     }
   }
 }

@@ -4,7 +4,7 @@ import type { ComponentPropsWithoutRef } from 'react'
 export type TiltEffectProps = ComponentPropsWithoutRef<'div'> & {
   /**
    * The furthest it tips, in degrees.
-   * @default 12
+   * @default 18
    */
   max?: number | undefined
 }
