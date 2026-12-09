@@ -138,14 +138,14 @@ export default function IconGallery({
                 </ChoiceGrid.Item>
               ) : (
                 <ChoiceGrid.Item
-                  asChild
+                  render={
+                    <Link href={`/documentation/icons/${entry.name}`} title={entry.description} />
+                  }
                   className="icon-gallery__item"
                   data-icon-hover=""
                   key={entry.name}
                 >
-                  <Link href={`/documentation/icons/${entry.name}`} title={entry.description}>
-                    {content}
-                  </Link>
+                  {content}
                 </ChoiceGrid.Item>
               )
             })}

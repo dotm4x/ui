@@ -51,14 +51,18 @@ export function ThemeDetail({ name }: { name: string }): ReactElement | null {
           </div>
         </div>
         <div className="theme-detail__row">
-          <Button asChild size="icon" variant="outline">
-            <a
-              data-native
-              aria-label={`Customize ${theme.name}`}
-              href={sitePath(`/playground#theme=${encodeTheme(theme)}`)}
-            >
-              <SquarePen />
-            </a>
+          <Button
+            render={
+              <a
+                data-native
+                aria-label={`Customize ${theme.name}`}
+                href={sitePath(`/playground#theme=${encodeTheme(theme)}`)}
+              />
+            }
+            size="icon"
+            variant="outline"
+          >
+            <SquarePen />
           </Button>
           {css !== '' && <CopyButton label="Copy" size="medium" value={css} variant="primary" />}
         </div>

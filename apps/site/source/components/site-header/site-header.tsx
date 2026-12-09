@@ -251,10 +251,12 @@ export function SiteHeader(): ReactElement {
         )}
         <div className="site-header__actions">
           <SiteSearch />
-          <Button asChild variant="ghost" size="icon">
-            <a aria-label="dotm4x/ui on GitHub" href="https://github.com/dotm4x/ui">
-              <Github size={20} />
-            </a>
+          <Button
+            render={<a aria-label="dotm4x/ui on GitHub" href="https://github.com/dotm4x/ui" />}
+            variant="ghost"
+            size="icon"
+          >
+            <Github size={20} />
           </Button>
           <ModeToggle />
         </div>

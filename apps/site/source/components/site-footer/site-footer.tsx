@@ -52,8 +52,8 @@ export function SiteFooter(): ReactElement {
             <Wordmark />
           </span>
           <p className="site-footer__slogan">A design system you can make your own.</p>
-          <Button asChild size="small">
-            <a href={sitePath('/documentation/installation')}>Get started</a>
+          <Button render={<a href={sitePath('/documentation/installation')} />} size="small">
+            Get started
           </Button>
         </Footer.Brand>
         {sections.map(({ heading, links }) => (

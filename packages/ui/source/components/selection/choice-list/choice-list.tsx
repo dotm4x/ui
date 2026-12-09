@@ -38,18 +38,18 @@ const Root = forwardRef<HTMLDivElement, ChoiceListProps>(function ChoiceList(
 })
 
 const Item = forwardRef<HTMLButtonElement, ChoiceListItemProps>(function ChoiceListItem(
-  { asChild, children, className, href, ...props },
+  { render, children, className, href, ...props },
   ref,
 ) {
   return (
     <ChoiceGrid.Item
       {...props}
       ref={ref}
-      asChild={asChild}
+      render={render}
       href={href}
       className={classNames('m4x-choice-list__item', className)}
     >
-      {asChild ? (
+      {render ? (
         children
       ) : (
         <>

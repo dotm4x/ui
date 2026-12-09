@@ -72,7 +72,7 @@
     /* The danger color is pale in dark mode, too pale to carry white. */
     --_fill: oklch(from var(--m4x-color-danger) 0.58 min(calc(c * 1.8), 0.22) h);
 
-    color: #fff;
+    color: var(--m4x-color-on-danger);
   }
 
   .m4x-button--primary:hover:not(:disabled),

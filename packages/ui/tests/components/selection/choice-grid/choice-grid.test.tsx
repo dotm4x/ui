@@ -104,14 +104,12 @@ describe('ChoiceGrid links', () => {
     expect(link.parentElement).toHaveAttribute('data-highlighted')
   })
 
-  it('makes the only child the card with asChild', () => {
+  it('makes the element of `render` the card, with the item as its content', () => {
     const press = vi.fn()
     render(
       <ChoiceGrid aria-label="Icons">
-        <ChoiceGrid.Item asChild onClick={press}>
-          <a className="own" href="#activity">
-            activity
-          </a>
+        <ChoiceGrid.Item render={<a className="own" href="#activity" />} onClick={press}>
+          activity
         </ChoiceGrid.Item>
       </ChoiceGrid>,
     )

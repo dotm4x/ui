@@ -106,12 +106,8 @@ describe('Button', () => {
     expect(screen.getByRole('button', { name: 'Continue to checkout' })).toBeInTheDocument()
   })
 
-  it('supports asChild to render custom elements like links', () => {
-    render(
-      <Button asChild variant="outline">
-        <a href="https://github.com">GitHub</a>
-      </Button>,
-    )
+  it('renders the element of `render` with the button styles and content', () => {
+    render(<Button render={<a href="https://github.com" />} variant="outline" children="GitHub" />)
 
     const link = screen.getByRole('link', { name: 'GitHub' })
     expect(link).toBeInTheDocument()

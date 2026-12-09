@@ -76,14 +76,18 @@ export function ThemeCard({ item, mode }: { item: CatalogTheme; mode: Mode }): R
           ))}
         </div>
         <div className="theme-catalog__row">
-          <Button asChild size="icon-small" variant="outline">
-            <a
-              data-native
-              aria-label={`Customize ${item.theme.name}`}
-              href={sitePath(`/playground#theme=${encodeTheme(item.theme)}`)}
-            >
-              <SquarePen />
-            </a>
+          <Button
+            render={
+              <a
+                data-native
+                aria-label={`Customize ${item.theme.name}`}
+                href={sitePath(`/playground#theme=${encodeTheme(item.theme)}`)}
+              />
+            }
+            size="icon-small"
+            variant="outline"
+          >
+            <SquarePen />
           </Button>
           {/* dotm4x/ui itself changes nothing, so it has no stylesheet to take. */}
           {toCss(item.theme) !== '' && (
@@ -109,10 +113,8 @@ export function ThemeCatalog(): ReactElement {
           <h1>Themes</h1>
           <p>A theme changes colors, type, corners, and motion. The components stay the same.</p>
         </div>
-        <Button asChild>
-          <a data-native href={sitePath('/playground')}>
-            Create your own theme
-          </a>
+        <Button render={<a data-native href={sitePath('/playground')} />}>
+          Create your own theme
         </Button>
       </header>
 
