@@ -170,6 +170,16 @@ describe('Command filtering and navigation', () => {
     expect(onSelect).not.toHaveBeenCalled()
   })
 
+  it('reports the chosen item to onItemSelect', async () => {
+    const onSelect = vi.fn()
+    const onItemSelect = vi.fn<(item: CommandItem) => void>()
+    render(<Command items={createItems(onSelect)} onItemSelect={onItemSelect} />)
+    await userEvent.type(screen.getByRole('combobox'), 'new')
+    await userEvent.keyboard('{ArrowDown}{Enter}')
+    expect(onItemSelect).toHaveBeenCalledOnce()
+    expect(onItemSelect.mock.calls[0]?.[0]).toMatchObject({ value: 'new-note' })
+  })
+
   it('selects the highlighted item with Enter exactly once', async () => {
     const onSelect = vi.fn()
     render(<Command items={createItems(onSelect)} />)

@@ -22,9 +22,7 @@ export function NotFound(): ReactElement {
           The page you are looking for does not exist.
         </Illustration.Description>
         <Illustration.Actions>
-          <Button asChild>
-            <a href={sitePath('/documentation')}>Go to the documentation</a>
-          </Button>
+          <Button render={<a href={sitePath('/documentation')} />}>Go to the documentation</Button>
         </Illustration.Actions>
       </Illustration>
     </main>

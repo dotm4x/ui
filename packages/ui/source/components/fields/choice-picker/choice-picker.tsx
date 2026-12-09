@@ -1,12 +1,12 @@
 import { type ForwardedRef, forwardRef, Fragment, type ReactElement, useId, useState } from 'react'
 
 import { ChevronDown } from '../../../icons/index.js'
-import { Button } from '../../actions/button/button.js'
+import { Button } from '../../actions/button/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import { useMessages } from '../../internal/i18n/messages.js'
-import { Tabs } from '../../navigation/tabs/tabs.js'
-import { Dialog } from '../../overlays/dialog/dialog.js'
-import { ChoiceGrid } from '../../selection/choice-grid/choice-grid.js'
+import { Tabs } from '../../navigation/tabs/index.js'
+import { Dialog } from '../../overlays/dialog/index.js'
+import { ChoiceGrid } from '../../selection/choice-grid/index.js'
 import { Field } from '../field/field.js'
 
 import { messages } from './messages.js'

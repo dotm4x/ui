@@ -9,9 +9,7 @@ export function Action({ href, children }: { href: string; children: ReactNode }
   return (
     // In its own block, so the button keeps the width of its label at the start of the text.
     <div>
-      <Button asChild>
-        <Link href={href}>{children}</Link>
-      </Button>
+      <Button render={<Link href={href} />}>{children}</Button>
     </div>
   )
 }

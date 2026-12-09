@@ -1,8 +1,8 @@
 import { EmojiPicker as Frimousse } from 'frimousse'
 import { type ReactElement, useState } from 'react'
 
-import { Button } from '../../actions/button/button.js'
-import { Popover } from '../../overlays/popover/popover.js'
+import { Button } from '../../actions/button/index.js'
+import { Popover } from '../../overlays/popover/index.js'
 
 import type { EmojiGridLabels, EmojiSkinTone } from './types.js'
 

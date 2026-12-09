@@ -1,12 +1,10 @@
 import { motion, useReducedMotion } from 'motion/react'
 import {
-  Children,
   type ElementType,
   forwardRef,
   isValidElement,
   type MouseEvent,
   type ReactElement,
-  type ReactNode,
 } from 'react'
 
 import { springInteractive } from '../../../styles/motion.js'
@@ -27,7 +25,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     variant = 'primary',
     size = 'medium',
     disabled = false,
-    asChild = false,
+    render,
     className,
     children,
     whileHover,
@@ -45,40 +43,36 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     .filter(Boolean)
     .join(' ')
 
-  if (asChild && isValidElement(children)) {
-    const child = Children.only(children) as ReactElement<{ [key: string]: unknown }>
-    const MotionComponent = getMotionComponent(child.type as ElementType)
-    const childProps = child.props
+  if (isValidElement(render)) {
+    const element = render as ReactElement<{ [key: string]: unknown }>
+    const Component = getMotionComponent(element.type as ElementType)
+    const elementProps = element.props
 
-    const mergedClassName = [classes, childProps.className as string | undefined]
+    const mergedClassName = [classes, elementProps.className as string | undefined]
       .filter(Boolean)
       .join(' ')
 
-    const handleChildClick = childProps.onClick as ((event: MouseEvent) => void) | undefined
+    const handleElementClick = elementProps.onClick as ((event: MouseEvent) => void) | undefined
     const handlePropsClick = (props as { onClick?: (event: MouseEvent) => void }).onClick
-
-    const motionAndHtmlProps = { ...props }
-
-    const Component = MotionComponent
 
     return (
       <Component
         // The icon moves on a press, not as the pointer passes.
-        {...motionAndHtmlProps}
-        {...childProps}
-        // The child keeps its own ref when the button was given none.
-        ref={ref ?? (childProps.ref as typeof ref)}
-        aria-disabled={disabled ? true : (childProps['aria-disabled'] as boolean | undefined)}
+        {...props}
+        {...elementProps}
+        // The rendered element keeps its own ref when the button was given none.
+        ref={ref ?? (elementProps.ref as typeof ref)}
+        aria-disabled={disabled ? true : (elementProps['aria-disabled'] as boolean | undefined)}
         className={mergedClassName}
         whileHover={motionDisabled ? undefined : whileHover}
         whileTap={motionDisabled ? undefined : whileTap}
         transition={transition ?? springInteractive}
         onClick={(event: MouseEvent) => {
-          handleChildClick?.(event)
+          handleElementClick?.(event)
           handlePropsClick?.(event)
         }}
       >
-        <span className="m4x-button__content">{childProps.children as ReactNode}</span>
+        <span className="m4x-button__content">{children}</span>
       </Component>
     )
   }

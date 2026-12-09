@@ -103,21 +103,22 @@ export function PageActions({
       </ControlGroup>
       {previous && (
         <Button
-          asChild
+          render={<a href={sitePath(previous.href)} />}
           size="icon-small"
           variant="outline"
           aria-label={`Previous page: ${previous.label}`}
         >
-          <a href={sitePath(previous.href)}>
-            <ArrowLeft />
-          </a>
+          <ArrowLeft />
         </Button>
       )}
       {next && (
-        <Button asChild size="icon-small" variant="outline" aria-label={`Next page: ${next.label}`}>
-          <a href={sitePath(next.href)}>
-            <ArrowRight />
-          </a>
+        <Button
+          render={<a href={sitePath(next.href)} />}
+          size="icon-small"
+          variant="outline"
+          aria-label={`Next page: ${next.label}`}
+        >
+          <ArrowRight />
         </Button>
       )}
     </div>

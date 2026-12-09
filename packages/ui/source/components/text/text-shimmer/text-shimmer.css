@@ -9,7 +9,7 @@
       0 0 / 250% 100%;
     background-clip: text;
     color: transparent;
-    animation: m4x-text-shimmer 2.2s linear infinite;
+    animation: m4x-text-shimmer var(--m4x-duration-loop-steady) linear infinite;
   }
 
   @keyframes m4x-text-shimmer {

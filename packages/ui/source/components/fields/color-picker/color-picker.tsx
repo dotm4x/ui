@@ -1,8 +1,8 @@
 import { type ButtonHTMLAttributes, forwardRef, type ReactNode, useId, useState } from 'react'
 
-import { ColorSwatch } from '../../content/color-swatch/color-swatch.js'
+import { ColorSwatch } from '../../content/color-swatch/index.js'
 import { useMessages } from '../../internal/i18n/messages.js'
-import { Popover } from '../../overlays/popover/popover.js'
+import { Popover } from '../../overlays/popover/index.js'
 import { ColorPanel } from '../color-panel/color-panel.js'
 import type { ColorFormat } from '../color-panel/types.js'
 import { Field } from '../field/field.js'

@@ -16,8 +16,15 @@ export function FieldRoot({ className, ...props }: FieldRootProps): ReactElement
   return <BaseField.Root {...props} className={classNames('m4x-field', className)} />
 }
 
-export function FieldLabel({ className, ...props }: FieldLabelProps): ReactElement {
-  return <BaseField.Label {...props} className={classNames('m4x-field__label', className)} />
+export function FieldLabel({ className, render, ...props }: FieldLabelProps): ReactElement {
+  // A rendered element is not a native label, so the label stops being one too.
+  return (
+    <BaseField.Label
+      {...props}
+      {...(render && { render, nativeLabel: false })}
+      className={classNames('m4x-field__label', className)}
+    />
+  )
 }
 
 export function FieldControl({ className, ...props }: FieldControlProps): ReactElement {

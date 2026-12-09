@@ -1,7 +1,7 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 
 /** Size of the page controls. */
-export type PaginationSize = 'small' | 'medium'
+export type PaginationSize = 'small' | 'medium' | 'large'
 
 /** Props for the {@link Pagination} root, rendered as a navigation landmark. */
 export type PaginationProps = Omit<ComponentPropsWithoutRef<'nav'>, 'children'> & {

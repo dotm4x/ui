@@ -26,6 +26,12 @@
     font-size: var(--m4x-font-size-xs);
   }
 
+  .m4x-badge--large {
+    block-size: 1.75rem;
+    padding: 0 var(--m4x-spacing-3);
+    font-size: var(--m4x-font-size-sm);
+  }
+
   .m4x-badge > :where(svg) {
     width: 0.75rem;
     height: 0.75rem;

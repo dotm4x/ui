@@ -128,7 +128,7 @@ const Editor = forwardRef<HTMLDivElement, RichTextEditorProps>(function RichText
     >
       <LexicalExtensionComposer contentEditable={null} extension={extension}>
         {label && (
-          <Field.Label id={labelId} nativeLabel={false} render={<div />}>
+          <Field.Label id={labelId} render={<div />}>
             {label}
           </Field.Label>
         )}

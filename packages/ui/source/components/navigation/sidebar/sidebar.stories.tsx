@@ -30,9 +30,15 @@ export default meta
 
 type StoryCase = StoryObj<typeof meta>
 
-function SidebarExample({ defaultOpen = true }: { defaultOpen?: boolean }) {
+function SidebarExample({
+  defaultOpen = true,
+  overlay = false,
+}: {
+  defaultOpen?: boolean
+  overlay?: boolean
+}) {
   return (
-    <Sidebar defaultOpen={defaultOpen}>
+    <Sidebar defaultOpen={defaultOpen} overlay={overlay}>
       <Sidebar.Header>
         <Sidebar.Brand icon={<Box aria-hidden="true" />}>One</Sidebar.Brand>
       </Sidebar.Header>
@@ -129,6 +135,18 @@ export const Default: StoryCase = {
       description: {
         story:
           'A composed sidebar with grouped navigation, a nested project list, and a user footer.',
+      },
+    },
+  },
+}
+
+export const Overlay: StoryCase = {
+  render: () => <SidebarExample overlay />,
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'The expanded sidebar floats over the page. The page keeps room for the collapsed rail, so toggling never moves the content.',
       },
     },
   },

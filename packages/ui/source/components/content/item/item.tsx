@@ -18,7 +18,7 @@ export type ItemRootProps = HTMLAttributes<HTMLElement> & {
    * Defaults to `medium`.
    * @default `'medium'`
    */
-  size?: 'small' | 'medium' | undefined
+  size?: 'small' | 'medium' | 'large' | undefined
   /** Element to render instead of a `div`, such as a link that makes the whole item go somewhere. */
   render?: ReactElement | undefined
 }

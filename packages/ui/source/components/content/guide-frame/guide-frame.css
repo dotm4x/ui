@@ -104,7 +104,7 @@
   /* Drawn in: each line grows from its start once the frame is seen. */
   .m4x-guide-frame[data-animate='draw'] > .m4x-guide-frame__line {
     transform-origin: top left;
-    transition: scale 0.9s var(--m4x-easing-standard);
+    transition: scale var(--m4x-duration-slow) var(--m4x-easing-standard);
   }
 
   .m4x-guide-frame[data-animate='draw']:not([data-seen]) > .m4x-guide-frame__line--horizontal {
@@ -123,12 +123,12 @@
     width: 30%;
     background: linear-gradient(90deg, transparent, var(--m4x-color-info), transparent);
     translate: -100% 0;
-    animation: m4x-guide-frame-beam 5s ease-in-out infinite;
+    animation: m4x-guide-frame-beam var(--m4x-duration-loop-slow) ease-in-out infinite;
   }
 
   /* Every other line a moment later, so they do not march together. */
   .m4x-guide-frame[data-animate='beam'] > .m4x-guide-frame__line--horizontal[data-end]::after {
-    animation-delay: 2.5s;
+    animation-delay: var(--m4x-duration-loop-steady);
   }
 
   @keyframes m4x-guide-frame-beam {

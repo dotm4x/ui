@@ -16,11 +16,9 @@ export function Hero(): ReactElement {
       </h1>
       <p className="hero__lead">Components, motion, themes, and illustrations for every state.</p>
       <div className="hero__actions">
-        <Button asChild>
-          <a href={sitePath('/documentation/installation')}>Get started</a>
-        </Button>
-        <Button asChild variant="outline">
-          <a href={sitePath('/documentation/components')}>Browse components</a>
+        <Button render={<a href={sitePath('/documentation/installation')} />}>Get started</Button>
+        <Button render={<a href={sitePath('/documentation/components')} />} variant="outline">
+          Browse components
         </Button>
       </div>
       <div className="hero__install">

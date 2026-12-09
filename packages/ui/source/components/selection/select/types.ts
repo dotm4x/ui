@@ -1,4 +1,3 @@
-import type { Select as BaseSelect } from '@base-ui/react/select'
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 
 import type { FloatingPlacement } from '../../internal/primitives/floating-popup/floating-popup.js'
@@ -51,40 +50,28 @@ export interface SelectProps {
   children?: ReactNode | undefined
 }
 
-/** Base UI props with `className` narrowed to a string, since One composes class names directly. */
-type WithStringClassName<TProps extends { className?: unknown }> = Omit<TProps, 'className'> & {
-  /**
-   * Additional class of the element.
-   */
-  className?: string | undefined
-}
+export type SelectLabelProps = ComponentPropsWithoutRef<'div'>
 
-export type SelectLabelProps = WithStringClassName<
-  ComponentPropsWithoutRef<typeof BaseSelect.Label>
->
+export type SelectTriggerProps = ComponentPropsWithoutRef<'button'>
 
-export type SelectTriggerProps = WithStringClassName<
-  ComponentPropsWithoutRef<typeof BaseSelect.Trigger>
->
-
-export type SelectValueProps = WithStringClassName<
-  ComponentPropsWithoutRef<typeof BaseSelect.Value>
-> & {
+export type SelectValueProps = Omit<ComponentPropsWithoutRef<'span'>, 'children'> & {
   /**
    * Content shown while no option is selected.
    */
-  placeholder?: ComponentPropsWithoutRef<typeof BaseSelect.Value>['placeholder'] | undefined
+  placeholder?: ReactNode | undefined
+  /**
+   * Content of the value. A function receives the selected value, or `null`, and returns what to show.
+   */
+  children?: ReactNode | ((value: string | null) => ReactNode) | undefined
 }
 
-export type SelectIconProps = WithStringClassName<ComponentPropsWithoutRef<typeof BaseSelect.Icon>>
+export type SelectIconProps = ComponentPropsWithoutRef<'span'>
 
 export type SelectContentProps = ComponentPropsWithoutRef<'div'> & FloatingPlacement
 
-export type SelectListProps = WithStringClassName<ComponentPropsWithoutRef<typeof BaseSelect.List>>
+export type SelectListProps = ComponentPropsWithoutRef<'div'>
 
-export type SelectItemProps = WithStringClassName<
-  ComponentPropsWithoutRef<typeof BaseSelect.Item>
-> & {
+export type SelectItemProps = ComponentPropsWithoutRef<'div'> & {
   /**
    * Value of the option.
    */
@@ -93,17 +80,11 @@ export type SelectItemProps = WithStringClassName<
    * Prevents the option from being chosen.
    * @default `false`
    */
-  disabled?: ComponentPropsWithoutRef<typeof BaseSelect.Item>['disabled'] | undefined
+  disabled?: boolean | undefined
 }
 
-export type SelectGroupProps = WithStringClassName<
-  ComponentPropsWithoutRef<typeof BaseSelect.Group>
->
+export type SelectGroupProps = ComponentPropsWithoutRef<'div'>
 
-export type SelectGroupLabelProps = WithStringClassName<
-  ComponentPropsWithoutRef<typeof BaseSelect.GroupLabel>
->
+export type SelectGroupLabelProps = ComponentPropsWithoutRef<'div'>
 
-export type SelectSeparatorProps = WithStringClassName<
-  ComponentPropsWithoutRef<typeof BaseSelect.Separator>
->
+export type SelectSeparatorProps = ComponentPropsWithoutRef<'div'>

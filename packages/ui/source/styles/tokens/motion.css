@@ -19,6 +19,13 @@
   /* Delay before a transition starts. */
   --m4x-duration-delay: 350ms;
 
+  /* Decorative loops that run as long as they show, such as a shimmer or a drifting background.
+     They are not transitions: quick for a cursor, steady for a sweep, slow and ambient for scenery. */
+  --m4x-duration-loop-quick: 1s;
+  --m4x-duration-loop-steady: 2.5s;
+  --m4x-duration-loop-slow: 5s;
+  --m4x-duration-loop-ambient: 7s;
+
   /* Easing: standard is CSS `ease`, used by most transitions. Spring is an
      ease-out cubic-bezier for responsive, settling motion. Emphasized
      decelerate starts fast and settles softly when a surface enters; emphasized

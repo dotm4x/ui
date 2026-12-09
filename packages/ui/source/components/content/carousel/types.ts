@@ -1,6 +1,6 @@
 import type { ComponentPropsWithoutRef } from 'react'
 
-import type { ButtonProps } from '../../actions/button/button.js'
+import type { ButtonProps } from '../../actions/button/index.js'
 
 /** Direction in which the slides sit side by side. */
 export type CarouselOrientation = 'horizontal' | 'vertical'

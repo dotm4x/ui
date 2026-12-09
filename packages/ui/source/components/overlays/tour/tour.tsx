@@ -12,7 +12,7 @@ import {
   useState,
 } from 'react'
 
-import { Button } from '../../actions/button/button.js'
+import { Button } from '../../actions/button/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import type { CssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
 import { useMessages } from '../../internal/i18n/messages.js'

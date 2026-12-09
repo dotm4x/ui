@@ -2,13 +2,13 @@ import type { MotionStyle } from 'motion/react'
 import { type ButtonHTMLAttributes, forwardRef, useState } from 'react'
 
 import { Smile } from '../../../icons/index.js'
-import { Button } from '../../actions/button/button.js'
+import { Button } from '../../actions/button/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import { omitUndefined } from '../../internal/helpers/omit-undefined.js'
 import { useLocale } from '../../internal/i18n/context.js'
 import { useMessages } from '../../internal/i18n/messages.js'
-import { Popover } from '../../overlays/popover/popover.js'
-import { EmojiGrid, type EmojiGridProps } from '../../selection/emoji-grid/emoji-grid.js'
+import { Popover } from '../../overlays/popover/index.js'
+import { EmojiGrid, type EmojiGridProps } from '../../selection/emoji-grid/index.js'
 
 import { messages } from './messages.js'
 

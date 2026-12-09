@@ -1,5 +1,24 @@
 # @dotm4x/ui
 
+## 0.1.0-alpha.4
+
+### Minor Changes
+
+- bb7af2d: Adds the `--m4x-color-on-danger` token for the text of a danger button, so a theme can change it. Its value is unchanged: white in both modes.
+- bb7af2d: Adds loop duration tokens for decorative animations: `--m4x-duration-loop-quick` (1s), `--m4x-duration-loop-steady` (2.5s), `--m4x-duration-loop-slow` (5s), and `--m4x-duration-loop-ambient` (7s). The shine, shimmer, guide frame beam, cursor blink, and characters background use them, and the theme editor's motion presets set them.
+- 06a71e5: Select, Combobox, Field, Command, and Toolbar type their props from the HTML element they render and their own props, not from Base UI. Breaking: `Field.Label` no longer takes `nativeLabel`; passing `render` makes it a non-native label by itself.
+- ec5b8d9: Breaking: `asChild` is replaced by `render` on `Button`, `ChoiceGrid.Item`, and `ChoiceList.Item`. Pass the element to render, such as `<Button render={<a href="/docs" />}>Docs</Button>`; the component's children become its content.
+- 78e4a5b: `Sidebar` takes `overlay`, which floats the expanded sidebar over the page instead of pushing it aside. The page keeps room for the collapsed rail, so opening and closing never moves the content.
+- 93de38d: Badge, Pagination, CodeBlock, and Item accept `size="large"`, so every component with sizes offers `small`, `medium`, and `large`.
+
+### Patch Changes
+
+- 06a71e5: `Command`'s `onItemSelect` receives the chosen item, as its type said it should not. Existing handlers keep working.
+- bb7af2d: Transitions and one-shot animations of the guide frame, click, particles, shine, text highlight, and sidebar use the motion tokens instead of fixed durations and curves. The sidebar collapse is now 360ms instead of 400ms, and the effects that used a fixed curve now use the emphasized curve.
+- 78e4a5b: In a collapsed `Sidebar`, rows with a badge keep the width of the icon, so their hover highlight no longer runs past the rail. The sidebar's tooltips share one `TooltipGroup`, so moving between icons switches the tooltip without a delay.
+- 78e4a5b: The submenu of `Sidebar` no longer remounts when the sidebar opens or closes, so its chevron fades in beside the label instead of appearing over the folder icon for a frame.
+- bb7af2d: The blinking cursor of `TextTyping` stops blinking under reduced motion and stays visible, so it still marks where the text is.
+
 ## 0.1.0-alpha.3
 
 ### Minor Changes

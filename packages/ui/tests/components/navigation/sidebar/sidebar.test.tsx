@@ -50,7 +50,10 @@ describe('Sidebar', () => {
     )
 
     await user.hover(activeLink)
-    expect(await screen.findByRole('tooltip')).toHaveTextContent('Overview')
+    expect(activeLink).toHaveAccessibleDescription('Overview')
+    await waitFor(() =>
+      expect(document.querySelector('.m4x-tooltip__content--shared')).toHaveTextContent('Overview'),
+    )
 
     await user.click(screen.getByRole('button', { name: 'Expand sidebar' }))
 
@@ -115,6 +118,33 @@ describe('Sidebar', () => {
     await user.click(screen.getByRole('button', { name: 'Projects' }))
 
     expect(await screen.findByRole('link', { name: 'Alpha' })).toBeVisible()
+  })
+
+  it('keeps the submenu trigger mounted when the sidebar opens and closes', async () => {
+    const user = userEvent.setup()
+
+    render(
+      <Sidebar defaultOpen={false}>
+        <Sidebar.Content>
+          <Sidebar.Menu>
+            <Sidebar.MenuItem>
+              <Sidebar.Submenu label="Projects" icon={<Folder aria-hidden="true" />}>
+                <Sidebar.SubmenuItem href="/projects/alpha">Alpha</Sidebar.SubmenuItem>
+              </Sidebar.Submenu>
+            </Sidebar.MenuItem>
+          </Sidebar.Menu>
+        </Sidebar.Content>
+        <Sidebar.Footer>
+          <Sidebar.Trigger />
+        </Sidebar.Footer>
+      </Sidebar>,
+    )
+
+    const trigger = screen.getByRole('button', { name: 'Projects' })
+    await user.click(screen.getByRole('button', { name: 'Expand sidebar' }))
+    expect(screen.getByRole('button', { name: 'Projects' })).toBe(trigger)
+    await user.click(screen.getByRole('button', { name: 'Collapse sidebar' }))
+    expect(screen.getByRole('button', { name: 'Projects' })).toBe(trigger)
   })
 
   it('opens the mobile sheet and closes it after navigation', async () => {
@@ -213,5 +243,26 @@ describe('Sidebar current marker', () => {
     const content = container.querySelector('.m4x-sidebar__content')
     expect(content).toHaveAttribute('data-current-indicator')
     expect(content?.querySelector(':scope > .m4x-current-rail')).toBeInTheDocument()
+  })
+
+  it('marks an overlay sidebar, and only when asked', () => {
+    const { container, rerender } = render(
+      <Sidebar>
+        <Sidebar.Inset>
+          <main>Page content</main>
+        </Sidebar.Inset>
+      </Sidebar>,
+    )
+    const layout = container.querySelector('.m4x-sidebar-layout')
+    expect(layout).not.toHaveAttribute('data-overlay')
+
+    rerender(
+      <Sidebar overlay>
+        <Sidebar.Inset>
+          <main>Page content</main>
+        </Sidebar.Inset>
+      </Sidebar>,
+    )
+    expect(container.querySelector('.m4x-sidebar-layout')).toHaveAttribute('data-overlay')
   })
 })

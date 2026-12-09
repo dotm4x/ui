@@ -1,5 +1,5 @@
 import type { HTMLMotionProps } from 'motion/react'
-import type { ReactNode } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 
 /** Visual appearance of the button. */
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'
@@ -27,8 +27,8 @@ export type ButtonProps = Omit<HTMLMotionProps<'button'>, 'disabled' | 'children
    */
   disabled?: boolean | undefined
   /**
-   * When true, renders the child element with button styles and interactions instead of a button element.
-   * @default `false`
+   * Element to render with the button's styles and interactions instead of a `button`, such as a
+   * link. The button's children become its content; the element's own children are ignored.
    */
-  asChild?: boolean | undefined
+  render?: ReactElement | undefined
 }

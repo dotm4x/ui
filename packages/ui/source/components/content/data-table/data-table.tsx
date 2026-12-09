@@ -11,10 +11,10 @@ import {
 } from '@tanstack/react-table'
 import { type ReactElement, useState } from 'react'
 
-import { Empty } from '../../feedback/empty/empty.js'
-import { Input } from '../../fields/input/input.js'
+import { Empty } from '../../feedback/empty/index.js'
+import { Input } from '../../fields/input/index.js'
 import { useMessages } from '../../internal/i18n/messages.js'
-import { Checkbox } from '../../selection/checkbox/checkbox.js'
+import { Checkbox } from '../../selection/checkbox/index.js'
 import { Table } from '../table/table.js'
 
 import { DataTablePagination } from './data-table-pagination.js'

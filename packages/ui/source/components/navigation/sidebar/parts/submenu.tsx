@@ -72,13 +72,11 @@ export const SidebarSubmenu = forwardRef<HTMLDivElement, SidebarSubmenuProps>(
         data-sidebar-stagger={beenOpened ? 'true' : undefined}
         className={['m4x-sidebar__submenu', className].filter(Boolean).join(' ')}
       >
-        {!sidebarOpen && !mobile ? (
-          <Tooltip content={label} side="right">
-            {trigger}
-          </Tooltip>
-        ) : (
-          trigger
-        )}
+        {/* Always wrapped, so opening the sidebar does not remount the trigger: its icon and its
+            chevron keep their nodes and their transitions. */}
+        <Tooltip content={label} side="right" disabled={sidebarOpen || mobile}>
+          {trigger}
+        </Tooltip>
         <Collapsible.Content id={submenuId} className="m4x-sidebar__submenu-content">
           <ul className="m4x-sidebar__submenu-list">{children}</ul>
         </Collapsible.Content>

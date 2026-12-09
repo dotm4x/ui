@@ -1,4 +1,3 @@
-import type { Combobox as BaseCombobox } from '@base-ui/react/combobox'
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 
 import type { FloatingPlacement } from '../../internal/primitives/floating-popup/floating-popup.js'
@@ -86,28 +85,13 @@ export type ComboboxInputProps = Omit<InputProps, 'children' | 'trailingIcon'> &
   children?: ReactNode | undefined
 }
 
-/** Base UI props with `className` narrowed to a string, since One composes class names directly. */
-type WithStringClassName<TProps extends { className?: unknown }> = Omit<TProps, 'className'> & {
-  /**
-   * Additional class of the element.
-   */
-  className?: string | undefined
-}
+export type ComboboxTriggerProps = ComponentPropsWithoutRef<'button'>
 
-export type ComboboxTriggerProps = WithStringClassName<
-  ComponentPropsWithoutRef<typeof BaseCombobox.Trigger>
->
-
-export type ComboboxClearProps = WithStringClassName<
-  ComponentPropsWithoutRef<typeof BaseCombobox.Clear>
->
+export type ComboboxClearProps = ComponentPropsWithoutRef<'button'>
 
 export type ComboboxContentProps = ComponentPropsWithoutRef<'div'> & FloatingPlacement
 
-export type ComboboxListProps = Omit<
-  WithStringClassName<ComponentPropsWithoutRef<typeof BaseCombobox.List>>,
-  'children'
-> & {
+export type ComboboxListProps = Omit<ComponentPropsWithoutRef<'div'>, 'children'> & {
   /**
    * Renders each option. Defaults to a plain item per option.
    * @default a plain item each
@@ -115,20 +99,22 @@ export type ComboboxListProps = Omit<
   children?: ((option: ComboboxOption, index: number) => ReactNode) | undefined
 }
 
-export type ComboboxItemProps = WithStringClassName<
-  ComponentPropsWithoutRef<typeof BaseCombobox.Item>
->
+export type ComboboxItemProps = ComponentPropsWithoutRef<'div'> & {
+  /**
+   * Value of the option, reported when it is chosen.
+   */
+  value?: string | undefined
+  /**
+   * Prevents the option from being chosen.
+   * @default `false`
+   */
+  disabled?: boolean | undefined
+}
 
 export type ComboboxEmptyProps = ComponentPropsWithoutRef<'div'>
 
-export type ComboboxGroupProps = WithStringClassName<
-  ComponentPropsWithoutRef<typeof BaseCombobox.Group>
->
+export type ComboboxGroupProps = ComponentPropsWithoutRef<'div'>
 
-export type ComboboxGroupLabelProps = WithStringClassName<
-  ComponentPropsWithoutRef<typeof BaseCombobox.GroupLabel>
->
+export type ComboboxGroupLabelProps = ComponentPropsWithoutRef<'div'>
 
-export type ComboboxSeparatorProps = WithStringClassName<
-  ComponentPropsWithoutRef<typeof BaseCombobox.Separator>
->
+export type ComboboxSeparatorProps = ComponentPropsWithoutRef<'div'>

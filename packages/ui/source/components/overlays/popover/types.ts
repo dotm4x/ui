@@ -1,6 +1,6 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 
-import type { ButtonProps } from '../../actions/button/button.js'
+import type { ButtonProps } from '../../actions/button/index.js'
 
 /** Side of the trigger where the popover is placed. */
 export type PopoverSide = 'top' | 'right' | 'bottom' | 'left'

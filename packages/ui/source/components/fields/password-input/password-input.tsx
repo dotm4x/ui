@@ -1,7 +1,7 @@
 import { forwardRef, useId, useState } from 'react'
 
 import { Eye, EyeOff, MorphIcon } from '../../../icons/index.js'
-import { Button } from '../../actions/button/button.js'
+import { Button } from '../../actions/button/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import { useMessages } from '../../internal/i18n/messages.js'
 import { Input, type InputProps } from '../input/input.js'

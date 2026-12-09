@@ -2,7 +2,6 @@
 
 import {
   type ButtonHTMLAttributes,
-  Children,
   cloneElement,
   createContext,
   type CSSProperties,
@@ -136,7 +135,7 @@ const ChoiceGridRoot = forwardRef<HTMLDivElement, ChoiceGridProps>(function Choi
 })
 
 const Item = forwardRef<HTMLButtonElement, ChoiceGridItemProps>(function ChoiceGridItem(
-  { value = '', href, asChild, className, children, onClick, onFocus, onPointerEnter, ...props },
+  { value = '', href, render, className, children, onClick, onFocus, onPointerEnter, ...props },
   ref,
 ) {
   const grid = useContext(choiceGridContext)
@@ -146,15 +145,16 @@ const Item = forwardRef<HTMLButtonElement, ChoiceGridItemProps>(function ChoiceG
     throw new Error('ChoiceGrid.Item must be inside ChoiceGrid')
   }
 
-  if (asChild) {
-    // The card is the child itself, so that a router's link keeps its own way of going there.
-    const child = Children.only(children) as ReactElement<
+  if (render) {
+    // The element keeps its own way of going there, such as a router's link, and takes the card's look and state.
+    const child = render as ReactElement<
       ButtonHTMLAttributes<HTMLButtonElement> & { ref?: Ref<HTMLButtonElement> }
     >
 
     return cloneElement(child, {
       ...props,
       ...child.props,
+      children,
       ref: ref ?? child.props.ref,
       className: classNames('m4x-choice-grid__item', className, child.props.className),
       'data-choice': '',

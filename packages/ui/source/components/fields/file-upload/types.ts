@@ -1,7 +1,7 @@
 import type { HTMLMotionProps } from 'motion/react'
 import type { ComponentProps } from 'react'
 
-import type { ButtonProps } from '../../actions/button/button.js'
+import type { ButtonProps } from '../../actions/button/index.js'
 
 import type { FileUploadRejection } from './helpers/validation.js'
 

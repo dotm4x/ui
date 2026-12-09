@@ -8,8 +8,8 @@ import {
   useState,
 } from 'react'
 
-import { Toolbar } from '../../actions/toolbar/toolbar.js'
-import { Skeleton } from '../../feedback/skeleton/skeleton.js'
+import { Toolbar } from '../../actions/toolbar/index.js'
+import { Skeleton } from '../../feedback/skeleton/index.js'
 import type { CssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
 
 /** One for each category of Emojibase, in its order. */

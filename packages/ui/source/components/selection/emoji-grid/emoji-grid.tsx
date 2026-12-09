@@ -2,7 +2,7 @@ import { EmojiPicker as Frimousse } from 'frimousse'
 import { forwardRef, useMemo, useRef, useState } from 'react'
 
 import { Search } from '../../../icons/index.js'
-import { Skeleton } from '../../feedback/skeleton/skeleton.js'
+import { Skeleton } from '../../feedback/skeleton/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import type { CssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
 import { omitUndefined } from '../../internal/helpers/omit-undefined.js'

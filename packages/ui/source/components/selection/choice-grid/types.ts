@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, HTMLAttributes } from 'react'
+import type { ButtonHTMLAttributes, HTMLAttributes, ReactElement } from 'react'
 
 /** Props of `ChoiceGrid`. Give it a name with `aria-label` or `aria-labelledby`. */
 export type ChoiceGridProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue'> & {
@@ -22,10 +22,10 @@ export type ChoiceGridItemProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 
   /** Makes the item a link to somewhere, with no chosen state. Name it with `aria-label`. */
   href?: string | undefined
   /**
-   * Makes the only child the card itself, such as a router's link. Like `href`, it has no chosen
-   * state.
+   * Element to render as the card, such as a router's link. The item's children become its content.
+   * Like `href`, it has no chosen state.
    */
-  asChild?: boolean | undefined
+  render?: ReactElement | undefined
 }
 
 /** Props of the parts inside an item. */

@@ -1,6 +1,6 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 
-import type { ButtonProps } from '../../actions/button/button.js'
+import type { ButtonProps } from '../../actions/button/index.js'
 
 /** Edge of the viewport that the sheet slides in from. */
 export type SheetSide = 'right' | 'left' | 'top' | 'bottom'

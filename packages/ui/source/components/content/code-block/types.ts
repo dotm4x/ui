@@ -12,7 +12,7 @@ import type {
 export type CodeBlockVariant = 'default' | 'danger'
 
 /** Density of the code block. */
-export type CodeBlockSize = 'medium' | 'small'
+export type CodeBlockSize = 'small' | 'medium' | 'large'
 
 /** Meaning of a single code line. */
 export type CodeBlockLineVariant = 'default' | 'added' | 'removed' | 'highlighted'

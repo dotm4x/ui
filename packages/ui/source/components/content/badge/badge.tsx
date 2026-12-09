@@ -7,7 +7,7 @@ export type BadgeVariant =
   'default' | 'secondary' | 'outline' | 'success' | 'warning' | 'danger' | 'info'
 
 /** Available badge sizes. */
-export type BadgeSize = 'small' | 'medium'
+export type BadgeSize = 'small' | 'medium' | 'large'
 
 /** Props for {@link Badge}, in addition to native `span` attributes. */
 export type BadgeProps = HTMLAttributes<HTMLSpanElement> & {
