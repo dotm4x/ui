@@ -8,7 +8,7 @@
 [![npm downloads](https://img.shields.io/npm/dm/@dotm4x/ui?style=flat-square)](https://www.npmjs.com/package/@dotm4x/ui)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](./LICENSE)
 
-[Documentation](https://ui.dotm4x.com) · [Components](https://ui.dotm4x.com/documentation/components) · [Icons](https://ui.dotm4x.com/documentation/icons) · [Themes](https://ui.dotm4x.com/themes) · [Agents](https://ui.dotm4x.com/documentation/agents)
+[Documentation](https://ui.dotm4x.com) · [Components](https://ui.dotm4x.com/documentation/components) · [Icons](https://ui.dotm4x.com/documentation/icons) · [Themes](https://ui.dotm4x.com/themes) · [MCP](https://ui.dotm4x.com/documentation/agents/mcp)
 
 Components, motion, themes, and illustrations for every state.
 
