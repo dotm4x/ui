@@ -32,7 +32,7 @@
     isolation: isolate;
     border: var(--m4x-border-width) solid var(--m4x-color-border-subtle);
     border-radius: var(--m4x-radius-field);
-    background-color: var(--m4x-color-surface-sunken);
+    background-color: var(--m4x-color-input-background);
     color: var(--m4x-color-text);
     font-family: var(--m4x-font-family);
     user-select: none;
@@ -72,7 +72,12 @@
     height: 100%;
     box-sizing: border-box;
     border-radius: calc(var(--m4x-radius-md) - var(--m4x-border-width));
-    background-color: var(--m4x-color-surface-raised);
+    /* Lifted from the rail, which is a field like the rest, in both modes. */
+    background-color: color-mix(
+      in srgb,
+      var(--m4x-color-text) 12%,
+      var(--m4x-color-input-background)
+    );
     box-shadow: var(--m4x-shadow-md);
     pointer-events: none;
     will-change: left, width;
