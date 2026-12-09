@@ -1,0 +1,51 @@
+@layer m4x {
+  /* Two classes, to win over the lists of the prose. */
+  .documentation-prose .contributors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--m4x-spacing-3);
+    margin: var(--m4x-spacing-3) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .documentation-prose .contributors > li {
+    margin: 0;
+  }
+
+  .contributors__person {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: var(--m4x-spacing-3);
+    align-items: center;
+    padding: var(--m4x-spacing-2) var(--m4x-spacing-5) var(--m4x-spacing-2) var(--m4x-spacing-2);
+    border: var(--m4x-border-width) solid var(--m4x-color-border);
+    border-radius: var(--m4x-radius-full);
+    background: var(--m4x-color-input-background);
+    color: var(--m4x-color-text);
+    text-decoration: none;
+    transition: background-color var(--m4x-duration-fast) var(--m4x-easing-standard);
+  }
+
+  .contributors__person:hover {
+    background: color-mix(in srgb, var(--m4x-color-text) 6%, var(--m4x-color-input-background));
+  }
+
+  .contributors__person:focus-visible {
+    outline: var(--m4x-focus-width) solid var(--m4x-color-focus);
+    outline-offset: var(--m4x-focus-offset);
+  }
+
+  .contributors__person > :first-child {
+    grid-row: 1 / span 2;
+  }
+
+  .contributors__name {
+    font-weight: var(--m4x-font-weight-semibold);
+  }
+
+  .contributors__count {
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-sm);
+  }
+}

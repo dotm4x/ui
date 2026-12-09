@@ -497,7 +497,8 @@ and reaches `main` through a pull request.
    choose `patch` for a fix or `minor` for something new, write one line for whoever uses the
    library, and commit the file with the change.
 2. To release, run `pnpm release:version` on `develop`. It sets the next `version`, writes
-   [CHANGELOG.md](./CHANGELOG.md), and marks the changesets as released. Commit and push the result.
+   [CHANGELOG.md](./CHANGELOG.md), marks the changesets as released, and refreshes the contributors of the
+   credits page from GitHub. Commit and push the result.
 3. Open a pull request from `develop` to `main` and merge it once the checks pass.
 
 The merge runs [publish.yml](../../.github/workflows/publish.yml). When npm does not have the

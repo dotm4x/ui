@@ -2,6 +2,7 @@ import type { MDXComponents } from 'mdx/types'
 
 import { Changelog } from '#/components/changelog/index.ts'
 import { ComponentGallery } from '#/components/component-gallery/index.ts'
+import { Contributors } from '#/components/contributors/index.ts'
 import { DoDont } from '#/components/guideline-examples/index.ts'
 import { TokenReference } from '#/components/token-reference/index.ts'
 import type { DocumentationPage } from '#/documentation/types.ts'
@@ -60,6 +61,7 @@ export function createMdxComponents(
     PageList: () => <PageList current={page} pages={pages} />,
     IconGallery,
     AvatarEditor,
+    Contributors,
     ApiProps,
     ApiType,
     ApiTypes: () => <ApiTypes page={page} />,

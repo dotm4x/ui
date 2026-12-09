@@ -11,7 +11,6 @@ import {
   Compass,
   Download,
   FileText,
-  Heart,
   Home,
   type IconComponent,
   Image,
@@ -27,6 +26,7 @@ import {
   Skill,
   Sparkles,
   SquarePen,
+  Users,
 } from '@dotm4x/ui'
 import type { ReactNode } from 'react'
 
@@ -40,7 +40,7 @@ const sidebarIcons: { [name: string]: IconComponent | undefined } = {
   compass: Compass,
   download: Download,
   'file-text': FileText,
-  heart: Heart,
+  users: Users,
   skill: Skill,
   mcp: Mcp,
   'list-tree': ListTree,
