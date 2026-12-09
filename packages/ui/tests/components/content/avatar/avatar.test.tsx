@@ -35,6 +35,23 @@ describe('Avatar', () => {
     expect(fallback).not.toBeVisible()
   })
 
+  it('shows a picture that finished before anything was listening for its load', () => {
+    const complete = vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(true)
+    const width = vi.spyOn(HTMLImageElement.prototype, 'naturalWidth', 'get').mockReturnValue(96)
+
+    render(
+      <Avatar>
+        <Avatar.Image alt="Ada" src="/ada.png" />
+        <Avatar.Fallback>AL</Avatar.Fallback>
+      </Avatar>,
+    )
+
+    expect(screen.getByAltText('Ada')).toBeVisible()
+    expect(screen.getByText('AL')).not.toBeVisible()
+    complete.mockRestore()
+    width.mockRestore()
+  })
+
   it('hides the default icon when an image loads', () => {
     const { container } = render(
       <Avatar>

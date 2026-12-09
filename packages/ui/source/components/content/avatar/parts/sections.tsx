@@ -4,6 +4,8 @@ import {
   isValidElement,
   type ReactElement,
   type SyntheticEvent,
+  useEffect,
+  useRef,
   useState,
 } from 'react'
 
@@ -92,6 +94,14 @@ export const AvatarImage = forwardRef<HTMLImageElement, AvatarImageProps>(functi
   const { loadedSource, setLoadedSource } = useAvatarContext()
   const sourceKey = JSON.stringify([src ?? '', srcSet ?? '', sizes ?? ''])
   const loaded = loadedSource === sourceKey
+  const image = useRef<HTMLImageElement | null>(null)
+
+  // A picture the server drew can finish before React is listening, and its load is never heard.
+  useEffect(() => {
+    if (image.current?.complete && image.current.naturalWidth > 0) {
+      setLoadedSource(sourceKey)
+    }
+  }, [sourceKey, setLoadedSource])
 
   const handleLoad = (event: SyntheticEvent<HTMLImageElement>) => {
     setLoadedSource(sourceKey)
@@ -109,7 +119,15 @@ export const AvatarImage = forwardRef<HTMLImageElement, AvatarImageProps>(functi
 
   return (
     <img
-      ref={ref}
+      ref={(node) => {
+        image.current = node
+
+        if (typeof ref === 'function') {
+          ref(node)
+        } else if (ref) {
+          ref.current = node
+        }
+      }}
       {...props}
       alt={alt}
       className={['m4x-avatar__image', className].filter(Boolean).join(' ')}
