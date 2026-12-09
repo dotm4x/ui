@@ -1,9 +1,9 @@
 'use client'
 
-import { Tabs } from '@dotm4x/ui'
-import type { ReactElement } from 'react'
+import { CodeBlock } from '@dotm4x/ui'
+import { type ReactElement, useState } from 'react'
 
-import { HighlightedCode } from './highlighted-code.tsx'
+import { HighlightedContent } from './highlighted-code.tsx'
 
 interface PackageManagerTabsProps {
   pnpm: string
@@ -14,22 +14,40 @@ interface PackageManagerTabsProps {
 
 const managers = ['pnpm', 'npm', 'yarn', 'bun'] as const
 
-/** A command shown for each package manager. */
+/** A command shown for each package manager, in one block: only the command moves. */
 export function PackageManagerTabs(props: PackageManagerTabsProps): ReactElement {
+  const [manager, setManager] = useState<(typeof managers)[number]>('pnpm')
+
   return (
-    <Tabs defaultValue="pnpm" className="documentation-package-manager-tabs">
-      <Tabs.List aria-label="Package manager">
-        {managers.map((manager) => (
-          <Tabs.Trigger key={manager} value={manager}>
-            {manager}
-          </Tabs.Trigger>
+    <CodeBlock className="documentation-code">
+      <CodeBlock.Tabs
+        value={manager}
+        onValueChange={(next) => {
+          const chosen = managers.find((one) => one === next)
+
+          if (chosen) {
+            setManager(chosen)
+          }
+        }}
+      >
+        <CodeBlock.Header>
+          <CodeBlock.TabList aria-label="Package manager">
+            {managers.map((one) => (
+              <CodeBlock.Tab key={one} value={one}>
+                {one}
+              </CodeBlock.Tab>
+            ))}
+          </CodeBlock.TabList>
+          <CodeBlock.Actions>
+            <CodeBlock.CopyButton value={props[manager]} />
+          </CodeBlock.Actions>
+        </CodeBlock.Header>
+        {managers.map((one) => (
+          <CodeBlock.Panel key={one} value={one}>
+            <HighlightedContent code={props[one]} language="bash" />
+          </CodeBlock.Panel>
         ))}
-      </Tabs.List>
-      {managers.map((manager) => (
-        <Tabs.Content key={manager} value={manager}>
-          <HighlightedCode code={props[manager]} language="bash" />
-        </Tabs.Content>
-      ))}
-    </Tabs>
+      </CodeBlock.Tabs>
+    </CodeBlock>
   )
 }

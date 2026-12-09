@@ -1,6 +1,12 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 
 import type { CopyButtonProps } from '../../actions/copy-button/types.js'
+import type {
+  TabsContentProps,
+  TabsListProps,
+  TabsProps,
+  TabsTriggerProps,
+} from '../../navigation/tabs/index.js'
 
 /** Tone of the code block. */
 export type CodeBlockVariant = 'default' | 'danger'
@@ -95,3 +101,15 @@ export type CodeBlockFooterProps = HTMLAttributes<HTMLDivElement> & {
    */
   children?: ReactNode | undefined
 }
+
+/** Props of `CodeBlock.Tabs`: the selection of tabs that choose what the block shows. */
+export type CodeBlockTabsProps = TabsProps
+
+/** Props of `CodeBlock.TabList`: the tabs, which go in the header. */
+export type CodeBlockTabListProps = TabsListProps
+
+/** Props of `CodeBlock.Tab`: one tab, named by its `value`. */
+export type CodeBlockTabProps = TabsTriggerProps
+
+/** Props of `CodeBlock.Panel`: the code of one tab. Only this part moves when the tab changes. */
+export type CodeBlockPanelProps = TabsContentProps

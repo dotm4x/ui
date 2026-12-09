@@ -75,6 +75,15 @@
     pointer-events: auto;
   }
 
+  /* With tabs, the header holds them where a title would be, and the panel is flush with it. */
+  .m4x-code-block__tab-list {
+    min-height: calc(var(--m4x-control-size-medium) - var(--m4x-spacing-2));
+  }
+
+  .m4x-code-block__panel {
+    padding-block-start: 0;
+  }
+
   .m4x-code-block__pre {
     box-sizing: border-box;
     margin: 0;

@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-
-import { Tabs } from '../../navigation/tabs/tabs.js'
+import { useState } from 'react'
 
 import { CodeBlock } from './code-block.js'
 import { useHighlightedCode } from './highlighter.js'
@@ -162,39 +161,53 @@ export const Highlighted: StoryCase = {
   render: () => <HighlightedExample />,
 }
 
-export const WithTabs: StoryCase = {
+function TabsExample() {
+  const files: { [name: string]: string } = {
+    'route.ts': 'export async function POST() {\n  return Response.json({ ok: true });\n}',
+    'chat.tsx': 'export function Chat() {\n  return null;\n}',
+  }
+  const [file, setFile] = useState('route.ts')
+
+  return (
+    <CodeBlock>
+      <CodeBlock.Tabs
+        value={file}
+        onValueChange={(next) => {
+          if (next) {
+            setFile(next)
+          }
+        }}
+      >
+        <CodeBlock.Header>
+          <CodeBlock.TabList aria-label="Files">
+            {Object.keys(files).map((name) => (
+              <CodeBlock.Tab key={name} value={name}>
+                {name}
+              </CodeBlock.Tab>
+            ))}
+          </CodeBlock.TabList>
+          <CodeBlock.Actions>
+            <CodeBlock.CopyButton value={files[file] ?? ''} />
+          </CodeBlock.Actions>
+        </CodeBlock.Header>
+        {Object.entries(files).map(([name, code]) => (
+          <CodeBlock.Panel key={name} value={name}>
+            <CodeBlock.Content>{code}</CodeBlock.Content>
+          </CodeBlock.Panel>
+        ))}
+      </CodeBlock.Tabs>
+    </CodeBlock>
+  )
+}
+
+export const Tabs: StoryCase = {
   parameters: {
     docs: {
       description: {
         story:
-          'Compose CodeBlock with Tabs to show several files without adding tab logic to the code block.',
+          'Several codes in one block. The tabs sit in the header, and only the panel moves when one is chosen.',
       },
     },
   },
-  render: () => (
-    <Tabs defaultValue="route">
-      <Tabs.List aria-label="Files">
-        <Tabs.Trigger value="route">route.ts</Tabs.Trigger>
-        <Tabs.Trigger value="chat">chat.tsx</Tabs.Trigger>
-      </Tabs.List>
-      <Tabs.Content value="route">
-        <CodeBlock>
-          <CodeBlock.Header>
-            <CodeBlock.Title>app/api/chat/route.ts</CodeBlock.Title>
-          </CodeBlock.Header>
-          <CodeBlock.Content>
-            {'export async function POST() {\n  return Response.json({ ok: true });\n}'}
-          </CodeBlock.Content>
-        </CodeBlock>
-      </Tabs.Content>
-      <Tabs.Content value="chat">
-        <CodeBlock>
-          <CodeBlock.Header>
-            <CodeBlock.Title>components/chat.tsx</CodeBlock.Title>
-          </CodeBlock.Header>
-          <CodeBlock.Content>{'export function Chat() {\n  return null;\n}'}</CodeBlock.Content>
-        </CodeBlock>
-      </Tabs.Content>
-    </Tabs>
-  ),
+  render: () => <TabsExample />,
 }

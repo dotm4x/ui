@@ -103,11 +103,46 @@ describe('CodeBlock', () => {
     expect(container.firstChild).toHaveClass('m4x-code-block--danger', 'm4x-code-block--small')
   })
 
+  it('shows the code of the chosen tab, in the same block', async () => {
+    const user = userEvent.setup()
+    render(
+      <CodeBlock>
+        <CodeBlock.Tabs defaultValue="pnpm">
+          <CodeBlock.Header>
+            <CodeBlock.TabList aria-label="Package manager">
+              <CodeBlock.Tab value="pnpm">pnpm</CodeBlock.Tab>
+              <CodeBlock.Tab value="npm">npm</CodeBlock.Tab>
+            </CodeBlock.TabList>
+          </CodeBlock.Header>
+          <CodeBlock.Panel value="pnpm">
+            <CodeBlock.Content>pnpm add pkg</CodeBlock.Content>
+          </CodeBlock.Panel>
+          <CodeBlock.Panel value="npm">
+            <CodeBlock.Content>npm install pkg</CodeBlock.Content>
+          </CodeBlock.Panel>
+        </CodeBlock.Tabs>
+      </CodeBlock>,
+    )
+
+    expect(screen.getByRole('tab', { name: 'pnpm' })).toHaveAttribute('aria-selected', 'true')
+    expect(screen.getByText('pnpm add pkg')).toBeVisible()
+
+    await user.click(screen.getByRole('tab', { name: 'npm' }))
+
+    expect(screen.getByRole('tab', { name: 'npm' })).toHaveAttribute('aria-selected', 'true')
+    await waitFor(() => {
+      expect(screen.getByText('npm install pkg')).toBeVisible()
+    })
+    expect(screen.getAllByRole('tablist')).toHaveLength(1)
+  })
+
   it('is exported from the package entry point', () => {
     expect(PublicCodeBlock).toBe(CodeBlock)
     expect(PublicCodeBlock.Header).toBe(CodeBlock.Header)
     expect(PublicCodeBlock.Content).toBe(CodeBlock.Content)
     expect(PublicCodeBlock.Line).toBe(CodeBlock.Line)
     expect(PublicCodeBlock.CopyButton).toBe(CodeBlock.CopyButton)
+    expect(PublicCodeBlock.Tabs).toBe(CodeBlock.Tabs)
+    expect(PublicCodeBlock.Panel).toBe(CodeBlock.Panel)
   })
 })

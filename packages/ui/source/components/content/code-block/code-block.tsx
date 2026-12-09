@@ -12,6 +12,7 @@ import {
   CodeBlockRoot,
   CodeBlockTitle,
 } from './parts/sections.js'
+import { CodeBlockPanel, CodeBlockTab, CodeBlockTabList, CodeBlockTabs } from './parts/tabs.js'
 import type { CodeBlockProps } from './types.js'
 
 import './code-block.css'
@@ -24,8 +25,12 @@ export type {
   CodeBlockHeaderProps,
   CodeBlockLineProps,
   CodeBlockLineVariant,
+  CodeBlockPanelProps,
   CodeBlockProps,
   CodeBlockSize,
+  CodeBlockTabListProps,
+  CodeBlockTabProps,
+  CodeBlockTabsProps,
   CodeBlockTitleProps,
   CodeBlockVariant,
 } from './types.js'
@@ -47,6 +52,14 @@ export interface CodeBlockComponent extends ForwardRefExoticComponent<
   Line: typeof CodeBlockLine
   /** Renders a slot below the content, such as a Show more action. */
   Footer: typeof CodeBlockFooter
+  /** Holds the tabs, the header, and the panels of a block with more than one code. */
+  Tabs: typeof CodeBlockTabs
+  /** Holds the tabs in the header, in place of a title. */
+  TabList: typeof CodeBlockTabList
+  /** One tab of the list, named by its `value`. */
+  Tab: typeof CodeBlockTab
+  /** Holds the code of one tab, and is the only part that moves when the tab changes. */
+  Panel: typeof CodeBlockPanel
 }
 
 /**
@@ -61,5 +74,9 @@ export const CodeBlock: CodeBlockComponent = Object.assign(CodeBlockRoot, {
   Footer: CodeBlockFooter,
   Header: CodeBlockHeader,
   Line: CodeBlockLine,
+  Panel: CodeBlockPanel,
+  Tab: CodeBlockTab,
+  TabList: CodeBlockTabList,
+  Tabs: CodeBlockTabs,
   Title: CodeBlockTitle,
 })

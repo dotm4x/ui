@@ -34,6 +34,19 @@ Use a code block for commands and examples that people read or copy. Add a heade
     <CodeBlock.Line />
   </CodeBlock.Content>
   <CodeBlock.Footer />
+  <CodeBlock.Tabs>
+    <CodeBlock.Header>
+      <CodeBlock.TabList>
+        <CodeBlock.Tab />
+      </CodeBlock.TabList>
+      <CodeBlock.Actions>
+        <CodeBlock.CopyButton />
+      </CodeBlock.Actions>
+    </CodeBlock.Header>
+    <CodeBlock.Panel>
+      <CodeBlock.Content />
+    </CodeBlock.Panel>
+  </CodeBlock.Tabs>
 </CodeBlock>
 ```
 
@@ -68,6 +81,12 @@ Use `CodeBlock.Line` to mark lines as added, removed, or highlighted.
 A footer under the code.
 
 <Demo name="footer" />
+
+### Tabs
+
+Several codes in one block. The tabs go in the header, in place of the title, and only the code moves when one is chosen. Hold the chosen tab in `value`, so the copy button takes its code.
+
+<Demo name="tabs" />
 
 ## Parts
 
@@ -110,6 +129,22 @@ Renders one line of code.
 ### CodeBlock.Footer
 
 Holds a note under the code. It renders a `<div>` and accepts its attributes.
+
+### CodeBlock.Tabs
+
+Holds the header and the panels of a block with tabs. It takes the same props as [Tabs](/documentation/components/tabs): `value`, `defaultValue`, and `onValueChange`.
+
+### CodeBlock.TabList
+
+Holds the tabs in the header, in place of a title. It renders a `<div>` and accepts its attributes.
+
+### CodeBlock.Tab
+
+One tab of the list. It takes the attributes of a `<button>` and a `value`, which names its panel, as `Tabs.Trigger` does.
+
+### CodeBlock.Panel
+
+Holds the code of one tab, in a `<CodeBlock.Content>`. It takes the attributes of a `<div>` and the `value` of its tab, as `Tabs.Content` does.
 
 ## Types
 
