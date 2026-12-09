@@ -25,7 +25,11 @@ Use a radio group when exactly one option applies and the list is short enough t
 
 ```tsx
 <RadioGroup>
-  <RadioGroup.Item />
+  <RadioGroup.Item>
+    <RadioGroup>
+      <RadioGroup.Item />
+    </RadioGroup>
+  </RadioGroup.Item>
 </RadioGroup>
 ```
 
@@ -60,6 +64,12 @@ Pass `value` and `onValueChange` to keep the selection in your component.
 Disable the whole group, or only one option.
 
 <Demo name="disabled" />
+
+### Nested
+
+An option can hold a group of its own through `children`. The group shows under the option while the option is chosen. Its choices stay while it is hidden, but they do not reach the form.
+
+<Demo name="nested" />
 
 ## Parts
 

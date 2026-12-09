@@ -59,4 +59,9 @@ export type RadioGroupItemProps = Omit<
   label?: ReactNode | undefined
   /** Helper text associated with the option for assistive technologies. */
   description?: ReactNode | undefined
+  /**
+   * A group of options shown under this one while it is chosen. Its choices are kept while the
+   * option is not chosen, but they are hidden and disabled, so they do not reach the form.
+   */
+  children?: ReactNode | undefined
 }

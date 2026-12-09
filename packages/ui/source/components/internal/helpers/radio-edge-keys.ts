@@ -10,9 +10,14 @@ export function selectEdgeRadioOnKeyDown(event: KeyboardEvent<HTMLElement>): voi
     return
   }
 
+  const container = event.currentTarget
+  // A radio inside a nested group belongs to that group, so it is left to that group's own keys.
   const enabledRadios = Array.from(
-    event.currentTarget.querySelectorAll<HTMLInputElement>('input[type="radio"]:not(:disabled)'),
-  )
+    container.querySelectorAll<HTMLInputElement>('input[type="radio"]:not(:disabled)'),
+  ).filter((radio) => {
+    const owner = radio.closest('fieldset')
+    return !owner || owner === container || !container.contains(owner)
+  })
   const target = event.key === 'Home' ? enabledRadios.at(0) : enabledRadios.at(-1)
   if (!target) {
     return

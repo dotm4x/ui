@@ -1,5 +1,6 @@
 import { type ChangeEvent, forwardRef, useId } from 'react'
 
+import { Collapsible } from '../../../content/collapsible/index.js'
 import { useRadioGroupContext } from '../context.js'
 import type { RadioGroupItemProps } from '../types.js'
 
@@ -9,6 +10,7 @@ export const RadioGroupItem = forwardRef<HTMLInputElement, RadioGroupItemProps>(
       className,
       description,
       disabled: itemDisabled = false,
+      children,
       id,
       label,
       onChange,
@@ -24,6 +26,7 @@ export const RadioGroupItem = forwardRef<HTMLInputElement, RadioGroupItemProps>(
     const descriptionId = description ? `${inputId}-description` : undefined
     const describedBy = [ariaDescribedBy, descriptionId].filter(Boolean).join(' ') || undefined
     const disabled = group.disabled || itemDisabled
+    const chosen = group.selectedValue === value
 
     const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
       onChange?.(event)
@@ -56,6 +59,15 @@ export const RadioGroupItem = forwardRef<HTMLInputElement, RadioGroupItemProps>(
           <span className="m4x-radio-group__item-description" id={descriptionId}>
             {description}
           </span>
+        )}
+        {children && (
+          <Collapsible open={chosen}>
+            <Collapsible.Content>
+              <fieldset className="m4x-radio-group__nested" disabled={!chosen} inert={!chosen}>
+                {children}
+              </fieldset>
+            </Collapsible.Content>
+          </Collapsible>
         )}
       </div>
     )
