@@ -111,7 +111,7 @@ export function ThemeCatalog(): ReactElement {
         </div>
         <Button asChild>
           <a data-native href={sitePath('/playground')}>
-            Create your theme in the playground
+            Create your own theme
           </a>
         </Button>
       </header>

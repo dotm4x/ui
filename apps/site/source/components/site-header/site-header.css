@@ -72,11 +72,35 @@
 
   /* Centered on the bar, whatever the brand and the actions measure. Narrower than this it would
      run under the actions, so it sits between them. */
-  @media (width > 64rem) {
+  @media (width > 68rem) {
     .site-header .site-header__nav {
       position: absolute;
-      inset-inline-start: 50%;
+      /* Of the window, as the guide lines are: the bar stops short of the scrollbar. */
+      inset-inline-start: 50vw;
       translate: -50%;
+    }
+  }
+
+  /* Where it is tightest, Home leaves, as the brand goes there too, and the rest draws closer. */
+  @media (48rem < width <= 58rem) {
+    .m4x-header.site-header:not(.m4x-header--expanded) {
+      padding-inline: var(--m4x-spacing-4);
+    }
+
+    .site-header__nav .m4x-navigation-menu__list > li:first-child {
+      display: none;
+    }
+
+    .site-header__nav
+      :is(
+        .m4x-navigation-menu__trigger,
+        .m4x-navigation-menu__list > li > .m4x-navigation-menu__link
+      ) {
+      padding-inline: var(--m4x-spacing-2);
+    }
+
+    .site-header__actions {
+      gap: var(--m4x-spacing-1);
     }
   }
 
@@ -94,7 +118,7 @@
   }
 
   /* Below this the bar has no room for them; the panels, which are elsewhere, keep theirs. */
-  @media (width < 75rem) {
+  @media (width < 80rem) {
     .site-header__nav .m4x-navigation-menu__icon {
       display: none;
     }
