@@ -10,7 +10,7 @@ const ignoredFiles = new Set(['AGENTS.md', 'CLAUDE.md'])
 const rootFile = 'README.md'
 const rootTitle = 'Guidelines'
 const rootIcon = 'book'
-const rootOrder = 50
+const rootOrder = 12
 
 async function listGuidelines(directory: string, prefix = ''): Promise<string[]> {
   const entries = await readdir(join(directory, prefix), { withFileTypes: true })

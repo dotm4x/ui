@@ -67,9 +67,9 @@ const panels: { [href: string]: Panel | undefined } = {
       {
         title: 'Learn more',
         options: [
-          option('Agents', 'bot', '/agents', 'MCP server, skills, and llms.txt.'),
+          option('Guidelines', 'book', '/guidelines', 'Principles, foundations, and patterns.'),
           option('Accessibility', 'accessibility', '/accessibility', 'Usable by everyone.'),
-          option('Changelog', 'clock', '/changelog', 'What changed, by version.'),
+          option('Agents', 'bot', '/agents', 'MCP server, skills, and llms.txt.'),
         ],
       },
     ],

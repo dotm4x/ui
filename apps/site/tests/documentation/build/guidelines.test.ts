@@ -51,7 +51,7 @@ describe('scanGuidelines', () => {
     expect(byPath.get('/documentation/guidelines')).toEqual({
       title: 'Guidelines',
       description: 'The guidelines are one system.',
-      order: 50,
+      order: 12,
       icon: 'book',
     })
     expect(byPath.get('/documentation/guidelines/principles')).toEqual({
