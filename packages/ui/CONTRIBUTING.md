@@ -107,6 +107,9 @@ or coordinated state. Do not recreate that behavior by hand.
 - Keep primitive imports, state adapters, and types private.
 - Do not require consumers to import the primitive.
 - Do not forward every prop for convenience.
+- Type a public part's props from the HTML element it renders, plus the package's own props, never
+  from the primitive's prop types. The primitive can change in a minor release; the package's API
+  should not.
 - Verify the installed primitive's actual API; do not assume behavior from another version.
 - Use primitives only where they add real behavior. Do not use them for simple presentational
   components or for native elements that already do the job.
@@ -212,6 +215,9 @@ The styles in `source/styles/` implement the guidelines and are the only source 
   transitions while it is at rest.
 - Move `transform`, `opacity`, `background-color`, `border-color`, and `color`; avoid animating
   layout properties such as `width`, `height`, or `margin`.
+  The sidebar collapse and the static bottom navigation are the exception: the content beside them
+  has to make room, and a `transform` would overlap it. An overlay sidebar (`overlay`) is not an
+  exception: it leaves the flow, so the page does not resize while it animates.
 - Enter with `--m4x-duration-enter` and leave with `--m4x-duration-exit`, which is shorter.
   A tooltip enters with `--m4x-duration-base` and leaves with `--m4x-duration-fast`.
 - Use `--m4x-press-travel` for the press response instead of a local offset.
