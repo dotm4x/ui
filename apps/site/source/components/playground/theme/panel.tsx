@@ -2,6 +2,7 @@
 
 import {
   Button,
+  ChoiceGrid,
   ColorPanel,
   Input,
   Plus,
@@ -9,7 +10,6 @@ import {
   Search,
   SegmentedControl,
   Tabs,
-  ToggleGroup,
 } from '@dotm4x/ui'
 import {
   accents,
@@ -194,28 +194,28 @@ export function Panel({
           <Tabs.Content value="layout">
             <div className="theme-editor__tab">
               <Section title={corners.label}>
-                <ToggleGroup
+                <ChoiceGrid
                   aria-label={corners.label}
-                  className="theme-editor__tiles"
-                  type="single"
-                  value={answerOf(theme, corners) ?? null}
+                  className="theme-editor__choices"
+                  minItemWidth="5rem"
+                  value={answerOf(theme, corners)}
                   onValueChange={(value) => {
-                    if (value !== null) {
-                      onChange(withAnswer(theme, corners, value))
-                    }
+                    onChange(withAnswer(theme, corners, value))
                   }}
                 >
                   {corners.options.map((option) => (
-                    <ToggleGroup.Item key={option.value} value={option.value}>
-                      <span
-                        aria-hidden="true"
-                        className="theme-editor__corner"
-                        data-corner={option.value}
-                      />
-                      {option.label}
-                    </ToggleGroup.Item>
+                    <ChoiceGrid.Item key={option.value} value={option.value}>
+                      <ChoiceGrid.Media>
+                        <span
+                          aria-hidden="true"
+                          className="theme-editor__corner"
+                          data-corner={option.value}
+                        />
+                      </ChoiceGrid.Media>
+                      <ChoiceGrid.Title>{option.label}</ChoiceGrid.Title>
+                    </ChoiceGrid.Item>
                   ))}
-                </ToggleGroup>
+                </ChoiceGrid>
               </Section>
               {segmented(density)}
               <h2 className="theme-editor__all">All variables</h2>

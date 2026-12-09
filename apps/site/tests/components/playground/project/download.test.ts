@@ -1,8 +1,8 @@
 import { expect, it, vi } from 'vitest'
 
-import { downloadCss } from '../../../../source/components/playground/theme/download.ts'
+import { download } from '../../../../source/components/playground/project/download.ts'
 
-it('saves the stylesheet under its file name and frees the address', () => {
+it('saves the file under its file name and frees the address', () => {
   const create = vi.fn(() => 'blob:theme')
   const revoke = vi.fn()
   Object.assign(URL, { createObjectURL: create, revokeObjectURL: revoke })
@@ -12,7 +12,7 @@ it('saves the stylesheet under its file name and frees the address', () => {
     expect(this.download).toBe('ocean.css')
   })
 
-  downloadCss(':root {}', 'ocean.css')
+  download(':root {}', 'ocean.css')
 
   expect(click).toHaveBeenCalledOnce()
   expect(revoke).toHaveBeenCalledWith('blob:theme')

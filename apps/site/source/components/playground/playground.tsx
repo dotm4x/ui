@@ -2,17 +2,11 @@
 
 import {
   Button,
-  Check,
-  Copy,
-  Dice,
   Monitor,
   Moon,
   Redo,
   Resizable,
-  RotateCcw,
-  ScrollArea,
   SegmentedControl,
-  Select,
   Smartphone,
   Sun,
   Tablet,
@@ -22,7 +16,6 @@ import {
   Undo,
 } from '@dotm4x/ui'
 import { googleFontUrls } from '@dotm4x/ui-themes/google-fonts'
-import { presets, shuffled } from '@dotm4x/ui-themes/options'
 import {
   decodeTheme,
   emptyTheme,
@@ -48,13 +41,12 @@ import type { Token } from '#/components/token-reference/tokens.ts'
 
 import { CodeEditor } from './editor/code-editor.tsx'
 import { Preview, type PreviewHandle, type Screen, screens } from './preview.tsx'
+import { ExportSheet } from './project/export-sheet.tsx'
+import { ImportDialog } from './project/import-dialog.tsx'
 import type { ScreenSource } from './screen-sources.ts'
 import { unpackCode } from './share.ts'
-import { ContrastBadge } from './theme/contrast-badge.tsx'
-import { ExportSheet } from './theme/export-sheet.tsx'
 import { historyReducer, startHistory, type Work } from './theme/history.ts'
-import { ImportDialog } from './theme/import-dialog.tsx'
-import { Panel } from './theme/panel.tsx'
+import { Inspector } from './theme/inspector.tsx'
 import { useGoogleFonts } from './theme/use-google-fonts.ts'
 import { type Preview as Shown, ViewPicker } from './theme/view-picker.tsx'
 
@@ -100,41 +92,6 @@ async function restore(): Promise<{
   }
 }
 
-/** A button that says it worked for a moment. */
-function CopyAction({
-  label,
-  text,
-  icon,
-}: {
-  label: string
-  text: () => Promise<string> | string
-  icon: ReactElement
-}): ReactElement {
-  const [done, setDone] = useState(false)
-
-  return (
-    <Button
-      size="small"
-      variant="outline"
-      onClick={() => {
-        void Promise.resolve(text())
-          .then((value) => navigator.clipboard.writeText(value))
-          .then(() => {
-            setDone(true)
-            setTimeout(() => {
-              setDone(false)
-            }, 1500)
-          })
-          // A browser may refuse the clipboard; the button then stays as it was.
-          .catch(() => undefined)
-      }}
-    >
-      {done ? <Check /> : icon}
-      {label}
-    </Button>
-  )
-}
-
 /** Code and a theme on one side, what they make on the other. */
 export function Playground({
   screens: sources,
@@ -170,6 +127,12 @@ export function Playground({
 
   const redo = () => {
     dispatch({ type: 'redo' })
+  }
+
+  /** What an import brings replaces that file, as one step to go back from. */
+  const write = (next: { code?: string; css?: string }) => {
+    const scene = next.code === undefined ? work.scene : 'code'
+    dispatch({ type: 'change', next: { work: { ...work, ...next, scene } }, at: Date.now() })
   }
 
   /** Puts a template in the editors, as one step to go back from. */
@@ -318,10 +281,25 @@ export function Playground({
     <Preview handle={preview} message={message} screen={screen} onComputed={onComputed} />
   )
 
+  const inspector = (
+    <Inspector
+      computed={computed}
+      mode={mode}
+      theme={theme}
+      tokens={tokens}
+      valueOf={valueOf}
+      onChange={change}
+      onPreview={(values) => {
+        preview.current?.paint(values)
+      }}
+      onSet={set}
+    />
+  )
+
   const side = (
     <div className="playground__column">
       <Tabs
-        className="playground__switch"
+        className="playground__tabs"
         value={tab}
         onValueChange={(next) => {
           if (next) {
@@ -334,70 +312,32 @@ export function Playground({
           <Tabs.Trigger value="css">Styles</Tabs.Trigger>
           <Tabs.Trigger value="theme">Theme</Tabs.Trigger>
         </Tabs.List>
+        {/* The editors stay while another is shown: the undo of each would be lost with them. */}
+        <Tabs.Content className="playground__editor" value="code">
+          <CodeEditor
+            value={work.code}
+            onChange={(value) => {
+              dispatch({ type: 'write', work: { code: value } })
+            }}
+            onRedo={redo}
+            onUndo={undo}
+          />
+        </Tabs.Content>
+        <Tabs.Content className="playground__editor" value="css">
+          <CodeEditor
+            language="css"
+            value={work.css}
+            onChange={(value) => {
+              dispatch({ type: 'write', work: { css: value } })
+            }}
+            onRedo={redo}
+            onUndo={undo}
+          />
+        </Tabs.Content>
+        <Tabs.Content className="playground__editor" value="theme">
+          {inspector}
+        </Tabs.Content>
       </Tabs>
-      {/* Kept while the theme is edited: its history would be lost with it. */}
-      <div className="playground__editor" hidden={tab !== 'code'}>
-        <CodeEditor
-          value={work.code}
-          onChange={(value) => {
-            dispatch({ type: 'write', work: { code: value } })
-          }}
-          onRedo={redo}
-          onUndo={undo}
-        />
-      </div>
-      <div className="playground__editor" hidden={tab !== 'css'}>
-        <CodeEditor
-          language="css"
-          value={work.css}
-          onChange={(value) => {
-            dispatch({ type: 'write', work: { css: value } })
-          }}
-          onRedo={redo}
-          onUndo={undo}
-        />
-      </div>
-      {tab === 'theme' && (
-        <ScrollArea className="playground__panel" scrollbar="vertical">
-          <div className="theme-editor__panel-body">
-            <Select
-              value={presets.some((preset) => preset.name === theme.name) ? theme.name : null}
-              onValueChange={(name) => {
-                const preset = presets.find((item) => item.name === name)
-
-                if (preset) {
-                  change(preset)
-                }
-              }}
-            >
-              <Select.Trigger aria-label="Preset">
-                <Select.Value>{(value: string | null) => value ?? theme.name}</Select.Value>
-                <Select.Icon />
-              </Select.Trigger>
-              <Select.Content>
-                <Select.List>
-                  {presets.map((preset) => (
-                    <Select.Item key={preset.name} value={preset.name}>
-                      {preset.name}
-                    </Select.Item>
-                  ))}
-                </Select.List>
-              </Select.Content>
-            </Select>
-            <Panel
-              mode={mode}
-              theme={theme}
-              tokens={tokens}
-              valueOf={valueOf}
-              onChange={change}
-              onPreview={(values) => {
-                preview.current?.paint(values)
-              }}
-              onSet={set}
-            />
-          </div>
-        </ScrollArea>
-      )}
     </div>
   )
 
@@ -435,18 +375,25 @@ export function Playground({
                 )
               })}
             </SegmentedControl>
-            <Tooltip content={mode === 'dark' ? 'Show in light' : 'Show in dark'}>
-              <Button
-                aria-label={mode === 'dark' ? 'Show in light' : 'Show in dark'}
-                size="icon"
-                variant="ghost"
-                onClick={() => {
-                  setChosenMode(mode === 'dark' ? 'light' : 'dark')
-                }}
-              >
-                {mode === 'dark' ? <Moon /> : <Sun />}
-              </Button>
-            </Tooltip>
+            <SegmentedControl
+              aria-label="Mode"
+              size="small"
+              value={mode}
+              onValueChange={(next) => {
+                setChosenMode(next)
+              }}
+            >
+              <SegmentedControl.Item
+                aria-label="Light"
+                icon={<Sun aria-hidden="true" />}
+                value="light"
+              />
+              <SegmentedControl.Item
+                aria-label="Dark"
+                icon={<Moon aria-hidden="true" />}
+                value="dark"
+              />
+            </SegmentedControl>
           </div>
 
           <div className="playground__actions">
@@ -476,38 +423,16 @@ export function Playground({
                 <Redo />
               </Button>
             </Tooltip>
-            <Tooltip content="Start the theme over">
-              <Button
-                aria-label="Start the theme over"
-                size="icon"
-                variant="ghost"
-                onClick={() => {
-                  change(emptyTheme)
-                }}
-              >
-                <RotateCcw />
-              </Button>
-            </Tooltip>
-            <Tooltip content="Shuffle the theme">
-              <Button
-                aria-label="Shuffle the theme"
-                size="icon"
-                variant="ghost"
-                onClick={() => {
-                  change(shuffled(theme.name, Math.random))
-                }}
-              >
-                <Dice />
-              </Button>
-            </Tooltip>
-            <ContrastBadge computed={computed} />
-            <ImportDialog onChange={change} />
-            <ExportSheet theme={theme} onChange={change} />
-            <CopyAction
-              label={tab === 'css' ? 'Styles' : 'Code'}
-              icon={<Copy />}
-              text={() => (tab === 'css' ? work.css : work.code)}
+            <ImportDialog
+              onCode={(code) => {
+                write({ code })
+              }}
+              onStyles={(css) => {
+                write({ css })
+              }}
+              onTheme={change}
             />
+            <ExportSheet code={work.code} css={work.css} theme={theme} onChange={change} />
           </div>
         </div>
       </TooltipGroup>
@@ -519,7 +444,7 @@ export function Playground({
         </div>
       ) : (
         <Resizable className="playground__body">
-          <Resizable.Panel defaultSize="440px" maxSize="720px" minSize="320px">
+          <Resizable.Panel defaultSize="440px" maxSize="85%" minSize="320px">
             {side}
           </Resizable.Panel>
           <Resizable.Handle aria-label="Resize the controls" />
