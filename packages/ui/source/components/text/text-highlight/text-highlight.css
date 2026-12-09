@@ -7,7 +7,8 @@
       )
       no-repeat left center / 0% 100%;
     box-decoration-break: clone;
-    transition: background-size 0.9s var(--m4x-easing-standard) 0.15s;
+    transition: background-size var(--m4x-duration-slow) var(--m4x-easing-standard)
+      var(--m4x-duration-fast);
   }
 
   .m4x-text-highlight[data-seen] {

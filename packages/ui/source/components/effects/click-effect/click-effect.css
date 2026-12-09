@@ -16,7 +16,8 @@
     margin: -0.25rem 0 0 -1px;
     border-radius: var(--m4x-radius-full);
     background: var(--_spark, var(--m4x-color-text));
-    animation: m4x-click-spark 0.5s ease-out forwards;
+    animation: m4x-click-spark var(--m4x-duration-enter) var(--m4x-easing-emphasized-decelerate)
+      forwards;
   }
 
   @keyframes m4x-click-spark {

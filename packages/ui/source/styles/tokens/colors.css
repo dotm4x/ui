@@ -41,6 +41,7 @@
   --m4x-color-secondary-active: #e8e8e8;
 
   --m4x-color-danger: #b91c1c;
+  --m4x-color-on-danger: #ffffff;
   --m4x-color-danger-subtle: #fef2f2;
   --m4x-color-danger-border: #fecaca;
 
@@ -111,6 +112,7 @@
   --m4x-color-secondary-active: #2e2e2e;
 
   --m4x-color-danger: #f87171;
+  --m4x-color-on-danger: #ffffff;
   --m4x-color-danger-subtle: #450a0a;
   --m4x-color-danger-border: #7f1d1d;
 

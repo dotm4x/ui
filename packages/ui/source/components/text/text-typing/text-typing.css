@@ -6,7 +6,14 @@
     margin-inline-start: 0.08em;
     vertical-align: -0.12em;
     background: currentColor;
-    animation: m4x-text-typing-blink 1s steps(2, jump-none) infinite;
+    animation: m4x-text-typing-blink var(--m4x-duration-loop-quick) steps(2, jump-none) infinite;
+  }
+
+  /* The cursor stays, lit, so it still marks where the text is. */
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-text-typing__cursor {
+      animation: none;
+    }
   }
 
   @keyframes m4x-text-typing-blink {

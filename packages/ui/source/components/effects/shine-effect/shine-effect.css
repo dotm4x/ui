@@ -21,11 +21,11 @@
   }
 
   .m4x-shine-effect:hover::after {
-    animation: m4x-shine-sweep 0.9s ease-out;
+    animation: m4x-shine-sweep var(--m4x-duration-slow) var(--m4x-easing-emphasized-decelerate);
   }
 
   .m4x-shine-effect[data-loop]::after {
-    animation: m4x-shine-sweep 2.8s ease-in-out infinite;
+    animation: m4x-shine-sweep var(--m4x-duration-loop-steady) ease-in-out infinite;
   }
 
   @keyframes m4x-shine-sweep {

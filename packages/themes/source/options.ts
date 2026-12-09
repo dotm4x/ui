@@ -58,7 +58,22 @@ const radii = (values: readonly string[]) =>
 const heights = (values: readonly string[]) =>
   scale('control-size', ['small', 'medium', 'large'], values)
 const durations = (values: readonly string[]) =>
-  scale('duration', ['fast', 'base', 'medium', 'slow', 'enter', 'exit'], values)
+  scale(
+    'duration',
+    [
+      'fast',
+      'base',
+      'medium',
+      'slow',
+      'enter',
+      'exit',
+      'loop-quick',
+      'loop-steady',
+      'loop-slow',
+      'loop-ambient',
+    ],
+    values,
+  )
 
 /** A quick choice: the variables each of its answers sets. An empty answer is dotm4x/ui's own. */
 export interface Choice {
@@ -146,13 +161,35 @@ export const motion: Choice = {
     {
       label: 'Calm',
       value: 'calm',
-      tokens: durations(['200ms', '260ms', '320ms', '1200ms', '560ms', '380ms']),
+      tokens: durations([
+        '200ms',
+        '260ms',
+        '320ms',
+        '1200ms',
+        '560ms',
+        '380ms',
+        '1200ms',
+        '3000ms',
+        '6000ms',
+        '8400ms',
+      ]),
     },
     { label: 'Normal', value: 'default', tokens: {} },
     {
       label: 'Snappy',
       value: 'snappy',
-      tokens: durations(['70ms', '90ms', '120ms', '500ms', '200ms', '140ms']),
+      tokens: durations([
+        '70ms',
+        '90ms',
+        '120ms',
+        '500ms',
+        '200ms',
+        '140ms',
+        '700ms',
+        '1500ms',
+        '3000ms',
+        '4000ms',
+      ]),
     },
   ],
 }
