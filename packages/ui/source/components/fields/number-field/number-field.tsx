@@ -2,7 +2,7 @@ import { NumberField as BaseNumberField } from '@base-ui/react/number-field'
 import { forwardRef, type InputHTMLAttributes, type ReactNode, useId } from 'react'
 
 import { Minus, Plus } from '../../../icons/index.js'
-import { Button } from '../../actions/button/button.js'
+import { Button } from '../../actions/button/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import { omitUndefined } from '../../internal/helpers/omit-undefined.js'
 import { useLocale } from '../../internal/i18n/context.js'

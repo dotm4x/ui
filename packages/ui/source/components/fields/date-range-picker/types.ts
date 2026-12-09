@@ -1,6 +1,6 @@
 import type { ButtonHTMLAttributes } from 'react'
 
-import type { CalendarDayOfWeek } from '../../selection/calendar/calendar.js'
+import type { CalendarDayOfWeek } from '../../selection/calendar/index.js'
 
 /** A selected date range. Either bound is `null` while it is not chosen. */
 export interface DateRange {

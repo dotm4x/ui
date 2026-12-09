@@ -4,8 +4,8 @@ import type { RowData } from '@tanstack/react-table'
 import { type ReactElement, useId } from 'react'
 
 import { useMessages } from '../../internal/i18n/messages.js'
-import { Pagination } from '../../navigation/pagination/pagination.js'
-import { Select } from '../../selection/select/select.js'
+import { Pagination } from '../../navigation/pagination/index.js'
+import { Select } from '../../selection/select/index.js'
 
 import { messages } from './messages.js'
 import type { DataTablePaginationProps } from './types.js'

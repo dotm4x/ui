@@ -1,6 +1,6 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 
-import type { ButtonProps } from '../../actions/button/button.js'
+import type { ButtonProps } from '../../actions/button/index.js'
 import type { ColorSwatchProps } from '../../content/color-swatch/types.js'
 import type { InputProps } from '../input/input.js'
 

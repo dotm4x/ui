@@ -1,6 +1,6 @@
 import { cloneElement, isValidElement, type ReactElement } from 'react'
 
-import { Button } from '../../actions/button/button.js'
+import { Button } from '../../actions/button/index.js'
 import type { ButtonProps } from '../../actions/button/types.js'
 
 /** A trigger's own element, or a `Button` around anything else. The trigger's props reach either. */

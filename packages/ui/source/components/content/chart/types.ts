@@ -1,6 +1,6 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 
-import type { CursorCardContentProps } from '../../overlays/cursor-card/cursor-card.js'
+import type { CursorCardContentProps } from '../../overlays/cursor-card/index.js'
 
 /** One row of data: a value for the x key and a number for each series. */
 export type ChartDatum = Readonly<{ [key: string]: string | number | null | undefined }>

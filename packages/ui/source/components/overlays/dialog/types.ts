@@ -1,6 +1,6 @@
 import type { HTMLAttributes, ReactNode, RefObject } from 'react'
 
-import type { ButtonProps } from '../../actions/button/button.js'
+import type { ButtonProps } from '../../actions/button/index.js'
 
 /** Available dialog widths. */
 export type DialogSize = 'small' | 'medium' | 'large'

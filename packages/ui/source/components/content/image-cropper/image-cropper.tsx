@@ -14,7 +14,7 @@ import { classNames } from '../../internal/helpers/class-names.js'
 import type { CssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
 import { getPressMoveProps } from '../../internal/helpers/press-move.js'
 import { useMessages } from '../../internal/i18n/messages.js'
-import { Slider } from '../../selection/slider/slider.js'
+import { Slider } from '../../selection/slider/index.js'
 
 import {
   clamp,

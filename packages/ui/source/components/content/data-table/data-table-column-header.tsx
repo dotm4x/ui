@@ -2,7 +2,7 @@ import type { RowData } from '@tanstack/react-table'
 import type { ReactElement } from 'react'
 
 import { ArrowDown, ArrowUp, MorphIcon } from '../../../icons/index.js'
-import { Button } from '../../actions/button/button.js'
+import { Button } from '../../actions/button/index.js'
 
 import type { DataTableColumnHeaderProps } from './types.js'
 

@@ -2,9 +2,9 @@ import type { RowData } from '@tanstack/react-table'
 import type { ReactElement } from 'react'
 
 import { Settings } from '../../../icons/index.js'
-import { Button } from '../../actions/button/button.js'
+import { Button } from '../../actions/button/index.js'
 import { useMessages } from '../../internal/i18n/messages.js'
-import { DropdownMenu } from '../../overlays/dropdown-menu/dropdown-menu.js'
+import { DropdownMenu } from '../../overlays/dropdown-menu/index.js'
 
 import { messages } from './messages.js'
 import type { DataTableViewOptionsProps } from './types.js'

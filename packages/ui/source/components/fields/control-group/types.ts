@@ -1,6 +1,6 @@
 import type { HTMLAttributes, ReactElement, ReactNode } from 'react'
 
-import type { SeparatorOrientation, SeparatorProps } from '../../content/separator/separator.js'
+import type { SeparatorOrientation, SeparatorProps } from '../../content/separator/index.js'
 
 /** Layout direction of the group. */
 export type ControlGroupOrientation = 'horizontal' | 'vertical'

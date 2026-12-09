@@ -12,7 +12,7 @@ import {
 } from 'react'
 
 import { ChevronLeft, ChevronRight } from '../../../icons/index.js'
-import { Button } from '../../actions/button/button.js'
+import { Button } from '../../actions/button/index.js'
 import { isRightToLeft } from '../../internal/helpers/is-right-to-left.js'
 import { useLocale } from '../../internal/i18n/context.js'
 import { useMessages } from '../../internal/i18n/messages.js'

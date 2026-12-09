@@ -7,7 +7,7 @@ import {
 } from 'react'
 
 import { classNames } from '../../internal/helpers/class-names.js'
-import { CursorCard } from '../../overlays/cursor-card/cursor-card.js'
+import { CursorCard } from '../../overlays/cursor-card/index.js'
 
 import type { MagnifierProps } from './types.js'
 

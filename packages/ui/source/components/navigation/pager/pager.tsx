@@ -1,7 +1,7 @@
 import { forwardRef } from 'react'
 
 import { ChevronLeft, ChevronRight } from '../../../icons/index.js'
-import { Card } from '../../content/card/card.js'
+import { Card } from '../../content/card/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import { useMessages } from '../../internal/i18n/messages.js'
 

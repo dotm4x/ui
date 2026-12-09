@@ -3,7 +3,7 @@ import { forwardRef, useState } from 'react'
 import { ChevronDown, Clock as ClockIcon } from '../../../icons/index.js'
 import { useLocale } from '../../internal/i18n/context.js'
 import { useMessages } from '../../internal/i18n/messages.js'
-import { Popover } from '../../overlays/popover/popover.js'
+import { Popover } from '../../overlays/popover/index.js'
 import { Field } from '../field/field.js'
 
 import { parseTyped } from './helpers/parse-typed.js'
