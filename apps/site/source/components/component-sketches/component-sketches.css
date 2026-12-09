@@ -1,0 +1,2156 @@
+@layer m4x {
+  div.sketch {
+    display: grid;
+    place-items: center;
+    color: var(--m4x-color-text-muted);
+    --_line: var(--m4x-color-border-strong);
+    --_soft: var(--m4x-color-surface-active);
+    --_ink: var(--m4x-color-text);
+    --_ground: var(--m4x-color-surface-raised);
+  }
+
+  .sketch .sketch__block {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    background: var(--_soft);
+  }
+
+  .sketch .sketch__block--ink {
+    background: var(--_ink);
+  }
+
+  .sketch .sketch__dot {
+    flex: none;
+  }
+
+  .sketch__row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    max-inline-size: 100%;
+  }
+
+  .sketch__col {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    inline-size: 100%;
+  }
+
+  .sketch__panel {
+    box-sizing: border-box;
+    gap: 7px;
+    padding: 9px;
+    border: 1px solid var(--m4x-color-border);
+    border-radius: var(--m4x-radius-md);
+    background: var(--_ground);
+  }
+
+  .sketch__panel--on {
+    border-color: var(--_ink);
+  }
+
+  .sketch__field {
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: 26px;
+    padding: 0 8px;
+    gap: 6px;
+    border: 1px solid var(--_line);
+    border-radius: var(--m4x-radius-sm);
+    background: var(--_ground);
+  }
+
+  .sketch__field > .sketch__mark {
+    margin-inline-start: auto;
+  }
+
+  .sketch__mark,
+  .sketch__upload,
+  .sketch__globe,
+  .sketch__cube,
+  .sketch__spinner {
+    flex: none;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sketch__mark {
+    inline-size: 11px;
+    block-size: 11px;
+  }
+
+  .sketch__cursor {
+    position: absolute;
+    z-index: 2;
+    inline-size: 14px;
+    block-size: 14px;
+    fill: var(--_ink);
+    stroke: var(--_ground);
+  }
+
+  .sketch__caret {
+    flex: none;
+    inline-size: 1.5px;
+    block-size: 12px;
+    background: var(--_ink);
+  }
+
+  .sketch__caret--tall {
+    block-size: 18px;
+  }
+
+  .sketch__swap {
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .sketch__swap > * {
+    grid-area: 1 / 1;
+  }
+
+  .sketch__swap > .sketch-in {
+    opacity: 0;
+  }
+
+  .sketch__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--_columns), minmax(0, 1fr));
+    gap: 5px;
+    justify-items: center;
+    inline-size: 100%;
+  }
+
+  .sketch__track {
+    display: flex;
+    flex: none;
+    inline-size: 26px;
+    block-size: 15px;
+    padding: 2px;
+    box-sizing: border-box;
+    border-radius: var(--m4x-radius-full);
+    background: var(--_soft);
+  }
+
+  .sketch__thumb {
+    inline-size: 11px;
+    block-size: 11px;
+    border-radius: var(--m4x-radius-full);
+    background: var(--_ground);
+    box-shadow: 0 0 0 1px var(--_line);
+  }
+
+  .sketch__track--on {
+    background: var(--_ink);
+    justify-content: flex-end;
+  }
+
+  .sketch__star {
+    inline-size: 20px;
+    block-size: 20px;
+    fill: var(--_soft);
+  }
+
+  .sketch__star--on {
+    fill: var(--_ink);
+  }
+
+  .sketch__segments {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    inline-size: 138px;
+    padding: 3px;
+    border-radius: var(--m4x-radius-md);
+    background: var(--m4x-color-surface-sunken);
+    border: 1px solid var(--m4x-color-border);
+  }
+
+  .sketch__segments--wide {
+    inline-size: 156px;
+    padding: 5px;
+  }
+
+  .sketch__segment {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding-block: 7px;
+  }
+
+  .sketch__segment-ring {
+    position: absolute;
+    inset-block: 3px;
+    inset-inline-start: 3px;
+    inline-size: calc((100% - 6px) / 3);
+    border-radius: var(--m4x-radius-sm);
+    background: var(--_ground);
+    box-shadow: 0 0 0 1px var(--_line);
+  }
+
+  .sketch__slider {
+    position: relative;
+    display: block;
+    flex: 1;
+    inline-size: 130px;
+    max-inline-size: 100%;
+    min-inline-size: 60px;
+  }
+
+  .sketch__slider > .sketch__range {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 55%;
+  }
+
+  .sketch__slider > .sketch__knob {
+    position: absolute;
+    inset-block-start: -5px;
+    inset-inline-start: calc(55% - 7px);
+  }
+
+  .sketch__tile {
+    display: grid;
+    place-items: center;
+    inline-size: 28px;
+    block-size: 28px;
+    border-radius: var(--m4x-radius-sm);
+    border: 1px solid var(--m4x-color-border);
+  }
+
+  .sketch__tile--on {
+    background: var(--_soft);
+    border-color: var(--_line);
+  }
+
+  .sketch__chip {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 6px;
+    border-radius: var(--m4x-radius-sm);
+    border: 1px solid var(--_line);
+    background: var(--_ground);
+  }
+
+  .sketch__chip > .sketch__mark {
+    inline-size: 8px;
+    block-size: 8px;
+  }
+
+  .sketch__spectrum {
+    position: relative;
+    display: block;
+    block-size: 56px;
+    border-radius: var(--m4x-radius-sm);
+    background:
+      linear-gradient(to top, black, transparent),
+      linear-gradient(to right, white, var(--m4x-color-info));
+  }
+
+  .sketch .sketch__ring-dot {
+    position: absolute;
+    inset-block-start: 14px;
+    inset-inline-start: 70px;
+    background: transparent;
+    box-shadow: 0 0 0 2px white;
+  }
+
+  .sketch__hue {
+    display: block;
+    block-size: 6px;
+    border-radius: var(--m4x-radius-full);
+    background: linear-gradient(to right, red, yellow, lime, aqua, blue, fuchsia, red);
+  }
+
+  .sketch__swatch {
+    flex: none;
+    inline-size: 14px;
+    block-size: 14px;
+    border-radius: var(--m4x-radius-xs);
+    background: var(--m4x-color-info);
+  }
+
+  div.sketch .sketch__swatch--info,
+  div.sketch .sketch__swatch--success,
+  div.sketch .sketch__swatch--warning,
+  div.sketch .sketch__swatch--danger {
+    inline-size: 28px;
+    block-size: 28px;
+    border-radius: var(--m4x-radius-full);
+  }
+
+  .sketch__swatch--success {
+    background: var(--m4x-color-success);
+  }
+
+  .sketch__swatch--warning {
+    background: var(--m4x-color-warning);
+  }
+
+  .sketch__swatch--danger {
+    background: var(--m4x-color-danger);
+  }
+
+  .sketch__joined {
+    display: flex;
+    gap: 0;
+    align-items: center;
+  }
+
+  .sketch__joined > .sketch__field {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  .sketch__joined > .sketch__block {
+    block-size: 26px !important;
+    border-start-start-radius: 0 !important;
+    border-end-start-radius: 0 !important;
+  }
+
+  .sketch__fieldset {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    inline-size: 130px;
+    padding: 14px 10px 10px;
+    border: 1px solid var(--_line);
+    border-radius: var(--m4x-radius-md);
+  }
+
+  .sketch .sketch__legend {
+    position: absolute;
+    inset-block-start: -3px;
+    inset-inline-start: 10px;
+    box-shadow: 0 0 0 4px var(--m4x-color-surface);
+  }
+
+  .sketch__drop {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    inline-size: 140px;
+    block-size: 82px;
+    border: 1px dashed var(--_line);
+    border-radius: var(--m4x-radius-md);
+  }
+
+  .sketch__upload {
+    inline-size: 22px;
+    block-size: 22px;
+  }
+
+  .sketch__editable {
+    display: inline-flex;
+    padding: 5px 7px;
+    border: 1px dashed var(--_line);
+    border-radius: var(--m4x-radius-sm);
+  }
+
+  .sketch__slot {
+    display: grid;
+    place-items: center;
+    inline-size: 22px;
+    block-size: 28px;
+    border: 1px solid var(--_line);
+    border-radius: var(--m4x-radius-sm);
+    background: var(--_ground);
+  }
+
+  .sketch__roll {
+    display: block;
+    block-size: 8px;
+    overflow: hidden;
+  }
+
+  .sketch__roll > span {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    --_step: 12px;
+  }
+
+  .sketch__roll--tall {
+    block-size: 20px;
+  }
+
+  .sketch__roll--tall > span {
+    --_step: 24px;
+  }
+
+  .sketch__roll--word {
+    block-size: 12px;
+  }
+
+  .sketch__roll--word > span {
+    --_step: 16px;
+  }
+
+  .sketch__signature {
+    inline-size: 100%;
+    block-size: 48px;
+    fill: none;
+    stroke: var(--_ink);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+
+  .sketch__screen {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    align-self: stretch;
+    justify-self: stretch;
+    overflow: hidden;
+  }
+
+  .sketch__screen--row {
+    flex-direction: row;
+  }
+
+  .sketch__bar {
+    box-sizing: border-box;
+    inline-size: 100%;
+    padding: 9px 12px;
+    border-block-start: 1px solid var(--m4x-color-border);
+    background: var(--_ground);
+  }
+
+  .sketch__bar--top {
+    margin-block-end: auto;
+    border-block-start: 0;
+    border-block-end: 1px solid var(--m4x-color-border);
+  }
+
+  .sketch__bar--ink {
+    background: var(--_soft);
+    justify-content: space-between;
+    margin-block-end: 0;
+  }
+
+  .sketch__screen > .sketch__bar--ink ~ .sketch__col {
+    margin-block-end: auto;
+  }
+
+  .sketch__screen > .sketch__bar--top ~ .sketch__col {
+    margin-block-end: auto;
+  }
+
+  .sketch__aside {
+    box-sizing: border-box;
+    flex: none;
+    inline-size: 70px;
+    padding: 12px 10px;
+    border-inline-end: 1px solid var(--m4x-color-border);
+    background: var(--_ground);
+    overflow: hidden;
+  }
+
+  .sketch__rail {
+    position: relative;
+    display: block;
+    flex: none;
+    inline-size: 2px;
+    background: var(--_soft);
+  }
+
+  .sketch__marker {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 0;
+    block-size: 30%;
+    background: var(--_ink);
+  }
+
+  .sketch__branch {
+    margin-inline-start: 5px;
+    padding-inline-start: 12px;
+    border-inline-start: 1px solid var(--_line);
+  }
+
+  .sketch__scrim {
+    align-items: center;
+    background: color-mix(in srgb, var(--m4x-color-text) 7%, transparent);
+  }
+
+  .sketch__above {
+    position: relative;
+    z-index: 1;
+  }
+
+  .sketch__item {
+    margin-inline: -4px;
+    padding: 3px 4px;
+    border-radius: var(--m4x-radius-xs);
+    background: var(--m4x-color-surface-hover);
+  }
+
+  .sketch__follow {
+    position: relative;
+    display: block;
+  }
+
+  .sketch__follow > .sketch__cursor {
+    inset-block-start: 0;
+    inset-inline-start: 0;
+  }
+
+  .sketch__sheet {
+    box-sizing: border-box;
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    inline-size: 84px;
+    padding: 12px;
+    border-inline-start: 1px solid var(--m4x-color-border);
+    background: var(--_ground);
+  }
+
+  .sketch__tip {
+    display: inline-flex;
+    padding: 6px 8px;
+    border-radius: var(--m4x-radius-sm);
+    border: 1px solid var(--_line);
+    background: var(--_ground);
+  }
+
+  .sketch__spot {
+    position: relative;
+    z-index: 1;
+    padding: 4px;
+    border-radius: var(--m4x-radius-md);
+    box-shadow: 0 0 0 1px var(--_ink);
+  }
+
+  .sketch__callout {
+    border-inline-start: 3px solid var(--_ink);
+  }
+
+  .sketch__spinner {
+    inline-size: 40px;
+    block-size: 40px;
+    stroke: var(--_soft);
+    stroke-width: 3;
+  }
+
+  .sketch__spinner > path {
+    stroke: var(--_ink);
+  }
+
+  .sketch__picture {
+    display: block;
+    flex: none;
+    border-radius: var(--m4x-radius-sm);
+    fill: var(--_line);
+  }
+
+  .sketch__picture > rect {
+    fill: var(--_soft);
+  }
+
+  .sketch__picture--ink {
+    fill: var(--m4x-color-info);
+  }
+
+  .sketch__play {
+    flex: none;
+    inline-size: 10px;
+    block-size: 10px;
+    fill: var(--_ink);
+  }
+
+  .sketch .sketch-sign {
+    stroke-dasharray: 1;
+  }
+
+  .sketch .sketch-unfold {
+    max-block-size: 3rem;
+    overflow: hidden;
+  }
+
+  .sketch .sketch__strip.sketch-marquee {
+    padding: 0 8px 0 0;
+  }
+
+  .sketch__divided > * {
+    padding-block: 8px;
+    border-block-end: 1px solid var(--m4x-color-border);
+  }
+
+  .sketch__avatar {
+    display: grid;
+    place-items: center;
+    inline-size: 52px;
+    block-size: 52px;
+    border-radius: 40%;
+    background: var(--_soft);
+    border: 1px solid var(--_line);
+  }
+
+  .sketch__avatar--small {
+    position: absolute;
+    z-index: 0;
+    inline-size: 24px;
+    block-size: 24px;
+  }
+
+  .sketch__eyes {
+    display: flex;
+    gap: 7px;
+  }
+
+  .sketch__avatar--small .sketch__eyes {
+    gap: 3px;
+  }
+
+  .sketch__stack {
+    display: flex;
+  }
+
+  .sketch__stack > * {
+    box-shadow: 0 0 0 2px var(--m4x-color-surface);
+  }
+
+  div.sketch .sketch__stack > * + * {
+    margin-inline-start: -9px;
+  }
+
+  .sketch__viewport {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 0;
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  }
+
+  .sketch__strip {
+    display: flex;
+    gap: 8px;
+    inline-size: max-content;
+    padding-inline: 28px;
+  }
+
+  .sketch__credit {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    inline-size: 124px;
+    block-size: 78px;
+    padding: 10px;
+    border-radius: var(--m4x-radius-md);
+    border: 1px solid var(--_line);
+    background: var(--_ground);
+  }
+
+  .sketch__guides {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    inline-size: 120px;
+    block-size: 70px;
+    border: 1px solid var(--_line);
+  }
+
+  .sketch__guides > .sketch__corner {
+    position: absolute;
+  }
+
+  .sketch__guides > .sketch__corner:nth-child(1) {
+    inset-block-start: -3px;
+    inset-inline-start: -3px;
+  }
+
+  .sketch__guides > .sketch__corner:nth-child(2) {
+    inset-block-start: -3px;
+    inset-inline-end: -3px;
+  }
+
+  .sketch__guides > .sketch__corner:nth-child(3) {
+    inset-block-end: -3px;
+    inset-inline-start: -3px;
+  }
+
+  .sketch__guides > .sketch__corner:nth-child(4) {
+    inset-block-end: -3px;
+    inset-inline-end: -3px;
+  }
+
+  .sketch__compare {
+    position: relative;
+    display: block;
+    line-height: 0;
+  }
+
+  .sketch__after {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 50% 0 0);
+  }
+
+  .sketch__crop {
+    position: absolute;
+    inset: 16px 34px;
+    border: 1.5px solid var(--_ink);
+    box-shadow: 0 0 0 200px color-mix(in srgb, var(--m4x-color-surface) 55%, transparent);
+    clip-path: inset(-16px -34px);
+  }
+
+  .sketch__lens {
+    position: absolute;
+    inset-block-start: 18px;
+    inset-inline-start: 26px;
+    inline-size: 38px;
+    block-size: 38px;
+    border-radius: var(--m4x-radius-full);
+    border: 1.5px solid var(--_ink);
+    backdrop-filter: brightness(1.35);
+  }
+
+  .sketch__dotted {
+    background-image: radial-gradient(var(--_line) 1.2px, transparent 1.7px);
+    background-size: 14px 14px;
+  }
+
+  .sketch__globe {
+    inline-size: 18px;
+    block-size: 18px;
+  }
+
+  .sketch__cube {
+    inline-size: 72px;
+    block-size: 72px;
+    stroke: var(--_ink);
+  }
+
+  .sketch__qr {
+    display: grid;
+    grid-template-columns: repeat(7, 8px);
+    gap: 2px;
+  }
+
+  .sketch__split {
+    display: flex;
+    inline-size: 150px;
+    block-size: 74px;
+    border: 1px solid var(--_line);
+    border-radius: var(--m4x-radius-md);
+    overflow: hidden;
+  }
+
+  .sketch__pane {
+    box-sizing: border-box;
+    flex: 1;
+    justify-content: center;
+    padding: 10px;
+    min-inline-size: 0;
+  }
+
+  .sketch__handle {
+    flex: none;
+    inline-size: 2px;
+    background: var(--_ink);
+  }
+
+  .sketch__window {
+    display: block;
+    block-size: 72px;
+    overflow: hidden;
+    mask-image: linear-gradient(black 70%, transparent);
+  }
+
+  .sketch .sketch__line {
+    background: var(--_line);
+  }
+
+  .sketch__key {
+    display: grid;
+    place-items: center;
+    min-inline-size: 30px;
+    block-size: 28px;
+    padding-inline: 6px;
+    border: 1px solid var(--_line);
+    border-block-end-width: 3px;
+    border-radius: var(--m4x-radius-sm);
+    background: var(--_ground);
+  }
+
+  .sketch__timeline {
+    position: relative;
+  }
+
+  .sketch__timeline::before {
+    content: '';
+    position: absolute;
+    inset-block: 8px;
+    inset-inline-start: 4px;
+    inline-size: 1px;
+    background: var(--_line);
+  }
+
+  .sketch__timeline .sketch__dot {
+    position: relative;
+  }
+
+  .sketch__big-play {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    display: grid;
+    place-items: center;
+    inline-size: 30px;
+    block-size: 30px;
+    border-radius: var(--m4x-radius-full);
+    background: var(--_ground);
+  }
+
+  .sketch__video-bar {
+    position: absolute;
+    inset-inline: 8px;
+    inset-block-end: 8px;
+    display: block;
+  }
+
+  .sketch__video-bar--top {
+    inset: 0 0 auto;
+  }
+
+  .sketch__video-bar > .sketch__block {
+    inline-size: 40% !important;
+  }
+
+  .sketch .sketch__gradient {
+    background: linear-gradient(
+      90deg,
+      var(--m4x-color-info),
+      var(--m4x-color-danger),
+      var(--m4x-color-warning),
+      var(--m4x-color-info)
+    );
+    background-size: 200% 100%;
+  }
+
+  .sketch__marked {
+    position: relative;
+    display: inline-flex;
+    padding: 4px;
+  }
+
+  .sketch__marker-pen {
+    position: absolute;
+    inset-block: 1px;
+    inset-inline-start: 36px;
+    inline-size: 62px;
+    background: var(--m4x-color-warning);
+    opacity: 0.45;
+    transform-origin: left;
+  }
+
+  .sketch__marked > .sketch__row {
+    position: relative;
+  }
+
+  .sketch .sketch__dim {
+    opacity: 0.35;
+  }
+
+  .sketch__wheel {
+    display: block;
+    padding: 6px 10px;
+    border-block: 1px solid var(--_line);
+  }
+
+  .sketch__beam {
+    position: relative;
+    display: block;
+    padding: 1.5px;
+    border-radius: var(--m4x-radius-md);
+    overflow: hidden;
+    background: var(--m4x-color-border);
+  }
+
+  .sketch__beam::before {
+    content: '';
+    position: absolute;
+    inset: -60%;
+    background: conic-gradient(transparent 70%, var(--m4x-color-info), transparent);
+  }
+
+  .sketch__beam > .sketch__panel {
+    position: relative;
+    border-color: transparent;
+  }
+
+  .sketch__subject {
+    position: relative;
+    overflow: hidden;
+    justify-content: center;
+  }
+
+  .sketch__clicked {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 14px;
+  }
+
+  .sketch__ripple {
+    position: absolute;
+    inline-size: 34px;
+    block-size: 34px;
+    border-radius: var(--m4x-radius-full);
+    border: 1.5px solid var(--_ink);
+    opacity: 0;
+  }
+
+  .sketch__particle {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    inline-size: 5px;
+    block-size: 5px;
+    border-radius: var(--m4x-radius-full);
+    background: var(--_ink);
+  }
+
+  .sketch__particle--0 {
+    translate: -44px -8px;
+  }
+
+  .sketch__particle--1 {
+    translate: -30px -26px;
+  }
+
+  .sketch__particle--2 {
+    translate: 0px -32px;
+  }
+
+  .sketch__particle--3 {
+    translate: 32px -24px;
+  }
+
+  .sketch__particle--4 {
+    translate: 46px -4px;
+  }
+
+  .sketch__particle--5 {
+    translate: 30px 22px;
+  }
+
+  .sketch__particle--6 {
+    translate: -4px 28px;
+  }
+
+  .sketch__particle--7 {
+    translate: -34px 18px;
+  }
+
+  .sketch__glow {
+    position: absolute;
+    inset-block-start: 6px;
+    inset-inline-start: 22px;
+    inline-size: 52px;
+    block-size: 52px;
+    border-radius: var(--m4x-radius-full);
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--m4x-color-text) 22%, transparent),
+      transparent
+    );
+  }
+
+  .sketch__content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sketch__art,
+  .sketch__pattern {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .sketch__art {
+    opacity: 0.55;
+  }
+
+  .sketch__soft {
+    opacity: 0.3;
+    filter: blur(10px);
+  }
+
+  .sketch__faint {
+    opacity: 0.28;
+  }
+
+  .sketch__fill--info {
+    fill: var(--m4x-color-info);
+  }
+
+  .sketch__fill--success {
+    fill: var(--m4x-color-success);
+  }
+
+  .sketch__fill--warning {
+    fill: var(--m4x-color-warning);
+  }
+
+  .sketch__fill--danger {
+    fill: var(--m4x-color-danger);
+  }
+
+  .sketch__fill--text {
+    fill: var(--m4x-color-text);
+  }
+
+  .sketch__stroke {
+    fill: none;
+    stroke: var(--m4x-color-text-muted);
+    stroke-width: 0.8;
+  }
+
+  .sketch__glyph {
+    fill: var(--m4x-color-text);
+    font-size: 11px;
+  }
+
+  .sketch__wash {
+    background: linear-gradient(
+      120deg,
+      color-mix(in srgb, var(--m4x-color-info) 40%, transparent),
+      color-mix(in srgb, var(--m4x-color-danger) 28%, transparent),
+      color-mix(in srgb, var(--m4x-color-warning) 30%, transparent)
+    );
+    background-size: 200% 200%;
+  }
+
+  .sketch__screen > .sketch__dotted {
+    opacity: 0.9;
+  }
+
+  /* What moves, while the card is pointed at or holds the focus, and on its way back after. */
+  .sketch.sketch--live {
+    .sketch-pick {
+      animation: sketch-pick 2.4s ease-in-out infinite;
+    }
+
+    .sketch-nudge {
+      animation: sketch-nudge 1.2s ease-in-out infinite;
+    }
+
+    .sketch-nudge-back {
+      animation: sketch-nudge-back 1.2s ease-in-out infinite;
+    }
+
+    .sketch-bob {
+      animation: sketch-bob 1.8s ease-in-out infinite;
+    }
+
+    .sketch-press {
+      animation: sketch-press 1.4s ease-in-out infinite;
+    }
+
+    .sketch-out {
+      animation: sketch-out 2s ease-in-out infinite;
+    }
+
+    .sketch-in {
+      animation: sketch-in 2s ease-in-out infinite;
+    }
+
+    .sketch-next {
+      animation: sketch-fill 1.6s ease-in-out infinite;
+    }
+
+    .sketch-fill {
+      animation: sketch-fill 2s ease-in-out infinite;
+    }
+
+    .sketch-pop {
+      animation: sketch-pop 1.6s ease-in-out infinite;
+    }
+
+    .sketch-star {
+      animation: sketch-star 1.6s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .sketch-slide-segment {
+      animation: sketch-segment 3s ease-in-out infinite;
+    }
+
+    .sketch-switch {
+      animation: sketch-track 2s ease-in-out infinite;
+    }
+
+    .sketch-switch > .sketch__thumb {
+      animation: sketch-switch 2s ease-in-out infinite;
+    }
+
+    .sketch-toggle {
+      animation: sketch-toggle 2s ease-in-out infinite;
+    }
+
+    .sketch-range {
+      animation: sketch-range 2.2s ease-in-out infinite;
+    }
+
+    .sketch-knob {
+      animation: sketch-knob 2.2s ease-in-out infinite;
+    }
+
+    .sketch-type {
+      animation: sketch-type 2.2s steps(9) infinite;
+    }
+
+    .sketch-wander {
+      animation: sketch-wander 3s ease-in-out infinite;
+    }
+
+    .sketch-hue {
+      animation: sketch-hue 3s linear infinite;
+    }
+
+    .sketch-digit {
+      animation: sketch-digit 2s ease-in-out infinite;
+    }
+
+    .sketch-roll {
+      animation: sketch-roll 2.4s ease-in-out infinite;
+    }
+
+    .sketch-count {
+      animation: sketch-roll 1.2s ease-in-out infinite;
+    }
+
+    .sketch-sign {
+      animation: sketch-sign 2.8s ease-in-out infinite;
+    }
+
+    .sketch-rise {
+      animation: sketch-rise 1.4s ease-in-out infinite;
+    }
+
+    .sketch-blink {
+      animation: sketch-blink 1.2s ease-in-out infinite;
+    }
+
+    .sketch-wave {
+      animation: sketch-wave 0.9s ease-in-out infinite alternate;
+    }
+
+    .sketch-appear {
+      animation: sketch-appear 2.4s ease-in-out infinite;
+    }
+
+    .sketch-follow {
+      animation: sketch-wander 2.8s ease-in-out infinite;
+    }
+
+    .sketch-sheet {
+      animation: sketch-sheet 2.6s ease-in-out infinite;
+    }
+
+    .sketch-drop {
+      animation: sketch-drop 2.6s ease-in-out infinite;
+    }
+
+    .sketch-toast {
+      animation: sketch-toast 2.6s ease-in-out infinite;
+    }
+
+    .sketch-pulse {
+      animation: sketch-blink 1.4s ease-in-out infinite;
+    }
+
+    .sketch-spin {
+      animation: sketch-spin 0.9s linear infinite;
+    }
+
+    .sketch-progress {
+      animation: sketch-progress 2.4s linear infinite;
+    }
+
+    .sketch-turn {
+      animation: sketch-turn 2.4s ease-in-out infinite;
+    }
+
+    .sketch-quarter {
+      animation: sketch-quarter 2.4s ease-in-out infinite;
+    }
+
+    .sketch-unfold {
+      animation: sketch-unfold 2.4s ease-in-out infinite;
+      overflow: hidden;
+    }
+
+    .sketch-spread {
+      animation: sketch-spread 1.8s ease-in-out infinite;
+    }
+
+    .sketch-grow {
+      animation: sketch-grow 1.8s ease-in-out infinite;
+      transform-origin: bottom;
+    }
+
+    .sketch-carousel {
+      animation: sketch-carousel 3.6s ease-in-out infinite;
+    }
+
+    .sketch-compare {
+      animation: sketch-compare 2.8s ease-in-out infinite;
+    }
+
+    .sketch-crop {
+      animation: sketch-crop 2.4s ease-in-out infinite;
+    }
+
+    .sketch-zoom {
+      animation: sketch-zoom 2.2s ease-in-out infinite;
+    }
+
+    .sketch-pan {
+      animation: sketch-pan 1.6s linear infinite;
+    }
+
+    .sketch-mirror {
+      animation: sketch-mirror 3s ease-in-out infinite;
+    }
+
+    .sketch-turn-cube {
+      animation: sketch-spin 4s linear infinite;
+    }
+
+    .sketch-resize {
+      animation: sketch-resize 2.8s ease-in-out infinite;
+    }
+
+    .sketch-scroll {
+      animation: sketch-scroll 3s ease-in-out infinite;
+    }
+
+    .sketch-sort-down {
+      animation: sketch-sort-down 2.6s ease-in-out infinite;
+      position: relative;
+      z-index: 1;
+    }
+
+    .sketch-sort-up {
+      animation: sketch-sort-up 2.6s ease-in-out infinite;
+    }
+
+    .sketch-underline {
+      animation: sketch-fill-width 1.8s ease-in-out infinite;
+      transform-origin: left;
+    }
+
+    .sketch-marker {
+      animation: sketch-marker 3s ease-in-out infinite;
+    }
+
+    .sketch-tilt {
+      animation: sketch-tilt 2.6s ease-in-out infinite;
+    }
+
+    .sketch-gradient {
+      animation: sketch-gradient 2.4s linear infinite;
+    }
+
+    .sketch-mark {
+      animation: sketch-fill-width 2.2s ease-in-out infinite;
+    }
+
+    .sketch-morph {
+      animation: sketch-morph 2.6s ease-in-out infinite;
+    }
+
+    .sketch-reveal {
+      animation: sketch-reveal 2.4s ease-in-out infinite;
+    }
+
+    .sketch-flip {
+      animation: sketch-flip 2s ease-in-out infinite;
+    }
+
+    .sketch-scramble {
+      animation: sketch-scramble 1s ease-in-out infinite;
+    }
+
+    .sketch-marquee {
+      animation: sketch-marquee 4s linear infinite;
+    }
+
+    .sketch-light {
+      animation: sketch-light 2.4s ease-in-out infinite;
+    }
+
+    .sketch-sweep {
+      animation: sketch-sweep 2.4s ease-in-out infinite;
+    }
+
+    .sketch-weight {
+      animation: sketch-weight 1.6s ease-in-out infinite;
+    }
+
+    .sketch-blur {
+      animation: sketch-blur 2.4s ease-in-out infinite;
+    }
+
+    .sketch-ripple {
+      animation: sketch-ripple 1.4s ease-out infinite;
+    }
+
+    .sketch-fade {
+      animation: sketch-fade 2.4s ease-in-out infinite;
+    }
+
+    .sketch-float {
+      animation: sketch-float 2.4s ease-in-out infinite;
+    }
+
+    .sketch-shadow {
+      animation: sketch-shadow 2.4s ease-in-out infinite;
+    }
+
+    .sketch-magnet {
+      animation: sketch-magnet 2.4s ease-in-out infinite;
+    }
+
+    .sketch-magnet-cursor {
+      animation: sketch-magnet-cursor 2.4s ease-in-out infinite;
+    }
+
+    .sketch-burst {
+      animation: sketch-burst 1.4s ease-out infinite;
+    }
+
+    .sketch-shake {
+      animation: sketch-shake 1.6s ease-in-out infinite;
+    }
+
+    .sketch-slide {
+      animation: sketch-slide 2.4s ease-in-out infinite;
+    }
+
+    .sketch-spring {
+      animation: sketch-spring 2s cubic-bezier(0.34, 1.8, 0.64, 1) infinite;
+    }
+
+    .sketch-drift {
+      animation: sketch-drift 3.5s ease-in-out infinite alternate;
+    }
+
+    .sketch-drift-back {
+      animation: sketch-drift-back 3.5s ease-in-out infinite alternate;
+    }
+
+    .sketch-bubble {
+      animation: sketch-bubble 3s ease-in-out infinite alternate;
+    }
+
+    .sketch-fall {
+      animation: sketch-fall 2.4s linear infinite;
+    }
+
+    .sketch-firefly {
+      animation: sketch-digit 2s ease-in-out infinite;
+    }
+
+    .sketch-sway {
+      animation: sketch-sway 5s ease-in-out infinite;
+      transform-origin: 80px -10px;
+    }
+
+    .sketch-ring {
+      animation: sketch-ring 2.4s ease-out infinite;
+      transform-origin: center;
+    }
+
+    .sketch-blink-eyes {
+      animation: sketch-eyes 2.4s ease-in-out infinite;
+    }
+
+    .sketch-aside {
+      animation: sketch-aside 2.8s ease-in-out infinite;
+    }
+
+    .sketch-shine {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sketch-shine::before {
+      content: '';
+      position: absolute;
+      z-index: 1;
+      inset-block: 0;
+      inset-inline-start: -40%;
+      inline-size: 35%;
+      background: color-mix(in srgb, var(--m4x-color-surface) 65%, transparent);
+      transform: skewX(-18deg);
+      animation: sketch-shine 1.6s ease-in-out infinite;
+    }
+
+    .sketch__beam::before {
+      animation: sketch-spin 2.4s linear infinite;
+    }
+
+    .sketch-delay-0.sketch-delay-0 {
+      animation-delay: 0s;
+    }
+
+    .sketch-delay-1.sketch-delay-1 {
+      animation-delay: 0.12s;
+    }
+
+    .sketch-delay-2.sketch-delay-2 {
+      animation-delay: 0.24s;
+    }
+
+    .sketch-delay-3.sketch-delay-3 {
+      animation-delay: 0.36s;
+    }
+
+    .sketch-delay-4.sketch-delay-4 {
+      animation-delay: 0.48s;
+    }
+
+    .sketch-delay-5.sketch-delay-5 {
+      animation-delay: 0.6s;
+    }
+
+    .sketch-delay-6.sketch-delay-6 {
+      animation-delay: 0.72s;
+    }
+
+    .sketch-delay-7.sketch-delay-7 {
+      animation-delay: 0.84s;
+    }
+
+    .sketch-delay-8.sketch-delay-8 {
+      animation-delay: 0.96s;
+    }
+
+    .sketch-delay-9.sketch-delay-9 {
+      animation-delay: 1.08s;
+    }
+
+    .sketch-delay-10.sketch-delay-10 {
+      animation-delay: 1.2s;
+    }
+
+    .sketch-delay-11.sketch-delay-11 {
+      animation-delay: 1.32s;
+    }
+  }
+
+  @keyframes sketch-press {
+    60% {
+      scale: 0.92;
+    }
+  }
+
+  @keyframes sketch-out {
+    35%,
+    65% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes sketch-in {
+    35%,
+    65% {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+
+  @keyframes sketch-blink {
+    50% {
+      opacity: 0.3;
+    }
+  }
+
+  @keyframes sketch-fill {
+    40%,
+    65% {
+      background: var(--_ink);
+    }
+  }
+
+  @keyframes sketch-pop {
+    0%,
+    60%,
+    100% {
+      scale: 1;
+    }
+
+    75% {
+      scale: 1.3;
+    }
+  }
+
+  @keyframes sketch-star {
+    45%,
+    65% {
+      fill: var(--_ink);
+      scale: 1.2;
+    }
+  }
+
+  @keyframes sketch-segment {
+    25% {
+      translate: 100%;
+    }
+
+    50% {
+      translate: 200%;
+    }
+
+    75% {
+      translate: 100%;
+    }
+  }
+
+  @keyframes sketch-switch {
+    40%,
+    65% {
+      translate: 11px;
+    }
+  }
+
+  @keyframes sketch-toggle {
+    40%,
+    65% {
+      background: var(--_soft);
+    }
+  }
+
+  @keyframes sketch-range {
+    50% {
+      inline-size: 85%;
+    }
+  }
+
+  @keyframes sketch-knob {
+    50% {
+      inset-inline-start: calc(85% - 7px);
+    }
+  }
+
+  @keyframes sketch-type {
+    30% {
+      inline-size: 0;
+    }
+  }
+
+  @keyframes sketch-wander {
+    33% {
+      translate: 26px -10px;
+    }
+
+    66% {
+      translate: -18px 12px;
+    }
+  }
+
+  @keyframes sketch-hue {
+    to {
+      filter: hue-rotate(360deg);
+    }
+  }
+
+  @keyframes sketch-digit {
+    40% {
+      opacity: 0.2;
+    }
+  }
+
+  @keyframes sketch-roll {
+    0%,
+    20% {
+      translate: 0 0;
+    }
+
+    45%,
+    70% {
+      translate: 0 calc(var(--_step) * -1);
+    }
+
+    95%,
+    100% {
+      translate: 0 calc(var(--_step) * -2);
+    }
+  }
+
+  @keyframes sketch-sign {
+    8% {
+      stroke-dashoffset: 1;
+    }
+
+    80% {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes sketch-rise {
+    50% {
+      translate: 0 -5px;
+    }
+  }
+
+  @keyframes sketch-wave {
+    to {
+      scale: 1 0.35;
+    }
+  }
+
+  @keyframes sketch-appear {
+    30% {
+      opacity: 0;
+      translate: 0 5px;
+      scale: 0.96;
+    }
+
+    60% {
+      opacity: 1;
+      translate: 0;
+      scale: 1;
+    }
+  }
+
+  @keyframes sketch-sheet {
+    35% {
+      translate: 100%;
+    }
+
+    70% {
+      translate: 0;
+    }
+  }
+
+  @keyframes sketch-drop {
+    35% {
+      translate: 0 -100%;
+    }
+
+    70% {
+      translate: 0;
+    }
+  }
+
+  @keyframes sketch-toast {
+    30% {
+      translate: 30%;
+      opacity: 0;
+    }
+
+    31% {
+      translate: 0 120%;
+      opacity: 0;
+    }
+
+    65% {
+      translate: 0;
+      opacity: 1;
+    }
+  }
+
+  @keyframes sketch-spin {
+    to {
+      rotate: 1turn;
+    }
+  }
+
+  @keyframes sketch-progress {
+    40% {
+      inline-size: 100%;
+    }
+
+    75% {
+      inline-size: 10%;
+    }
+  }
+
+  @keyframes sketch-turn {
+    40%,
+    65% {
+      rotate: 180deg;
+    }
+  }
+
+  @keyframes sketch-quarter {
+    40%,
+    65% {
+      rotate: 90deg;
+    }
+  }
+
+  @keyframes sketch-unfold {
+    35% {
+      max-block-size: 0;
+      opacity: 0;
+    }
+
+    70% {
+      max-block-size: 3rem;
+      opacity: 1;
+    }
+  }
+
+  @keyframes sketch-spread {
+    50% {
+      margin-inline-start: -2px;
+    }
+  }
+
+  @keyframes sketch-grow {
+    35% {
+      scale: 1 0.2;
+    }
+  }
+
+  @keyframes sketch-carousel {
+    30% {
+      translate: -112px;
+    }
+
+    60% {
+      translate: -224px;
+    }
+  }
+
+  @keyframes sketch-compare {
+    25% {
+      clip-path: inset(0 15% 0 0);
+    }
+
+    75% {
+      clip-path: inset(0 82% 0 0);
+    }
+  }
+
+  @keyframes sketch-crop {
+    50% {
+      inset: 8px 18px;
+    }
+  }
+
+  @keyframes sketch-zoom {
+    50% {
+      scale: 1.3;
+    }
+  }
+
+  @keyframes sketch-pan {
+    to {
+      background-position: 14px 14px;
+    }
+  }
+
+  @keyframes sketch-mirror {
+    35%,
+    65% {
+      scale: -1 1;
+    }
+  }
+
+  @keyframes sketch-resize {
+    35% {
+      flex-grow: 2.2;
+    }
+
+    70% {
+      flex-grow: 0.5;
+    }
+  }
+
+  @keyframes sketch-scroll {
+    40%,
+    60% {
+      translate: 0 -52px;
+    }
+  }
+
+  @keyframes sketch-sort-down {
+    35%,
+    65% {
+      translate: 0 calc(100% + 6px);
+    }
+  }
+
+  @keyframes sketch-sort-up {
+    35%,
+    65% {
+      translate: 0 calc(-100% - 6px);
+    }
+  }
+
+  @keyframes sketch-fill-width {
+    35% {
+      scale: 0 1;
+    }
+
+    75% {
+      scale: 1;
+    }
+  }
+
+  @keyframes sketch-marker {
+    35% {
+      translate: 0 110%;
+    }
+
+    70% {
+      translate: 0 230%;
+    }
+  }
+
+  @keyframes sketch-tilt {
+    30% {
+      transform: perspective(260px) rotateY(-22deg) rotateX(12deg);
+    }
+
+    70% {
+      transform: perspective(260px) rotateY(22deg) rotateX(-10deg);
+    }
+  }
+
+  @keyframes sketch-gradient {
+    to {
+      background-position: -200% 0;
+    }
+  }
+
+  @keyframes sketch-morph {
+    50% {
+      inline-size: 26px;
+      border-radius: var(--m4x-radius-full);
+    }
+  }
+
+  @keyframes sketch-reveal {
+    30% {
+      opacity: 0;
+      translate: 0 8px;
+    }
+
+    65% {
+      opacity: 1;
+      translate: 0;
+    }
+  }
+
+  @keyframes sketch-flip {
+    0%,
+    40%,
+    100% {
+      transform: rotateX(0);
+    }
+
+    20% {
+      transform: rotateX(90deg);
+    }
+  }
+
+  @keyframes sketch-scramble {
+    25% {
+      scale: 1 0.35;
+    }
+
+    50% {
+      scale: 1;
+    }
+
+    75% {
+      scale: 1 0.6;
+      opacity: 0.5;
+    }
+  }
+
+  @keyframes sketch-marquee {
+    to {
+      translate: -50%;
+    }
+  }
+
+  @keyframes sketch-light {
+    35%,
+    65% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes sketch-sweep {
+    50% {
+      translate: 100px 0;
+    }
+  }
+
+  @keyframes sketch-weight {
+    50% {
+      inline-size: 10px;
+    }
+  }
+
+  @keyframes sketch-blur {
+    0%,
+    100% {
+      filter: blur(0);
+    }
+
+    50% {
+      filter: blur(4px);
+    }
+  }
+
+  @keyframes sketch-ripple {
+    0% {
+      scale: 0.2;
+      opacity: 0;
+    }
+
+    15% {
+      opacity: 0.9;
+    }
+
+    100% {
+      scale: 2.2;
+      opacity: 0;
+    }
+  }
+
+  @keyframes sketch-fade {
+    40% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes sketch-float {
+    50% {
+      translate: 0 -8px;
+    }
+  }
+
+  @keyframes sketch-shadow {
+    50% {
+      scale: 0.7 1;
+      opacity: 0.5;
+    }
+  }
+
+  @keyframes sketch-magnet {
+    40%,
+    60% {
+      translate: 16px -7px;
+    }
+  }
+
+  @keyframes sketch-magnet-cursor {
+    40%,
+    60% {
+      translate: -12px 8px;
+    }
+  }
+
+  @keyframes sketch-burst {
+    35% {
+      transform: scale(1.5);
+      opacity: 0;
+    }
+
+    36% {
+      transform: scale(0);
+      opacity: 0;
+    }
+  }
+
+  @keyframes sketch-shake {
+    0%,
+    50%,
+    100% {
+      translate: 0;
+    }
+
+    10%,
+    30% {
+      translate: -7px;
+    }
+
+    20%,
+    40% {
+      translate: 7px;
+    }
+  }
+
+  @keyframes sketch-slide {
+    30% {
+      translate: 40px;
+      opacity: 0;
+    }
+
+    31% {
+      translate: -40px;
+      opacity: 0;
+    }
+
+    65% {
+      translate: 0;
+      opacity: 1;
+    }
+  }
+
+  @keyframes sketch-spring {
+    30% {
+      translate: -30px;
+    }
+
+    65% {
+      translate: 30px;
+    }
+  }
+
+  @keyframes sketch-drift {
+    to {
+      translate: 14px 8px;
+    }
+  }
+
+  @keyframes sketch-drift-back {
+    to {
+      translate: -14px -8px;
+    }
+  }
+
+  @keyframes sketch-bubble {
+    to {
+      translate: 0 -10px;
+    }
+  }
+
+  @keyframes sketch-fall {
+    45% {
+      translate: 0 20px;
+      opacity: 0;
+    }
+
+    46% {
+      translate: 0 -14px;
+      opacity: 0;
+    }
+  }
+
+  @keyframes sketch-sway {
+    25% {
+      rotate: -8deg;
+    }
+
+    75% {
+      rotate: 8deg;
+    }
+  }
+
+  @keyframes sketch-ring {
+    45% {
+      scale: 1.25;
+      opacity: 0;
+    }
+
+    46% {
+      scale: 0.7;
+      opacity: 0;
+    }
+  }
+
+  @keyframes sketch-shine {
+    to {
+      inset-inline-start: 130%;
+    }
+  }
+
+  @keyframes sketch-eyes {
+    0%,
+    40%,
+    60%,
+    100% {
+      scale: 1;
+    }
+
+    50% {
+      scale: 1 0.1;
+    }
+  }
+
+  @keyframes sketch-aside {
+    40%,
+    65% {
+      inline-size: 30px;
+    }
+  }
+
+  @keyframes sketch-pick {
+    30%,
+    55% {
+      border-color: var(--_ink);
+      background: var(--_soft);
+    }
+  }
+
+  @keyframes sketch-nudge {
+    50% {
+      translate: 4px;
+    }
+  }
+
+  @keyframes sketch-nudge-back {
+    50% {
+      translate: -4px;
+    }
+  }
+
+  @keyframes sketch-bob {
+    50% {
+      translate: 0 -7px;
+    }
+  }
+
+  @keyframes sketch-track {
+    40%,
+    65% {
+      background: var(--_ink);
+    }
+  }
+
+  .m4x-choice-grid__item .sketch--still *,
+  .m4x-choice-grid__item .sketch--still *::before {
+    animation: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-choice-grid__item .sketch *,
+    .m4x-choice-grid__item .sketch *::before {
+      animation: none !important;
+    }
+  }
+}

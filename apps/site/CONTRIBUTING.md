@@ -76,8 +76,12 @@ on the server; the interactive parts run in the browser too.
 - Put one demo per file in `<page>/demos/`, named in kebab-case, such as `with-icon.tsx`, with
   a default export.
 - Reference it by its camelCase name: `<Demo name="withIcon" />`.
-- Every component page has a `default` demo, which its preview draws, and says what each demo
-  shows in a sentence before it. A test checks both.
+- Every component page has a `default` demo, and says what each demo shows in a sentence before it.
+  A test checks both.
+- Its card in the gallery is a sketch, in `source/components/component-sketches/`: a skeleton made
+  of the shared pieces, which moves while the card is pointed at. Every loop starts and ends at the
+  pose at rest, and on leaving the card it plays back to it. A component that only shows something is listed in `still` and does not move. A test
+  fails when a component has no sketch. The illustrations show their own drawing instead.
 - Demos use the real components. They are checked like any other source.
 - A demo is a client component loaded in the browser, so it may use hooks. Do not add a
   `'use client'` line: the file is shown as written in the Code tab.
