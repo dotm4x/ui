@@ -25,7 +25,7 @@ export function CommandRoot({
   const contextValue = useMemo<CommandContextValue>(
     () => ({
       selectItem: (item) => {
-        onItemSelect?.()
+        onItemSelect?.(item)
         Promise.resolve(item.onSelect?.()).catch((error: unknown) => {
           queueMicrotask(() => {
             throw error

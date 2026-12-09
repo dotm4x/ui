@@ -4,6 +4,7 @@ import {
   forwardRef,
   type ForwardRefExoticComponent,
   type HTMLAttributes,
+  type ReactElement,
   type RefAttributes,
 } from 'react'
 
@@ -12,93 +13,76 @@ import { Button } from '../button/button.js'
 
 import './toolbar.css'
 
-type WithClassName<TProps> = Omit<TProps, 'className'> & {
-  /**
-   * Additional class of the element.
-   */
-  className?: string | undefined
-}
-
 /** Props for the toolbar. Give it a name with `aria-label` or `aria-labelledby`. */
-type ToolbarPropsBase = WithClassName<ComponentPropsWithoutRef<typeof BaseToolbar.Root>>
-
-/** Props of the part, with what the base gives it. */
-export type ToolbarProps = ToolbarPropsBase & {
+export type ToolbarProps = ComponentPropsWithoutRef<'div'> & {
   /**
    * Which way the controls run.
    * @default `'horizontal'`
    */
-  orientation?: ToolbarPropsBase['orientation'] | undefined
+  orientation?: 'horizontal' | 'vertical' | undefined
   /**
    * Keeps every control from being used.
    * @default `false`
    */
-  disabled?: ToolbarPropsBase['disabled'] | undefined
+  disabled?: boolean | undefined
   /**
    * Whether the arrows go from the last control to the first.
    * @default `true`
    */
-  loopFocus?: ToolbarPropsBase['loopFocus'] | undefined
+  loopFocus?: boolean | undefined
 }
 
 /** Props for a button of the toolbar. `render` puts another control in its place. */
-type ToolbarButtonPropsBase = WithClassName<ComponentPropsWithoutRef<typeof BaseToolbar.Button>>
-
-/** Props of the part, with what the base gives it. */
-export type ToolbarButtonProps = ToolbarButtonPropsBase & {
+export type ToolbarButtonProps = ComponentPropsWithoutRef<'button'> & {
   /**
    * Another control in its place.
    * @default a small ghost `Button`
    */
-  render?: ToolbarButtonPropsBase['render'] | undefined
+  render?: ReactElement<{ [key: string]: unknown }> | undefined
   /**
    * Keeps it from being used.
    * @default `false`
    */
-  disabled?: ToolbarButtonPropsBase['disabled'] | undefined
+  disabled?: boolean | undefined
   /**
    * Whether it keeps the focus while disabled.
    * @default `true`
    */
-  focusableWhenDisabled?: ToolbarButtonPropsBase['focusableWhenDisabled'] | undefined
+  focusableWhenDisabled?: boolean | undefined
   /**
-   * Whether what is rendered is a native button.
+   * Whether what is rendered is a native button. Set it to `false` for a control that renders
+   * something else.
+   * @default `true`
    */
-  nativeButton?: ToolbarButtonPropsBase['nativeButton'] | undefined
+  nativeButton?: boolean | undefined
 }
 
 /** Props for a field or a checkbox that takes part in the arrow key navigation. */
-type ToolbarInputPropsBase = WithClassName<ComponentPropsWithoutRef<typeof BaseToolbar.Input>>
-
-/** Props of the part, with what the base gives it. */
-export type ToolbarInputProps = ToolbarInputPropsBase & {
+export type ToolbarInputProps = ComponentPropsWithoutRef<'input'> & {
   /**
    * Another control in its place.
-   * @default a small ghost `Button`
    */
-  render?: ToolbarInputPropsBase['render'] | undefined
+  render?: ReactElement<{ [key: string]: unknown }> | undefined
   /**
    * Keeps it from being used.
    * @default `false`
    */
-  disabled?: ToolbarInputPropsBase['disabled'] | undefined
+  disabled?: boolean | undefined
   /**
    * Whether it keeps the focus while disabled.
    * @default `true`
    */
-  focusableWhenDisabled?: ToolbarInputPropsBase['focusableWhenDisabled'] | undefined
+  focusableWhenDisabled?: boolean | undefined
 }
 
 /** Props for a link of the toolbar. */
-export type ToolbarLinkProps = WithClassName<ComponentPropsWithoutRef<typeof BaseToolbar.Link>>
+export type ToolbarLinkProps = ComponentPropsWithoutRef<'a'>
 
 /** Props for a group of related items. */
-export type ToolbarGroupProps = WithClassName<ComponentPropsWithoutRef<typeof BaseToolbar.Group>>
+export type ToolbarGroupProps = ComponentPropsWithoutRef<'div'>
 
 /** Props for the line between groups. */
-export type ToolbarSeparatorProps = WithClassName<
-  ComponentPropsWithoutRef<typeof BaseToolbar.Separator>
->
+export type ToolbarSeparatorProps = ComponentPropsWithoutRef<'div'>
 
 /** Props for the holder of a control that uses the arrow keys itself. */
 export type ToolbarWidgetProps = HTMLAttributes<HTMLDivElement>

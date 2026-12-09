@@ -1,7 +1,6 @@
-import type { Autocomplete as BaseAutocomplete } from '@base-ui/react/autocomplete'
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 
-import type { InputProps } from '../../fields/input/input.js'
+import type { InputProps } from '../../fields/input/index.js'
 import type { DialogSize } from '../dialog/dialog.js'
 
 /** A runnable command. `value` identifies it; `label` is shown and matched against the query. */
@@ -104,18 +103,7 @@ export type CommandInputProps = Omit<
   | 'trailingIconInteractive'
 >
 
-/** Base UI props with `className` narrowed to a string, since One composes class names directly. */
-type WithStringClassName<TProps extends { className?: unknown }> = Omit<TProps, 'className'> & {
-  /**
-   * Additional class of the element.
-   */
-  className?: string | undefined
-}
-
-export type CommandListProps = Omit<
-  WithStringClassName<ComponentPropsWithoutRef<typeof BaseAutocomplete.List>>,
-  'children'
-> & {
+export type CommandListProps = Omit<ComponentPropsWithoutRef<'div'>, 'children'> & {
   /**
    * Renders each item. Defaults to a `Command.Item` per command.
    * @default a `Command.Item` each
@@ -135,21 +123,15 @@ export type CommandEmptyProps = ComponentPropsWithoutRef<'div'>
 /** Props for `Command.Footer`, the strip under the list that says what the keys do. */
 export type CommandFooterProps = ComponentPropsWithoutRef<'div'>
 
-export type CommandGroupProps = WithStringClassName<
-  ComponentPropsWithoutRef<typeof BaseAutocomplete.Group>
->
+export type CommandGroupProps = ComponentPropsWithoutRef<'div'>
 
-export type CommandGroupLabelProps = WithStringClassName<
-  ComponentPropsWithoutRef<typeof BaseAutocomplete.GroupLabel>
->
+export type CommandGroupLabelProps = ComponentPropsWithoutRef<'div'>
 
-export type CommandSeparatorProps = WithStringClassName<
-  ComponentPropsWithoutRef<typeof BaseAutocomplete.Separator>
->
+export type CommandSeparatorProps = ComponentPropsWithoutRef<'div'>
 
 export type CommandRootProps = CommandProps & {
   /**
-   * Called when the item is chosen.
+   * Called with the item that is chosen, before its own `onSelect`.
    */
-  onItemSelect?: () => void
+  onItemSelect?: ((item: CommandItem) => void) | undefined
 }
