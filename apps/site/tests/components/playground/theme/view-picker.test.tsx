@@ -28,9 +28,8 @@ it('walks through the previews, around both ends', async () => {
   const change = vi.fn()
 
   render(<ViewPicker mode="light" style={{}} value="cards" onChange={change} />)
-  await user.click(screen.getByRole('button', { name: 'Next preview' }))
-  await user.click(screen.getByRole('button', { name: 'Previous preview' }))
+  await user.click(screen.getByRole('button', { name: 'Next template' }))
+  await user.click(screen.getByRole('button', { name: 'Previous template' }))
 
-  // What is written comes before the first screen.
-  expect(change.mock.calls).toEqual([[views[1].value], ['code']])
+  expect(change.mock.calls).toEqual([[views[1].value], [views.at(-1)?.value]])
 })

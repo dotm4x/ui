@@ -1,6 +1,14 @@
 'use client'
 
-import { Button, ChevronDown, ChevronLeft, ChevronRight, ChoiceGrid, Dialog } from '@dotm4x/ui'
+import {
+  Button,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChoiceGrid,
+  Dialog,
+  Tooltip,
+} from '@dotm4x/ui'
 import { type CSSProperties, type ReactElement, useState } from 'react'
 
 import { type View, views } from './view-list.ts'
@@ -8,11 +16,11 @@ import { type View, views } from './view-list.ts'
 /** What the preview shows: what is written, or a screen made to judge a theme. */
 export type Preview = View | 'code'
 
-/** Your own code, drawn like the screens, as lines of it. */
-const own = {
+/** Code that came from no template, as from a link or a demo, drawn as lines of it. */
+const custom = {
   value: 'code',
-  label: 'My code',
-  about: 'What you have written',
+  label: 'Custom',
+  about: 'Code of its own',
   blocks: [
     [1, 1, 5, 1, 'accent'],
     [2, 3, 8, 1, 'soft'],
@@ -23,15 +31,12 @@ const own = {
   ],
 } as const
 
-// Every template, and what you wrote: one list.
-const walk = [own, ...views]
-
 function Thumb({
   view,
   mode,
   style,
 }: {
-  view: (typeof walk)[number]
+  view: (typeof views)[number] | typeof custom
   mode: 'dark' | 'light'
   style: CSSProperties
 }): ReactElement {
@@ -78,8 +83,8 @@ export function ViewPicker({
   const colors = Object.fromEntries(
     Object.entries(style).filter(([token]) => token.startsWith('--m4x-color-')),
   )
-  const index = walk.findIndex((view) => view.value === value)
-  const current = walk[index] ?? own
+  const index = views.findIndex((view) => view.value === value)
+  const current = views[index] ?? custom
   const close = () => {
     // Long enough to see the border reach the card.
     setTimeout(() => {
@@ -88,7 +93,9 @@ export function ViewPicker({
   }
 
   const step = (by: number) => {
-    const next = walk[(index + by + walk.length) % walk.length]
+    // From code of its own, forward is the first template and back is the last.
+    const from = index < 0 && by < 0 ? 0 : index
+    const next = views[(from + by + views.length) % views.length]
 
     if (next) {
       onChange(next.value)
@@ -97,16 +104,18 @@ export function ViewPicker({
 
   return (
     <div className="theme-editor__switcher">
-      <Button
-        aria-label="Previous preview"
-        size="icon-small"
-        variant="ghost"
-        onClick={() => {
-          step(-1)
-        }}
-      >
-        <ChevronLeft />
-      </Button>
+      <Tooltip content="Previous template">
+        <Button
+          aria-label="Previous template"
+          size="icon-small"
+          variant="ghost"
+          onClick={() => {
+            step(-1)
+          }}
+        >
+          <ChevronLeft />
+        </Button>
+      </Tooltip>
       <Dialog open={open} onOpenChange={setOpen}>
         <Dialog.Trigger>
           <Button
@@ -124,14 +133,14 @@ export function ViewPicker({
           <Dialog.Header>
             <Dialog.Title>Templates</Dialog.Title>
             <Dialog.Description>
-              Each one is code you can change, with your theme on it.
+              Each one is code to change, with the theme on it. Undo brings the last one back.
             </Dialog.Description>
           </Dialog.Header>
           <ChoiceGrid
             aria-label="Templates"
             value={value}
             onValueChange={(next) => {
-              const chosen = walk.find((view) => view.value === next)
+              const chosen = views.find((view) => view.value === next)
 
               if (chosen) {
                 onChange(chosen.value)
@@ -139,7 +148,7 @@ export function ViewPicker({
               }
             }}
           >
-            {walk.map((view) => (
+            {views.map((view) => (
               <ChoiceGrid.Item key={view.value} value={view.value}>
                 <ChoiceGrid.Media>
                   <Thumb mode={mode} style={colors} view={view} />
@@ -151,16 +160,18 @@ export function ViewPicker({
           </ChoiceGrid>
         </Dialog.Content>
       </Dialog>
-      <Button
-        aria-label="Next preview"
-        size="icon-small"
-        variant="ghost"
-        onClick={() => {
-          step(1)
-        }}
-      >
-        <ChevronRight />
-      </Button>
+      <Tooltip content="Next template">
+        <Button
+          aria-label="Next template"
+          size="icon-small"
+          variant="ghost"
+          onClick={() => {
+            step(1)
+          }}
+        >
+          <ChevronRight />
+        </Button>
+      </Tooltip>
     </div>
   )
 }

@@ -24,7 +24,7 @@ export function ImportDialog({ onChange }: { onChange: (theme: Theme) => void })
         </Dialog.Header>
         <Textarea
           aria-label="Stylesheet"
-          placeholder="[data-theme='mine'] { … }"
+          placeholder="[data-theme='custom'] { … }"
           rows={8}
           value={pasted}
           onChange={(event) => {

@@ -13,10 +13,12 @@ import {
   ScrollArea,
   SegmentedControl,
   Select,
-  Share2,
   Smartphone,
   Sun,
   Tablet,
+  Tabs,
+  Tooltip,
+  TooltipGroup,
   Undo,
 } from '@dotm4x/ui'
 import { googleFontUrls } from '@dotm4x/ui-themes/google-fonts'
@@ -43,15 +45,14 @@ import {
 import { useMode } from '#/components/mode/index.ts'
 import { useNarrow } from '#/components/site-header/use-narrow.ts'
 import type { Token } from '#/components/token-reference/tokens.ts'
-import { sitePath } from '#/site-path.ts'
 
 import { CodeEditor } from './editor/code-editor.tsx'
 import { Preview, type PreviewHandle, type Screen, screens } from './preview.tsx'
 import type { ScreenSource } from './screen-sources.ts'
-import { packCode, unpackCode } from './share.ts'
+import { unpackCode } from './share.ts'
 import { ContrastBadge } from './theme/contrast-badge.tsx'
 import { ExportSheet } from './theme/export-sheet.tsx'
-import { historyReducer, startHistory } from './theme/history.ts'
+import { historyReducer, startHistory, type Work } from './theme/history.ts'
 import { ImportDialog } from './theme/import-dialog.tsx'
 import { Panel } from './theme/panel.tsx'
 import { useGoogleFonts } from './theme/use-google-fonts.ts'
@@ -63,16 +64,16 @@ import './playground.css'
 const stored = 'm4x-playground'
 const icons = { fill: undefined, mobile: Smartphone, tablet: Tablet, desktop: Monitor }
 
-/** What the address brings, or else what was left here the last time. */
+/** What the address brings, and what was left here the last time. */
 async function restore(): Promise<{
   /** The address brought a theme alone, so that is what was wanted. */
   themed: boolean
-  code?: string | undefined
-  css?: string | undefined
+  saved?: Work | undefined
+  linked?: Work | undefined
   theme?: Theme | undefined
 }> {
   const address = new URLSearchParams(window.location.hash.slice(1))
-  let saved: { code?: string; css?: string; theme?: string } = {}
+  let saved: Partial<Work> & { theme?: string } = {}
 
   try {
     saved = JSON.parse(window.localStorage.getItem(stored) ?? '{}') as typeof saved
@@ -81,13 +82,19 @@ async function restore(): Promise<{
   }
 
   const packed = address.get('code')
-  const styled = address.get('css')
   const named = address.get('theme') ?? saved.theme
+  const code = packed ? await unpackCode(packed) : undefined
 
   return {
-    code: packed ? await unpackCode(packed) : saved.code,
+    saved:
+      saved.code === undefined
+        ? undefined
+        : { code: saved.code, css: saved.css ?? '', scene: saved.scene ?? 'code' },
     // An address with code brings its own styles, or none.
-    css: packed ? await unpackCode(styled ?? '') : saved.css,
+    linked:
+      code === undefined
+        ? undefined
+        : { code, css: (await unpackCode(address.get('css') ?? '')) ?? '', scene: 'code' },
     theme: named ? decodeTheme(named) : undefined,
     themed: !packed && address.has('theme'),
   }
@@ -137,32 +144,41 @@ export function Playground({
   screens: { [view: string]: ScreenSource }
   tokens: readonly Token[]
 }): ReactElement {
-  const [code, setCode] = useState<string>(sources.auth?.code ?? '')
-  const [history, dispatch] = useReducer(historyReducer, emptyTheme, startHistory)
-  const theme = history.present
+  const [history, dispatch] = useReducer(historyReducer, sources, (all) =>
+    startHistory({
+      theme: emptyTheme,
+      work: { code: all.auth?.code ?? '', css: all.auth?.css ?? '', scene: 'auth' },
+    }),
+  )
+  const { theme, work } = history.present
   const { resolved } = useMode()
   const [chosenMode, setChosenMode] = useState<Mode>()
   const mode = chosenMode ?? resolved
   const [screen, setScreen] = useState<Screen>('fill')
   const [tab, setTab] = useState<string>('code')
-  const [run, setRun] = useState(code)
-  const [css, setCss] = useState('')
-  const [runCss, setRunCss] = useState('')
+  const [run, setRun] = useState(work.code)
+  const [runCss, setRunCss] = useState(work.css)
+  const started = useRef(false)
   const restored = useRef(false)
   const preview = useRef<PreviewHandle>(null)
   const narrow = useNarrow()
-  const [view, setView] = useState<Shown>('auth')
-  // The editor shows what is previewed. Yours stays apart while a screen is looked at.
-  const screenSource = view === 'code' ? undefined : sources[view]
-  const shown = screenSource?.code ?? code
-  const shownCss = screenSource?.css ?? css
+  const view = work.scene as Shown
 
-  // Writing over a template makes it yours, code and styles.
-  const write = (next: { code?: string; css?: string }) => {
-    const written = { code: shown, css: shownCss, ...next }
-    setCode(written.code)
-    setCss(written.css)
-    setView('code')
+  const undo = () => {
+    dispatch({ type: 'undo' })
+  }
+
+  const redo = () => {
+    dispatch({ type: 'redo' })
+  }
+
+  /** Puts a template in the editors, as one step to go back from. */
+  const take = (scene: string) => {
+    const source = sources[scene]
+
+    if (source) {
+      dispatch({ type: 'change', next: { work: { ...source, scene } }, at: Date.now() })
+    }
   }
 
   const [computed, setComputed] = useState<{ [token: string]: string }>({})
@@ -174,29 +190,41 @@ export function Playground({
   useGoogleFonts(theme.shared)
 
   const change = (next: Theme) => {
-    dispatch({ type: 'change', theme: next, at: Date.now() })
+    dispatch({ type: 'change', next: { theme: next }, at: Date.now() })
   }
 
   useEffect(() => {
+    // Development runs effects twice, and each run would add its own steps.
+    if (started.current) {
+      return
+    }
+
+    started.current = true
+
     const bring = async () => {
       const found = await restore()
-      if (found.code !== undefined) {
-        setCode(found.code)
-        setView('code')
-      }
-
-      if (found.css !== undefined) {
-        setCss(found.css)
-      }
 
       if (found.theme) {
-        dispatch({ type: 'change', theme: found.theme, at: 0 })
+        dispatch({ type: 'change', next: { theme: found.theme }, at: 0 })
+      }
+
+      if (found.saved) {
+        dispatch({ type: 'write', work: found.saved })
+      }
+
+      // What an address brings is a step: undo returns to what was here.
+      if (found.linked) {
+        dispatch({ type: 'change', next: { work: found.linked }, at: 0 })
       }
 
       // An address with a theme alone is about the theme: its tab, on the screens made for it.
       if (found.themed) {
         setTab('theme')
-        setView('cards')
+
+        if (sources.cards) {
+          const next = { work: { ...sources.cards, scene: 'cards' } }
+          dispatch({ type: 'change', next, at: 0 })
+        }
       }
 
       // Read once: reloading must not undo what was changed since.
@@ -206,19 +234,45 @@ export function Playground({
 
     // Nothing to bring back is no error: the template stays.
     bring().catch(() => undefined)
+  }, [sources])
+
+  // Ctrl Z away from the editors and the fields, which have their own.
+  useEffect(() => {
+    const press = (event: KeyboardEvent) => {
+      const key = event.key.toLowerCase()
+      const target = event.target instanceof Element ? event.target : undefined
+
+      if (
+        !(event.ctrlKey || event.metaKey) ||
+        (key !== 'z' && key !== 'y') ||
+        event.defaultPrevented ||
+        target?.closest('input, textarea, [contenteditable]')
+      ) {
+        return
+      }
+
+      event.preventDefault()
+      dispatch({ type: key === 'y' || event.shiftKey ? 'redo' : 'undo' })
+    }
+
+    window.addEventListener('keydown', press)
+
+    return () => {
+      window.removeEventListener('keydown', press)
+    }
   }, [])
 
   // Compiling waits for a pause in the typing.
   useEffect(() => {
     const wait = setTimeout(() => {
-      setRun(shown)
-      setRunCss(shownCss)
+      setRun(work.code)
+      setRunCss(work.css)
 
       if (restored.current) {
         try {
           window.localStorage.setItem(
             stored,
-            JSON.stringify({ code, css, theme: encodeTheme(theme) }),
+            JSON.stringify({ ...work, theme: encodeTheme(theme) }),
           )
         } catch {
           // The work still lives until the window closes.
@@ -229,7 +283,7 @@ export function Playground({
     return () => {
       clearTimeout(wait)
     }
-  }, [code, css, shown, shownCss, theme])
+  }, [work, theme])
 
   const message = useMemo(
     () => ({
@@ -260,42 +314,47 @@ export function Playground({
     // An unread token computes to '', so the first non-empty value wins.
     [computed[token], tokens.find(({ name }) => name === token)?.value].find(Boolean) ?? ''
 
-  const share = async () =>
-    `${window.location.origin}${sitePath('/playground')}#code=${await packCode(shown)}&css=${await packCode(shownCss)}&theme=${encodeTheme(theme)}`
-
   const result = (
     <Preview handle={preview} message={message} screen={screen} onComputed={onComputed} />
   )
 
   const side = (
     <div className="playground__column">
-      <SegmentedControl
-        aria-label="What to edit"
+      <Tabs
         className="playground__switch"
-        size="small"
         value={tab}
-        onValueChange={setTab}
+        onValueChange={(next) => {
+          if (next) {
+            setTab(next)
+          }
+        }}
       >
-        <SegmentedControl.Item value="code">Code</SegmentedControl.Item>
-        <SegmentedControl.Item value="css">Styles</SegmentedControl.Item>
-        <SegmentedControl.Item value="theme">Theme</SegmentedControl.Item>
-      </SegmentedControl>
+        <Tabs.List aria-label="What to edit">
+          <Tabs.Trigger value="code">Code</Tabs.Trigger>
+          <Tabs.Trigger value="css">Styles</Tabs.Trigger>
+          <Tabs.Trigger value="theme">Theme</Tabs.Trigger>
+        </Tabs.List>
+      </Tabs>
       {/* Kept while the theme is edited: its history would be lost with it. */}
       <div className="playground__editor" hidden={tab !== 'code'}>
         <CodeEditor
-          value={shown}
+          value={work.code}
           onChange={(value) => {
-            write({ code: value })
+            dispatch({ type: 'write', work: { code: value } })
           }}
+          onRedo={redo}
+          onUndo={undo}
         />
       </div>
       <div className="playground__editor" hidden={tab !== 'css'}>
         <CodeEditor
           language="css"
-          value={shownCss}
+          value={work.css}
           onChange={(value) => {
-            write({ css: value })
+            dispatch({ type: 'write', work: { css: value } })
           }}
+          onRedo={redo}
+          onUndo={undo}
         />
       </div>
       {tab === 'theme' && (
@@ -344,103 +403,114 @@ export function Playground({
 
   return (
     <div className="playground">
-      <div className="playground__bar">
-        <div className="playground__view">
-          <ViewPicker
-            mode={mode}
-            style={{ ...theme.shared, ...theme[mode] }}
-            value={view}
-            onChange={setView}
-          />
-          <SegmentedControl
-            aria-label="Screen size"
-            size="small"
-            value={screen}
-            onValueChange={(value) => {
-              setScreen(value)
-            }}
-          >
-            {(Object.keys(screens) as Screen[]).map((key) => {
-              const Icon = icons[key]
+      <TooltipGroup>
+        <div className="playground__bar">
+          <div className="playground__view">
+            <ViewPicker
+              mode={mode}
+              style={{ ...theme.shared, ...theme[mode] }}
+              value={view}
+              onChange={take}
+            />
+            <SegmentedControl
+              aria-label="Screen size"
+              size="small"
+              value={screen}
+              onValueChange={(value) => {
+                setScreen(value)
+              }}
+            >
+              {(Object.keys(screens) as Screen[]).map((key) => {
+                const Icon = icons[key]
 
-              return (
-                <SegmentedControl.Item
-                  key={key}
-                  value={key}
-                  aria-label={screens[key].label}
-                  icon={Icon ? <Icon aria-hidden="true" /> : undefined}
-                >
-                  {Icon ? undefined : screens[key].label}
-                </SegmentedControl.Item>
-              )
-            })}
-          </SegmentedControl>
-          <Button
-            aria-label={mode === 'dark' ? 'Show in light' : 'Show in dark'}
-            size="icon"
-            variant="ghost"
-            onClick={() => {
-              setChosenMode(mode === 'dark' ? 'light' : 'dark')
-            }}
-          >
-            {mode === 'dark' ? <Moon /> : <Sun />}
-          </Button>
-        </div>
+                return (
+                  <SegmentedControl.Item
+                    key={key}
+                    value={key}
+                    aria-label={screens[key].label}
+                    icon={Icon ? <Icon aria-hidden="true" /> : undefined}
+                  >
+                    {Icon ? undefined : screens[key].label}
+                  </SegmentedControl.Item>
+                )
+              })}
+            </SegmentedControl>
+            <Tooltip content={mode === 'dark' ? 'Show in light' : 'Show in dark'}>
+              <Button
+                aria-label={mode === 'dark' ? 'Show in light' : 'Show in dark'}
+                size="icon"
+                variant="ghost"
+                onClick={() => {
+                  setChosenMode(mode === 'dark' ? 'light' : 'dark')
+                }}
+              >
+                {mode === 'dark' ? <Moon /> : <Sun />}
+              </Button>
+            </Tooltip>
+          </div>
 
-        <div className="playground__actions">
-          <Button
-            aria-label="Undo the theme"
-            disabled={history.past.length === 0}
-            size="icon"
-            variant="ghost"
-            onClick={() => {
-              dispatch({ type: 'undo' })
-            }}
-          >
-            <Undo />
-          </Button>
-          <Button
-            aria-label="Redo the theme"
-            disabled={history.future.length === 0}
-            size="icon"
-            variant="ghost"
-            onClick={() => {
-              dispatch({ type: 'redo' })
-            }}
-          >
-            <Redo />
-          </Button>
-          <Button
-            aria-label="Start the theme over"
-            size="icon"
-            variant="ghost"
-            onClick={() => {
-              change(emptyTheme)
-            }}
-          >
-            <RotateCcw />
-          </Button>
-          <Button
-            aria-label="Shuffle the theme"
-            size="icon"
-            variant="ghost"
-            onClick={() => {
-              change(shuffled(theme.name, Math.random))
-            }}
-          >
-            <Dice />
-          </Button>
-          <ContrastBadge computed={computed} />
-          <ImportDialog onChange={change} />
-          <ExportSheet theme={theme} onChange={change} />
-          <CopyAction
-            label={tab === 'css' ? 'Styles' : 'Code'}
-            icon={<Copy />}
-            text={() => (tab === 'css' ? shownCss : shown)}
-          />
-          <CopyAction label="Share" icon={<Share2 />} text={share} />
+          <div className="playground__actions">
+            <Tooltip content="Undo">
+              <Button
+                aria-label="Undo"
+                disabled={history.past.length === 0}
+                size="icon"
+                variant="ghost"
+                onClick={() => {
+                  dispatch({ type: 'undo' })
+                }}
+              >
+                <Undo />
+              </Button>
+            </Tooltip>
+            <Tooltip content="Redo">
+              <Button
+                aria-label="Redo"
+                disabled={history.future.length === 0}
+                size="icon"
+                variant="ghost"
+                onClick={() => {
+                  dispatch({ type: 'redo' })
+                }}
+              >
+                <Redo />
+              </Button>
+            </Tooltip>
+            <Tooltip content="Start the theme over">
+              <Button
+                aria-label="Start the theme over"
+                size="icon"
+                variant="ghost"
+                onClick={() => {
+                  change(emptyTheme)
+                }}
+              >
+                <RotateCcw />
+              </Button>
+            </Tooltip>
+            <Tooltip content="Shuffle the theme">
+              <Button
+                aria-label="Shuffle the theme"
+                size="icon"
+                variant="ghost"
+                onClick={() => {
+                  change(shuffled(theme.name, Math.random))
+                }}
+              >
+                <Dice />
+              </Button>
+            </Tooltip>
+            <ContrastBadge computed={computed} />
+            <ImportDialog onChange={change} />
+            <ExportSheet theme={theme} onChange={change} />
+            <CopyAction
+              label={tab === 'css' ? 'Styles' : 'Code'}
+              icon={<Copy />}
+              text={() => (tab === 'css' ? work.css : work.code)}
+            />
+          </div>
         </div>
-      </div>
+      </TooltipGroup>
 
       {narrow ? (
         <div className="playground__stacked">

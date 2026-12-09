@@ -13,7 +13,7 @@ export interface Theme {
 
 export type Mode = 'dark' | 'light'
 
-export const emptyTheme: Theme = { name: 'mine', light: {}, dark: {}, shared: {} }
+export const emptyTheme: Theme = { name: 'custom', light: {}, dark: {}, shared: {} }
 
 const prefix = '--m4x-'
 
@@ -28,7 +28,7 @@ export function toThemeName(typed: string): string {
     .replaceAll(/[^a-z0-9-]+/g, '-')
     .replaceAll(/^-+|-+$/g, '')
 
-  return name || 'mine'
+  return name || 'custom'
 }
 
 function block(selector: string, values: { [token: string]: string }): string {
@@ -65,7 +65,7 @@ export function isSafeValue(value: string): boolean {
  * whose selector says dark or not.
  */
 export function fromCss(css: string): Theme {
-  const theme: Theme = { name: 'mine', light: {}, dark: {}, shared: {} }
+  const theme: Theme = { name: 'custom', light: {}, dark: {}, shared: {} }
   const plain = css.replaceAll(/\/\*[\s\S]*?\*\//g, '')
 
   for (const [, selector = '', body = ''] of plain.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {

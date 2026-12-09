@@ -18,7 +18,7 @@ export function Typography(): ReactElement {
           everything that uses it follows, in <strong>light</strong> and in <em>dark</em>.
         </p>
         <pre>
-          <code>{`[data-theme='mine'] {\n  --m4x-color-primary: #2563eb;\n}`}</code>
+          <code>{`[data-theme='custom'] {\n  --m4x-color-primary: #2563eb;\n}`}</code>
         </pre>
         <Callout>
           <Callout.Icon>
