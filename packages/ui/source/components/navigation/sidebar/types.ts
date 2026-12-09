@@ -6,7 +6,7 @@ import type {
   ReactNode,
 } from 'react'
 
-import type { ButtonProps } from '../../actions/button/button.js'
+import type { ButtonProps } from '../../actions/button/index.js'
 import type { TreeProps } from '../tree/types.js'
 
 /** Props for `Sidebar`, including layout and expansion controls. */
@@ -30,6 +30,12 @@ export type SidebarRootProps = HTMLAttributes<HTMLDivElement> & {
    * @default `false`
    */
   contained?: boolean | undefined
+  /**
+   * Floats the expanded sidebar over the page instead of pushing the page aside. The page keeps
+   * room for the collapsed rail, so opening and closing the sidebar never moves the content.
+   * @default `false`
+   */
+  overlay?: boolean | undefined
   /**
    * Accessible name of the sidebar navigation landmark.
    * @default `'Sidebar'`

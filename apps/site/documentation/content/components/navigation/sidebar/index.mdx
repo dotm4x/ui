@@ -101,6 +101,12 @@ The button at the bottom folds it down to icons and opens it again, and the page
 
 <Demo name="tree" />
 
+### Overlay
+
+With `overlay` the expanded sidebar floats over the page. The content does not move when the sidebar opens or closes.
+
+<Demo name="overlay" />
+
 ### Controlled and tooltips
 
 `open` and `onOpenChange` keep the state in the page, `keyboardShortcut` changes the key used with Ctrl or Cmd, and `tooltip` names an item while only icons show.
@@ -115,7 +121,7 @@ Renders the navigation landmark and the layout around the content. `Sidebar` is 
 
 <ApiProps of="Sidebar" />
 
-The sidebar is as tall as the window. Pass `contained` to make it take the height of its parent.
+The sidebar is as tall as the window. Pass `contained` to make it take the height of its parent. Pass `overlay` to float the expanded sidebar over the page instead of pushing the page aside. The page keeps room for the collapsed rail, so opening and closing never moves the content.
 
 ### Sidebar.Header, Sidebar.Content, Sidebar.Footer
 

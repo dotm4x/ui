@@ -5,6 +5,7 @@ import { useMessages } from '../../../internal/i18n/messages.js'
 import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
 import { useHighlightTarget } from '../../../internal/primitives/animated-highlight/use-highlight-target.js'
 import { Sheet } from '../../../overlays/sheet/sheet.js'
+import { TooltipGroup } from '../../../overlays/tooltip/tooltip.js'
 import { sidebarContext } from '../context.js'
 import { sidebarHighlightSelector } from '../helpers/highlight.js'
 import { useSidebarRoot } from '../hooks/use-sidebar-root.js'
@@ -30,6 +31,7 @@ export const SidebarRoot = forwardRef<HTMLDivElement, SidebarRootProps>(function
     onOpenChange,
     keyboardShortcut = 'b',
     contained = false,
+    overlay = false,
     label: labelProp,
     className,
     style,
@@ -103,35 +105,38 @@ export const SidebarRoot = forwardRef<HTMLDivElement, SidebarRootProps>(function
 
   return (
     <sidebarContext.Provider value={context}>
-      <div
-        {...props}
-        ref={ref}
-        className={classes}
-        data-contained={contained || undefined}
-        data-state={openState ? 'expanded' : 'collapsed'}
-        data-mobile={mobileState ? 'true' : undefined}
-        style={{ ...style }}
-      >
-        {mobileState ? (
-          <Sheet
-            open={mobileOpen}
-            onOpenChange={setMobileOpen}
-            side={direction === 'rtl' ? 'right' : 'left'}
-          >
-            <Sheet.Content
-              className="m4x-sidebar__mobile-sheet"
-              showCloseButton={false}
-              aria-label={label}
-              style={mobileSheetStyle}
+      <TooltipGroup>
+        <div
+          {...props}
+          ref={ref}
+          className={classes}
+          data-contained={contained || undefined}
+          data-overlay={overlay || undefined}
+          data-state={openState ? 'expanded' : 'collapsed'}
+          data-mobile={mobileState ? 'true' : undefined}
+          style={{ ...style }}
+        >
+          {mobileState ? (
+            <Sheet
+              open={mobileOpen}
+              onOpenChange={setMobileOpen}
+              side={direction === 'rtl' ? 'right' : 'left'}
             >
-              {sidebar}
-            </Sheet.Content>
-          </Sheet>
-        ) : (
-          sidebar
-        )}
-        {insetChildren}
-      </div>
+              <Sheet.Content
+                className="m4x-sidebar__mobile-sheet"
+                showCloseButton={false}
+                aria-label={label}
+                style={mobileSheetStyle}
+              >
+                {sidebar}
+              </Sheet.Content>
+            </Sheet>
+          ) : (
+            sidebar
+          )}
+          {insetChildren}
+        </div>
+      </TooltipGroup>
     </sidebarContext.Provider>
   )
 })

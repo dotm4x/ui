@@ -2,7 +2,9 @@
   .m4x-sidebar-layout,
   .m4x-sidebar {
     /* Slow, fast, slow, the same both ways: starting at full speed reads as a jump. */
-    --_sidebar-duration: 400ms;
+    --_sidebar-duration: var(--m4x-duration-enter);
+    /* The rail of a collapsed sidebar. An overlay keeps the page clear of it. */
+    --_sidebar-collapsed-width: 3.5rem;
     --_stagger-step: calc(var(--m4x-duration-fast) / 4);
     --_sidebar-easing: cubic-bezier(0.75, 0, 0.25, 1);
     --_sidebar-label-duration: var(--m4x-duration-fast);
@@ -24,7 +26,6 @@
 
   .m4x-sidebar {
     /* The tree of a collapsed sidebar reads it too. */
-    --_sidebar-collapsed-width: 3.5rem;
     /* What sits before an icon in a row: it centers the icon in the collapsed rail, and stays the
        same when open, so no icon moves while the width does. Lengths only: a percentage would follow
        the width in motion and swing the icons. */
@@ -68,6 +69,30 @@
   /* The width heads for what the cap allows: the cap alone would cut the motion short. */
   .m4x-sidebar-layout[data-contained] .m4x-sidebar[data-state='expanded'] {
     width: min(16rem, 35%);
+  }
+
+  /* Overlay: the sidebar leaves the flow and floats above the page, so the page never resizes. The
+     page keeps room for the rail, which is the only part of the sidebar that stays beside it. */
+  .m4x-sidebar-layout[data-overlay] {
+    position: relative;
+  }
+
+  .m4x-sidebar-layout[data-overlay] .m4x-sidebar {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    z-index: var(--m4x-layer-sticky);
+    height: 100dvh;
+    box-shadow: var(--m4x-shadow-lg);
+  }
+
+  .m4x-sidebar-layout[data-overlay][data-contained] .m4x-sidebar {
+    position: absolute;
+    height: 100%;
+  }
+
+  .m4x-sidebar-layout[data-overlay] .m4x-sidebar__inset {
+    padding-inline-start: var(--_sidebar-collapsed-width);
   }
 
   .m4x-sidebar-layout[data-contained] .m4x-sidebar__inset {
@@ -643,8 +668,10 @@
     transition-delay: 0ms, var(--_sidebar-visibility-duration);
   }
 
-  /* Rows keep their height and their start; only what follows the icon is cut off. */
+  /* Rows keep their height and their start; only what follows the icon is cut off. The row can sit
+     inside its tooltip wrapper, so both places are matched. */
   .m4x-sidebar[data-state='collapsed'] .m4x-sidebar__menu-item > .m4x-sidebar__item,
+  .m4x-sidebar[data-state='collapsed'] .m4x-sidebar__menu-item > .m4x-tooltip > .m4x-sidebar__item,
   .m4x-sidebar[data-state='collapsed'] .m4x-sidebar__menu-item .m4x-sidebar__submenu-trigger {
     padding-inline-end: 0;
   }
