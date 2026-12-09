@@ -78,27 +78,6 @@
   .m4x-accordion__item[data-open] .m4x-accordion__chevron {
     transform: rotate(180deg);
   }
-  .m4x-accordion__panel {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows var(--m4x-duration-base) var(--m4x-easing-standard);
-  }
-  .m4x-accordion__panel[hidden] {
-    display: none;
-  }
-
-  .m4x-accordion__panel[data-open] {
-    grid-template-rows: 1fr;
-  }
-  .m4x-accordion__panel[data-starting-style] {
-    grid-template-rows: 0fr;
-  }
-
-  .m4x-accordion__content {
-    min-height: 0;
-    overflow: hidden;
-  }
-
   .m4x-accordion__content-inner {
     padding-bottom: var(--m4x-spacing-3);
     font-size: var(--m4x-font-size-sm);
@@ -108,8 +87,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .m4x-accordion__trigger,
-    .m4x-accordion__chevron,
-    .m4x-accordion__panel {
+    .m4x-accordion__chevron {
       transition: none;
     }
   }

@@ -422,6 +422,19 @@
     transition: grid-template-rows var(--_sidebar-duration) var(--_sidebar-easing);
   }
 
+  /* The items stagger in and out on their own, so the panel adds no blur or fade over them. */
+  .m4x-sidebar__submenu .m4x-collapsible__content > .m4x-collapsible__content-inner,
+  .m4x-sidebar__submenu
+    .m4x-collapsible__content[data-starting-style]
+    > .m4x-collapsible__content-inner,
+  .m4x-sidebar__submenu
+    .m4x-collapsible__content[data-ending-style]
+    > .m4x-collapsible__content-inner {
+    filter: none;
+    mask-image: none;
+    opacity: 1;
+  }
+
   /* The sliding marker takes over from the bar each item draws before the page runs. */
   .m4x-sidebar__content[data-current-indicator] .m4x-sidebar__item::before {
     content: none;
