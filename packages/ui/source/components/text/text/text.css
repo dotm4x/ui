@@ -1,0 +1,5 @@
+@layer m4x {
+  :where(.m4x-text) {
+    margin: 0;
+  }
+}

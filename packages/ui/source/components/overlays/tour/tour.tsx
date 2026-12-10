@@ -21,6 +21,8 @@ import {
   FloatingPopup,
   type FloatingSide,
 } from '../../internal/primitives/floating-popup/floating-popup.js'
+import { Inline } from '../../layout/inline/index.js'
+import { Stack } from '../../layout/stack/index.js'
 
 import { type TourTarget, useStepTarget } from './hooks/use-step-target.js'
 import { messages } from './messages.js'
@@ -265,7 +267,7 @@ function TourRoot({
           children: (
             <>
               <div aria-live="polite">
-                <div className="m4x-tour__body">
+                <Stack gap={1}>
                   <BasePopover.Title className="m4x-tour__title">
                     {cardStep.title}
                   </BasePopover.Title>
@@ -274,10 +276,10 @@ function TourRoot({
                       {cardStep.children}
                     </BasePopover.Description>
                   )}
-                </div>
+                </Stack>
               </div>
               <div className="m4x-tour__progress">
-                <span aria-hidden="true" className="m4x-tour__dots">
+                <Inline render={<span />} gap={1} wrap={false} align="stretch" aria-hidden="true">
                   {steps.map((_, position) => (
                     <span
                       key={position}
@@ -285,7 +287,7 @@ function TourRoot({
                       data-current={position === card.index || undefined}
                     />
                   ))}
-                </span>
+                </Inline>
                 <span className="m4x-visually-hidden">
                   {texts.progress(card.index + 1, steps.length)}
                 </span>

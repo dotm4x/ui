@@ -110,7 +110,26 @@ export const text: Sketches = {
       <span className="sketch__caret sketch__caret--tall" />
     </Row>
   ),
-  'text-weight': () => (
+  heading: () => (
+    <Col gap={6} w={120}>
+      <B w={90} h={16} r="xs" ink />
+      <B w={60} h={8} r="xs" />
+    </Col>
+  ),
+  text: () => (
+    <Row gap={6} w="auto">
+      <B w={44} h={10} r="xs" ink />
+      <B w={30} h={10} r="xs" />
+    </Row>
+  ),
+  paragraph: () => (
+    <Col gap={6} w={120}>
+      <B w={110} h={8} r="xs" />
+      <B w={120} h={8} r="xs" />
+      <B w={80} h={8} r="xs" />
+    </Col>
+  ),
+  'text-weight-hover': () => (
     <Row gap={5} w="auto" style={{ alignItems: 'flex-end' }}>
       {times(6).map((letter) => (
         <B

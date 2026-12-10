@@ -1,0 +1,10 @@
+@layer m4x {
+  :where(.m4x-inline) {
+    display: flex;
+    min-inline-size: 0;
+  }
+
+  :where(.m4x-inline--wrap) {
+    flex-wrap: wrap;
+  }
+}

@@ -7,6 +7,7 @@ import {
 
 import { GuideFrame } from '../content/guide-frame/guide-frame.js'
 import { classNames } from '../internal/helpers/class-names.js'
+import { Paragraph } from '../text/paragraph/index.js'
 
 import type {
   IllustrationActionsProps,
@@ -50,7 +51,11 @@ const Title = forwardRef<HTMLHeadingElement, IllustrationTitleProps>(function Il
 const Description = forwardRef<HTMLParagraphElement, IllustrationDescriptionProps>(
   function IllustrationDescription({ className, ...props }, ref) {
     return (
-      <p {...props} ref={ref} className={classNames('m4x-illustration__description', className)} />
+      <Paragraph
+        {...props}
+        ref={ref}
+        className={classNames('m4x-illustration__description', className)}
+      />
     )
   },
 )

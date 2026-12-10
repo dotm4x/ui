@@ -97,6 +97,7 @@ const panels: { [href: string]: Panel | undefined } = {
           category('Overlays', 'layers', 'overlays', 'Appear above the page.'),
           category('Feedback', 'bell', 'feedback', 'Progress, status, and results.'),
           category('Content', 'file-text', 'content', 'Present and organize.'),
+          category('Layout', 'ruler', 'layout', 'Arrange what is inside.'),
         ],
       },
       {
@@ -105,7 +106,12 @@ const panels: { [href: string]: Panel | undefined } = {
           category('Backgrounds', 'image', 'backgrounds', 'Behind your content.'),
           category('Text', 'case-sensitive', 'text', 'Ways for words to arrive.'),
           category('Effects', 'sparkles', 'effects', 'Movement for anything inside.'),
-          category('Illustrations', 'ruler', 'illustrations', 'For what is missing or underway.'),
+          category(
+            'Illustrations',
+            'paintbrush',
+            'illustrations',
+            'For what is missing or underway.',
+          ),
         ],
       },
     ],

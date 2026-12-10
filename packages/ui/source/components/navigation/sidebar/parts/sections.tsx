@@ -2,6 +2,7 @@ import { forwardRef } from 'react'
 
 import { Button } from '../../../actions/button/button.js'
 import { CurrentRail } from '../../../internal/primitives/current-rail/current-rail.js'
+import { Heading } from '../../../text/heading/index.js'
 import type {
   SidebarBrandProps,
   SidebarContentProps,
@@ -99,7 +100,7 @@ export const SidebarGroup = forwardRef<HTMLElement, SidebarGroupProps>(function 
 export const SidebarGroupLabel = forwardRef<HTMLHeadingElement, SidebarGroupLabelProps>(
   function SidebarGroupLabel({ className, ...props }, ref) {
     return (
-      <h2
+      <Heading
         {...props}
         ref={ref}
         data-sidebar="group-label"

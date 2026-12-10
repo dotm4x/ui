@@ -2,6 +2,7 @@ import { motion } from 'motion/react'
 import { forwardRef, useState } from 'react'
 
 import { durationBase, easingStandard, springLayout } from '../../../../styles/motion.js'
+import { Heading } from '../../../text/heading/index.js'
 import { useTableOfContentsContext } from '../context.js'
 import { getFragmentId } from '../helpers/fragment.js'
 import type {
@@ -13,7 +14,7 @@ import type {
 export const TableOfContentsHeader = forwardRef<HTMLHeadingElement, TableOfContentsHeaderProps>(
   function TableOfContentsHeader({ className, ...props }, ref) {
     return (
-      <h2
+      <Heading
         {...props}
         ref={ref}
         className={['m4x-table-of-contents__header', className].filter(Boolean).join(' ')}

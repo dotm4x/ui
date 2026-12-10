@@ -1,4 +1,4 @@
-import { Button, Check, Switch } from '@dotm4x/ui'
+import { Button, Check, Heading, Paragraph, Switch } from '@dotm4x/ui'
 import { type ReactElement, useState } from 'react'
 
 const plans = [
@@ -34,7 +34,7 @@ export function Pricing(): ReactElement {
   return (
     <div className="screen screen-pricing">
       <header className="screen-bar">
-        <h2>Pricing</h2>
+        <Heading>Pricing</Heading>
         <Switch
           checked={yearly}
           label="Billed yearly"
@@ -46,8 +46,8 @@ export function Pricing(): ReactElement {
       <div className="screen-plans">
         {plans.map((plan) => (
           <section key={plan.name} data-featured={plan.name === 'Business'}>
-            <h3>{plan.name}</h3>
-            <p>
+            <Heading level={3}>{plan.name}</Heading>
+            <Paragraph>
               {plan.price === null ? (
                 <strong className="screen-figure">Custom</strong>
               ) : (
@@ -58,7 +58,7 @@ export function Pricing(): ReactElement {
                   <span className="screen-muted">per user a month</span>
                 </>
               )}
-            </p>
+            </Paragraph>
             <ul>
               {plan.features.map((feature) => (
                 <li key={feature}>

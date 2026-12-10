@@ -1,5 +1,6 @@
 import { forwardRef, useId, useState } from 'react'
 
+import { Stack } from '../../../layout/stack/index.js'
 import { checkboxGroupContext, type CheckboxGroupContextValue } from '../context.js'
 import type { CheckboxGroupProps } from '../types.js'
 
@@ -61,7 +62,7 @@ export const CheckboxGroupRoot = forwardRef<HTMLFieldSetElement, CheckboxGroupPr
               {description}
             </span>
           )}
-          <div className="m4x-checkbox-group__options">{children}</div>
+          <Stack gap={2}>{children}</Stack>
         </fieldset>
       </checkboxGroupContext.Provider>
     )

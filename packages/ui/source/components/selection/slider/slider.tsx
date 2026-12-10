@@ -4,6 +4,7 @@ import { type CSSProperties, forwardRef, useCallback, useId, useState } from 're
 import { classNames } from '../../internal/helpers/class-names.js'
 import { getPressMoveProps } from '../../internal/helpers/press-move.js'
 import { useLocale } from '../../internal/i18n/context.js'
+import { Inline } from '../../layout/inline/index.js'
 
 import { getMarkPercentage, getSliderMarks, hasMarkLabel, isMarkActive } from './helpers/marks.js'
 import type { SliderProps, SliderValue } from './types.js'
@@ -139,7 +140,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
         data-readonly={readOnly || undefined}
       >
         {(labelPresent || showValue) && (
-          <div className="m4x-slider__header">
+          <Inline gap={3} wrap={false} align="baseline" justify="between">
             {labelPresent && (
               <span className="m4x-slider__label" id={labelId}>
                 {label}
@@ -152,7 +153,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
                   .join(' – ')}
               </output>
             )}
-          </div>
+          </Inline>
         )}
         {descriptionPresent && (
           <span className="m4x-slider__description" id={descriptionId}>
@@ -264,7 +265,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
       }}
     >
       {(labelPresent || showValue) && (
-        <div className="m4x-slider__header">
+        <Inline gap={3} wrap={false} align="baseline" justify="between">
           {labelPresent && (
             <BaseSlider.Label className="m4x-slider__label">{label}</BaseSlider.Label>
           )}
@@ -275,7 +276,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
                 : undefined}
             </BaseSlider.Value>
           )}
-        </div>
+        </Inline>
       )}
       {descriptionPresent && (
         <span className="m4x-slider__description" id={descriptionId}>

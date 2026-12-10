@@ -14,6 +14,7 @@ import { type ReactElement, useState } from 'react'
 import { Empty } from '../../feedback/empty/index.js'
 import { Input } from '../../fields/input/index.js'
 import { useMessages } from '../../internal/i18n/messages.js'
+import { Inline } from '../../layout/inline/index.js'
 import { Checkbox } from '../../selection/checkbox/index.js'
 import { Table } from '../table/table.js'
 
@@ -124,7 +125,7 @@ export function DataTable<TData extends RowData>({
   const rows = table.getRowModel().rows
   const defaultToolbar =
     filterColumn || enableColumnVisibility ? (
-      <div className="m4x-data-table__toolbar">
+      <Inline gap={3}>
         {filterColumn ? (
           <div className="m4x-data-table__filter">
             <Input
@@ -140,7 +141,7 @@ export function DataTable<TData extends RowData>({
         {enableColumnVisibility ? (
           <DataTableViewOptions className="m4x-data-table__view-options" table={table} />
         ) : null}
-      </div>
+      </Inline>
     ) : null
 
   return (

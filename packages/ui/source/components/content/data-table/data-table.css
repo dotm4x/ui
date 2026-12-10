@@ -9,13 +9,6 @@
     font-family: var(--m4x-font-family);
   }
 
-  .m4x-data-table__toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--m4x-spacing-3);
-  }
-
   .m4x-data-table__filter {
     flex: 1 1 14rem;
     max-width: 24rem;

@@ -1,4 +1,4 @@
-import { ChoiceGrid } from '@dotm4x/ui'
+import { ChoiceGrid, Paragraph } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import { renderSidebarIcon } from '#/documentation/icons.tsx'
@@ -88,9 +88,9 @@ export function PageList({
               </a>
             </GroupHeading>
             {page.frontmatter.description ? (
-              <p className="documentation-page-list__group-description">
+              <Paragraph className="documentation-page-list__group-description">
                 {page.frontmatter.description}
-              </p>
+              </Paragraph>
             ) : null}
             <PageCards pages={items} />
           </section>

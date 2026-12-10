@@ -64,19 +64,6 @@
     color: var(--m4x-color-danger);
   }
 
-  .icon-page__controls {
-    display: grid;
-    /* Wide enough for the four color names, or one control under the other. */
-    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-    gap: var(--m4x-spacing-4);
-  }
-
-  .icon-page__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--m4x-spacing-2);
-  }
-
   .icon-page__section {
     display: grid;
     gap: var(--m4x-spacing-3);

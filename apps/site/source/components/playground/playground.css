@@ -17,8 +17,7 @@
     border-block-end: var(--m4x-border-width) solid var(--m4x-color-border);
   }
 
-  .playground__view,
-  .playground__actions {
+  .playground__view {
     display: flex;
     flex-wrap: wrap;
     gap: var(--m4x-spacing-1);

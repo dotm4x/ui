@@ -1,4 +1,4 @@
-import { Button, SquarePen, Tabs, Tooltip } from '@dotm4x/ui'
+import { Button, Paragraph, SquarePen, Tabs, Tooltip } from '@dotm4x/ui'
 import { lazy, type ReactElement, Suspense, useMemo } from 'react'
 
 import { packCode } from '#/components/playground/share.ts'
@@ -47,7 +47,7 @@ export function DemoView({
               <SquarePen />
             </Button>
           </Tooltip>
-          <Suspense fallback={<p role="status">Loading example…</p>}>
+          <Suspense fallback={<Paragraph role="status">Loading example…</Paragraph>}>
             <Example />
           </Suspense>
         </div>

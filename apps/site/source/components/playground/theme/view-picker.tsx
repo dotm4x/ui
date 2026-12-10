@@ -5,6 +5,7 @@ import {
   ChevronRight,
   ChoiceGrid,
   Dialog,
+  Inline,
   Tooltip,
 } from '@dotm4x/ui'
 import { type CSSProperties, type ReactElement, useState } from 'react'
@@ -101,7 +102,7 @@ export function ViewPicker({
   }
 
   return (
-    <div className="theme-editor__switcher">
+    <Inline gap={1} wrap={false}>
       <Tooltip content="Previous template">
         <Button
           aria-label="Previous template"
@@ -170,6 +171,6 @@ export function ViewPicker({
           <ChevronRight />
         </Button>
       </Tooltip>
-    </div>
+    </Inline>
   )
 }

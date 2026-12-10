@@ -1,10 +1,11 @@
+import { Paragraph } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import type { ExampleProps } from '../types.ts'
 
 export default function TypefaceEmphasis({ side }: ExampleProps): ReactElement {
   return (
-    <p style={{ margin: 0 }}>
+    <Paragraph style={{ margin: 0 }}>
       Delete only the{' '}
       {side === 'do' ? (
         <strong>selected</strong>
@@ -12,6 +13,6 @@ export default function TypefaceEmphasis({ side }: ExampleProps): ReactElement {
         <span style={{ textDecoration: 'underline', textTransform: 'uppercase' }}>selected</span>
       )}{' '}
       files.
-    </p>
+    </Paragraph>
   )
 }

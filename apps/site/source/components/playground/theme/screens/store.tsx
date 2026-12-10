@@ -1,4 +1,13 @@
-import { Badge, Button, ColorSwatch, Search, SegmentedControl, ShoppingCart } from '@dotm4x/ui'
+import {
+  Badge,
+  Button,
+  ColorSwatch,
+  Heading,
+  Paragraph,
+  Search,
+  SegmentedControl,
+  ShoppingCart,
+} from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 const products = [
@@ -13,7 +22,7 @@ const products = [
 export function Store(): ReactElement {
   return (
     <div className="screen screen-store">
-      <p className="screen-notice">Free shipping on orders over $100</p>
+      <Paragraph className="screen-notice">Free shipping on orders over $100</Paragraph>
       <header className="screen-bar">
         <strong className="screen-brand">fieldwork</strong>
         <SegmentedControl aria-label="Department" defaultValue="all" size="small">
@@ -37,8 +46,8 @@ export function Store(): ReactElement {
         </div>
       </header>
       <div className="screen-hero">
-        <h2>Everyday shoes</h2>
-        <p>Light, breathable, and ready for wherever the day goes.</p>
+        <Heading>Everyday shoes</Heading>
+        <Paragraph>Light, breathable, and ready for wherever the day goes.</Paragraph>
         <Button>Shop the collection</Button>
       </div>
       <div className="screen-bar">

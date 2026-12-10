@@ -1,4 +1,4 @@
-import { Avatar, Button, Input, Select, Switch } from '@dotm4x/ui'
+import { Avatar, Button, Heading, Input, Select, Switch } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import { Panel } from './parts.tsx'
@@ -14,7 +14,7 @@ export function SignIn(): ReactElement {
         </blockquote>
       </aside>
       <div className="screen-stack">
-        <h2>Welcome back</h2>
+        <Heading>Welcome back</Heading>
         <span className="screen-muted">Sign in to your account to continue.</span>
         <Button variant="outline">Continue with GitHub</Button>
         <Button variant="outline">Continue with Google</Button>

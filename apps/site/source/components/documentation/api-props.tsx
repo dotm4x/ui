@@ -1,3 +1,4 @@
+import { Paragraph } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import {
@@ -24,9 +25,9 @@ export function ApiProps({ of }: { of: string }): ReactElement {
   return (
     <>
       {experimental ? (
-        <p>
+        <Paragraph>
           <strong>Experimental:</strong> it may change in any release.
-        </p>
+        </Paragraph>
       ) : null}
       <DocumentationTable aria-label={`Props of ${of}`}>
         <DocumentationTableHeader>

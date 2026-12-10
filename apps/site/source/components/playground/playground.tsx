@@ -1,5 +1,6 @@
 import {
   Button,
+  Inline,
   Monitor,
   Moon,
   Redo,
@@ -394,7 +395,7 @@ export function Playground({
             </SegmentedControl>
           </div>
 
-          <div className="playground__actions">
+          <Inline gap={1}>
             <Tooltip content="Undo">
               <Button
                 aria-label="Undo"
@@ -431,7 +432,7 @@ export function Playground({
               onTheme={change}
             />
             <ExportSheet code={work.code} css={work.css} theme={theme} onChange={change} />
-          </div>
+          </Inline>
         </div>
       </TooltipGroup>
 

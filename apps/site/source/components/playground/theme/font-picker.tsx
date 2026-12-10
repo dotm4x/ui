@@ -1,4 +1,4 @@
-import { Combobox } from '@dotm4x/ui'
+import { Combobox, Stack } from '@dotm4x/ui'
 import { googleFamily, googleFontValue } from '@dotm4x/ui-themes/google-fonts'
 import { type ReactElement, useEffect, useState } from 'react'
 
@@ -78,7 +78,7 @@ export function FontPicker({
   const kindOf = (family: string) => fonts.find(([name]) => name === family)
 
   return (
-    <div className="theme-editor__font">
+    <Stack gap={2}>
       <Combobox
         items={items}
         value={current ?? fallback}
@@ -124,6 +124,6 @@ export function FontPicker({
           <Combobox.Empty>No font matches.</Combobox.Empty>
         </Combobox.Content>
       </Combobox>
-    </div>
+    </Stack>
   )
 }

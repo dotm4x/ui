@@ -1,0 +1,33 @@
+---
+title: Inline
+description: A row of things that wraps, with an even space between them.
+tags: [row, horizontal, cluster]
+---
+
+## Usage
+
+```tsx
+import { Inline } from '@dotm4x/ui'
+
+export function Example() {
+  return <Inline gap={2}>{/* … */}</Inline>
+}
+```
+
+The items sit centered on the line, and move to the next one when they run out of room. `wrap={false}` keeps them on one line.
+
+## Examples
+
+### Default
+
+Two buttons in a centered row.
+
+<Demo name="default" />
+
+## API
+
+<ApiProps of="Inline" />
+
+## Types
+
+<ApiTypes />

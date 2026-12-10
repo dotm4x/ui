@@ -3,6 +3,7 @@ import { type ReactElement, useState } from 'react'
 import { Palette } from '../../../../icons/index.js'
 import { Button } from '../../../actions/button/index.js'
 import { Toolbar } from '../../../actions/toolbar/index.js'
+import { Stack } from '../../../layout/stack/index.js'
 import { Popover } from '../../../overlays/popover/index.js'
 import { ColorPanel } from '../../color-panel/index.js'
 import { useRichTextContext } from '../context.js'
@@ -34,7 +35,7 @@ export function Color(): ReactElement | null {
         </Toolbar.Button>
       </Popover.Trigger>
       <Popover.Content align="start" aria-label={labels.color}>
-        <div className="m4x-rich-text-editor__form">
+        <Stack gap={3}>
           <span aria-hidden="true">{labels.color}</span>
           <ColorPanel.Swatches
             colors={textColors}
@@ -64,7 +65,7 @@ export function Color(): ReactElement | null {
           >
             {labels.removeColor}
           </Button>
-        </div>
+        </Stack>
       </Popover.Content>
     </Popover>
   )

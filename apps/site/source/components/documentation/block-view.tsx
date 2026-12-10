@@ -1,3 +1,4 @@
+import { Paragraph } from '@dotm4x/ui'
 import { type CSSProperties, lazy, type ReactElement, Suspense, useMemo } from 'react'
 
 import { loadDemo } from '#/documentation/demo-modules.ts'
@@ -16,7 +17,7 @@ export function BlockView({ name }: { name: string }): ReactElement {
         } as CSSProperties
       }
     >
-      <Suspense fallback={<p role="status">Loading block…</p>}>
+      <Suspense fallback={<Paragraph role="status">Loading block…</Paragraph>}>
         <Block />
       </Suspense>
     </main>

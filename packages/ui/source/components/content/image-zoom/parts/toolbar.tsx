@@ -4,6 +4,7 @@ import { Minus, Plus, X } from '../../../../icons/index.js'
 import { Button } from '../../../actions/button/button.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { useMessages } from '../../../internal/i18n/messages.js'
+import { Paragraph } from '../../../text/paragraph/index.js'
 import { useImageZoomContext } from '../context.js'
 import { messages } from '../messages.js'
 import type {
@@ -126,7 +127,7 @@ export function ImageZoomClose({ onClick, ...props }: ImageZoomButtonProps): Rea
 export const ImageZoomCaption = forwardRef<HTMLParagraphElement, ImageZoomCaptionProps>(
   function ImageZoomCaption({ className, ...props }, ref) {
     return (
-      <p
+      <Paragraph
         {...props}
         ref={ref}
         className={classNames('m4x-image-zoom__caption', 'm4x-floating-surface', className)}

@@ -1,0 +1,86 @@
+@layer m4x {
+  :where(.m4x-size-extra-small) {
+    font-size: var(--m4x-font-size-xs);
+  }
+
+  :where(.m4x-size-small) {
+    font-size: var(--m4x-font-size-sm);
+  }
+
+  :where(.m4x-size-medium) {
+    font-size: var(--m4x-font-size-md);
+  }
+
+  :where(.m4x-size-large) {
+    font-size: var(--m4x-font-size-lg);
+  }
+
+  :where(.m4x-tone-default) {
+    color: var(--m4x-color-text);
+  }
+
+  :where(.m4x-tone-muted) {
+    color: var(--m4x-color-text-muted);
+  }
+
+  :where(.m4x-tone-subtle) {
+    color: var(--m4x-color-text-subtle);
+  }
+
+  :where(.m4x-tone-danger) {
+    color: var(--m4x-color-danger);
+  }
+
+  :where(.m4x-tone-success) {
+    color: var(--m4x-color-success);
+  }
+
+  :where(.m4x-tone-warning) {
+    color: var(--m4x-color-warning);
+  }
+
+  :where(.m4x-tone-info) {
+    color: var(--m4x-color-info);
+  }
+
+  :where(.m4x-weight-regular) {
+    font-weight: var(--m4x-font-weight-regular);
+  }
+
+  :where(.m4x-weight-medium) {
+    font-weight: var(--m4x-font-weight-medium);
+  }
+
+  :where(.m4x-weight-semibold) {
+    font-weight: var(--m4x-font-weight-semibold);
+  }
+
+  :where(.m4x-weight-bold) {
+    font-weight: var(--m4x-font-weight-bold);
+  }
+
+  :where(.m4x-align-start) {
+    text-align: start;
+  }
+
+  :where(.m4x-align-center) {
+    text-align: center;
+  }
+
+  :where(.m4x-align-end) {
+    text-align: end;
+  }
+
+  :where(.m4x-mono) {
+    font-family: var(--m4x-font-family-mono);
+  }
+
+  /* One line, with an ellipsis where it ends. */
+  :where(.m4x-truncate) {
+    display: block;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

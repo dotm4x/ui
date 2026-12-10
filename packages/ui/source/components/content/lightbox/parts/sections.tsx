@@ -5,6 +5,7 @@ import { Button } from '../../../actions/button/button.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { useMediaQuery } from '../../../internal/helpers/use-media-query.js'
 import { useMessages } from '../../../internal/i18n/messages.js'
+import { Paragraph } from '../../../text/paragraph/index.js'
 import { useLightboxContext } from '../context.js'
 import { messages } from '../messages.js'
 import type {
@@ -123,13 +124,13 @@ export const LightboxCaption = forwardRef<HTMLParagraphElement, LightboxCaptionP
     }
 
     return (
-      <p
+      <Paragraph
         {...props}
         ref={ref}
         className={classNames('m4x-lightbox__caption', 'm4x-floating-surface', className)}
       >
         {item.caption}
-      </p>
+      </Paragraph>
     )
   },
 )

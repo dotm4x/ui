@@ -1,3 +1,4 @@
+import { Heading, Paragraph } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import type { TypeDoc } from '#/documentation/build/types.ts'
@@ -16,11 +17,11 @@ import { prose } from './prose.tsx'
 function TypeBody({ type }: { type: TypeDoc }): ReactElement {
   return (
     <>
-      {type.description && <p>{prose(type.description)}</p>}
+      {type.description && <Paragraph>{prose(type.description)}</Paragraph>}
       {type.definition && (
-        <p>
+        <Paragraph>
           <code>{type.definition}</code>
-        </p>
+        </Paragraph>
       )}
       {type.fields.length > 0 && (
         <DocumentationTable aria-label={type.name}>
@@ -75,7 +76,9 @@ export function ApiTypes(): ReactElement {
     <>
       {usePageData().pageTypes.map((type) => (
         <section key={type.name}>
-          <h3 id={`type-${type.name.toLowerCase()}`}>{type.name}</h3>
+          <Heading level={3} id={`type-${type.name.toLowerCase()}`}>
+            {type.name}
+          </Heading>
           <TypeBody type={type} />
         </section>
       ))}

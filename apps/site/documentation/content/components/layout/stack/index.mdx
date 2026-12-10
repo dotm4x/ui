@@ -1,0 +1,33 @@
+---
+title: Stack
+description: A column of things with an even space between them.
+tags: [column, vertical, spacing]
+---
+
+## Usage
+
+```tsx
+import { Stack } from '@dotm4x/ui'
+
+export function Example() {
+  return <Stack gap={4}>{/* … */}</Stack>
+}
+```
+
+`gap` counts steps of the spacing scale. `align` and `justify` place the items.
+
+## Examples
+
+### Default
+
+Three badges in a column, aligned to the start.
+
+<Demo name="default" />
+
+## API
+
+<ApiProps of="Stack" />
+
+## Types
+
+<ApiTypes />

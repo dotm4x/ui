@@ -1,4 +1,4 @@
-import { Badge, Callout, Info } from '@dotm4x/ui'
+import { Badge, Callout, Heading, Info, Paragraph } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 const contents = ['Introduction', 'Installation', 'Theming', 'Tokens', 'Dark mode']
@@ -8,15 +8,15 @@ export function Typography(): ReactElement {
     <div className="screen screen-docs">
       <article>
         <Badge variant="secondary">Guide</Badge>
-        <h1>Theming</h1>
-        <p className="screen-lead">
+        <Heading level={1}>Theming</Heading>
+        <Paragraph className="screen-lead">
           Change colors, type, and corners with variables. The components stay the same.
-        </p>
-        <h2>How it works</h2>
-        <p>
+        </Paragraph>
+        <Heading>How it works</Heading>
+        <Paragraph>
           Every component reads from <a href="#tokens">design tokens</a>. Override one, and
           everything that uses it follows, in <strong>light</strong> and in <em>dark</em>.
-        </p>
+        </Paragraph>
         <pre>
           <code>{`[data-theme='custom'] {\n  --m4x-color-primary: #2563eb;\n}`}</code>
         </pre>
@@ -26,7 +26,7 @@ export function Typography(): ReactElement {
           </Callout.Icon>
           <Callout.Content>Import the theme after the styles of the package.</Callout.Content>
         </Callout>
-        <h3>What you can change</h3>
+        <Heading level={3}>What you can change</Heading>
         <ul>
           <li>Colors for each role, in both modes</li>
           <li>Font families, sizes, and weights</li>
@@ -78,7 +78,7 @@ export function Colors(): ReactElement {
     <div className="screen screen-stack">
       {groups.map(([title, roles]) => (
         <section key={title} className="screen-stack">
-          <h2>{title}</h2>
+          <Heading>{title}</Heading>
           <ul className="screen-palette">
             {roles.map(([back, front]) => (
               <li key={back}>
@@ -98,7 +98,7 @@ export function Colors(): ReactElement {
         </section>
       ))}
       <section className="screen-stack">
-        <h2>Charts</h2>
+        <Heading>Charts</Heading>
         <div className="screen-ramp">
           {['primary', 'chart-2', 'chart-3', 'chart-4', 'chart-5', 'chart-6'].map((name) => (
             <span key={name} style={{ background: `var(--m4x-color-${name})` }}>

@@ -1,0 +1,33 @@
+---
+title: Grid
+description: Equal columns, a fixed number or as many as fit.
+tags: [columns, cards]
+---
+
+## Usage
+
+```tsx
+import { Grid } from '@dotm4x/ui'
+
+export function Example() {
+  return <Grid minItemWidth="16rem">{/* … */}</Grid>
+}
+```
+
+Give it `columns` for a fixed number, or `minItemWidth` to fit as many as the width allows.
+
+## Examples
+
+### Default
+
+Cards that fit as many columns as the width allows.
+
+<Demo name="default" />
+
+## API
+
+<ApiProps of="Grid" />
+
+## Types
+
+<ApiTypes />

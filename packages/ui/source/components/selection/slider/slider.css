@@ -8,13 +8,6 @@
     font-family: var(--m4x-font-family);
   }
 
-  .m4x-slider__header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--m4x-spacing-3);
-  }
-
   .m4x-slider__label {
     color: var(--m4x-color-text);
     font-size: var(--m4x-font-size-sm);

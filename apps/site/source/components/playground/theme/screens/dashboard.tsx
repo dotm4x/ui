@@ -1,4 +1,4 @@
-import { Badge, Button, Chart, Plus, SegmentedControl } from '@dotm4x/ui'
+import { Badge, Button, Chart, Grid, Plus, SegmentedControl } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import { money, Panel } from './parts.tsx'
@@ -47,7 +47,7 @@ export function Dashboard(): ReactElement {
             New report
           </Button>
         </header>
-        <div className="screen-figures">
+        <Grid gap={3} minItemWidth="12rem">
           {figures.map(([label, value, change, note]) => (
             <Panel key={label}>
               <div className="screen-bar">
@@ -58,7 +58,7 @@ export function Dashboard(): ReactElement {
               <small className="screen-muted">{note}</small>
             </Panel>
           ))}
-        </div>
+        </Grid>
         <Panel>
           <div className="screen-bar">
             <strong>Total visitors</strong>

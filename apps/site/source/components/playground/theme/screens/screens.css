@@ -119,12 +119,6 @@
     padding: var(--m4x-spacing-5);
   }
 
-  .screen-figures {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-    gap: var(--m4x-spacing-3);
-  }
-
   .screen-split {
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);

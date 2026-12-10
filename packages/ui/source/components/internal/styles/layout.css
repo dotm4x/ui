@@ -1,0 +1,81 @@
+@layer m4x {
+  :where(.m4x-gap-0) {
+    gap: var(--m4x-spacing-0);
+  }
+
+  :where(.m4x-gap-1) {
+    gap: var(--m4x-spacing-1);
+  }
+
+  :where(.m4x-gap-2) {
+    gap: var(--m4x-spacing-2);
+  }
+
+  :where(.m4x-gap-3) {
+    gap: var(--m4x-spacing-3);
+  }
+
+  :where(.m4x-gap-4) {
+    gap: var(--m4x-spacing-4);
+  }
+
+  :where(.m4x-gap-5) {
+    gap: var(--m4x-spacing-5);
+  }
+
+  :where(.m4x-gap-6) {
+    gap: var(--m4x-spacing-6);
+  }
+
+  :where(.m4x-gap-8) {
+    gap: var(--m4x-spacing-8);
+  }
+
+  :where(.m4x-gap-10) {
+    gap: var(--m4x-spacing-10);
+  }
+
+  :where(.m4x-gap-12) {
+    gap: var(--m4x-spacing-12);
+  }
+
+  :where(.m4x-gap-16) {
+    gap: var(--m4x-spacing-16);
+  }
+
+  :where(.m4x-items-baseline) {
+    align-items: baseline;
+  }
+
+  :where(.m4x-items-center) {
+    align-items: center;
+  }
+
+  :where(.m4x-items-end) {
+    align-items: flex-end;
+  }
+
+  :where(.m4x-items-start) {
+    align-items: flex-start;
+  }
+
+  :where(.m4x-items-stretch) {
+    align-items: stretch;
+  }
+
+  :where(.m4x-justify-between) {
+    justify-content: space-between;
+  }
+
+  :where(.m4x-justify-center) {
+    justify-content: center;
+  }
+
+  :where(.m4x-justify-end) {
+    justify-content: flex-end;
+  }
+
+  :where(.m4x-justify-start) {
+    justify-content: flex-start;
+  }
+}

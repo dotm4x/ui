@@ -50,13 +50,6 @@
     gap: var(--m4x-spacing-3);
   }
 
-  .documentation-page-header__title {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--m4x-spacing-3);
-  }
-
   .documentation-page-header h1 {
     margin: 0;
     font-size: var(--m4x-font-size-3xl);

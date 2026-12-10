@@ -2,6 +2,7 @@ import { type ButtonHTMLAttributes, forwardRef, type ReactNode, useId, useState 
 
 import { ColorSwatch } from '../../content/color-swatch/index.js'
 import { useMessages } from '../../internal/i18n/messages.js'
+import { Stack } from '../../layout/stack/index.js'
 import { Popover } from '../../overlays/popover/index.js'
 import { ColorPanel } from '../color-panel/color-panel.js'
 import type { ColorFormat } from '../color-panel/types.js'
@@ -133,13 +134,13 @@ export const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(funct
             value={value || '#808080'}
             onValueChange={change}
           >
-            <div className="m4x-color-picker__panel">
+            <Stack gap={3}>
               <ColorPanel.Area />
               <ColorPanel.Slider channel="hue" />
               {alpha && <ColorPanel.Slider channel="alpha" />}
               <ColorPanel.Input label={text.color} />
               {swatches && <ColorPanel.Swatches colors={[...swatches]} label={text.swatches} />}
-            </div>
+            </Stack>
           </ColorPanel>
         </Popover.Content>
       </Popover>

@@ -1,3 +1,4 @@
+import { Paragraph } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import type { Installation } from '#/documentation/component-pages.ts'
@@ -11,10 +12,10 @@ export function ComponentInstallation({ note, commands }: Installation): ReactEl
   return (
     <>
       <Heading id="installation">Installation</Heading>
-      <p>
+      <Paragraph>
         {/* Backticks mark the code in a note, as in Markdown. */}
         {note.split('`').map((part, index) => (index % 2 ? <code key={part}>{part}</code> : part))}
-      </p>
+      </Paragraph>
       <PackageManagerTabs {...commands} />
     </>
   )

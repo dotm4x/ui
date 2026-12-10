@@ -4,14 +4,6 @@
     gap: var(--m4x-spacing-4);
   }
 
-  .icon-gallery__toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--m4x-spacing-3);
-  }
-
   .icon-gallery__controls {
     flex: 1 1 20rem;
     max-inline-size: 34rem;

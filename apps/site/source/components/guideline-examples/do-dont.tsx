@@ -1,4 +1,4 @@
-import { Check, X } from '@dotm4x/ui'
+import { Check, Grid, Paragraph, Stack, X } from '@dotm4x/ui'
 import { type ReactElement, Suspense } from 'react'
 
 import { examples, interactiveExamples } from './registry.ts'
@@ -26,10 +26,10 @@ function Card({
 
   return (
     <div className={`do-dont__card do-dont__card--${side}`}>
-      <p className="do-dont__label">
+      <Paragraph className="do-dont__label">
         <Icon aria-hidden="true" size={16} />
         {sides[side].label}
-      </p>
+      </Paragraph>
       {Example ? (
         <div
           aria-hidden={interactive ? undefined : true}
@@ -41,7 +41,7 @@ function Card({
           </Suspense>
         </div>
       ) : null}
-      <p className="do-dont__caption">{caption}</p>
+      <Paragraph className="do-dont__caption">{caption}</Paragraph>
     </div>
   )
 }
@@ -69,13 +69,13 @@ export function DoDont({
   const rows = parseCaptions(captions)
 
   return (
-    <div className="do-dont">
+    <Stack>
       {ids.split(',').map((id, index) => (
-        <div className="do-dont__pair" key={id} role="group">
+        <Grid minItemWidth="18rem" key={id} role="group">
           <Card caption={rows[index]?.[0] ?? ''} id={id} side="do" />
           <Card caption={rows[index]?.[1] ?? ''} id={id} side="dont" />
-        </div>
+        </Grid>
       ))}
-    </div>
+    </Stack>
   )
 }

@@ -1,3 +1,4 @@
+import { Paragraph } from '@dotm4x/ui'
 import { lazy, type ReactElement, Suspense } from 'react'
 
 // Each is for one page and brings the whole library, so no other page downloads it.
@@ -6,7 +7,7 @@ const LazyIconGallery = lazy(() => import('./icon-gallery.tsx'))
 
 export function AvatarEditor(): ReactElement {
   return (
-    <Suspense fallback={<p role="status">Loading editor…</p>}>
+    <Suspense fallback={<Paragraph role="status">Loading editor…</Paragraph>}>
       <LazyAvatarEditor />
     </Suspense>
   )
@@ -14,7 +15,7 @@ export function AvatarEditor(): ReactElement {
 
 export function IconGallery(): ReactElement {
   return (
-    <Suspense fallback={<p role="status">Loading icons…</p>}>
+    <Suspense fallback={<Paragraph role="status">Loading icons…</Paragraph>}>
       <LazyIconGallery />
     </Suspense>
   )

@@ -1,4 +1,17 @@
-import { Badge, Button, CopyButton, Moon, SegmentedControl, SquarePen, Sun, Tabs } from '@dotm4x/ui'
+import {
+  Badge,
+  Button,
+  CopyButton,
+  Heading,
+  Inline,
+  Moon,
+  Paragraph,
+  SegmentedControl,
+  SquarePen,
+  Stack,
+  Sun,
+  Tabs,
+} from '@dotm4x/ui'
 import { catalog, relatedThemes } from '@dotm4x/ui-themes/options'
 import { encodeTheme, type Mode, toCss } from '@dotm4x/ui-themes/theme'
 import { type ReactElement, useState } from 'react'
@@ -37,18 +50,18 @@ export function ThemeDetail({ name }: { name: string }): ReactElement | null {
         All themes
       </a>
       <header className="theme-detail__heading">
-        <div>
-          <h1>{theme.name}</h1>
-          <p>{description}</p>
-          <div className="theme-detail__row">
+        <Stack gap={4}>
+          <Heading level={1}>{theme.name}</Heading>
+          <Paragraph>{description}</Paragraph>
+          <Inline>
             {tags.map((tag) => (
               <Badge key={tag} variant="outline">
                 {tag}
               </Badge>
             ))}
-          </div>
-        </div>
-        <div className="theme-detail__row">
+          </Inline>
+        </Stack>
+        <Inline>
           <Button
             render={
               <a
@@ -63,7 +76,7 @@ export function ThemeDetail({ name }: { name: string }): ReactElement | null {
             <SquarePen />
           </Button>
           {css !== '' && <CopyButton label="Copy" size="medium" value={css} variant="primary" />}
-        </div>
+        </Inline>
       </header>
 
       <Tabs defaultValue="cards">
@@ -114,7 +127,7 @@ export function ThemeDetail({ name }: { name: string }): ReactElement | null {
 
       {related.length > 0 && (
         <section aria-labelledby="more-like-this" className="theme-detail__more">
-          <h2 id="more-like-this">More like this</h2>
+          <Heading id="more-like-this">More like this</Heading>
           <ul className="theme-catalog__grid">
             {related.map((other) => (
               <ThemeCard key={other.theme.name} item={other} mode={mode} />

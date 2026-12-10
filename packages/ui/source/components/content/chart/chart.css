@@ -115,12 +115,6 @@
     list-style: none;
   }
 
-  .m4x-chart__tooltip-item {
-    display: flex;
-    align-items: center;
-    gap: var(--m4x-spacing-2);
-  }
-
   .m4x-chart__tooltip-name {
     flex: 1 1 auto;
     color: var(--m4x-color-text-muted);
