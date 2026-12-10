@@ -39,7 +39,6 @@ export const SignaturePad = forwardRef<HTMLDivElement, SignaturePadProps>(functi
     form,
     invalid = false,
     label,
-    labels,
     name,
     onValueChange,
     placeholder: placeholderProp,
@@ -56,7 +55,7 @@ export const SignaturePad = forwardRef<HTMLDivElement, SignaturePadProps>(functi
   // The stroke in progress, read by events that can come faster than renders.
   const drawing = useRef<{ pointer: number; points: SignaturePoint[] } | null>(null)
   const strokes = value ?? uncontrolledValue
-  const text = useMessages(messages, labels)
+  const text = useMessages(messages)
   const placeholder = placeholderProp ?? text.placeholder
   const locked = disabled || readOnly
   const invalidState = invalid || Boolean(error)

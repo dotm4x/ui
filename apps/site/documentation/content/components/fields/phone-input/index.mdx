@@ -7,10 +7,14 @@ tags: [telephone, country code]
 ## Usage
 
 ```tsx
-import { PhoneInput } from '@dotm4x/ui'
+import { LocaleProvider, PhoneInput } from '@dotm4x/ui'
 
 export function Example() {
-  return <PhoneInput defaultCountry="ES" label="Phone" locale="es" name="phone" />
+  return (
+    <LocaleProvider locale="es">
+      <PhoneInput defaultCountry="ES" label="Teléfono" name="phone" />
+    </LocaleProvider>
+  )
 }
 ```
 
@@ -41,7 +45,7 @@ Flags are emoji, which Windows shows as two letters. Give `renderFlag` to draw y
 
 ### Limit the countries
 
-`countries` is the list people can choose from, and `locale` names them in that language.
+`countries` is the list people can choose from. They are named in the language of `LocaleProvider`.
 
 <Demo name="countries" />
 

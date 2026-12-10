@@ -7,7 +7,6 @@ export default function Demo() {
   return (
     <div style={{ display: 'grid', gap: 'var(--m4x-spacing-4)', width: 'min(100%, 22rem)' }}>
       <VoiceRecorder
-        labels={{ record: 'Grabar' }}
         maxDuration={10}
         onDiscard={() => {
           setStatus('Discarded')

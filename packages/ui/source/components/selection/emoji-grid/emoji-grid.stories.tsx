@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { type ReactElement, useState } from 'react'
 
+import { LocaleProvider } from '../../content/locale-provider/index.js'
+
 import { EmojiGrid } from './emoji-grid.js'
 
 function RecentExample(): ReactElement {
@@ -40,17 +42,11 @@ export const Default: StoryCase = {}
 export const Recent: StoryCase = { render: () => <RecentExample /> }
 
 export const Spanish: StoryCase = {
-  args: {
-    locale: 'es',
-    labels: {
-      empty: 'No hay emojis',
-      loading: 'Cargando emojis',
-      preview: 'Elige un emoji',
-      recent: 'Recientes',
-      search: 'Buscar emoji',
-      skinTone: 'Tono de piel',
-    },
-  },
+  render: (args) => (
+    <LocaleProvider locale="es">
+      <EmojiGrid {...args} />
+    </LocaleProvider>
+  ),
 }
 
 export const SkinTone: StoryCase = { args: { defaultSkinTone: 'medium' } }

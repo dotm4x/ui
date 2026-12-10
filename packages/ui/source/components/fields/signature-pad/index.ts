@@ -3,7 +3,6 @@ export { SignaturePad } from './signature-pad.js'
 export type {
   Signature,
   SignatureImageOptions,
-  SignaturePadLabels,
   SignaturePadProps,
   SignaturePoint,
   SignatureStroke,

@@ -68,7 +68,6 @@ const Editor = forwardRef<HTMLDivElement, RichTextEditorProps>(function RichText
     id,
     invalid = false,
     label,
-    labels: labelsProp,
     name,
     onImageUpload,
     onValueChange,
@@ -86,7 +85,7 @@ const Editor = forwardRef<HTMLDivElement, RichTextEditorProps>(function RichText
   const errorId = `${fieldId}-error`
   const invalidState = invalid || Boolean(error)
   const editable = !disabled && !readOnly
-  const labels = useMessages(messages, labelsProp)
+  const labels = useMessages(messages)
   const [text, setText] = useState(value ?? defaultValue ?? '')
   // The editor is made once. Another format needs another editor, so the key follows it.
   const [extension] = useState(() => {

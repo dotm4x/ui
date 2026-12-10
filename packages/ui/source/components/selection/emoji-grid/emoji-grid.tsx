@@ -22,13 +22,7 @@ import type { EmojiGridProps, EmojiSkinTone } from './types.js'
 import '../../internal/styles/visually-hidden.css'
 import './emoji-grid.css'
 
-export type {
-  Emoji,
-  EmojiGridLabels,
-  EmojiGridProps,
-  EmojiResolver,
-  EmojiSkinTone,
-} from './types.js'
+export type { Emoji, EmojiGridProps, EmojiResolver, EmojiSkinTone } from './types.js'
 
 /** Rows of placeholders that fill the view while the emoji arrive. */
 const loadingRows = 7
@@ -46,8 +40,6 @@ export const EmojiGrid = forwardRef<HTMLDivElement, EmojiGridProps>(function Emo
     defaultSkinTone = 'none',
     emojiDataUrl,
     emojiVersion,
-    labels,
-    locale: localeProp,
     onEmojiSelect,
     onSkinToneChange,
     recentEmojis = [],
@@ -59,7 +51,7 @@ export const EmojiGrid = forwardRef<HTMLDivElement, EmojiGridProps>(function Emo
   ref,
 ) {
   const provided = useLocale()
-  const locale = localeProp ?? provided ?? 'en'
+  const locale = provided ?? 'en'
   const arabic = languageOf(locale) === 'ar'
   const resolver = useMemo(
     () => resolveEmojiData ?? (arabic ? arabicEmojiResolver(emojiDataUrl) : undefined),
@@ -76,7 +68,7 @@ export const EmojiGrid = forwardRef<HTMLDivElement, EmojiGridProps>(function Emo
     selector: '.m4x-emoji-grid__emoji',
   })
   const tone = skinTone ?? internalTone
-  const texts = useMessages(messages, labels)
+  const texts = useMessages(messages)
   const inlineStyle: CssCustomProperties = {
     '--_emoji-grid-columns': String(columns),
   }

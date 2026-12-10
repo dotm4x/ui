@@ -23,6 +23,4 @@ export type VoiceRecorderProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'
    * @default `false`
    */
   disabled?: boolean | undefined
-  /** Translations of the names and messages. */
-  labels?: Partial<VoiceRecorderLabels> | undefined
 }

@@ -26,7 +26,6 @@ const meta = {
   args: {
     label: 'Phone',
     defaultCountry: 'US',
-    locale: 'en',
     disabled: false,
     readOnly: false,
   },
@@ -41,7 +40,7 @@ export const Default: StoryCase = {
 }
 
 export const Suggested: StoryCase = {
-  args: { defaultCountry: 'MX', locale: 'es', preferredCountries: ['MX', 'CO', 'ES', 'AR'] },
+  args: { defaultCountry: 'MX', preferredCountries: ['MX', 'CO', 'ES', 'AR'] },
   parameters: {
     docs: { description: { story: 'Likely countries come first, with names in Spanish.' } },
   },

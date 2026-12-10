@@ -76,11 +76,6 @@ export interface TourProps {
    * @default `0`
    */
   defaultStep?: number | undefined
-  /**
-   * `back`, `next`, `finish`, `skip`, and `progress`.
-   * @default In English
-   */
-  labels?: Partial<TourLabels> | undefined
   /** Called when people leave the last step with its button. */
   onFinish?: (() => void) | undefined
   /** Called when the tour asks to open or to close. */
@@ -133,7 +128,6 @@ function TourRoot({
   className,
   defaultOpen = false,
   defaultStep = 0,
-  labels,
   onFinish,
   onOpenChange,
   onStepChange,
@@ -150,7 +144,7 @@ function TourRoot({
   const current = steps[index]
   const shown = (open ?? internalOpen) && current !== undefined
   const { box, element } = useStepTarget(current?.target, shown)
-  const texts = useMessages(messages, labels)
+  const texts = useMessages(messages)
   const reduceMotion = useReducedMotion()
   // The card stays on its step and by its element while it leaves, then comes in at the new one.
   const [card, setCard] = useState({ element, index })

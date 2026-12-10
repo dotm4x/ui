@@ -26,7 +26,7 @@ The panel lets people search by name or browse, and closes once an emoji is chos
 
 ### Skin tone and recent emojis
 
-`defaultSkinTone` sets the tone of hands and faces, `recentEmojis` puts the ones used lately first, `columns` sets the width of the grid, and `locale` the language of the names.
+`defaultSkinTone` sets the tone of hands and faces, `recentEmojis` puts the ones used lately first, and `columns` sets the width of the grid. The language is the one of `LocaleProvider`.
 
 <Demo name="preferences" />
 
@@ -38,7 +38,7 @@ It accepts the attributes of a `button`, and these props. `ref` is forwarded to 
 
 <ApiProps of="EmojiPicker" />
 
-It also takes `columns`, `locale`, `labels`, `skinTone`, `defaultSkinTone`, `onSkinToneChange`, `recentEmojis`, `onEmojiSelect`, `emojiDataUrl`, `emojiVersion`, and `resolveEmojiData`, as the emoji grid does. The skin tone lasts while the panel is closed.
+It also takes `columns`, `skinTone`, `defaultSkinTone`, `onSkinToneChange`, `recentEmojis`, `onEmojiSelect`, `emojiDataUrl`, `emojiVersion`, and `resolveEmojiData`, as the emoji grid does. The skin tone lasts while the panel is closed.
 
 ## Types
 

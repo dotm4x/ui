@@ -1,7 +1,6 @@
 import { Container, Hotkey } from '@videojs/react'
 import { type HTMLAttributes, type ReactElement, type ReactNode, useMemo, useState } from 'react'
 
-import type { MediaPlayerLabels } from '../../../content/media-player/index.js'
 import { classNames } from '../../helpers/class-names.js'
 import { omitUndefined } from '../../helpers/omit-undefined.js'
 import { portalContainerContext } from '../../helpers/portal-container.js'
@@ -29,8 +28,6 @@ export type MediaRootProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
   seekSeconds?: number | undefined
   /** Speeds offered in the speed menu. */
   playbackRates?: readonly number[] | undefined
-  /** Translations of the accessible names and messages. */
-  labels?: Partial<MediaPlayerLabels> | undefined
   /**
    * Content of `VideoPlayer.Root`.
    */
@@ -57,7 +54,6 @@ function MediaFrame({
   children,
   className,
   kind,
-  labels,
   onNext,
   onPrevious,
   seekSeconds = 10,
@@ -69,7 +65,7 @@ function MediaFrame({
   const fullscreen = useMediaStore((state) => state.isFullscreen)
   const controlsVisible = useMediaStore((state) => state.controlsVisible)
   const paused = useMediaStore((state) => state.paused)
-  const allLabels = useMessages(messages, labels)
+  const allLabels = useMessages(messages)
   const context = useMemo(
     () => ({ labels: allLabels, mediaElement, seekSeconds, setMediaElement }),
     [allLabels, mediaElement, seekSeconds],

@@ -3,7 +3,6 @@ export type {
   MediaAudioTrack,
   MediaAvailability,
   MediaCue,
-  MediaPlayerLabels,
   MediaPlayerState,
   MediaRendition,
   MediaTextTrack,

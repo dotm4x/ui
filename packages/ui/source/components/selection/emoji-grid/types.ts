@@ -49,16 +49,6 @@ export type EmojiGridProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & 
    * @default The browser's
    */
   emojiVersion?: number | undefined
-  /**
-   * The other texts.
-   * @default In English
-   */
-  labels?: Partial<EmojiGridLabels> | undefined
-  /**
-   * Language of the emoji names and of the search, such as `en` or `es`. Defaults to `en`.
-   * @default `'en'`
-   */
-  locale?: string | undefined
   /** Called with the emoji that people choose. */
   onEmojiSelect?: ((emoji: Emoji) => void) | undefined
   /** Called with the skin tone that people choose. */

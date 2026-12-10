@@ -2,6 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { LocaleProvider } from '../../../../source/components/content/locale-provider/index.js'
 import { Tour } from '../../../../source/components/overlays/tour/index.js'
 
 const steps = (
@@ -133,12 +134,14 @@ describe('Tour', () => {
     })
   })
 
-  it('follows a controlled step, and takes other texts', async () => {
+  it('follows a controlled step, in the language of LocaleProvider', async () => {
     const onStepChange = vi.fn()
     render(
-      <Tour open labels={{ next: 'Siguiente' }} step={0} onStepChange={onStepChange}>
-        {steps}
-      </Tour>,
+      <LocaleProvider locale="es">
+        <Tour open step={0} onStepChange={onStepChange}>
+          {steps}
+        </Tour>
+      </LocaleProvider>,
     )
 
     await press('Siguiente')

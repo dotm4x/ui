@@ -51,8 +51,6 @@ export type InlineEditProps = Omit<HTMLAttributes<HTMLSpanElement>, 'defaultValu
    * @default `false`
    */
   readOnly?: boolean | undefined
-  /** Translations of the button names. */
-  labels?: Partial<InlineEditLabels> | undefined
 }
 
 /**
@@ -66,7 +64,6 @@ export const InlineEdit = forwardRef<HTMLSpanElement, InlineEditProps>(function 
     defaultValue = '',
     disabled = false,
     label,
-    labels,
     multiline = false,
     onCancel,
     onValueChange,
@@ -85,7 +82,7 @@ export const InlineEdit = forwardRef<HTMLSpanElement, InlineEditProps>(function 
   const trigger = useRef<HTMLButtonElement>(null)
   const restoreFocus = useRef(false)
   const current = value ?? uncontrolledValue
-  const text = useMessages(messages, labels)
+  const text = useMessages(messages)
   const placeholder = placeholderProp ?? text.placeholder
   const editing = draft !== null && !disabled && !readOnly
 

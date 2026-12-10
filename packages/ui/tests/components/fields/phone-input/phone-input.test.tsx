@@ -73,7 +73,7 @@ describe('PhoneInput', () => {
   it('picks the country of a pasted international number', async () => {
     const user = userEvent.setup()
     const onCountryChange = vi.fn()
-    render(<PhoneInput label="Phone" locale="en" onCountryChange={onCountryChange} />)
+    render(<PhoneInput label="Phone" onCountryChange={onCountryChange} />)
 
     await user.click(field())
     await user.paste('+34612345678')
@@ -88,7 +88,7 @@ describe('PhoneInput', () => {
     render(
       <PhoneInput
         label="Phone"
-        locale="en"
+
         countries={['US', 'ES', 'MX']}
         defaultValue="+1612345678"
         onValueChange={onValueChange}
@@ -107,7 +107,7 @@ describe('PhoneInput', () => {
 
   it('says when no country matches the search', async () => {
     const user = userEvent.setup()
-    render(<PhoneInput label="Phone" locale="en" />)
+    render(<PhoneInput label="Phone" />)
 
     await user.click(screen.getByRole('button', { name: /^Country/ }))
     await user.type(await screen.findByRole('combobox', { name: /Search/ }), 'zzz')

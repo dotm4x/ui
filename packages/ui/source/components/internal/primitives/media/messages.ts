@@ -1,4 +1,4 @@
-import type { MediaPlayerLabels } from '../../../content/media-player/index.js'
+import type { MediaPlayerLabels } from '../../../content/media-player/types.js'
 import type { Messages } from '../../i18n/messages.js'
 
 export const messages: Messages<MediaPlayerLabels> = {
