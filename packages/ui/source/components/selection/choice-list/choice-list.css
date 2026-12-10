@@ -40,6 +40,19 @@
     visibility: hidden;
   }
 
+  /* A mark of your own stands where the check does, with no disc behind it. */
+  .m4x-choice-list__indicator {
+    display: flex;
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    margin-inline-start: var(--m4x-spacing-3);
+    visibility: hidden;
+  }
+
+  .m4x-choice-list__item[aria-pressed='true'] > .m4x-choice-list__indicator {
+    visibility: visible;
+  }
+
   .m4x-choice-list__item[aria-pressed='true'] > .m4x-choice-list__check {
     visibility: visible;
     animation: m4x-choice-check var(--m4x-duration-base) var(--m4x-easing-spring) backwards;

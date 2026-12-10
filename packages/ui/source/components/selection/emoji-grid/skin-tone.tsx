@@ -3,6 +3,7 @@ import { type ReactElement, useState } from 'react'
 
 import { Button } from '../../actions/button/index.js'
 import { Popover } from '../../overlays/popover/index.js'
+import { ChoiceList } from '../choice-list/index.js'
 
 import type { EmojiGridLabels, EmojiSkinTone } from './types.js'
 
@@ -36,21 +37,25 @@ export function SkinTone({ labels, onChange, value }: SkinToneProps): ReactEleme
             className="m4x-emoji-grid__tones"
             side="top"
           >
-            {skinToneVariations.map((variation) => (
-              <button
-                key={variation.skinTone}
-                aria-label={labels.tones[variation.skinTone]}
-                aria-pressed={variation.skinTone === value}
-                className="m4x-emoji-grid__emoji"
-                type="button"
-                onClick={() => {
-                  onChange(variation.skinTone)
-                  setOpen(false)
-                }}
-              >
-                {variation.emoji}
-              </button>
-            ))}
+            <ChoiceList
+              aria-label={labels.skinTone}
+              value={value}
+              onValueChange={(next) => {
+                onChange(next as EmojiSkinTone)
+                setOpen(false)
+              }}
+            >
+              {skinToneVariations.map((variation) => (
+                <ChoiceList.Item
+                  key={variation.skinTone}
+                  aria-label={labels.tones[variation.skinTone]}
+                  indicator={null}
+                  value={variation.skinTone}
+                >
+                  {variation.emoji}
+                </ChoiceList.Item>
+              ))}
+            </ChoiceList>
           </Popover.Content>
         </Popover>
       )}

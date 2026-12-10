@@ -29,4 +29,22 @@ describe('ChoiceList', () => {
     expect(onValueChange).toHaveBeenCalledWith('express')
     expect(express).toHaveAttribute('aria-pressed', 'true')
   })
+
+  it('marks the chosen row with a check, with another mark, or with none', () => {
+    const { container } = render(
+      <ChoiceList aria-label="Delivery" defaultValue="a">
+        <ChoiceList.Item value="a">Check</ChoiceList.Item>
+        <ChoiceList.Item indicator="★" value="b">
+          Star
+        </ChoiceList.Item>
+        <ChoiceList.Item indicator={null} value="c">
+          None
+        </ChoiceList.Item>
+      </ChoiceList>,
+    )
+
+    expect(container.querySelectorAll('.m4x-choice-list__check')).toHaveLength(1)
+    expect(container.querySelectorAll('.m4x-choice-list__indicator')).toHaveLength(1)
+    expect(screen.getByRole('button', { name: 'Star' })).toHaveTextContent('★')
+  })
 })
