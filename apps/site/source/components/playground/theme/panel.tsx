@@ -2,10 +2,9 @@ import {
   Button,
   ChoiceGrid,
   ColorPanel,
-  Input,
   Plus,
   Popover,
-  Search,
+  SearchField,
   SegmentedControl,
   Tabs,
 } from '@dotm4x/ui'
@@ -89,14 +88,11 @@ export function Panel({
 
   return (
     <>
-      <Input
+      <SearchField
         aria-label="Search variables"
-        leadingIcon={<Search />}
         placeholder="Search variables"
         value={query}
-        onChange={(event) => {
-          setQuery(event.target.value)
-        }}
+        onValueChange={setQuery}
       />
       {found?.length === 0 && <p role="status">No variable matches.</p>}
       {found && found.length > 0 && <Variables {...variables} expanded groups={found} />}

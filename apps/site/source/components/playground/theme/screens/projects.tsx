@@ -1,4 +1,4 @@
-import { Avatar, Badge, Bell, Button, Input, Plus, Progress, Search } from '@dotm4x/ui'
+import { Avatar, Badge, Bell, Button, Plus, Progress, SearchField } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import { Panel } from './parts.tsx'
@@ -31,11 +31,7 @@ export function Projects(): ReactElement {
       </nav>
       <div className="screen-main">
         <div className="screen-bar">
-          <Input
-            aria-label="Search projects"
-            leadingIcon={<Search />}
-            placeholder="Search projects"
-          />
+          <SearchField aria-label="Search projects" placeholder="Search projects" />
           <Button size="small">
             <Plus />
             New project

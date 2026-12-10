@@ -4,7 +4,7 @@ import {
   CopyButton,
   Input,
   Moon,
-  Search,
+  SearchField,
   SegmentedControl,
   SquarePen,
   Sun,
@@ -120,14 +120,11 @@ export function ThemeCatalog(): ReactElement {
 
       <div className="theme-catalog__filters">
         <div className="theme-catalog__search">
-          <Input
+          <SearchField
             aria-label="Search themes"
-            leadingIcon={<Search />}
             placeholder="Search themes"
             value={query}
-            onChange={(event) => {
-              setQuery(event.target.value)
-            }}
+            onValueChange={setQuery}
           />
         </div>
         <SegmentedControl

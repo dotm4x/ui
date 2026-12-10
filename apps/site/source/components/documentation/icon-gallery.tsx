@@ -1,4 +1,4 @@
-import { Badge, ChoiceGrid, ControlGroup, Input, Select } from '@dotm4x/ui'
+import { Badge, ChoiceGrid, ControlGroup, SearchField, Select } from '@dotm4x/ui'
 import { type ReactElement, useMemo, useState } from 'react'
 
 import { iconCatalog, type IconCatalogEntry, iconCategories } from '#/documentation/icon-catalog.ts'
@@ -68,14 +68,11 @@ export default function IconGallery({
     <div className="icon-gallery" data-layout={layout}>
       <div className="icon-gallery__toolbar">
         <ControlGroup className="icon-gallery__controls">
-          <Input
+          <SearchField
             aria-label="Search icons"
-            onChange={(event) => {
-              setQuery(event.target.value)
-            }}
             placeholder="Search icons…"
-            type="search"
             value={query}
+            onValueChange={setQuery}
           />
           <Select
             onValueChange={(value) => {
