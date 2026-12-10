@@ -3,9 +3,11 @@ import {
   Button,
   CopyButton,
   Input,
+  Moon,
   Search,
   SegmentedControl,
   SquarePen,
+  Sun,
   Switch,
   Tabs,
 } from '@dotm4x/ui'
@@ -137,14 +139,16 @@ export function ThemeCatalog(): ReactElement {
             setMode(next)
           }}
         >
-          {[
-            { label: 'Light', value: 'light' },
-            { label: 'Dark', value: 'dark' },
-          ].map(({ label, ...option }) => (
-            <SegmentedControl.Item key={option.value} {...option}>
-              {label}
-            </SegmentedControl.Item>
-          ))}
+          <SegmentedControl.Item
+            aria-label="Light"
+            icon={<Sun aria-hidden="true" />}
+            value="light"
+          />
+          <SegmentedControl.Item
+            aria-label="Dark"
+            icon={<Moon aria-hidden="true" />}
+            value="dark"
+          />
         </SegmentedControl>
       </div>
 

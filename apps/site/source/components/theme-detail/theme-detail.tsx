@@ -1,4 +1,4 @@
-import { Badge, Button, CopyButton, SegmentedControl, SquarePen, Tabs } from '@dotm4x/ui'
+import { Badge, Button, CopyButton, Moon, SegmentedControl, SquarePen, Sun, Tabs } from '@dotm4x/ui'
 import { catalog, relatedThemes } from '@dotm4x/ui-themes/options'
 import { encodeTheme, type Mode, toCss } from '@dotm4x/ui-themes/theme'
 import { type ReactElement, useState } from 'react'
@@ -83,14 +83,16 @@ export function ThemeDetail({ name }: { name: string }): ReactElement | null {
               setMode(next)
             }}
           >
-            {[
-              { label: 'Light', value: 'light' },
-              { label: 'Dark', value: 'dark' },
-            ].map(({ label, ...option }) => (
-              <SegmentedControl.Item key={option.value} {...option}>
-                {label}
-              </SegmentedControl.Item>
-            ))}
+            <SegmentedControl.Item
+              aria-label="Light"
+              icon={<Sun aria-hidden="true" />}
+              value="light"
+            />
+            <SegmentedControl.Item
+              aria-label="Dark"
+              icon={<Moon aria-hidden="true" />}
+              value="dark"
+            />
           </SegmentedControl>
         </div>
         {views.map((view) => (
