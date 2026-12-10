@@ -80,9 +80,8 @@ export function DocumentationNavSheet(): ReactElement {
   return (
     <Sheet open={open} onOpenChange={setOpen} side="left">
       <Sheet.Trigger>
-        <Button variant="ghost" size="small" className="documentation-nav-trigger">
+        <Button variant="ghost" size="icon" aria-label="Menu" className="documentation-nav-trigger">
           <PanelLeft aria-hidden="true" />
-          Menu
         </Button>
       </Sheet.Trigger>
       <Sheet.Content size="small">
