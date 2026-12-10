@@ -48,6 +48,7 @@ const breadcrumbs = {
   <JsonLd data={breadcrumbs} />
   <DocumentationIsland
     client:load
+    transition:persist="documentation"
     pathname={page.path}
     navigation={navigationPages(documentation.pages)}
     data={await loadPageData(page, documentation.pages)}

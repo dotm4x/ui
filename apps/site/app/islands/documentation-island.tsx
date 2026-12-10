@@ -42,7 +42,9 @@ export default function DocumentationIsland({
   return (
     <SiteRoot pathname={pathname}>
       <DocumentationLayout pages={navigation}>
-        <pageDataContext.Provider value={data}>
+        {/* The island outlives a move between pages, so the menu keeps its place. The page does
+            not: each one starts anew. */}
+        <pageDataContext.Provider key={pathname} value={data}>
           <DocumentationPageFrame
             header={
               <DocumentationPageHeader page={data.page} actions={<PageActions {...actions} />} />
