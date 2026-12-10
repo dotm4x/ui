@@ -1,5 +1,6 @@
 import {
   Button,
+  Expand,
   Inline,
   Monitor,
   Moon,
@@ -53,7 +54,7 @@ import './theme/theme-editor.css'
 import './playground.css'
 
 const stored = 'm4x-playground'
-const icons = { fill: undefined, mobile: Smartphone, tablet: Tablet, desktop: Monitor }
+const icons = { fill: Expand, mobile: Smartphone, tablet: Tablet, desktop: Monitor }
 
 /** What the address brings, and what was left here the last time. */
 async function restore(): Promise<{
@@ -367,10 +368,8 @@ export function Playground({
                     key={key}
                     value={key}
                     aria-label={screens[key].label}
-                    icon={Icon ? <Icon aria-hidden="true" /> : undefined}
-                  >
-                    {Icon ? undefined : screens[key].label}
-                  </SegmentedControl.Item>
+                    icon={<Icon aria-hidden="true" />}
+                  />
                 )
               })}
             </SegmentedControl>
