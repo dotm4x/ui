@@ -1,5 +1,7 @@
 import {
   Button,
+  Expand,
+  Inline,
   Monitor,
   Moon,
   Redo,
@@ -52,7 +54,7 @@ import './theme/theme-editor.css'
 import './playground.css'
 
 const stored = 'm4x-playground'
-const icons = { fill: undefined, mobile: Smartphone, tablet: Tablet, desktop: Monitor }
+const icons = { fill: Expand, mobile: Smartphone, tablet: Tablet, desktop: Monitor }
 
 /** What the address brings, and what was left here the last time. */
 async function restore(): Promise<{
@@ -366,10 +368,8 @@ export function Playground({
                     key={key}
                     value={key}
                     aria-label={screens[key].label}
-                    icon={Icon ? <Icon aria-hidden="true" /> : undefined}
-                  >
-                    {Icon ? undefined : screens[key].label}
-                  </SegmentedControl.Item>
+                    icon={<Icon aria-hidden="true" />}
+                  />
                 )
               })}
             </SegmentedControl>
@@ -394,7 +394,7 @@ export function Playground({
             </SegmentedControl>
           </div>
 
-          <div className="playground__actions">
+          <Inline gap={1}>
             <Tooltip content="Undo">
               <Button
                 aria-label="Undo"
@@ -431,7 +431,7 @@ export function Playground({
               onTheme={change}
             />
             <ExportSheet code={work.code} css={work.css} theme={theme} onChange={change} />
-          </div>
+          </Inline>
         </div>
       </TooltipGroup>
 

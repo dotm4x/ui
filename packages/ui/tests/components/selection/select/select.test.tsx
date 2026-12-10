@@ -347,3 +347,103 @@ describe('Select check', () => {
     expect(chosen.querySelector('.m4x-icon')).toHaveAttribute('data-icon-still')
   })
 })
+
+describe('Select search and media', () => {
+  function SearchableSelect() {
+    return (
+      <Select defaultValue="apple">
+        <Select.Trigger aria-label="Fruit">
+          <Select.Value placeholder="Pick a fruit" />
+          <Select.Icon />
+        </Select.Trigger>
+        <Select.Content>
+          <Select.Search />
+          <Select.List>
+            <Select.Item value="apple">
+              <Select.Media>
+                <span data-testid="apple-icon">a</span>
+              </Select.Media>
+              Apple
+            </Select.Item>
+            <Select.Item value="banana" label="Banana">
+              Banana
+            </Select.Item>
+            <Select.Item value="cherry">Cherry</Select.Item>
+          </Select.List>
+        </Select.Content>
+      </Select>
+    )
+  }
+
+  it('filters the options by the text typed in the search', async () => {
+    const user = userEvent.setup()
+    render(<SearchableSelect />)
+
+    await user.click(screen.getByRole('combobox', { name: 'Fruit' }))
+    await user.type(await screen.findByRole('searchbox', { name: 'Search options' }), 'ch')
+
+    expect(screen.getByRole('option', { name: 'Cherry' })).toBeInTheDocument()
+    expect(screen.queryByRole('option', { name: 'Apple' })).toBeNull()
+    expect(screen.queryByRole('option', { name: 'Banana' })).toBeNull()
+  })
+
+  it('matches an item by its label, when one is given', async () => {
+    const user = userEvent.setup()
+    render(<SearchableSelect />)
+
+    await user.click(screen.getByRole('combobox', { name: 'Fruit' }))
+    await user.type(await screen.findByRole('searchbox', { name: 'Search options' }), 'banan')
+
+    expect(screen.getByRole('option', { name: 'Banana' })).toBeInTheDocument()
+  })
+
+  it('shows the media in front of the text of an option', async () => {
+    const user = userEvent.setup()
+    render(<SearchableSelect />)
+
+    await user.click(screen.getByRole('combobox', { name: 'Fruit' }))
+
+    const apple = await screen.findByRole('option', { name: /Apple/ })
+    expect(apple.querySelector('.m4x-select__media [data-testid="apple-icon"]')).not.toBeNull()
+  })
+
+  it('clears the search with Escape, and shows every option again', async () => {
+    const user = userEvent.setup()
+    render(<SearchableSelect />)
+
+    await user.click(screen.getByRole('combobox', { name: 'Fruit' }))
+    const search = await screen.findByRole('searchbox', { name: 'Search options' })
+    await user.type(search, 'ch')
+    await user.keyboard('{Escape}')
+
+    expect(search).toHaveValue('')
+    expect(screen.getByRole('option', { name: /Apple/ })).toBeInTheDocument()
+  })
+})
+
+describe('Select descriptions', () => {
+  it('shows a description under the text of an option', async () => {
+    const user = userEvent.setup()
+    render(
+      <Select defaultValue="apple">
+        <Select.Trigger aria-label="Fruit">
+          <Select.Value placeholder="Pick a fruit" />
+        </Select.Trigger>
+        <Select.Content>
+          <Select.List>
+            <Select.Item value="apple" description="Crisp and sweet">
+              Apple
+            </Select.Item>
+          </Select.List>
+        </Select.Content>
+      </Select>,
+    )
+
+    await user.click(screen.getByRole('combobox', { name: 'Fruit' }))
+
+    const apple = await screen.findByRole('option', { name: /Apple/ })
+    expect(apple.querySelector('.m4x-select__item-description')).toHaveTextContent(
+      'Crisp and sweet',
+    )
+  })
+})

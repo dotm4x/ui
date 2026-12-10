@@ -2,10 +2,16 @@ import {
   Badge,
   Button,
   CopyButton,
+  Heading,
+  Inline,
   Input,
-  Search,
+  Moon,
+  Paragraph,
+  SearchField,
   SegmentedControl,
   SquarePen,
+  Stack,
+  Sun,
   Switch,
   Tabs,
 } from '@dotm4x/ui'
@@ -32,18 +38,18 @@ function Preview({ item, mode }: { item: CatalogTheme; mode: Mode }): ReactEleme
       style={{ ...theme.shared, ...theme[mode] }}
     >
       <div className="theme-catalog__sample">
-        <div className="theme-catalog__row">
+        <Inline>
           <Badge>New</Badge>
           <Badge variant="secondary">Draft</Badge>
           <Switch aria-label="Notify" defaultChecked />
-        </div>
+        </Inline>
         <Input aria-label="Email" placeholder="you@example.com" />
-        <div className="theme-catalog__row">
+        <Inline>
           <Button size="small">Create</Button>
           <Button size="small" variant="outline">
             Later
           </Button>
-        </div>
+        </Inline>
       </div>
     </div>
   )
@@ -62,18 +68,18 @@ export function ThemeCard({ item, mode }: { item: CatalogTheme; mode: Mode }): R
         <Preview item={item} mode={mode} />
       </a>
       <div className="theme-catalog__about">
-        <h2>
+        <Heading>
           <a href={sitePath(`/themes/${item.theme.name}`)}>{item.theme.name}</a>
-        </h2>
-        <p>{item.description}</p>
-        <div className="theme-catalog__row">
+        </Heading>
+        <Paragraph>{item.description}</Paragraph>
+        <Inline>
           {item.tags.map((name) => (
             <Badge key={name} variant="outline">
               {name}
             </Badge>
           ))}
-        </div>
-        <div className="theme-catalog__row">
+        </Inline>
+        <Inline>
           <Button
             render={
               <a
@@ -91,7 +97,7 @@ export function ThemeCard({ item, mode }: { item: CatalogTheme; mode: Mode }): R
           {toCss(item.theme) !== '' && (
             <CopyButton label="Copy" value={toCss(item.theme)} variant="primary" />
           )}
-        </div>
+        </Inline>
       </div>
     </li>
   )
@@ -107,10 +113,12 @@ export function ThemeCatalog(): ReactElement {
   return (
     <div className="theme-catalog">
       <header className="theme-catalog__heading">
-        <div>
-          <h1>Themes</h1>
-          <p>A theme changes colors, type, corners, and motion. The components stay the same.</p>
-        </div>
+        <Stack gap={5}>
+          <Heading level={1}>Themes</Heading>
+          <Paragraph>
+            A theme changes colors, type, corners, and motion. The components stay the same.
+          </Paragraph>
+        </Stack>
         <Button render={<a data-astro-reload href={sitePath('/playground')} />}>
           Create your own theme
         </Button>
@@ -118,14 +126,11 @@ export function ThemeCatalog(): ReactElement {
 
       <div className="theme-catalog__filters">
         <div className="theme-catalog__search">
-          <Input
+          <SearchField
             aria-label="Search themes"
-            leadingIcon={<Search />}
             placeholder="Search themes"
             value={query}
-            onChange={(event) => {
-              setQuery(event.target.value)
-            }}
+            onValueChange={setQuery}
           />
         </div>
         <SegmentedControl
@@ -137,14 +142,16 @@ export function ThemeCatalog(): ReactElement {
             setMode(next)
           }}
         >
-          {[
-            { label: 'Light', value: 'light' },
-            { label: 'Dark', value: 'dark' },
-          ].map(({ label, ...option }) => (
-            <SegmentedControl.Item key={option.value} {...option}>
-              {label}
-            </SegmentedControl.Item>
-          ))}
+          <SegmentedControl.Item
+            aria-label="Light"
+            icon={<Sun aria-hidden="true" />}
+            value="light"
+          />
+          <SegmentedControl.Item
+            aria-label="Dark"
+            icon={<Moon aria-hidden="true" />}
+            value="dark"
+          />
         </SegmentedControl>
       </div>
 
@@ -164,7 +171,7 @@ export function ThemeCatalog(): ReactElement {
 
         <Tabs.Content value={tag ?? 'all'}>
           {found.length === 0 ? (
-            <p role="status">No theme matches. Try another word or style.</p>
+            <Paragraph role="status">No theme matches. Try another word or style.</Paragraph>
           ) : (
             <ul className="theme-catalog__grid">
               {found.map((item) => (

@@ -1,4 +1,4 @@
-import { Avatar, HoverCard, Link } from '@dotm4x/ui'
+import { Avatar, HoverCard, Inline, Link, Stack } from '@dotm4x/ui'
 
 export default function Default() {
   return (
@@ -7,17 +7,17 @@ export default function Default() {
         <Link href="#ana">@ana</Link>
       </HoverCard.Trigger>
       <HoverCard.Content>
-        <div style={{ display: 'flex', gap: '0.75rem' }}>
+        <Inline gap={3}>
           <Avatar>
             <Avatar.Fallback>AM</Avatar.Fallback>
           </Avatar>
-          <div style={{ display: 'grid', gap: '0.25rem' }}>
+          <Stack gap={1}>
             <strong>Ana Morales</strong>
             <span style={{ color: 'var(--m4x-color-text-muted)', fontSize: '0.875rem' }}>
               Designs the system and keeps its tokens honest.
             </span>
-          </div>
-        </div>
+          </Stack>
+        </Inline>
       </HoverCard.Content>
     </HoverCard>
   )

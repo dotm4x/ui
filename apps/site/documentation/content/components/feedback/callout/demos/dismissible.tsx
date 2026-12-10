@@ -1,4 +1,4 @@
-import { Button, Callout, CheckCircle } from '@dotm4x/ui'
+import { Button, Callout, CheckCircle, Paragraph } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Dismissible() {
@@ -30,7 +30,7 @@ export default function Dismissible() {
       </Callout.Icon>
       <Callout.Content>
         <Callout.Title>Changes saved</Callout.Title>
-        <p>Your settings are up to date.</p>
+        <Paragraph>Settings are up to date.</Paragraph>
       </Callout.Content>
     </Callout>
   )

@@ -1,13 +1,13 @@
-import { Rating } from '@dotm4x/ui'
+import { Rating, Stack } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Controlled() {
   const [value, setValue] = useState(3)
 
   return (
-    <div style={{ display: 'grid', gap: '0.75rem', justifyItems: 'start' }}>
+    <Stack gap={3} align="start">
       <Rating label="Rate this recipe" value={value} onValueChange={setValue} />
-      <span>You gave it {value} of 5.</span>
-    </div>
+      <span>Rated {value} of 5.</span>
+    </Stack>
   )
 }

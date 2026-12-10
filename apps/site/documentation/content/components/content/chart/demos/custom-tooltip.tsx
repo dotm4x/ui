@@ -1,4 +1,4 @@
-import { Chart } from '@dotm4x/ui'
+import { Chart, Stack } from '@dotm4x/ui'
 
 const data = [
   { day: 'Mon', visits: 120, signups: 24 },
@@ -20,12 +20,12 @@ export default function CustomTooltip() {
         <Chart.Bar dataKey="visits" />
         <Chart.Tooltip>
           {({ datum, label }) => (
-            <div style={{ display: 'grid', gap: '0.125rem' }}>
+            <Stack style={{ gap: '0.125rem' }}>
               <strong>{label}</strong>
               <span>
                 {String(datum.visits)} visits, {String(datum.signups)} sign-ups
               </span>
-            </div>
+            </Stack>
           )}
         </Chart.Tooltip>
       </Chart.Plot>

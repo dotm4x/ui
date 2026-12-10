@@ -33,10 +33,4 @@
   .m4x-checkbox-group[data-disabled] .m4x-checkbox-group__description {
     color: var(--m4x-color-text-disabled);
   }
-
-  .m4x-checkbox-group__options {
-    display: flex;
-    flex-direction: column;
-    gap: var(--m4x-spacing-2);
-  }
 }

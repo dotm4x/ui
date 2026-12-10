@@ -1,4 +1,4 @@
-import { Badge } from '@dotm4x/ui'
+import { Badge, Heading, Inline, Paragraph } from '@dotm4x/ui'
 import type { ReactElement, ReactNode } from 'react'
 
 import { sourceUrl } from '#/documentation/source-url.ts'
@@ -21,12 +21,14 @@ export function DocumentationPageHeader({
 
   return (
     <header className="documentation-page-header">
-      <div className="documentation-page-header__title">
-        <h1>{title}</h1>
+      <Inline gap={3}>
+        <Heading level={1}>{title}</Heading>
         {status ? <Badge variant={statusVariants[status]}>{status}</Badge> : null}
         {actions ? <div className="documentation-page-header__actions">{actions}</div> : null}
-      </div>
-      {description ? <p className="documentation-page-header__description">{description}</p> : null}
+      </Inline>
+      {description ? (
+        <Paragraph className="documentation-page-header__description">{description}</Paragraph>
+      ) : null}
       {tags || component ? (
         <ul className="documentation-page-header__tags" aria-label="Tags">
           {tags?.map((tag) => (

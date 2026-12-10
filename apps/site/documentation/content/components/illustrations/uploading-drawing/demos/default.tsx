@@ -6,7 +6,7 @@ export default function Default() {
       <Illustration.Media>
         <UploadingDrawing />
       </Illustration.Media>
-      <Illustration.Title>Uploading your files</Illustration.Title>
+      <Illustration.Title>Uploading files</Illustration.Title>
       <Illustration.Description>Keep this page open.</Illustration.Description>
     </Illustration>
   )

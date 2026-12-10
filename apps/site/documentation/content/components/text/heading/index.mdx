@@ -1,0 +1,33 @@
+---
+title: Heading
+description: Titles at six levels of the outline, with a size apart from the level.
+tags: [title, typography]
+---
+
+## Usage
+
+```tsx
+import { Heading } from '@dotm4x/ui'
+
+export function Example() {
+  return <Heading level={2}>Account</Heading>
+}
+```
+
+The `level` sets which `h` element it renders, so the outline of the page stays right. `size` sets how large it reads, and follows the level when it is not given.
+
+## Examples
+
+### Default
+
+Four levels, sized by their level.
+
+<Demo name="default" />
+
+## API
+
+<ApiProps of="Heading" />
+
+## Types
+
+<ApiTypes />

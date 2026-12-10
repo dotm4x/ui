@@ -1,0 +1,11 @@
+@layer m4x {
+  :where(.m4x-grid) {
+    display: grid;
+    grid-template-columns: repeat(var(--_columns, 1), minmax(0, 1fr));
+    min-inline-size: 0;
+  }
+
+  :where(.m4x-grid--fit) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--_item)), 1fr));
+  }
+}

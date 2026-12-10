@@ -334,3 +334,25 @@ describe('Combobox value change', () => {
     Reflect.deleteProperty(HTMLElement.prototype, 'animate')
   })
 })
+
+describe('Combobox descriptions', () => {
+  it('shows the description of an option under its label, and the search ignores it', async () => {
+    const user = userEvent.setup()
+    renderCombobox(
+      {},
+      { items: [{ value: 'apple', label: 'Apple', description: 'Crisp and sweet' }] },
+    )
+
+    const input = screen.getByRole('combobox', { name: 'Fruit' })
+    await user.click(input)
+    await user.type(input, 'crisp')
+
+    expect(screen.queryByRole('option', { name: /Apple/ })).toBeNull()
+
+    await user.clear(input)
+    const apple = await screen.findByRole('option', { name: /Apple/ })
+    expect(apple.querySelector('.m4x-combobox__item-description')).toHaveTextContent(
+      'Crisp and sweet',
+    )
+  })
+})

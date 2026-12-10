@@ -1,0 +1,33 @@
+---
+title: Container
+description: Content centered, with a limit on its width.
+tags: [page, width, center]
+---
+
+## Usage
+
+```tsx
+import { Container } from '@dotm4x/ui'
+
+export function Example() {
+  return <Container size="medium">{/* … */}</Container>
+}
+```
+
+`size` is the widest it gets: `small` 40rem, `medium` 48rem, `large` 64rem, `extra-large` 90rem, or `full`.
+
+## Examples
+
+### Default
+
+A line held to the width of a small page.
+
+<Demo name="default" />
+
+## API
+
+<ApiProps of="Container" />
+
+## Types
+
+<ApiTypes />

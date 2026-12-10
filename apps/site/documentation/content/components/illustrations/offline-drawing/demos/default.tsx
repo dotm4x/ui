@@ -6,8 +6,10 @@ export default function Default() {
       <Illustration.Media>
         <OfflineDrawing />
       </Illustration.Media>
-      <Illustration.Title>You are offline</Illustration.Title>
-      <Illustration.Description>Your changes are kept until you are back.</Illustration.Description>
+      <Illustration.Title>Offline</Illustration.Title>
+      <Illustration.Description>
+        Changes are kept until the connection returns.
+      </Illustration.Description>
     </Illustration>
   )
 }

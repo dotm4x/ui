@@ -1,11 +1,11 @@
-import { Avatar, Button } from '@dotm4x/ui'
+import { Avatar, Button, Inline } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Notifications() {
   const [unread, setUnread] = useState(2)
 
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--m4x-spacing-6)' }}>
+    <Inline gap={6}>
       <Avatar size="extra-large">
         <Avatar.Character seed="lumen" />
         {unread > 0 && (
@@ -34,6 +34,6 @@ export default function Notifications() {
       >
         Mark as read
       </Button>
-    </div>
+    </Inline>
   )
 }

@@ -1,4 +1,4 @@
-import { Tree } from '@dotm4x/ui'
+import { Paragraph, Tree } from '@dotm4x/ui'
 import { useState } from 'react'
 
 const items = [
@@ -32,7 +32,7 @@ export default function Controlled() {
         expandedIds={expanded}
         onExpandedChange={setExpanded}
       />
-      <p>Expanded: {expanded.length > 0 ? expanded.join(', ') : 'none'}</p>
+      <Paragraph>Expanded: {expanded.length > 0 ? expanded.join(', ') : 'none'}</Paragraph>
     </>
   )
 }

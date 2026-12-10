@@ -1,11 +1,11 @@
-import { Button, RotateCcw, TextCounter } from '@dotm4x/ui'
+import { Button, RotateCcw, Stack, TextCounter } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Default() {
   const [run, setRun] = useState(0)
 
   return (
-    <div style={{ display: 'grid', justifyItems: 'center', gap: '1rem' }}>
+    <Stack align="center">
       <strong style={{ fontSize: '3rem' }}>
         {/* A new key starts it over. */}
         <TextCounter
@@ -24,6 +24,6 @@ export default function Default() {
         <RotateCcw />
         Replay
       </Button>
-    </div>
+    </Stack>
   )
 }

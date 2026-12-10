@@ -1,13 +1,13 @@
-import { ColorPanel } from '@dotm4x/ui'
+import { ColorPanel, Stack } from '@dotm4x/ui'
 
 export default function Wheel() {
   return (
     <ColorPanel defaultValue="#2563eb">
-      <div style={{ display: 'grid', justifyItems: 'center', gap: '1rem', width: '16rem' }}>
+      <Stack style={{ width: '16rem' }} align="center">
         <ColorPanel.Wheel />
         <ColorPanel.Slider channel="brightness" />
         <ColorPanel.Input label="Color" />
-      </div>
+      </Stack>
     </ColorPanel>
   )
 }

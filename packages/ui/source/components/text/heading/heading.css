@@ -1,0 +1,34 @@
+@layer m4x {
+  :where(.m4x-heading) {
+    margin: 0;
+    font-weight: var(--m4x-font-weight-semibold);
+    line-height: var(--m4x-line-height-tight);
+    text-wrap: balance;
+  }
+
+  :where(.m4x-heading--extra-small) {
+    font-size: var(--m4x-font-size-md);
+  }
+
+  :where(.m4x-heading--small) {
+    font-size: var(--m4x-font-size-lg);
+  }
+
+  :where(.m4x-heading--medium) {
+    font-size: var(--m4x-font-size-xl);
+  }
+
+  :where(.m4x-heading--large) {
+    font-size: var(--m4x-font-size-2xl);
+  }
+
+  :where(.m4x-heading--extra-large) {
+    font-size: var(--m4x-font-size-3xl);
+  }
+
+  :where(.m4x-heading--display) {
+    font-size: var(--m4x-font-size-display);
+    line-height: var(--m4x-line-height-display);
+    letter-spacing: var(--m4x-letter-spacing-display);
+  }
+}

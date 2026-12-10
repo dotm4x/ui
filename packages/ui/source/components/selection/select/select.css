@@ -62,4 +62,46 @@
       transition: none;
     }
   }
+
+  /* The field at the top of the popup, over the options it filters. */
+  .m4x-select__search {
+    padding: var(--m4x-spacing-1) var(--m4x-spacing-1) var(--m4x-spacing-2);
+  }
+
+  /* An icon or a picture at the start of an option, with the text after it. */
+  .m4x-select__media {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    margin-inline-end: var(--m4x-spacing-1);
+  }
+
+  /* A line under the text of an option. */
+  .m4x-select__item-description {
+    display: block;
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-sm);
+  }
+
+  /* The list takes its own height, up to the room the popup leaves under the search field, and
+     scrolls. The container and its content follow that height instead of stretching to it. */
+  .m4x-select__list-container {
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* Not shrunk to the container, so it measures its own height and can grow back. */
+  .m4x-select__list-container > .m4x-auto-size__content {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+  }
+
+  .m4x-select__list {
+    flex: 0 1 auto;
+    max-height: calc(min(20rem, var(--available-height)) - 3.25rem);
+  }
 }

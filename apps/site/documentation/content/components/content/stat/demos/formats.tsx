@@ -1,8 +1,8 @@
-import { Stat } from '@dotm4x/ui'
+import { Stack, Stat } from '@dotm4x/ui'
 
 export default function Demo() {
   return (
-    <div style={{ display: 'grid', gap: 'var(--m4x-spacing-4)', width: 'min(100%, 22rem)' }}>
+    <Stack style={{ width: 'min(100%, 22rem)' }}>
       <Stat>
         <Stat.Label>Ingresos</Stat.Label>
         <Stat.Value format={{ style: 'currency', currency: 'MXN' }} locale="es-MX" value={184200} />
@@ -17,6 +17,6 @@ export default function Demo() {
           value={-0.002}
         />
       </Stat>
-    </div>
+    </Stack>
   )
 }

@@ -1,4 +1,4 @@
-import { Button, Popover } from '@dotm4x/ui'
+import { Button, Paragraph, Popover } from '@dotm4x/ui'
 import { contrast } from '@dotm4x/ui-themes/theme'
 import { memo, type ReactElement } from 'react'
 
@@ -65,9 +65,9 @@ function ContrastBadgeView({
         </Button>
       </Popover.Trigger>
       <Popover.Content align="end" aria-label="Contrast" className="theme-editor__contrast">
-        <p className="theme-editor__contrast-about">
+        <Paragraph className="theme-editor__contrast-about">
           The pairs of colors people read. AA asks 4.5 for text and 3 for the focus ring.
-        </p>
+        </Paragraph>
         <ul className="theme-editor__checks">
           {results.map(({ label, ratio, minimum, text, front, back }) => {
             const level = levelOf(ratio, minimum, text)
@@ -96,9 +96,9 @@ function ContrastBadgeView({
           })}
         </ul>
         {passed < results.length && (
-          <p className="theme-editor__contrast-about">
+          <Paragraph className="theme-editor__contrast-about">
             When one fails, make its two colors stand further apart.
-          </p>
+          </Paragraph>
         )}
       </Popover.Content>
     </Popover>

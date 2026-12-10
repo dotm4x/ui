@@ -1,0 +1,9 @@
+@layer m4x {
+  .m4x-text-weight-hover {
+    white-space: pre-wrap;
+  }
+
+  .m4x-text-weight-hover__letters > span {
+    transition: font-weight var(--m4x-duration-fast) var(--m4x-easing-standard);
+  }
+}

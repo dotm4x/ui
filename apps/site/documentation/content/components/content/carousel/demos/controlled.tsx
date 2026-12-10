@@ -1,24 +1,13 @@
-import { Button, Carousel } from '@dotm4x/ui'
+import { Button, Carousel, Inline, Stack } from '@dotm4x/ui'
 import { useState } from 'react'
 
 const slides = ['One', 'Two', 'Three', 'Four', 'Five']
-
-const slide = {
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  height: '10rem',
-  border: 'var(--m4x-border-width) solid var(--m4x-color-border)',
-  borderRadius: 'var(--m4x-radius-lg)',
-  fontSize: 'var(--m4x-font-size-3xl)',
-  fontWeight: 'var(--m4x-font-weight-semibold)',
-}
 
 export default function Controlled() {
   const [index, setIndex] = useState(0)
 
   return (
-    <div style={{ display: 'grid', gap: '1rem' }}>
+    <Stack>
       <Carousel aria-label="Photos" index={index} onIndexChange={setIndex}>
         <Carousel.Content>
           {slides.map((name, position) => (
@@ -26,13 +15,25 @@ export default function Controlled() {
               key={name}
               aria-label={`${String(position + 1)} of ${String(slides.length)}`}
             >
-              <div style={slide}>{name}</div>
+              <Inline
+                style={{
+                  height: '10rem',
+                  border: 'var(--m4x-border-width) solid var(--m4x-color-border)',
+                  borderRadius: 'var(--m4x-radius-lg)',
+                  fontSize: 'var(--m4x-font-size-3xl)',
+                  fontWeight: 'var(--m4x-font-weight-semibold)',
+                }}
+                gap={0}
+                justify="center"
+              >
+                {name}
+              </Inline>
             </Carousel.Item>
           ))}
         </Carousel.Content>
         <Carousel.Dots />
       </Carousel>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <Inline gap={0} justify="between">
         <span>
           Slide {index + 1} of {slides.length}
         </span>
@@ -44,7 +45,7 @@ export default function Controlled() {
         >
           Back to the first
         </Button>
-      </div>
-    </div>
+      </Inline>
+    </Stack>
   )
 }

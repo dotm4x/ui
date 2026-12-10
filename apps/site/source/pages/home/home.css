@@ -73,13 +73,6 @@
     line-height: var(--m4x-line-height-relaxed);
   }
 
-  .hero__actions {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: var(--m4x-spacing-3);
-  }
-
   .hero__install {
     display: flex;
     align-items: center;

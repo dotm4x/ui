@@ -7,8 +7,7 @@
   }
 
   .theme-catalog__heading,
-  .theme-catalog__filters,
-  .theme-catalog__row {
+  .theme-catalog__filters {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -16,6 +15,7 @@
   }
 
   .theme-catalog__heading {
+    margin-block: var(--m4x-spacing-5) var(--m4x-spacing-4);
     justify-content: space-between;
     gap: var(--m4x-spacing-4);
   }

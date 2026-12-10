@@ -1,4 +1,4 @@
-import { Button, Footer } from '@dotm4x/ui'
+import { Button, Footer, Paragraph } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import { Wordmark } from '#/components/logo/index.ts'
@@ -49,7 +49,9 @@ export function SiteFooter(): ReactElement {
           <span aria-label="dotm4x/ui" role="img">
             <Wordmark />
           </span>
-          <p className="site-footer__slogan">A design system you can make your own.</p>
+          <Paragraph className="site-footer__slogan">
+            A design system you can make your own.
+          </Paragraph>
           <Button render={<a href={sitePath('/documentation/installation')} />} size="small">
             Get started
           </Button>

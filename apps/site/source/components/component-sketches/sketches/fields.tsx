@@ -185,6 +185,13 @@ export const fields: Sketches = {
       <B w={22} h={14} r="xs" style={{ marginInlineStart: 'auto' }} />
     </Field>
   ),
+  'search-field': () => (
+    <Field w={150}>
+      <C s={11} />
+      <Typed w={56} />
+      <B w={22} h={14} r="xs" style={{ marginInlineStart: 'auto' }} />
+    </Field>
+  ),
   'input-otp': () => (
     <Row gap={5}>
       {times(5).map((slot) => (

@@ -1,4 +1,4 @@
-import { ImageCompare } from '@dotm4x/ui'
+import { ImageCompare, Paragraph } from '@dotm4x/ui'
 import { useState } from 'react'
 
 /** Draws a landscape of three shapes, so both versions line up. */
@@ -22,7 +22,7 @@ export default function Controlled() {
         position={position}
         onPositionChange={setPosition}
       />
-      <p>{Math.round(position)}% day</p>
+      <Paragraph>{Math.round(position)}% day</Paragraph>
     </div>
   )
 }

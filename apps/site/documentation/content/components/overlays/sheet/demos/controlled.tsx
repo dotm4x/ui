@@ -1,4 +1,4 @@
-import { Button, Sheet } from '@dotm4x/ui'
+import { Button, Paragraph, Sheet } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Controlled() {
@@ -17,14 +17,14 @@ export default function Controlled() {
         <Sheet.Content>
           <Sheet.Header>
             <Sheet.Title>Controlled sheet</Sheet.Title>
-            <Sheet.Description>Your component owns the open state.</Sheet.Description>
+            <Sheet.Description>The component owns the open state.</Sheet.Description>
           </Sheet.Header>
           <Sheet.Footer>
             <Sheet.Close>Done</Sheet.Close>
           </Sheet.Footer>
         </Sheet.Content>
       </Sheet>
-      <p>{open ? 'The sheet is open.' : 'The sheet is closed.'}</p>
+      <Paragraph>{open ? 'The sheet is open.' : 'The sheet is closed.'}</Paragraph>
     </>
   )
 }

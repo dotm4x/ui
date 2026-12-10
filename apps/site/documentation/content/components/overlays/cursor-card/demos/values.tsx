@@ -1,4 +1,4 @@
-import { CursorCard } from '@dotm4x/ui'
+import { CursorCard, Inline } from '@dotm4x/ui'
 
 const week = [
   { day: 'Mon', visits: 120 },
@@ -14,15 +14,15 @@ export default function Values() {
   return (
     <CursorCard followAxis="x">
       <CursorCard.Zone>
-        <div
+        <Inline
           style={{
-            display: 'flex',
-            alignItems: 'flex-end',
             justifyContent: 'space-around',
             height: '10rem',
             border: 'var(--m4x-border-width) dashed var(--m4x-color-border-strong)',
             borderRadius: 'var(--m4x-radius-lg)',
           }}
+          gap={0}
+          align="end"
         >
           {week.map(({ day, visits }) => (
             <div
@@ -36,7 +36,7 @@ export default function Values() {
               }}
             />
           ))}
-        </div>
+        </Inline>
       </CursorCard.Zone>
       <CursorCard.Content side="top">
         {({ x, width }) => {

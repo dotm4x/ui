@@ -1,4 +1,4 @@
-import { RadioGroup } from '@dotm4x/ui'
+import { Paragraph, RadioGroup } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Controlled() {
@@ -11,7 +11,7 @@ export default function Controlled() {
         <RadioGroup.Item value="dark" label="Dark" />
         <RadioGroup.Item value="system" label="System" />
       </RadioGroup>
-      <p>Selected: {value}</p>
+      <Paragraph>Selected: {value}</Paragraph>
     </>
   )
 }

@@ -1,4 +1,4 @@
-import { Resizable } from '@dotm4x/ui'
+import { Inline, Resizable } from '@dotm4x/ui'
 
 const frame = {
   width: '100%',
@@ -8,24 +8,28 @@ const frame = {
   overflow: 'hidden',
 }
 
-const content = {
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  height: '100%',
-  fontWeight: 'var(--m4x-font-weight-semibold)',
-}
-
 export default function Default() {
   return (
     <div style={frame}>
       <Resizable>
         <Resizable.Panel defaultSize={50} minSize={20}>
-          <div style={content}>One</div>
+          <Inline
+            style={{ height: '100%', fontWeight: 'var(--m4x-font-weight-semibold)' }}
+            gap={0}
+            justify="center"
+          >
+            One
+          </Inline>
         </Resizable.Panel>
         <Resizable.Handle aria-label="Resize panels" />
         <Resizable.Panel defaultSize={50} minSize={20}>
-          <div style={content}>Two</div>
+          <Inline
+            style={{ height: '100%', fontWeight: 'var(--m4x-font-weight-semibold)' }}
+            gap={0}
+            justify="center"
+          >
+            Two
+          </Inline>
         </Resizable.Panel>
       </Resizable>
     </div>

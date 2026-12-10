@@ -1,8 +1,8 @@
-import { Empty, SearchX } from '@dotm4x/ui'
+import { Empty, SearchX, Stack } from '@dotm4x/ui'
 
 export default function Sizes() {
   return (
-    <div style={{ display: 'grid', gap: 16 }}>
+    <Stack>
       {(['small', 'medium', 'large'] as const).map((size) => (
         <Empty key={size} size={size} variant="outline">
           <Empty.Header>
@@ -14,6 +14,6 @@ export default function Sizes() {
           </Empty.Header>
         </Empty>
       ))}
-    </div>
+    </Stack>
   )
 }

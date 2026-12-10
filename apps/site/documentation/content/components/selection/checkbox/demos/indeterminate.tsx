@@ -1,4 +1,4 @@
-import { Checkbox } from '@dotm4x/ui'
+import { Checkbox, Stack } from '@dotm4x/ui'
 import { useState } from 'react'
 
 const options = ['Email', 'Phone', 'Post']
@@ -9,7 +9,7 @@ export default function Indeterminate() {
   const some = selected.length > 0 && !all
 
   return (
-    <div style={{ display: 'grid', gap: 'var(--m4x-spacing-3)' }}>
+    <Stack gap={3}>
       <Checkbox
         label="All contact methods"
         checked={all}
@@ -32,6 +32,6 @@ export default function Indeterminate() {
           }}
         />
       ))}
-    </div>
+    </Stack>
   )
 }

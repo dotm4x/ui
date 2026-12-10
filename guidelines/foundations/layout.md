@@ -12,9 +12,9 @@ Desktop layouts are not compressed into small screens; the structure adapts.
 
 ## Adaptive grid
 
-The grid uses four columns at compact widths, eight at medium widths, and twelve at expanded and
-wide widths. Content spans whole columns. An element does not sit half a column away from the grid
-without a documented optical reason.
+A grid takes as many columns as fit while each item keeps a readable minimum width, down to a single
+column. A layout whose parts have a set relationship, such as a list beside its detail, names its
+columns. Items in the same grid share their width and their gutter.
 
 ## Breakpoints follow content
 

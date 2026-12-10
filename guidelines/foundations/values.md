@@ -175,12 +175,21 @@ Pixel values assume a root size of 16 px.
 
 ### Grid
 
-| Name     | Columns | Margin | Gutter |
-| -------- | ------- | ------ | ------ |
-| Compact  | 4       | 16     | 16     |
-| Medium   | 8       | 24     | 24     |
-| Expanded | 12      | 32     | 24     |
-| Wide     | 12      | 48     | 32     |
+| Name     | Margin | Gutter |
+| -------- | ------ | ------ |
+| Compact  | 16     | 16     |
+| Medium   | 24     | 24     |
+| Expanded | 32     | 24     |
+| Wide     | 48     | 32     |
+
+### Content widths
+
+| Name        | Width           |
+| ----------- | --------------- |
+| Small       | 40 rem (640 px) |
+| Medium      | 48 rem (768 px) |
+| Large       | 64 rem          |
+| Extra large | 90 rem          |
 
 ### Reading
 
@@ -258,6 +267,9 @@ A movement returns to rest in the Exit duration.
 | 2XL  | 24 px |
 | 3XL  | 32 px |
 
+The display size, for the one statement that opens a page, grows with the width from 40 px to 72 px,
+and its letters sit 0.03 em closer.
+
 ### Weights
 
 | Token    | Weight |
@@ -271,6 +283,7 @@ A movement returns to rest in the Exit duration.
 
 | Token   | Value |
 | ------- | ----- |
+| Display | 1.02  |
 | Tight   | 1.2   |
 | Normal  | 1.5   |
 | Relaxed | 1.7   |

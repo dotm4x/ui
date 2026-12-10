@@ -1,4 +1,4 @@
-import { Footer } from '@dotm4x/ui'
+import { Footer, Paragraph } from '@dotm4x/ui'
 
 export default function Default() {
   return (
@@ -6,7 +6,7 @@ export default function Default() {
       <Footer.Content>
         <Footer.Brand>
           <strong>Acme</strong>
-          <p>Tools for small teams.</p>
+          <Paragraph>Tools for small teams.</Paragraph>
         </Footer.Brand>
         <Footer.Section>
           <Footer.Heading>Product</Footer.Heading>

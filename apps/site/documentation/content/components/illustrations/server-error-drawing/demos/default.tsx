@@ -6,9 +6,9 @@ export default function Default() {
       <Illustration.Media>
         <ServerErrorDrawing />
       </Illustration.Media>
-      <Illustration.Title>Something broke on our side</Illustration.Title>
+      <Illustration.Title>The server failed</Illustration.Title>
       <Illustration.Description>
-        We were told about it. Try again in a moment.
+        The error was reported. Try again in a moment.
       </Illustration.Description>
     </Illustration>
   )

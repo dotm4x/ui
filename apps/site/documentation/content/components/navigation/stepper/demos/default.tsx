@@ -24,16 +24,16 @@ export default function Default() {
         </Stepper.Item>
       </Stepper.List>
       <Stepper.Panel value={1} style={panel}>
-        Create your account and verify your email.
+        Create an account and verify the email.
       </Stepper.Panel>
       <Stepper.Panel value={2} style={panel}>
         Tell us a little about yourself.
       </Stepper.Panel>
       <Stepper.Panel value={3} style={panel}>
-        Choose the plan that fits your team.
+        Choose the plan that fits the team.
       </Stepper.Panel>
       <Stepper.Panel value={4} style={panel}>
-        Check your details before you finish.
+        Check the details before finishing.
       </Stepper.Panel>
     </Stepper>
   )

@@ -6,10 +6,8 @@ export default function Default() {
       <Illustration.Media>
         <NoAccessDrawing />
       </Illustration.Media>
-      <Illustration.Title>You do not have access</Illustration.Title>
-      <Illustration.Description>
-        Ask an owner of the workspace to let you in.
-      </Illustration.Description>
+      <Illustration.Title>No access</Illustration.Title>
+      <Illustration.Description>Ask a workspace owner for access.</Illustration.Description>
     </Illustration>
   )
 }

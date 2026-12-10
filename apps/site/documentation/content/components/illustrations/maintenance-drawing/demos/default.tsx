@@ -6,7 +6,7 @@ export default function Default() {
       <Illustration.Media>
         <MaintenanceDrawing />
       </Illustration.Media>
-      <Illustration.Title>We are doing some maintenance</Illustration.Title>
+      <Illustration.Title>Maintenance in progress</Illustration.Title>
       <Illustration.Description>It will be back shortly.</Illustration.Description>
     </Illustration>
   )

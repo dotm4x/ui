@@ -86,6 +86,25 @@ describe('Sheet', () => {
     expect(await screen.findByRole('dialog')).toBe(contentRef.current)
   })
 
+  describe('floating', () => {
+    it('floats as a card, with the header’s surface, elevation, and radius', async () => {
+      const user = userEvent.setup()
+      render(
+        <Sheet>
+          <Sheet.Trigger>Open</Sheet.Trigger>
+          <Sheet.Content floating surface="glass">
+            <Sheet.Title>Filters</Sheet.Title>
+          </Sheet.Content>
+        </Sheet>,
+      )
+
+      await user.click(screen.getByRole('button', { name: 'Open' }))
+      const sheet = await screen.findByRole('dialog', { name: 'Filters' })
+
+      expect(sheet).toHaveClass('m4x-sheet--floating', 'm4x-sheet--surface-glass')
+    })
+  })
+
   describe('state', () => {
     it('is closed by default and opens from the trigger', async () => {
       const user = userEvent.setup()

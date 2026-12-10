@@ -1,11 +1,11 @@
-import { Button, Progress } from '@dotm4x/ui'
+import { Button, Progress, Stack } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Animated() {
   const [value, setValue] = useState(20)
 
   return (
-    <div style={{ display: 'grid', gap: 'var(--m4x-spacing-4)', width: '100%' }}>
+    <Stack style={{ width: '100%' }}>
       <Progress value={value} aria-label="Import progress" />
       <div>
         <Button
@@ -17,6 +17,6 @@ export default function Animated() {
           {value >= 100 ? 'Start over' : 'Advance'}
         </Button>
       </div>
-    </div>
+    </Stack>
   )
 }

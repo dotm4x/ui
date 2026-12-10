@@ -4,6 +4,10 @@ import {
   Button,
   CopyButton,
   Disclosure,
+  Grid,
+  Heading,
+  Inline,
+  Paragraph,
   Play,
   SegmentedControl,
   useIconAnimation,
@@ -85,16 +89,16 @@ export function IconPage({ name }: IconPageProps): ReactElement | null {
   return (
     <div className="icon-page">
       <header className="icon-page__header">
-        <h1>{entry.component}</h1>
-        <p className="icon-page__slug">{entry.name}</p>
-        <p className="icon-page__description">{entry.description}</p>
+        <Heading level={1}>{entry.component}</Heading>
+        <Paragraph className="icon-page__slug">{entry.name}</Paragraph>
+        <Paragraph className="icon-page__description">{entry.description}</Paragraph>
       </header>
 
       <div className="icon-page__preview" data-color={color}>
         <Current aria-hidden="true" controls={animation} size={Number(size)} />
       </div>
 
-      <div className="icon-page__controls">
+      <Grid minItemWidth="18rem">
         <SegmentedControl label="Size" onValueChange={setSize} size="small" value={size}>
           {sizeOptions.map(({ label, ...option }) => (
             <SegmentedControl.Item key={option.value} {...option}>
@@ -109,9 +113,9 @@ export function IconPage({ name }: IconPageProps): ReactElement | null {
             </SegmentedControl.Item>
           ))}
         </SegmentedControl>
-      </div>
+      </Grid>
 
-      <div className="icon-page__actions">
+      <Inline align="stretch">
         <Button
           size="small"
           onClick={() => {
@@ -124,13 +128,17 @@ export function IconPage({ name }: IconPageProps): ReactElement | null {
         <CopyButton label="Copy SVG" value={toSvgMarkup(entry)} />
         <CopyButton label="Copy JSX" value={toJsxUsage(entry)} />
         <CopyButton label="Copy import" value={toImportStatement(entry)} />
-      </div>
+      </Inline>
 
       <section className="icon-page__section" aria-labelledby="icon-page-usage">
-        <h2 id="icon-page-usage">Usage</h2>
+        <Heading id="icon-page-usage">Usage</Heading>
         <HighlightedCode code={toJsxSnippet(entry)} language="tsx" />
-        <p>An icon is decorative. Name the control that contains it, never the icon itself.</p>
-        <p>It moves when its control is pointed at or pressed. To play it from code:</p>
+        <Paragraph>
+          An icon is decorative. Name the control that contains it, never the icon itself.
+        </Paragraph>
+        <Paragraph>
+          It moves when its control is pointed at or pressed. To play it from code:
+        </Paragraph>
         <HighlightedCode code={toPlaySnippet(entry)} language="tsx" />
         <Disclosure className="icon-page__markup" title="SVG markup">
           <HighlightedCode code={toSvgMarkup(entry)} language="xml" />
@@ -138,7 +146,7 @@ export function IconPage({ name }: IconPageProps): ReactElement | null {
       </section>
 
       <section className="icon-page__section" aria-labelledby="icon-page-metadata">
-        <h2 id="icon-page-metadata">Metadata</h2>
+        <Heading id="icon-page-metadata">Metadata</Heading>
         <dl className="icon-page__meta">
           <div>
             <dt>Categories</dt>
@@ -167,7 +175,7 @@ export function IconPage({ name }: IconPageProps): ReactElement | null {
 
       {related.length > 0 ? (
         <section className="icon-page__section" aria-labelledby="icon-page-related">
-          <h2 id="icon-page-related">More like this</h2>
+          <Heading id="icon-page-related">More like this</Heading>
           <ul className="icon-page__related">
             {related.map((item) => (
               <li key={item.name}>

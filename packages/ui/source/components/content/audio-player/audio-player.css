@@ -26,12 +26,6 @@
     object-fit: cover;
   }
 
-  .m4x-audio-player__names {
-    display: flex;
-    flex-direction: column;
-    min-inline-size: 0;
-  }
-
   .m4x-audio-player__title,
   .m4x-audio-player__artist {
     overflow: hidden;

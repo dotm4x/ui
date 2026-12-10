@@ -35,10 +35,7 @@ describe('ModelViewer', () => {
     expect(viewer()).toHaveAttribute('camera-controls')
     expect(viewer()).toHaveAttribute('auto-rotate')
     expect(viewer()).toHaveAttribute('ar')
-    expect(screen.getByRole('button', { name: 'View in your space' })).toHaveAttribute(
-      'slot',
-      'ar-button',
-    )
+    expect(screen.getByRole('button', { name: 'View in AR' })).toHaveAttribute('slot', 'ar-button')
     expect(screen.getByRole('progressbar', { name: 'Loading the model' })).toBeInTheDocument()
   })
 

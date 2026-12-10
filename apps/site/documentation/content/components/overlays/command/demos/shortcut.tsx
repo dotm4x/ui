@@ -1,4 +1,4 @@
-import { Command } from '@dotm4x/ui'
+import { Command, Paragraph } from '@dotm4x/ui'
 
 const items = [
   { value: 'new', label: 'New note' },
@@ -8,9 +8,9 @@ const items = [
 export default function Shortcut() {
   return (
     <>
-      <p>
+      <Paragraph>
         Press Mod+K, or Alt+P, to open the palette. Mod is Command on macOS and Control elsewhere.
-      </p>
+      </Paragraph>
       <Command.Dialog items={items} shortcut="Alt+P" label="Quick actions" />
     </>
   )

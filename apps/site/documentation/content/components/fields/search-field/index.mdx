@@ -1,0 +1,49 @@
+---
+title: Search field
+description: A search input with a clear button, a spinner while results load, and a key hint.
+tags: [search, filter, find]
+---
+
+## Usage
+
+```tsx
+import { SearchField } from '@dotm4x/ui'
+
+export function Example() {
+  return <SearchField placeholder="Search the documentation" />
+}
+```
+
+A search field is an input for finding things. It renders a native `<input type="search">`, with a search icon before the text. Escape clears the text when there is some, and Enter calls `onSubmit`.
+
+## Examples
+
+### Default
+
+The text is controlled through `value` and `onValueChange`, and the clear button appears while there is text.
+
+<Demo name="default" />
+
+### Loading
+
+While results load, a spinner replaces the clear button and the field is marked busy.
+
+<Demo name="loading" />
+
+### Shortcut
+
+While the field is empty, a key hint shows how to reach it.
+
+<Demo name="shortcut" />
+
+## Parts
+
+### SearchField
+
+Renders a search input. It forwards its ref and the attributes of an input, and takes the props of `Input` except its icons. The table lists the props `SearchField` adds.
+
+<ApiProps of="SearchField" />
+
+## Accessibility
+
+The field is named "Search" unless you give it a name. The clear button is named "Clear search", and the spinner announces nothing of its own, so the field carries `aria-busy` while it loads.

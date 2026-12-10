@@ -1,4 +1,4 @@
-import { Button, Command } from '@dotm4x/ui'
+import { Button, Command, Paragraph } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Selection() {
@@ -9,14 +9,14 @@ export default function Selection() {
       value: 'new',
       label: 'New note',
       onSelect: () => {
-        setLast('You chose New note.')
+        setLast('Chosen: New note.')
       },
     },
     {
       value: 'settings',
       label: 'Open settings',
       onSelect: () => {
-        setLast('You chose Open settings.')
+        setLast('Chosen: Open settings.')
       },
     },
   ]
@@ -30,7 +30,7 @@ export default function Selection() {
       >
         Open the palette
       </Button>
-      <p>{last}</p>
+      <Paragraph>{last}</Paragraph>
       <Command.Dialog items={items} open={open} onOpenChange={setOpen} />
     </>
   )

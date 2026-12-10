@@ -1,8 +1,8 @@
-import { NumberField } from '@dotm4x/ui'
+import { NumberField, Stack } from '@dotm4x/ui'
 
 export default function Formats() {
   return (
-    <div style={{ display: 'grid', gap: '1rem' }}>
+    <Stack>
       <NumberField
         defaultValue={1234.5}
         format={{ style: 'currency', currency: 'USD' }}
@@ -18,6 +18,6 @@ export default function Formats() {
         min={0}
         step={0.05}
       />
-    </div>
+    </Stack>
   )
 }

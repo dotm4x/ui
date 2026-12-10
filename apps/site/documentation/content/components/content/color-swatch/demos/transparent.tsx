@@ -1,8 +1,8 @@
-import { ColorSwatch } from '@dotm4x/ui'
+import { ColorSwatch, Inline } from '@dotm4x/ui'
 
 export default function Transparent() {
   return (
-    <div style={{ display: 'flex', gap: '0.5rem' }}>
+    <Inline>
       {[100, 70, 40, 10].map((alpha) => (
         <ColorSwatch
           key={alpha}
@@ -11,6 +11,6 @@ export default function Transparent() {
           size="large"
         />
       ))}
-    </div>
+    </Inline>
   )
 }

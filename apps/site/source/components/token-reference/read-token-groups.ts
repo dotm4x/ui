@@ -44,6 +44,7 @@ const groups: readonly Group[] = [
     kind: 'radius',
   },
   { title: 'Spacing', note: 'The scale of gaps and padding.', file: 'spacing.css', kind: 'space' },
+  { title: 'Layout', note: 'The widths a page stops at.', file: 'layout.css', kind: 'size' },
   {
     title: 'Controls and icons',
     note: 'Heights of controls and sizes of icons.',

@@ -1,11 +1,11 @@
-import { Button, RotateCcw, TextScramble } from '@dotm4x/ui'
+import { Button, RotateCcw, Stack, TextScramble } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Default() {
   const [run, setRun] = useState(0)
 
   return (
-    <div style={{ display: 'grid', justifyItems: 'center', gap: '1rem' }}>
+    <Stack align="center">
       <strong style={{ fontSize: '2rem' }}>
         {/* A new key starts it over. */}
         <TextScramble key={run}>Access granted</TextScramble>
@@ -20,6 +20,6 @@ export default function Default() {
         <RotateCcw />
         Replay
       </Button>
-    </div>
+    </Stack>
   )
 }

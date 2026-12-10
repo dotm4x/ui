@@ -1,4 +1,4 @@
-import { Button, Header } from '@dotm4x/ui'
+import { Button, Header, Paragraph } from '@dotm4x/ui'
 
 const frame = {
   width: '100%',
@@ -16,9 +16,9 @@ export default function Floating() {
         <Button size="small">Sign in</Button>
       </Header>
       <div style={{ padding: 'var(--m4x-spacing-4)' }}>
-        <p>It floats above the content as a pill.</p>
+        <Paragraph>It floats above the content as a pill.</Paragraph>
         {Array.from({ length: 24 }, (_, index) => (
-          <p key={index}>Content of the page, long enough to scroll.</p>
+          <Paragraph key={index}>Content of the page, long enough to scroll.</Paragraph>
         ))}
       </div>
     </div>

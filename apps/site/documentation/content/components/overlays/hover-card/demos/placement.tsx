@@ -1,10 +1,10 @@
-import { Button, HoverCard } from '@dotm4x/ui'
+import { Button, HoverCard, Inline } from '@dotm4x/ui'
 
 const sides = ['top', 'right', 'bottom', 'left'] as const
 
 export default function Placement() {
   return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+    <Inline gap={3}>
       {sides.map((side) => (
         <HoverCard key={side}>
           <HoverCard.Trigger>
@@ -15,6 +15,6 @@ export default function Placement() {
           </HoverCard.Content>
         </HoverCard>
       ))}
-    </div>
+    </Inline>
   )
 }

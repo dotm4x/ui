@@ -1,0 +1,7 @@
+@layer m4x {
+  :where(.m4x-stack) {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+}

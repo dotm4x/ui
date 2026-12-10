@@ -1,0 +1,28 @@
+@layer m4x {
+  :where(.m4x-container) {
+    box-sizing: border-box;
+    inline-size: 100%;
+    margin-inline: auto;
+    padding-inline: var(--m4x-spacing-4);
+  }
+
+  :where(.m4x-container--small) {
+    max-inline-size: var(--m4x-container-small);
+  }
+
+  :where(.m4x-container--medium) {
+    max-inline-size: var(--m4x-container-medium);
+  }
+
+  :where(.m4x-container--large) {
+    max-inline-size: var(--m4x-container-large);
+  }
+
+  :where(.m4x-container--extra-large) {
+    max-inline-size: var(--m4x-container-extra-large);
+  }
+
+  :where(.m4x-container--full) {
+    max-inline-size: none;
+  }
+}

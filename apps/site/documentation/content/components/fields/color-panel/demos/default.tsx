@@ -1,13 +1,13 @@
-import { ColorPanel } from '@dotm4x/ui'
+import { ColorPanel, Stack } from '@dotm4x/ui'
 
 export default function Default() {
   return (
     <ColorPanel defaultValue="#2563eb">
-      <div style={{ display: 'grid', gap: '1rem', width: '16rem' }}>
+      <Stack style={{ width: '16rem' }}>
         <ColorPanel.Area />
         <ColorPanel.Slider channel="hue" />
         <ColorPanel.Input label="Color" />
-      </div>
+      </Stack>
     </ColorPanel>
   )
 }

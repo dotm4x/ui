@@ -1,6 +1,7 @@
 import { Select as BaseSelect } from '@base-ui/react/select'
-import { Children, isValidElement, type ReactElement, type ReactNode } from 'react'
+import { Children, isValidElement, type ReactElement, type ReactNode, useState } from 'react'
 
+import { selectSearchContext } from '../context.js'
 import type { SelectProps } from '../types.js'
 
 import { SelectItem } from './item.js'
@@ -42,21 +43,31 @@ export function SelectRoot({
   name,
   children,
 }: SelectProps): ReactElement {
+  const [query, setQuery] = useState('')
+
   return (
-    <BaseSelect.Root
-      value={value}
-      defaultValue={defaultValue}
-      onValueChange={(nextValue) => onValueChange?.(nextValue)}
-      open={open}
-      defaultOpen={defaultOpen}
-      onOpenChange={(nextOpen) => onOpenChange?.(nextOpen)}
-      disabled={disabled}
-      readOnly={readOnly}
-      required={required}
-      name={name}
-      items={collectItemLabels(children)}
-    >
-      {children}
-    </BaseSelect.Root>
+    <selectSearchContext.Provider value={{ query, setQuery }}>
+      <BaseSelect.Root
+        value={value}
+        defaultValue={defaultValue}
+        onValueChange={(nextValue) => onValueChange?.(nextValue)}
+        open={open}
+        defaultOpen={defaultOpen}
+        onOpenChange={(nextOpen) => {
+          if (!nextOpen) {
+            setQuery('')
+          }
+
+          onOpenChange?.(nextOpen)
+        }}
+        disabled={disabled}
+        readOnly={readOnly}
+        required={required}
+        name={name}
+        items={collectItemLabels(children)}
+      >
+        {children}
+      </BaseSelect.Root>
+    </selectSearchContext.Provider>
   )
 }

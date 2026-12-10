@@ -1,3 +1,4 @@
+import { Paragraph } from '@dotm4x/ui'
 import type { MDXComponents } from 'mdx/types'
 
 import { Changelog } from '#/components/changelog/index.ts'
@@ -41,6 +42,7 @@ export function createMdxComponents(
     th: DocumentationTableHead,
     td: DocumentationTableCell,
     a: DocumentationLink,
+    p: Paragraph,
     h2: createHeading('h2'),
     h3: createHeading('h3'),
     h4: createHeading('h4'),

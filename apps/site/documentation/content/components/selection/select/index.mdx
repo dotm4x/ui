@@ -41,13 +41,16 @@ Use a select when exactly one option applies and the list is too long to show in
   </Select.Trigger>
   <Select.Content>
     <Select.List>
-      <Select.Item />
+      <Select.Item>
+        <Select.Media />
+      </Select.Item>
       <Select.Group>
         <Select.GroupLabel />
         <Select.Item />
       </Select.Group>
       <Select.Separator />
     </Select.List>
+    <Select.Search />
   </Select.Content>
 </Select>
 ```
@@ -83,6 +86,18 @@ Disable the whole select, or only some options.
 `open` and `onOpenChange` control the list, `side` and `align` place it, `name` sends the value with a form, and `readOnly` keeps the choice.
 
 <Demo name="states" />
+
+### Icons
+
+`Select.Media` puts an icon or a picture at the start of an option.
+
+<Demo name="icons" />
+
+### Searchable
+
+`Select.Search` goes at the top of the list. It filters the options by their text, and an option can be found by a `label` of its own. The search clears when the list closes.
+
+<Demo name="searchable" />
 
 ## Parts
 
@@ -133,6 +148,14 @@ Groups related options. It accepts the attributes of a `<div>`.
 ### Select.GroupLabel
 
 Renders the visible label of a group. It accepts the attributes of a `<div>`.
+
+### Select.Media
+
+An icon or a picture at the start of an option. Hide it from assistive technology when it is decorative.
+
+### Select.Search
+
+A search field that filters the options of the list. It accepts the props of `SearchField`.
 
 ### Select.Separator
 

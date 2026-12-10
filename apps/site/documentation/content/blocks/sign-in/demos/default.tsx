@@ -1,21 +1,15 @@
-import { Button, Card, Checkbox, Input, InputOTP, PasswordInput, Tabs } from '@dotm4x/ui'
+import {
+  Button,
+  Card,
+  Checkbox,
+  Inline,
+  Input,
+  InputOTP,
+  PasswordInput,
+  Stack,
+  Tabs,
+} from '@dotm4x/ui'
 import { type SyntheticEvent, useState } from 'react'
-
-// The same frame as the sidebar examples. Full screen, it has no edges.
-const frame = {
-  display: 'flex',
-  inlineSize: '100%',
-  blockSize: 'var(--block-height, 40rem)',
-  border: 'var(--block-border, var(--m4x-border-width) solid var(--m4x-color-border))',
-  borderRadius: 'var(--block-radius, var(--m4x-radius-lg))',
-  overflow: 'auto',
-}
-
-const column = {
-  display: 'flex',
-  flexDirection: 'column',
-  gap: 'var(--m4x-spacing-4)',
-} as const
 
 export default function SignIn() {
   const [tab, setTab] = useState('sign-in')
@@ -25,9 +19,9 @@ export default function SignIn() {
   const [code, setCode] = useState('')
 
   const heading = {
-    form: ['Welcome', 'Sign in or create your account.'],
-    code: ['Check your email', `Enter the six digits sent to ${email}.`],
-    done: [name ? `Welcome, ${name}` : 'Welcome back', 'You are signed in.'],
+    form: ['Welcome', 'Sign in or create an account.'],
+    code: ['Check the email', `Enter the six digits sent to ${email}.`],
+    done: [name ? `Welcome, ${name}` : 'Welcome back', 'Signed in.'],
   }[step]
 
   // The browser checks the fields before it lets a form go.
@@ -50,7 +44,16 @@ export default function SignIn() {
   )
 
   return (
-    <div style={frame}>
+    <Inline
+      style={{
+        inlineSize: '100%',
+        blockSize: 'var(--block-height, 40rem)',
+        border: 'var(--block-border, var(--m4x-border-width) solid var(--m4x-color-border))',
+        borderRadius: 'var(--block-radius, var(--m4x-radius-lg))',
+        overflow: 'auto',
+      }}
+      gap={0}
+    >
       <Card style={{ inlineSize: 'calc(100% - 2rem)', maxInlineSize: '24rem', margin: 'auto' }}>
         <Card.Header>
           <Card.Title>{heading[0]}</Card.Title>
@@ -69,15 +72,15 @@ export default function SignIn() {
                 <Tabs.Trigger value="register">Create account</Tabs.Trigger>
               </Tabs.List>
               <Tabs.Content value="sign-in">
-                <form onSubmit={submit} style={column}>
+                <Stack render={<form onSubmit={submit} />}>
                   {emailField}
                   <PasswordInput label="Password" autoComplete="current-password" required />
                   <Checkbox label="Remember me" />
                   <Button type="submit">Sign in</Button>
-                </form>
+                </Stack>
               </Tabs.Content>
               <Tabs.Content value="register">
-                <form onSubmit={submit} style={column}>
+                <Stack render={<form onSubmit={submit} />}>
                   <Input
                     label="Name"
                     autoComplete="name"
@@ -97,20 +100,20 @@ export default function SignIn() {
                   />
                   <Checkbox label="I accept the terms" required />
                   <Button type="submit">Create account</Button>
-                </form>
+                </Stack>
               </Tabs.Content>
             </Tabs>
           )}
           {step === 'code' && (
-            <form onSubmit={submit} style={column}>
+            <Stack render={<form onSubmit={submit} />}>
               <InputOTP label="Verification code" value={code} onValueChange={setCode} />
               <Button type="submit" disabled={code.length < 6}>
                 Verify
               </Button>
-            </form>
+            </Stack>
           )}
           {step === 'done' && (
-            <div role="status" style={column}>
+            <Stack role="status">
               <Button
                 variant="outline"
                 onClick={() => {
@@ -120,10 +123,10 @@ export default function SignIn() {
               >
                 Sign out
               </Button>
-            </div>
+            </Stack>
           )}
         </Card.Content>
       </Card>
-    </div>
+    </Inline>
   )
 }

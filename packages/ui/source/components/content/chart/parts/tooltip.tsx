@@ -1,6 +1,7 @@
 import { type CSSProperties, type PointerEvent, type ReactElement, useState } from 'react'
 
 import type { CssCustomProperties } from '../../../internal/helpers/css-custom-properties.js'
+import { Inline } from '../../../layout/inline/index.js'
 import { CursorCard } from '../../../overlays/cursor-card/cursor-card.js'
 import { useChart, useChartPlot } from '../context.js'
 import { readValue } from '../helpers/series.js'
@@ -33,13 +34,13 @@ function DefaultContent({
           const style: CSSProperties & CssCustomProperties = { '--_series-color': item.color }
 
           return (
-            <li key={item.key} className="m4x-chart__tooltip-item" style={style}>
+            <Inline render={<li />} wrap={false} key={item.key} style={style}>
               <span className="m4x-chart__swatch" aria-hidden="true" />
               <span className="m4x-chart__tooltip-name">{item.label}</span>
               <span className="m4x-chart__tooltip-value">
                 {formatValue(item.value, item.key, valueFormat)}
               </span>
-            </li>
+            </Inline>
           )
         })}
       </ul>

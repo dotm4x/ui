@@ -2,10 +2,11 @@ import {
   Button,
   ChoiceGrid,
   ColorPanel,
-  Input,
+  Heading,
+  Paragraph,
   Plus,
   Popover,
-  Search,
+  SearchField,
   SegmentedControl,
   Tabs,
 } from '@dotm4x/ui'
@@ -34,7 +35,7 @@ import { Variables } from './variables.tsx'
 function Section({ title, children }: { title: string; children: ReactNode }): ReactElement {
   return (
     <section className="theme-editor__section">
-      <h2>{title}</h2>
+      <Heading>{title}</Heading>
       {children}
     </section>
   )
@@ -89,16 +90,13 @@ export function Panel({
 
   return (
     <>
-      <Input
+      <SearchField
         aria-label="Search variables"
-        leadingIcon={<Search />}
         placeholder="Search variables"
         value={query}
-        onChange={(event) => {
-          setQuery(event.target.value)
-        }}
+        onValueChange={setQuery}
       />
-      {found?.length === 0 && <p role="status">No variable matches.</p>}
+      {found?.length === 0 && <Paragraph role="status">No variable matches.</Paragraph>}
       {found && found.length > 0 && <Variables {...variables} expanded groups={found} />}
       {/* Kept while searching, so it comes back where it was. */}
       {found === null && (
@@ -164,7 +162,7 @@ export function Panel({
                   </Popover>
                 </div>
               </Section>
-              <h2 className="theme-editor__all">All variables</h2>
+              <Heading className="theme-editor__all">All variables</Heading>
               <Variables {...variables} groups={groupTokens(names, 'colors')} />
             </div>
           </Tabs.Content>
@@ -185,7 +183,7 @@ export function Panel({
                   onSet('--m4x-font-family-mono', value)
                 }}
               />
-              <h2 className="theme-editor__all">All variables</h2>
+              <Heading className="theme-editor__all">All variables</Heading>
               <Variables {...variables} groups={groupTokens(names, 'typography')} />
             </div>
           </Tabs.Content>
@@ -216,7 +214,7 @@ export function Panel({
                 </ChoiceGrid>
               </Section>
               {segmented(density)}
-              <h2 className="theme-editor__all">All variables</h2>
+              <Heading className="theme-editor__all">All variables</Heading>
               <Variables {...variables} groups={groupTokens(names, 'layout')} />
             </div>
           </Tabs.Content>
@@ -224,7 +222,7 @@ export function Panel({
             <div className="theme-editor__tab">
               {segmented(shadows)}
               {segmented(motion)}
-              <h2 className="theme-editor__all">All variables</h2>
+              <Heading className="theme-editor__all">All variables</Heading>
               <Variables {...variables} groups={groupTokens(names, 'effects')} />
             </div>
           </Tabs.Content>

@@ -1,6 +1,7 @@
 import { type ElementType, forwardRef } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
+import { Paragraph } from '../../../text/paragraph/index.js'
 import type {
   TimelineContentProps,
   TimelineDescriptionProps,
@@ -76,6 +77,12 @@ export const TimelineTime = forwardRef<HTMLTimeElement, TimelineTimeProps>(funct
 
 export const TimelineDescription = forwardRef<HTMLParagraphElement, TimelineDescriptionProps>(
   function TimelineDescription({ className, ...props }, ref) {
-    return <p {...props} ref={ref} className={classNames('m4x-timeline__description', className)} />
+    return (
+      <Paragraph
+        {...props}
+        ref={ref}
+        className={classNames('m4x-timeline__description', className)}
+      />
+    )
   },
 )

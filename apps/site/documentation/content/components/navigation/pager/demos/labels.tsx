@@ -7,7 +7,7 @@ export default function Labels() {
       previousLabel="Back"
       nextLabel="Continue"
       previous={{ href: '#', label: 'Getting started' }}
-      next={{ href: '#', label: 'Your first component' }}
+      next={{ href: '#', label: 'The first component' }}
     />
   )
 }

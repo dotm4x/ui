@@ -9,7 +9,7 @@ export default function Icons() {
           <NavigationMenu.Content>
             <NavigationMenu.Link href="#" icon={<BookOpen />} closeOnClick>
               <strong>Editor</strong>
-              <span>Write and format your pages.</span>
+              <span>Write and format pages.</span>
             </NavigationMenu.Link>
             <NavigationMenu.Link href="#" icon={<RefreshCw />} closeOnClick>
               <strong>Sync</strong>

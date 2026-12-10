@@ -1,4 +1,4 @@
-import { DateRangePicker } from '@dotm4x/ui'
+import { DateRangePicker, Paragraph } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Controlled() {
@@ -10,11 +10,11 @@ export default function Controlled() {
   return (
     <>
       <DateRangePicker aria-label="Trip dates" value={range} onValueChange={setRange} />
-      <p>
+      <Paragraph>
         {range.start && range.end
           ? `${range.start.toDateString()} to ${range.end.toDateString()}`
           : 'No range selected.'}
-      </p>
+      </Paragraph>
     </>
   )
 }

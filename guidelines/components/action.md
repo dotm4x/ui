@@ -17,8 +17,8 @@ An action has an emphasis that matches its role on the surface.
 - A **secondary** action is a supporting operation with a quiet fill.
 - An **outline** action keeps a boundary and no fill at rest.
 - A **ghost** action has neither fill nor boundary at rest and suits dense or repeated actions.
-- A **danger** action names a destructive operation. It keeps its hue in the label and the boundary
-  and never fills with the hue; the quiet danger surface appears under the pointer.
+- A **danger** action names a destructive operation. It fills with the danger hue, so it is not taken
+  for a safe one, and its label still names what is destroyed.
 - A **link** action reads as text and moves to a destination.
 
 Hierarchy comes from the variant, placement, grouping, and the space around an action. A surface

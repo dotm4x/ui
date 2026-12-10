@@ -1,4 +1,4 @@
-import { Button, ImageZoom } from '@dotm4x/ui'
+import { Button, ImageZoom, Stack } from '@dotm4x/ui'
 import { useState } from 'react'
 
 const mountains =
@@ -15,7 +15,7 @@ export default function Controlled() {
   const [open, setOpen] = useState(false)
 
   return (
-    <div style={{ display: 'grid', gap: '1rem', justifyItems: 'start' }}>
+    <Stack align="start">
       <Button
         variant="outline"
         onClick={() => {
@@ -31,6 +31,6 @@ export default function Controlled() {
         <ImageZoom.Content />
       </ImageZoom>
       <span>{open ? 'The image is open.' : 'The image is closed.'}</span>
-    </div>
+    </Stack>
   )
 }

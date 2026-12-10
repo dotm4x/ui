@@ -1,4 +1,4 @@
-import { Combobox, Search } from '@dotm4x/ui'
+import { Combobox, Search, Stack } from '@dotm4x/ui'
 
 const fruit = [
   { value: 'apple', label: 'Apple' },
@@ -8,10 +8,10 @@ const fruit = [
 
 export default function Demo() {
   return (
-    <div style={{ display: 'grid', gap: 'var(--m4x-spacing-4)', width: 'min(100%, 22rem)' }}>
+    <Stack style={{ width: 'min(100%, 22rem)' }}>
       <Combobox required items={fruit} name="fruit">
         <Combobox.Input
-          description="Used in your order."
+          description="Used in the order."
           label="Fruit"
           leadingIcon={<Search aria-hidden="true" />}
         />
@@ -29,6 +29,6 @@ export default function Demo() {
       <Combobox readOnly defaultValue="cherry" items={fruit}>
         <Combobox.Input label="Read only" />
       </Combobox>
-    </div>
+    </Stack>
   )
 }

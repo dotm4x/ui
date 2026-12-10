@@ -1,18 +1,19 @@
-import { Skeleton } from '@dotm4x/ui'
+import { Inline, Skeleton, Stack } from '@dotm4x/ui'
 
 export default function Layout() {
   return (
-    <div
+    <Inline
       aria-busy="true"
       aria-label="Loading profile"
       role="group"
-      style={{ alignItems: 'center', display: 'flex', gap: 12, width: 280 }}
+      style={{ width: 280 }}
+      gap={3}
     >
       <Skeleton variant="circular" width={40} />
-      <div style={{ display: 'grid', flex: 1, gap: 8 }}>
+      <Stack style={{ flex: 1 }} gap={2}>
         <Skeleton variant="text" width="50%" />
         <Skeleton variant="text" />
-      </div>
-    </div>
+      </Stack>
+    </Inline>
   )
 }

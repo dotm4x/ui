@@ -1,22 +1,22 @@
-import { Button, toast, ToastProvider } from '@dotm4x/ui'
+import { Button, Inline, toast, ToastProvider } from '@dotm4x/ui'
 
 export default function Variants() {
   return (
     <>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+      <Inline>
         <Button variant="outline" onClick={() => toast.success('Changes saved.')}>
           Success
         </Button>
         <Button variant="outline" onClick={() => toast.danger('Could not save changes.')}>
           Error
         </Button>
-        <Button variant="outline" onClick={() => toast.warning('Your session is about to expire.')}>
+        <Button variant="outline" onClick={() => toast.warning('The session is about to expire.')}>
           Warning
         </Button>
         <Button variant="outline" onClick={() => toast.info('A new version is available.')}>
           Info
         </Button>
-      </div>
+      </Inline>
       <ToastProvider />
     </>
   )

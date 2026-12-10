@@ -4,6 +4,7 @@ import {
   Collapsible,
   ColorPanel,
   ColorSwatch,
+  Inline,
   Input,
   Popover,
   RotateCcw,
@@ -197,7 +198,7 @@ export function Variables({
           {tokenLabel(name)}
         </span>
         {/* The slot is there with or without the button, so the field never changes size. */}
-        <span className="theme-editor__reset">
+        <Inline render={<span />} gap={0} wrap={false} align="stretch" justify="center">
           {own !== undefined && (
             <Button
               aria-label={`Reset ${tokenLabel(name)}`}
@@ -210,7 +211,7 @@ export function Variables({
               <RotateCcw />
             </Button>
           )}
-        </span>
+        </Inline>
         {control(name, own ?? valueOf(name))}
       </div>
     )

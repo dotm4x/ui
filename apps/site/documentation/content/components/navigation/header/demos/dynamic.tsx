@@ -1,4 +1,4 @@
-import { Button, Header } from '@dotm4x/ui'
+import { Button, Header, Paragraph } from '@dotm4x/ui'
 
 const frame = {
   width: '100%',
@@ -16,9 +16,9 @@ export default function Dynamic() {
         <Button size="small">Sign in</Button>
       </Header>
       <div style={{ padding: 'var(--m4x-spacing-4)' }}>
-        <p>Scroll down and it hides. Scroll up and it comes back.</p>
+        <Paragraph>Scroll down and it hides. Scroll up and it comes back.</Paragraph>
         {Array.from({ length: 24 }, (_, index) => (
-          <p key={index}>Content of the page, long enough to scroll.</p>
+          <Paragraph key={index}>Content of the page, long enough to scroll.</Paragraph>
         ))}
       </div>
     </div>

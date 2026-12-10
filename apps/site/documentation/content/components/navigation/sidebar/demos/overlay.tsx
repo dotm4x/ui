@@ -1,4 +1,4 @@
-import { Activity, Box, Home, Sidebar } from '@dotm4x/ui'
+import { Activity, Box, Home, Paragraph, Sidebar } from '@dotm4x/ui'
 
 // `overlay` floats the expanded sidebar over the page, so the page never moves when it opens or closes.
 const frame = {
@@ -35,7 +35,7 @@ export default function Overlay() {
         </Sidebar.Footer>
         <Sidebar.Inset>
           <main style={{ padding: 'var(--m4x-spacing-6)' }}>
-            <p>The page stays in place while the sidebar opens over it.</p>
+            <Paragraph>The page stays in place while the sidebar opens over it.</Paragraph>
           </main>
         </Sidebar.Inset>
       </Sidebar>

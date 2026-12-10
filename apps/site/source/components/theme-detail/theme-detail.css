@@ -14,8 +14,7 @@
   }
 
   .theme-detail__heading,
-  .theme-detail__bar,
-  .theme-detail__row {
+  .theme-detail__bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -26,6 +25,10 @@
   .theme-detail__bar {
     justify-content: space-between;
     gap: var(--m4x-spacing-4);
+  }
+
+  .theme-detail__heading {
+    margin-block: var(--m4x-spacing-5) var(--m4x-spacing-4);
   }
 
   .theme-detail__heading h1 {

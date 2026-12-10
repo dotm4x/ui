@@ -8,7 +8,7 @@ export default function Vertical() {
         <Tabs.Trigger value="security">Security</Tabs.Trigger>
         <Tabs.Trigger value="billing">Billing</Tabs.Trigger>
       </Tabs.List>
-      <Tabs.Content value="profile">Your name and photo.</Tabs.Content>
+      <Tabs.Content value="profile">Name and photo.</Tabs.Content>
       <Tabs.Content value="security">Password and sign-in.</Tabs.Content>
       <Tabs.Content value="billing">Plan and invoices.</Tabs.Content>
     </Tabs>

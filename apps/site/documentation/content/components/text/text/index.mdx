@@ -1,0 +1,33 @@
+---
+title: Text
+description: A run of text in the type scale, with a tone and a weight.
+tags: [typography, span]
+---
+
+## Usage
+
+```tsx
+import { Text } from '@dotm4x/ui'
+
+export function Example() {
+  return <Text tone="muted">Saved a minute ago</Text>
+}
+```
+
+A `Text` is a `span`, and inherits whatever it is not given. `render` turns it into another element.
+
+## Examples
+
+### Default
+
+A title, a note, and an error, each with its tone.
+
+<Demo name="default" />
+
+## API
+
+<ApiProps of="Text" />
+
+## Types
+
+<ApiTypes />

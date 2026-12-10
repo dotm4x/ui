@@ -9,10 +9,14 @@ import {
   type DataTableFeatures,
   type DateRange,
   DateRangePicker,
+  Grid,
+  Heading,
   Home,
+  Inline,
   Search,
   ShoppingCart,
   Sidebar,
+  Stack,
   Stat,
 } from '@dotm4x/ui'
 import { useState } from 'react'
@@ -148,20 +152,20 @@ export default function Dashboard() {
           <Sidebar.Trigger />
         </Sidebar.Footer>
         <Sidebar.Inset>
-          <div
+          <Stack
             style={{
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 'var(--m4x-spacing-6)',
               blockSize: '100%',
               minInlineSize: 0,
               overflow: 'auto',
               padding: 'var(--m4x-spacing-4)',
               boxSizing: 'border-box',
             }}
+            gap={6}
           >
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--m4x-spacing-2)' }}>
-              <h3 style={{ margin: 0, marginInlineEnd: 'auto' }}>{title}</h3>
+            <Inline>
+              <Heading style={{ marginInlineEnd: 'auto' }} level={3}>
+                {title}
+              </Heading>
               <Button
                 variant="outline"
                 onClick={() => {
@@ -172,16 +176,10 @@ export default function Dashboard() {
                 Search
               </Button>
               <DateRangePicker aria-label="Dates" value={range} onValueChange={setRange} />
-            </div>
+            </Inline>
             {view === 'overview' && (
               <>
-                <div
-                  style={{
-                    display: 'grid',
-                    gap: 'var(--m4x-spacing-4)',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(9rem, 1fr))',
-                  }}
-                >
+                <Grid minItemWidth="9rem">
                   <Stat>
                     <Stat.Label>Revenue</Stat.Label>
                     <Stat.Value
@@ -202,7 +200,7 @@ export default function Dashboard() {
                       locale="en-US"
                     />
                   </Stat>
-                </div>
+                </Grid>
                 <Chart data={byWeek(shown)} xKey="week" config={{ revenue: { label: 'Revenue' } }}>
                   <Chart.Plot aria-label="Revenue by week">
                     <Chart.Grid />
@@ -220,7 +218,7 @@ export default function Dashboard() {
               filterColumn="customer"
               filterPlaceholder="Filter customers"
             />
-          </div>
+          </Stack>
         </Sidebar.Inset>
       </Sidebar>
       <Command.Dialog

@@ -1,4 +1,4 @@
-import { CopyButton } from '@dotm4x/ui'
+import { CopyButton, Paragraph } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Callbacks() {
@@ -15,7 +15,7 @@ export default function Callbacks() {
           setMessage('The text could not be copied.')
         }}
       />
-      <p>{message}</p>
+      <Paragraph>{message}</Paragraph>
     </>
   )
 }

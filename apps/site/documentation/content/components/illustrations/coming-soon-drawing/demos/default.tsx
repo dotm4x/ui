@@ -7,7 +7,7 @@ export default function Default() {
         <ComingSoonDrawing />
       </Illustration.Media>
       <Illustration.Title>Reports are coming soon</Illustration.Title>
-      <Illustration.Description>We are getting them ready.</Illustration.Description>
+      <Illustration.Description>They are being prepared.</Illustration.Description>
     </Illustration>
   )
 }

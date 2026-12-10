@@ -1,8 +1,8 @@
-import { Empty, Inbox } from '@dotm4x/ui'
+import { Empty, Inbox, Stack } from '@dotm4x/ui'
 
 export default function Variants() {
   return (
-    <div style={{ display: 'grid', gap: 16 }}>
+    <Stack>
       {(['default', 'outline', 'surface'] as const).map((variant) => (
         <Empty key={variant} variant={variant}>
           <Empty.Header>
@@ -14,6 +14,6 @@ export default function Variants() {
           </Empty.Header>
         </Empty>
       ))}
-    </div>
+    </Stack>
   )
 }

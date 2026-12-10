@@ -20,8 +20,9 @@ export function CommandRoot({
   filter = matchesCommandQuery,
   limit,
   onItemSelect,
+  autoFocusInput = false,
   children,
-}: CommandRootProps): ReactElement {
+}: CommandRootProps & { autoFocusInput?: boolean }): ReactElement {
   const contextValue = useMemo<CommandContextValue>(
     () => ({
       selectItem: (item) => {
@@ -39,7 +40,7 @@ export function CommandRoot({
     <AutoSize>
       {children ?? (
         <>
-          <CommandInput />
+          <CommandInput autoFocus={autoFocusInput} />
           <CommandList />
           <CommandEmpty />
           <CommandFooter />
@@ -124,7 +125,13 @@ export function CommandDialog({
         aria-label={label}
         className="m4x-command__dialog"
       >
-        <CommandRoot items={items} filter={filter} limit={limit} onItemSelect={closePalette}>
+        <CommandRoot
+          autoFocusInput
+          items={items}
+          filter={filter}
+          limit={limit}
+          onItemSelect={closePalette}
+        >
           {children}
         </CommandRoot>
       </Dialog.Content>

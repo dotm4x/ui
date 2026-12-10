@@ -25,7 +25,7 @@ export default function Demo() {
             <Sidebar.MenuItem>
               <Sidebar.Item
                 icon={<Bell aria-hidden="true" />}
-                tooltip="Your alerts"
+                tooltip="Alerts"
                 active={page === 'alerts'}
                 onClick={() => {
                   setPage('alerts')

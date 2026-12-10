@@ -1,4 +1,4 @@
-import { BlobsBackground, Happy } from '@dotm4x/ui'
+import { BlobsBackground, Happy, Stack } from '@dotm4x/ui'
 
 export default function Options() {
   return (
@@ -13,9 +13,9 @@ export default function Options() {
         border: 'var(--m4x-border-width-subtle) solid var(--m4x-color-border)',
       }}
     >
-      <div style={{ display: 'grid', placeItems: 'center', height: '100%' }}>
-        <strong style={{ fontSize: '1.5rem' }}>Your content</strong>
-      </div>
+      <Stack style={{ height: '100%' }} gap={0} align="center" justify="center">
+        <strong style={{ fontSize: '1.5rem' }}>Content</strong>
+      </Stack>
     </BlobsBackground>
   )
 }

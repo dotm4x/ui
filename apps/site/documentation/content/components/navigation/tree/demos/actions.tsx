@@ -1,4 +1,4 @@
-import { Tree } from '@dotm4x/ui'
+import { Paragraph, Tree } from '@dotm4x/ui'
 import { useState } from 'react'
 
 const items = [
@@ -19,7 +19,7 @@ export default function Actions() {
           setLast(`Activated ${node.id}.`)
         }}
       />
-      <p>{last}</p>
+      <Paragraph>{last}</Paragraph>
     </>
   )
 }

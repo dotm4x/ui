@@ -1,9 +1,9 @@
-import { Shortcut } from '@dotm4x/ui'
+import { Paragraph, Shortcut } from '@dotm4x/ui'
 
 export default function InText() {
   return (
-    <p>
+    <Paragraph>
       Press <Shortcut>Esc</Shortcut> to close the dialog.
-    </p>
+    </Paragraph>
   )
 }

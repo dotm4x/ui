@@ -222,11 +222,6 @@
     white-space: nowrap;
   }
 
-  .theme-editor__reset {
-    display: flex;
-    justify-content: center;
-  }
-
   .theme-editor__variable > :last-child {
     min-inline-size: 0;
   }
@@ -260,11 +255,6 @@
 
   .theme-editor__font-option small {
     color: var(--m4x-color-text-muted);
-  }
-
-  .theme-editor__font {
-    display: grid;
-    gap: var(--m4x-spacing-2);
   }
 
   /* A name over its kind. */
@@ -315,12 +305,6 @@
     min-block-size: 0;
     padding: 0;
     background: none;
-  }
-
-  .theme-editor__switcher {
-    display: flex;
-    align-items: center;
-    gap: var(--m4x-spacing-1);
   }
 
   /* A fixed width, so the arrows stay put while walking through the names. */

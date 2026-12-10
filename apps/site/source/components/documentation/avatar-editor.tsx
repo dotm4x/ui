@@ -8,6 +8,7 @@ import {
   defineCast,
   Dice,
   type Expression,
+  Inline,
   Input,
   RotateCcw,
   type Shape,
@@ -152,13 +153,13 @@ export default function AvatarEditor(): ReactElement {
   return (
     <div className="avatar-editor">
       <Tabs className="avatar-editor__stage" defaultValue="preview">
-        <div className="avatar-editor__bar">
+        <Inline wrap={false} justify="between">
           <Tabs.List aria-label="View">
             <Tabs.Trigger value="preview">Preview</Tabs.Trigger>
             <Tabs.Trigger value="code">Code</Tabs.Trigger>
           </Tabs.List>
           <TooltipGroup>
-            <div className="avatar-editor__tools">
+            <Inline wrap={false} align="stretch">
               <Tooltip content="Random name">
                 <Button
                   aria-label="Random name"
@@ -176,9 +177,9 @@ export default function AvatarEditor(): ReactElement {
                   <RotateCcw />
                 </Button>
               </Tooltip>
-            </div>
+            </Inline>
           </TooltipGroup>
-        </div>
+        </Inline>
         <Tabs.Content value="preview">
           <div className="avatar-editor__pane">
             <Avatar

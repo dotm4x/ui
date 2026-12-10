@@ -9,7 +9,7 @@ export default function Sizes() {
           <Dialog.Content size={size}>
             <Dialog.Header>
               <Dialog.Title>{`A ${size} dialog`}</Dialog.Title>
-              <Dialog.Description>The width follows the size you choose.</Dialog.Description>
+              <Dialog.Description>The width follows the chosen size.</Dialog.Description>
             </Dialog.Header>
           </Dialog.Content>
         </Dialog>

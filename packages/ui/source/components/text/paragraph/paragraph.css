@@ -1,0 +1,7 @@
+@layer m4x {
+  :where(.m4x-paragraph) {
+    margin: 0;
+    line-height: var(--m4x-line-height-relaxed);
+    text-wrap: pretty;
+  }
+}

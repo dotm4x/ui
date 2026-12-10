@@ -413,3 +413,27 @@ export const Custom: StoryCase = {
     </Sheet>
   ),
 }
+
+export const Floating: StoryCase = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'A floating sheet is a card off its edge, with the header’s surface, blur, elevation, and radius.',
+      },
+    },
+  },
+  render: () => (
+    <Sheet side="right">
+      <Sheet.Trigger>
+        <Button variant="outline">Floating sheet</Button>
+      </Sheet.Trigger>
+      <Sheet.Content floating surface="glass">
+        <Sheet.Header>
+          <Sheet.Title>Floating sheet</Sheet.Title>
+          <Sheet.Description>It floats off the edge, as a card.</Sheet.Description>
+        </Sheet.Header>
+      </Sheet.Content>
+    </Sheet>
+  ),
+}

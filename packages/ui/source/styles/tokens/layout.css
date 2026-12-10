@@ -1,0 +1,7 @@
+:root {
+  /* Widest a page's content gets */
+  --m4x-container-small: 40rem;
+  --m4x-container-medium: 48rem;
+  --m4x-container-large: 64rem;
+  --m4x-container-extra-large: 90rem;
+}

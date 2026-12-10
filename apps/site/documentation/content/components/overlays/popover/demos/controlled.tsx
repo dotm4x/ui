@@ -1,4 +1,4 @@
-import { Popover } from '@dotm4x/ui'
+import { Paragraph, Popover } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Controlled() {
@@ -11,11 +11,11 @@ export default function Controlled() {
         <Popover.Content>
           <Popover.Header>
             <Popover.Title>Details</Popover.Title>
-            <Popover.Description>Your component owns the open state.</Popover.Description>
+            <Popover.Description>The component owns the open state.</Popover.Description>
           </Popover.Header>
         </Popover.Content>
       </Popover>
-      <p>{open ? 'Open' : 'Closed'}</p>
+      <Paragraph>{open ? 'Open' : 'Closed'}</Paragraph>
     </>
   )
 }

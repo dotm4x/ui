@@ -44,7 +44,7 @@ interface PositionerBaseProps {
 }
 
 interface FloatingPopupProps<TPopupProps extends object, TPositionerProps extends object> {
-  Portal: ComponentType<{ children?: ReactNode; container?: HTMLElement }>
+  Portal: ComponentType<{ children?: ReactNode; container?: HTMLElement; keepMounted?: boolean }>
   Positioner: ComponentType<PositionerBaseProps & TPositionerProps>
   Popup: ComponentType<TPopupProps>
   /** Placement with defaults already applied. */
@@ -52,14 +52,24 @@ interface FloatingPopupProps<TPopupProps extends object, TPositionerProps extend
   popupProps: TPopupProps
   positionerClassName?: string | undefined
   positionerProps?: TPositionerProps | undefined
+  /** Keeps the popup mounted while it is closed, for one that animates in and out. */
+  keepMounted?: boolean | undefined
 }
 
 /** Renders a Base UI popup in a portal, positioned beside its trigger. */
 export function FloatingPopup<TPopupProps extends object, TPositionerProps extends object = object>(
   props: FloatingPopupProps<TPopupProps, TPositionerProps>,
 ): ReactElement {
-  const { Portal, Popup, Positioner, placement, popupProps, positionerClassName, positionerProps } =
-    props
+  const {
+    Portal,
+    Popup,
+    Positioner,
+    placement,
+    popupProps,
+    positionerClassName,
+    positionerProps,
+    keepMounted,
+  } = props
   const portal = usePortalContainer()
 
   const positioner: PositionerBaseProps & TPositionerProps = Object.assign(
@@ -70,7 +80,7 @@ export function FloatingPopup<TPopupProps extends object, TPositionerProps exten
   )
 
   return (
-    <Portal {...portal}>
+    <Portal {...portal} {...omitUndefined({ keepMounted })}>
       <Positioner {...positioner}>
         <Popup {...popupProps} />
       </Positioner>

@@ -1,8 +1,8 @@
-import { Avatar, AvatarGroup } from '@dotm4x/ui'
+import { Avatar, AvatarGroup, Stack } from '@dotm4x/ui'
 
 export default function Sizes() {
   return (
-    <div style={{ display: 'grid', gap: 16 }}>
+    <Stack>
       {(['small', 'medium', 'large'] as const).map((size) => (
         <AvatarGroup key={size} size={size}>
           {['AM', 'JL', 'KR'].map((initials) => (
@@ -12,6 +12,6 @@ export default function Sizes() {
           ))}
         </AvatarGroup>
       ))}
-    </div>
+    </Stack>
   )
 }

@@ -1,4 +1,4 @@
-import { Button, Dialog } from '@dotm4x/ui'
+import { Button, Dialog, Paragraph } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Controlled() {
@@ -17,14 +17,14 @@ export default function Controlled() {
         <Dialog.Content>
           <Dialog.Header>
             <Dialog.Title>Controlled dialog</Dialog.Title>
-            <Dialog.Description>Your component owns the open state.</Dialog.Description>
+            <Dialog.Description>The component owns the open state.</Dialog.Description>
           </Dialog.Header>
           <Dialog.Footer>
             <Dialog.Close>Done</Dialog.Close>
           </Dialog.Footer>
         </Dialog.Content>
       </Dialog>
-      <p>{open ? 'The dialog is open.' : 'The dialog is closed.'}</p>
+      <Paragraph>{open ? 'The dialog is open.' : 'The dialog is closed.'}</Paragraph>
     </>
   )
 }

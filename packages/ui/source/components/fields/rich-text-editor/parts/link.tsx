@@ -5,6 +5,7 @@ import { type ReactElement, useState } from 'react'
 import { Hyperlink } from '../../../../icons/index.js'
 import { Button } from '../../../actions/button/index.js'
 import { Toolbar } from '../../../actions/toolbar/index.js'
+import { Inline } from '../../../layout/inline/index.js'
 import { Popover } from '../../../overlays/popover/index.js'
 import { Toggle } from '../../../selection/toggle/index.js'
 import { Input } from '../../input/index.js'
@@ -30,7 +31,6 @@ export function LinkForm({ onDone }: { onDone: () => void }): ReactElement {
 
   return (
     <form
-      className="m4x-rich-text-editor__form"
       onSubmit={(event) => {
         event.preventDefault()
         // A form around the editor must not be submitted with this one.
@@ -57,7 +57,7 @@ export function LinkForm({ onDone }: { onDone: () => void }): ReactElement {
           setRefused(false)
         }}
       />
-      <div className="m4x-rich-text-editor__actions">
+      <Inline wrap={false} align="stretch" justify="end">
         {selection.link && (
           <Button
             size="small"
@@ -75,7 +75,7 @@ export function LinkForm({ onDone }: { onDone: () => void }): ReactElement {
         <Button size="small" type="submit">
           {labels.apply}
         </Button>
-      </div>
+      </Inline>
     </form>
   )
 }

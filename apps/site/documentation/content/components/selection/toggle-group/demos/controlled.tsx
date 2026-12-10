@@ -1,4 +1,4 @@
-import { ToggleGroup } from '@dotm4x/ui'
+import { Paragraph, ToggleGroup } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Controlled() {
@@ -15,7 +15,7 @@ export default function Controlled() {
         <ToggleGroup.Item value="bold">Bold</ToggleGroup.Item>
         <ToggleGroup.Item value="italic">Italic</ToggleGroup.Item>
       </ToggleGroup>
-      <p>Pressed: {value.length > 0 ? value.join(', ') : 'none'}</p>
+      <Paragraph>Pressed: {value.length > 0 ? value.join(', ') : 'none'}</Paragraph>
     </>
   )
 }

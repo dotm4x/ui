@@ -6,7 +6,7 @@ export default function WithCounter() {
   const limit = 140
 
   return (
-    <InputGroup label="Bio" description="A few sentences about you.">
+    <InputGroup label="Bio" description="A few sentences for the profile.">
       <InputGroup.Textarea
         maxLength={limit}
         value={value}

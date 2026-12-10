@@ -4,6 +4,7 @@ import { Picture } from '../../../../icons/index.js'
 import { Button } from '../../../actions/button/index.js'
 import { Toolbar } from '../../../actions/toolbar/index.js'
 import { Spinner } from '../../../feedback/spinner/index.js'
+import { Inline } from '../../../layout/inline/index.js'
 import { Popover } from '../../../overlays/popover/index.js'
 import { FileUpload } from '../../file-upload/index.js'
 import { Input } from '../../input/index.js'
@@ -48,7 +49,6 @@ function ImageForm({ onDone }: { onDone: () => void }): ReactElement {
 
   return (
     <form
-      className="m4x-rich-text-editor__form"
       onSubmit={(event) => {
         event.preventDefault()
         event.stopPropagation()
@@ -92,11 +92,11 @@ function ImageForm({ onDone }: { onDone: () => void }): ReactElement {
           setError('')
         }}
       />
-      <div className="m4x-rich-text-editor__actions">
+      <Inline wrap={false} align="stretch" justify="end">
         <Button disabled={uploading} size="small" type="submit">
           {labels.apply}
         </Button>
-      </div>
+      </Inline>
     </form>
   )
 }

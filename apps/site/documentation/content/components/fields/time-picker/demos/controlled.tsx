@@ -1,4 +1,4 @@
-import { TimePicker } from '@dotm4x/ui'
+import { Paragraph, TimePicker } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Controlled() {
@@ -7,7 +7,7 @@ export default function Controlled() {
   return (
     <>
       <TimePicker aria-label="Alarm" value={time} onValueChange={setTime} />
-      <p>Selected: {time ?? 'none'}</p>
+      <Paragraph>Selected: {time ?? 'none'}</Paragraph>
     </>
   )
 }

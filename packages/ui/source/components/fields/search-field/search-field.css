@@ -1,0 +1,12 @@
+@layer m4x {
+  /* The native clear button of a search input would sit beside the one of ours. */
+  .m4x-search-field::-webkit-search-cancel-button {
+    appearance: none;
+  }
+
+  .m4x-search-field__shortcut {
+    color: var(--m4x-color-text-subtle);
+    font-family: var(--m4x-font-family-mono);
+    font-size: var(--m4x-font-size-xs);
+  }
+}

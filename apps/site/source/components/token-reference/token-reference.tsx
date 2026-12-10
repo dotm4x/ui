@@ -1,3 +1,4 @@
+import { Paragraph } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import { createHeading } from '#/components/documentation/documentation-heading.tsx'
@@ -24,9 +25,9 @@ export function TokenReference(): ReactElement {
       {usePageData().tokens.map(({ title, note, kind, tokens }) => (
         <section key={title}>
           <GroupHeading id={title.toLowerCase().replaceAll(' ', '-')}>{title}</GroupHeading>
-          <p>
+          <Paragraph>
             {note} {tokens.length} variables.
-          </p>
+          </Paragraph>
           <TokenList kind={kind} tokens={tokens} />
         </section>
       ))}

@@ -1,8 +1,8 @@
-import { Avatar } from '@dotm4x/ui'
+import { Avatar, Inline } from '@dotm4x/ui'
 
 export default function Badges() {
   return (
-    <div style={{ display: 'flex', gap: 'var(--m4x-spacing-6)' }}>
+    <Inline gap={6}>
       <Avatar size="large">
         <Avatar.Fallback>AM</Avatar.Fallback>
         <Avatar.Badge dot aria-label="Online" variant="success" />
@@ -17,6 +17,6 @@ export default function Badges() {
           3
         </Avatar.Badge>
       </Avatar>
-    </div>
+    </Inline>
   )
 }

@@ -45,7 +45,9 @@ See [States](./states.md).
 ## Grouping
 
 Related fields are grouped with space and, where the group needs a name, a group label. A group is
-not a card with a border; the structure comes from spacing and layout. See
+not a card with a border; the structure comes from spacing and layout. The exception is a section
+that is submitted on its own, such as one part of a settings page: a container shows which fields its
+action applies to. See
 [Spacing](../foundations/spacing.md).
 
 ## Submission

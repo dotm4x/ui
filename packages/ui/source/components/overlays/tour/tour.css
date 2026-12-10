@@ -93,12 +93,6 @@
     pointer-events: none;
   }
 
-  .m4x-tour__body {
-    display: flex;
-    flex-direction: column;
-    gap: var(--m4x-spacing-1);
-  }
-
   .m4x-tour__title {
     margin: 0;
     font-size: var(--m4x-font-size-md);
@@ -111,11 +105,6 @@
     color: var(--m4x-color-text-muted);
     font-size: var(--m4x-font-size-sm);
     line-height: var(--m4x-line-height-normal);
-  }
-
-  .m4x-tour__dots {
-    display: flex;
-    gap: var(--m4x-spacing-1);
   }
 
   .m4x-tour__dot {

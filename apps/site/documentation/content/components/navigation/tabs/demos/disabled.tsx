@@ -10,7 +10,7 @@ export default function Disabled() {
         </Tabs.Trigger>
         <Tabs.Trigger value="billing">Billing</Tabs.Trigger>
       </Tabs.List>
-      <Tabs.Content value="account">Your account settings.</Tabs.Content>
+      <Tabs.Content value="account">Account settings.</Tabs.Content>
       <Tabs.Content value="team">Team settings are not available.</Tabs.Content>
       <Tabs.Content value="billing">Plan and invoices.</Tabs.Content>
     </Tabs>

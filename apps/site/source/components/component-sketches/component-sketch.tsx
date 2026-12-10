@@ -6,6 +6,7 @@ import { content } from './sketches/content.tsx'
 import { effects } from './sketches/effects.tsx'
 import { feedback } from './sketches/feedback.tsx'
 import { fields } from './sketches/fields.tsx'
+import { layout } from './sketches/layout.tsx'
 import { navigation } from './sketches/navigation.tsx'
 import { overlays } from './sketches/overlays.tsx'
 import { selection } from './sketches/selection.tsx'
@@ -22,6 +23,7 @@ export const sketches: Sketches = {
   ...effects,
   ...feedback,
   ...fields,
+  ...layout,
   ...navigation,
   ...overlays,
   ...selection,
@@ -37,22 +39,29 @@ export const still: ReadonlySet<string> = new Set([
   'card',
   'code-block',
   'color-swatch',
+  'container',
   'control-group',
   'description-list',
   'empty',
   'fieldset',
   'footer',
+  'grid',
   'guide-frame',
   'header',
+  'heading',
+  'inline',
   'item',
   'label',
   'meter',
   'pager',
+  'paragraph',
   'qr-code',
   'separator',
   'shortcut',
+  'stack',
   'stat',
   'table',
+  'text',
   'timeline',
   'toolbar',
 ])

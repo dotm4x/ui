@@ -1,4 +1,4 @@
-import { Button, Form, Input } from '@dotm4x/ui'
+import { Button, Form, Input, Paragraph } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Default() {
@@ -17,7 +17,7 @@ export default function Default() {
         <Input label="Name" name="name" required />
         <Button type="submit">Sign up</Button>
       </Form>
-      <p>{message}</p>
+      <Paragraph>{message}</Paragraph>
     </>
   )
 }

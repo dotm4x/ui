@@ -1,8 +1,8 @@
-import { InputGroup } from '@dotm4x/ui'
+import { InputGroup, Stack } from '@dotm4x/ui'
 
 export default function Disabled() {
   return (
-    <div style={{ display: 'grid', gap: '1.5rem' }}>
+    <Stack gap={6}>
       <InputGroup label="Disabled" disabled>
         <InputGroup.Addon>
           <InputGroup.Text>https://</InputGroup.Text>
@@ -15,6 +15,6 @@ export default function Disabled() {
         </InputGroup.Addon>
         <InputGroup.Input defaultValue="example.com" />
       </InputGroup>
-    </div>
+    </Stack>
   )
 }

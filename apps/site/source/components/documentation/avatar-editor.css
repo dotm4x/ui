@@ -12,18 +12,6 @@
     background: var(--m4x-color-surface-sunken);
   }
 
-  .avatar-editor__bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--m4x-spacing-2);
-  }
-
-  .avatar-editor__tools {
-    display: flex;
-    gap: var(--m4x-spacing-2);
-  }
-
   .avatar-editor__pane {
     display: grid;
     align-content: center;

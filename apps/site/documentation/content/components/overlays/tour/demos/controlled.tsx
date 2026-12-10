@@ -1,10 +1,10 @@
-import { Button, Tour } from '@dotm4x/ui'
+import { Button, Inline, Tour } from '@dotm4x/ui'
 import { useState } from 'react'
 
 const steps = (
   <>
     <Tour.Step target="#demo-tour-save" title="Save">
-      Keep your work here.
+      Keep work here.
     </Tour.Step>
     <Tour.Step target="#demo-tour-send" title="Send">
       Share it when it is ready.
@@ -18,7 +18,7 @@ export default function Demo() {
   const [finished, setFinished] = useState(false)
 
   return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--m4x-spacing-3)' }}>
+    <Inline gap={3}>
       <Button id="demo-tour-save" variant="outline">
         Save
       </Button>
@@ -45,6 +45,6 @@ export default function Demo() {
       >
         {steps}
       </Tour>
-    </div>
+    </Inline>
   )
 }

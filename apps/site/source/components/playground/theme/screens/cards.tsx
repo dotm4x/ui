@@ -1,4 +1,4 @@
-import { Button, Calendar, Chart, Input, Switch } from '@dotm4x/ui'
+import { Button, Calendar, Chart, Grid, Inline, Input, Switch } from '@dotm4x/ui'
 import { type ReactElement, useState } from 'react'
 
 import { money, Panel } from './parts.tsx'
@@ -51,7 +51,7 @@ export function Cards(): ReactElement {
   const [goal, setGoal] = useState(350)
 
   return (
-    <div className="screen screen-cards">
+    <Grid className="screen" minItemWidth="17rem" align="stretch">
       <Figure
         label="Total revenue"
         value={money(15231.89)}
@@ -76,8 +76,8 @@ export function Cards(): ReactElement {
       </Panel>
       <Panel>
         <strong>Move goal</strong>
-        <span className="screen-muted">Set your daily activity goal.</span>
-        <div className="screen-stepper">
+        <span className="screen-muted">Set a daily activity goal.</span>
+        <Inline justify="center">
           <Button
             aria-label="Less"
             size="icon-small"
@@ -99,7 +99,7 @@ export function Cards(): ReactElement {
           >
             +
           </Button>
-        </div>
+        </Inline>
         <Chart data={minutes} xKey="day" config={{ calories: { label: 'Calories' } }}>
           <Chart.Plot aria-label="Calories by day" height={90}>
             <Chart.Bar dataKey="calories" />
@@ -109,7 +109,7 @@ export function Cards(): ReactElement {
       </Panel>
       <Panel>
         <strong>Create an account</strong>
-        <span className="screen-muted">Use your email to get started.</span>
+        <span className="screen-muted">Use an email to get started.</span>
         <Input label="Email" placeholder="you@example.com" />
         <Input label="Password" type="password" />
         <Button>Create account</Button>
@@ -121,6 +121,6 @@ export function Cards(): ReactElement {
         <Switch label="Marketing" />
         <Button variant="outline">Save preferences</Button>
       </Panel>
-    </div>
+    </Grid>
   )
 }

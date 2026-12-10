@@ -1,4 +1,4 @@
-import { Callout, CircleX, Field } from '@dotm4x/ui'
+import { Callout, CircleX, Field, Paragraph } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import type { ExampleProps } from '../types.ts'
@@ -14,7 +14,9 @@ export default function FormsErrorPlacement({ side }: ExampleProps): ReactElemen
           <Callout.Title>
             {side === 'do' ? 'There is 1 error in this form' : 'Invalid input'}
           </Callout.Title>
-          {side === 'do' ? <p>Email address: enter a valid email address.</p> : null}
+          {side === 'do' ? (
+            <Paragraph>Email address: enter a valid email address.</Paragraph>
+          ) : null}
         </Callout.Content>
       </Callout>
       <Field invalid={side === 'do'}>

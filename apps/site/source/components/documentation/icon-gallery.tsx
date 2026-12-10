@@ -1,4 +1,13 @@
-import { Badge, ChoiceGrid, ControlGroup, Input, Select } from '@dotm4x/ui'
+import {
+  Badge,
+  ChoiceGrid,
+  ControlGroup,
+  Heading,
+  Inline,
+  Paragraph,
+  SearchField,
+  Select,
+} from '@dotm4x/ui'
 import { type ReactElement, useMemo, useState } from 'react'
 
 import { iconCatalog, type IconCatalogEntry, iconCategories } from '#/documentation/icon-catalog.ts'
@@ -17,15 +26,15 @@ function IconDetail({ entry }: { entry: IconCatalogEntry }): ReactElement {
         <Current size={48} />
       </div>
       <div className="icon-gallery__facts">
-        <h3>{entry.component}</h3>
-        <p>{entry.description}</p>
-        <p className="icon-gallery__badges">
+        <Heading level={3}>{entry.component}</Heading>
+        <Paragraph>{entry.description}</Paragraph>
+        <Paragraph className="icon-gallery__badges">
           {entry.categories.map((category) => (
             <Badge key={category} variant="secondary">
               {category}
             </Badge>
           ))}
-        </p>
+        </Paragraph>
         <HighlightedCode
           language="tsx"
           code={`import { ${entry.component} } from '@dotm4x/ui'\n\n<${entry.component} />`}
@@ -66,16 +75,13 @@ export default function IconGallery({
 
   return (
     <div className="icon-gallery" data-layout={layout}>
-      <div className="icon-gallery__toolbar">
+      <Inline gap={3} justify="between">
         <ControlGroup className="icon-gallery__controls">
-          <Input
+          <SearchField
             aria-label="Search icons"
-            onChange={(event) => {
-              setQuery(event.target.value)
-            }}
             placeholder="Search icons…"
-            type="search"
             value={query}
+            onValueChange={setQuery}
           />
           <Select
             onValueChange={(value) => {
@@ -98,10 +104,10 @@ export default function IconGallery({
             </Select.Content>
           </Select>
         </ControlGroup>
-        <p className="icon-gallery__count" role="status" aria-live="polite">
+        <Paragraph className="icon-gallery__count" role="status" aria-live="polite">
           {filtered.length} of {iconCatalog.length} icons
-        </p>
-      </div>
+        </Paragraph>
+      </Inline>
 
       <div className="icon-gallery__body">
         {filtered.length > 0 ? (
@@ -152,7 +158,7 @@ export default function IconGallery({
             })}
           </ChoiceGrid>
         ) : (
-          <p className="icon-gallery__count">No icons match the current search.</p>
+          <Paragraph className="icon-gallery__count">No icons match the current search.</Paragraph>
         )}
         {layout === 'split' && selected ? <IconDetail entry={selected} /> : null}
       </div>

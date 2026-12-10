@@ -259,18 +259,6 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .m4x-rich-text-editor__form {
-    display: grid;
-    gap: var(--m4x-spacing-3);
-    min-inline-size: 16rem;
-  }
-
-  .m4x-rich-text-editor__actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: var(--m4x-spacing-2);
-  }
-
   .m4x-rich-text-editor__positioner {
     z-index: var(--m4x-layer-overlay);
   }

@@ -1,4 +1,4 @@
-import { DatePicker } from '@dotm4x/ui'
+import { DatePicker, Paragraph } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Controlled() {
@@ -7,7 +7,7 @@ export default function Controlled() {
   return (
     <>
       <DatePicker aria-label="Due date" value={date} onValueChange={setDate} />
-      <p>{date ? date.toDateString() : 'No date selected.'}</p>
+      <Paragraph>{date ? date.toDateString() : 'No date selected.'}</Paragraph>
     </>
   )
 }
