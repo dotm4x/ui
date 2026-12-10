@@ -3,6 +3,7 @@ import { forwardRef } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
+import { AutoSize } from '../../../internal/primitives/auto-size/auto-size.js'
 import { FloatingPopup } from '../../../internal/primitives/floating-popup/floating-popup.js'
 import { StaggerOptions } from '../../../internal/primitives/stagger-options/stagger-options.js'
 import { focusLastEnabledOptionOnEnd } from '../helpers/keyboard.js'
@@ -53,11 +54,14 @@ export const SelectList = forwardRef<HTMLDivElement, SelectListProps>(function S
   { className, ...props },
   ref,
 ) {
+  // The list animates its height as the search takes options away, and the field above stays put.
   return (
-    <BaseSelect.List
-      ref={ref}
-      className={classNames('m4x-select__list m4x-option-list', className)}
-      {...props}
-    />
+    <AutoSize axis="vertical" className="m4x-select__list-container">
+      <BaseSelect.List
+        ref={ref}
+        className={classNames('m4x-select__list m4x-option-list', className)}
+        {...props}
+      />
+    </AutoSize>
   )
 })

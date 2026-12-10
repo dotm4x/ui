@@ -69,4 +69,25 @@
     color: var(--m4x-color-text-muted);
     font-size: var(--m4x-font-size-sm);
   }
+
+  /* The list takes its own height, up to the room the popup leaves, and scrolls. */
+  .m4x-combobox__list-container {
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* Not shrunk to the container, so it measures its own height and can grow back. */
+  .m4x-combobox__list-container > .m4x-auto-size__content {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+  }
+
+  .m4x-combobox__list {
+    flex: 0 1 auto;
+    max-height: min(20rem, var(--available-height));
+  }
 }
