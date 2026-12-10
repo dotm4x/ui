@@ -1,5 +1,25 @@
 # @dotm4x/ui
 
+## 0.1.0-alpha.7
+
+### Minor Changes
+
+- 22aaf51: The options of `Select` and `Combobox` take a `description`, shown under their label.
+- 06c2508: `SearchField` is a search input with a search icon, a clear button that Escape also triggers, a spinner while results load, and a key hint shown while it is empty. `Enter` calls `onSubmit`. The theme catalog, the playground, and the icon gallery use it.
+- 6e2655d: `Select` takes `Select.Media`, an icon or a picture at the start of an option, and `Select.Search`, a search field at the top of the list that filters the options. `Select.Item` takes a `label` for the text the search matches.
+- b0a3ae4: `Sheet.Content` takes `floating`, which lifts the sheet off its edge as a card, with a border, a shadow, and rounded corners. Its `surface`, `blur`, `elevation`, and `radius` take the header's values.
+- 4bdab35: New typography components, `Heading`, `Text`, and `Paragraph`, and layout components, `Stack`, `Inline`, `Grid`, and `Container`.
+
+  **Breaking:** the letters-that-grow-bolder effect `TextWeight` is now `TextWeightHover`, and the `Heading` icon is now `HeadingIcon`, so the names belong to the new components.
+
+  New tokens: `--m4x-container-*` for the widths of `Container`, and `--m4x-font-size-display`, `--m4x-line-height-display`, and `--m4x-letter-spacing-display`. Wrappers inside components that only arranged their children no longer carry a class of their own.
+
+### Patch Changes
+
+- 22aaf51: The search field of `Command.Dialog` takes the focus as the palette opens, so `Enter` works at once.
+- 22aaf51: The lists of `Select` and `Combobox` open at their full height, and then follow the height of the results with an animation as the query changes.
+- fc2d503: The augmented reality button of `ModelViewer` reads "View in AR" instead of "View in your space".
+
 ## 0.1.0-alpha.6
 
 ### Minor Changes
