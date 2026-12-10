@@ -1,6 +1,7 @@
 import { Combobox as BaseCombobox } from '@base-ui/react/combobox'
-import { forwardRef, Fragment } from 'react'
+import { forwardRef, Fragment, useEffect, useState } from 'react'
 
+import { durationEnter } from '../../../../styles/motion.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
 import { AutoSize } from '../../../internal/primitives/auto-size/auto-size.js'
@@ -16,6 +17,23 @@ import type {
 } from '../types.js'
 
 import { ComboboxItem } from './item.js'
+
+/** Whether the entry of the list is over: its options come in with their own animation first. */
+function useEntered(): boolean {
+  const [entered, setEntered] = useState(false)
+
+  useEffect(() => {
+    const timeout = window.setTimeout(() => {
+      setEntered(true)
+    }, durationEnter * 2000)
+
+    return () => {
+      window.clearTimeout(timeout)
+    }
+  }, [])
+
+  return entered
+}
 
 export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
   function ComboboxContent(
@@ -61,6 +79,8 @@ export const ComboboxList = forwardRef<HTMLDivElement, ComboboxListProps>(functi
   { className, children, ...props },
   ref,
 ) {
+  const entered = useEntered()
+
   const renderOption =
     children ??
     ((option: ComboboxOption) => (
@@ -75,7 +95,7 @@ export const ComboboxList = forwardRef<HTMLDivElement, ComboboxListProps>(functi
 
   // The list animates its height as the query takes options away.
   return (
-    <AutoSize axis="vertical" className="m4x-combobox__list-container">
+    <AutoSize animate={entered} axis="vertical" className="m4x-combobox__list-container">
       <BaseCombobox.List
         ref={ref}
         className={classNames('m4x-combobox__list m4x-option-list', className)}

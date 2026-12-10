@@ -14,6 +14,12 @@ export interface AutoSizeProps {
   axis?: AutoSizeAxis | undefined
   /** Spring or tween applied to each size change. Defaults to the layout spring. */
   transition?: AutoSizeTransition | undefined
+  /**
+   * Animates the size changes. With `false` they apply at once, as under reduced motion, so
+   * content that enters with its own animation appears whole before the size follows.
+   * @default `true`
+   */
+  animate?: boolean | undefined
   /** Extra class for component-specific layout. */
   className?: string | undefined
   /** Ref to the animated container element. */
@@ -53,6 +59,7 @@ function animatesHeight(axis: AutoSizeAxis): boolean {
 export function AutoSize({
   axis = 'vertical',
   transition = springLayout,
+  animate: animates = true,
   className,
   ref,
   children,
@@ -60,8 +67,8 @@ export function AutoSize({
   const containerRef = useRef<HTMLDivElement | null>(null)
   const contentRef = useRef<HTMLDivElement>(null)
   const prefersReducedMotion = useReducedMotion() ?? false
-  const latestOptions = useRef({ axis, transition, prefersReducedMotion })
-  latestOptions.current = { axis, transition, prefersReducedMotion }
+  const latestOptions = useRef({ axis, transition, prefersReducedMotion, animates })
+  latestOptions.current = { axis, transition, prefersReducedMotion, animates }
 
   const setContainer = useCallback(
     (node: HTMLDivElement | null) => {
@@ -149,7 +156,11 @@ export function AutoSize({
         height: entry.contentRect.height,
       }
 
-      if (!measuredState || latestOptions.current.prefersReducedMotion) {
+      if (
+        !measuredState ||
+        !latestOptions.current.animates ||
+        latestOptions.current.prefersReducedMotion
+      ) {
         measuredState = true
         animationToken++
         stopAnimations()
