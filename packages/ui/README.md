@@ -53,7 +53,7 @@ import './acme-theme.css'
 <html data-theme="acme" data-mode="dark"></html>
 ```
 
-Set both attributes on the same element, so a region does not depend on the mode around it. `data-theme="m4x"` restores the default theme inside a region.
+Set both attributes on the same element, so a region does not depend on the mode around it. `data-theme="default"` restores the default theme inside a region.
 
 A theme sets only what it changes and inherits the rest from the default one. A color role it changes is set in both modes, under `[data-theme='<name>']` and `[data-theme='<name>'][data-mode='dark']`. Check a stylesheet against the guidelines with:
 
