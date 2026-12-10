@@ -43,7 +43,7 @@ function Thumb({
       aria-hidden="true"
       className="theme-editor__thumb"
       data-mode={mode}
-      data-theme="m4x"
+      data-theme="default"
       style={style}
     >
       {view.blocks.map(([column, row, width, height, paint], index) => (

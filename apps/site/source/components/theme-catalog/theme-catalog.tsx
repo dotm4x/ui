@@ -28,7 +28,7 @@ function Preview({ item, mode }: { item: CatalogTheme; mode: Mode }): ReactEleme
       inert
       className="theme-catalog__preview"
       data-mode={mode}
-      data-theme="m4x"
+      data-theme="default"
       style={{ ...theme.shared, ...theme[mode] }}
     >
       <div className="theme-catalog__sample">

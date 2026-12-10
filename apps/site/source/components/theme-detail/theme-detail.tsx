@@ -98,7 +98,7 @@ export function ThemeDetail({ name }: { name: string }): ReactElement | null {
             <div
               className="theme-editor__stage theme-detail__stage"
               data-mode={mode}
-              data-theme="m4x"
+              data-theme="default"
               style={{ ...theme.shared, ...theme[mode] }}
             >
               <Canvas view={view.value} />
