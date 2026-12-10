@@ -1,18 +1,51 @@
 @layer m4x {
+  /* One drawing: the two rails of the header run down the page, and each part of it is a band
+     between them. Every line is a border of these boxes, so none can miss another. */
   .home {
-    display: grid;
-    gap: var(--m4x-spacing-16);
-    grid-template-columns: minmax(0, 1fr);
+    --_line: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
+
     box-sizing: border-box;
-    inline-size: 100%;
-    padding-block: var(--m4x-spacing-8) var(--m4x-spacing-16);
   }
 
-  /* Only the wall runs from edge to edge. */
-  .home__frame {
-    box-sizing: border-box;
-    inline-size: min(100% - var(--m4x-spacing-12), 64rem);
-    margin-inline: auto;
+  .home__band {
+    position: relative;
+    min-inline-size: 0;
+    padding-block: var(--m4x-spacing-8);
+    border-block-end: var(--_line);
+  }
+
+  .home__band--opening {
+    padding: var(--m4x-spacing-16) var(--m4x-spacing-6);
+  }
+
+  @media (width > 48rem) {
+    .home {
+      margin-inline: calc(var(--site-rail) - var(--m4x-border-width-subtle) / 2);
+      border-inline: var(--_line);
+    }
+
+    /* The marks of the header, again where a band meets a rail. */
+    .home__band::before,
+    .home__band::after {
+      content: '';
+      position: absolute;
+      z-index: 1;
+      inset-block-end: -4.5px;
+      box-sizing: border-box;
+      width: 0.5rem;
+      height: 0.5rem;
+      border: var(--m4x-border-width-subtle) solid var(--m4x-color-border-strong);
+      border-radius: 2px;
+      background: var(--m4x-color-background);
+    }
+
+    .home__band::before {
+      left: calc(-0.25rem - var(--m4x-border-width-subtle) / 2);
+    }
+
+    .home__band::after {
+      right: calc(-0.25rem - var(--m4x-border-width-subtle) / 2);
+    }
   }
 
   .hero {
@@ -87,10 +120,34 @@
     gap: var(--m4x-spacing-4);
   }
 
+  .home__places {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    margin: calc(-1 * var(--m4x-spacing-8)) 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .home__place {
+    display: grid;
+  }
+
+  .home__place + .home__place {
+    border-inline-start: var(--_line);
+  }
+
+  @media (width <= 48rem) {
+    .home__place + .home__place {
+      border-inline-start: 0;
+      border-block-start: var(--_line);
+    }
+  }
+
   .home__place a {
     display: grid;
     align-content: start;
     gap: var(--m4x-spacing-2);
+    padding: var(--m4x-spacing-8);
     color: var(--m4x-color-text);
     text-decoration: none;
   }

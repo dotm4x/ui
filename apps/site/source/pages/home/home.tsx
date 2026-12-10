@@ -1,6 +1,5 @@
 import type { ReactElement } from 'react'
 
-import { Framed } from './framed.tsx'
 import { Hero } from './hero.tsx'
 import { Places } from './places.tsx'
 import { Wall } from './wall.tsx'
@@ -10,11 +9,15 @@ import './home.css'
 export function Home(): ReactElement {
   return (
     <main className="home">
-      <Framed>
+      <div className="home__band home__band--opening">
         <Hero />
-      </Framed>
-      <Wall />
-      <Places />
+      </div>
+      <div className="home__band">
+        <Wall />
+      </div>
+      <div className="home__band">
+        <Places />
+      </div>
     </main>
   )
 }

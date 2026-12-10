@@ -1,4 +1,3 @@
-import { GuideFrame } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import { sitePath } from '#/site-path.ts'
@@ -25,16 +24,16 @@ const places = [
 export function Places(): ReactElement {
   return (
     <nav aria-label="Explore">
-      <GuideFrame animate="draw" className="home__frame" columns={3} interactive>
+      <ul className="home__places">
         {places.map(({ href, title, body }) => (
-          <GuideFrame.Cell key={href} className="home__place">
+          <li key={href} className="home__place">
             <a href={sitePath(href)}>
               <strong>{title}</strong>
               <span>{body}</span>
             </a>
-          </GuideFrame.Cell>
+          </li>
         ))}
-      </GuideFrame>
+      </ul>
     </nav>
   )
 }
