@@ -242,6 +242,41 @@ function entry(description: string, tags: readonly string[], theme: Theme): Cata
   return { description, tags, theme }
 }
 
+/** Neutral grays for light mode, dotm4x/ui's own; true black for dark mode, not gray. */
+const mono: Theme = {
+  name: 'mono',
+  light: {},
+  dark: {
+    '--m4x-color-primary': '#ededed',
+    '--m4x-color-on-primary': '#0a0a0a',
+    '--m4x-color-primary-hover': '#d4d4d4',
+    '--m4x-color-primary-active': '#bdbdbd',
+    '--m4x-color-secondary': '#1a1a1a',
+    '--m4x-color-on-secondary': '#ededed',
+    '--m4x-color-secondary-hover': '#262626',
+    '--m4x-color-secondary-active': '#2e2e2e',
+    '--m4x-color-background': '#000000',
+    '--m4x-color-surface': '#000000',
+    '--m4x-color-surface-raised': '#0a0a0a',
+    '--m4x-color-surface-floating': '#0a0a0a',
+    '--m4x-color-surface-sunken': '#000000',
+    '--m4x-color-surface-hover': '#111111',
+    '--m4x-color-surface-active': '#1a1a1a',
+    '--m4x-color-surface-highlight': '#1f1f1f',
+    '--m4x-color-text': '#ededed',
+    '--m4x-color-text-muted': '#a1a1a1',
+    '--m4x-color-text-subtle': '#8f8f8f',
+    '--m4x-color-text-inverse': '#0a0a0a',
+    '--m4x-color-border': '#262626',
+    '--m4x-color-border-strong': '#3a3a3a',
+    '--m4x-color-border-subtle': '#171717',
+    '--m4x-color-border-disabled': '#1f1f1f',
+    '--m4x-color-focus': '#0070f3',
+    '--m4x-color-disabled': '#111111',
+  },
+  shared: {},
+}
+
 /** The themes the site offers. They are written here: there is nothing to upload to yet. */
 export const catalog: readonly CatalogTheme[] = [
   entry('The theme dotm4x/ui ships with.', ['Minimal'], preset('default', 'Ink', [])),
@@ -304,15 +339,7 @@ export const catalog: readonly CatalogTheme[] = [
     ['Colorful'],
     preset('ember', '#c2410c', [[shadows, 'strong']]),
   ),
-  entry(
-    'Black and white with hard edges.',
-    ['Minimal', 'Editorial'],
-    preset('mono', 'Ink', [
-      [corners, 'none'],
-      [shadows, 'none'],
-      [typefaces, 'system'],
-    ]),
-  ),
+  entry('Neutral grays in light mode, and true black in dark.', ['Minimal', 'Calm'], mono),
   entry(
     'Big targets and easy corners.',
     ['Soft', 'Calm'],
