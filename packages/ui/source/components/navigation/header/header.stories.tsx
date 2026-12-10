@@ -20,7 +20,23 @@ const meta = {
   argTypes: {
     mode: {
       control: 'inline-radio',
-      options: ['normal', 'fixed', 'dynamic'],
+      options: ['normal', 'fixed', 'dynamic', 'floating'],
+    },
+    surface: {
+      control: 'inline-radio',
+      options: ['solid', 'glass', 'transparent'],
+    },
+    blur: {
+      control: 'inline-radio',
+      options: ['none', 'subtle', 'medium', 'strong', 'intense'],
+    },
+    elevation: {
+      control: 'inline-radio',
+      options: ['none', 'small', 'medium', 'large'],
+    },
+    radius: {
+      control: 'inline-radio',
+      options: ['none', 'small', 'medium', 'large', 'extra-large', 'full'],
     },
   },
   render: (args) => (
@@ -63,6 +79,31 @@ export const Default: StoryCase = {
   args: {
     mode: 'normal',
   },
+}
+
+export const Floating: StoryCase = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'A floating header is a centered pill. Pass `surface="glass"` to see the page through it.',
+      },
+    },
+  },
+  args: {
+    mode: 'floating',
+    surface: 'solid',
+    elevation: 'medium',
+    radius: 'large',
+  },
+  render: (args) => (
+    <LongPage>
+      <Header {...args}>
+        <strong>Acme Studio</strong>
+        <Button variant="secondary">Sign in</Button>
+      </Header>
+    </LongPage>
+  ),
 }
 
 export const Fixed: StoryCase = {

@@ -1,10 +1,8 @@
-'use client'
-
 import { Breadcrumb } from '@dotm4x/ui'
-import { usePathname } from 'next/navigation'
 import type { ReactElement } from 'react'
 
 import { getBreadcrumbs } from '#/documentation/navigation.ts'
+import { usePathname } from '#/router.tsx'
 import { sitePath } from '#/site-path.ts'
 
 import { useDocumentationPages } from './documentation-provider.tsx'

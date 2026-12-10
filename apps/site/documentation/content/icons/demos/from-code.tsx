@@ -1,5 +1,3 @@
-'use client'
-
 import { Bell, Button, useIconAnimation } from '@dotm4x/ui'
 
 export default function FromCode() {

@@ -12,6 +12,8 @@ export default defineConfig({
   oxc: { jsx: { runtime: 'automatic' } },
   test: {
     environment: 'jsdom',
+    // One jsdom per thread freezes a laptop.
+    maxWorkers: 4,
     setupFiles: ['./vitest.setup.ts'],
     include: ['tests/**/*.test.{ts,tsx}'],
     // Reading the props of a page type-checks the whole library the first time.

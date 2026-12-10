@@ -1,5 +1,3 @@
-'use client'
-
 import { ScrollArea } from '@dotm4x/ui'
 import { type ReactElement, useEffect, useRef } from 'react'
 

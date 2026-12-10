@@ -1,12 +1,6 @@
-import { readFile } from 'node:fs/promises'
-import { join } from 'node:path'
-
 import type { ReactElement } from 'react'
 
-import { pageTypeNames } from '#/documentation/build/props.ts'
-import { readTypes, type TypeDoc } from '#/documentation/build/types.ts'
-import { contentDirectory } from '#/documentation/pages.ts'
-import type { DocumentationPage } from '#/documentation/types.ts'
+import type { TypeDoc } from '#/documentation/build/types.ts'
 
 import {
   DocumentationTable,
@@ -16,6 +10,7 @@ import {
   DocumentationTableHeader,
   DocumentationTableRow,
 } from './documentation-table.tsx'
+import { usePageData } from './page-data.tsx'
 import { prose } from './prose.tsx'
 
 function TypeBody({ type }: { type: TypeDoc }): ReactElement {
@@ -60,8 +55,8 @@ function TypeBody({ type }: { type: TypeDoc }): ReactElement {
 }
 
 /** One type, shown where the page talks about it. */
-export async function ApiType({ name }: { name: string }): Promise<ReactElement> {
-  const [type] = await readTypes([name])
+export function ApiType({ name }: { name: string }): ReactElement {
+  const type = usePageData().types[name]
 
   if (!type) {
     throw new Error(`The library exports no type "${name}".`)
@@ -75,19 +70,10 @@ export async function ApiType({ name }: { name: string }): Promise<ReactElement>
 }
 
 /** The types that the tables of a page name, read from the library. */
-export async function ApiTypes({ page }: { page: DocumentationPage }): Promise<ReactElement> {
-  const source = await readFile(join(contentDirectory, page.file), 'utf8')
-  // Those already shown in place are not shown again.
-  const shown = new Set(
-    [...source.matchAll(/<ApiType name="([^"]+)" \/>/g)].map(([, name]) => name),
-  )
-  const types = (await readTypes(await pageTypeNames(source))).filter(
-    (type) => !shown.has(type.name),
-  )
-
+export function ApiTypes(): ReactElement {
   return (
     <>
-      {types.map((type) => (
+      {usePageData().pageTypes.map((type) => (
         <section key={type.name}>
           <h3 id={`type-${type.name.toLowerCase()}`}>{type.name}</h3>
           <TypeBody type={type} />

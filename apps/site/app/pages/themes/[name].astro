@@ -1,0 +1,20 @@
+---
+import { catalog } from '@dotm4x/ui-themes/options'
+
+import LandingIsland from '../../islands/landing-island.tsx'
+import Base from '../../layouts/base.astro'
+
+export function getStaticPaths() {
+  return catalog.map(({ theme, description }) => ({
+    params: { name: theme.name },
+    props: { description },
+  }))
+}
+
+const { name } = Astro.params
+const title = `${name.charAt(0).toUpperCase()}${name.slice(1)} theme`
+---
+
+<Base title={title} description={Astro.props.description}>
+  <LandingIsland client:load screen="theme" name={name} pathname={`/themes/${name}`} />
+</Base>

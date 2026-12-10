@@ -1,5 +1,3 @@
-'use client'
-
 import {
   Component,
   lazy,
@@ -11,6 +9,8 @@ import {
   useRef,
   useState,
 } from 'react'
+
+import { loadDemo } from '#/documentation/demo-modules.ts'
 
 /** A miniature that fails leaves its place empty: the card still leads to the page. */
 class Quiet extends Component<{ children: ReactNode }, { failed: boolean }> {
@@ -36,10 +36,7 @@ export function ComponentPreview({
   const frame = useRef<HTMLDivElement>(null)
   const [near, setNear] = useState(false)
   const Example = useMemo(
-    () =>
-      directory && file
-        ? lazy(() => import(`../../../documentation/content/${directory}/demos/${file}`))
-        : undefined,
+    () => (directory && file ? lazy(() => loadDemo(directory, file)) : undefined),
     [directory, file],
   )
 

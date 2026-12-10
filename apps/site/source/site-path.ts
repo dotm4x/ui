@@ -1,6 +1,6 @@
 // The site can live under a folder of a domain, such as `/ui`. Next prefixes its own links
 // and files; the anchors written by hand go through here.
-export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
+export const basePath = (import.meta.env.PUBLIC_BASE_PATH as string | undefined) ?? ''
 
 /** The address of a page of the site, under the folder it is served from. */
 export function sitePath(path: string, base: string = basePath): string {

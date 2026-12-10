@@ -1,27 +1,15 @@
-import { readFile } from 'node:fs/promises'
-import { join } from 'node:path'
-
 import type { ReactElement } from 'react'
 
-import { demoLocation } from '#/documentation/demos.ts'
-import { contentDirectory } from '#/documentation/pages.ts'
-import type { DocumentationPage } from '#/documentation/types.ts'
-
 import { DemoView } from './demo-view.tsx'
+import { usePageData } from './page-data.tsx'
 
-/**
- * A live example with its source. `name` is the camelCase name of a file in the page's `demos`
- * folder. The source is read while the site is built; the example loads in the browser.
- */
-export async function Demo({
-  page,
-  name,
-}: {
-  page: DocumentationPage
-  name: string
-}): Promise<ReactElement> {
-  const { directory, file } = demoLocation(page, name)
-  const source = await readFile(join(contentDirectory, directory, 'demos', file), 'utf8')
+/** A live example with its source. `name` is the camelCase name of a file in `demos`. */
+export function Demo({ name }: { name: string }): ReactElement {
+  const demo = usePageData().demos[name]
 
-  return <DemoView directory={directory} file={file} name={name} source={source.trim()} />
+  if (!demo) {
+    throw new Error(`The page has no demo "${name}".`)
+  }
+
+  return <DemoView {...demo} name={name} />
 }

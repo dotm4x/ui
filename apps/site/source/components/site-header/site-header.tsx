@@ -1,5 +1,3 @@
-'use client'
-
 import {
   BuildingDrawing,
   Button,
@@ -8,13 +6,13 @@ import {
   Header,
   NavigationMenu,
 } from '@dotm4x/ui'
-import { usePathname } from 'next/navigation'
 import type { ReactElement } from 'react'
 
 import { Wordmark } from '#/components/logo/index.ts'
 import { ModeToggle } from '#/components/mode/index.ts'
 import { SiteSearch } from '#/components/site-search/index.ts'
 import { renderSidebarIcon } from '#/documentation/icons.tsx'
+import { usePathname } from '#/router.tsx'
 import { sitePath } from '#/site-path.ts'
 
 import { useNarrow } from './use-narrow.ts'

@@ -1,7 +1,7 @@
 # Contributing to site
 
-`@dotm4x/ui-site` is the documentation and marketing site of dotm4x/ui. It is a Next.js app
-that exports plain static files, and it uses the components, icons, and styles of
+`@dotm4x/ui-site` is the documentation and marketing site of dotm4x/ui. It is an Astro site
+that builds plain static files, and it uses the components, icons, and styles of
 [`@dotm4x/ui`](../../packages/ui/README.md).
 
 Follow the workspace [CONTRIBUTING.md](../../CONTRIBUTING.md) and [AGENTS.md](../../AGENTS.md)
@@ -18,8 +18,12 @@ apps/site/
 │   ├── documentation/       # the documentation engine: navigation, headings, demos, page registry
 │   ├── layout/              # layouts shared by routes
 │   └── pages/               # one folder per screen: home, covers, not found
-├── app/                     # the routes: layouts, pages, and metadata
-└── next.config.ts           # static export
+├── app/
+│   ├── pages/               # the routes: one `.astro` file or endpoint each
+│   ├── layouts/             # the document: head, metadata, mode script
+│   └── islands/             # the React tree that each kind of page hydrates
+├── public/                  # files served as they are
+└── astro.config.mjs         # static build
 ```
 
 Import across the source with the `#/` alias, for example `#/documentation/navigation.js`.
@@ -39,14 +43,18 @@ Keep decisions in these pure modules and test them. Components only render what 
 
 ## Server and client code
 
-Next renders every page to HTML while the site is built. The pages in `app/` and the documentation engine run
-on the server; the interactive parts run in the browser too.
+Astro renders every page to HTML while the site is built. A route in `app/pages/` reads the files
+and hands the result, as serializable props, to one React island that renders the whole page and
+hydrates in the browser.
 
-- `@dotm4x/ui` is not marked for the server, so a file that imports a component or a hook
-  from it starts with `'use client'`. Do the same for a file that uses hooks or browser APIs.
-- The server reads `documentation/content/`, compiles the MDX, and hands the result to client components as
-  children or serializable props. Keep functions and class instances out of those props.
-- Set the title of a page with the `metadata` export of its route, not with an effect.
+- Only `.astro` files, endpoints, and the modules they call may use Node. A component reads what the
+  server worked out from `usePageData()`; add it in `source/documentation/build/page-data.ts`.
+- `compile.ts` compiles the MDX of a page to code on the server, and the island runs it.
+- Load examples through `documentation/demo-modules.ts`, so Vite compiles only the one asked for.
+- Read the address with `usePathname` and move with `navigate` from `source/router.tsx`. Links are
+  plain anchors with `sitePath`; Astro's client router takes them. Add `data-astro-reload` to one
+  that must load a new document.
+- Set the title and description of a page in its route, through the `Base` layout.
 
 ## Writing documentation
 
@@ -83,8 +91,8 @@ on the server; the interactive parts run in the browser too.
   pose at rest, and on leaving the card it plays back to it. A component that only shows something is listed in `still` and does not move. A test
   fails when a component has no sketch. The illustrations show their own drawing instead.
 - Demos use the real components. They are checked like any other source.
-- A demo is a client component loaded in the browser, so it may use hooks. Do not add a
-  `'use client'` line: the file is shown as written in the Code tab.
+- A demo runs in the browser, so it may use hooks. The file is shown as written in the Code
+  tab.
 
 ### Component pages
 

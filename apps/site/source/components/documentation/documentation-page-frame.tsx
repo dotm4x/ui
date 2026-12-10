@@ -1,5 +1,3 @@
-'use client'
-
 import { type ReactElement, type ReactNode, useRef } from 'react'
 
 import { DocumentationToc } from './documentation-toc.tsx'

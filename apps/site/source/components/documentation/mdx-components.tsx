@@ -51,9 +51,9 @@ export function createMdxComponents(
   return {
     ...elements,
     Changelog: () => <Changelog components={elements} />,
-    ComponentGallery: () => <ComponentGallery current={page} pages={pages} />,
+    ComponentGallery,
     TokenReference,
-    Demo: ({ name }: { name: string }) => <Demo page={page} name={name} />,
+    Demo,
     PackageManagerTabs,
     Action,
     ClientTabs,
@@ -64,7 +64,7 @@ export function createMdxComponents(
     Contributors,
     ApiProps,
     ApiType,
-    ApiTypes: () => <ApiTypes page={page} />,
+    ApiTypes,
     DoDont,
   }
 }

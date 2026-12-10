@@ -1,0 +1,23 @@
+---
+import LandingIsland from '../islands/landing-island.tsx'
+import JsonLd from '../layouts/json-ld.astro'
+import Base from '../layouts/base.astro'
+
+import { siteUrl } from '#/documentation/site-url.ts'
+
+const software = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareSourceCode',
+  name: 'dotm4x/ui',
+  description: 'Components, motion, themes, and illustrations for every state.',
+  url: siteUrl,
+  codeRepository: 'https://github.com/dotm4x/ui',
+  programmingLanguage: 'TypeScript',
+  license: 'https://opensource.org/license/mit',
+}
+---
+
+<Base title="dotm4x/ui: A design system you can make your own." absoluteTitle>
+  <JsonLd data={software} />
+  <LandingIsland client:load screen="home" pathname="/" />
+</Base>

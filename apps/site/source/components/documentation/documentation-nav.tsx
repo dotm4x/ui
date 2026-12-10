@@ -1,11 +1,9 @@
-'use client'
-
 import { Button, PanelLeft, Sheet, Tree, type TreeNode } from '@dotm4x/ui'
-import { usePathname } from 'next/navigation'
-import { type ReactElement, useMemo, useState } from 'react'
+import { type ReactElement, type RefObject, useEffect, useMemo, useRef, useState } from 'react'
 
 import { renderSidebarIcon } from '#/documentation/icons.tsx'
 import type { DocumentationNavigationNode } from '#/documentation/types.ts'
+import { usePathname } from '#/router.tsx'
 import { sitePath } from '#/site-path.ts'
 
 import { useDocumentationNavigation } from './documentation-provider.tsx'
@@ -36,10 +34,40 @@ function DocumentationTree({
   )
 }
 
+/**
+ * Keeps the scroll of an element across a move between pages: the browser forgets it when Astro
+ * carries the element into the new document.
+ */
+function useKeptScroll(element: RefObject<HTMLElement | null>): void {
+  useEffect(() => {
+    let top = 0
+    const keep = () => {
+      top = element.current?.scrollTop ?? 0
+    }
+
+    const restore = () => {
+      if (element.current) {
+        element.current.scrollTop = top
+      }
+    }
+
+    document.addEventListener('astro:before-swap', keep)
+    document.addEventListener('astro:after-swap', restore)
+
+    return () => {
+      document.removeEventListener('astro:before-swap', keep)
+      document.removeEventListener('astro:after-swap', restore)
+    }
+  }, [element])
+}
+
 /** The documentation tree as a floating panel. It is always open and hidden on narrow screens. */
 export function DocumentationNav(): ReactElement {
+  const nav = useRef<HTMLElement>(null)
+  useKeptScroll(nav)
+
   return (
-    <nav className="documentation-nav" aria-label="Documentation">
+    <nav ref={nav} className="documentation-nav" aria-label="Documentation">
       <DocumentationTree />
     </nav>
   )

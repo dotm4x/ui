@@ -177,6 +177,19 @@
     transition: grid-template-rows var(--_tree-duration) var(--_tree-easing);
   }
 
+  /* The items stagger in and out on their own, so the panel adds no blur or fade over them. */
+  .m4x-tree__branch > .m4x-collapsible__content > .m4x-collapsible__content-inner,
+  .m4x-tree__branch
+    > .m4x-collapsible__content[data-starting-style]
+    > .m4x-collapsible__content-inner,
+  .m4x-tree__branch
+    > .m4x-collapsible__content[data-ending-style]
+    > .m4x-collapsible__content-inner {
+    filter: none;
+    mask-image: none;
+    opacity: 1;
+  }
+
   .m4x-tree__item > .m4x-tooltip,
   .m4x-tree__branch > .m4x-tooltip {
     display: flex;

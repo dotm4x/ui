@@ -1,5 +1,3 @@
-'use client'
-
 import { memo, type ReactElement } from 'react'
 
 import { Settings, SignIn } from './screens/account.tsx'

@@ -129,6 +129,32 @@ export const Selection: StoryCase = {
   ),
 }
 
+export const Nested: StoryCase = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'An option can hold a group of its own. It shows under the option while the option is chosen, and keeps its choice while hidden.',
+      },
+    },
+  },
+  args: {
+    label: 'Payment',
+    defaultValue: 'card',
+  },
+  render: (args) => (
+    <RadioGroup {...args}>
+      <RadioGroupItem value="card" label="Card">
+        <RadioGroup aria-label="Card brand" defaultValue="visa">
+          <RadioGroupItem value="visa" label="Visa" />
+          <RadioGroupItem value="amex" label="Amex" />
+        </RadioGroup>
+      </RadioGroupItem>
+      <RadioGroupItem value="bank" label="Bank transfer" />
+    </RadioGroup>
+  ),
+}
+
 export const DisabledOption: StoryCase = {
   parameters: {
     docs: {

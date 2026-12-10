@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { renderToString } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 
 import { findCommand } from '../../../../source/components/fields/rich-text-editor/helpers/find-command.js'
@@ -27,6 +28,14 @@ async function insertDivider(user: ReturnType<typeof userEvent.setup>) {
 }
 
 describe('RichTextEditor', () => {
+  it('leaves the placeholder out of the server markup, so hydration matches', () => {
+    const html = renderToString(<RichTextEditor defaultValue="Hi." label="Body" />)
+
+    expect(html).not.toContain('m4x-rich-text-editor__placeholder')
+    // Nor the empty box Lexical draws around a placeholder.
+    expect(html).not.toMatch(/__content"[^>]*><\/div><div aria-hidden/)
+  })
+
   it('shows Markdown as formatted text', () => {
     render(<RichTextEditor aria-label="Body" defaultValue={markdown} />)
 

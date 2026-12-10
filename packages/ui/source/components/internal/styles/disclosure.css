@@ -1,0 +1,63 @@
+@layer m4x {
+  /* The height follows the content with no measuring: the row goes from 0 to its own size. A
+     closing panel leaves faster than it opens, so each state carries its own timing. */
+  .m4x-disclosure-panel {
+    --_disclosure-duration: var(--m4x-duration-exit);
+    --_disclosure-easing: var(--m4x-easing-emphasized-accelerate);
+
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--_disclosure-duration) var(--_disclosure-easing);
+  }
+
+  .m4x-disclosure-panel[hidden] {
+    display: none;
+  }
+
+  .m4x-disclosure-panel[data-open] {
+    --_disclosure-duration: var(--m4x-duration-enter);
+    --_disclosure-easing: var(--m4x-easing-emphasized-decelerate);
+
+    grid-template-rows: 1fr;
+  }
+
+  .m4x-disclosure-panel[data-starting-style],
+  .m4x-disclosure-panel[data-ending-style] {
+    grid-template-rows: 0fr;
+  }
+
+  /* The mask fades the bottom edge. At rest it reaches past the box, so nothing shows; while the
+     panel moves it ends at the edge. Its size can be transitioned, its image cannot. */
+  .m4x-disclosure-content {
+    min-height: 0;
+    overflow: hidden;
+    mask-image: linear-gradient(to bottom, #000 calc(100% - var(--m4x-spacing-4)), transparent);
+    mask-size: 100% calc(100% + var(--m4x-spacing-4));
+    mask-repeat: no-repeat;
+    transition:
+      opacity var(--_disclosure-duration) var(--_disclosure-easing),
+      filter var(--_disclosure-duration) var(--_disclosure-easing),
+      mask-size var(--_disclosure-duration) var(--_disclosure-easing);
+  }
+
+  /* The content comes out of a blur, and its edge is faded at the start and the end of a move. */
+  .m4x-disclosure-panel[data-starting-style] > .m4x-disclosure-content,
+  .m4x-disclosure-panel[data-ending-style] > .m4x-disclosure-content {
+    filter: blur(var(--m4x-blur-subtle));
+    mask-size: 100% 100%;
+    opacity: 0;
+  }
+
+  /* The height changes at once. The fade stays, as it is how the change is noticed. */
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-disclosure-panel {
+      transition: none;
+    }
+
+    .m4x-disclosure-content {
+      filter: none;
+      mask-image: none;
+      transition: opacity var(--m4x-duration-base) var(--m4x-easing-standard);
+    }
+  }
+}

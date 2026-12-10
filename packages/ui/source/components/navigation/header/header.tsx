@@ -7,7 +7,15 @@ import type { HeaderProps } from './types.js'
 
 import './header.css'
 
-export type { HeaderMode, HeaderNavigationMenuProps, HeaderProps } from './types.js'
+export type {
+  HeaderBlur,
+  HeaderElevation,
+  HeaderMode,
+  HeaderNavigationMenuProps,
+  HeaderProps,
+  HeaderRadius,
+  HeaderSurface,
+} from './types.js'
 
 export interface HeaderComponent extends React.ForwardRefExoticComponent<
   HeaderProps & React.RefAttributes<HTMLElement>
@@ -21,7 +29,7 @@ export interface HeaderComponent extends React.ForwardRefExoticComponent<
 }
 
 const HeaderRoot = forwardRef<HTMLElement, HeaderProps>(function Header(
-  { mode = 'normal', children, className, ...props },
+  { mode = 'normal', surface, blur, elevation, radius, children, className, ...props },
   ref,
 ) {
   const elementRef = useRef<HTMLElement | null>(null)
@@ -49,6 +57,10 @@ const HeaderRoot = forwardRef<HTMLElement, HeaderProps>(function Header(
   const classes = [
     'm4x-header',
     `m4x-header--${mode}`,
+    surface && `m4x-header--surface-${surface}`,
+    blur && `m4x-header--blur-${blur}`,
+    elevation && `m4x-header--elevation-${elevation}`,
+    radius && `m4x-header--radius-${radius}`,
     dynamicState && `m4x-header--${state}`,
     expanded && 'm4x-header--expanded',
     className,

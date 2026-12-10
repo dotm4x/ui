@@ -1,5 +1,3 @@
-'use client'
-
 import { CodeBlock } from '@dotm4x/ui'
 import { type ReactElement, useState } from 'react'
 

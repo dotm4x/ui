@@ -64,6 +64,12 @@ The default. The header is part of the page and leaves with it.
 
 <Demo name="fixed" />
 
+### Floating
+
+`mode="floating"` makes the header a centered pill that stays at the top. Its menu panel grows out of its bottom edge. Set the appearance with `surface`, `blur`, `elevation`, and `radius`: `glass` is translucent and blurs what is behind it.
+
+<Demo name="floating" />
+
 ### Dynamic
 
 `mode="dynamic"` keeps it pinned, gives it a surface once the page moves, hides it on the way down, and brings it back on the way up.
@@ -77,6 +83,14 @@ The default. The header is part of the page and leaves with it.
 <Demo name="panels" />
 
 ## Parts
+
+### Appearance
+
+`surface` paints it as `solid`, `glass`, or `transparent`. `blur` sets the blur behind it, `elevation` the shadow under it, and `radius` its corners. Each one is a prop, so a theme changes the values behind them, not the component.
+
+### Scroll state
+
+A custom header can read the scroll state of a `dynamic` header with `useHeaderScroll(ref, enabled)`. It returns `attached`, `scrolled`, or `hidden`.
 
 ### Header
 

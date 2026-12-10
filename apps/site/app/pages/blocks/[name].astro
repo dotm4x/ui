@@ -1,0 +1,21 @@
+---
+import { readdirSync } from 'node:fs'
+import { join } from 'node:path'
+
+import ToolIsland from '../../islands/tool-island.tsx'
+import Base from '../../layouts/base.astro'
+
+import { contentDirectory } from '#/documentation/pages.ts'
+
+export function getStaticPaths() {
+  return readdirSync(join(contentDirectory, 'blocks'), { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map(({ name }) => ({ params: { name } }))
+}
+
+const { name } = Astro.params
+---
+
+<Base title="Block">
+  <ToolIsland client:load tool="block" name={name} pathname={`/blocks/${name}`} />
+</Base>

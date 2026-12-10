@@ -1,0 +1,11 @@
+---
+import LandingIsland from '../../islands/landing-island.tsx'
+import Base from '../../layouts/base.astro'
+---
+
+<Base
+  title="Themes"
+  description="Themes for dotm4x/ui: see each on real components, take its stylesheet, or edit it."
+>
+  <LandingIsland client:load screen="themes" pathname="/themes" />
+</Base>

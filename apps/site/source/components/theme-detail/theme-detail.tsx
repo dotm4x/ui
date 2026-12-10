@@ -1,5 +1,3 @@
-'use client'
-
 import { Badge, Button, CopyButton, SegmentedControl, SquarePen, Tabs } from '@dotm4x/ui'
 import { catalog, relatedThemes } from '@dotm4x/ui-themes/options'
 import { encodeTheme, type Mode, toCss } from '@dotm4x/ui-themes/theme'
@@ -54,7 +52,7 @@ export function ThemeDetail({ name }: { name: string }): ReactElement | null {
           <Button
             render={
               <a
-                data-native
+                data-astro-reload
                 aria-label={`Customize ${theme.name}`}
                 href={sitePath(`/playground#theme=${encodeTheme(theme)}`)}
               />

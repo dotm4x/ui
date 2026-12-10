@@ -1,5 +1,3 @@
-'use client'
-
 import { createContext, type ReactElement, type ReactNode, useContext, useMemo } from 'react'
 
 import { buildNavigationTree, listNavigationLeaves } from '#/documentation/navigation.ts'

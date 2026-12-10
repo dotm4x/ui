@@ -22,10 +22,10 @@ storybook-static/
 # The files the Worker of the site serves
 .assets/
 
-# Next.js
+# Astro
+.astro/
 .next/
 out/
-next-env.d.ts
 *.tsbuildinfo
 
 # Local state of Wrangler, and the content index of the MCP server

@@ -1,9 +1,8 @@
-'use client'
-
 import { Button, SquarePen, Tabs, Tooltip } from '@dotm4x/ui'
 import { lazy, type ReactElement, Suspense, useMemo } from 'react'
 
 import { packCode } from '#/components/playground/share.ts'
+import { loadDemo } from '#/documentation/demo-modules.ts'
 import { sitePath } from '#/site-path.ts'
 
 import { HighlightedCode } from './highlighted-code.tsx'
@@ -20,16 +19,7 @@ export function DemoView({
   name: string
   source: string
 }): ReactElement {
-  const Example = useMemo(
-    () =>
-      // The root page has no folder of its own, and the bundler needs a path for each case.
-      lazy(() =>
-        directory
-          ? import(`../../../documentation/content/${directory}/demos/${file}`)
-          : import(`../../../documentation/content/demos/${file}`),
-      ),
-    [directory, file],
-  )
+  const Example = useMemo(() => lazy(() => loadDemo(directory, file)), [directory, file])
 
   return (
     <Tabs defaultValue="preview" className="documentation-demo">

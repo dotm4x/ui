@@ -353,3 +353,102 @@ describe('RadioGroup', () => {
     expect(RadioGroup.Item).toBe(RadioGroupItem)
   })
 })
+
+describe('RadioGroup nesting', () => {
+  function renderNested(outerValue?: string) {
+    return render(
+      <RadioGroup aria-label="Payment" defaultValue={outerValue}>
+        <RadioGroupItem value="card" label="Card">
+          <RadioGroup aria-label="Card brand" defaultValue="visa">
+            <RadioGroupItem value="visa" label="Visa" />
+            <RadioGroupItem value="amex" label="Amex" />
+          </RadioGroup>
+        </RadioGroupItem>
+        <RadioGroupItem value="bank" label="Bank" />
+      </RadioGroup>,
+    )
+  }
+
+  it('hides and disables the nested options until its option is chosen', () => {
+    renderNested('bank')
+
+    const visa = screen.getByRole('radio', { name: 'Visa', hidden: true })
+    const nested = visa.closest('fieldset.m4x-radio-group__nested')
+    expect(nested).toHaveAttribute('inert')
+    expect(visa).toBeDisabled()
+  })
+
+  it('shows and enables the nested options when its option is chosen', async () => {
+    const user = userEvent.setup()
+    renderNested('bank')
+
+    await user.click(screen.getByRole('radio', { name: 'Card' }))
+
+    expect(screen.getByRole('radio', { name: 'Visa' })).toBeEnabled()
+    expect(screen.getByRole('radio', { name: 'Visa' })).toBeVisible()
+  })
+
+  it('keeps the nested choice apart from the outer one and across a deselect', async () => {
+    const user = userEvent.setup()
+    renderNested('card')
+
+    await user.click(screen.getByRole('radio', { name: 'Amex' }))
+    expect(screen.getByRole('radio', { name: 'Card' })).toBeChecked()
+    expect(screen.getByRole('radio', { name: 'Amex' })).toBeChecked()
+
+    await user.click(screen.getByRole('radio', { name: 'Bank' }))
+    await user.click(screen.getByRole('radio', { name: 'Card' }))
+    expect(screen.getByRole('radio', { name: 'Amex' })).toBeChecked()
+  })
+
+  it('Home inside the nested group selects its first option, and the outer group ignores it', () => {
+    renderNested('card')
+
+    const amex = screen.getByRole('radio', { name: 'Amex' })
+    amex.focus()
+    fireEvent.keyDown(amex, { key: 'Home' })
+
+    expect(screen.getByRole('radio', { name: 'Visa' })).toBeChecked()
+    expect(screen.getByRole('radio', { name: 'Card' })).toBeChecked()
+    expect(screen.getByRole('radio', { name: 'Bank' })).not.toBeChecked()
+  })
+
+  it('End in the outer group selects its last own option, not a nested one', () => {
+    renderNested('card')
+
+    const card = screen.getByRole('radio', { name: 'Card' })
+    card.focus()
+    fireEvent.keyDown(card, { key: 'End' })
+
+    expect(screen.getByRole('radio', { name: 'Bank' })).toBeChecked()
+    // The nested choice is kept while its option is not chosen.
+    expect(screen.getByRole('radio', { name: 'Visa', hidden: true })).toBeChecked()
+  })
+
+  it('leaves the choices of a hidden option out of the form', () => {
+    const { container } = render(
+      <form>
+        <RadioGroup aria-label="Payment" name="payment" defaultValue="card">
+          <RadioGroupItem value="card" label="Card">
+            <RadioGroup aria-label="Card brand" name="brand" defaultValue="visa">
+              <RadioGroupItem value="visa" label="Visa" />
+              <RadioGroupItem value="amex" label="Amex" />
+            </RadioGroup>
+          </RadioGroupItem>
+          <RadioGroupItem value="bank" label="Bank" />
+        </RadioGroup>
+      </form>,
+    )
+    const form = container.querySelector('form')
+    if (!form) {
+      throw new Error('Expected the test to render a form.')
+    }
+
+    expect(new FormData(form).getAll('brand')).toEqual(['visa'])
+
+    fireEvent.click(screen.getByRole('radio', { name: 'Bank' }))
+
+    expect(new FormData(form).getAll('brand')).toEqual([])
+    expect(new FormData(form).getAll('payment')).toEqual(['bank'])
+  })
+})

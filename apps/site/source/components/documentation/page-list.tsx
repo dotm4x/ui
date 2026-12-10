@@ -1,5 +1,3 @@
-'use client'
-
 import { ChoiceGrid } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 

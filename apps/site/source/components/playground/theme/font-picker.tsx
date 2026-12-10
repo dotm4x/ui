@@ -1,5 +1,3 @@
-'use client'
-
 import { Combobox } from '@dotm4x/ui'
 import { googleFamily, googleFontValue } from '@dotm4x/ui-themes/google-fonts'
 import { type ReactElement, useEffect, useState } from 'react'

@@ -1,12 +1,10 @@
-'use client'
-
 import { Command, type IconComponent, iconMetadata, Shortcut } from '@dotm4x/ui'
 import * as iconSet from '@dotm4x/ui/icons'
-import { useRouter } from 'next/navigation'
 import { type ReactElement, type ReactNode, useEffect, useMemo, useState } from 'react'
 
 import { renderSidebarIcon } from '#/documentation/icons.tsx'
 import type { SearchGroup } from '#/documentation/search-entries.ts'
+import { navigate } from '#/router.tsx'
 import { sitePath } from '#/site-path.ts'
 
 import './site-search.css'
@@ -19,7 +17,6 @@ export function SearchDialog({
   open: boolean
   onOpenChange: (open: boolean) => void
 }): ReactElement {
-  const router = useRouter()
   const [groups, setGroups] = useState<SearchGroup[]>([])
 
   useEffect(() => {
@@ -62,11 +59,11 @@ export function SearchDialog({
         icon: render(group.label, entry.icon),
         onSelect: () => {
           onOpenChange(false)
-          router.push(entry.href)
+          navigate(entry.href)
         },
       })),
     }))
-  }, [groups, onOpenChange, router])
+  }, [groups, onOpenChange])
 
   return (
     <Command.Dialog

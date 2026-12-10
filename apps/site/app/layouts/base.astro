@@ -1,0 +1,56 @@
+---
+import { ClientRouter } from 'astro:transitions'
+
+import { modeScript } from '#/components/mode/mode-script.ts'
+import { siteUrl } from '#/documentation/site-url.ts'
+import { appPath, sitePath } from '#/site-path.ts'
+
+interface Props {
+  title?: string | undefined
+  /** Uses the title as it is, without the name of the site after it. */
+  absoluteTitle?: boolean
+  description?: string | undefined
+  robots?: string | undefined
+}
+
+const fallback = 'dotm4x/ui: A design system you can make your own.'
+const {
+  title,
+  absoluteTitle = false,
+  description = 'Components, motion, themes, and illustrations for every state.',
+  robots,
+} = Astro.props
+const fullTitle = title ? (absoluteTitle ? title : `${title} · dotm4x/ui`) : fallback
+const path = (appPath(Astro.url.pathname) ?? '/').replace(/\.html$/, '').replace(/\/index$/, '/')
+const canonical = `${siteUrl}${path === '/' ? '' : path}`
+const image = `${siteUrl}/opengraph-image.png`
+// The mode sits on the root element, which a client-side move replaces.
+const afterSwap = `document.addEventListener('astro:after-swap', () => {${modeScript}})`
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {robots && <meta name="robots" content={robots} />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={sitePath('/favicon.ico')} sizes="32x32" />
+    <link rel="icon" href={sitePath('/icon.svg')} type="image/svg+xml" />
+    <meta property="og:site_name" content="dotm4x/ui" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content="dotm4x/ui: A design system you can make your own." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline set:html={modeScript} />
+    <script is:inline set:html={afterSwap} />
+    <ClientRouter />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

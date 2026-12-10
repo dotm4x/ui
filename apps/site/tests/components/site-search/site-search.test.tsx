@@ -4,7 +4,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 
 import { SiteSearch } from '#/components/site-search/index.ts'
 
-vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }))
+vi.mock('#/router.tsx', () => ({ navigate: vi.fn() }))
 
 afterEach(() => {
   cleanup()

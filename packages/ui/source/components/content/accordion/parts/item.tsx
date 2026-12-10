@@ -4,6 +4,8 @@ import type { ReactElement } from 'react'
 import { ChevronDown } from '../../../../icons/index.js'
 import type { AccordionItemProps } from '../types.js'
 
+import '../../../internal/styles/disclosure.css'
+
 export function AccordionItem({
   children,
   className,
@@ -25,8 +27,12 @@ export function AccordionItem({
           <ChevronDown className="m4x-accordion__chevron" aria-hidden="true" />
         </BaseAccordion.Trigger>
       </BaseAccordion.Header>
-      <BaseAccordion.Panel className="m4x-accordion__panel" role="group" keepMounted>
-        <div className="m4x-accordion__content">
+      <BaseAccordion.Panel
+        className="m4x-accordion__panel m4x-disclosure-panel"
+        role="group"
+        keepMounted
+      >
+        <div className="m4x-accordion__content m4x-disclosure-content">
           <div className="m4x-accordion__content-inner">{children}</div>
         </div>
       </BaseAccordion.Panel>

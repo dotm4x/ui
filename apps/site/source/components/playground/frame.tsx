@@ -1,5 +1,3 @@
-'use client'
-
 import { InfiniteCanvas } from '@dotm4x/ui'
 import {
   Component,

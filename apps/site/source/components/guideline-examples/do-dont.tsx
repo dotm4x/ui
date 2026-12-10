@@ -1,5 +1,3 @@
-'use client'
-
 import { Check, X } from '@dotm4x/ui'
 import { type ReactElement, Suspense } from 'react'
 

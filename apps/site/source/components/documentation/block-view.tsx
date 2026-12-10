@@ -1,13 +1,10 @@
-'use client'
-
 import { type CSSProperties, lazy, type ReactElement, Suspense, useMemo } from 'react'
+
+import { loadDemo } from '#/documentation/demo-modules.ts'
 
 /** A block alone on the page, at the height of the window. */
 export function BlockView({ name }: { name: string }): ReactElement {
-  const Block = useMemo(
-    () => lazy(() => import(`../../../documentation/content/blocks/${name}/demos/default.tsx`)),
-    [name],
-  )
+  const Block = useMemo(() => lazy(() => loadDemo(`blocks/${name}`, 'default.tsx')), [name])
 
   return (
     <main
