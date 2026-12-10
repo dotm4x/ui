@@ -8,7 +8,7 @@ export default function Disabled() {
           Orders ship within two business days.
         </Accordion.Item>
         <Accordion.Item value="returns" title="Returns" disabled>
-          You can return an item within thirty days.
+          Items can be returned within thirty days.
         </Accordion.Item>
       </Accordion>
     </div>

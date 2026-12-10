@@ -1,4 +1,4 @@
-import { Calendar } from '@dotm4x/ui'
+import { Calendar, Paragraph } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Controlled() {
@@ -12,7 +12,7 @@ export default function Controlled() {
         defaultMonth={new Date(2025, 2, 1)}
         locale="en-US"
       />
-      <p>{date ? date.toDateString() : 'No date selected.'}</p>
+      <Paragraph>{date ? date.toDateString() : 'No date selected.'}</Paragraph>
     </>
   )
 }

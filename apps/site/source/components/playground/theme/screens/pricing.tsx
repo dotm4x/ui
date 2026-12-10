@@ -1,4 +1,4 @@
-import { Button, Check, Heading, Paragraph, Switch } from '@dotm4x/ui'
+import { Button, Check, Grid, Heading, Inline, Paragraph, Stack, Switch } from '@dotm4x/ui'
 import { type ReactElement, useState } from 'react'
 
 const plans = [
@@ -32,8 +32,8 @@ export function Pricing(): ReactElement {
   const [yearly, setYearly] = useState(true)
 
   return (
-    <div className="screen screen-pricing">
-      <header className="screen-bar">
+    <Stack className="screen screen-pricing" gap={8}>
+      <Inline justify="between" render={<header />}>
         <Heading>Pricing</Heading>
         <Switch
           checked={yearly}
@@ -42,10 +42,10 @@ export function Pricing(): ReactElement {
             setYearly(event.target.checked)
           }}
         />
-      </header>
-      <div className="screen-plans">
+      </Inline>
+      <Grid className="screen-plans" minItemWidth="11rem" gap={0}>
         {plans.map((plan) => (
-          <section key={plan.name} data-featured={plan.name === 'Business'}>
+          <Stack key={plan.name} render={<section data-featured={plan.name === 'Business'} />}>
             <Heading level={3}>{plan.name}</Heading>
             <Paragraph>
               {plan.price === null ? (
@@ -59,20 +59,20 @@ export function Pricing(): ReactElement {
                 </>
               )}
             </Paragraph>
-            <ul>
+            <Stack gap={2} justify="start" render={<ul />}>
               {plan.features.map((feature) => (
-                <li key={feature}>
+                <Inline key={feature} wrap={false} align="stretch" render={<li />}>
                   <Check />
                   {feature}
-                </li>
+                </Inline>
               ))}
-            </ul>
+            </Stack>
             <Button variant={plan.name === 'Business' ? 'primary' : 'outline'}>
               {plan.action}
             </Button>
-          </section>
+          </Stack>
         ))}
-      </div>
-    </div>
+      </Grid>
+    </Stack>
   )
 }

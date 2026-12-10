@@ -4,7 +4,7 @@ export default function Format() {
   return (
     <DatePicker
       aria-label="Birthday"
-      placeholder="Pick your birthday"
+      placeholder="Pick a birth date"
       locale="es-ES"
       defaultValue={new Date(2025, 2, 14)}
       formatDate={(date) =>

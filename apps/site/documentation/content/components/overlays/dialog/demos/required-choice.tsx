@@ -8,7 +8,7 @@ export default function RequiredChoice() {
         <Dialog.Header>
           <Dialog.Title>Accept the terms</Dialog.Title>
           <Dialog.Description>
-            You need to choose before you continue. Pressing outside does not close this dialog.
+            Choose before continuing. Pressing outside does not close this dialog.
           </Dialog.Description>
         </Dialog.Header>
         <Dialog.Footer>

@@ -1,12 +1,12 @@
-import { Badge, Callout, Heading, Info, Paragraph } from '@dotm4x/ui'
+import { Badge, Callout, Grid, Heading, Info, Inline, Paragraph, Stack } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 const contents = ['Introduction', 'Installation', 'Theming', 'Tokens', 'Dark mode']
 
 export function Typography(): ReactElement {
   return (
-    <div className="screen screen-docs">
-      <article>
+    <Inline className="screen screen-docs" gap={6} wrap={false} align="stretch">
+      <Stack align="start" render={<article />}>
         <Badge variant="secondary">Guide</Badge>
         <Heading level={1}>Theming</Heading>
         <Paragraph className="screen-lead">
@@ -26,23 +26,28 @@ export function Typography(): ReactElement {
           </Callout.Icon>
           <Callout.Content>Import the theme after the styles of the package.</Callout.Content>
         </Callout>
-        <Heading level={3}>What you can change</Heading>
+        <Heading level={3}>What can change</Heading>
         <ul>
           <li>Colors for each role, in both modes</li>
           <li>Font families, sizes, and weights</li>
           <li>Radii, spacing, shadows, and motion</li>
         </ul>
         <blockquote>A theme should feel like a decision, not a coat of paint.</blockquote>
-      </article>
-      <nav aria-label="On this page" className="screen-side">
+      </Stack>
+      <Stack
+        className="screen-side"
+        gap={1}
+        justify="start"
+        render={<nav aria-label="On this page" />}
+      >
         <strong>On this page</strong>
         {contents.map((item, index) => (
           <span key={item} data-active={index === 2}>
             {item}
           </span>
         ))}
-      </nav>
-    </div>
+      </Stack>
+    </Inline>
   )
 }
 
@@ -75,13 +80,13 @@ const groups = [
 
 export function Colors(): ReactElement {
   return (
-    <div className="screen screen-stack">
+    <Stack className="screen screen-stack" gap={3} justify="start">
       {groups.map(([title, roles]) => (
-        <section key={title} className="screen-stack">
+        <Stack key={title} className="screen-stack" gap={3} justify="start" render={<section />}>
           <Heading>{title}</Heading>
-          <ul className="screen-palette">
+          <Grid className="screen-palette" minItemWidth="10rem" gap={3} render={<ul />}>
             {roles.map(([back, front]) => (
-              <li key={back}>
+              <Stack key={back} gap={1} render={<li />}>
                 <div
                   style={{
                     background: `var(--m4x-color-${back})`,
@@ -92,12 +97,12 @@ export function Colors(): ReactElement {
                 </div>
                 <strong>{back}</strong>
                 <small className="screen-muted">with {front}</small>
-              </li>
+              </Stack>
             ))}
-          </ul>
-        </section>
+          </Grid>
+        </Stack>
       ))}
-      <section className="screen-stack">
+      <Stack className="screen-stack" gap={3} justify="start" render={<section />}>
         <Heading>Charts</Heading>
         <div className="screen-ramp">
           {['primary', 'chart-2', 'chart-3', 'chart-4', 'chart-5', 'chart-6'].map((name) => (
@@ -106,7 +111,7 @@ export function Colors(): ReactElement {
             </span>
           ))}
         </div>
-      </section>
-    </div>
+      </Stack>
+    </Stack>
   )
 }

@@ -1,4 +1,15 @@
-import { Avatar, Badge, Bell, Button, Plus, Progress, SearchField } from '@dotm4x/ui'
+import {
+  Avatar,
+  Badge,
+  Bell,
+  Button,
+  Grid,
+  Inline,
+  Plus,
+  Progress,
+  SearchField,
+  Stack,
+} from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import { Panel } from './parts.tsx'
@@ -20,53 +31,58 @@ const projects = [
 
 export function Projects(): ReactElement {
   return (
-    <div className="screen screen-app">
-      <nav aria-label="Example sections" className="screen-side">
+    <Inline className="screen screen-app" gap={0} wrap={false} align="stretch">
+      <Stack
+        className="screen-side"
+        gap={1}
+        justify="start"
+        render={<nav aria-label="Example sections" />}
+      >
         <strong>Acme team</strong>
         {sections.map((section, index) => (
           <span key={section} data-active={index === 0}>
             {section}
           </span>
         ))}
-      </nav>
-      <div className="screen-main">
-        <div className="screen-bar">
+      </Stack>
+      <Stack className="screen-main" justify="start">
+        <Inline justify="between">
           <SearchField aria-label="Search projects" placeholder="Search projects" />
           <Button size="small">
             <Plus />
             New project
           </Button>
-        </div>
-        <div className="screen-split">
-          <div className="screen-stack">
+        </Inline>
+        <Grid className="screen-split" gap={5}>
+          <Stack className="screen-stack" gap={3} justify="start">
             <strong>Usage</strong>
             <Panel>
               <span className="screen-muted">Last 30 days</span>
               {usage.map(([label, amount, percent]) => (
-                <div key={label} className="screen-stack">
-                  <div className="screen-bar">
+                <Stack key={label} className="screen-stack" gap={3} justify="start">
+                  <Inline justify="between">
                     <span>{label}</span>
                     <small className="screen-muted">{amount}</small>
-                  </div>
+                  </Inline>
                   <Progress aria-label={label} value={percent} />
-                </div>
+                </Stack>
               ))}
             </Panel>
             <strong>Alerts</strong>
             <Panel className="screen-empty">
               <Bell />
-              <span className="screen-muted">Get told when errors spike across your projects.</span>
+              <span className="screen-muted">Alerts when errors spike across projects.</span>
               <Button size="small" variant="outline">
                 Turn on alerts
               </Button>
             </Panel>
-          </div>
-          <div className="screen-stack">
+          </Stack>
+          <Stack className="screen-stack" gap={3} justify="start">
             <strong>Projects</strong>
             {projects.map(([name, domain, commit, state, initials]) => (
               <Panel key={name}>
-                <div className="screen-bar">
-                  <div className="screen-row">
+                <Inline justify="between">
+                  <Inline wrap={false}>
                     <Avatar>
                       <Avatar.Fallback>{initials}</Avatar.Fallback>
                     </Avatar>
@@ -74,15 +90,15 @@ export function Projects(): ReactElement {
                       <strong>{name}</strong>
                       <div className="screen-muted">{domain}</div>
                     </div>
-                  </div>
+                  </Inline>
                   <Badge variant={state === 'Failed' ? 'danger' : 'secondary'}>{state}</Badge>
-                </div>
+                </Inline>
                 <small className="screen-muted">{commit}</small>
               </Panel>
             ))}
-          </div>
-        </div>
-      </div>
-    </div>
+          </Stack>
+        </Grid>
+      </Stack>
+    </Inline>
   )
 }

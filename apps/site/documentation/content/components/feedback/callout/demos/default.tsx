@@ -1,4 +1,4 @@
-import { Callout, Info } from '@dotm4x/ui'
+import { Callout, Info, Paragraph } from '@dotm4x/ui'
 
 export default function Default() {
   return (
@@ -8,7 +8,7 @@ export default function Default() {
       </Callout.Icon>
       <Callout.Content>
         <Callout.Title>Workspace settings changed</Callout.Title>
-        <p>Changes apply to every project in this workspace.</p>
+        <Paragraph>Changes apply to every project in this workspace.</Paragraph>
       </Callout.Content>
     </Callout>
   )

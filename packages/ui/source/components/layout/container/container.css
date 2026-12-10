@@ -7,19 +7,19 @@
   }
 
   :where(.m4x-container--small) {
-    max-inline-size: 40rem;
+    max-inline-size: var(--m4x-container-small);
   }
 
   :where(.m4x-container--medium) {
-    max-inline-size: 48rem;
+    max-inline-size: var(--m4x-container-medium);
   }
 
   :where(.m4x-container--large) {
-    max-inline-size: 64rem;
+    max-inline-size: var(--m4x-container-large);
   }
 
   :where(.m4x-container--extra-large) {
-    max-inline-size: 90rem;
+    max-inline-size: var(--m4x-container-extra-large);
   }
 
   :where(.m4x-container--full) {

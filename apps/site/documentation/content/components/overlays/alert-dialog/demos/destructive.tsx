@@ -8,9 +8,9 @@ export default function Destructive() {
       </AlertDialog.Trigger>
       <AlertDialog.Content>
         <AlertDialog.Header>
-          <AlertDialog.Title>Delete your account?</AlertDialog.Title>
+          <AlertDialog.Title>Delete this account?</AlertDialog.Title>
           <AlertDialog.Description>
-            Your projects and your history are deleted for good. This cannot be undone.
+            Projects and history are deleted for good. This cannot be undone.
           </AlertDialog.Description>
         </AlertDialog.Header>
         <AlertDialog.Footer>

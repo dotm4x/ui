@@ -1,4 +1,4 @@
-import { ColorPanel } from '@dotm4x/ui'
+import { ColorPanel, Stack } from '@dotm4x/ui'
 
 const colors = [
   '#ef4444',
@@ -14,10 +14,10 @@ const colors = [
 export default function Swatches() {
   return (
     <ColorPanel defaultValue="#2563eb">
-      <div style={{ display: 'grid', gap: '1rem', width: '16rem' }}>
+      <Stack style={{ width: '16rem' }}>
         <ColorPanel.Swatches colors={colors} />
         <ColorPanel.Input label="Color" />
-      </div>
+      </Stack>
     </ColorPanel>
   )
 }

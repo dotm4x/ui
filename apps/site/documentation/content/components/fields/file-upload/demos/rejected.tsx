@@ -1,11 +1,11 @@
-import { FileUpload } from '@dotm4x/ui'
+import { FileUpload, Paragraph, Stack } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Demo() {
   const [rejected, setRejected] = useState(0)
 
   return (
-    <div style={{ display: 'grid', gap: 'var(--m4x-spacing-4)', width: 'min(100%, 22rem)' }}>
+    <Stack style={{ width: 'min(100%, 22rem)' }}>
       <FileUpload
         maxFileSize={1_000_000}
         minFileSize={1000}
@@ -15,13 +15,13 @@ export default function Demo() {
         }}
       >
         <FileUpload.Dropzone>
-          <p>Between 1 KB and 1 MB.</p>
+          <Paragraph>Between 1 KB and 1 MB.</Paragraph>
           <FileUpload.Trigger>Choose a file</FileUpload.Trigger>
         </FileUpload.Dropzone>
         <FileUpload.List />
         <FileUpload.Rejections />
       </FileUpload>
       <output>Refused: {rejected}</output>
-    </div>
+    </Stack>
   )
 }

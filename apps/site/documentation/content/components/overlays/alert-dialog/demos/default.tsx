@@ -10,7 +10,7 @@ export default function Default() {
         <AlertDialog.Header>
           <AlertDialog.Title>Sign out?</AlertDialog.Title>
           <AlertDialog.Description>
-            You will need to sign in again to see your projects.
+            Signing in again is needed to see the projects.
           </AlertDialog.Description>
         </AlertDialog.Header>
         <AlertDialog.Footer>

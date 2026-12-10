@@ -1,4 +1,4 @@
-import { Button, ColorPanel, Popover } from '@dotm4x/ui'
+import { Button, ColorPanel, Inline, Popover, Stack } from '@dotm4x/ui'
 
 export default function PopoverDemo() {
   return (
@@ -11,14 +11,14 @@ export default function PopoverDemo() {
           </Button>
         </Popover.Trigger>
         <Popover.Content align="start">
-          <div style={{ display: 'grid', gap: '1rem' }}>
+          <Stack>
             <ColorPanel.Area />
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <Inline>
               <ColorPanel.EyeDropper />
               <ColorPanel.Slider channel="hue" />
-            </div>
+            </Inline>
             <ColorPanel.Input label="Color" />
-          </div>
+          </Stack>
         </Popover.Content>
       </Popover>
     </ColorPanel>

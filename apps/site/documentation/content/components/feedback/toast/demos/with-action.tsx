@@ -7,7 +7,7 @@ export default function WithAction() {
         onClick={() =>
           toast({
             title: 'Message deleted',
-            description: 'You can bring it back.',
+            description: 'It can be restored.',
             action: { label: 'Undo', onClick: () => toast.success('Message restored.') },
           })
         }

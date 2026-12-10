@@ -1,4 +1,4 @@
-import { CreditCard, type CreditCardBrand } from '@dotm4x/ui'
+import { CreditCard, type CreditCardBrand, Inline } from '@dotm4x/ui'
 
 const brands: readonly CreditCardBrand[] = [
   'visa',
@@ -14,10 +14,10 @@ const brands: readonly CreditCardBrand[] = [
 
 export default function Networks() {
   return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
+    <Inline gap={4}>
       {brands.map((brand) => (
         <CreditCard key={brand} brand={brand} size="small" contactless={false} />
       ))}
-    </div>
+    </Inline>
   )
 }

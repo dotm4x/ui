@@ -1,4 +1,4 @@
-import { SegmentedControl } from '@dotm4x/ui'
+import { Paragraph, SegmentedControl } from '@dotm4x/ui'
 import { useState } from 'react'
 
 type View = 'list' | 'board'
@@ -12,7 +12,7 @@ export default function Controlled() {
         <SegmentedControl.Item value="list">List</SegmentedControl.Item>
         <SegmentedControl.Item value="board">Board</SegmentedControl.Item>
       </SegmentedControl>
-      <p>Showing the {view} view.</p>
+      <Paragraph>Showing the {view} view.</Paragraph>
     </>
   )
 }

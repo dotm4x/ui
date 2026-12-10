@@ -4,7 +4,7 @@ export default function Disabled() {
   return (
     <>
       <Checkbox label="Unavailable" disabled />
-      <Checkbox label="Required by your plan" disabled defaultChecked />
+      <Checkbox label="Required by the plan" disabled defaultChecked />
     </>
   )
 }

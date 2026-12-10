@@ -1,4 +1,4 @@
-import { Select } from '@dotm4x/ui'
+import { Paragraph, Select } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Controlled() {
@@ -20,7 +20,7 @@ export default function Controlled() {
           </Select.List>
         </Select.Content>
       </Select>
-      <p>Selected: {value ?? 'none'}</p>
+      <Paragraph>Selected: {value ?? 'none'}</Paragraph>
     </>
   )
 }

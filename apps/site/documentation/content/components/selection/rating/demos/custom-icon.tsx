@@ -9,5 +9,5 @@ function Heart() {
 }
 
 export default function CustomIcon() {
-  return <Rating label="How much did you like it?" defaultValue={3} icon={<Heart />} />
+  return <Rating label="Rate this item" defaultValue={3} icon={<Heart />} />
 }

@@ -2,11 +2,14 @@ import {
   Badge,
   Button,
   ColorSwatch,
+  Grid,
   Heading,
+  Inline,
   Paragraph,
   Search,
   SegmentedControl,
   ShoppingCart,
+  Stack,
 } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
@@ -21,9 +24,9 @@ const products = [
 
 export function Store(): ReactElement {
   return (
-    <div className="screen screen-store">
+    <Stack className="screen screen-store">
       <Paragraph className="screen-notice">Free shipping on orders over $100</Paragraph>
-      <header className="screen-bar">
+      <Inline justify="between" render={<header />}>
         <strong className="screen-brand">fieldwork</strong>
         <SegmentedControl aria-label="Department" defaultValue="all" size="small">
           {[
@@ -36,49 +39,49 @@ export function Store(): ReactElement {
             </SegmentedControl.Item>
           ))}
         </SegmentedControl>
-        <div className="screen-row">
+        <Inline wrap={false}>
           <Button aria-label="Search" size="icon-small" variant="ghost">
             <Search />
           </Button>
           <Button aria-label="Cart" size="icon-small" variant="ghost">
             <ShoppingCart />
           </Button>
-        </div>
-      </header>
-      <div className="screen-hero">
+        </Inline>
+      </Inline>
+      <Stack className="screen-hero" gap={3} align="start" justify="end">
         <Heading>Everyday shoes</Heading>
         <Paragraph>Light, breathable, and ready for wherever the day goes.</Paragraph>
         <Button>Shop the collection</Button>
-      </div>
-      <div className="screen-bar">
+      </Stack>
+      <Inline justify="between">
         <span className="screen-muted">{products.length} products</span>
         <Button size="small" variant="outline">
           Featured
         </Button>
-      </div>
-      <ul className="screen-products">
+      </Inline>
+      <Grid minItemWidth="13rem" gap={5} render={<ul />}>
         {products.map(([name, color, price, tag, swatches]) => (
-          <li key={name}>
+          <Stack key={name} gap={1} render={<li />}>
             <div className="screen-photo" style={{ color: swatches[0] }}>
               {tag && <Badge variant="secondary">{tag}</Badge>}
               <span aria-hidden="true" />
             </div>
             <strong>{name}</strong>
             <span className="screen-muted">{color}</span>
-            <div className="screen-bar">
+            <Inline justify="between">
               <span>${price}</span>
               <Button size="small" variant="ghost">
                 Quick add
               </Button>
-            </div>
-            <div className="screen-row">
+            </Inline>
+            <Inline wrap={false}>
               {swatches.map((swatch) => (
                 <ColorSwatch key={swatch} color={swatch} label={swatch} size="small" />
               ))}
-            </div>
-          </li>
+            </Inline>
+          </Stack>
         ))}
-      </ul>
-    </div>
+      </Grid>
+    </Stack>
   )
 }

@@ -1,20 +1,21 @@
-import { CursorCard } from '@dotm4x/ui'
-
-const zone = {
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  height: '10rem',
-  border: 'var(--m4x-border-width) dashed var(--m4x-color-border-strong)',
-  borderRadius: 'var(--m4x-radius-lg)',
-  color: 'var(--m4x-color-text-muted)',
-}
+import { CursorCard, Inline } from '@dotm4x/ui'
 
 export default function Default() {
   return (
     <CursorCard>
       <CursorCard.Zone>
-        <div style={zone}>Move the cursor here</div>
+        <Inline
+          style={{
+            height: '10rem',
+            border: 'var(--m4x-border-width) dashed var(--m4x-color-border-strong)',
+            borderRadius: 'var(--m4x-radius-lg)',
+            color: 'var(--m4x-color-text-muted)',
+          }}
+          gap={0}
+          justify="center"
+        >
+          Move the cursor here
+        </Inline>
       </CursorCard.Zone>
       <CursorCard.Content>
         {({ x, y }) => `x ${String(Math.round(x))}, y ${String(Math.round(y))}`}

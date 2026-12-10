@@ -1,4 +1,4 @@
-import { Button, Stepper } from '@dotm4x/ui'
+import { Button, Inline, Stack, Stepper } from '@dotm4x/ui'
 import { useState } from 'react'
 
 const panel = {
@@ -11,7 +11,7 @@ export default function Interactive() {
   const [step, setStep] = useState(1)
 
   return (
-    <div style={{ display: 'grid', gap: '1.5rem' }}>
+    <Stack gap={6}>
       <Stepper value={step} onValueChange={setStep}>
         <Stepper.List aria-label="Account setup">
           <Stepper.Item value={1}>
@@ -28,16 +28,16 @@ export default function Interactive() {
           </Stepper.Item>
         </Stepper.List>
         <Stepper.Panel value={1} style={panel}>
-          Create your account and verify your email.
+          Create an account and verify the email.
         </Stepper.Panel>
         <Stepper.Panel value={2} style={panel}>
           Tell us a little about yourself.
         </Stepper.Panel>
         <Stepper.Panel value={3} style={panel}>
-          Check your details before you finish.
+          Check the details before finishing.
         </Stepper.Panel>
       </Stepper>
-      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+      <Inline gap={0} justify="between">
         <Button
           variant="outline"
           disabled={step === 1}
@@ -55,7 +55,7 @@ export default function Interactive() {
         >
           Next
         </Button>
-      </div>
-    </div>
+      </Inline>
+    </Stack>
   )
 }

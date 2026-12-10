@@ -1,11 +1,11 @@
-import { Button, NumberFlow } from '@dotm4x/ui'
+import { Button, Inline, NumberFlow } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Animated() {
   const [value, setValue] = useState(1234)
 
   return (
-    <div style={{ alignItems: 'center', display: 'flex', gap: 16 }}>
+    <Inline gap={4}>
       <NumberFlow value={value} />
       <Button
         variant="outline"
@@ -15,6 +15,6 @@ export default function Animated() {
       >
         Add
       </Button>
-    </div>
+    </Inline>
   )
 }

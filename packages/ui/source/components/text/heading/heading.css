@@ -27,8 +27,8 @@
   }
 
   :where(.m4x-heading--display) {
-    font-size: clamp(2.5rem, 6.5vw, 4.5rem);
-    line-height: 1.02;
-    letter-spacing: -0.03em;
+    font-size: var(--m4x-font-size-display);
+    line-height: var(--m4x-line-height-display);
+    letter-spacing: var(--m4x-letter-spacing-display);
   }
 }

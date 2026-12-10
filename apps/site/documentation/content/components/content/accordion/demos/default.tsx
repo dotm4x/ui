@@ -8,10 +8,10 @@ export default function Default() {
           Orders ship within two business days.
         </Accordion.Item>
         <Accordion.Item value="returns" title="Returns">
-          You can return an item within thirty days.
+          Items can be returned within thirty days.
         </Accordion.Item>
         <Accordion.Item value="support" title="Support">
-          Write to us any time and we will answer.
+          Messages are answered within a day.
         </Accordion.Item>
       </Accordion>
     </div>

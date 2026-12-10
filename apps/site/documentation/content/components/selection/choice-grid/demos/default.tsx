@@ -1,4 +1,4 @@
-import { ChoiceGrid } from '@dotm4x/ui'
+import { ChoiceGrid, Stack } from '@dotm4x/ui'
 
 const layouts = [
   { value: 'list', label: 'List', columns: '1fr' },
@@ -17,14 +17,10 @@ export default function Default() {
       {layouts.map((layout) => (
         <ChoiceGrid.Item key={layout.value} value={layout.value}>
           <ChoiceGrid.Media>
-            <span
-              aria-hidden="true"
-              style={{
-                display: 'grid',
-                gridTemplateColumns: layout.columns,
-                gap: 4,
-                height: 48,
-              }}
+            <Stack
+              style={{ gridTemplateColumns: layout.columns, height: 48 }}
+              gap={1}
+              render={<span aria-hidden="true" />}
             >
               {layout.columns.split(' ').map((_, index) => (
                 <span
@@ -35,7 +31,7 @@ export default function Default() {
                   }}
                 />
               ))}
-            </span>
+            </Stack>
           </ChoiceGrid.Media>
           <ChoiceGrid.Title>{layout.label}</ChoiceGrid.Title>
         </ChoiceGrid.Item>

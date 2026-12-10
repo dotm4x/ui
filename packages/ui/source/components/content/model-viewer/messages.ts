@@ -26,7 +26,7 @@ export const messages: Messages<ModelViewerLabels> = {
     zoomOut: 'Verkleinern',
   },
   en: {
-    ar: 'View in your space',
+    ar: 'View in AR',
     collapse: 'Close full view',
     error: 'This model could not be shown.',
     expand: 'Open full view',

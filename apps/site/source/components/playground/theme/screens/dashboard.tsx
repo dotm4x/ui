@@ -1,4 +1,4 @@
-import { Badge, Button, Chart, Grid, Plus, SegmentedControl } from '@dotm4x/ui'
+import { Badge, Button, Chart, Grid, Inline, Plus, SegmentedControl, Stack } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import { money, Panel } from './parts.tsx'
@@ -30,37 +30,42 @@ const sections = ['Overview', 'Analytics', 'Customers', 'Projects', 'Team']
 
 export function Dashboard(): ReactElement {
   return (
-    <div className="screen screen-app">
-      <nav aria-label="Example sections" className="screen-side">
+    <Inline className="screen screen-app" gap={0} wrap={false} align="stretch">
+      <Stack
+        className="screen-side"
+        gap={1}
+        justify="start"
+        render={<nav aria-label="Example sections" />}
+      >
         <strong>Northwind</strong>
         {sections.map((section, index) => (
           <span key={section} data-active={index === 0}>
             {section}
           </span>
         ))}
-      </nav>
-      <div className="screen-main">
-        <header className="screen-bar">
+      </Stack>
+      <Stack className="screen-main" justify="start">
+        <Inline justify="between" render={<header />}>
           <strong>Overview</strong>
           <Button size="small">
             <Plus />
             New report
           </Button>
-        </header>
+        </Inline>
         <Grid gap={3} minItemWidth="12rem">
           {figures.map(([label, value, change, note]) => (
             <Panel key={label}>
-              <div className="screen-bar">
+              <Inline justify="between">
                 <span className="screen-muted">{label}</span>
                 <Badge variant="outline">{change}</Badge>
-              </div>
+              </Inline>
               <strong className="screen-figure">{value}</strong>
               <small className="screen-muted">{note}</small>
             </Panel>
           ))}
         </Grid>
         <Panel>
-          <div className="screen-bar">
+          <Inline justify="between">
             <strong>Total visitors</strong>
             <SegmentedControl aria-label="Period" defaultValue="quarter" size="small">
               {[
@@ -73,7 +78,7 @@ export function Dashboard(): ReactElement {
                 </SegmentedControl.Item>
               ))}
             </SegmentedControl>
-          </div>
+          </Inline>
           <Chart
             data={visitors}
             xKey="week"
@@ -114,7 +119,7 @@ export function Dashboard(): ReactElement {
             </tbody>
           </table>
         </Panel>
-      </div>
-    </div>
+      </Stack>
+    </Inline>
   )
 }

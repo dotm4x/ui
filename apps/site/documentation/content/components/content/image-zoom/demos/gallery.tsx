@@ -1,4 +1,4 @@
-import { ImageZoom } from '@dotm4x/ui'
+import { ImageZoom, Inline } from '@dotm4x/ui'
 
 const pictures = [
   {
@@ -24,7 +24,7 @@ const thumbnail = {
 
 export default function Gallery() {
   return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'flex-start' }}>
+    <Inline gap={4} align="start">
       {pictures.map((picture) => (
         <ImageZoom key={picture.alt}>
           <ImageZoom.Trigger>
@@ -33,6 +33,6 @@ export default function Gallery() {
           <ImageZoom.Content />
         </ImageZoom>
       ))}
-    </div>
+    </Inline>
   )
 }

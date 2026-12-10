@@ -3,8 +3,10 @@ import {
   Avatar,
   Button,
   Card,
+  Heading,
   Input,
   Select,
+  Stack,
   Switch,
   Tabs,
   toast,
@@ -13,7 +15,7 @@ import {
 import { type SyntheticEvent, useState } from 'react'
 
 const notifications = [
-  { label: 'Comments on your work', on: true },
+  { label: 'Comments on my work', on: true },
   { label: 'Mentions', on: true },
   { label: 'Weekly summary', on: false },
 ]
@@ -27,12 +29,6 @@ const frame = {
   overflow: 'auto',
 }
 
-const column = {
-  display: 'flex',
-  flexDirection: 'column',
-  gap: 'var(--m4x-spacing-4)',
-} as const
-
 export default function Settings() {
   const [name, setName] = useState('Ada Lovelace')
   const initials = name
@@ -43,20 +39,15 @@ export default function Settings() {
 
   function save(event: SyntheticEvent) {
     event.preventDefault()
-    toast('Your changes are saved.')
+    toast('Changes saved.')
   }
 
   return (
     <div style={frame}>
-      <div
-        style={{
-          ...column,
-          maxInlineSize: '36rem',
-          marginInline: 'auto',
-          padding: 'var(--m4x-spacing-6)',
-        }}
+      <Stack
+        style={{ maxInlineSize: '36rem', marginInline: 'auto', padding: 'var(--m4x-spacing-6)' }}
       >
-        <h3 style={{ margin: 0 }}>Settings</h3>
+        <Heading level={3}>Settings</Heading>
         <Tabs defaultValue="profile">
           <Tabs.List aria-label="Settings">
             <Tabs.Trigger value="profile">Profile</Tabs.Trigger>
@@ -67,10 +58,10 @@ export default function Settings() {
             <Card>
               <Card.Header>
                 <Card.Title>Profile</Card.Title>
-                <Card.Description>How others see you.</Card.Description>
+                <Card.Description>The public name and photo.</Card.Description>
               </Card.Header>
               <Card.Content>
-                <form onSubmit={save} style={column}>
+                <Stack render={<form onSubmit={save} />}>
                   <Avatar>
                     <Avatar.Fallback>{initials}</Avatar.Fallback>
                   </Avatar>
@@ -105,7 +96,7 @@ export default function Settings() {
                     </Select.Content>
                   </Select>
                   <Button type="submit">Save changes</Button>
-                </form>
+                </Stack>
               </Card.Content>
             </Card>
           </Tabs.Content>
@@ -113,10 +104,10 @@ export default function Settings() {
             <Card>
               <Card.Header>
                 <Card.Title>Notifications</Card.Title>
-                <Card.Description>What we send to your email.</Card.Description>
+                <Card.Description>What is sent by email.</Card.Description>
               </Card.Header>
               <Card.Content>
-                <div style={column}>
+                <Stack>
                   {notifications.map(({ label, on }) => (
                     <Switch
                       key={label}
@@ -127,7 +118,7 @@ export default function Settings() {
                       }}
                     />
                   ))}
-                </div>
+                </Stack>
               </Card.Content>
             </Card>
           </Tabs.Content>
@@ -135,7 +126,7 @@ export default function Settings() {
             <Card>
               <Card.Header>
                 <Card.Title>Delete account</Card.Title>
-                <Card.Description>Your projects and files go with it.</Card.Description>
+                <Card.Description>Projects and files are deleted with it.</Card.Description>
               </Card.Header>
               <Card.Content>
                 <AlertDialog>
@@ -144,7 +135,7 @@ export default function Settings() {
                   </AlertDialog.Trigger>
                   <AlertDialog.Content>
                     <AlertDialog.Header>
-                      <AlertDialog.Title>Delete your account?</AlertDialog.Title>
+                      <AlertDialog.Title>Delete this account?</AlertDialog.Title>
                       <AlertDialog.Description>This cannot be undone.</AlertDialog.Description>
                     </AlertDialog.Header>
                     <AlertDialog.Footer>
@@ -163,7 +154,7 @@ export default function Settings() {
             </Card>
           </Tabs.Content>
         </Tabs>
-      </div>
+      </Stack>
       <ToastProvider />
     </div>
   )

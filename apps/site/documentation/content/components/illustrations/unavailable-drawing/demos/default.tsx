@@ -6,10 +6,8 @@ export default function Default() {
       <Illustration.Media>
         <UnavailableDrawing />
       </Illustration.Media>
-      <Illustration.Title>We cannot reach the server</Illustration.Title>
-      <Illustration.Description>
-        Your changes are kept. Try again in a moment.
-      </Illustration.Description>
+      <Illustration.Title>The server cannot be reached</Illustration.Title>
+      <Illustration.Description>Changes are kept. Try again in a moment.</Illustration.Description>
     </Illustration>
   )
 }

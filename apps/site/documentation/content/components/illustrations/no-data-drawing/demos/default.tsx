@@ -7,9 +7,7 @@ export default function Default() {
         <NoDataDrawing />
       </Illustration.Media>
       <Illustration.Title>No projects yet</Illustration.Title>
-      <Illustration.Description>
-        They will show up here once you create one.
-      </Illustration.Description>
+      <Illustration.Description>They show up here once one is created.</Illustration.Description>
     </Illustration>
   )
 }

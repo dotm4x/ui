@@ -1,4 +1,4 @@
-import { Button, cropImage, type ImageCropArea, ImageCropper } from '@dotm4x/ui'
+import { Button, cropImage, type ImageCropArea, ImageCropper, Paragraph, Stack } from '@dotm4x/ui'
 import { useState } from 'react'
 
 /** Draws a landscape of three shapes, so that moving and zooming are easy to see. */
@@ -15,7 +15,7 @@ export default function Avatar() {
   const [size, setSize] = useState<number | null>(null)
 
   return (
-    <div style={{ display: 'grid', gap: 'var(--m4x-spacing-3)', width: 'min(22rem, 100%)' }}>
+    <Stack style={{ width: 'min(22rem, 100%)' }} gap={3}>
       <ImageCropper alt="Landscape" shape="circle" src={picture} onCropChange={setArea} />
       <Button
         disabled={area === null}
@@ -34,7 +34,7 @@ export default function Avatar() {
       >
         Save picture
       </Button>
-      {size !== null && <p>The file has {size} bytes.</p>}
-    </div>
+      {size !== null && <Paragraph>The file has {size} bytes.</Paragraph>}
+    </Stack>
   )
 }

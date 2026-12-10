@@ -1,11 +1,11 @@
-import { Separator } from '@dotm4x/ui'
+import { Paragraph, Separator } from '@dotm4x/ui'
 
 export default function Default() {
   return (
     <div style={{ width: 280 }}>
-      <p>Account</p>
+      <Paragraph>Account</Paragraph>
       <Separator style={{ margin: '12px 0' }} />
-      <p>Billing</p>
+      <Paragraph>Billing</Paragraph>
     </div>
   )
 }

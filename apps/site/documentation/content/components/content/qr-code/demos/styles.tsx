@@ -1,8 +1,8 @@
-import { QRCode } from '@dotm4x/ui'
+import { Inline, QRCode } from '@dotm4x/ui'
 
 export default function Demo() {
   return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--m4x-spacing-4)' }}>
+    <Inline gap={4}>
       <QRCode eyeVariant="circle" value="https://ui.dotm4x.com" variant="tiles" />
       <QRCode
         background="#ffffff"
@@ -12,6 +12,6 @@ export default function Demo() {
         value="https://ui.dotm4x.com"
         variant="square"
       />
-    </div>
+    </Inline>
   )
 }

@@ -4,7 +4,7 @@ export default function WithDescription() {
   return (
     <Switch
       label="Notifications"
-      description="Get a message when someone replies to your comment."
+      description="Send a message when someone replies to a comment."
       defaultChecked
     />
   )

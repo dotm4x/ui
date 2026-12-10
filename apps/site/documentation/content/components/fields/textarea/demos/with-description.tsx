@@ -4,7 +4,7 @@ export default function WithDescription() {
   return (
     <Textarea
       label="Bio"
-      description="A few sentences about you. It appears on your profile."
+      description="A few sentences. They appear on the profile."
       placeholder="I design and build…"
     />
   )

@@ -6,8 +6,8 @@ export default function Default() {
       <Illustration.Media>
         <SuccessDrawing />
       </Illustration.Media>
-      <Illustration.Title>Your request was sent</Illustration.Title>
-      <Illustration.Description>We will write to you when it is ready.</Illustration.Description>
+      <Illustration.Title>Request sent</Illustration.Title>
+      <Illustration.Description>An email arrives when it is ready.</Illustration.Description>
     </Illustration>
   )
 }

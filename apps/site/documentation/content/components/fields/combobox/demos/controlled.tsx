@@ -1,4 +1,4 @@
-import { Combobox } from '@dotm4x/ui'
+import { Combobox, Paragraph } from '@dotm4x/ui'
 import { useState } from 'react'
 
 const fruit = [
@@ -21,7 +21,7 @@ export default function Controlled() {
           <Combobox.List />
         </Combobox.Content>
       </Combobox>
-      <p>Selected: {value ?? 'none'}</p>
+      <Paragraph>Selected: {value ?? 'none'}</Paragraph>
     </>
   )
 }

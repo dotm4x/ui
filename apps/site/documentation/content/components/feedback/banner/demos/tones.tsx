@@ -1,13 +1,13 @@
-import { Banner, Bell } from '@dotm4x/ui'
+import { Banner, Bell, Stack } from '@dotm4x/ui'
 
 export default function Demo() {
   return (
-    <div style={{ display: 'grid', gap: 'var(--m4x-spacing-4)', width: 'min(100%, 40rem)' }}>
+    <Stack style={{ width: 'min(100%, 40rem)' }}>
       <Banner variant="info">A new version is available.</Banner>
-      <Banner variant="success">Your changes are live.</Banner>
+      <Banner variant="success">The changes are live.</Banner>
       <Banner icon={<Bell aria-hidden="true" />} variant="danger">
         Payments are failing.
       </Banner>
-    </div>
+    </Stack>
   )
 }

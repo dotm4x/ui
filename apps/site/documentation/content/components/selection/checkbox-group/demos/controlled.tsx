@@ -1,4 +1,4 @@
-import { CheckboxGroup } from '@dotm4x/ui'
+import { CheckboxGroup, Paragraph } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Controlled() {
@@ -11,7 +11,7 @@ export default function Controlled() {
         <CheckboxGroup.Item value="push" label="Push" />
         <CheckboxGroup.Item value="sms" label="Text message" />
       </CheckboxGroup>
-      <p>Selected: {value.length > 0 ? value.join(', ') : 'none'}</p>
+      <Paragraph>Selected: {value.length > 0 ? value.join(', ') : 'none'}</Paragraph>
     </>
   )
 }

@@ -6,8 +6,8 @@ export default function Default() {
       <Illustration.Media>
         <OnboardingDrawing />
       </Illustration.Media>
-      <Illustration.Title>Let us show you around</Illustration.Title>
-      <Illustration.Description>Four short steps and you are set.</Illustration.Description>
+      <Illustration.Title>A short tour</Illustration.Title>
+      <Illustration.Description>Four short steps to get set.</Illustration.Description>
     </Illustration>
   )
 }

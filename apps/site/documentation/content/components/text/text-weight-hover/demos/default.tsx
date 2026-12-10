@@ -1,9 +1,9 @@
-import { TextWeightHover } from '@dotm4x/ui'
+import { Paragraph, TextWeightHover } from '@dotm4x/ui'
 
 export default function Default() {
   return (
-    <p style={{ fontSize: '2.5rem' }}>
+    <Paragraph style={{ fontSize: '2.5rem' }}>
       <TextWeightHover>Come closer</TextWeightHover>
-    </p>
+    </Paragraph>
   )
 }

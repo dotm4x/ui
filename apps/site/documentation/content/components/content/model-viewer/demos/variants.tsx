@@ -1,4 +1,4 @@
-import { SegmentedControl } from '@dotm4x/ui'
+import { SegmentedControl, Stack } from '@dotm4x/ui'
 import { ModelViewer } from '@dotm4x/ui/model-viewer'
 import { useState } from 'react'
 
@@ -6,7 +6,7 @@ export default function Demo() {
   const [variant, setVariant] = useState('midnight')
 
   return (
-    <div style={{ display: 'grid', gap: 'var(--m4x-spacing-4)', width: 'min(100%, 22rem)' }}>
+    <Stack style={{ width: 'min(100%, 22rem)' }}>
       <ModelViewer
         expandOnClick
         alt="A shoe"
@@ -19,6 +19,6 @@ export default function Demo() {
         <SegmentedControl.Item value="beach">Beach</SegmentedControl.Item>
         <SegmentedControl.Item value="street">Street</SegmentedControl.Item>
       </SegmentedControl>
-    </div>
+    </Stack>
   )
 }

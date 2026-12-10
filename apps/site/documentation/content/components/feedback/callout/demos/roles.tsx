@@ -1,15 +1,15 @@
-import { Callout, CircleX, Info } from '@dotm4x/ui'
+import { Callout, CircleX, Info, Paragraph, Stack } from '@dotm4x/ui'
 
 export default function Roles() {
   return (
-    <div style={{ display: 'grid', gap: 12 }}>
+    <Stack gap={3}>
       <Callout role="status">
         <Callout.Icon>
           <Info />
         </Callout.Icon>
         <Callout.Content>
           <Callout.Title>Status</Callout.Title>
-          <p>Announced politely when it appears.</p>
+          <Paragraph>Announced politely when it appears.</Paragraph>
         </Callout.Content>
       </Callout>
       <Callout role="alert" variant="danger">
@@ -18,9 +18,9 @@ export default function Roles() {
         </Callout.Icon>
         <Callout.Content>
           <Callout.Title>Alert</Callout.Title>
-          <p>Announced at once. Keep it for urgent messages.</p>
+          <Paragraph>Announced at once. Keep it for urgent messages.</Paragraph>
         </Callout.Content>
       </Callout>
-    </div>
+    </Stack>
   )
 }

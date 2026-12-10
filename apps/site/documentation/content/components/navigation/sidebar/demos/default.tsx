@@ -1,4 +1,4 @@
-import { Activity, Bell, Box, Home, Settings, Sidebar } from '@dotm4x/ui'
+import { Activity, Bell, Box, Heading, Home, Paragraph, Settings, Sidebar } from '@dotm4x/ui'
 
 // `contained` makes the sidebar take the height of this frame instead of the window.
 const frame = {
@@ -52,8 +52,8 @@ export default function Default() {
         </Sidebar.Footer>
         <Sidebar.Inset>
           <main style={{ padding: 'var(--m4x-spacing-6)' }}>
-            <h3>Overview</h3>
-            <p>Your workspace, at a glance.</p>
+            <Heading level={3}>Overview</Heading>
+            <Paragraph>The workspace at a glance.</Paragraph>
           </main>
         </Sidebar.Inset>
       </Sidebar>

@@ -2,10 +2,14 @@ import {
   Button,
   ChoiceList,
   CreditCard,
+  Heading,
+  Inline,
   Input,
   Item,
+  Paragraph,
   PhoneInput,
   Separator,
+  Stack,
   Stepper,
 } from '@dotm4x/ui'
 import { type SyntheticEvent, useState } from 'react'
@@ -32,12 +36,6 @@ const frame = {
   borderRadius: 'var(--block-radius, var(--m4x-radius-lg))',
   overflow: 'auto',
 }
-
-const column = {
-  display: 'flex',
-  flexDirection: 'column',
-  gap: 'var(--m4x-spacing-4)',
-} as const
 
 export default function Checkout() {
   const [step, setStep] = useState(1)
@@ -79,22 +77,16 @@ export default function Checkout() {
 
   return (
     <div style={frame}>
-      <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'flex-start',
-          gap: 'var(--m4x-spacing-8)',
-          maxInlineSize: '56rem',
-          marginInline: 'auto',
-          padding: 'var(--m4x-spacing-6)',
-        }}
+      <Inline
+        style={{ maxInlineSize: '56rem', marginInline: 'auto', padding: 'var(--m4x-spacing-6)' }}
+        gap={8}
+        align="start"
       >
-        <form onSubmit={next} style={{ ...column, flex: '2 1 18rem', minInlineSize: 0 }}>
+        <Stack style={{ flex: '2 1 18rem', minInlineSize: 0 }} render={<form onSubmit={next} />}>
           {paid ? (
-            <div role="status" style={column}>
-              <h3 style={{ margin: 0 }}>Thank you, {fields.name}</h3>
-              <p>Your order is on its way to {fields.city}.</p>
+            <Stack role="status">
+              <Heading level={3}>Order placed, {fields.name}</Heading>
+              <Paragraph>The order is on its way to {fields.city}.</Paragraph>
               <Button
                 variant="outline"
                 onClick={() => {
@@ -104,7 +96,7 @@ export default function Checkout() {
               >
                 Start again
               </Button>
-            </div>
+            </Stack>
           ) : (
             <>
               <Stepper value={step} onValueChange={setStep}>
@@ -118,7 +110,7 @@ export default function Checkout() {
                 </Stepper.List>
                 <Stepper.Panel value={1}>
                   {step === 1 && (
-                    <div style={column}>
+                    <Stack>
                       <Input label="Full name" autoComplete="name" {...bind('name')} />
                       <Input label="Address" autoComplete="street-address" {...bind('address')} />
                       <Input label="City" autoComplete="address-level2" {...bind('city')} />
@@ -137,12 +129,12 @@ export default function Checkout() {
                           </ChoiceList.Item>
                         ))}
                       </ChoiceList>
-                    </div>
+                    </Stack>
                   )}
                 </Stepper.Panel>
                 <Stepper.Panel value={2}>
                   {step === 2 && (
-                    <div style={column}>
+                    <Stack>
                       <CreditCard
                         number={fields.card || '•••• •••• •••• ••••'}
                         holder={fields.name}
@@ -170,22 +162,22 @@ export default function Checkout() {
                         pattern="[0-9]{3,4}"
                         {...bind('code')}
                       />
-                    </div>
+                    </Stack>
                   )}
                 </Stepper.Panel>
                 <Stepper.Panel value={3}>
                   {step === 3 && (
-                    <div style={column}>
-                      <p>
+                    <Stack>
+                      <Paragraph>
                         {fields.name}, {fields.address}, {fields.city}
-                      </p>
-                      <p>{delivery?.label}</p>
-                      <p>Card ending in {fields.card.slice(-4)}</p>
-                    </div>
+                      </Paragraph>
+                      <Paragraph>{delivery?.label}</Paragraph>
+                      <Paragraph>Card ending in {fields.card.slice(-4)}</Paragraph>
+                    </Stack>
                   )}
                 </Stepper.Panel>
               </Stepper>
-              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <Inline gap={0} justify="between">
                 <Button
                   variant="outline"
                   disabled={step === 1}
@@ -198,11 +190,11 @@ export default function Checkout() {
                 <Button type="submit">
                   {step === steps.length ? `Pay ${money(total)}` : 'Continue'}
                 </Button>
-              </div>
+              </Inline>
             </>
           )}
-        </form>
-        <section aria-label="Order summary" style={{ ...column, flex: '1 1 14rem' }}>
+        </Stack>
+        <Stack style={{ flex: '1 1 14rem' }} render={<section aria-label="Order summary" />}>
           <Item.Group>
             {products.map((product) => (
               <Item key={product.name} size="small">
@@ -222,8 +214,8 @@ export default function Checkout() {
             </Item.Content>
             <Item.Actions>{money(total)}</Item.Actions>
           </Item>
-        </section>
-      </div>
+        </Stack>
+      </Inline>
     </div>
   )
 }

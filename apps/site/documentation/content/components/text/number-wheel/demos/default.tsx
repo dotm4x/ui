@@ -1,11 +1,11 @@
-import { Button, NumberWheel, RotateCcw } from '@dotm4x/ui'
+import { Button, NumberWheel, RotateCcw, Stack } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Default() {
   const [run, setRun] = useState(0)
 
   return (
-    <div style={{ display: 'grid', justifyItems: 'center', gap: '1rem' }}>
+    <Stack align="center">
       <strong style={{ fontSize: '2.5rem' }}>
         {/* A new key starts it over. */}
         <NumberWheel key={run} value={2026} format={{ useGrouping: false }} />
@@ -20,6 +20,6 @@ export default function Default() {
         <RotateCcw />
         Replay
       </Button>
-    </div>
+    </Stack>
   )
 }

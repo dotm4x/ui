@@ -1,4 +1,4 @@
-import { Bell, Box, Folder, Home, Sidebar } from '@dotm4x/ui'
+import { Bell, Box, Folder, Home, Paragraph, Sidebar } from '@dotm4x/ui'
 
 // `contained` makes the sidebar take the height of this frame instead of the window.
 const frame = {
@@ -42,7 +42,7 @@ export default function Submenu() {
         </Sidebar.Footer>
         <Sidebar.Inset>
           <main style={{ padding: 'var(--m4x-spacing-6)' }}>
-            <p>A group of links that opens in place.</p>
+            <Paragraph>A group of links that opens in place.</Paragraph>
           </main>
         </Sidebar.Inset>
       </Sidebar>

@@ -1,4 +1,4 @@
-import { Blueprint, SegmentedControl } from '@dotm4x/ui'
+import { Blueprint, SegmentedControl, Stack } from '@dotm4x/ui'
 import { useState } from 'react'
 
 const forms = {
@@ -15,7 +15,7 @@ export default function Default() {
   const bottom = form.y + form.height
 
   return (
-    <div style={{ display: 'grid', justifyItems: 'center', width: '100%' }}>
+    <Stack style={{ width: '100%' }} gap={0} align="center">
       <SegmentedControl aria-label="Form" value={name} onValueChange={setName}>
         {Object.keys(forms).map((key) => (
           <SegmentedControl.Item key={key} value={key}>
@@ -29,6 +29,6 @@ export default function Default() {
         <Blueprint.Dimension from={[form.x, -0.75]} to={[right, -0.75]} />
         <Blueprint.Dimension from={[8.75, form.y]} to={[8.75, bottom]} />
       </Blueprint>
-    </div>
+    </Stack>
   )
 }

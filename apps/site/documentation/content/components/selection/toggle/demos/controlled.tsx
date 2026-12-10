@@ -1,4 +1,4 @@
-import { Toggle } from '@dotm4x/ui'
+import { Paragraph, Toggle } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Controlled() {
@@ -9,7 +9,7 @@ export default function Controlled() {
       <Toggle pressed={pressed} onPressedChange={setPressed}>
         Notifications
       </Toggle>
-      <p>{pressed ? 'On' : 'Off'}</p>
+      <Paragraph>{pressed ? 'On' : 'Off'}</Paragraph>
     </>
   )
 }

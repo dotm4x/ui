@@ -1,4 +1,4 @@
-import { Lightbox } from '@dotm4x/ui'
+import { Inline, Lightbox } from '@dotm4x/ui'
 
 const photos = [
   {
@@ -61,7 +61,7 @@ const thumbnail = {
 
 function Grid() {
   return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', maxWidth: '30rem' }}>
+    <Inline style={{ maxWidth: '30rem' }} gap={3}>
       {photos.map((photo) => (
         <Lightbox.Trigger
           key={photo.id}
@@ -73,7 +73,7 @@ function Grid() {
           <img alt={photo.alt} src={photo.thumbnail} style={thumbnail} />
         </Lightbox.Trigger>
       ))}
-    </div>
+    </Inline>
   )
 }
 

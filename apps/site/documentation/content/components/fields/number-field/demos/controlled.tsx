@@ -6,7 +6,7 @@ export default function Controlled() {
 
   return (
     <NumberField
-      description={value === null ? 'No number.' : `You chose ${String(value)}.`}
+      description={value === null ? 'No number.' : `Chosen: ${String(value)}.`}
       label="Guests"
       min={0}
       value={value}

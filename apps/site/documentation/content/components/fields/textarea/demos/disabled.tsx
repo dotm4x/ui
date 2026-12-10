@@ -1,10 +1,10 @@
-import { Textarea } from '@dotm4x/ui'
+import { Stack, Textarea } from '@dotm4x/ui'
 
 export default function Disabled() {
   return (
-    <div style={{ display: 'grid', gap: '1.5rem' }}>
+    <Stack gap={6}>
       <Textarea label="Disabled" placeholder="Unavailable" disabled />
       <Textarea label="Read only" value="Locked value" readOnly />
-    </div>
+    </Stack>
   )
 }

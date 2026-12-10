@@ -1,11 +1,11 @@
-import { Avatar, Surprised } from '@dotm4x/ui'
+import { Avatar, Inline, Surprised } from '@dotm4x/ui'
 
 // A button with no surface of its own: the character is all that shows.
 const bare = { padding: 0, border: 0, background: 'none', cursor: 'pointer', borderRadius: '50%' }
 
 export default function Reactions() {
   return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '1.5rem' }}>
+    <Inline gap={6}>
       {['Ada', 'Grace', 'Alan'].map((name) => (
         <button key={name} aria-label={name} style={bare} type="button">
           <Avatar size="extra-large">
@@ -13,6 +13,6 @@ export default function Reactions() {
           </Avatar>
         </button>
       ))}
-    </div>
+    </Inline>
   )
 }

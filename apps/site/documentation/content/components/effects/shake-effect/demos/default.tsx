@@ -1,11 +1,11 @@
-import { Button, Input, ShakeEffect } from '@dotm4x/ui'
+import { Button, Input, ShakeEffect, Stack } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Default() {
   const [tries, setTries] = useState(0)
 
   return (
-    <div style={{ display: 'grid', justifyItems: 'center', gap: '1rem' }}>
+    <Stack align="center">
       <ShakeEffect trigger={tries}>
         <Input label="Code" defaultValue="0000" invalid={tries > 0} />
       </ShakeEffect>
@@ -17,6 +17,6 @@ export default function Default() {
       >
         Check
       </Button>
-    </div>
+    </Stack>
   )
 }

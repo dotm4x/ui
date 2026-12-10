@@ -1,4 +1,4 @@
-import { Resizable } from '@dotm4x/ui'
+import { Inline, Resizable } from '@dotm4x/ui'
 
 const frame = {
   width: '100%',
@@ -8,24 +8,28 @@ const frame = {
   overflow: 'hidden',
 }
 
-const content = {
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  height: '100%',
-  fontWeight: 'var(--m4x-font-weight-semibold)',
-}
-
 export default function Vertical() {
   return (
     <div style={frame}>
       <Resizable orientation="vertical">
         <Resizable.Panel defaultSize={30} minSize={15}>
-          <div style={content}>Header</div>
+          <Inline
+            style={{ height: '100%', fontWeight: 'var(--m4x-font-weight-semibold)' }}
+            gap={0}
+            justify="center"
+          >
+            Header
+          </Inline>
         </Resizable.Panel>
         <Resizable.Handle grip aria-label="Resize header" />
         <Resizable.Panel defaultSize={70} minSize={15}>
-          <div style={content}>Content</div>
+          <Inline
+            style={{ height: '100%', fontWeight: 'var(--m4x-font-weight-semibold)' }}
+            gap={0}
+            justify="center"
+          >
+            Content
+          </Inline>
         </Resizable.Panel>
       </Resizable>
     </div>

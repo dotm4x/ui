@@ -1,9 +1,9 @@
-import { Button, Tooltip, TooltipGroup } from '@dotm4x/ui'
+import { Button, Inline, Tooltip, TooltipGroup } from '@dotm4x/ui'
 
 export default function Group() {
   return (
     <TooltipGroup>
-      <div style={{ display: 'flex', gap: 8 }}>
+      <Inline>
         <Tooltip content="Bold">
           <Button variant="outline">B</Button>
         </Tooltip>
@@ -13,7 +13,7 @@ export default function Group() {
         <Tooltip content="Underline">
           <Button variant="outline">U</Button>
         </Tooltip>
-      </div>
+      </Inline>
     </TooltipGroup>
   )
 }

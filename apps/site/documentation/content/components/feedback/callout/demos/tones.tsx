@@ -1,15 +1,15 @@
-import { Callout, Check, CircleX, Info, TriangleAlert } from '@dotm4x/ui'
+import { Callout, Check, CircleX, Info, Paragraph, Stack, TriangleAlert } from '@dotm4x/ui'
 
 export default function Tones() {
   return (
-    <div style={{ display: 'grid', gap: 12 }}>
+    <Stack gap={3}>
       <Callout variant="info">
         <Callout.Icon>
           <Info />
         </Callout.Icon>
         <Callout.Content>
           <Callout.Title>Info</Callout.Title>
-          <p>Something people may want to know.</p>
+          <Paragraph>Something people may want to know.</Paragraph>
         </Callout.Content>
       </Callout>
       <Callout variant="success">
@@ -18,7 +18,7 @@ export default function Tones() {
         </Callout.Icon>
         <Callout.Content>
           <Callout.Title>Success</Callout.Title>
-          <p>The change was saved.</p>
+          <Paragraph>The change was saved.</Paragraph>
         </Callout.Content>
       </Callout>
       <Callout variant="warning">
@@ -27,7 +27,7 @@ export default function Tones() {
         </Callout.Icon>
         <Callout.Content>
           <Callout.Title>Warning</Callout.Title>
-          <p>Check this before you continue.</p>
+          <Paragraph>Check this before continuing.</Paragraph>
         </Callout.Content>
       </Callout>
       <Callout variant="danger">
@@ -36,9 +36,9 @@ export default function Tones() {
         </Callout.Icon>
         <Callout.Content>
           <Callout.Title>Danger</Callout.Title>
-          <p>The change could not be saved.</p>
+          <Paragraph>The change could not be saved.</Paragraph>
         </Callout.Content>
       </Callout>
-    </div>
+    </Stack>
   )
 }

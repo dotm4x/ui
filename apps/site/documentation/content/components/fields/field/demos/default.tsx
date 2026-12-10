@@ -7,7 +7,7 @@ export default function Default() {
       <Field.Box>
         <Field.Control type="email" placeholder="you@example.com" />
       </Field.Box>
-      <Field.Description>We will only use this to contact you.</Field.Description>
+      <Field.Description>Used only for contact.</Field.Description>
     </Field>
   )
 }

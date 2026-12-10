@@ -1,4 +1,4 @@
-import { ArrowUp, Button, MentionsInput, Plus } from '@dotm4x/ui'
+import { ArrowUp, Button, MentionsInput, Plus, Stack } from '@dotm4x/ui'
 import { useState } from 'react'
 
 const people = [
@@ -18,7 +18,7 @@ export default function ChatBox() {
   }
 
   return (
-    <div style={{ display: 'grid', gap: '0.75rem', width: '26rem', maxWidth: '100%' }}>
+    <Stack style={{ width: '26rem', maxWidth: '100%' }} gap={3}>
       <MentionsInput
         description="Enter sends. Shift and Enter starts a new line."
         footer={
@@ -46,6 +46,6 @@ export default function ChatBox() {
         onValueChange={setValue}
       />
       <span role="status">{sent}</span>
-    </div>
+    </Stack>
   )
 }

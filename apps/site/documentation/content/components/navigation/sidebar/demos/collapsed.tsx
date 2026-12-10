@@ -1,4 +1,4 @@
-import { Activity, Box, Home, Sidebar } from '@dotm4x/ui'
+import { Activity, Box, Home, Paragraph, Sidebar } from '@dotm4x/ui'
 
 // `contained` makes the sidebar take the height of this frame instead of the window.
 const frame = {
@@ -35,7 +35,7 @@ export default function Collapsed() {
         </Sidebar.Footer>
         <Sidebar.Inset>
           <main style={{ padding: 'var(--m4x-spacing-6)' }}>
-            <p>Collapsed to icons, with the labels shown on hover.</p>
+            <Paragraph>Collapsed to icons, with the labels shown on hover.</Paragraph>
           </main>
         </Sidebar.Inset>
       </Sidebar>

@@ -1,4 +1,4 @@
-import { Button, ColorPanel } from '@dotm4x/ui'
+import { Button, ColorPanel, Inline, Stack } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Controlled() {
@@ -6,10 +6,10 @@ export default function Controlled() {
 
   return (
     <ColorPanel value={color} onValueChange={setColor}>
-      <div style={{ display: 'grid', gap: '1rem', width: '16rem' }}>
+      <Stack style={{ width: '16rem' }}>
         <ColorPanel.Area />
         <ColorPanel.Slider channel="hue" />
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <Inline gap={0} justify="between">
           <span>{color}</span>
           <Button
             variant="outline"
@@ -19,8 +19,8 @@ export default function Controlled() {
           >
             Reset to red
           </Button>
-        </div>
-      </div>
+        </Inline>
+      </Stack>
     </ColorPanel>
   )
 }

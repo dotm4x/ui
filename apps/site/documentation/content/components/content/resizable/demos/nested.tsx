@@ -1,4 +1,4 @@
-import { Resizable } from '@dotm4x/ui'
+import { Inline, Resizable } from '@dotm4x/ui'
 
 const frame = {
   width: '100%',
@@ -8,30 +8,40 @@ const frame = {
   overflow: 'hidden',
 }
 
-const content = {
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  height: '100%',
-  fontWeight: 'var(--m4x-font-weight-semibold)',
-}
-
 export default function Nested() {
   return (
     <div style={frame}>
       <Resizable>
         <Resizable.Panel defaultSize={30} minSize={15}>
-          <div style={content}>Sidebar</div>
+          <Inline
+            style={{ height: '100%', fontWeight: 'var(--m4x-font-weight-semibold)' }}
+            gap={0}
+            justify="center"
+          >
+            Sidebar
+          </Inline>
         </Resizable.Panel>
         <Resizable.Handle grip aria-label="Resize sidebar" />
         <Resizable.Panel defaultSize={70} minSize={30}>
           <Resizable orientation="vertical">
             <Resizable.Panel defaultSize={60} minSize={20}>
-              <div style={content}>Editor</div>
+              <Inline
+                style={{ height: '100%', fontWeight: 'var(--m4x-font-weight-semibold)' }}
+                gap={0}
+                justify="center"
+              >
+                Editor
+              </Inline>
             </Resizable.Panel>
             <Resizable.Handle grip aria-label="Resize editor" />
             <Resizable.Panel defaultSize={40} minSize={20}>
-              <div style={content}>Terminal</div>
+              <Inline
+                style={{ height: '100%', fontWeight: 'var(--m4x-font-weight-semibold)' }}
+                gap={0}
+                justify="center"
+              >
+                Terminal
+              </Inline>
             </Resizable.Panel>
           </Resizable>
         </Resizable.Panel>

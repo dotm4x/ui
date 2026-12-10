@@ -42,40 +42,11 @@
   }
 
   .screen-stack {
-    display: grid;
-    align-content: start;
-    gap: var(--m4x-spacing-3);
     min-inline-size: 0;
-  }
-
-  .screen-row,
-  .screen-bar,
-  .screen-stepper {
-    display: flex;
-    align-items: center;
-    gap: var(--m4x-spacing-2);
-  }
-
-  .screen-bar {
-    flex-wrap: wrap;
-    justify-content: space-between;
-  }
-
-  .screen-stepper {
-    justify-content: center;
-    gap: var(--m4x-spacing-5);
-  }
-
-  .screen-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-    gap: var(--m4x-spacing-4);
-    align-items: stretch;
   }
 
   /* An application: a side list and a main column, in one frame. */
   .screen-app {
-    display: flex;
     overflow: hidden;
     border: var(--m4x-border-width-subtle) solid var(--m4x-color-border-subtle);
     border-radius: var(--m4x-radius-xl);
@@ -83,10 +54,7 @@
   }
 
   .screen-side {
-    display: grid;
     flex: 0 0 11rem;
-    align-content: start;
-    gap: var(--m4x-spacing-1);
     padding: var(--m4x-spacing-4);
   }
 
@@ -111,18 +79,13 @@
   }
 
   .screen-main {
-    display: grid;
     flex: 1;
-    align-content: start;
-    gap: var(--m4x-spacing-4);
     min-inline-size: 0;
     padding: var(--m4x-spacing-5);
   }
 
   .screen-split {
-    display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    gap: var(--m4x-spacing-5);
   }
 
   .screen-empty {
@@ -149,8 +112,6 @@
   }
 
   .screen-pricing {
-    display: grid;
-    gap: var(--m4x-spacing-8);
     padding: var(--m4x-spacing-6);
     border-radius: var(--m4x-radius-xl);
     background: var(--m4x-color-surface);
@@ -160,15 +121,7 @@
     font-size: var(--m4x-font-size-3xl);
   }
 
-  .screen-plans {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-  }
-
   .screen-plans section {
-    display: grid;
-    grid-template-rows: auto auto 1fr auto;
-    gap: var(--m4x-spacing-4);
     padding: var(--m4x-spacing-4);
     border-inline-start: var(--m4x-border-width-subtle) solid var(--m4x-color-border-subtle);
   }
@@ -176,17 +129,6 @@
   .screen-plans section[data-featured='true'] {
     border-radius: var(--m4x-radius-lg);
     background: var(--m4x-color-surface-highlight);
-  }
-
-  .screen-plans ul {
-    display: grid;
-    align-content: start;
-    gap: var(--m4x-spacing-2);
-  }
-
-  .screen-plans li {
-    display: flex;
-    gap: var(--m4x-spacing-2);
   }
 
   .screen-plans li svg {
@@ -197,8 +139,6 @@
   }
 
   .screen-store {
-    display: grid;
-    gap: var(--m4x-spacing-4);
     padding: var(--m4x-spacing-4);
     border-radius: var(--m4x-radius-xl);
     background: var(--m4x-color-surface);
@@ -217,10 +157,6 @@
   }
 
   .screen-hero {
-    display: grid;
-    justify-items: start;
-    align-content: end;
-    gap: var(--m4x-spacing-3);
     min-block-size: 14rem;
     padding: var(--m4x-spacing-6);
     border-radius: var(--m4x-radius-lg);
@@ -233,17 +169,6 @@
 
   .screen-hero h2 {
     font-size: var(--m4x-font-size-3xl);
-  }
-
-  ul.screen-products {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
-    gap: var(--m4x-spacing-5);
-  }
-
-  .screen-products li {
-    display: grid;
-    gap: var(--m4x-spacing-1);
   }
 
   .screen-photo {
@@ -271,7 +196,6 @@
   }
 
   .screen-signin {
-    display: grid;
     grid-template-columns: 1fr 1fr;
     overflow: hidden;
     min-block-size: 34rem;
@@ -280,8 +204,6 @@
   }
 
   .screen-signin aside {
-    display: grid;
-    align-content: space-between;
     padding: var(--m4x-spacing-8);
     background: var(--m4x-color-primary);
     color: var(--m4x-color-on-primary);
@@ -315,18 +237,13 @@
   }
 
   .screen-docs {
-    display: flex;
-    gap: var(--m4x-spacing-6);
     padding: var(--m4x-spacing-8);
     border-radius: var(--m4x-radius-xl);
     background: var(--m4x-color-surface);
   }
 
   .screen-docs article {
-    display: grid;
     flex: 1;
-    justify-items: start;
-    gap: var(--m4x-spacing-4);
     min-inline-size: 0;
     max-inline-size: 38rem;
     font-size: var(--m4x-font-size-md);
@@ -375,15 +292,7 @@
     color: var(--m4x-color-text-muted);
   }
 
-  ul.screen-palette {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
-    gap: var(--m4x-spacing-3);
-  }
-
   .screen-palette li {
-    display: grid;
-    gap: var(--m4x-spacing-1);
     padding: var(--m4x-spacing-2);
     border-radius: var(--m4x-radius-lg);
     background: var(--m4x-color-surface);

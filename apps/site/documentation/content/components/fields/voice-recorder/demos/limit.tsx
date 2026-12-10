@@ -1,11 +1,11 @@
-import { VoiceRecorder } from '@dotm4x/ui'
+import { Stack, VoiceRecorder } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Demo() {
   const [status, setStatus] = useState('Up to 10 seconds')
 
   return (
-    <div style={{ display: 'grid', gap: 'var(--m4x-spacing-4)', width: 'min(100%, 22rem)' }}>
+    <Stack style={{ width: 'min(100%, 22rem)' }}>
       <VoiceRecorder
         maxDuration={10}
         onDiscard={() => {
@@ -17,6 +17,6 @@ export default function Demo() {
       />
       <output>{status}</output>
       <VoiceRecorder disabled />
-    </div>
+    </Stack>
   )
 }

@@ -1,21 +1,21 @@
-import { Avatar, Button, Heading, Input, Select, Switch } from '@dotm4x/ui'
+import { Avatar, Button, Grid, Heading, Inline, Input, Select, Stack, Switch } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 import { Panel } from './parts.tsx'
 
 export function SignIn(): ReactElement {
   return (
-    <div className="screen screen-signin">
-      <aside>
+    <Grid className="screen screen-signin" gap={0}>
+      <Stack gap={0} justify="between" render={<aside />}>
         <strong>Northwind</strong>
         <blockquote>
           We moved the whole team in a week, and nobody has asked to go back.
           <footer>Priya Nair, head of design</footer>
         </blockquote>
-      </aside>
-      <div className="screen-stack">
+      </Stack>
+      <Stack className="screen-stack" gap={3} justify="start">
         <Heading>Welcome back</Heading>
-        <span className="screen-muted">Sign in to your account to continue.</span>
+        <span className="screen-muted">Sign in to continue.</span>
         <Button variant="outline">Continue with GitHub</Button>
         <Button variant="outline">Continue with Google</Button>
         <div className="screen-or">or</div>
@@ -23,8 +23,8 @@ export function SignIn(): ReactElement {
         <Input label="Password" type="password" />
         <Button>Sign in</Button>
         <Button variant="ghost">Create an account</Button>
-      </div>
-    </div>
+      </Stack>
+    </Grid>
   )
 }
 
@@ -32,30 +32,35 @@ const sections = ['Profile', 'Account', 'Appearance', 'Notifications', 'Billing'
 
 export function Settings(): ReactElement {
   return (
-    <div className="screen screen-app">
-      <nav aria-label="Example sections" className="screen-side">
+    <Inline className="screen screen-app" gap={0} wrap={false} align="stretch">
+      <Stack
+        className="screen-side"
+        gap={1}
+        justify="start"
+        render={<nav aria-label="Example sections" />}
+      >
         <strong>Settings</strong>
         {sections.map((section, index) => (
           <span key={section} data-active={index === 0}>
             {section}
           </span>
         ))}
-      </nav>
-      <div className="screen-main">
+      </Stack>
+      <Stack className="screen-main" justify="start">
         <Panel>
           <strong>Profile</strong>
-          <span className="screen-muted">How others see you.</span>
-          <div className="screen-row">
+          <span className="screen-muted">The public name and photo.</span>
+          <Inline wrap={false}>
             <Avatar>
               <Avatar.Fallback>AP</Avatar.Fallback>
             </Avatar>
             <Button size="small" variant="outline">
               Change photo
             </Button>
-          </div>
+          </Inline>
           <Input label="Display name" defaultValue="Ada Park" />
           <Input
-            description="You can change it once every 30 days."
+            description="It can be changed once every 30 days."
             label="Username"
             defaultValue="adapark"
           />
@@ -80,10 +85,10 @@ export function Settings(): ReactElement {
         </Panel>
         <Panel className="screen-danger">
           <strong>Delete account</strong>
-          <span className="screen-muted">This removes your data and cannot be undone.</span>
+          <span className="screen-muted">This removes the data and cannot be undone.</span>
           <Button variant="danger">Delete account</Button>
         </Panel>
-      </div>
-    </div>
+      </Stack>
+    </Inline>
   )
 }

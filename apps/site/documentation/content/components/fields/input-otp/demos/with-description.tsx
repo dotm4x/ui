@@ -4,7 +4,7 @@ export default function WithDescription() {
   return (
     <InputOTP
       label="Verification code"
-      description="Enter the 6-digit code we sent to your email."
+      description="Enter the 6-digit code sent by email."
       autoComplete="one-time-code"
     />
   )

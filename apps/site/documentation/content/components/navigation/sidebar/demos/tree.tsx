@@ -1,4 +1,4 @@
-import { Box, Sidebar } from '@dotm4x/ui'
+import { Box, Paragraph, Sidebar } from '@dotm4x/ui'
 
 const items = [
   {
@@ -36,7 +36,7 @@ export default function Tree() {
         </Sidebar.Footer>
         <Sidebar.Inset>
           <main style={{ padding: 'var(--m4x-spacing-6)' }}>
-            <p>A tree of pages inside the sidebar.</p>
+            <Paragraph>A tree of pages inside the sidebar.</Paragraph>
           </main>
         </Sidebar.Inset>
       </Sidebar>
