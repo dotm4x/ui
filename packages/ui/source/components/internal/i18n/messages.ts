@@ -1,5 +1,3 @@
-import { useMemo } from 'react'
-
 import { useLocale } from './context.js'
 
 /** The languages the components are translated to. */
@@ -37,24 +35,9 @@ export function languageOf(locale: string | undefined): Language {
   return languages[language] ?? 'en'
 }
 
-/** The texts of a component in the language of the page, with `overrides` on top. */
-export function useMessages<TTexts extends object>(
-  messages: Messages<TTexts>,
-  overrides?: { [TKey in keyof TTexts]?: TTexts[TKey] | undefined },
-): TTexts {
-  const language = languageOf(useLocale())
-
-  return useMemo(() => {
-    const texts = { ...messages[language] }
-
-    for (const [key, value] of Object.entries(overrides ?? {})) {
-      if (value !== undefined) {
-        Object.assign(texts, { [key]: value })
-      }
-    }
-
-    return texts
-  }, [language, messages, overrides])
+/** The texts of a component in the language of the page. */
+export function useMessages<TTexts>(messages: Messages<TTexts>): TTexts {
+  return messages[languageOf(useLocale())]
 }
 
 /** A count with its word, in the form the language uses for that number. */

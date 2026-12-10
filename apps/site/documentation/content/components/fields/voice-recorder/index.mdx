@@ -26,7 +26,7 @@ Set `maxDuration` to cap the length. After recording, people can listen before k
 
 ### Limit and discard
 
-`maxDuration` stops the recording at that many seconds, `onDiscard` runs when it is thrown away, and `labels` changes the words.
+`maxDuration` stops the recording at that many seconds, and `onDiscard` runs when it is thrown away. The words follow `LocaleProvider`.
 
 <Demo name="limit" />
 
@@ -35,10 +35,6 @@ Set `maxDuration` to cap the length. After recording, people can listen before k
 It accepts the attributes of a `div`. `ref` is forwarded to it.
 
 <ApiProps of="VoiceRecorder" />
-
-## Types
-
-<ApiTypes />
 
 ## Accessibility
 

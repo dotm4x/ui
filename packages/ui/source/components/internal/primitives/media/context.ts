@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react'
 
-import type { MediaPlayerLabels } from '../../../content/media-player/index.js'
+import type { MediaPlayerLabels } from '../../../content/media-player/types.js'
 
 export interface MediaContext {
   labels: MediaPlayerLabels

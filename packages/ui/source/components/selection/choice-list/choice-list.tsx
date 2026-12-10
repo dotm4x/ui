@@ -1,6 +1,11 @@
 'use client'
 
-import { forwardRef, type ForwardRefExoticComponent, type RefAttributes } from 'react'
+import {
+  forwardRef,
+  type ForwardRefExoticComponent,
+  type ReactNode,
+  type RefAttributes,
+} from 'react'
 
 import { Check } from '../../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
@@ -17,7 +22,10 @@ import './choice-list.css'
 export type ChoiceListProps = Omit<ChoiceGridProps, 'minItemWidth'>
 
 /** Props of `ChoiceList.Item`. */
-export type ChoiceListItemProps = ChoiceGridItemProps
+export type ChoiceListItemProps = ChoiceGridItemProps & {
+  /** What marks the chosen row, in place of the check. `null` shows nothing. */
+  indicator?: ReactNode
+}
 
 /** Props of the parts inside an item. */
 export type ChoiceListPartProps = ChoiceGridPartProps
@@ -38,7 +46,7 @@ const Root = forwardRef<HTMLDivElement, ChoiceListProps>(function ChoiceList(
 })
 
 const Item = forwardRef<HTMLButtonElement, ChoiceListItemProps>(function ChoiceListItem(
-  { render, children, className, href, ...props },
+  { render, children, className, href, indicator, ...props },
   ref,
 ) {
   return (
@@ -54,8 +62,13 @@ const Item = forwardRef<HTMLButtonElement, ChoiceListItemProps>(function ChoiceL
       ) : (
         <>
           {children}
-          {href === undefined && (
+          {href === undefined && indicator === undefined && (
             <Check aria-hidden="true" className="m4x-choice-list__check" data-icon-still="" />
+          )}
+          {href === undefined && indicator !== undefined && indicator !== null && (
+            <span aria-hidden="true" className="m4x-choice-list__indicator">
+              {indicator}
+            </span>
           )}
         </>
       )}

@@ -1,5 +1,5 @@
 import { PhoneInput } from '@dotm4x/ui'
 
 export default function Demo() {
-  return <PhoneInput countries={['MX', 'US', 'CA']} defaultCountry="MX" label="Phone" locale="en" />
+  return <PhoneInput countries={['MX', 'US', 'CA']} defaultCountry="MX" label="Phone" />
 }

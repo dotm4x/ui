@@ -169,6 +169,12 @@
     line-height: var(--m4x-line-height-normal);
   }
 
+  /* The scroller snaps a stuck heading to a pixel below its edge, and the row above shows through
+     the slit. It stands a little higher, so it covers the edge. */
+  .m4x-emoji-grid__viewport .m4x-emoji-grid__heading {
+    translate: 0 calc(-1 * var(--m4x-border-width) * 2);
+  }
+
   .m4x-emoji-grid__viewport {
     position: relative;
     block-size: 16rem;
@@ -221,12 +227,6 @@
     min-inline-size: 0;
     block-size: auto;
     aspect-ratio: 1;
-  }
-
-  /* The tones have no highlight of their own. */
-  .m4x-emoji-grid__tones .m4x-emoji-grid__emoji:hover,
-  .m4x-emoji-grid__emoji[aria-pressed='true'] {
-    background: var(--m4x-color-surface-sunken);
   }
 
   .m4x-emoji-grid__emoji:focus-visible {
@@ -310,9 +310,24 @@
 
   /* The tones open in a row, no wider than they need. */
   .m4x-emoji-grid__tones.m4x-emoji-grid__tones {
-    display: flex;
     inline-size: auto;
     padding: var(--m4x-spacing-1);
+  }
+
+  .m4x-emoji-grid__tones .m4x-choice-list {
+    grid-template-columns: repeat(6, 2.25rem);
+    gap: 0;
+  }
+
+  .m4x-emoji-grid__tones .m4x-choice-list > .m4x-choice-list__item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    block-size: 2.25rem;
+    padding: 0;
+    border-color: transparent;
+    border-radius: var(--m4x-radius-lg);
+    font-size: var(--m4x-font-size-lg);
   }
 
   @media (prefers-reduced-motion: reduce) {

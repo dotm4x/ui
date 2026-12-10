@@ -28,15 +28,12 @@ describe('LocaleProvider', () => {
     ])
   })
 
-  it('translates, and lets a given text win', () => {
+  it('translates, and falls back to English without a provider', () => {
     const wrapper = ({ children }: { children: ReactNode }): ReactElement => (
       <LocaleProvider locale="es-MX">{children}</LocaleProvider>
     )
 
     expect(renderHook(() => useMessages(texts), { wrapper }).result.current.hi).toBe('es')
-    expect(renderHook(() => useMessages(texts, { hi: 'own' }), { wrapper }).result.current.hi).toBe(
-      'own',
-    )
     expect(renderHook(() => useMessages(texts)).result.current.hi).toBe('en')
   })
 

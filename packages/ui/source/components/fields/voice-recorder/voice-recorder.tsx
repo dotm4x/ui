@@ -44,10 +44,10 @@ function measureDuration(event: SyntheticEvent<HTMLAudioElement>) {
  * back before it is used. It forwards its ref to the outer element.
  */
 export const VoiceRecorder = forwardRef<HTMLDivElement, VoiceRecorderProps>(function VoiceRecorder(
-  { className, disabled = false, labels, maxDuration, onDiscard, onRecordingComplete, ...props },
+  { className, disabled = false, maxDuration, onDiscard, onRecordingComplete, ...props },
   ref,
 ) {
-  const text = useMessages(messages, labels)
+  const text = useMessages(messages)
   const [status, setStatus] = useState<'idle' | 'recording' | 'paused' | 'error'>('idle')
   const [elapsed, setElapsed] = useState(0)
   const [recording, setRecording] = useState<string | null>(null)

@@ -71,6 +71,4 @@ export type SignaturePadProps = Omit<
    * @default `8`
    */
   strokeWidth?: number | undefined
-  /** Translations of the accessible names. */
-  labels?: Partial<SignaturePadLabels> | undefined
 }

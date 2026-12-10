@@ -76,7 +76,6 @@ const Viewer = forwardRef<HTMLDivElement, ModelViewerProps>(function ModelViewer
     expandOnClick: expandOnClickProp,
     exposure = 1,
     iosSrc,
-    labels,
     onError,
     onLoad,
     onMaterialVariantChange,
@@ -89,7 +88,7 @@ const Viewer = forwardRef<HTMLDivElement, ModelViewerProps>(function ModelViewer
   },
   ref,
 ) {
-  const text = useMessages(messages, labels)
+  const text = useMessages(messages)
   const plain = appearance === 'plain'
   const controls = controlsProp ?? !plain
   const expandOnClick = expandOnClickProp ?? plain

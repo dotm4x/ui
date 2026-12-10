@@ -78,8 +78,6 @@ export type ModelViewerProps = Omit<HTMLAttributes<HTMLDivElement>, 'onError' | 
   onLoad?: (() => void) | undefined
   /** Called when the model cannot be shown. */
   onError?: (() => void) | undefined
-  /** Translations of the names and messages. */
-  labels?: Partial<ModelViewerLabels> | undefined
   /** `ModelViewer.Hotspot` elements. */
   children?: ReactNode | undefined
 }

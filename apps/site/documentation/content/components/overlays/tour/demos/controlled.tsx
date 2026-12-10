@@ -34,7 +34,6 @@ export default function Demo() {
         {finished ? 'Replay' : 'Start'}
       </Button>
       <Tour
-        labels={{ back: 'Previous', next: 'Continue', finish: 'Got it', skip: 'Not now' }}
         open={open}
         spotlightPadding={12}
         step={step}

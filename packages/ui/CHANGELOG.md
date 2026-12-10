@@ -1,5 +1,25 @@
 # @dotm4x/ui
 
+## 0.1.0-alpha.5
+
+### Minor Changes
+
+- 1fe7866: `Header` has a `floating` mode: a centered pill that stays at the top, with its menu panel growing out of its bottom edge. Its appearance is set by four props: `surface` (`solid`, `glass`, or `transparent`), `blur`, `elevation`, and `radius`. `useHeaderScroll` exposes the scroll state of a `dynamic` header to custom markup.
+- 523f749: **Breaking:** the language of a component now comes only from `LocaleProvider`. The `labels` prop is
+  gone from `AudioPlayer`, `VideoPlayer`, `ModelViewer`, `InlineEdit`, `PhoneInput`, `RichTextEditor`,
+  `SignaturePad`, `VoiceRecorder`, `Tour`, `EmojiGrid`, and `EmojiPicker`, and so are their `*Labels`
+  types. `EmojiGrid`, `EmojiPicker`, and `PhoneInput` no longer take `locale`.
+
+  Wrap them in `<LocaleProvider locale="es">` instead.
+
+- 6a4ecd3: `RadioGroup.Item` takes `children`, a group of options shown under it while it is chosen. It opens and closes with the same animation as a tree group, and its choices are kept while it is closed, but are disabled, so they do not reach the form. The Home and End keys stay within each group.
+
+### Patch Changes
+
+- c2345ce: `Collapsible` and `Accordion` open their content out of a blur with a fading bottom edge, over the enter duration, and close it faster. Under reduced motion the height changes at once and only the fade plays. Tree and sidebar groups keep their own staggered animation.
+- 40418db: `EmojiGrid` shows its skin tones as a `ChoiceList`. `ChoiceList.Item` takes an `indicator`, which replaces the check of the chosen row, or hides it with `null`. A category heading of `EmojiGrid` no longer lets the row above show over it.
+- 2b45beb: `RichTextEditor` no longer fails to hydrate on a server-rendered page: its placeholder is drawn after the page is alive.
+
 ## 0.1.0-alpha.4
 
 ### Minor Changes

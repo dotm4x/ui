@@ -100,10 +100,6 @@ export type RichTextEditorProps = Omit<
    * without it, only addresses.
    */
   onImageUpload?: ((file: File) => Promise<string>) | undefined
-  /**
-   * Words of the controls, to translate them.
-   */
-  labels?: Partial<RichTextEditorLabels> | undefined
   /** The parts of the editor. The toolbar, content, footer, and menus by default. */
   children?: ReactNode | undefined
 }

@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 
+import { LocaleProvider } from '../../../../source/components/content/locale-provider/index.js'
 import {
   EmojiGrid,
   type EmojiResolver,
@@ -114,14 +115,11 @@ describe('EmojiGrid', () => {
     expect(screen.queryByRole('toolbar')).toBeNull()
   })
 
-  it('takes its texts in another language', () => {
+  it('takes its language from LocaleProvider', () => {
     render(
-      <EmojiGrid
-        emojiVersion={15}
-        labels={{ search: 'Buscar emoji' }}
-        locale="es"
-        resolveEmojiData={resolveEmojiData}
-      />,
+      <LocaleProvider locale="es">
+        <EmojiGrid resolveEmojiData={resolveEmojiData} />
+      </LocaleProvider>,
     )
 
     expect(screen.getByRole('searchbox', { name: 'Buscar emoji' })).toBeTruthy()

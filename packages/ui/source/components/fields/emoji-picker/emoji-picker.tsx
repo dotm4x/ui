@@ -5,7 +5,6 @@ import { Smile } from '../../../icons/index.js'
 import { Button } from '../../actions/button/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import { omitUndefined } from '../../internal/helpers/omit-undefined.js'
-import { useLocale } from '../../internal/i18n/context.js'
 import { useMessages } from '../../internal/i18n/messages.js'
 import { Popover } from '../../overlays/popover/index.js'
 import { EmojiGrid, type EmojiGridProps } from '../../selection/emoji-grid/index.js'
@@ -21,8 +20,6 @@ type EmojiPickerGridProps = Pick<
   | 'defaultSkinTone'
   | 'emojiDataUrl'
   | 'emojiVersion'
-  | 'labels'
-  | 'locale'
   | 'onEmojiSelect'
   | 'onSkinToneChange'
   | 'recentEmojis'
@@ -90,8 +87,6 @@ export const EmojiPicker = forwardRef<HTMLButtonElement, EmojiPickerProps>(funct
     disabled = false,
     emojiDataUrl,
     emojiVersion,
-    labels,
-    locale: localeProp,
     onEmojiSelect,
     onOpenChange,
     onSkinToneChange,
@@ -107,8 +102,6 @@ export const EmojiPicker = forwardRef<HTMLButtonElement, EmojiPickerProps>(funct
   },
   ref,
 ) {
-  const providedLocale = useLocale()
-  const locale = localeProp ?? providedLocale
   const text = useMessages(messages)
   const placeholder = placeholderProp ?? text.chooseEmoji
 
@@ -150,8 +143,6 @@ export const EmojiPicker = forwardRef<HTMLButtonElement, EmojiPickerProps>(funct
           columns={columns}
           emojiDataUrl={emojiDataUrl}
           emojiVersion={emojiVersion}
-          labels={labels}
-          locale={locale}
           recentEmojis={recentEmojis}
           resolveEmojiData={resolveEmojiData}
           skinTone={skinTone ?? internalTone}

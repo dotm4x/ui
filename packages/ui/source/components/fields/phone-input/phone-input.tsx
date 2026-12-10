@@ -35,8 +35,6 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function
     form,
     invalid = false,
     label,
-    labels,
-    locale: localeProp,
     name,
     onCountryChange,
     onValueChange,
@@ -49,9 +47,8 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function
   },
   ref,
 ): ReactElement {
-  const providedLocale = useLocale()
-  const locale = localeProp ?? providedLocale
-  const text = useMessages(messages, labels)
+  const locale = useLocale()
+  const text = useMessages(messages)
   const [state, setState] = useState<PhoneState>(() =>
     showPhone(value ?? defaultValue, country ?? defaultCountry),
   )

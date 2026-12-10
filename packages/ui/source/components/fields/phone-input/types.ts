@@ -45,11 +45,6 @@ export interface PhoneInputProps {
   /** Countries listed first. */
   preferredCountries?: readonly PhoneCountry[] | undefined
   /**
-   * Language of the country names, such as `es`. Defaults to the browser's.
-   * @default browser
-   */
-  locale?: string | undefined
-  /**
    * Draws a flag. Defaults to the flag emoji, which Windows shows as two letters.
    * @default emoji
    */
@@ -98,6 +93,4 @@ export interface PhoneInputProps {
    * Additional class of the element.
    */
   className?: string | undefined
-  /** Translations of the names in the country list. */
-  labels?: Partial<PhoneInputLabels> | undefined
 }

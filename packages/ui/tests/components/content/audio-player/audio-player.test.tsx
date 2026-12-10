@@ -6,6 +6,7 @@ import {
   AudioPlayer,
   type AudioTrack,
 } from '../../../../source/components/content/audio-player/index.js'
+import { LocaleProvider } from '../../../../source/components/content/locale-provider/index.js'
 import { useMediaPlayer } from '../../../../source/components/content/media-player/index.js'
 
 const wave = vi.hoisted(() => ({
@@ -67,15 +68,13 @@ describe('AudioPlayer', () => {
 
   it('translates the labels and uses the seek step', () => {
     render(
-      <AudioPlayer
-        src="/one.mp3"
-        seekSeconds={15}
-        labels={{ play: 'Reproducir', seekForward: (seconds) => `Avanzar ${String(seconds)}` }}
-      />,
+      <LocaleProvider locale="es">
+        <AudioPlayer src="/one.mp3" seekSeconds={15} />
+      </LocaleProvider>,
     )
 
     expect(screen.getByRole('button', { name: 'Reproducir' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Avanzar 15' })).toBeInTheDocument()
+    expect(screen.getAllByRole('button', { name: /15/ })).toHaveLength(2)
     expect(screen.queryByRole('button', { name: 'Next track' })).not.toBeInTheDocument()
   })
 
