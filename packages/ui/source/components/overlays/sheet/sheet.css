@@ -284,4 +284,111 @@
       backdrop-filter: none;
     }
   }
+
+  /* Floats off its edge, as a card. Each edge keeps the same gap to the viewport. */
+  .m4x-sheet--floating {
+    border: var(--m4x-border-width) solid var(--m4x-color-border);
+    border-radius: var(--m4x-radius-lg);
+    box-shadow: var(--m4x-shadow-md);
+  }
+
+  .m4x-sheet--floating.m4x-sheet--right,
+  .m4x-sheet--floating.m4x-sheet--left {
+    inset-block: var(--m4x-spacing-3);
+  }
+
+  .m4x-sheet--floating.m4x-sheet--right {
+    right: var(--m4x-spacing-3);
+  }
+
+  .m4x-sheet--floating.m4x-sheet--left {
+    left: var(--m4x-spacing-3);
+  }
+
+  .m4x-sheet--floating.m4x-sheet--top,
+  .m4x-sheet--floating.m4x-sheet--bottom {
+    inset-inline: var(--m4x-spacing-3);
+  }
+
+  .m4x-sheet--floating.m4x-sheet--top {
+    top: var(--m4x-spacing-3);
+  }
+
+  .m4x-sheet--floating.m4x-sheet--bottom {
+    bottom: var(--m4x-spacing-3);
+  }
+
+  .m4x-sheet--surface-solid {
+    background: var(--m4x-color-surface-raised);
+  }
+
+  .m4x-sheet--surface-glass {
+    background: color-mix(in srgb, var(--m4x-color-surface-raised) 80%, transparent);
+    backdrop-filter: blur(var(--m4x-blur-medium));
+  }
+
+  .m4x-sheet--surface-transparent {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .m4x-sheet--blur-none {
+    backdrop-filter: none;
+  }
+
+  .m4x-sheet--blur-subtle {
+    backdrop-filter: blur(var(--m4x-blur-subtle));
+  }
+
+  .m4x-sheet--blur-medium {
+    backdrop-filter: blur(var(--m4x-blur-medium));
+  }
+
+  .m4x-sheet--blur-strong {
+    backdrop-filter: blur(var(--m4x-blur-strong));
+  }
+
+  .m4x-sheet--blur-intense {
+    backdrop-filter: blur(var(--m4x-blur-intense));
+  }
+
+  .m4x-sheet--elevation-none {
+    box-shadow: none;
+  }
+
+  .m4x-sheet--elevation-small {
+    box-shadow: var(--m4x-shadow-sm);
+  }
+
+  .m4x-sheet--elevation-medium {
+    box-shadow: var(--m4x-shadow-md);
+  }
+
+  .m4x-sheet--elevation-large {
+    box-shadow: var(--m4x-shadow-lg);
+  }
+
+  .m4x-sheet--radius-none {
+    border-radius: 0;
+  }
+
+  .m4x-sheet--radius-small {
+    border-radius: var(--m4x-radius-sm);
+  }
+
+  .m4x-sheet--radius-medium {
+    border-radius: var(--m4x-radius-md);
+  }
+
+  .m4x-sheet--radius-large {
+    border-radius: var(--m4x-radius-lg);
+  }
+
+  .m4x-sheet--radius-extra-large {
+    border-radius: var(--m4x-radius-xl);
+  }
+
+  .m4x-sheet--radius-full {
+    border-radius: var(--m4x-radius-full);
+  }
 }

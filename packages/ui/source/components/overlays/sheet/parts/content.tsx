@@ -38,6 +38,11 @@ export const SheetContent = forwardRef<HTMLDivElement, SheetContentProps>(functi
     size = 'medium',
     showCloseButton = true,
     closeOnBackdropClick = true,
+    floating = false,
+    surface,
+    blur,
+    elevation,
+    radius,
     className,
     children,
     ...props
@@ -53,7 +58,17 @@ export const SheetContent = forwardRef<HTMLDivElement, SheetContentProps>(functi
 
   const setPopupElement = useSheetPopupRegistration(stackEntry, ref)
 
-  const classes = ['m4x-sheet', `m4x-sheet--${side}`, `m4x-sheet--${size}`, className]
+  const classes = [
+    'm4x-sheet',
+    `m4x-sheet--${side}`,
+    `m4x-sheet--${size}`,
+    floating && 'm4x-sheet--floating',
+    surface && `m4x-sheet--surface-${surface}`,
+    blur && `m4x-sheet--blur-${blur}`,
+    elevation && `m4x-sheet--elevation-${elevation}`,
+    radius && `m4x-sheet--radius-${radius}`,
+    className,
+  ]
     .filter(Boolean)
     .join(' ')
 

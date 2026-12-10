@@ -1,6 +1,12 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 
 import type { ButtonProps } from '../../actions/button/index.js'
+import type {
+  HeaderBlur,
+  HeaderElevation,
+  HeaderRadius,
+  HeaderSurface,
+} from '../../navigation/header/types.js'
 
 /** Edge of the viewport that the sheet slides in from. */
 export type SheetSide = 'right' | 'left' | 'top' | 'bottom'
@@ -54,6 +60,20 @@ export type SheetContentProps = HTMLAttributes<HTMLDivElement> & {
    * @default `true`
    */
   closeOnBackdropClick?: boolean | undefined
+  /**
+   * Floats the sheet off the edge it comes from, as a card with its own corners and shadow.
+   * Its surface, blur, elevation, and radius then default to the header's floating ones.
+   * @default false
+   */
+  floating?: boolean | undefined
+  /** Paint of the sheet, as the header's. Defaults to `solid`. */
+  surface?: HeaderSurface | undefined
+  /** Blur behind a `glass` sheet, as the header's. Defaults to `medium` for `glass`. */
+  blur?: HeaderBlur | undefined
+  /** Shadow under the sheet, as the header's. `floating` casts a `medium` shadow by default. */
+  elevation?: HeaderElevation | undefined
+  /** Corner radius, as the header's. `floating` rounds at `large` by default. */
+  radius?: HeaderRadius | undefined
 }
 
 /** Props for `Sheet.Header`. */
