@@ -3,10 +3,13 @@ import type { ReactElement } from 'react'
 
 import type { HeadingBranch } from '#/documentation/headings.ts'
 
-/** The sections of the current page, with the active one tracked as the page scrolls. */
-export function DocumentationToc({ headings }: { headings: HeadingBranch[] }): ReactElement | null {
+/**
+ * The sections of the current page, with the active one tracked as the page scrolls. A page with
+ * none keeps the empty column, so it is laid out as every other.
+ */
+export function DocumentationToc({ headings }: { headings: HeadingBranch[] }): ReactElement {
   if (headings.length === 0) {
-    return null
+    return <div aria-hidden="true" className="documentation-toc" />
   }
 
   return (
