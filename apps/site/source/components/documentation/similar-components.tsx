@@ -1,21 +1,17 @@
 import type { ReactElement } from 'react'
 
+import type { ComponentCard } from '#/components/component-gallery/component-cards.tsx'
 import { ComponentList } from '#/components/component-gallery/index.ts'
-import type { DocumentationPage } from '#/documentation/types.ts'
 
 import { createHeading } from './documentation-heading.tsx'
 
 const Heading = createHeading('h2')
 
-export function SimilarComponents({
-  pages,
-}: {
-  pages: readonly DocumentationPage[]
-}): ReactElement {
+export function SimilarComponents({ cards }: { cards: readonly ComponentCard[] }): ReactElement {
   return (
     <>
       <Heading id="more-like-this">More like this</Heading>
-      <ComponentList pages={pages} labelledBy="more-like-this" />
+      <ComponentList cards={cards} labelledBy="more-like-this" />
     </>
   )
 }

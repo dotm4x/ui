@@ -1,5 +1,3 @@
-'use client'
-
 import {
   type AnimatedIconComponent,
   Badge,
@@ -10,7 +8,6 @@ import {
   SegmentedControl,
   useIconAnimation,
 } from '@dotm4x/ui'
-import Link from 'next/link'
 import { type ReactElement, useMemo, useState } from 'react'
 
 import {
@@ -22,6 +19,7 @@ import {
   toPlaySnippet,
   toSvgMarkup,
 } from '#/documentation/icon-catalog.ts'
+import { sitePath } from '#/site-path.ts'
 
 import { HighlightedCode } from './highlighted-code.tsx'
 
@@ -173,14 +171,14 @@ export function IconPage({ name }: IconPageProps): ReactElement | null {
           <ul className="icon-page__related">
             {related.map((item) => (
               <li key={item.name}>
-                <Link
+                <a
                   className="icon-page__tile"
-                  href={`/documentation/icons/${item.name}`}
+                  href={sitePath(`/documentation/icons/${item.name}`)}
                   title={item.description}
                 >
                   <item.iconComponent aria-hidden="true" size={20} />
                   <span>{item.name}</span>
-                </Link>
+                </a>
               </li>
             ))}
           </ul>

@@ -1,5 +1,3 @@
-'use client'
-
 import { Button, CopyButton } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 

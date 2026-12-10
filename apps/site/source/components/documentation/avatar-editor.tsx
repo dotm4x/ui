@@ -1,5 +1,3 @@
-'use client'
-
 import * as library from '@dotm4x/ui'
 import {
   type Accessory,

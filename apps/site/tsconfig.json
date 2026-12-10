@@ -5,16 +5,16 @@
     "jsx": "react-jsx",
     "allowJs": false,
     "incremental": true,
-    "plugins": [{ "name": "next" }],
     "paths": {
       "#/*": ["./source/*"]
-    }
+    },
+    "types": ["astro/client", "node"]
   },
   "include": [
-    "next-env.d.ts",
-    "next.config.ts",
+    "astro.config.mjs",
     "vitest.config.ts",
     "vitest.setup.ts",
+    ".astro/types.d.ts",
     "app/**/*.ts",
     "app/**/*.tsx",
     "source/**/*.ts",
@@ -22,8 +22,15 @@
     "tests/**/*.ts",
     "tests/**/*.tsx",
     "documentation/content/**/*.ts",
-    "documentation/content/**/*.tsx",
-    ".next/types/**/*.ts"
+    "documentation/content/**/*.tsx"
   ],
-  "exclude": ["**/node_modules", "**/dist", "**/build", "**/coverage", ".next", "out"]
+  "exclude": [
+    "**/node_modules",
+    "**/dist",
+    "**/build/**/node_modules",
+    "**/coverage",
+    ".astro/content*",
+    "out",
+    ".assets"
+  ]
 }

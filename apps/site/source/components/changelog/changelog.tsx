@@ -1,46 +1,28 @@
-import { readFile } from 'node:fs/promises'
-import { join } from 'node:path'
-
-import { evaluate } from '@mdx-js/mdx'
 import type { MDXComponents } from 'mdx/types'
 import type { ReactElement } from 'react'
-import * as runtime from 'react/jsx-runtime'
-import remarkGfm from 'remark-gfm'
 
-import { parseChangelog } from './parse-changelog.ts'
+import { usePageData } from '#/components/documentation/page-data.tsx'
+import { runMdx } from '#/documentation/run-mdx.ts'
+
 import { type Release, ReleaseTimeline } from './release-timeline.tsx'
 
-/** What changed in each version, read from the package as the site is built. */
-export async function Changelog({
-  components,
-}: {
-  components: MDXComponents
-}): Promise<ReactElement> {
-  const library = join(process.cwd(), '..', '..', 'packages', 'ui')
-  const dates = JSON.parse(await readFile(join(library, 'release-dates.json'), 'utf8')) as {
-    [version: string]: string | undefined
-  }
-  const render = async (markdown: string): Promise<ReactElement> => {
-    const { default: Content } = await evaluate(markdown, {
-      ...runtime,
-      format: 'md',
-      remarkPlugins: [remarkGfm],
-    })
+export interface ReleaseSource {
+  version: string
+  date: string | undefined
+  groups: { kind: Release['groups'][number]['kind']; code: string }[]
+}
 
-    return <Content components={components} />
-  }
+/** What changed in each version. */
+export function Changelog({ components }: { components: MDXComponents }): ReactElement {
+  const releases: Release[] = usePageData().releases.map(({ version, date, groups }) => ({
+    version,
+    date,
+    groups: groups.map(({ kind, code }) => {
+      const Content = runMdx(code)
 
-  const releases: Release[] = await Promise.all(
-    parseChangelog(await readFile(join(library, 'CHANGELOG.md'), 'utf8')).map(
-      async ({ version, groups }) => ({
-        version,
-        date: dates[version],
-        groups: await Promise.all(
-          groups.map(async ({ kind, body }) => ({ kind, content: await render(body) })),
-        ),
-      }),
-    ),
-  )
+      return { kind, content: <Content components={components} /> }
+    }),
+  }))
 
   return <ReleaseTimeline releases={releases} />
 }

@@ -1,0 +1,6 @@
+---
+/** Structured data for search engines. `<` is escaped so no value can close the script. */
+const { data } = Astro.props
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(data).replaceAll('<', '\\u003c')} />

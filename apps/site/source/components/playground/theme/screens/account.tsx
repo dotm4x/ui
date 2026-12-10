@@ -1,5 +1,3 @@
-'use client'
-
 import { Avatar, Button, Input, Select, Switch } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 

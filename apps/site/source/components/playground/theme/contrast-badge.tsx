@@ -1,5 +1,3 @@
-'use client'
-
 import { Button, Popover } from '@dotm4x/ui'
 import { contrast } from '@dotm4x/ui-themes/theme'
 import { memo, type ReactElement } from 'react'

@@ -1,0 +1,8 @@
+---
+import LandingIsland from '../islands/landing-island.tsx'
+import Base from '../layouts/base.astro'
+---
+
+<Base title="Page not found">
+  <LandingIsland client:load screen="not-found" pathname="/404" />
+</Base>

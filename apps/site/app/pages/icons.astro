@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/base.astro'
+
+import { sitePath } from '#/site-path.ts'
+---
+
+<!-- The page moved into the documentation. A static site has no server to redirect with. -->
+<Base title="Icons" robots="noindex">
+  <main>
+    <meta http-equiv="refresh" content={`0; url=${sitePath('/documentation/icons')}`} />
+    <p>This page moved to <a href={sitePath('/documentation/icons')}>the documentation</a>.</p>
+  </main>
+</Base>

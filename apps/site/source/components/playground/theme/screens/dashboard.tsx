@@ -1,5 +1,3 @@
-'use client'
-
 import { Badge, Button, Chart, Plus, SegmentedControl } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 

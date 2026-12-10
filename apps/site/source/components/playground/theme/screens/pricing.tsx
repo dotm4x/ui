@@ -1,5 +1,3 @@
-'use client'
-
 import { Button, Check, Switch } from '@dotm4x/ui'
 import { type ReactElement, useState } from 'react'
 

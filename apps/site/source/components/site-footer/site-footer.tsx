@@ -1,5 +1,3 @@
-'use client'
-
 import { Button, Footer } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
@@ -63,7 +61,10 @@ export function SiteFooter(): ReactElement {
               {links.map(([label, href]) => (
                 <li key={href}>
                   {/* A file, not a page of the app: the browser opens it itself. */}
-                  <a href={sitePath(href)} data-native={href.endsWith('.txt') ? '' : undefined}>
+                  <a
+                    href={sitePath(href)}
+                    data-astro-reload={href.endsWith('.txt') ? '' : undefined}
+                  >
                     {label}
                   </a>
                 </li>

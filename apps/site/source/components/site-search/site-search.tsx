@@ -1,15 +1,12 @@
-'use client'
-
 import { Button, Search } from '@dotm4x/ui'
-import dynamic from 'next/dynamic'
-import { type ReactElement, useEffect, useState } from 'react'
+import { lazy, type ReactElement, Suspense, useEffect, useState } from 'react'
 
 import './site-search.css'
 
 const load = () => import('./search-dialog.tsx')
 // A failed early load is not an error: opening the palette asks for it again.
 const preload = () => void load().catch(() => undefined)
-const SearchDialog = dynamic(() => load().then((module) => module.SearchDialog), { ssr: false })
+const SearchDialog = lazy(() => load().then((module) => ({ default: module.SearchDialog })))
 
 /** Finds any page or icon: a button in the header, and `⌘K` or `Ctrl K` from anywhere. */
 export function SiteSearch(): ReactElement {
@@ -56,7 +53,11 @@ export function SiteSearch(): ReactElement {
         <Search />
         <span className="site-search__text">Search</span>
       </Button>
-      {open === undefined ? null : <SearchDialog open={open} onOpenChange={setOpen} />}
+      {open === undefined ? null : (
+        <Suspense fallback={null}>
+          <SearchDialog open={open} onOpenChange={setOpen} />
+        </Suspense>
+      )}
     </>
   )
 }

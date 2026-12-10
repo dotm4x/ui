@@ -1,0 +1,65 @@
+---
+import DocumentationIsland from '../../islands/documentation-island.tsx'
+import Base from '../../layouts/base.astro'
+import JsonLd from '../../layouts/json-ld.astro'
+
+import { readCards } from '#/components/component-gallery/read-gallery.ts'
+import { loadPageData } from '#/documentation/build/page-data.ts'
+import { compilePage } from '#/documentation/compile.ts'
+import { installationOf, isComponentPage, similarPages } from '#/documentation/component-pages.ts'
+import { markdownPath, pageMarkdown } from '#/documentation/markdown.ts'
+import { navigationPages } from '#/documentation/navigation-pages.ts'
+import { getBreadcrumbs, getNeighbours } from '#/documentation/navigation.ts'
+import { loadDocumentation } from '#/documentation/pages.ts'
+import { siteUrl } from '#/documentation/site-url.ts'
+import type { DocumentationPage } from '#/documentation/types.ts'
+
+export async function getStaticPaths(): Promise<
+  { params: { slug: string | undefined }; props: { page: DocumentationPage } }[]
+> {
+  const { pages } = await loadDocumentation()
+
+  return pages.map((page) => ({
+    params: { slug: page.path.split('/').slice(2).join('/') || undefined },
+    props: { page },
+  }))
+}
+
+const { page } = Astro.props as { page: DocumentationPage }
+const documentation = await loadDocumentation()
+const component = isComponentPage(page)
+const path = markdownPath(page)
+const neighbours = getNeighbours(documentation.readingOrder, page.path)
+// A guideline shares its name with the component it is about, so its title says which it is.
+const { title, description } = page.frontmatter
+const breadcrumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: getBreadcrumbs(documentation.pages, page.path).map((crumb, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: crumb.label,
+    item: `${siteUrl}${crumb.href}`,
+  })),
+}
+---
+
+<Base title={page.file.endsWith('.md') ? `${title} guidelines` : title} description={description}>
+  <JsonLd data={breadcrumbs} />
+  <DocumentationIsland
+    client:load
+    pathname={page.path}
+    navigation={navigationPages(documentation.pages)}
+    data={await loadPageData(page, documentation.pages)}
+    code={await compilePage(page)}
+    actions={{
+      ...neighbours,
+      markdown: await pageMarkdown(page),
+      path,
+      url: `${siteUrl}${path}`,
+    }}
+    neighbours={neighbours}
+    installation={component ? installationOf(page) : undefined}
+    similar={component ? readCards(similarPages(page, documentation.pages)) : undefined}
+  />
+</Base>

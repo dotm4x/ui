@@ -1,5 +1,3 @@
-'use client'
-
 import {
   Badge,
   Button,
@@ -79,7 +77,7 @@ export function ThemeCard({ item, mode }: { item: CatalogTheme; mode: Mode }): R
           <Button
             render={
               <a
-                data-native
+                data-astro-reload
                 aria-label={`Customize ${item.theme.name}`}
                 href={sitePath(`/playground#theme=${encodeTheme(item.theme)}`)}
               />
@@ -113,7 +111,7 @@ export function ThemeCatalog(): ReactElement {
           <h1>Themes</h1>
           <p>A theme changes colors, type, corners, and motion. The components stay the same.</p>
         </div>
-        <Button render={<a data-native href={sitePath('/playground')} />}>
+        <Button render={<a data-astro-reload href={sitePath('/playground')} />}>
           Create your own theme
         </Button>
       </header>

@@ -1,11 +1,9 @@
-'use client'
-
 import { Button, PanelLeft, Sheet, Tree, type TreeNode } from '@dotm4x/ui'
-import { usePathname } from 'next/navigation'
 import { type ReactElement, useMemo, useState } from 'react'
 
 import { renderSidebarIcon } from '#/documentation/icons.tsx'
 import type { DocumentationNavigationNode } from '#/documentation/types.ts'
+import { usePathname } from '#/router.tsx'
 import { sitePath } from '#/site-path.ts'
 
 import { useDocumentationNavigation } from './documentation-provider.tsx'

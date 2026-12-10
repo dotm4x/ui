@@ -1,5 +1,3 @@
-'use client'
-
 import { Button, Dialog, Download, Tabs, Textarea } from '@dotm4x/ui'
 import { fromCss, type Theme } from '@dotm4x/ui-themes/theme'
 import { type ReactElement, useState } from 'react'

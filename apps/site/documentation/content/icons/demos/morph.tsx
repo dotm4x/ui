@@ -1,5 +1,3 @@
-'use client'
-
 import { Button, Eye, EyeOff, Menu, MorphIcon, Pause, Play, X } from '@dotm4x/ui'
 import { useState } from 'react'
 

@@ -16,6 +16,7 @@
     "**/build/**",
     "**/.pnpm-store/**",
     "**/storybook-static/**",
+    "**/.astro/**",
     "**/.next/**",
     "**/out/**",
     "**/next-env.d.ts",
@@ -86,6 +87,10 @@
     "valid-typeof": "error"
   },
   "overrides": [
+    {
+      "files": ["**/*.astro"],
+      "globals": { "Astro": "readonly", "process": "readonly" }
+    },
     {
       "files": ["**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"],
       "rules": {

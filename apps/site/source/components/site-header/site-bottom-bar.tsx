@@ -1,9 +1,7 @@
-'use client'
-
 import { Book, BottomNavigation, LayoutGrid, Palette, Shapes } from '@dotm4x/ui'
-import { usePathname } from 'next/navigation'
 import type { ReactElement } from 'react'
 
+import { usePathname } from '#/router.tsx'
 import { sitePath } from '#/site-path.ts'
 
 import { useNarrow } from './use-narrow.ts'

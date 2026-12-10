@@ -1,0 +1,45 @@
+---
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
+
+import PlaygroundIsland from '../../islands/playground-island.tsx'
+import Base from '../../layouts/base.astro'
+
+import { readScreens } from '#/components/playground/screen-sources.ts'
+import { readTokens } from '#/components/token-reference/tokens.ts'
+
+const files = [
+  'colors',
+  'radii',
+  'borders',
+  'focus',
+  'typeface',
+  'shadows',
+  'blur',
+  'spacing',
+  'controls',
+  'motion',
+]
+
+const folder = ['..', '..', 'packages', 'ui', 'source', 'styles', 'tokens']
+
+const sheets = await Promise.all(
+  files.map((file) => readFile(join(process.cwd(), ...folder, `${file}.css`), 'utf8')),
+)
+// The raw palette is not a role: a theme sets what components paint with.
+const tokens = readTokens(sheets.join('\n')).filter(
+  ({ name }) => !/^--m4x-(?:gray|white|black)/.test(name),
+)
+---
+
+<Base
+  title="Playground"
+  description="Write with dotm4x/ui, make a theme, see it on any screen, and share it."
+>
+  <PlaygroundIsland
+    client:load
+    pathname="/playground"
+    screens={await readScreens()}
+    tokens={tokens}
+  />
+</Base>

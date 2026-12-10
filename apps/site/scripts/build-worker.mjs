@@ -15,7 +15,7 @@ cpSync(`${site}out`, `${site}.assets`, { recursive: true })
 // These files carry a hash of their content in their name, so a browser never has to ask again.
 writeFileSync(
   `${site}.assets/_headers`,
-  '/_next/static/*\n  Cache-Control: public, max-age=31536000, immutable\n' +
+  '/_astro/*\n  Cache-Control: public, max-age=31536000, immutable\n' +
     // The playground's frame is sandboxed, so its origin is none: without this its files do not load.
     '  Access-Control-Allow-Origin: *\n' +
     // The preview address is for looking at the site, not for search engines.

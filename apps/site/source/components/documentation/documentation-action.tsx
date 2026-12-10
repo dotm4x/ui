@@ -1,15 +1,14 @@
-'use client'
-
 import { Button } from '@dotm4x/ui'
-import Link from 'next/link'
 import type { ReactElement, ReactNode } from 'react'
+
+import { sitePath } from '#/site-path.ts'
 
 /** The main thing to do from a page, as a button that goes there. */
 export function Action({ href, children }: { href: string; children: ReactNode }): ReactElement {
   return (
     // In its own block, so the button keeps the width of its label at the start of the text.
     <div>
-      <Button render={<Link href={href} />}>{children}</Button>
+      <Button render={<a href={sitePath(href)} />}>{children}</Button>
     </div>
   )
 }

@@ -1,5 +1,3 @@
-'use client'
-
 import { Callout, CheckCircle, CircleX, Info, TriangleAlert } from '@dotm4x/ui'
 import type { ReactElement, ReactNode } from 'react'
 

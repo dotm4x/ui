@@ -1,10 +1,8 @@
-'use client'
-
 import { Badge, ChoiceGrid, ControlGroup, Input, Select } from '@dotm4x/ui'
-import Link from 'next/link'
 import { type ReactElement, useMemo, useState } from 'react'
 
 import { iconCatalog, type IconCatalogEntry, iconCategories } from '#/documentation/icon-catalog.ts'
+import { sitePath } from '#/site-path.ts'
 
 import { HighlightedCode } from './highlighted-code.tsx'
 
@@ -139,7 +137,10 @@ export default function IconGallery({
               ) : (
                 <ChoiceGrid.Item
                   render={
-                    <Link href={`/documentation/icons/${entry.name}`} title={entry.description} />
+                    <a
+                      href={sitePath(`/documentation/icons/${entry.name}`)}
+                      title={entry.description}
+                    />
                   }
                   className="icon-gallery__item"
                   data-icon-hover=""

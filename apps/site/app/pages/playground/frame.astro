@@ -1,0 +1,8 @@
+---
+import ToolIsland from '../../islands/tool-island.tsx'
+import Base from '../../layouts/base.astro'
+---
+
+<Base title="Preview" robots="noindex, nofollow">
+  <ToolIsland client:load tool="frame" pathname="/playground/frame" />
+</Base>

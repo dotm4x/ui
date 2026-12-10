@@ -1,7 +1,5 @@
 import type { ReactElement } from 'react'
 
-import { readExperimental, readProps } from '#/documentation/build/props.ts'
-
 import {
   DocumentationTable,
   DocumentationTableBody,
@@ -10,17 +8,22 @@ import {
   DocumentationTableHeader,
   DocumentationTableRow,
 } from './documentation-table.tsx'
+import { usePageData } from './page-data.tsx'
 import { prose } from './prose.tsx'
 
 /** The props of a part, read from the library: its types and their comments. */
-export async function ApiProps({ of }: { of: string }): Promise<ReactElement> {
-  const props = await readProps(of)
-  const experimental = await readExperimental(of)
+export function ApiProps({ of }: { of: string }): ReactElement {
+  const part = usePageData().parts[of]
+
+  if (!part) {
+    throw new Error(`There are no props of "${of}".`)
+  }
+
+  const { props, experimental } = part
 
   return (
     <>
       {experimental ? (
-        // Plain words: this renders on the server, where the library cannot be imported.
         <p>
           <strong>Experimental:</strong> it may change in any release.
         </p>

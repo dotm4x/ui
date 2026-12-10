@@ -11,7 +11,7 @@ import {
 } from '../../../source/components/documentation/documentation-nav.tsx'
 import { DocumentationProvider } from '../../../source/components/documentation/documentation-provider.tsx'
 
-vi.mock('next/navigation', () => ({ usePathname: () => '/documentation' }))
+vi.mock('#/router.tsx', () => ({ usePathname: () => '/documentation' }))
 
 const pages: DocumentationPage[] = [
   { path: '/documentation', file: 'index.mdx', frontmatter: { title: 'Introduction', order: 1 } },

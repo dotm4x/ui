@@ -1,11 +1,7 @@
-import { existsSync, readdirSync } from 'node:fs'
-import { join } from 'node:path'
-
 import type { ReactElement } from 'react'
 
 import { createHeading } from '#/components/documentation/documentation-heading.tsx'
-import { contentDirectory } from '#/documentation/pages.ts'
-import type { DocumentationPage } from '#/documentation/types.ts'
+import { usePageData } from '#/components/documentation/page-data.tsx'
 
 import { type ComponentCard, ComponentCards } from './component-cards.tsx'
 
@@ -13,84 +9,38 @@ import './component-gallery.css'
 
 const GroupHeading = createHeading('h2')
 
-/** The demo that stands for a component: the default one, or else the first it has. */
-function previewOf(directory: string): string | undefined {
-  const demos = join(contentDirectory, directory, 'demos')
-
-  if (!existsSync(demos)) {
-    return undefined
-  }
-
-  const files = readdirSync(demos).filter((file) => file.endsWith('.tsx'))
-
-  // A demo made for the card, when the default one would not read at that size.
-  const chosen = ['preview.tsx', 'default.tsx'].find((file) => files.includes(file))
-
-  return chosen ?? files.sort()[0]
-}
-
-function cardOf(page: DocumentationPage): ComponentCard {
-  const directory = page.file.split('/').slice(0, -1).join('/')
-  const file = previewOf(directory)
-
-  return {
-    path: page.path,
-    title: page.frontmatter.title,
-    directory: file === undefined ? undefined : directory,
-    file,
-  }
+export interface ComponentGroup {
+  /** Both missing on the page of a group, which already has the title. */
+  id: string | undefined
+  title: string | undefined
+  cards: ComponentCard[]
 }
 
 /** Components as cards, each with a live miniature of itself. */
 export function ComponentList({
-  pages,
+  cards,
   labelledBy,
 }: {
-  pages: readonly DocumentationPage[]
+  cards: readonly ComponentCard[]
   labelledBy?: string | undefined
 }): ReactElement {
-  return <ComponentCards cards={pages.map(cardOf)} labelledBy={labelledBy} />
+  return <ComponentCards cards={cards} labelledBy={labelledBy} />
 }
 
-/**
- * Every component, under the group it belongs to. On the page of a group, only the components of
- * that group, under the title of the page.
- */
-export function ComponentGallery({
-  current,
-  pages,
-}: {
-  current: DocumentationPage
-  pages: readonly DocumentationPage[]
-}): ReactElement {
-  const componentsOf = (group: DocumentationPage): DocumentationPage[] => {
-    const place = `${group.file.split('/').slice(0, 2).join('/')}/`
-
-    return pages
-      .filter((page) => page.file.startsWith(place) && page.file.split('/').length === 4)
-      .sort((a, b) => a.frontmatter.title.localeCompare(b.frontmatter.title))
-  }
-
-  const groups = pages
-    .filter((page) => page.file.startsWith('components/') && page.file.split('/').length === 3)
-    .sort((a, b) => (a.frontmatter.order ?? 999) - (b.frontmatter.order ?? 999))
-
-  if (groups.some((group) => group.path === current.path)) {
-    return <ComponentList pages={componentsOf(current)} />
-  }
-
+/** The components of the page's data, under their groups. */
+export function ComponentGallery(): ReactElement {
   return (
     <>
-      {groups.map((group) => {
-        const id = group.file.split('/')[1]
-
-        return (
-          <section key={group.path} aria-labelledby={id}>
-            <GroupHeading id={id}>{group.frontmatter.title}</GroupHeading>
-            <ComponentList pages={componentsOf(group)} labelledBy={id} />
+      {usePageData().gallery.map(({ id, title, cards }) =>
+        title === undefined ? (
+          <ComponentList cards={cards} key="cards" />
+        ) : (
+          <section key={id} aria-labelledby={id}>
+            <GroupHeading id={id}>{title}</GroupHeading>
+            <ComponentList cards={cards} labelledBy={id} />
           </section>
-        )
-      })}
+        ),
+      )}
     </>
   )
 }

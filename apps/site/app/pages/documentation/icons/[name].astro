@@ -1,0 +1,27 @@
+---
+import { iconMetadata, iconMetadataByName } from '@dotm4x/ui/icon-metadata'
+
+import IconIsland from '../../../islands/icon-island.tsx'
+import Base from '../../../layouts/base.astro'
+
+import { navigationPages } from '#/documentation/navigation-pages.ts'
+import { loadDocumentation } from '#/documentation/pages.ts'
+
+export function getStaticPaths() {
+  return iconMetadata.map(({ name }) => ({ params: { name } }))
+}
+
+const { name } = Astro.params
+const metadata = iconMetadataByName[name]
+const { pages } = await loadDocumentation()
+---
+
+<!-- Over a thousand pages of a line each would crowd out the rest: the gallery is the one to find. -->
+<Base title={metadata?.component} description={metadata?.description} robots="noindex, follow">
+  <IconIsland
+    client:load
+    pathname={`/documentation/icons/${name}`}
+    navigation={navigationPages(pages)}
+    name={name}
+  />
+</Base>

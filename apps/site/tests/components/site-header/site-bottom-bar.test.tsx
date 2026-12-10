@@ -5,7 +5,7 @@ import { SiteBottomBar } from '../../../source/components/site-header/site-botto
 
 const path = vi.hoisted(() => ({ value: '/' }))
 
-vi.mock('next/navigation', () => ({ usePathname: () => path.value }))
+vi.mock('#/router.tsx', () => ({ usePathname: () => path.value }))
 
 beforeEach(() => {
   vi.stubGlobal('matchMedia', () => ({

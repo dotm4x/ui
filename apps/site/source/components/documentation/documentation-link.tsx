@@ -1,5 +1,3 @@
-'use client'
-
 import { Link } from '@dotm4x/ui'
 import type { ComponentPropsWithoutRef, ReactElement } from 'react'
 

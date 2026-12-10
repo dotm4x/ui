@@ -1,5 +1,3 @@
-'use client'
-
 import { GuideFrame } from '@dotm4x/ui'
 import type { ReactElement, ReactNode } from 'react'
 

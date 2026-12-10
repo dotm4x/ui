@@ -1,5 +1,3 @@
-'use client'
-
 import { Bell, CopyButton } from '@dotm4x/ui'
 import type { CSSProperties, ReactElement } from 'react'
 

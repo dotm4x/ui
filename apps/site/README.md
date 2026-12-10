@@ -2,7 +2,7 @@
 
 **The home of the dotm4x/ui documentation.**
 
-It is a Next.js app that exports plain static files, and it uses the styles and components of [`@dotm4x/ui`](../../packages/ui/README.md).
+It is an Astro site that builds plain static files, and it uses the styles and components of [`@dotm4x/ui`](../../packages/ui/README.md).
 
 ## Contents
 
@@ -49,7 +49,7 @@ apps/site/
 │   ├── layout/         # shared layouts
 │   └── pages/          # the screens: home, covers, not found
 ├── app/                # the routes: layouts and pages
-└── next.config.ts
+└── astro.config.mjs
 ```
 
 ## Deployment

@@ -1,5 +1,3 @@
-'use client'
-
 import { Badge } from '@dotm4x/ui'
 import type { ReactElement, ReactNode } from 'react'
 

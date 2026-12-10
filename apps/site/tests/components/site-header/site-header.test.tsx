@@ -4,9 +4,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { SiteHeader } from '#/components/site-header/index.ts'
 
-vi.mock('next/navigation', () => ({
+vi.mock('#/router.tsx', () => ({
   usePathname: () => '/documentation/installation',
-  useRouter: () => ({ push: vi.fn() }),
+  navigate: vi.fn(),
 }))
 
 vi.mock('#/components/mode/index.ts', () => ({ ModeToggle: () => null }))
