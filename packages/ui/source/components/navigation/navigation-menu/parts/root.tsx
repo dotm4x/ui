@@ -4,6 +4,7 @@ import { forwardRef, useState } from 'react'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { isPinned } from '../../../internal/helpers/is-pinned.js'
 import { useTravel } from '../../../internal/helpers/use-travel.js'
+import { FloatingPopup } from '../../../internal/primitives/floating-popup/floating-popup.js'
 import { navigationMenuContext } from '../context.js'
 import type { NavigationMenuProps } from '../types.js'
 
@@ -50,6 +51,8 @@ export const NavigationMenuRoot = forwardRef<HTMLElement, NavigationMenuProps>(
       )
     }
 
+    const positionMethod: 'fixed' | 'absolute' = pinned ? 'fixed' : 'absolute'
+
     return (
       <BaseNavigationMenu.Root
         {...props}
@@ -67,23 +70,24 @@ export const NavigationMenuRoot = forwardRef<HTMLElement, NavigationMenuProps>(
         className={classNames('m4x-navigation-menu', className)}
       >
         {children}
-        <BaseNavigationMenu.Portal>
-          <BaseNavigationMenu.Positioner
-            className="m4x-morph-positioner m4x-navigation-menu__positioner"
-            sideOffset={8}
-            // Centered under its trigger, and never flush with the side of the window.
-            collisionPadding={24}
-            data-travel={travel}
-            positionMethod={pinned ? 'fixed' : 'absolute'}
-          >
-            <BaseNavigationMenu.Popup
-              render={<div />}
-              className="m4x-floating-surface m4x-morph-popup m4x-navigation-menu__popup"
-            >
-              <BaseNavigationMenu.Viewport className="m4x-navigation-menu__viewport" />
-            </BaseNavigationMenu.Popup>
-          </BaseNavigationMenu.Positioner>
-        </BaseNavigationMenu.Portal>
+        <FloatingPopup
+          Portal={BaseNavigationMenu.Portal}
+          Positioner={BaseNavigationMenu.Positioner}
+          Popup={BaseNavigationMenu.Popup}
+          placement={{ sideOffset: 8 }}
+          positionerClassName="m4x-morph-positioner m4x-navigation-menu__positioner"
+          // Centered under its trigger, and never flush with the side of the window.
+          positionerProps={{
+            collisionPadding: 24,
+            'data-travel': travel,
+            positionMethod,
+          }}
+          popupProps={{
+            render: <div />,
+            className: 'm4x-floating-surface m4x-morph-popup m4x-navigation-menu__popup',
+            children: <BaseNavigationMenu.Viewport className="m4x-navigation-menu__viewport" />,
+          }}
+        />
       </BaseNavigationMenu.Root>
     )
   },

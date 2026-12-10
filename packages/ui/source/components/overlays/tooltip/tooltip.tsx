@@ -11,8 +11,8 @@ import {
 } from 'react'
 
 import { atRest } from '../../internal/helpers/at-rest.js'
-import { usePortalContainer } from '../../internal/helpers/portal-container.js'
 import { useTravel } from '../../internal/helpers/use-travel.js'
+import { FloatingPopup } from '../../internal/primitives/floating-popup/floating-popup.js'
 
 import '../../internal/styles/morph.css'
 import './tooltip.css'
@@ -53,30 +53,30 @@ interface Shown {
 const groupContext = createContext<ReturnType<typeof BaseTooltip.createHandle<Shown>> | null>(null)
 
 function SharedTooltip({ shown }: { shown: Shown | undefined }): ReactElement {
-  const portal = usePortalContainer()
   const travel = useTravel(shown?.id)
 
+  // Each trigger carries its own description, so this is only what is seen.
   return (
-    <BaseTooltip.Portal {...portal}>
-      <BaseTooltip.Positioner
-        className="m4x-tooltip__positioner m4x-morph-positioner"
-        anchor={atRest(shown?.element())}
-        data-travel={travel}
-        side={shown?.side ?? 'top'}
-        sideOffset={8}
-      >
-        {/* Each trigger carries its own description, so this is only what is seen. */}
-        <BaseTooltip.Popup
-          aria-hidden="true"
-          className="m4x-tooltip__content m4x-tooltip__content--shared m4x-morph-popup"
-        >
-          <BaseTooltip.Arrow className="m4x-tooltip__arrow" />
-          <BaseTooltip.Viewport className="m4x-morph-viewport">
-            {shown?.content}
-          </BaseTooltip.Viewport>
-        </BaseTooltip.Popup>
-      </BaseTooltip.Positioner>
-    </BaseTooltip.Portal>
+    <FloatingPopup
+      Portal={BaseTooltip.Portal}
+      Positioner={BaseTooltip.Positioner}
+      Popup={BaseTooltip.Popup}
+      placement={{ side: shown?.side ?? 'top', sideOffset: 8 }}
+      positionerClassName="m4x-tooltip__positioner m4x-morph-positioner"
+      positionerProps={{ anchor: atRest(shown?.element()), 'data-travel': travel }}
+      popupProps={{
+        'aria-hidden': 'true',
+        className: 'm4x-tooltip__content m4x-tooltip__content--shared m4x-morph-popup',
+        children: (
+          <>
+            <BaseTooltip.Arrow className="m4x-tooltip__arrow" />
+            <BaseTooltip.Viewport className="m4x-morph-viewport">
+              {shown?.content}
+            </BaseTooltip.Viewport>
+          </>
+        ),
+      }}
+    />
   )
 }
 
@@ -109,7 +109,6 @@ export function Tooltip({
   side = 'top',
 }: TooltipProps): ReactElement {
   const tooltipId = useId()
-  const portal = usePortalContainer()
   const existingDescribedBy = children.props['aria-describedby']
   const describedBy = disabled
     ? existingDescribedBy
@@ -151,19 +150,26 @@ export function Tooltip({
         />
       </span>
       {!disabled && (
-        <BaseTooltip.Portal keepMounted {...portal}>
-          <BaseTooltip.Positioner
-            anchor={() => atRest(wrapper.current?.firstElementChild)}
-            className="m4x-tooltip__positioner"
-            side={side}
-            sideOffset={8}
-          >
-            <BaseTooltip.Popup id={tooltipId} role="tooltip" className="m4x-tooltip__content">
-              <BaseTooltip.Arrow className="m4x-tooltip__arrow" />
-              {content}
-            </BaseTooltip.Popup>
-          </BaseTooltip.Positioner>
-        </BaseTooltip.Portal>
+        <FloatingPopup
+          keepMounted
+          Portal={BaseTooltip.Portal}
+          Positioner={BaseTooltip.Positioner}
+          Popup={BaseTooltip.Popup}
+          placement={{ side, sideOffset: 8 }}
+          positionerClassName="m4x-tooltip__positioner"
+          positionerProps={{ anchor: () => atRest(wrapper.current?.firstElementChild) }}
+          popupProps={{
+            id: tooltipId,
+            role: 'tooltip',
+            className: 'm4x-tooltip__content',
+            children: (
+              <>
+                <BaseTooltip.Arrow className="m4x-tooltip__arrow" />
+                {content}
+              </>
+            ),
+          }}
+        />
       )}
     </BaseTooltip.Root>
   )
