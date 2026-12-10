@@ -73,6 +73,8 @@ export type SelectContentProps = ComponentPropsWithoutRef<'div'> & FloatingPlace
 export type SelectListProps = ComponentPropsWithoutRef<'div'>
 
 export type SelectItemProps = ComponentPropsWithoutRef<'div'> & {
+  /** A line under the text of the option, such as what it does. */
+  description?: ReactNode | undefined
   /**
    * Text that `Select.Search` matches. Defaults to the children, when they are text.
    */

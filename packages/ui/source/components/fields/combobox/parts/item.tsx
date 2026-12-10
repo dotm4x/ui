@@ -11,7 +11,7 @@ import type {
 } from '../types.js'
 
 export const ComboboxItem = forwardRef<HTMLDivElement, ComboboxItemProps>(function ComboboxItem(
-  { className, children, ...props },
+  { className, children, description, ...props },
   ref,
 ) {
   return (
@@ -20,7 +20,10 @@ export const ComboboxItem = forwardRef<HTMLDivElement, ComboboxItemProps>(functi
       className={classNames('m4x-combobox__item m4x-option', className)}
       {...props}
     >
-      <span className="m4x-combobox__item-text m4x-option__text">{children}</span>
+      <span className="m4x-combobox__item-text m4x-option__text">
+        {children}
+        {description && <span className="m4x-combobox__item-description">{description}</span>}
+      </span>
       <BaseCombobox.ItemIndicator className="m4x-combobox__item-indicator m4x-option__indicator">
         <Check aria-hidden="true" data-icon-still="" />
       </BaseCombobox.ItemIndicator>

@@ -62,4 +62,11 @@
   .m4x-combobox__clear {
     --m4x-icon-size: var(--m4x-icon-size-inline);
   }
+
+  /* A line under the label of an option. */
+  .m4x-combobox__item-description {
+    display: block;
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-sm);
+  }
 }

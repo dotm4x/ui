@@ -63,7 +63,11 @@ export const ComboboxList = forwardRef<HTMLDivElement, ComboboxListProps>(functi
   const renderOption =
     children ??
     ((option: ComboboxOption) => (
-      <ComboboxItem value={option.value} disabled={option.disabled}>
+      <ComboboxItem
+        value={option.value}
+        disabled={option.disabled}
+        description={option.description}
+      >
         {option.label}
       </ComboboxItem>
     ))

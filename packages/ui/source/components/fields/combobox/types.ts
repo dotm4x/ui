@@ -18,6 +18,8 @@ export interface ComboboxOption {
    * @default `false`
    */
   disabled?: boolean | undefined
+  /** A line under the label of the option, such as what it does. Not matched by the search. */
+  description?: ReactNode | undefined
 }
 
 /** A labeled set of options rendered under a group heading. */
@@ -109,6 +111,8 @@ export type ComboboxItemProps = ComponentPropsWithoutRef<'div'> & {
    * @default `false`
    */
   disabled?: boolean | undefined
+  /** A line under the label, such as what it does. */
+  description?: ReactNode | undefined
 }
 
 export type ComboboxEmptyProps = ComponentPropsWithoutRef<'div'>

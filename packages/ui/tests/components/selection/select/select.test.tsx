@@ -420,3 +420,30 @@ describe('Select search and media', () => {
     expect(screen.getByRole('option', { name: /Apple/ })).toBeInTheDocument()
   })
 })
+
+describe('Select descriptions', () => {
+  it('shows a description under the text of an option', async () => {
+    const user = userEvent.setup()
+    render(
+      <Select defaultValue="apple">
+        <Select.Trigger aria-label="Fruit">
+          <Select.Value placeholder="Pick a fruit" />
+        </Select.Trigger>
+        <Select.Content>
+          <Select.List>
+            <Select.Item value="apple" description="Crisp and sweet">
+              Apple
+            </Select.Item>
+          </Select.List>
+        </Select.Content>
+      </Select>,
+    )
+
+    await user.click(screen.getByRole('combobox', { name: 'Fruit' }))
+
+    const apple = await screen.findByRole('option', { name: /Apple/ })
+    expect(apple.querySelector('.m4x-select__item-description')).toHaveTextContent(
+      'Crisp and sweet',
+    )
+  })
+})

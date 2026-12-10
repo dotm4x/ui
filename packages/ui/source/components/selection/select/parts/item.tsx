@@ -13,7 +13,7 @@ import type {
 } from '../types.js'
 
 export const SelectItem = forwardRef<HTMLDivElement, SelectItemProps>(function SelectItem(
-  { className, children, label, value, ...props },
+  { className, children, description, label, value, ...props },
   ref,
 ) {
   const search = useContext(selectSearchContext)
@@ -33,6 +33,7 @@ export const SelectItem = forwardRef<HTMLDivElement, SelectItemProps>(function S
     >
       <BaseSelect.ItemText className="m4x-select__item-text m4x-option__text">
         {children}
+        {description && <span className="m4x-select__item-description">{description}</span>}
       </BaseSelect.ItemText>
       <BaseSelect.ItemIndicator className="m4x-select__item-indicator m4x-option__indicator">
         <Check aria-hidden="true" data-icon-still="" />
