@@ -1,6 +1,13 @@
-import { SelectGroup, SelectGroupLabel, SelectItem, SelectSeparator } from './parts/item.js'
+import {
+  SelectGroup,
+  SelectGroupLabel,
+  SelectItem,
+  SelectMedia,
+  SelectSeparator,
+} from './parts/item.js'
 import { SelectContent, SelectList } from './parts/popup.js'
 import { SelectRoot } from './parts/root.js'
+import { SelectSearch } from './parts/search.js'
 import { SelectIcon, SelectLabel, SelectTrigger, SelectValue } from './parts/trigger.js'
 import type { SelectProps } from './types.js'
 
@@ -17,7 +24,9 @@ export type {
   SelectItemProps,
   SelectLabelProps,
   SelectListProps,
+  SelectMediaProps,
   SelectProps,
+  SelectSearchProps,
   SelectSeparatorProps,
   SelectTriggerProps,
   SelectValueProps,
@@ -44,6 +53,10 @@ export interface SelectComponent extends React.FC<SelectProps> {
   GroupLabel: typeof SelectGroupLabel
   /** Renders a line separator between options or groups. */
   Separator: typeof SelectSeparator
+  /** Renders an icon or a picture at the start of an option. */
+  Media: typeof SelectMedia
+  /** Renders a search field that filters the options. */
+  Search: typeof SelectSearch
 }
 
 /**
@@ -62,4 +75,6 @@ export const Select: SelectComponent = Object.assign(SelectRoot, {
   Group: SelectGroup,
   GroupLabel: SelectGroupLabel,
   Separator: SelectSeparator,
+  Media: SelectMedia,
+  Search: SelectSearch,
 })

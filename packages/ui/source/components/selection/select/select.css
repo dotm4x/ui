@@ -62,4 +62,17 @@
       transition: none;
     }
   }
+
+  /* The field at the top of the popup, over the options it filters. */
+  .m4x-select__search {
+    padding: var(--m4x-spacing-1) var(--m4x-spacing-1) var(--m4x-spacing-2);
+  }
+
+  /* An icon or a picture at the start of an option, with the text after it. */
+  .m4x-select__media {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    margin-inline-end: var(--m4x-spacing-1);
+  }
 }

@@ -1,5 +1,6 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 
+import type { SearchFieldProps } from '../../fields/search-field/index.js'
 import type { FloatingPlacement } from '../../internal/primitives/floating-popup/floating-popup.js'
 
 /** Props for the select root. Options are declared as `Select.Item` children. */
@@ -73,6 +74,10 @@ export type SelectListProps = ComponentPropsWithoutRef<'div'>
 
 export type SelectItemProps = ComponentPropsWithoutRef<'div'> & {
   /**
+   * Text that `Select.Search` matches. Defaults to the children, when they are text.
+   */
+  label?: string | undefined
+  /**
    * Value of the option.
    */
   value?: unknown
@@ -88,3 +93,9 @@ export type SelectGroupProps = ComponentPropsWithoutRef<'div'>
 export type SelectGroupLabelProps = ComponentPropsWithoutRef<'div'>
 
 export type SelectSeparatorProps = ComponentPropsWithoutRef<'div'>
+
+/** Props for `Select.Media`: an icon or a picture at the start of an option. */
+export type SelectMediaProps = ComponentPropsWithoutRef<'span'>
+
+/** Props for `Select.Search`, a search field that filters the options. */
+export type SelectSearchProps = Omit<SearchFieldProps, 'defaultValue' | 'onValueChange' | 'value'>

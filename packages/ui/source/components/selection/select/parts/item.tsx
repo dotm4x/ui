@@ -1,23 +1,34 @@
 import { Select as BaseSelect } from '@base-ui/react/select'
-import { forwardRef } from 'react'
+import { forwardRef, useContext } from 'react'
 
 import { Check } from '../../../../icons/index.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
+import { selectSearchContext } from '../context.js'
 import type {
   SelectGroupLabelProps,
   SelectGroupProps,
   SelectItemProps,
+  SelectMediaProps,
   SelectSeparatorProps,
 } from '../types.js'
 
 export const SelectItem = forwardRef<HTMLDivElement, SelectItemProps>(function SelectItem(
-  { className, children, ...props },
+  { className, children, label, value, ...props },
   ref,
 ) {
+  const search = useContext(selectSearchContext)
+  const text = label ?? (typeof children === 'string' ? children : String(value))
+
+  // Hidden, not removed: the item keeps its place in the list of values.
+  if (search !== null && !text.toLowerCase().includes(search.query.trim().toLowerCase())) {
+    return null
+  }
+
   return (
     <BaseSelect.Item
       ref={ref}
       className={classNames('m4x-select__item m4x-option', className)}
+      value={value}
       {...props}
     >
       <BaseSelect.ItemText className="m4x-select__item-text m4x-option__text">
@@ -66,3 +77,10 @@ export const SelectSeparator = forwardRef<HTMLDivElement, SelectSeparatorProps>(
     )
   },
 )
+
+export const SelectMedia = forwardRef<HTMLSpanElement, SelectMediaProps>(function SelectMedia(
+  { className, ...props },
+  ref,
+) {
+  return <span {...props} ref={ref} className={classNames('m4x-select__media', className)} />
+})
