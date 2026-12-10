@@ -244,7 +244,7 @@ function entry(description: string, tags: readonly string[], theme: Theme): Cata
 
 /** The themes the site offers. They are written here: there is nothing to upload to yet. */
 export const catalog: readonly CatalogTheme[] = [
-  entry('The theme dotm4x/ui ships with.', ['Minimal'], preset('m4x', 'Ink', [])),
+  entry('The theme dotm4x/ui ships with.', ['Minimal'], preset('default', 'Ink', [])),
   entry(
     'A calm blue for products people keep open.',
     ['Minimal', 'Calm'],

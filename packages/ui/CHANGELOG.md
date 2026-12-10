@@ -1,5 +1,11 @@
 # @dotm4x/ui
 
+## 0.1.0-alpha.6
+
+### Minor Changes
+
+- aa44383: **Breaking:** the default theme is `data-theme="default"`, not `data-theme="m4x"`. Set that attribute to bring it back inside a region. Its catalog entry is `default` too.
+
 ## 0.1.0-alpha.5
 
 ### Minor Changes

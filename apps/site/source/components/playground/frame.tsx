@@ -57,7 +57,7 @@ type Defaults = { [mode in RunMessage['mode']]: { [token: string]: string } }
 /** What every variable is before any theme, in both modes. Read before the first one is applied. */
 function readDefaults(tokens: readonly string[]): Defaults {
   const root = document.documentElement
-  root.dataset.theme = 'm4x'
+  root.dataset.theme = 'default'
 
   const read = (mode: RunMessage['mode']) => {
     root.dataset.mode = mode

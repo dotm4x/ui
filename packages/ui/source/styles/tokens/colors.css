@@ -27,7 +27,7 @@
 
 :root,
 [data-mode='light'],
-[data-theme='m4x'] {
+[data-theme='default'] {
   color-scheme: light;
 
   --m4x-color-primary: #262626;
