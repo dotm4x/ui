@@ -131,4 +131,17 @@ describe('TableOfContents', () => {
     place('installation', window.innerHeight * 0.9)
     expect(next).not.toHaveAttribute('data-covered')
   })
+
+  it('highlights the link the keyboard is on', async () => {
+    const user = userEvent.setup()
+    renderTableOfContents()
+    const link = screen.getByRole('link', { name: 'Overview' })
+
+    await user.tab()
+    expect(link).toHaveFocus()
+    expect(link).toHaveAttribute('data-highlighted')
+
+    await user.tab()
+    expect(link).not.toHaveAttribute('data-highlighted')
+  })
 })

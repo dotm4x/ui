@@ -16,6 +16,8 @@ import { catalog, relatedThemes } from '@dotm4x/ui-themes/options'
 import { encodeTheme, type Mode, toCss } from '@dotm4x/ui-themes/theme'
 import { type ReactElement, useState } from 'react'
 
+import { setSiteTheme, useSiteTheme } from '#/components/appearance/site-theme.ts'
+import { smoothChange } from '#/components/appearance/smooth-change.ts'
 import { HighlightedCode } from '#/components/documentation/highlighted-code.tsx'
 import { Canvas } from '#/components/playground/theme/canvas.tsx'
 import { ThemeCard } from '#/components/theme-catalog/theme-catalog.tsx'
@@ -34,6 +36,7 @@ const views = [
 /** One theme of the catalogue: what it looks like, and its stylesheet. */
 export function ThemeDetail({ name }: { name: string }): ReactElement | null {
   const [mode, setMode] = useState<Mode>('light')
+  const worn = useSiteTheme()
   const item = catalog.find(({ theme }) => theme.name === name)
 
   if (!item) {
@@ -62,6 +65,16 @@ export function ThemeDetail({ name }: { name: string }): ReactElement | null {
           </Inline>
         </Stack>
         <Inline>
+          <Button
+            variant="outline"
+            aria-pressed={worn === theme.name}
+            onClick={() => {
+              smoothChange(document.documentElement)
+              setSiteTheme(theme)
+            }}
+          >
+            {worn === theme.name ? 'In use' : 'Use'}
+          </Button>
           <Button
             render={
               <a

@@ -9,8 +9,8 @@ import {
 } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
+import { Appearance } from '#/components/appearance/index.ts'
 import { Wordmark } from '#/components/logo/index.ts'
-import { ModeToggle } from '#/components/mode/index.ts'
 import { SiteSearch } from '#/components/site-search/index.ts'
 import { renderSidebarIcon } from '#/documentation/icons.tsx'
 import { usePathname } from '#/router.tsx'
@@ -264,7 +264,7 @@ export function SiteHeader(): ReactElement {
           >
             <Github size={20} />
           </Button>
-          <ModeToggle />
+          <Appearance />
         </div>
       </Header>
     </>

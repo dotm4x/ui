@@ -142,7 +142,9 @@ For the setup of a project, use `get_install`. After an upgrade, use `get_change
 ## Access and motion
 
 - Everything works with the keyboard in reading order, and nothing depends on hover or dragging.
-- Focus stays visible and is never clipped. State is understood without color. Targets are easy to
+- Focus stays visible and is never clipped. In menus, lists, trees, and navigation the moving
+  highlight is the focus; do not add a ring on top of it.
+- Never remove a focus ring that has nothing in its place. State is understood without color. Targets are easy to
   hit.
 - Motion confirms input, explains a change, or shows progress, and exits are shorter than
   entrances. Anything you animate honors reduced motion.

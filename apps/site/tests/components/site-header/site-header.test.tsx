@@ -9,7 +9,7 @@ vi.mock('#/router.tsx', () => ({
   navigate: vi.fn(),
 }))
 
-vi.mock('#/components/mode/index.ts', () => ({ ModeToggle: () => null }))
+vi.mock('#/components/appearance/index.ts', () => ({ Appearance: () => null }))
 
 afterEach(cleanup)
 

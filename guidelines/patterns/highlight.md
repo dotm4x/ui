@@ -38,7 +38,7 @@ When a target first appears, the highlight should begin in the correct position 
 
 Highlight, focus, selection, and current position have different meanings. They may refer to the same item, but one must not be used as an implicit substitute for another.
 
-A selected value must remain identifiable when the highlight moves elsewhere. A focus indicator must remain visible alongside the highlight. A current-position indicator must not be obscured by the highlight.
+A selected value must remain identifiable when the highlight moves elsewhere. Keyboard focus on an item of the group is shown by the highlight itself; see [Focus](../foundations/focus.md#treatment). A current-position indicator must not be obscured by the highlight.
 
 A selection indicator that moves to represent a chosen value is a separate visual mechanism. It must not be treated as a highlight merely because both surfaces move.
 
