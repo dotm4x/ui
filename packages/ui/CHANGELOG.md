@@ -1,5 +1,21 @@
 # @dotm4x/ui
 
+## 0.1.0-alpha.9
+
+### Minor Changes
+
+- 20b3ff5: Five more layout components: `Center`, `Spacer` (takes the room that is left in a row), `Split` (a narrow side beside a wide page, stacked when narrow), `AspectRatio`, and `Sticky`.
+
+  **Breaking:** the `Split` icon is now `SplitIcon`, so the name belongs to the new component.
+
+- 568abcb: `ShortcutsDialog` shows the keyboard shortcuts of an application, in groups and with a search by name or keys.
+- aa84685: `WelcomeDialog` welcomes people to an application in a few steps: it opens once, remembers it, and can hand over to a `Tour`.
+
+### Patch Changes
+
+- 30ddab3: The body of `Sheet` and the playlist of `AudioPlayer` scroll in a `ScrollArea`, with blurred edges and a scrollbar of the theme. The blur reads `--m4x-blur-subtle`, reaches less far by default, and leaves what has the focus sharp.
+- 568abcb: With `edgeEffect="blur"`, `ScrollArea` blurs content made of groups row by row, instead of a whole group at once.
+
 ## 0.1.0-alpha.8
 
 ### Minor Changes
