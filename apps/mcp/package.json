@@ -5,7 +5,7 @@
   "description": "An MCP server for the dotm4x/ui documentation, guidelines, components, and icons.",
   "type": "module",
   "scripts": {
-    "generate": "node scripts/generate-content.mjs",
+    "generate": "node scripts/generate-content.mjs && node scripts/generate-ui-styles.mjs",
     "predev": "pnpm generate",
     "dev": "wrangler dev --port 8787 --var siteUrl:http://localhost:3000",
     "pretest": "pnpm generate",
@@ -16,13 +16,16 @@
     "deploy": "wrangler deploy"
   },
   "dependencies": {
+    "@cloudflare/puppeteer": "2.0.1",
     "@dotm4x/ui-themes": "workspace:*",
     "@modelcontextprotocol/server": "2.4.0",
     "agents": "0.34.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@babel/standalone": "8.1.6",
     "@types/node": "26.6.6",
+    "prettier": "^3.10.0",
     "typescript": "^6.0.3",
     "vitest": "5.1.0",
     "wrangler": "^4.170.0"

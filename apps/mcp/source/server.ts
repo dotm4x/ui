@@ -1,9 +1,12 @@
+import type { BrowserWorker } from '@cloudflare/puppeteer'
 import { type CallToolResult, McpServer } from '@modelcontextprotocol/server'
 import { z } from 'zod'
 
 import { checkCode } from './check-code.js'
 import type { Content } from './content.js'
+import type { RateLimiter } from './guard.js'
 import { checklistAreas, installGuide, reviewChecklist } from './guides.js'
+import { MockupRenderError, renderMockup } from './mockups.js'
 import {
   findComponent,
   findIcons,
@@ -36,6 +39,23 @@ function missing(message: string): CallToolResult {
 /** Every tool only reads. */
 const annotations = { readOnlyHint: true, openWorldHint: false }
 
+interface MockupOptions {
+  browser: BrowserWorker
+  limiter: RateLimiter
+  clientIp: string
+}
+
+function encodeBase64(bytes: Uint8Array): string {
+  let binary = ''
+  const chunkSize = 32 * 1024
+
+  for (let offset = 0; offset < bytes.length; offset += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(offset, offset + chunkSize))
+  }
+
+  return btoa(binary)
+}
+
 /**
  * Notes a search that found nothing, to know what is missing. Only the words, cut short, and
  * nothing about who asked.
@@ -48,7 +68,11 @@ function found<TResult>(tool: string, query: string, results: TResult[]): TResul
   return results
 }
 
-export function createServer(content: Content, siteUrl: string): McpServer {
+export function createServer(
+  content: Content,
+  siteUrl: string,
+  mockupOptions: MockupOptions,
+): McpServer {
   // The content comes from the repository, which may be ahead of what npm has.
   const described =
     content.changes[0]?.version === 'unreleased'
@@ -332,6 +356,63 @@ export function createServer(content: Content, siteUrl: string): McpServer {
     },
     ({ css }) =>
       text({ problems: checkTheme(css, content.tokens), preview: previewOf(css, siteUrl) }),
+  )
+
+  server.registerTool(
+    'render_mockup',
+    {
+      description:
+        'Render a static TSX mockup using the published @dotm4x/ui version and return a PNG image.',
+      inputSchema: z.object({
+        tsx: z.string().max(32_768),
+        css: z.string().max(16_384).optional(),
+      }),
+      annotations,
+    },
+    async ({ tsx, css }) => {
+      if (content.changes[0]?.version === 'unreleased') {
+        return missing(
+          'Mockup rendering is unavailable while the current UI changes are unreleased.',
+        )
+      }
+
+      const { browser, limiter, clientIp } = mockupOptions
+      const { success } = await limiter.limit({ key: clientIp })
+
+      if (!success) {
+        return missing('Mockup render limit reached. Try again in a minute.')
+      }
+
+      try {
+        const mockupInput = css === undefined ? { tsx } : { tsx, css }
+        const image = await renderMockup(mockupInput, content.version, browser)
+
+        return {
+          content: [
+            {
+              type: 'image',
+              data: encodeBase64(image.data),
+              mimeType: image.mimeType,
+            },
+            {
+              type: 'text',
+              text: `Rendered @dotm4x/ui ${image.version} at ${String(image.width)} × ${String(image.height)}.`,
+            },
+          ],
+        }
+      } catch (error) {
+        const message =
+          error instanceof MockupRenderError
+            ? {
+                quota: 'Browser Run quota reached. Try again later.',
+                timeout: 'Mockup rendering timed out.',
+                render: 'The mockup could not be rendered.',
+              }[error.code]
+            : 'Mockup rendering failed.'
+
+        return missing(message)
+      }
+    },
   )
 
   return server
