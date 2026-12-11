@@ -1,3 +1,4 @@
+import type { BrowserWorker } from '@cloudflare/puppeteer'
 import { createMcpHandler } from 'agents/mcp/server'
 
 import generated from './content.generated.json'
@@ -12,6 +13,8 @@ interface Env {
   siteUrl: string
   /** The exact path the server answers at. */
   mcpPath: string
+  BROWSER: BrowserWorker
+  mockupLimiter: RateLimiter
   limiter?: RateLimiter
 }
 
@@ -30,9 +33,15 @@ export default {
     }
 
     // A fresh server for every request: nothing is kept between them.
-    const handler = createMcpHandler(() => createServer(content, env.siteUrl), {
-      route: env.mcpPath,
-    })
+    const handler = createMcpHandler(
+      () =>
+        createServer(content, env.siteUrl, {
+          browser: env.BROWSER,
+          limiter: env.mockupLimiter,
+          clientIp: request.headers.get('cf-connecting-ip') ?? 'unknown',
+        }),
+      { route: env.mcpPath },
+    )
 
     return handler(request, env, context)
   },
