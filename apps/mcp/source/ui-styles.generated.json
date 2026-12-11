@@ -888,6 +888,17 @@
       "components/selection/slider/slider.css",
       "icons/primitives/icon/icon.css"
     ],
+    "WelcomeDialog": [
+      "components/actions/button/button.css",
+      "components/internal/primitives/page-stack/page-stack.css",
+      "components/internal/styles/mirrored.css",
+      "components/internal/styles/typography.css",
+      "components/internal/styles/visually-hidden.css",
+      "components/overlays/dialog/dialog.css",
+      "components/overlays/welcome-dialog/welcome-dialog.css",
+      "components/text/heading/heading.css",
+      "icons/primitives/icon/icon.css"
+    ],
     "Wink": [],
     "ZoomEffect": ["components/internal/primitives/entrance/entrance.css"],
     "bounce": [],
@@ -2235,6 +2246,7 @@
     "components/overlays/sheet/sheet.css",
     "components/overlays/tooltip/tooltip.css",
     "components/overlays/tour/tour.css",
+    "components/overlays/welcome-dialog/welcome-dialog.css",
     "components/selection/calendar/calendar.css",
     "components/selection/checkbox-group/checkbox-group.css",
     "components/selection/checkbox/checkbox.css",

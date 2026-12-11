@@ -1,0 +1,98 @@
+---
+title: Welcome dialog
+description: A few steps that welcome people to an application, once, and can lead into a tour.
+tags: [onboarding, welcome, steps, whats-new]
+---
+
+## Usage
+
+```tsx
+import { WelcomeDialog } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <WelcomeDialog storageKey="welcome-v1">
+      <WelcomeDialog.Content>
+        <WelcomeDialog.Step title="Welcome to Notes">Write and keep ideas.</WelcomeDialog.Step>
+        <WelcomeDialog.Step title="Stay in order">Folders hold related notes.</WelcomeDialog.Step>
+      </WelcomeDialog.Content>
+    </WelcomeDialog>
+  )
+}
+```
+
+With `storageKey` it opens on its own the first time only. A new key, such as `welcome-v2`, shows it again, which suits the news of a release.
+
+Use it for a first visit or for what is new. To point at things on the screen, use a [tour](/documentation/components/tour). Keep it to a few short steps, with no forms in them.
+
+## Anatomy
+
+```tsx
+<WelcomeDialog>
+  <WelcomeDialog.Trigger />
+  <WelcomeDialog.Content>
+    <WelcomeDialog.Step />
+  </WelcomeDialog.Content>
+</WelcomeDialog>
+```
+
+## Examples
+
+### With a tour
+
+Give a step `media` and, on a wide screen, it sits beside the words. `onStartTour` adds a button to the last step that closes the dialog and hands over to your tour.
+
+<Demo name="default" />
+
+### Words only
+
+Without `media` the dialog is narrow and the words are centered.
+
+<Demo name="text" />
+
+### What is new
+
+Drawings from the library show each change of a release.
+
+<Demo name="whatsNew" />
+
+### Controlled
+
+Pass `open` and `onOpenChange` to decide when it shows, and `onFinish` to know that people reached the end rather than skipped.
+
+<Demo name="controlled" />
+
+## Parts
+
+### WelcomeDialog
+
+Holds the open state, as `Dialog` does, and remembers `storageKey`.
+
+<ApiProps of="WelcomeDialog" />
+
+### WelcomeDialog.Trigger
+
+Shows the welcome again, as `Dialog.Trigger`.
+
+### WelcomeDialog.Content
+
+The window, with the progress and the buttons. It accepts the props of `Dialog.Content`.
+
+<ApiProps of="WelcomeDialog.Content" />
+
+### WelcomeDialog.Step
+
+One screen. It always starts from the first one.
+
+<ApiProps of="WelcomeDialog.Step" />
+
+## Types
+
+<ApiTypes />
+
+## Accessibility
+
+- The title of the step in view names the dialog, and the step number is announced when it changes.
+- The focus starts on the button that goes on, and stays in the dialog from step to step.
+- `Escape` closes it, and it counts as seen.
+- The words of the buttons follow `LocaleProvider`.

@@ -164,4 +164,16 @@ export const overlays: Sketches = {
       </Panel>
     </span>
   ),
+  'welcome-dialog': () => (
+    <Panel w={150} style={{ alignItems: 'center' }}>
+      <C s={22} />
+      <B w={70} ink />
+      <B w={100} />
+      <Row gap={4}>
+        <B w={14} h={5} ink />
+        <C s={5} />
+        <C s={5} />
+      </Row>
+    </Panel>
+  ),
 }

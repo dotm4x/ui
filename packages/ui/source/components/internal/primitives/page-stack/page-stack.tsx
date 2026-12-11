@@ -44,8 +44,12 @@ export const pageTargetAttribute = 'data-page-to'
 export function PageStack({
   children,
   className,
+  stack,
   ...props
-}: HTMLAttributes<HTMLDivElement>): ReactElement {
+}: HTMLAttributes<HTMLDivElement> & {
+  /** The pages open, first to last, when the owner moves between them and keeps the focus. */
+  stack?: readonly string[] | undefined
+}): ReactElement {
   const first = Children.toArray(children).find((child) => isValidElement<{ id: string }>(child))
   const root = first?.props.id ?? ''
   const [opened, setOpened] = useState<readonly string[]>([])
@@ -55,7 +59,7 @@ export function PageStack({
 
   const state = useMemo<PageStackState>(
     () => ({
-      stack: [root, ...opened],
+      stack: stack ?? [root, ...opened],
       push: (id) => {
         moved.current = true
         left.current = undefined
@@ -67,7 +71,7 @@ export function PageStack({
         setOpened((pages) => pages.slice(0, -1))
       },
     }),
-    [opened, root],
+    [opened, root, stack],
   )
 
   // The focus follows: into the page that opens, and back to what opened the one that closes.
