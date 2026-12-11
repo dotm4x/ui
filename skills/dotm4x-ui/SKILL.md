@@ -56,6 +56,10 @@ For the setup of a project, use `get_install`. After an upgrade, use `get_change
 ## Components
 
 - Use a component before writing markup for the same job, and a part of it before a new wrapper.
+  Never write your own version of what the library has, nor use the native element (`button`,
+  `input`, `select`, `dialog`, `table`) where it has a component.
+- Before you make something, search: `search_docs`, `list_components`, `list_blocks`. The block of the
+  screen may already exist.
 - Do not select or override a component's internal classes. Change its look with tokens.
 - Icons come from `@dotm4x/ui`; `find_icon` finds them.
 
@@ -72,12 +76,28 @@ For the setup of a project, use `get_install`. After an upgrade, use `get_change
 | Say what just happened             | `toast`                                                       |
 | Say there is nothing               | `Empty`, with an `Illustration` when it helps                 |
 | Show records, pairs, or one figure | `DataTable`, `DescriptionList`, `Stat`                        |
+| List settings or rows that act     | `Item.Group` with `variant="boxed"`, inside `Item.Set`        |
+| Say what the application is        | `AboutDialog`                                                 |
+| Welcome people, once               | `WelcomeDialog`, handing over to a `Tour`                     |
+| List the keyboard shortcuts        | `ShortcutsDialog`                                             |
+| Jump over the navigation           | `SkipLink`, first on the page                                 |
 
 ## Layout and text
 
-- Always arrange with `Stack` (column), `Inline` (row), `Grid`, and `Container` (page width). Do not
-  write a `div` with flex, grid, or gap in a style or a class. When they lack something, such as a
-  flex ratio, put that one property on the component.
+- Always arrange with the layout components. Do not write a `div` with flex, grid, or gap in a style or
+  a class. When they lack something, such as a flex ratio, put that one property on the component.
+
+  | To                                              | Use                        |
+  | ----------------------------------------------- | -------------------------- |
+  | Stack things down, or put them in a row         | `Stack`, `Inline`          |
+  | Fit columns, or set their number                | `Grid` with `minItemWidth` |
+  | Put a narrow side beside a page, stacked narrow | `Split`                    |
+  | Centre in both directions                       | `Center`                   |
+  | Push what follows to the end of a row           | `Spacer`                   |
+  | Limit the width of a page                       | `Container`                |
+  | Keep a picture or a video in proportion         | `AspectRatio`              |
+  | Hold a bar while the page scrolls               | `Sticky`                   |
+
 - The parent spaces its children with `gap`; text and components bring no outer margin. Space
   inside a group is smaller than space between groups.
 - Start from the narrowest width. For cards and figures that wrap, give `Grid` a `minItemWidth`
@@ -148,5 +168,12 @@ For the setup of a project, use `get_install`. After an upgrade, use `get_change
   hit.
 - Motion confirms input, explains a change, or shows progress, and exits are shorter than
   entrances. Anything you animate honors reduced motion.
+
+## When nothing fits
+
+Say so; do not hide it. Name the closest component and what it lacks, and recommend one of three
+things: compose it from the parts that exist, add a prop to the library, or write one thing of your own
+and mark it as the exception. Never copy a component into the project, and never restyle the inside
+of one. When you are unsure which of two components fits, say why you picked one.
 
 When two rules pull apart, clarity wins.

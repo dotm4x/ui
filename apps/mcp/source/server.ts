@@ -2,7 +2,7 @@ import type { BrowserWorker } from '@cloudflare/puppeteer'
 import { type CallToolResult, McpServer } from '@modelcontextprotocol/server'
 import { z } from 'zod'
 
-import { checkCode } from './check-code.js'
+import { adviceFor, checkCode } from './check-code.js'
 import type { Content } from './content.js'
 import type { RateLimiter } from './guard.js'
 import { checklistAreas, installGuide, reviewChecklist } from './guides.js'
@@ -213,7 +213,7 @@ export function createServer(
     'check_code',
     {
       description:
-        'Check code against the current API: imports, parts, props, and values that do not exist, with the release notes that explain them. Run it on code you write or migrate.',
+        'Check code against the current API: imports, parts, props, and values that do not exist, with the release notes that explain them. It also advises on practices: layout components instead of flex or grid, components instead of native elements, tokens instead of fixed values. Run it on code you write or migrate.',
       inputSchema: z.object({ code: z.string().max(40_000) }),
       annotations,
     },
@@ -223,7 +223,8 @@ export function createServer(
       return text({
         version: described,
         problems,
-        note: 'Only what can be read from the text is checked. Type-check the project too.',
+        advice: adviceFor(content, code),
+        note: 'Only what can be read from the text is checked. Type-check the project too. `problems` do not work; `advice` works but the library has a better way.',
       })
     },
   )

@@ -204,3 +204,125 @@ export function checkCode(content: Content, code: string): Problem[] {
 
   return problems.sort((a, b) => a.line - b.line)
 }
+
+/** A way of writing code that works, but that the library already has a better answer for. */
+export interface Advice {
+  line: number
+  message: string
+  /** What to use instead, as far as @dotm4x/ui has it. */
+  use?: string[]
+}
+
+const flexOrGrid =
+  /(?:display\s*:\s*['"`]?(?:inline-)?(?:flex|grid)|flexDirection|gridTemplate|\bgap\s*:)/
+const utilityLayout =
+  /(?:^|[\s"'`])(?:flex|inline-flex|grid|gap-\d+|space-[xy]-\d+|items-center|justify-(?:between|center))(?=$|[\s"'`])/
+
+/** Native elements that the library has a component for, in the order they are looked up. */
+const native: [string, string[]][] = [
+  ['button', ['Button']],
+  ['input', ['Input', 'Checkbox', 'Switch', 'RadioGroup']],
+  ['select', ['Select']],
+  ['textarea', ['Textarea']],
+  ['dialog', ['Dialog']],
+  ['hr', ['Separator']],
+  ['table', ['Table', 'DataTable']],
+  ['progress', ['Progress']],
+  ['details', ['Accordion', 'Collapsible']],
+  ['kbd', ['Shortcut']],
+  ['h1', ['Heading']],
+  ['h2', ['Heading']],
+  ['h3', ['Heading']],
+  ['h4', ['Heading']],
+  ['h5', ['Heading']],
+  ['h6', ['Heading']],
+  ['p', ['Paragraph', 'Text']],
+]
+
+/**
+ * Practices of the library that code can follow or skip, read from its text: layout with the layout
+ * components, the components instead of their native elements, tokens instead of fixed values, and
+ * the parts people may not reach into. Only runs on code that imports @dotm4x/ui.
+ */
+export function adviceFor(content: Content, code: string): Advice[] {
+  if (!/from\s*['"]@dotm4x\/ui['"]/.test(code)) {
+    return []
+  }
+
+  const known = new Set(content.api.exports)
+  const lineOf = (at: number) => code.slice(0, at).split('\n').length
+  const advice: Advice[] = []
+  const add = (at: number, message: string, use: string[] = []) => {
+    advice.push({ line: lineOf(at), message, use: use.filter((name) => known.has(name)) })
+  }
+
+  // The tag a match is in, up to its `>`: attributes may hold `=>`, which a plain stop would cut.
+  const tags =
+    /<(div|section|article|nav|header|footer|main|aside|ul|ol|form|fieldset|span)\b((?:[^<>]|=>)*)>/g
+
+  for (const match of code.matchAll(tags)) {
+    const attributes = match[2] ?? ''
+    const style = /style=\{\{([^}]*)\}\}/.exec(attributes)?.[1] ?? ''
+    const className = /className=(?:"([^"]*)"|\{?['"`]([^'"`]*)['"`])/.exec(attributes)
+    const classes = className?.[1] ?? className?.[2] ?? ''
+
+    if (flexOrGrid.test(style) || utilityLayout.test(classes)) {
+      add(
+        match.index,
+        `Arrange with the layout components, not a \`<${match[1] ?? 'div'}>\` styled with flex or grid.`,
+        ['Stack', 'Inline', 'Grid', 'Center', 'Split', 'Spacer'],
+      )
+    }
+
+    if (
+      /(?:placeItems|alignItems)\s*:\s*['"]center['"][^}]*justifyContent\s*:\s*['"]center['"]/.test(
+        style,
+      )
+    ) {
+      add(match.index, 'Centring both ways is `Center`.', ['Center'])
+    }
+
+    if (/position\s*:\s*['"]sticky['"]/.test(style)) {
+      add(match.index, 'A bar that holds while the page scrolls is `Sticky`.', ['Sticky'])
+    }
+
+    if (/aspectRatio\s*:/.test(style)) {
+      add(match.index, 'Keeping a proportion is `AspectRatio`.', ['AspectRatio'])
+    }
+  }
+
+  for (const [tag, use] of native) {
+    for (const match of code.matchAll(new RegExp(`<${tag}(?=[\\s/>])`, 'g'))) {
+      add(match.index, `Use the component, not the native \`<${tag}>\`.`, use)
+    }
+  }
+
+  for (const match of code.matchAll(/<img\b((?:[^<>]|=>)*)>/g)) {
+    if (!/\balt=/.test(match[1] ?? '')) {
+      add(match.index, 'An image needs `alt`, empty when it is only decoration.')
+    }
+  }
+
+  for (const match of code.matchAll(/#[0-9a-fA-F]{3,8}\b|\b(?:rgb|rgba|hsl|hsla|oklch)\(/g)) {
+    add(match.index, 'A fixed color: use a `--m4x-color-*` token, so themes and modes still work.')
+  }
+
+  for (const match of code.matchAll(/(?<![-\w])m4x-[a-z][\w-]*/g)) {
+    add(match.index, 'Do not use the internal classes of a component. Change its look with tokens.')
+  }
+
+  for (const match of code.matchAll(/outline\s*:\s*['"]?(?:none|0)\b/g)) {
+    add(match.index, 'Removing the focus outline leaves keyboard users lost. Keep the focus ring.')
+  }
+
+  for (const match of code.matchAll(
+    /\b(?:margin|padding|border)(?:Left|Right)\b|textAlign\s*:\s*['"](?:left|right)['"]/g,
+  )) {
+    add(
+      match.index,
+      'Use logical properties (`marginInlineStart`, `textAlign: start`), for right-to-left.',
+    )
+  }
+
+  return advice.sort((a, b) => a.line - b.line)
+}

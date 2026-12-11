@@ -22,7 +22,8 @@ Tools: `search_docs`, `list_guidelines`, `get_guideline`, `list_components`, `ge
 `list_themes`, `get_theme`, `create_theme`, `check_theme`, `check_code`, `get_props`,
 `get_changes`, `list_blocks`, `get_block`, `render_mockup`.
 
-`check_code` and `get_props` read the API from the types of the library, and the release notes from
+`check_code` also advises on practices: the layout components instead of flex or grid, the components
+instead of native elements, and tokens instead of fixed values. `check_code` and `get_props` read the API from the types of the library, and the release notes from
 its changelog and pending changesets, so nothing has to be written by hand for a new version. A
 search that finds nothing is logged with its words only, to know what is missing; read it with
 `wrangler tail`. Questions that must keep working are in `tests/questions.test.ts`.
