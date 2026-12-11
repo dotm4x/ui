@@ -505,12 +505,45 @@ export async function renderMockup(
     return remaining
   }
 
-  try {
-    browser = await launch(browserBinding)
+  const withRenderDeadline = <T>(operation: (timeout: number) => Promise<T>): Promise<T> => {
+    const timeout = timeRemaining()
 
-    const page = await browser.newPage()
-    await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 })
-    await page.setRequestInterception(true)
+    return withTimeout(operation(timeout), timeout)
+  }
+
+  try {
+    const launchOperation = launch(browserBinding)
+    let activeBrowser: Browser
+
+    try {
+      activeBrowser = await withRenderDeadline(() => launchOperation)
+    } catch (error) {
+      if (error instanceof MockupRenderError && error.code === 'timeout') {
+        void launchOperation.then(
+          (lateBrowser) => {
+            void lateBrowser.close().catch((closeError: unknown) => {
+              console.error(
+                'Failed to close a Browser Run session after a launch timeout.',
+                closeError,
+              )
+            })
+          },
+          (launchError: unknown) => {
+            console.error('Browser Run launch failed after its timeout.', launchError)
+          },
+        )
+      }
+
+      throw error
+    }
+
+    browser = activeBrowser
+
+    const page = await withRenderDeadline(() => activeBrowser.newPage())
+    await withRenderDeadline(() =>
+      page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 }),
+    )
+    await withRenderDeadline(() => page.setRequestInterception(true))
     let requestFailure: Error | undefined
     page.on('request', (request) => {
       const operation = isAllowedRequest(request.url(), request.resourceType(), contentVersion)
@@ -521,35 +554,36 @@ export async function renderMockup(
         requestFailure = error instanceof Error ? error : new Error(String(error))
       })
     })
-    await page.setContent(buildMockupHtml(input, contentVersion), {
-      waitUntil: 'load',
-      timeout: timeRemaining(),
-    })
-    await page.waitForFunction(
-      () => {
-        const root = document.getElementById('root')
+    await withRenderDeadline((timeout) =>
+      page.setContent(buildMockupHtml(input, contentVersion), {
+        waitUntil: 'load',
+        timeout,
+      }),
+    )
+    await withRenderDeadline((timeout) =>
+      page.waitForFunction(
+        () => {
+          const root = document.getElementById('root')
 
-        return Boolean(root?.dataset.mockupReady ?? root?.dataset.mockupError)
-      },
-      { timeout: timeRemaining() },
+          return Boolean(root?.dataset.mockupReady ?? root?.dataset.mockupError)
+        },
+        { timeout },
+      ),
     )
 
     if (requestFailure) {
       throw requestFailure
     }
 
-    const error = await page.evaluate(
-      () => document.getElementById('root')?.dataset.mockupError ?? null,
+    const error = await withRenderDeadline(() =>
+      page.evaluate(() => document.getElementById('root')?.dataset.mockupError ?? null),
     )
 
     if (error) {
       throw new MockupRenderError('render', 'The mockup could not be rendered.')
     }
 
-    const data = await withTimeout(
-      page.screenshot({ type: 'png', fullPage: false }),
-      timeRemaining(),
-    )
+    const data = await withRenderDeadline(() => page.screenshot({ type: 'png', fullPage: false }))
 
     if (
       data.byteLength < 8 ||
@@ -583,6 +617,8 @@ export async function renderMockup(
 
     throw toRenderError(error)
   } finally {
-    await browser?.close()
+    if (browser) {
+      await withTimeout(browser.close(), Math.max(deadline - Date.now(), 0))
+    }
   }
 }

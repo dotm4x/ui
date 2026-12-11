@@ -1,6 +1,8 @@
 # dotm4x/ui MCP
 
-An MCP server over the dotm4x/ui documentation, guidelines, components, and icons. It only reads.
+An MCP server for the dotm4x/ui documentation, guidelines, components, and icons. It can also render
+static TSX/CSS mockups with the published UI package and return a PNG; it does not modify repository
+state or persist mockup source or images.
 
 ```bash
 pnpm --filter @dotm4x/ui-mcp dev
