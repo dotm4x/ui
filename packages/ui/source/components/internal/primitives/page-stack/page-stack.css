@@ -1,0 +1,68 @@
+@layer m4x {
+  .m4x-page-stack {
+    position: relative;
+    overflow: hidden;
+    /* Its pages have their own z-index, which stays in here. */
+    isolation: isolate;
+  }
+
+  .m4x-page-stack__page {
+    box-sizing: border-box;
+    position: absolute;
+    inset: 0;
+    overflow: auto;
+    outline: none;
+    transition:
+      translate var(--m4x-duration-enter) var(--m4x-easing-emphasized-decelerate),
+      filter var(--m4x-duration-enter) var(--m4x-easing-emphasized-decelerate),
+      visibility var(--m4x-duration-enter);
+  }
+
+  /* The page coming in is visible at once, so it can take the focus as it starts to move. */
+  .m4x-page-stack__page[data-state='current'] {
+    transition-duration: var(--m4x-duration-enter), var(--m4x-duration-enter), 0s;
+  }
+
+  /* The first page stays in the flow: its height is the height of the stack. */
+  .m4x-page-stack__page[data-root] {
+    position: relative;
+  }
+
+  .m4x-page-stack__page[data-state='ahead'] {
+    visibility: hidden;
+    translate: 100%;
+  }
+
+  /* The page underneath moves less and darkens, which reads as depth. */
+  .m4x-page-stack__page[data-state='behind'] {
+    visibility: hidden;
+    translate: -30%;
+    filter: brightness(0.7);
+  }
+
+  .m4x-page-stack__page[data-state='ahead']:dir(rtl) {
+    translate: -100%;
+  }
+
+  .m4x-page-stack__page[data-state='behind']:dir(rtl) {
+    translate: 30%;
+  }
+
+  /* Nothing travels: the pages change places at once, with a fade. */
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-page-stack__page {
+      transition:
+        opacity var(--m4x-duration-base),
+        visibility var(--m4x-duration-base);
+    }
+
+    .m4x-page-stack__page[data-state='current'] {
+      transition-duration: var(--m4x-duration-base), 0s;
+    }
+
+    .m4x-page-stack__page[data-state]:not([data-state='current']) {
+      translate: none;
+      opacity: 0;
+    }
+  }
+}

@@ -231,4 +231,18 @@ describe('AutoSize', () => {
 
     expect(box.style.width).toBe('96px')
   })
+
+  // A popup kept closed measures nothing; opening it must not grow it from there.
+  it('takes its size at once after it was not shown', () => {
+    const { container } = render(<AutoSize transition={fastTransition}>list</AutoSize>)
+    const box = container.firstElementChild as HTMLElement
+    reportContentSize(100, 120)
+    reportContentSize(0, 0)
+    expect(box.style.height).toBe('')
+
+    reportContentSize(100, 120)
+
+    expect(box.style.height).toBe('120px')
+    expect(box).not.toHaveAttribute('data-animating')
+  })
 })

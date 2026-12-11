@@ -42,6 +42,15 @@ Use a dialog when people must answer before they continue, such as confirming a 
     <Dialog.Footer>
       <Dialog.Close />
     </Dialog.Footer>
+    <Dialog.Pages>
+      <Dialog.Page>
+        <Dialog.Header>
+          <Dialog.Title />
+          <Dialog.Description />
+        </Dialog.Header>
+        <Dialog.PageTrigger />
+      </Dialog.Page>
+    </Dialog.Pages>
   </Dialog.Content>
 </Dialog>
 ```
@@ -72,6 +81,12 @@ Hide the close button and ignore presses on the backdrop, so the footer buttons 
 
 <Demo name="requiredChoice" />
 
+### Pages
+
+For a dialog with levels, such as settings or an About window. Each page slides over the one before, and the back button appears on its own. The first page sets the height, and closing the dialog goes back to it.
+
+<Demo name="pages" />
+
 ## Parts
 
 ### Dialog
@@ -101,6 +116,14 @@ Render the title and the description, and name the dialog for assistive technolo
 ### Dialog.Close
 
 Renders a button that closes the dialog. It accepts the props of a button, and its type is always `button`.
+
+### Dialog.Pages, Dialog.Page
+
+`Dialog.Pages` holds the pages. Each `Dialog.Page` has an `id` and, past the first, a `title`. Pages stay mounted, so what people typed is still there when they come back. Keep to two or three levels.
+
+### Dialog.PageTrigger
+
+Opens the page named by `to`. Like `Dialog.Trigger`, it takes one element or the props of a button. The focus moves into the new page, and returns here on the way back.
 
 ## Types
 

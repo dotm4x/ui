@@ -73,6 +73,93 @@
     outline-offset: var(--m4x-focus-offset-inset);
   }
 
+  /* A box of rows: one edge around them all, and a line between one and the next. */
+  .m4x-item-group--boxed {
+    border: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
+    border-radius: var(--m4x-radius-xl);
+    background: var(--m4x-color-surface-raised);
+    overflow: clip;
+  }
+
+  .m4x-item-group--boxed > * + * {
+    margin-block-start: 0;
+  }
+
+  .m4x-item-group--boxed > .m4x-item {
+    min-block-size: calc(var(--m4x-control-size-medium) + var(--m4x-spacing-4));
+    border-width: 0;
+    border-radius: 0;
+  }
+
+  .m4x-item-group--boxed > .m4x-item + .m4x-item {
+    border-block-start: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
+  }
+
+  .m4x-item-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-2);
+    inline-size: 100%;
+    font-family: var(--m4x-font-family);
+  }
+
+  .m4x-item-section__title {
+    color: var(--m4x-color-text);
+    font-size: var(--m4x-font-size-sm);
+    font-weight: var(--m4x-font-weight-semibold);
+  }
+
+  .m4x-item-section__description {
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-sm);
+  }
+
+  .m4x-item--pressable {
+    cursor: pointer;
+    transition: background-color var(--m4x-duration-fast) var(--m4x-easing-standard);
+  }
+
+  .m4x-item--pressable:hover {
+    background: var(--m4x-color-surface-hover);
+  }
+
+  /* A row whose control is off reads as off as a whole. */
+  .m4x-item[aria-disabled='true'],
+  .m4x-item:has(> .m4x-item__actions :disabled) {
+    cursor: default;
+    color: var(--m4x-color-text-disabled);
+  }
+
+  .m4x-item[aria-disabled='true'] :where(.m4x-item__description, .m4x-item__value),
+  .m4x-item:has(> .m4x-item__actions :disabled) :where(.m4x-item__description, .m4x-item__value) {
+    color: var(--m4x-color-text-disabled);
+  }
+
+  .m4x-item__value {
+    color: var(--m4x-color-text-muted);
+  }
+
+  .m4x-item__indicator {
+    display: flex;
+    color: var(--m4x-color-text-muted);
+  }
+
+  .m4x-item__indicator > svg {
+    inline-size: var(--m4x-icon-size-control);
+    block-size: var(--m4x-icon-size-control);
+  }
+
+  /* In a row, a select shows its value without a box of its own, and fields stay narrow. */
+  .m4x-item__actions > .m4x-select__trigger {
+    inline-size: auto;
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .m4x-item__actions > :where(.m4x-field) {
+    inline-size: 10rem;
+  }
+
   .m4x-item__media {
     display: flex;
     flex: none;

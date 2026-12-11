@@ -54,6 +54,8 @@
 
   .m4x-select__popup {
     width: var(--anchor-width);
+    /* A narrow trigger, as in a settings row, would otherwise squeeze its options. */
+    min-width: min(12rem, var(--available-width));
     overflow: hidden;
   }
 

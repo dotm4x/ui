@@ -65,3 +65,20 @@ export type DialogFooterProps = HTMLAttributes<HTMLDivElement>
 
 /** Props for `Dialog.Close`. Always renders with `type="button"`. */
 export type DialogCloseProps = ButtonProps
+
+/** Props for `Dialog.Pages`, which holds the pages of a dialog. */
+export type DialogPagesProps = HTMLAttributes<HTMLDivElement>
+
+/** Props for `Dialog.Page`. */
+export type DialogPageProps = Omit<HTMLAttributes<HTMLDivElement>, 'id' | 'title'> & {
+  /** The name `Dialog.PageTrigger` opens it by. The first page is where the dialog starts. */
+  id: string
+  /** Shown beside the back button, and names the page. The first page needs none. */
+  title?: ReactNode | undefined
+}
+
+/** Props for `Dialog.PageTrigger`: those of `Button`, which also reach an element of your own. */
+export type DialogPageTriggerProps = DialogTriggerProps & {
+  /** The id of the page it opens. */
+  to: string
+}

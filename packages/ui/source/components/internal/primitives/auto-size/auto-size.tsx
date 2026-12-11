@@ -156,6 +156,18 @@ export function AutoSize({
         height: entry.contentRect.height,
       }
 
+      // Both at zero means it is not shown, as in a popup kept closed: what it measures next is
+      // its own size, not a change to travel to.
+      if (target.width === 0 && target.height === 0) {
+        measuredState = false
+        animationToken++
+        stopAnimations()
+        delete container.dataset.animating
+        container.style.width = ''
+        container.style.height = ''
+        return
+      }
+
       if (
         !measuredState ||
         !latestOptions.current.animates ||
