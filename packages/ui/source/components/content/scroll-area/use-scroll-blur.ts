@@ -1,9 +1,12 @@
 import { type RefObject, useEffect } from 'react'
 
-const blur = 4
+// The strongest blur an item reaches, from the theme.
+const blur = 'var(--m4x-blur-subtle)'
 const shrink = 0.03
 /** How far past the edge size an item starts to blur, as a share of that size. */
 const reach = 1.75
+
+const inUse = ':focus-visible, [data-highlighted]'
 
 const clamp = (value: number): number => Math.min(1, Math.max(0, value))
 const smooth = (value: number): number => value * value * (3 - 2 * value)
@@ -103,6 +106,11 @@ export function useScrollBlur(viewport: RefObject<HTMLElement | null>, enabled: 
       const depths = itemsOf(element, size * reach).map((item) => {
         const rect = item.getBoundingClientRect()
 
+        // What people are on stays sharp, wherever the scrolling left it.
+        if (item.matches(inUse) || item.querySelector(inUse)) {
+          return [item, 0] as const
+        }
+
         return [
           item,
           Math.max(
@@ -126,7 +134,7 @@ export function useScrollBlur(viewport: RefObject<HTMLElement | null>, enabled: 
 
       for (const [item, depth] of depths) {
         if (depth > 0.001) {
-          item.style.filter = `blur(${(blur * depth).toFixed(2)}px)`
+          item.style.filter = `blur(calc(${blur} * ${depth.toFixed(3)}))`
           item.style.scale = still?.matches ? '' : String(1 - shrink * depth)
           touched.add(item)
         } else if (touched.delete(item)) {

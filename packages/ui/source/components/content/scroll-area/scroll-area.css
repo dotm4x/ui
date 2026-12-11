@@ -72,10 +72,6 @@
     -webkit-mask-image: var(--_mask-vertical), var(--_mask-horizontal);
     -webkit-mask-composite: source-in;
   }
-  .m4x-scroll-area--blur {
-    --_scroll-area-fade-size: var(--m4x-spacing-10);
-  }
-
   /* Read back by the script that blurs the items: no scroll can land on the viewport itself. */
   .m4x-scroll-area--blur .m4x-scroll-area__viewport {
     scroll-margin-block-start: var(--_scroll-area-edge-size);

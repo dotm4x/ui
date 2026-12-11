@@ -60,7 +60,6 @@ function List({
         aria-label={text.title}
         className="m4x-shortcuts-dialog__list"
         edgeEffect="blur"
-        edgeEffectSize="var(--m4x-spacing-6)"
         scrollbar="auto"
       >
         <Stack className="m4x-shortcuts-dialog__groups">

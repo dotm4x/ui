@@ -43,7 +43,7 @@ export type ScrollAreaProps = Omit<HTMLAttributes<HTMLDivElement>, 'className' |
    */
   edgeEffect?: ScrollAreaEdgeEffect | undefined
   /**
-   * Length of the edge effect, such as `"24px"`. Defaults to `24px`, or `40px` for `blur`.
+   * Length of the edge effect, such as `"24px"`. Defaults to `24px`.
    * @default `'24px'`
    */
   edgeEffectSize?: string | undefined

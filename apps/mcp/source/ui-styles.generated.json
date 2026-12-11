@@ -30,6 +30,7 @@
     "AudioPlayer": [
       "components/actions/button/button.css",
       "components/content/audio-player/audio-player.css",
+      "components/content/scroll-area/scroll-area.css",
       "components/feedback/spinner/spinner.css",
       "components/internal/primitives/animated-highlight/animated-highlight.css",
       "components/internal/primitives/media/media.css",
@@ -663,6 +664,7 @@
     "ShakeEffect": ["components/effects/shake-effect/shake-effect.css"],
     "Sheet": [
       "components/actions/button/button.css",
+      "components/content/scroll-area/scroll-area.css",
       "components/overlays/sheet/sheet.css",
       "icons/primitives/icon/icon.css"
     ],
@@ -692,6 +694,7 @@
     "Sidebar": [
       "components/actions/button/button.css",
       "components/content/collapsible/collapsible.css",
+      "components/content/scroll-area/scroll-area.css",
       "components/internal/primitives/animated-highlight/animated-highlight.css",
       "components/internal/primitives/current-rail/current-rail.css",
       "components/internal/styles/disclosure.css",
@@ -892,6 +895,7 @@
     "VoiceRecorder": [
       "components/actions/button/button.css",
       "components/content/audio-player/audio-player.css",
+      "components/content/scroll-area/scroll-area.css",
       "components/feedback/spinner/spinner.css",
       "components/fields/voice-recorder/voice-recorder.css",
       "components/internal/primitives/animated-highlight/animated-highlight.css",
