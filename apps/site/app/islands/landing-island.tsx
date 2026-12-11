@@ -22,14 +22,14 @@ function Screen(props: LandingScreen): ReactElement {
       return <NotFound />
     case 'themes':
       return (
-        <main>
+        <main id="content">
           <ThemeCatalog />
         </main>
       )
     case 'theme':
     default:
       return (
-        <main>
+        <main id="content">
           <ThemeDetail name={props.name} />
         </main>
       )

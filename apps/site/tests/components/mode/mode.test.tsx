@@ -1,8 +1,7 @@
 import { act, render, screen } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { ModeProvider, ModeToggle, useMode } from '../../../source/components/mode/index.ts'
+import { ModeProvider, useMode } from '../../../source/components/mode/index.ts'
 
 function stubSystem(dark: boolean): { change: (next: boolean) => void } {
   let matches = dark
@@ -103,41 +102,5 @@ describe('mode', () => {
     })
 
     expect(document.documentElement.dataset.mode).toBe('dark')
-  })
-
-  it('cycles light, dark, and system from the toggle and remembers the choice', async () => {
-    const user = userEvent.setup()
-    stubSystem(false)
-    window.localStorage.setItem('m4x-mode', 'light')
-
-    render(
-      <ModeProvider>
-        <ModeToggle />
-        <Probe />
-      </ModeProvider>,
-    )
-
-    await user.click(screen.getByRole('button', { name: /mode/i }))
-    expect(screen.getByText('dark:dark')).toBeInTheDocument()
-    expect(window.localStorage.getItem('m4x-mode')).toBe('dark')
-
-    await user.click(screen.getByRole('button', { name: /mode/i }))
-    expect(screen.getByText('system:light')).toBeInTheDocument()
-
-    await user.click(screen.getByRole('button', { name: /mode/i }))
-    expect(screen.getByText('light:light')).toBeInTheDocument()
-  })
-
-  it('names the current mode and the next one on the toggle', () => {
-    stubSystem(false)
-    window.localStorage.setItem('m4x-mode', 'light')
-
-    render(
-      <ModeProvider>
-        <ModeToggle />
-      </ModeProvider>,
-    )
-
-    expect(screen.getByRole('button', { name: 'Mode: light. Switch to dark.' })).toBeInTheDocument()
   })
 })

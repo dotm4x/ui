@@ -1,0 +1,67 @@
+@layer m4x {
+  .appearance {
+    inline-size: min(20rem, calc(100vw - var(--m4x-spacing-8)));
+  }
+
+  /* A fixed height: the popover stays the same whatever the catalog holds or the search leaves. */
+  .appearance__themes {
+    block-size: min(18rem, 40vh);
+  }
+
+  /* The theme's page, with a card of its own on it. */
+  .appearance__preview {
+    box-sizing: border-box;
+    display: block;
+    inline-size: 100%;
+    padding: var(--m4x-spacing-2) var(--m4x-spacing-2) 0;
+    overflow: hidden;
+    /* Rounded as the theme is, up to what a picture this small can hold. */
+    border-radius: min(var(--m4x-radius-lg), var(--m4x-spacing-4));
+    background: var(--m4x-color-background);
+    font-family: var(--m4x-font-family);
+  }
+
+  .appearance__card {
+    display: grid;
+    gap: var(--m4x-spacing-1);
+    justify-items: start;
+    padding: var(--m4x-spacing-2);
+    border: var(--m4x-border-width) solid var(--m4x-color-border);
+    border-block-end: 0;
+    border-start-start-radius: min(var(--m4x-radius-md), var(--m4x-spacing-3));
+    border-start-end-radius: min(var(--m4x-radius-md), var(--m4x-spacing-3));
+    background: var(--m4x-color-surface);
+    color: var(--m4x-color-text);
+  }
+
+  .appearance__type {
+    font-size: var(--m4x-font-size-md);
+    font-weight: var(--m4x-font-weight-semibold);
+    line-height: var(--m4x-line-height-tight);
+  }
+
+  .appearance__line {
+    inline-size: 70%;
+    block-size: var(--m4x-spacing-1);
+    border-radius: var(--m4x-radius-full);
+    background: var(--m4x-color-text-muted);
+    opacity: 0.5;
+  }
+
+  .appearance__button {
+    inline-size: var(--m4x-spacing-10);
+    block-size: var(--m4x-spacing-3);
+    border-radius: var(--m4x-radius-sm);
+    background: var(--m4x-color-primary);
+  }
+
+  .appearance .m4x-choice-grid__item {
+    /* A very round theme must not turn the tiles into ovals around their pictures. */
+    border-radius: min(var(--m4x-radius-2xl), var(--m4x-spacing-6));
+    text-transform: capitalize;
+  }
+
+  .appearance .m4x-choice-grid__media {
+    inline-size: 100%;
+  }
+}

@@ -63,6 +63,15 @@ export const TableOfContentsItem = forwardRef<HTMLAnchorElement, TableOfContents
           onMouseLeave={() => {
             setHovered(false)
           }}
+          // The keyboard is shown by the highlight too, so the link draws no ring of its own.
+          onFocus={(event) => {
+            props.onFocus?.(event)
+            setHovered(event.currentTarget.matches(':focus-visible'))
+          }}
+          onBlur={(event) => {
+            props.onBlur?.(event)
+            setHovered(false)
+          }}
           onClick={(event) => {
             onClick?.(event)
             handleLinkClick(event, href)

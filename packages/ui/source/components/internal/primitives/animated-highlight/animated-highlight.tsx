@@ -47,8 +47,17 @@ export function AnimatedHighlight({
   const width = useMotionValue(0)
   const height = useMotionValue(0)
   const radius = useMotionValue(0)
+  const topRight = useMotionValue(0)
+  const bottomRight = useMotionValue(0)
+  const bottomLeft = useMotionValue(0)
   const opacity = useMotionValue(0)
-  const borderRadius = useTransform(radius, (value) => `${String(value)}px`)
+  const borderRadius = useTransform(
+    [radius, topRight, bottomRight, bottomLeft],
+    (corners: number[]) =>
+      corners.every((corner) => corner === corners[0])
+        ? `${String(corners[0])}px`
+        : corners.map((corner) => `${String(corner)}px`).join(' '),
+  )
 
   const handleUpdate = useCallback(
     ({ bounds, targeted, skipAnimation }: HighlightUpdate) => {
@@ -66,6 +75,9 @@ export function AnimatedHighlight({
       apply(width, bounds?.width ?? 0)
       apply(height, bounds?.height ?? 0)
       apply(radius, bounds?.radius ?? 0)
+      apply(topRight, bounds?.otherRadii[0] ?? 0)
+      apply(bottomRight, bounds?.otherRadii[1] ?? 0)
+      apply(bottomLeft, bounds?.otherRadii[2] ?? 0)
 
       const targetOpacity = targeted ? 1 : 0
       if (instant) {
@@ -74,7 +86,7 @@ export function AnimatedHighlight({
         animate(opacity, targetOpacity, { duration: durationFast })
       }
     },
-    [prefersReducedMotion, x, y, width, height, radius, opacity],
+    [prefersReducedMotion, x, y, width, height, radius, topRight, bottomRight, bottomLeft, opacity],
   )
 
   useAnimatedHighlight(ref, handleUpdate, { attributes, selector })

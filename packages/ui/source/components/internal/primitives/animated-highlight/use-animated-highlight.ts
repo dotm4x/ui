@@ -9,6 +9,8 @@ export interface HighlightBounds {
   height: number
   /** Target's corner radius in pixels, clamped to half its shortest side. */
   radius: number
+  /** Top right, bottom right, and bottom left, when they differ from `radius`, the top left. */
+  otherRadii: readonly [number, number, number]
 }
 
 export interface HighlightUpdate {
@@ -46,12 +48,21 @@ export interface HighlightOptions {
 const scrollSettleMs = 150
 
 /**
- * Resolves the target's top-left corner radius to pixels. Percentages are
+ * Resolves one corner radius of the target to pixels. Percentages are
  * relative to the shortest side, and the result is clamped so that fully
  * rounded targets (such as circles) stay round.
  */
-function resolveRadius(target: HTMLElement, width: number, height: number) {
-  const value = getComputedStyle(target).borderTopLeftRadius
+function resolveRadius(
+  target: HTMLElement,
+  width: number,
+  height: number,
+  corner:
+    | 'borderBottomLeftRadius'
+    | 'borderBottomRightRadius'
+    | 'borderTopLeftRadius'
+    | 'borderTopRightRadius' = 'borderTopLeftRadius',
+) {
+  const value = getComputedStyle(target)[corner]
   const amount = Number.parseFloat(value)
   if (!Number.isFinite(amount)) {
     return 0
@@ -78,6 +89,12 @@ export function measureTarget(container: HTMLElement, target: HTMLElement): High
       node.offsetParent instanceof HTMLElement ? node.offsetParent : null
     top += node.offsetTop
     left += node.offsetLeft
+    // Offsets start inside the border of the parent, which is there on screen all the same.
+    if (parent && parent !== container) {
+      top += parent.clientTop
+      left += parent.clientLeft
+    }
+
     if (parent && parent !== container) {
       top -= parent.scrollTop
       left -= parent.scrollLeft
@@ -98,6 +115,11 @@ export function measureTarget(container: HTMLElement, target: HTMLElement): High
     width,
     height,
     radius: resolveRadius(target, width, height),
+    otherRadii: [
+      resolveRadius(target, width, height, 'borderTopRightRadius'),
+      resolveRadius(target, width, height, 'borderBottomRightRadius'),
+      resolveRadius(target, width, height, 'borderBottomLeftRadius'),
+    ],
   }
 }
 
@@ -111,7 +133,8 @@ function isSameBounds(first: HighlightBounds | null, second: HighlightBounds | n
     first.left === second.left &&
     first.width === second.width &&
     first.height === second.height &&
-    first.radius === second.radius
+    first.radius === second.radius &&
+    first.otherRadii.join() === second.otherRadii.join()
   )
 }
 

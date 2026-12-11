@@ -1,5 +1,22 @@
 # @dotm4x/ui
 
+## 0.1.0-alpha.8
+
+### Minor Changes
+
+- 3a589d9: `AboutDialog` is the About window of an application: name, version, links, credits, license, and troubleshooting information, each row shown when it has its data.
+- 7025d82: `Dialog` takes `Dialog.Pages`, `Dialog.Page`, and `Dialog.PageTrigger`: pages that slide over each other inside the dialog, with a back button, as in a settings or About window.
+- 7025d82: `Item` builds settings lists: `Item.Group` takes `variant="boxed"`, `title`, and `description`; `Item` takes `pressable`, so pressing the row presses its control; and `Item.Value` and `Item.Indicator` end a row with a value or an icon.
+- e9204d8: `SkipLink` is a link shown only while focused, to jump over the navigation to the content.
+
+### Patch Changes
+
+- 3a589d9: The moving highlight sits exactly on rows inside a bordered box and copies each of their four corners, and the rows of boxed lists answer to the arrow keys, Home, and End.
+- 3460f88: In groups with a moving highlight, such as sidebars, trees, calendars, and navigation menus, the highlight alone shows keyboard focus, without a ring on top of it. `TableOfContents` highlights the focused link too.
+- d2120a7: Options with a `description` in `Select` and `Combobox` no longer overlap in a long list, and have more room above, below, and between their two lines.
+- 7025d82: The list of a `Select` is never narrower than its options need under a small trigger, and `Select` and `Combobox` lists no longer grow from nothing when they open after being kept closed.
+- 3a589d9: The hover highlight of `Table` rows, and of the rows of a boxed `Item.Group`, travels from one row to the next. `Item.Set` holds several boxed groups and moves one highlight over all of them.
+
 ## 0.1.0-alpha.7
 
 ### Minor Changes

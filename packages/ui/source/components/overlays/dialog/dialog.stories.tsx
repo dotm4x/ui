@@ -363,3 +363,25 @@ export const WithPopups: StoryCase = {
   },
   render: () => <PopupsDialog />,
 }
+
+export const Pages: StoryCase = {
+  parameters: {
+    docs: { description: { story: 'Pages that slide over each other, with a back button.' } },
+  },
+  render: () => (
+    <Dialog>
+      <Dialog.Trigger>Open</Dialog.Trigger>
+      <Dialog.Content size="small">
+        <Dialog.Pages>
+          <Dialog.Page id="home">
+            <Dialog.Title>Settings</Dialog.Title>
+            <Dialog.PageTrigger to="legal">Legal</Dialog.PageTrigger>
+          </Dialog.Page>
+          <Dialog.Page id="legal" title="Legal">
+            This application comes with no warranty.
+          </Dialog.Page>
+        </Dialog.Pages>
+      </Dialog.Content>
+    </Dialog>
+  ),
+}

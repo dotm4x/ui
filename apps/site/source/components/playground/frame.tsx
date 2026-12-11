@@ -9,9 +9,10 @@ import {
   useState,
 } from 'react'
 
+import { smoothChange } from '#/components/appearance/smooth-change.ts'
+
 import type { EditorMessage, FrameMessage, RunMessage } from './messages.ts'
 import { runCode } from './run-code.ts'
-import { useSmoothChange } from './theme/use-smooth-change.ts'
 
 // Reading every variable is slow, so it waits for the changes to pause.
 const settle = 150
@@ -105,7 +106,6 @@ export function PlaygroundFrame(): ReactElement {
   const [running, setRunning] = useState<{ Example: ComponentType; turn: number }>()
   const [place, setPlace] = useState({ scene: '', board: false })
   const stage = useRef<HTMLElement>(null)
-  const smooth = useSmoothChange(stage)
 
   useEffect(() => {
     let last: string | undefined
@@ -114,7 +114,7 @@ export function PlaygroundFrame(): ReactElement {
     let reading: ReturnType<typeof setTimeout> | undefined
 
     const run = (message: RunMessage) => {
-      smooth()
+      smoothChange(stage.current)
       defaults ??= readDefaults(message.tokens)
       apply(message)
       sheet('playground-chrome', untouched(defaults[message.mode]))
@@ -171,7 +171,7 @@ export function PlaygroundFrame(): ReactElement {
       clearTimeout(reading)
       window.removeEventListener('message', receive)
     }
-  }, [smooth])
+  }, [])
 
   const result = running ? (
     // A new turn is a new component, which starts from nothing.

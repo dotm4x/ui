@@ -1,6 +1,8 @@
-import { forwardRef } from 'react'
+import { forwardRef, useRef } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
+import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
+import { useHighlightTarget } from '../../../internal/primitives/animated-highlight/use-highlight-target.js'
 import type {
   TableAlign,
   TableBodyProps,
@@ -21,8 +23,23 @@ export const TableRoot = forwardRef<HTMLTableElement, TableProps>(function Table
   { children, className, containerClassName, ...props },
   ref,
 ) {
+  const container = useRef<HTMLDivElement>(null)
+  // One highlight travels between the rows of the body. It lives outside the table, which may
+  // hold only rows.
+  const highlight = useHighlightTarget({
+    containerRef: container,
+    enabled: true,
+    selector: '.m4x-table__body .m4x-table__row',
+  })
+
   return (
-    <div className={classNames('m4x-table__scroll', containerClassName)}>
+    <div
+      ref={container}
+      className={classNames('m4x-table__scroll', containerClassName)}
+      onPointerLeave={highlight.handlePointerLeave}
+      onPointerOver={highlight.handlePointerOver}
+    >
+      <AnimatedHighlight followTargetShape />
       <table ref={ref} className={classNames('m4x-table', className)} {...props}>
         {children}
       </table>

@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions'
 
+import { themeScript } from '#/components/appearance/site-theme.ts'
 import { modeScript } from '#/components/mode/mode-script.ts'
 import { siteUrl } from '#/documentation/site-url.ts'
 import { appPath, sitePath } from '#/site-path.ts'
@@ -25,7 +26,7 @@ const path = (appPath(Astro.url.pathname) ?? '/').replace(/\.html$/, '').replace
 const canonical = `${siteUrl}${path === '/' ? '' : path}`
 const image = `${siteUrl}/opengraph-image.png`
 // The mode sits on the root element, which a client-side move replaces.
-const afterSwap = `document.addEventListener('astro:after-swap', () => {${modeScript}})`
+const afterSwap = `document.addEventListener('astro:after-swap', () => {${modeScript}${themeScript}})`
 ---
 
 <!doctype html>
@@ -47,6 +48,7 @@ const afterSwap = `document.addEventListener('astro:after-swap', () => {${modeSc
     <meta property="og:image:alt" content="dotm4x/ui: A design system you can make your own." />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline set:html={modeScript} />
+    <script is:inline set:html={themeScript} />
     <script is:inline set:html={afterSwap} />
     <ClientRouter />
   </head>

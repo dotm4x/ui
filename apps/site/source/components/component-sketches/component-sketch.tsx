@@ -32,6 +32,7 @@ export const sketches: Sketches = {
 
 /** The components that only show something. Their sketches stay still, as they do. */
 export const still: ReadonlySet<string> = new Set([
+  'about-dialog',
   'badge',
   'banner',
   'breadcrumb',
@@ -58,6 +59,7 @@ export const still: ReadonlySet<string> = new Set([
   'qr-code',
   'separator',
   'shortcut',
+  'skip-link',
   'stack',
   'stat',
   'table',

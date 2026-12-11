@@ -18,6 +18,8 @@ Focus must be clearly visible against its surroundings. It should appear when th
 
 The focus treatment is a ring or outline placed outside the element, with a clear offset from its edge. The same treatment should appear across the interface, so a user learns it once. Focus must never be removed without a replacement.
 
+In a group that has a [highlight](../patterns/highlight.md), such as a menu, a list of options, a tree, or navigation, the highlight is that replacement: it follows the keyboard, and the item draws no ring on top of it. The two together say the same thing twice, and a ring alone, beside groups that move a highlight, reads as a different system. The highlight must be easy to see on its surface, and where it cannot be, as in a forced high-contrast mode, the ring returns.
+
 See [Values](./values.md#focus) for the focus width, offset, and ring width.
 
 ## Containers

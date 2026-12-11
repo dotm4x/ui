@@ -1,0 +1,23 @@
+@layer m4x {
+  .m4x-skip-link {
+    position: fixed;
+    z-index: var(--m4x-layer-tooltip);
+    inset-block-start: var(--m4x-spacing-3);
+    inset-inline-start: var(--m4x-spacing-3);
+    padding: var(--m4x-spacing-2) var(--m4x-spacing-4);
+    border: var(--m4x-border-width) solid var(--m4x-color-border-strong);
+    border-radius: var(--m4x-radius-md);
+    background: var(--m4x-color-surface-floating);
+    box-shadow: var(--m4x-shadow-md);
+    color: var(--m4x-color-text);
+    font-size: var(--m4x-font-size-sm);
+    font-weight: var(--m4x-font-weight-medium);
+    text-decoration: none;
+  }
+
+  /* Out of sight and still in the tab order: hiding it would take the focus away with it. */
+  .m4x-skip-link:not(:focus) {
+    transform: translateY(calc(-100% - var(--m4x-spacing-8)));
+    box-shadow: none;
+  }
+}

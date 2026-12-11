@@ -47,7 +47,8 @@ See [States](./states.md).
 Related fields are grouped with space and, where the group needs a name, a group label. A group is
 not a card with a border; the structure comes from spacing and layout. The exception is a section
 that is submitted on its own, such as one part of a settings page: a container shows which fields its
-action applies to. See
+action applies to. A list of settings that each take effect at once is also drawn as one box with a
+line between rows, since it is not a form to submit. See
 [Spacing](../foundations/spacing.md).
 
 ## Submission

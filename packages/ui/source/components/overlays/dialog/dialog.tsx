@@ -1,4 +1,5 @@
 import { DialogClose, DialogContent } from './parts/content.js'
+import { DialogPage, DialogPages, DialogPageTrigger } from './parts/pages.js'
 import { DialogRoot, DialogTrigger } from './parts/root.js'
 import { DialogDescription, DialogFooter, DialogHeader, DialogTitle } from './parts/sections.js'
 import type { DialogProps } from './types.js'
@@ -11,6 +12,9 @@ export type {
   DialogDescriptionProps,
   DialogFooterProps,
   DialogHeaderProps,
+  DialogPageProps,
+  DialogPagesProps,
+  DialogPageTriggerProps,
   DialogProps,
   DialogSize,
   DialogTitleProps,
@@ -32,6 +36,12 @@ export interface DialogComponent extends React.FC<DialogProps> {
   Footer: typeof DialogFooter
   /** Renders a button that closes the dialog when activated. */
   Close: typeof DialogClose
+  /** Holds pages that open on top of each other inside the dialog. */
+  Pages: typeof DialogPages
+  /** One of those pages. The first is where the dialog starts. */
+  Page: typeof DialogPage
+  /** Opens a page. */
+  PageTrigger: typeof DialogPageTrigger
 }
 
 /**
@@ -47,4 +57,7 @@ export const Dialog: DialogComponent = Object.assign(DialogRoot, {
   Description: DialogDescription,
   Footer: DialogFooter,
   Close: DialogClose,
+  Pages: DialogPages,
+  Page: DialogPage,
+  PageTrigger: DialogPageTrigger,
 })

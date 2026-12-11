@@ -117,7 +117,41 @@
     background: color-mix(in srgb, var(--m4x-color-text) 3%, transparent);
   }
 
+  /* The pages slide edge to edge, so they take back the padding of the body and bring their own. */
+  .m4x-dialog__pages {
+    margin: calc(-1 * var(--m4x-spacing-6));
+  }
+
+  .m4x-dialog__page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-4);
+    padding: var(--m4x-spacing-6);
+    background: var(--m4x-color-surface-floating);
+  }
+
+  /* A title between the back and close buttons, level with both. */
+  .m4x-dialog__page-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--m4x-control-size-medium);
+    margin-block-start: calc(-1 * var(--m4x-spacing-3));
+    padding-inline: var(--m4x-spacing-8);
+  }
+
+  .m4x-dialog__back-button {
+    position: absolute;
+    inset-block-start: var(--m4x-spacing-3);
+    inset-inline-start: var(--m4x-spacing-3);
+  }
+
+  .m4x-dialog__page-title {
+    font-size: var(--m4x-font-size-md);
+  }
+
   .m4x-dialog__close-button {
+    z-index: 1;
     position: absolute;
     inset-block-start: var(--m4x-spacing-3);
     inset-inline-end: var(--m4x-spacing-3);

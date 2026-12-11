@@ -1,0 +1,66 @@
+---
+title: About dialog
+description: The About window of an application, with its version, links, credits, and license.
+tags: [about, credits, license, version]
+---
+
+## Usage
+
+```tsx
+import { AboutDialog } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <AboutDialog>
+      <AboutDialog.Trigger>About</AboutDialog.Trigger>
+      <AboutDialog.Content name="Notes" version="1.2.0" website="https://example.com" />
+    </AboutDialog>
+  )
+}
+```
+
+Only `name` is required. Each row appears when it has its data.
+
+## Anatomy
+
+```tsx
+<AboutDialog>
+  <AboutDialog.Trigger />
+  <AboutDialog.Content />
+</AboutDialog>
+```
+
+## Examples
+
+Every piece of information: what has more to show opens a page inside the dialog.
+
+<Demo name="default" />
+
+## Parts
+
+### AboutDialog
+
+Holds the open state, as `Dialog` does. It accepts `open`, `defaultOpen`, and `onOpenChange`.
+
+### AboutDialog.Trigger
+
+Opens the dialog, as `Dialog.Trigger`.
+
+### AboutDialog.Content
+
+The window, built from what it is told about the application.
+
+<ApiProps of="AboutDialog.Content" />
+
+In a desktop application, pass `onOpenLink` and open the address yourself, so it does not load inside the window.
+
+## Types
+
+<ApiTypes />
+
+## Accessibility
+
+- The name of the application names the dialog.
+- A row that leaves the application is a link, and one that opens a page is a button.
+- The focus moves into a page when it opens, and returns to its row on the way back.
+- The words of the dialog follow `LocaleProvider`.

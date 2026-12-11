@@ -1,0 +1,11 @@
+@media (prefers-reduced-motion: no-preference) {
+  .smooth-change,
+  .smooth-change * {
+    transition-property:
+      border-radius, box-shadow, padding, margin, gap, block-size, inline-size, min-block-size,
+      min-inline-size, font-size, color, background-color, border-color !important;
+    transition-duration: 220ms !important;
+    transition-timing-function: ease !important;
+    transition-delay: 0s !important;
+  }
+}

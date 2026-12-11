@@ -80,7 +80,11 @@ export function createServer(
       : content.version
 
   const server = new McpServer(
-    { name: 'dotm4x-ui', version: content.version },
+    {
+      name: 'dotm4x-ui',
+      version: content.version,
+      icons: [{ src: `${siteUrl}/icon.svg`, mimeType: 'image/svg+xml', sizes: ['any'] }],
+    },
     {
       instructions:
         'Documentation of dotm4x/ui, a theme-first React design system (@dotm4x/ui). ' +

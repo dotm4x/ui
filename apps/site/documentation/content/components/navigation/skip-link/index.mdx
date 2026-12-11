@@ -1,0 +1,43 @@
+---
+title: Skip link
+description: A link shown only while focused, to jump over the navigation to the content.
+tags: [accessibility, keyboard, bypass]
+---
+
+## Usage
+
+```tsx
+import { SkipLink } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <>
+      <SkipLink />
+      <header>…</header>
+      <main id="content">…</main>
+    </>
+  )
+}
+```
+
+Place it before everything else that takes the focus, and give the content the id it points at.
+
+## Examples
+
+Press `Tab` after clicking in the preview: the link appears at the top of the window.
+
+<Demo name="default" />
+
+## Parts
+
+### SkipLink
+
+Renders a native `<a>`. It forwards its ref and accepts the attributes of an anchor.
+
+<ApiProps of="SkipLink" />
+
+## Accessibility
+
+- It is the first stop of the `Tab` key, so keyboard and screen reader users reach the content without going through every link of the header.
+- Activating it moves the focus to the target, not only the scroll position.
+- Its words follow `LocaleProvider`.

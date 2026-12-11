@@ -24,6 +24,15 @@ const Modal = () => (
 )
 
 export const overlays: Sketches = {
+  'about-dialog': () => (
+    <Panel w={120} style={{ alignItems: 'center' }}>
+      <C s={18} />
+      <B w={52} ink />
+      <B w={32} />
+      <B w="100%" h={10} />
+      <B w="100%" h={10} />
+    </Panel>
+  ),
   'alert-dialog': () => (
     <span className="sketch__screen sketch__scrim">
       <Modal />

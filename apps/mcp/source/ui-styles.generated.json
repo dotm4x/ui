@@ -1,5 +1,19 @@
 {
   "uiComponentStyles": {
+    "AboutDialog": [
+      "components/actions/button/button.css",
+      "components/actions/copy-button/copy-button.css",
+      "components/content/item/item.css",
+      "components/internal/primitives/animated-highlight/animated-highlight.css",
+      "components/internal/primitives/page-stack/page-stack.css",
+      "components/internal/styles/mirrored.css",
+      "components/internal/styles/typography.css",
+      "components/internal/styles/visually-hidden.css",
+      "components/overlays/about-dialog/about-dialog.css",
+      "components/overlays/dialog/dialog.css",
+      "components/text/paragraph/paragraph.css",
+      "icons/primitives/icon/icon.css"
+    ],
     "Accordion": [
       "components/content/accordion/accordion.css",
       "components/internal/styles/disclosure.css",
@@ -7,6 +21,8 @@
     ],
     "AlertDialog": [
       "components/actions/button/button.css",
+      "components/internal/primitives/page-stack/page-stack.css",
+      "components/internal/styles/mirrored.css",
       "components/overlays/dialog/dialog.css",
       "icons/primitives/icon/icon.css"
     ],
@@ -126,6 +142,8 @@
       "components/fields/field/field.css",
       "components/internal/primitives/animated-highlight/animated-highlight.css",
       "components/internal/primitives/auto-size/auto-size.css",
+      "components/internal/primitives/page-stack/page-stack.css",
+      "components/internal/styles/mirrored.css",
       "components/navigation/tabs/tabs.css",
       "components/overlays/dialog/dialog.css",
       "components/selection/choice-grid/choice-grid.css",
@@ -184,6 +202,8 @@
       "components/content/shortcut/shortcut.css",
       "components/internal/primitives/animated-highlight/animated-highlight.css",
       "components/internal/primitives/auto-size/auto-size.css",
+      "components/internal/primitives/page-stack/page-stack.css",
+      "components/internal/styles/mirrored.css",
       "components/overlays/command/command.css",
       "components/overlays/dialog/dialog.css",
       "icons/primitives/icon/icon.css"
@@ -293,6 +313,8 @@
     "DescriptionList": ["components/content/description-list/description-list.css"],
     "Dialog": [
       "components/actions/button/button.css",
+      "components/internal/primitives/page-stack/page-stack.css",
+      "components/internal/styles/mirrored.css",
       "components/overlays/dialog/dialog.css",
       "icons/primitives/icon/icon.css"
     ],
@@ -435,7 +457,12 @@
       "components/fields/input-group/input-group.css"
     ],
     "InputOTP": ["components/fields/field/field.css", "components/fields/input-otp/input-otp.css"],
-    "Item": ["components/content/item/item.css"],
+    "Item": [
+      "components/content/item/item.css",
+      "components/internal/primitives/animated-highlight/animated-highlight.css",
+      "components/internal/styles/mirrored.css",
+      "icons/primitives/icon/icon.css"
+    ],
     "Label": ["components/fields/label/label.css"],
     "Laughing": [],
     "Lightbox": [
@@ -545,7 +572,9 @@
       "components/fields/phone-input/phone-input.css",
       "components/internal/primitives/animated-highlight/animated-highlight.css",
       "components/internal/primitives/auto-size/auto-size.css",
+      "components/internal/primitives/page-stack/page-stack.css",
       "components/internal/styles/floating-surface.css",
+      "components/internal/styles/mirrored.css",
       "components/overlays/command/command.css",
       "components/overlays/dialog/dialog.css",
       "components/overlays/popover/popover.css",
@@ -668,6 +697,7 @@
     ],
     "SilkBackground": ["components/internal/primitives/backdrop/backdrop.css"],
     "Skeleton": ["components/feedback/skeleton/skeleton.css"],
+    "SkipLink": ["components/navigation/skip-link/skip-link.css"],
     "Sleeping": [],
     "Sleepy": [],
     "SlideEffect": ["components/internal/primitives/entrance/entrance.css"],
@@ -708,7 +738,10 @@
       "components/internal/primitives/auto-size/auto-size.css"
     ],
     "Switch": ["components/selection/switch/switch.css"],
-    "Table": ["components/content/table/table.css"],
+    "Table": [
+      "components/content/table/table.css",
+      "components/internal/primitives/animated-highlight/animated-highlight.css"
+    ],
     "TableOfContents": [
       "components/internal/primitives/animated-highlight/animated-highlight.css",
       "components/internal/styles/typography.css",
@@ -2164,6 +2197,7 @@
     "components/internal/primitives/entrance/entrance.css",
     "components/internal/primitives/media/media.css",
     "components/internal/primitives/menu/menu.css",
+    "components/internal/primitives/page-stack/page-stack.css",
     "components/internal/styles/chip.css",
     "components/internal/styles/disclosure.css",
     "components/internal/styles/floating-surface.css",
@@ -2186,10 +2220,12 @@
     "components/navigation/pager/pager.css",
     "components/navigation/pagination/pagination.css",
     "components/navigation/sidebar/sidebar.css",
+    "components/navigation/skip-link/skip-link.css",
     "components/navigation/stepper/stepper.css",
     "components/navigation/table-of-contents/table-of-contents.css",
     "components/navigation/tabs/tabs.css",
     "components/navigation/tree/tree.css",
+    "components/overlays/about-dialog/about-dialog.css",
     "components/overlays/command/command.css",
     "components/overlays/cursor-card/cursor-card.css",
     "components/overlays/dialog/dialog.css",

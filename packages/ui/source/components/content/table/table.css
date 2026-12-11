@@ -2,6 +2,7 @@
   .m4x-table__scroll {
     width: 100%;
     min-width: 0;
+    position: relative;
     overflow-x: auto;
     border: var(--m4x-border-width-subtle) solid var(--m4x-color-border-subtle);
     border-radius: var(--m4x-radius-lg);
@@ -9,6 +10,8 @@
   }
 
   .m4x-table {
+    position: relative;
+    z-index: 1;
     width: 100%;
     min-width: 100%;
     border-collapse: collapse;
@@ -45,10 +48,6 @@
 
   .m4x-table__row {
     transition: background-color var(--m4x-duration-fast) var(--m4x-easing-standard);
-  }
-
-  .m4x-table__body .m4x-table__row:hover {
-    background-color: var(--m4x-color-surface-hover);
   }
 
   .m4x-table__row[data-state='selected'] {

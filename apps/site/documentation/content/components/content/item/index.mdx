@@ -50,11 +50,23 @@ Combine the media, content, and actions parts to build a row, and leave out the 
 
 <Demo name="variants" />
 
+### Settings
+
+A `boxed` group draws its rows as one box, with a title over it. Set `pressable` on a row with one control, so pressing the row presses it. End a row that leads somewhere with `Item.Indicator`. Keep the list in a narrow column on wide screens.
+
+<Demo name="settings" />
+
 ## Parts
 
 ### Item.Group
 
-A list of items; plain ones are separated by lines.
+A list of items; plain ones are separated by lines. `variant="boxed"` draws one box, and `title` and `description` head it and name it.
+
+<ApiProps of="Item.Group" />
+
+### Item.Set
+
+Holds several boxed groups and moves one highlight over all of them. Without it each box has its own, which stops at its edge.
 
 ### Item
 
@@ -80,7 +92,17 @@ Detail under the title.
 
 ### Item.Actions
 
-Controls at the end.
+Controls at the end: a switch, a checkbox, a select, a button, or a field.
+
+### Item.Value
+
+The current value of a setting, quieter than its name.
+
+### Item.Indicator
+
+The icon that tells what the row does: `next` opens something, `external` leaves the application.
+
+<ApiProps of="Item.Indicator" />
 
 ## Types
 

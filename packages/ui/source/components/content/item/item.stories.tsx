@@ -83,3 +83,27 @@ export const Links: StoryCase = {
     </Item.Group>
   ),
 }
+
+export const Boxed: StoryCase = {
+  render: () => (
+    <Item.Group variant="boxed" title="Break reminders">
+      <Item pressable>
+        <Item.Content>
+          <Item.Title>Sounds</Item.Title>
+          <Item.Description>Play a sound when a break ends</Item.Description>
+        </Item.Content>
+        <Item.Actions>
+          <input aria-label="Sounds" type="checkbox" />
+        </Item.Actions>
+      </Item>
+      <Item render={<a href="#website" />}>
+        <Item.Content>
+          <Item.Title>Website</Item.Title>
+        </Item.Content>
+        <Item.Actions>
+          <Item.Indicator type="external" />
+        </Item.Actions>
+      </Item>
+    </Item.Group>
+  ),
+}

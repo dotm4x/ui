@@ -12,7 +12,7 @@ export default function PlaygroundIsland({
   return (
     <SiteRoot pathname={pathname}>
       <SiteHeader />
-      <main aria-label="Playground">
+      <main id="content" aria-label="Playground">
         <Playground {...playground} />
       </main>
     </SiteRoot>

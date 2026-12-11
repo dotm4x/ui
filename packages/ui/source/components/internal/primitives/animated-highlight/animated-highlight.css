@@ -9,4 +9,15 @@
     pointer-events: none;
     will-change: transform;
   }
+
+  /*
+   * The highlight is how its items show the keyboard, so they draw no ring on top of it. The
+   * attribute is doubled to win over the ring each component draws for itself. Forced colors drop
+   * the highlight's background, so there the ring stays.
+   */
+  @media (forced-colors: none) {
+    [data-highlighted][data-highlighted]:focus-visible {
+      outline-color: transparent;
+    }
+  }
 }
