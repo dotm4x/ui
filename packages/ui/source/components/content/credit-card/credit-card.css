@@ -75,13 +75,6 @@
   }
 
   .m4x-credit-card__top,
-  .m4x-credit-card__bottom {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: var(--m4x-spacing-3);
-  }
-
   .m4x-credit-card__top {
     align-items: flex-start;
   }

@@ -58,8 +58,6 @@
   }
 
   .icon-gallery__preview {
-    display: grid;
-    place-items: center;
     inline-size: 6rem;
     block-size: 6rem;
     border-radius: var(--m4x-radius-md);

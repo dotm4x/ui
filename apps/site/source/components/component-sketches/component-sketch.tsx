@@ -68,6 +68,11 @@ export const still: ReadonlySet<string> = new Set([
   'timeline',
   'toolbar',
   'welcome-dialog',
+  'aspect-ratio',
+  'center',
+  'spacer',
+  'split',
+  'sticky',
 ])
 
 /** A component drawn as a skeleton, which moves while its card is pointed at if it ever moves. */

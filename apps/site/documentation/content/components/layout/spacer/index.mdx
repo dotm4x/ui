@@ -1,0 +1,35 @@
+---
+title: Spacer
+description: Takes the room that is left, which pushes what follows to the end.
+tags: [push, flexible space]
+---
+
+## Usage
+
+```tsx
+import { Spacer } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <Inline>
+      <Logo />
+      <Spacer />
+      <Actions />
+    </Inline>
+  )
+}
+```
+
+Put it between two groups in an [Inline](/documentation/components/inline) or a [Stack](/documentation/components/stack). Several share the room equally. It is hidden from assistive technology and holds no content.
+
+## Examples
+
+### Default
+
+A logo at the start and the actions at the end.
+
+<Demo name="default" />
+
+## API
+
+<ApiProps of="Spacer" />

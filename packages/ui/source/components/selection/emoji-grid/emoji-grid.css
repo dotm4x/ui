@@ -250,11 +250,6 @@
   }
 
   /* A circle in the middle of each cell, where an emoji will be. */
-  .m4x-emoji-grid__placeholder {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
 
   .m4x-emoji-grid__placeholder-heading {
     display: flex;

@@ -1,0 +1,7 @@
+@layer m4x {
+  :where(.m4x-center) {
+    display: grid;
+    place-items: center;
+    min-inline-size: 0;
+  }
+}

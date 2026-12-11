@@ -1,6 +1,7 @@
 import {
   Badge,
   Button,
+  Center,
   CopyButton,
   Heading,
   Inline,
@@ -30,7 +31,7 @@ function Preview({ item, mode }: { item: CatalogTheme; mode: Mode }): ReactEleme
   const { theme } = item
 
   return (
-    <div
+    <Center
       inert
       className="theme-catalog__preview"
       data-mode={mode}
@@ -51,7 +52,7 @@ function Preview({ item, mode }: { item: CatalogTheme; mode: Mode }): ReactEleme
           </Button>
         </Inline>
       </div>
-    </div>
+    </Center>
   )
 }
 

@@ -1,0 +1,29 @@
+---
+title: Center
+description: Puts its children in the middle, across and along.
+tags: [middle, align]
+---
+
+## Usage
+
+```tsx
+import { Center } from '@dotm4x/ui'
+
+export function Example() {
+  return <Center style={{ blockSize: '10rem' }}>Nothing here yet</Center>
+}
+```
+
+It centres whatever it holds both ways. Give it a height, from its parent or its `style`, to have something to centre in. For one axis only, use [Stack](/documentation/components/stack) or [Inline](/documentation/components/inline) with `align` or `justify`.
+
+## Examples
+
+### Default
+
+An empty state in the middle of its box.
+
+<Demo name="default" />
+
+## API
+
+<ApiProps of="Center" />

@@ -1,8 +1,8 @@
 {
   "$schema": "../../metadata.schema.json",
-  "name": "split",
+  "name": "split-icon",
   "description": "Divides in two.",
-  "keywords": ["split", "branch"],
+  "keywords": ["split", "branch", "divide"],
   "categories": ["actions"],
   "aliases": [],
   "useCases": []

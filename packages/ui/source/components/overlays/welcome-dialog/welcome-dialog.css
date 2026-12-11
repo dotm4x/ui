@@ -56,11 +56,6 @@
     visibility: hidden;
   }
 
-  .m4x-welcome-dialog__dots {
-    display: flex;
-    gap: var(--m4x-spacing-1);
-  }
-
   .m4x-welcome-dialog__dot {
     inline-size: var(--m4x-spacing-2);
     block-size: var(--m4x-spacing-2);
@@ -72,12 +67,6 @@
   .m4x-welcome-dialog__dot[data-current] {
     inline-size: var(--m4x-spacing-5);
     background: var(--m4x-color-primary);
-  }
-
-  .m4x-welcome-dialog__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--m4x-spacing-2);
   }
 
   /* On a wide screen the picture sits beside the words, as the identity does in AboutDialog. */

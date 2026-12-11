@@ -22,15 +22,16 @@
   }
 
   /* On a wide screen: a sidebar with the identity, out to the edges, and the rows beside it. */
-  @media (min-width: 40rem) {
+  @media (min-width: 38rem) {
     .m4x-about-dialog__home {
-      display: grid;
-      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-      gap: 0;
       padding: 0;
     }
 
-    .m4x-about-dialog__home > .m4x-about-dialog__header {
+    .m4x-about-dialog__split {
+      gap: 0;
+    }
+
+    .m4x-about-dialog__split > .m4x-about-dialog__header {
       justify-content: center;
       padding: var(--m4x-spacing-6);
       border-inline-end: var(--m4x-border-width-subtle) solid var(--m4x-color-border);

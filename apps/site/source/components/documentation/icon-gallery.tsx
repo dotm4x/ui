@@ -1,5 +1,6 @@
 import {
   Badge,
+  Center,
   ChoiceGrid,
   ControlGroup,
   Heading,
@@ -22,9 +23,9 @@ function IconDetail({ entry }: { entry: IconCatalogEntry }): ReactElement {
 
   return (
     <section className="icon-gallery__detail" aria-label={`${entry.component} icon`}>
-      <div className="icon-gallery__preview" aria-hidden="true">
+      <Center className="icon-gallery__preview" aria-hidden="true">
         <Current size={48} />
-      </div>
+      </Center>
       <div className="icon-gallery__facts">
         <Heading level={3}>{entry.component}</Heading>
         <Paragraph>{entry.description}</Paragraph>

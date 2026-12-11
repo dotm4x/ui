@@ -14,6 +14,7 @@ import { Button } from '../../actions/button/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import { useMessages } from '../../internal/i18n/messages.js'
 import { PageStack, PageStackPage } from '../../internal/primitives/page-stack/page-stack.js'
+import { Inline } from '../../layout/inline/index.js'
 import { Heading } from '../../text/heading/index.js'
 import { Dialog } from '../dialog/index.js'
 
@@ -169,7 +170,7 @@ function Steps({
           {text.back}
         </Button>
         {steps.length > 1 && (
-          <div className="m4x-welcome-dialog__dots">
+          <Inline gap={1} align="stretch" wrap={false}>
             <span className="m4x-visually-hidden" role="status">
               {text.progress(step + 1, steps.length)}
             </span>
@@ -181,9 +182,9 @@ function Steps({
                 key={index}
               />
             ))}
-          </div>
+          </Inline>
         )}
-        <div className="m4x-welcome-dialog__actions">
+        <Inline align="stretch">
           {!last && <Dialog.Close variant="ghost">{text.skip}</Dialog.Close>}
           {last && onStartTour && (
             <Dialog.Close onClick={onStartTour} variant="outline">
@@ -205,7 +206,7 @@ function Steps({
               {text.next}
             </Button>
           )}
-        </div>
+        </Inline>
       </Dialog.Footer>
     </div>
   )

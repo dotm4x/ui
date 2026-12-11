@@ -1,0 +1,44 @@
+---
+title: Split
+description: A narrow side beside a wide page, stacked when there is no room.
+tags: [sidebar, columns, two columns]
+---
+
+## Usage
+
+```tsx
+import { Split } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <Split sideWidth="14rem">
+      <nav>…</nav>
+      <main>…</main>
+    </Split>
+  )
+}
+```
+
+The first child is the narrow one, or the last with `side="end"`. They stack when the wide one would get less than half of the width, by the width of the box and not of the window, so it also suits a dialog.
+
+## Examples
+
+### Default
+
+A list of sections beside its page.
+
+<Demo name="default" />
+
+### On the right
+
+`side="end"` makes the last child the narrow one.
+
+<Demo name="side-end" />
+
+## API
+
+<ApiProps of="Split" />
+
+## Types
+
+<ApiTypes />

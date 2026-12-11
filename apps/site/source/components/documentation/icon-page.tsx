@@ -2,6 +2,7 @@ import {
   type AnimatedIconComponent,
   Badge,
   Button,
+  Center,
   CopyButton,
   Disclosure,
   Grid,
@@ -94,9 +95,9 @@ export function IconPage({ name }: IconPageProps): ReactElement | null {
         <Paragraph className="icon-page__description">{entry.description}</Paragraph>
       </header>
 
-      <div className="icon-page__preview" data-color={color}>
+      <Center className="icon-page__preview" data-color={color}>
         <Current aria-hidden="true" controls={animation} size={Number(size)} />
-      </div>
+      </Center>
 
       <Grid minItemWidth="18rem">
         <SegmentedControl label="Size" onValueChange={setSize} size="small" value={size}>

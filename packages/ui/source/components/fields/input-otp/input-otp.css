@@ -11,12 +11,6 @@
     font-family: var(--m4x-font-family-mono);
   }
 
-  .m4x-input-otp__group {
-    display: flex;
-    min-width: 0;
-    gap: var(--m4x-spacing-2);
-  }
-
   .m4x-input-otp__slot {
     position: relative;
     display: flex;

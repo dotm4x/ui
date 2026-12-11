@@ -6,9 +6,11 @@
       "components/content/item/item.css",
       "components/internal/primitives/animated-highlight/animated-highlight.css",
       "components/internal/primitives/page-stack/page-stack.css",
+      "components/internal/styles/layout.css",
       "components/internal/styles/mirrored.css",
       "components/internal/styles/typography.css",
       "components/internal/styles/visually-hidden.css",
+      "components/layout/split/split.css",
       "components/overlays/about-dialog/about-dialog.css",
       "components/overlays/dialog/dialog.css",
       "components/text/paragraph/paragraph.css",
@@ -27,6 +29,7 @@
       "icons/primitives/icon/icon.css"
     ],
     "Antennae": [],
+    "AspectRatio": ["components/layout/aspect-ratio/aspect-ratio.css"],
     "AudioPlayer": [
       "components/actions/button/button.css",
       "components/content/audio-player/audio-player.css",
@@ -108,6 +111,7 @@
       "icons/primitives/icon/icon.css"
     ],
     "CaughtUpDrawing": ["components/illustrations/illustrations.css"],
+    "Center": ["components/layout/center/center.css"],
     "CharactersBackground": [
       "components/backgrounds/characters-background/characters-background.css",
       "components/internal/primitives/backdrop/backdrop.css"
@@ -231,7 +235,11 @@
       "components/internal/styles/visually-hidden.css",
       "icons/primitives/icon/icon.css"
     ],
-    "CreditCard": ["components/content/credit-card/credit-card.css"],
+    "CreditCard": [
+      "components/content/credit-card/credit-card.css",
+      "components/internal/styles/layout.css",
+      "components/layout/inline/inline.css"
+    ],
     "Crown": [],
     "Crying": [],
     "CursorCard": [
@@ -345,7 +353,9 @@
       "components/feedback/skeleton/skeleton.css",
       "components/internal/primitives/animated-highlight/animated-highlight.css",
       "components/internal/styles/floating-surface.css",
+      "components/internal/styles/layout.css",
       "components/internal/styles/visually-hidden.css",
+      "components/layout/inline/inline.css",
       "components/overlays/popover/popover.css",
       "components/selection/choice-grid/choice-grid.css",
       "components/selection/choice-list/choice-list.css",
@@ -359,7 +369,9 @@
       "components/fields/emoji-picker/emoji-picker.css",
       "components/internal/primitives/animated-highlight/animated-highlight.css",
       "components/internal/styles/floating-surface.css",
+      "components/internal/styles/layout.css",
       "components/internal/styles/visually-hidden.css",
+      "components/layout/inline/inline.css",
       "components/overlays/popover/popover.css",
       "components/selection/choice-grid/choice-grid.css",
       "components/selection/choice-list/choice-list.css",
@@ -396,7 +408,9 @@
     "Header": [
       "components/internal/primitives/animated-highlight/animated-highlight.css",
       "components/internal/styles/floating-surface.css",
+      "components/internal/styles/layout.css",
       "components/internal/styles/morph.css",
+      "components/layout/stack/stack.css",
       "components/navigation/header/header.css",
       "components/navigation/navigation-menu/navigation-menu.css",
       "icons/primitives/icon/icon.css"
@@ -457,7 +471,12 @@
       "components/fields/field/field.css",
       "components/fields/input-group/input-group.css"
     ],
-    "InputOTP": ["components/fields/field/field.css", "components/fields/input-otp/input-otp.css"],
+    "InputOTP": [
+      "components/fields/field/field.css",
+      "components/fields/input-otp/input-otp.css",
+      "components/internal/styles/layout.css",
+      "components/layout/inline/inline.css"
+    ],
     "Item": [
       "components/content/item/item.css",
       "components/internal/primitives/animated-highlight/animated-highlight.css",
@@ -518,7 +537,9 @@
     "NavigationMenu": [
       "components/internal/primitives/animated-highlight/animated-highlight.css",
       "components/internal/styles/floating-surface.css",
+      "components/internal/styles/layout.css",
       "components/internal/styles/morph.css",
+      "components/layout/stack/stack.css",
       "components/navigation/navigation-menu/navigation-menu.css",
       "icons/primitives/icon/icon.css"
     ],
@@ -735,7 +756,9 @@
       "components/internal/styles/visually-hidden.css",
       "icons/primitives/icon/icon.css"
     ],
+    "Spacer": ["components/layout/spacer/spacer.css"],
     "Spinner": ["components/feedback/spinner/spinner.css", "icons/primitives/icon/icon.css"],
+    "Split": ["components/internal/styles/layout.css", "components/layout/split/split.css"],
     "SpotlightEffect": ["components/effects/spotlight-effect/spotlight-effect.css"],
     "SpringEffect": ["components/effects/spring-effect/spring-effect.css"],
     "Sprout": [],
@@ -752,6 +775,7 @@
       "components/navigation/stepper/stepper.css",
       "icons/primitives/icon/icon.css"
     ],
+    "Sticky": ["components/internal/styles/layout.css", "components/layout/sticky/sticky.css"],
     "SuccessDrawing": ["components/illustrations/illustrations.css"],
     "Sunglasses": [],
     "Surprised": [],
@@ -914,9 +938,11 @@
     "WelcomeDialog": [
       "components/actions/button/button.css",
       "components/internal/primitives/page-stack/page-stack.css",
+      "components/internal/styles/layout.css",
       "components/internal/styles/mirrored.css",
       "components/internal/styles/typography.css",
       "components/internal/styles/visually-hidden.css",
+      "components/layout/inline/inline.css",
       "components/overlays/dialog/dialog.css",
       "components/overlays/welcome-dialog/welcome-dialog.css",
       "components/text/heading/heading.css",
@@ -1906,7 +1932,7 @@
     "Sparkles": ["icons/primitives/icon/icon.css"],
     "Speaker": ["icons/primitives/icon/icon.css"],
     "SpellCheck": ["icons/primitives/icon/icon.css"],
-    "Split": ["icons/primitives/icon/icon.css"],
+    "SplitIcon": ["icons/primitives/icon/icon.css"],
     "SproutLeaf": ["icons/primitives/icon/icon.css"],
     "Square": ["icons/primitives/icon/icon.css"],
     "SquareArrowDown": ["icons/primitives/icon/icon.css"],
@@ -2241,10 +2267,15 @@
     "components/internal/styles/option-list.css",
     "components/internal/styles/typography.css",
     "components/internal/styles/visually-hidden.css",
+    "components/layout/aspect-ratio/aspect-ratio.css",
+    "components/layout/center/center.css",
     "components/layout/container/container.css",
     "components/layout/grid/grid.css",
     "components/layout/inline/inline.css",
+    "components/layout/spacer/spacer.css",
+    "components/layout/split/split.css",
     "components/layout/stack/stack.css",
+    "components/layout/sticky/sticky.css",
     "components/navigation/bottom-navigation/bottom-navigation.css",
     "components/navigation/breadcrumb/breadcrumb.css",
     "components/navigation/footer/footer.css",

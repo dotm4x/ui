@@ -4,6 +4,7 @@ import { CopyButton } from '../../actions/copy-button/index.js'
 import { Item } from '../../content/item/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import { useMessages } from '../../internal/i18n/messages.js'
+import { Split } from '../../layout/split/index.js'
 import { Paragraph } from '../../text/paragraph/index.js'
 import { Dialog } from '../dialog/index.js'
 
@@ -97,57 +98,59 @@ const Content = forwardRef<HTMLDivElement, AboutDialogContentProps>(function Abo
       <Dialog.Pages>
         {/* Beside each other when there is room: who it is, then what can be done. */}
         <Dialog.Page className="m4x-about-dialog__home" id="about">
-          <Dialog.Header className="m4x-about-dialog__header">
-            {icon && (
-              <div aria-hidden="true" className="m4x-about-dialog__icon">
-                {icon}
-              </div>
-            )}
-            <Dialog.Title>{name}</Dialog.Title>
-            {developer && <Dialog.Description>{developer}</Dialog.Description>}
-            {version && (
-              <CopyButton
-                className="m4x-about-dialog__version"
-                // The version itself is the label, so the button needs no copy icon beside it.
-                icon={<></>}
-                label={version}
-                title={text.copyVersion}
-                value={version}
-                variant="secondary"
-              />
-            )}
-          </Dialog.Header>
-          <Item.Set className="m4x-about-dialog__rows">
-            {(Boolean(releaseNotes) || Boolean(description)) && (
-              <Item.Group variant="boxed">
-                {releaseNotes && <PageRow label={text.whatsNew} to="news" />}
-                {description && <PageRow label={text.details} to="details" />}
-              </Item.Group>
-            )}
-            {website && (
-              <Item.Group variant="boxed">
-                <LinkRow href={website} label={text.website} onOpenLink={onOpenLink} />
-              </Item.Group>
-            )}
-            {support.length > 0 && (
-              <Item.Group variant="boxed">
-                {support.map((link) => (
-                  <LinkRow key={link.href} {...link} onOpenLink={onOpenLink} />
-                ))}
-              </Item.Group>
-            )}
-            {(hasCredits || hasLegal) && (
-              <Item.Group variant="boxed">
-                {hasCredits && <PageRow label={text.credits} to="credits" />}
-                {hasLegal && <PageRow label={text.legal} to="legal" />}
-              </Item.Group>
-            )}
-            {debugInfo && (
-              <Item.Group variant="boxed">
-                <PageRow label={text.troubleshooting} to="troubleshooting" />
-              </Item.Group>
-            )}
-          </Item.Set>
+          <Split className="m4x-about-dialog__split" sideWidth="18rem">
+            <Dialog.Header className="m4x-about-dialog__header">
+              {icon && (
+                <div aria-hidden="true" className="m4x-about-dialog__icon">
+                  {icon}
+                </div>
+              )}
+              <Dialog.Title>{name}</Dialog.Title>
+              {developer && <Dialog.Description>{developer}</Dialog.Description>}
+              {version && (
+                <CopyButton
+                  className="m4x-about-dialog__version"
+                  // The version itself is the label, so the button needs no copy icon beside it.
+                  icon={<></>}
+                  label={version}
+                  title={text.copyVersion}
+                  value={version}
+                  variant="secondary"
+                />
+              )}
+            </Dialog.Header>
+            <Item.Set className="m4x-about-dialog__rows">
+              {(Boolean(releaseNotes) || Boolean(description)) && (
+                <Item.Group variant="boxed">
+                  {releaseNotes && <PageRow label={text.whatsNew} to="news" />}
+                  {description && <PageRow label={text.details} to="details" />}
+                </Item.Group>
+              )}
+              {website && (
+                <Item.Group variant="boxed">
+                  <LinkRow href={website} label={text.website} onOpenLink={onOpenLink} />
+                </Item.Group>
+              )}
+              {support.length > 0 && (
+                <Item.Group variant="boxed">
+                  {support.map((link) => (
+                    <LinkRow key={link.href} {...link} onOpenLink={onOpenLink} />
+                  ))}
+                </Item.Group>
+              )}
+              {(hasCredits || hasLegal) && (
+                <Item.Group variant="boxed">
+                  {hasCredits && <PageRow label={text.credits} to="credits" />}
+                  {hasLegal && <PageRow label={text.legal} to="legal" />}
+                </Item.Group>
+              )}
+              {debugInfo && (
+                <Item.Group variant="boxed">
+                  <PageRow label={text.troubleshooting} to="troubleshooting" />
+                </Item.Group>
+              )}
+            </Item.Set>
+          </Split>
         </Dialog.Page>
         {releaseNotes && (
           <Dialog.Page id="news" title={text.whatsNew}>

@@ -3,6 +3,7 @@ import { type CSSProperties, forwardRef } from 'react'
 import { classNames } from '../../internal/helpers/class-names.js'
 import type { CssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
 import { useMessages } from '../../internal/i18n/messages.js'
+import { Inline } from '../../layout/inline/index.js'
 
 import { detectCreditCardBrand } from './helpers/detect-brand.js'
 import { formatCardNumber, getLastDigits } from './helpers/format-number.js'
@@ -88,7 +89,7 @@ export const CreditCard = forwardRef<HTMLDivElement, CreditCardProps>(function C
           <span className="m4x-credit-card__issuer">{issuer}</span>
           {contactless && <ContactlessIcon />}
         </div>
-        <div className="m4x-credit-card__bottom">
+        <Inline gap={3} align="end" justify="between" wrap={false}>
           <div className="m4x-credit-card__details">
             {(holder ?? expiry) !== undefined && (
               <div className="m4x-credit-card__meta">
@@ -114,7 +115,7 @@ export const CreditCard = forwardRef<HTMLDivElement, CreditCardProps>(function C
           <span className="m4x-credit-card__brand" data-monochrome={monochrome ? '' : undefined}>
             {logo ?? <BrandLogo brand={resolvedBrand} monochrome={monochrome} />}
           </span>
-        </div>
+        </Inline>
       </div>
     </div>
   )
