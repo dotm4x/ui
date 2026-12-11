@@ -19,6 +19,13 @@ const validTsx = `
     return <Button>Preview</Button>
   }
 `
+const componentStyleManifest = {
+  Button: ['components/actions/button/button.css'],
+  Card: ['components/layout/card/card.css', 'components/actions/button/button.css'],
+}
+const iconStyleManifest = {
+  Check: ['icons/primitives/icon/icon.css'],
+}
 
 describe('mockup source validation', () => {
   it('accepts sources at the UTF-8 byte limits', () => {
@@ -53,26 +60,128 @@ describe('mockup source validation', () => {
 
   it('allows only the supported static imports and requires a default component export', () => {
     expect(() => {
-      validateSourceImports(validTsx, Babel)
+      validateSourceImports(validTsx, Babel, componentStyleManifest, iconStyleManifest)
     }).not.toThrow()
     expect(() => {
       validateSourceImports(
         "import Button from 'https://example.com/button.js'; export default Button",
         Babel,
+        componentStyleManifest,
+        iconStyleManifest,
       )
     }).toThrow()
     expect(() => {
       validateSourceImports(
         "export { Button } from 'unknown-package'; export default () => null",
         Babel,
+        componentStyleManifest,
+        iconStyleManifest,
       )
     }).toThrow()
     expect(() => {
-      validateSourceImports("export default () => import('unknown-package')", Babel)
+      validateSourceImports(
+        "export default () => import('unknown-package')",
+        Babel,
+        componentStyleManifest,
+        iconStyleManifest,
+      )
     }).toThrow()
     expect(() => {
-      validateSourceImports('export const Mockup = () => null', Babel)
+      validateSourceImports(
+        'export const Mockup = () => null',
+        Babel,
+        componentStyleManifest,
+        iconStyleManifest,
+      )
     }).toThrow()
+  })
+
+  it('selects unique component styles by original names for aliased imports', () => {
+    const tsx = `
+      import { Button, Card as ProductCard } from '@dotm4x/ui'
+      export default function Mockup() {
+        return <ProductCard><Button>Save</Button></ProductCard>
+      }
+    `
+
+    expect(validateSourceImports(tsx, Babel, componentStyleManifest, iconStyleManifest)).toEqual([
+      'components/actions/button/button.css',
+      'components/layout/card/card.css',
+    ])
+  })
+
+  it('does not load component styles for type-only imports', () => {
+    const tsx = `
+      import type { ButtonProps } from '@dotm4x/ui'
+      export default function Mockup() {
+        return null
+      }
+    `
+
+    expect(validateSourceImports(tsx, Babel, componentStyleManifest, iconStyleManifest)).toEqual([])
+  })
+
+  it('selects the complete style manifest for namespace imports', () => {
+    const tsx = `
+      import * as UI from '@dotm4x/ui'
+      export default function Mockup() {
+        return <UI.Button>Save</UI.Button>
+      }
+    `
+
+    expect(validateSourceImports(tsx, Babel, componentStyleManifest, iconStyleManifest)).toEqual([
+      'components/actions/button/button.css',
+      'components/layout/card/card.css',
+    ])
+  })
+
+  it('selects icon styles by original names for aliased imports', () => {
+    const tsx = `
+      import { Check as CheckIcon } from '@dotm4x/ui/icons'
+      export default function Mockup() {
+        return <CheckIcon />
+      }
+    `
+
+    expect(validateSourceImports(tsx, Babel, componentStyleManifest, iconStyleManifest)).toEqual([
+      'icons/primitives/icon/icon.css',
+    ])
+  })
+
+  it('selects only icon styles for icon namespace imports', () => {
+    const tsx = `
+      import * as Icons from '@dotm4x/ui/icons'
+      export default function Mockup() {
+        return <Icons.Check />
+      }
+    `
+
+    expect(validateSourceImports(tsx, Babel, componentStyleManifest, iconStyleManifest)).toEqual([
+      'icons/primitives/icon/icon.css',
+    ])
+  })
+
+  it('generates official styles for the public Button export', async () => {
+    const { default: generatedStyles } = await import('../source/ui-styles.generated.json')
+
+    expect(generatedStyles.uiComponentStyles.Button).toContain(
+      'components/actions/button/button.css',
+    )
+  })
+
+  it('generates official styles for the public Check icon export', async () => {
+    const { default: generatedStyles } = await import('../source/ui-styles.generated.json')
+
+    expect(generatedStyles.uiIconStyles.Check).toContain('icons/primitives/icon/icon.css')
+  })
+
+  it('sorts the generated component and icon style exports', async () => {
+    const { default: generatedStyles } = await import('../source/ui-styles.generated.json')
+    const componentExports = Object.keys(generatedStyles.uiComponentStyles)
+    const iconExports = Object.keys(generatedStyles.uiIconStyles)
+
+    expect(componentExports).toEqual([...componentExports].sort())
+    expect(iconExports).toEqual([...iconExports].sort())
   })
 })
 
@@ -122,6 +231,25 @@ describe('mockup HTML document', () => {
     expect(html).toContain('const modules = window.__mockupModules')
     expect(html).toContain('const root = window.__mockupRoot')
     expect(html).toContain('const ReactDOM = window.__mockupReactDOM')
+  })
+
+  it('provides the name helper required by the serialized worker-bundled validator', () => {
+    const html = buildMockupHtml({ tsx: validTsx }, '0.1.0-alpha.7')
+
+    expect(html).toContain(
+      "const __name = (target, value) => Object.defineProperty(target, 'name', { value, configurable: true })",
+    )
+  })
+
+  it('loads selected component stylesheets before mounting the mockup', () => {
+    const html = buildMockupHtml({ tsx: validTsx }, '0.1.0-alpha.7')
+    const stylesheetLoad = html.indexOf(
+      'await Promise.all(componentStylePaths.map(loadComponentStylesheet))',
+    )
+    const componentMount = html.indexOf('ReactDOM.createRoot(root).render')
+
+    expect(stylesheetLoad).toBeGreaterThanOrEqual(0)
+    expect(componentMount).toBeGreaterThan(stylesheetLoad)
   })
 
   it('generates a syntactically valid browser module bootstrap', () => {
@@ -220,6 +348,42 @@ describe('Browser Run mockup rendering', () => {
       'https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.3.0/index.css',
       'stylesheet',
     )
+    const uiStylesheetRequest = request(
+      'https://cdn.jsdelivr.net/npm/@dotm4x/ui@0.1.0-alpha.7/dist/styles/index.css',
+      'stylesheet',
+    )
+    const componentStylesheetRequest = request(
+      'https://cdn.jsdelivr.net/npm/@dotm4x/ui@0.1.0-alpha.7/dist/components/actions/button/button.css',
+      'stylesheet',
+    )
+    const iconStylesheetRequest = request(
+      'https://cdn.jsdelivr.net/npm/@dotm4x/ui@0.1.0-alpha.7/dist/icons/primitives/icon/icon.css',
+      'stylesheet',
+    )
+    const queryInjectedComponentStylesheetRequest = request(
+      'https://cdn.jsdelivr.net/npm/@dotm4x/ui@0.1.0-alpha.7/dist/components/actions/button/button.css?source=caller-code',
+      'stylesheet',
+    )
+    const nestedUiStylesheetRequest = request(
+      'https://cdn.jsdelivr.net/npm/@dotm4x/ui@0.1.0-alpha.7/dist/styles/tokens/colors.css',
+      'stylesheet',
+    )
+    const fontFileRequest = request(
+      'https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.3.0/files/geist-latin-wght-normal.woff2',
+      'font',
+    )
+    const arbitraryUiStylesheetRequest = request(
+      'https://cdn.jsdelivr.net/npm/@dotm4x/ui@0.1.0-alpha.7/dist/styles/exfil.css',
+      'stylesheet',
+    )
+    const queryInjectedFontRequest = request(
+      'https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.3.0/index.css?source=caller-code',
+      'stylesheet',
+    )
+    const arbitraryFontFileRequest = request(
+      'https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.3.0/files/exfil.woff2',
+      'font',
+    )
     const lookalikeRequest = request(
       'https://esm.sh/other-package/@dotm4x/ui@0.1.0-alpha.7/attack.mjs',
     )
@@ -232,6 +396,15 @@ describe('Browser Run mockup rendering', () => {
     requestHandler?.(babelRequest)
     requestHandler?.(uiBundleRequest)
     requestHandler?.(fontRequest)
+    requestHandler?.(uiStylesheetRequest)
+    requestHandler?.(componentStylesheetRequest)
+    requestHandler?.(iconStylesheetRequest)
+    requestHandler?.(queryInjectedComponentStylesheetRequest)
+    requestHandler?.(nestedUiStylesheetRequest)
+    requestHandler?.(fontFileRequest)
+    requestHandler?.(arbitraryUiStylesheetRequest)
+    requestHandler?.(queryInjectedFontRequest)
+    requestHandler?.(arbitraryFontFileRequest)
     requestHandler?.(lookalikeRequest)
     requestHandler?.(spoofedVersionRequest)
     requestHandler?.(scriptWithStylesheetPath)
@@ -240,6 +413,15 @@ describe('Browser Run mockup rendering', () => {
     expect(babelRequest.continue).toHaveBeenCalledOnce()
     expect(uiBundleRequest.continue).toHaveBeenCalledOnce()
     expect(fontRequest.continue).toHaveBeenCalledOnce()
+    expect(uiStylesheetRequest.continue).toHaveBeenCalledOnce()
+    expect(componentStylesheetRequest.continue).toHaveBeenCalledOnce()
+    expect(iconStylesheetRequest.continue).toHaveBeenCalledOnce()
+    expect(queryInjectedComponentStylesheetRequest.abort).toHaveBeenCalledOnce()
+    expect(nestedUiStylesheetRequest.continue).toHaveBeenCalledOnce()
+    expect(fontFileRequest.continue).toHaveBeenCalledOnce()
+    expect(arbitraryUiStylesheetRequest.abort).toHaveBeenCalledOnce()
+    expect(queryInjectedFontRequest.abort).toHaveBeenCalledOnce()
+    expect(arbitraryFontFileRequest.abort).toHaveBeenCalledOnce()
     expect(lookalikeRequest.abort).toHaveBeenCalledOnce()
     expect(spoofedVersionRequest.abort).toHaveBeenCalledOnce()
     expect(scriptWithStylesheetPath.abort).toHaveBeenCalledOnce()
