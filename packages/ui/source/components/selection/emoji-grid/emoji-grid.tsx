@@ -10,6 +10,7 @@ import { useLocale } from '../../internal/i18n/context.js'
 import { languageOf, useMessages } from '../../internal/i18n/messages.js'
 import { AnimatedHighlight } from '../../internal/primitives/animated-highlight/animated-highlight.js'
 import { useHighlightTarget } from '../../internal/primitives/animated-highlight/use-highlight-target.js'
+import { Inline } from '../../layout/inline/index.js'
 
 import { Categories } from './categories.js'
 import { arabicEmojiResolver } from './helpers/arabic-emoji.js'
@@ -142,9 +143,15 @@ export const EmojiGrid = forwardRef<HTMLDivElement, EmojiGridProps>(function Emo
             <Skeleton height="var(--m4x-spacing-3)" radius="full" width="7rem" />
           </span>
           {Array.from({ length: columns * loadingRows }, (_, index) => (
-            <span key={index} aria-hidden="true" className="m4x-emoji-grid__placeholder">
+            <Inline
+              key={index}
+              gap={0}
+              justify="center"
+              wrap={false}
+              render={<span aria-hidden="true" />}
+            >
               <Skeleton height={placeholderSize} radius="full" width={placeholderSize} />
-            </span>
+            </Inline>
           ))}
         </Frimousse.Loading>
         <Frimousse.Empty className="m4x-emoji-grid__empty">{texts.empty}</Frimousse.Empty>

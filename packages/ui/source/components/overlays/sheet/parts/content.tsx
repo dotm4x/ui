@@ -3,6 +3,7 @@ import { Children, forwardRef, isValidElement, type ReactNode, useLayoutEffect }
 
 import { X } from '../../../../icons/index.js'
 import { Button } from '../../../actions/button/button.js'
+import { ScrollArea } from '../../../content/scroll-area/index.js'
 import { useMessages } from '../../../internal/i18n/messages.js'
 import { useSheetContext } from '../context.js'
 import { useSheetPopupRegistration } from '../hooks/use-sheet-stack.js'
@@ -95,7 +96,11 @@ export const SheetContent = forwardRef<HTMLDivElement, SheetContentProps>(functi
       <BaseDrawer.Viewport className="m4x-sheet__viewport">
         <BaseDrawer.Popup {...props} ref={setPopupElement} className={classes}>
           {headers}
-          <BaseDrawer.Content className="m4x-sheet__body">{body}</BaseDrawer.Content>
+          <BaseDrawer.Content className="m4x-sheet__body">
+            <ScrollArea className="m4x-sheet__scroll" edgeEffect="blur" scrollbar="auto">
+              <div className="m4x-sheet__stack">{body}</div>
+            </ScrollArea>
+          </BaseDrawer.Content>
           {footers}
           {headers.length > 0
             ? closeButton

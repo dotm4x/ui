@@ -11,6 +11,7 @@ import {
 import { Toolbar } from '../../actions/toolbar/index.js'
 import { Skeleton } from '../../feedback/skeleton/index.js'
 import type { CssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
+import { Inline } from '../../layout/inline/index.js'
 
 /** One for each category of Emojibase, in its order. */
 const icons = ['😀', '👋', '🐶', '🍔', '✈️', '⚽', '💡', '❤️', '🏁']
@@ -129,9 +130,9 @@ export function Categories({ disabled, label, viewportRef }: CategoriesProps): R
     return (
       <div aria-hidden="true" className="m4x-emoji-grid__categories-placeholder">
         {icons.map((icon) => (
-          <span key={icon} className="m4x-emoji-grid__placeholder">
+          <Inline key={icon} gap={0} justify="center" wrap={false} render={<span />}>
             <Skeleton height="var(--m4x-spacing-5)" radius="full" width="var(--m4x-spacing-5)" />
-          </span>
+          </Inline>
         ))}
       </div>
     )

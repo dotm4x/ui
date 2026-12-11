@@ -43,8 +43,6 @@
   }
 
   .icon-page__preview {
-    display: grid;
-    place-items: center;
     min-block-size: 12rem;
     border: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
     border-radius: var(--m4x-radius-lg);

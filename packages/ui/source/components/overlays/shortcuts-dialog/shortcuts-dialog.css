@@ -1,0 +1,16 @@
+@layer m4x {
+  /* The search stays in place; the shortcuts scroll under it. */
+  .m4x-shortcuts-dialog__list {
+    max-block-size: min(28rem, 55dvh);
+  }
+
+  /* Room for the scrollbar, which is drawn over the content. */
+  .m4x-shortcuts-dialog__groups {
+    padding-inline-end: var(--m4x-spacing-4);
+  }
+
+  .m4x-shortcuts-dialog__keys {
+    display: flex;
+    gap: var(--m4x-spacing-1);
+  }
+}

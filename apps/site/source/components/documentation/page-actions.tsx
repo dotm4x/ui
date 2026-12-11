@@ -10,6 +10,7 @@ import {
   Copy,
   DropdownMenu,
   FileText,
+  Inline,
   MorphIcon,
 } from '@dotm4x/ui'
 import { type ReactElement, useState } from 'react'
@@ -45,7 +46,7 @@ export function PageActions({
   }
 
   return (
-    <div className="page-actions">
+    <Inline wrap={false}>
       <ControlGroup aria-label="Page actions">
         <Button
           size="small"
@@ -119,6 +120,6 @@ export function PageActions({
           <ArrowRight />
         </Button>
       )}
-    </div>
+    </Inline>
   )
 }

@@ -6,7 +6,10 @@ import {
   ScrollArea as PublicScrollArea,
   ScrollArea,
 } from '../../../../source/components/content/scroll-area/index.js'
-import { depthAt } from '../../../../source/components/content/scroll-area/use-scroll-blur.js'
+import {
+  depthAt,
+  itemsOf,
+} from '../../../../source/components/content/scroll-area/use-scroll-blur.js'
 
 function mockOverflow({
   scrollHeight,
@@ -475,5 +478,30 @@ describe('scroll chaining', () => {
 
     expect(screen.getByTestId('viewport').style.overscrollBehaviorY).toBe('auto')
     expect(screen.getByTestId('viewport').style.overscrollBehaviorX).toBe('')
+  })
+})
+
+describe('what ScrollArea blurs', () => {
+  // jsdom lays nothing out, so each element is given where it would be.
+  function place(element: Element | null, top: number, height: number) {
+    Object.defineProperty(element, 'offsetTop', { value: top })
+    Object.defineProperty(element, 'offsetHeight', { value: height })
+  }
+
+  it('splits a tall group into its rows, and leaves a row whole', () => {
+    const viewport = document.createElement('div')
+    viewport.innerHTML =
+      '<div><section><h3></h3><ul><li><b></b><i></i></li><li></li></ul></section><p></p></div>'
+    const find = (selector: string) => viewport.querySelector(selector)
+    const [first, second] = viewport.querySelectorAll('li')
+    place(find('section'), 0, 120)
+    place(find('h3'), 0, 20)
+    place(find('ul'), 20, 100)
+    place(first ?? null, 20, 50)
+    place(second ?? null, 70, 50)
+    place(find('b'), 20, 50)
+    place(find('i'), 20, 50)
+
+    expect(itemsOf(viewport, 40)).toEqual([find('h3'), first, second, find('p')])
   })
 })

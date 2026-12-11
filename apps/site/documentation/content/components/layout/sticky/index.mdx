@@ -1,0 +1,43 @@
+---
+title: Sticky
+description: Stays at the edge of the scrolling area while the rest scrolls past.
+tags: [pin, header, scroll]
+---
+
+## Usage
+
+```tsx
+import { Sticky } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <Sticky style={{ background: 'var(--m4x-color-surface)' }}>
+      <Toolbar />
+    </Sticky>
+  )
+}
+```
+
+It holds on to the nearest ancestor that scrolls. It has no background, so give it one, or what passes under it shows. It sits on the sticky layer of the theme.
+
+## Examples
+
+### Default
+
+A bar that holds while the list scrolls.
+
+<Demo name="default" />
+
+### At the end
+
+`side="end"` holds it at the bottom.
+
+<Demo name="at-end" />
+
+## API
+
+<ApiProps of="Sticky" />
+
+## Types
+
+<ApiTypes />

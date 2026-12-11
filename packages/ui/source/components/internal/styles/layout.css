@@ -78,4 +78,48 @@
   :where(.m4x-justify-start) {
     justify-content: flex-start;
   }
+
+  :where(.m4x-offset-0) {
+    --_offset: var(--m4x-spacing-0);
+  }
+
+  :where(.m4x-offset-1) {
+    --_offset: var(--m4x-spacing-1);
+  }
+
+  :where(.m4x-offset-2) {
+    --_offset: var(--m4x-spacing-2);
+  }
+
+  :where(.m4x-offset-3) {
+    --_offset: var(--m4x-spacing-3);
+  }
+
+  :where(.m4x-offset-4) {
+    --_offset: var(--m4x-spacing-4);
+  }
+
+  :where(.m4x-offset-5) {
+    --_offset: var(--m4x-spacing-5);
+  }
+
+  :where(.m4x-offset-6) {
+    --_offset: var(--m4x-spacing-6);
+  }
+
+  :where(.m4x-offset-8) {
+    --_offset: var(--m4x-spacing-8);
+  }
+
+  :where(.m4x-offset-10) {
+    --_offset: var(--m4x-spacing-10);
+  }
+
+  :where(.m4x-offset-12) {
+    --_offset: var(--m4x-spacing-12);
+  }
+
+  :where(.m4x-offset-16) {
+    --_offset: var(--m4x-spacing-16);
+  }
 }

@@ -1,7 +1,7 @@
 // What an assistant is likely to ask, and what has to come back. Add a case when an answer is bad.
 import { describe, expect, it } from 'vitest'
 
-import { checkCode } from '../source/check-code.js'
+import { adviceFor, checkCode } from '../source/check-code.js'
 import generated from '../source/content.generated.json'
 import type { Content } from '../source/content.js'
 import { findIcons, getChanges, getProps, searchDocs } from '../source/queries.js'
@@ -90,5 +90,53 @@ describe('check_code', () => {
     )
 
     expect(failures).toEqual([])
+  })
+})
+
+describe('check_code advice', () => {
+  const advise = (code: string) => adviceFor(content, code).map((item) => item.message)
+
+  it('advises layout components, native elements, and tokens in code that uses the library', () => {
+    const messages = advise(`import { Button } from '@dotm4x/ui'
+export const A = () => (
+  <div style={{ display: 'flex', gap: 8, color: '#333' }}>
+    <button>Save</button>
+    <h2>Title</h2>
+  </div>
+)`)
+
+    expect(messages).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining('layout components'),
+        expect.stringContaining('native `<button>`'),
+        expect.stringContaining('native `<h2>`'),
+        expect.stringContaining('fixed color'),
+      ]),
+    )
+  })
+
+  it('names only components the library has, and stays quiet for code without it', () => {
+    const [layout] = adviceFor(
+      content,
+      `import { Button } from '@dotm4x/ui'\nconst A = () => <section className="flex gap-4" />`,
+    )
+
+    expect(layout?.use?.every((name) => content.api.exports.includes(name))).toBe(true)
+    expect(layout?.use).toContain('Stack')
+    expect(adviceFor(content, '<div style={{ display: "flex" }} />')).toEqual([])
+  })
+
+  it('finds the practices that are not layout', () => {
+    const messages = advise(`import { Card } from '@dotm4x/ui'
+const A = () => <img src="a.png" style={{ outline: 'none', marginLeft: 4 }} className="m4x-card" />`)
+
+    expect(messages).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining('`alt`'),
+        expect.stringContaining('focus outline'),
+        expect.stringContaining('logical properties'),
+        expect.stringContaining('internal classes'),
+      ]),
+    )
   })
 })

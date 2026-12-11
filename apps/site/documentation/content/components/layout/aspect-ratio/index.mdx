@@ -1,0 +1,33 @@
+---
+title: Aspect ratio
+description: Keeps its box in proportion and fills it with a picture or a video.
+tags: [ratio, image, video, 16:9]
+---
+
+## Usage
+
+```tsx
+import { AspectRatio } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <AspectRatio ratio={16 / 9}>
+      <img src="/cover.jpg" alt="" />
+    </AspectRatio>
+  )
+}
+```
+
+The box has its height before the picture loads, so the page does not jump. What it holds fills it, cropped and not stretched.
+
+## Examples
+
+### Default
+
+A box in 16 to 9 and one square.
+
+<Demo name="default" />
+
+## API
+
+<ApiProps of="AspectRatio" />

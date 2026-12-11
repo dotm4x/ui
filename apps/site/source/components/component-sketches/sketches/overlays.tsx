@@ -138,6 +138,20 @@ export const overlays: Sketches = {
       </Col>
     </span>
   ),
+  'shortcuts-dialog': () => (
+    <Panel w={150}>
+      <B w="100%" h={12} />
+      <Row gap={4}>
+        <B w={60} />
+        <B w={16} h={10} ink />
+        <B w={16} h={10} ink />
+      </Row>
+      <Row gap={4}>
+        <B w={80} />
+        <B w={16} h={10} ink />
+      </Row>
+    </Panel>
+  ),
   tooltip: () => (
     <Col gap={6} w="auto" style={{ alignItems: 'center' }}>
       <span className="sketch__tip sketch-appear">
@@ -163,5 +177,17 @@ export const overlays: Sketches = {
         </Row>
       </Panel>
     </span>
+  ),
+  'welcome-dialog': () => (
+    <Panel w={150} style={{ alignItems: 'center' }}>
+      <C s={22} />
+      <B w={70} ink />
+      <B w={100} />
+      <Row gap={4}>
+        <B w={14} h={5} ink />
+        <C s={5} />
+        <C s={5} />
+      </Row>
+    </Panel>
   ),
 }

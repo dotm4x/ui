@@ -345,7 +345,7 @@ export function Playground({
     <div className="playground">
       <TooltipGroup>
         <div className="playground__bar">
-          <div className="playground__view">
+          <Inline gap={1}>
             <ViewPicker
               mode={mode}
               style={{ ...theme.shared, ...theme[mode] }}
@@ -392,7 +392,7 @@ export function Playground({
                 value="dark"
               />
             </SegmentedControl>
-          </div>
+          </Inline>
 
           <Inline gap={1}>
             <Tooltip content="Undo">

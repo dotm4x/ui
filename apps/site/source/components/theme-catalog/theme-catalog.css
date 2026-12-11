@@ -52,8 +52,6 @@
   }
 
   .theme-catalog__preview {
-    display: grid;
-    place-items: center;
     min-block-size: 13rem;
     padding: var(--m4x-spacing-4);
     border: var(--m4x-border-width-subtle) solid var(--m4x-color-border-subtle);

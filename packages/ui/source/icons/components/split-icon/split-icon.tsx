@@ -1,5 +1,5 @@
 import { createAnimatedIcon } from '../../primitives/animated-icon/create-animated-icon.js'
-import { ownMotion } from '../../svg/split/animation.js'
+import { ownMotion } from '../../svg/split-icon/animation.js'
 import type { IconNode } from '../../types.js'
 
 const iconNode: IconNode = [
@@ -12,4 +12,4 @@ const iconNode: IconNode = [
 /**
  * Divides in two.
  */
-export const Split = createAnimatedIcon({ name: 'Split', iconNode, ...ownMotion })
+export const SplitIcon = createAnimatedIcon({ name: 'SplitIcon', iconNode, ...ownMotion })

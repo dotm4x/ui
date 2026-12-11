@@ -176,17 +176,24 @@
     padding-inline-end: var(--m4x-spacing-12);
   }
   .m4x-sheet__body {
-    box-sizing: border-box;
     display: flex;
     flex: 1 1 auto;
     flex-direction: column;
-    gap: var(--m4x-spacing-4);
     min-height: 0;
-    padding-block: var(--m4x-spacing-6);
-    overflow-y: auto;
-    overscroll-behavior: contain;
   }
-  .m4x-sheet .m4x-sheet__body > * {
+
+  .m4x-sheet__scroll {
+    flex: 1 1 auto;
+  }
+
+  .m4x-sheet__stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-4);
+    padding-block: var(--m4x-spacing-6);
+  }
+
+  .m4x-sheet .m4x-sheet__stack > * {
     flex-shrink: 0;
     width: auto;
     margin-inline: var(--m4x-spacing-3);

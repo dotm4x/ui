@@ -77,6 +77,24 @@ const checklist: { [area: string]: { guideline: string; items: string[] } } = {
       'Text is in sentence case, without all capitals.',
     ],
   },
+  layout: {
+    guideline: 'foundations/layout',
+    items: [
+      'Everything is arranged with Stack, Inline, Grid, Center, Split, Spacer, and Container, not with a div styled with flex or grid.',
+      'The parent spaces its children with gap; nothing brings an outer margin of its own.',
+      'It reads well at a phone width first, and a wide screen only adds columns and space.',
+      'Text is Heading, Paragraph, and Text, with one level 1 and no skipped levels.',
+    ],
+  },
+  components: {
+    guideline: 'principles/restraint',
+    items: [
+      'Every job a component of the library does is done with it, not with its native element or a copy of it.',
+      'Where nothing fits, the closest component was tried first and the gap was said, not hidden in a wrapper.',
+      'No internal class of a component is selected, and no fixed color, size, or radius is written.',
+      'The same interaction looks and behaves the same wherever it appears.',
+    ],
+  },
   theming: {
     guideline: 'foundations/themes',
     items: [

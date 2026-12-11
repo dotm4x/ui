@@ -1,0 +1,91 @@
+@layer m4x {
+  /* The steps share one cell, so the dialog is as tall as the tallest and never jumps. */
+  .m4x-welcome-dialog__steps {
+    display: grid;
+    margin: calc(-1 * var(--m4x-spacing-6)) calc(-1 * var(--m4x-spacing-6)) 0;
+  }
+
+  .m4x-welcome-dialog__steps > .m4x-page-stack__page {
+    position: relative;
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--m4x-color-surface-floating);
+    text-align: center;
+  }
+
+  .m4x-welcome-dialog__media {
+    display: grid;
+    place-items: center;
+    padding: var(--m4x-spacing-8) var(--m4x-spacing-6);
+    background: var(--m4x-color-surface-sunken);
+  }
+
+  .m4x-welcome-dialog__media > :where(img, svg) {
+    inline-size: calc(2 * var(--m4x-spacing-16));
+    block-size: calc(2 * var(--m4x-spacing-16));
+    object-fit: contain;
+  }
+
+  .m4x-welcome-dialog__text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--m4x-spacing-3);
+    padding: var(--m4x-spacing-8) var(--m4x-spacing-6) var(--m4x-spacing-4);
+  }
+
+  .m4x-welcome-dialog__body {
+    color: var(--m4x-color-text-muted);
+    line-height: var(--m4x-line-height-relaxed);
+  }
+
+  .m4x-welcome-dialog__body > :where(p) {
+    margin: 0;
+  }
+
+  /* Back at the start, the progress in the middle, what goes on at the end. */
+  .m4x-welcome-dialog .m4x-welcome-dialog__footer {
+    justify-content: space-between;
+    align-items: center;
+    margin-block-start: 0;
+  }
+
+  /* No way back from the first step; its place stays, so nothing else moves. */
+  .m4x-welcome-dialog__footer > :first-child:disabled {
+    visibility: hidden;
+  }
+
+  .m4x-welcome-dialog__dot {
+    inline-size: var(--m4x-spacing-2);
+    block-size: var(--m4x-spacing-2);
+    border-radius: var(--m4x-radius-full);
+    background: var(--m4x-color-border-strong);
+    transition: inline-size var(--m4x-duration-base) var(--m4x-easing-standard);
+  }
+
+  .m4x-welcome-dialog__dot[data-current] {
+    inline-size: var(--m4x-spacing-5);
+    background: var(--m4x-color-primary);
+  }
+
+  /* On a wide screen the picture sits beside the words, as the identity does in AboutDialog. */
+  @media (min-width: 40rem) {
+    .m4x-welcome-dialog__steps > .m4x-page-stack__page[data-media] {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      min-block-size: 18rem;
+      text-align: start;
+    }
+
+    .m4x-welcome-dialog__step[data-media] .m4x-welcome-dialog__text {
+      padding: var(--m4x-spacing-12) var(--m4x-spacing-8);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-welcome-dialog__dot {
+      transition: none;
+    }
+  }
+}

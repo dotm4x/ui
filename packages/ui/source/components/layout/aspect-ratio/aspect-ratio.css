@@ -1,0 +1,16 @@
+@layer m4x {
+  :where(.m4x-aspect-ratio) {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: var(--_ratio, 1);
+    min-inline-size: 0;
+  }
+
+  /* What it holds fills it, cropped rather than stretched. */
+  :where(.m4x-aspect-ratio > :is(img, video, picture, svg, canvas, iframe)) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+}

@@ -508,13 +508,12 @@ and reaches `main` through a pull request.
 3. Open a pull request from `develop` to `main` and merge it once the checks pass.
 
 The merge runs [publish.yml](../../.github/workflows/publish.yml). When npm does not have the
-version yet, it tests, builds, and publishes the package; npm can take a few more minutes to serve
-the download. Run the workflow again by hand if it fails halfway. It signs in with npm trusted
-publishing, so the repository holds no npm token, and it does nothing unless the repository variable
-`PUBLISH_ENABLED` is `true`.
-
-4. Once npm serves the version, run `pnpm release:github`. It tags the commit `v<version>` and
-   creates the GitHub release from the CHANGELOG. It needs `gh` signed in with write access.
+version yet, it tests, builds, and publishes the package. Then, once npm serves it, which can take a
+few minutes, it tags the commit `v<version>` and creates the GitHub release from the CHANGELOG. Run
+the workflow again by hand if it fails halfway: what is already done is left as it is. It signs in
+with npm trusted publishing, so the repository holds no npm token, and it does nothing unless the
+repository variable `PUBLISH_ENABLED` is `true`. `pnpm release:github` makes the release by hand,
+and needs `gh` signed in with write access.
 
 The merge also deploys the site and the MCP server. A change outside `packages/ui` needs no
 changeset: it is deployed, and nothing is published.

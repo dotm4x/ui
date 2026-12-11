@@ -59,6 +59,7 @@ export const still: ReadonlySet<string> = new Set([
   'qr-code',
   'separator',
   'shortcut',
+  'shortcuts-dialog',
   'skip-link',
   'stack',
   'stat',
@@ -66,6 +67,12 @@ export const still: ReadonlySet<string> = new Set([
   'text',
   'timeline',
   'toolbar',
+  'welcome-dialog',
+  'aspect-ratio',
+  'center',
+  'spacer',
+  'split',
+  'sticky',
 ])
 
 /** A component drawn as a skeleton, which moves while its card is pointed at if it ever moves. */

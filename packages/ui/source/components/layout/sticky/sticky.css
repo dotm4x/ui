@@ -1,0 +1,14 @@
+@layer m4x {
+  :where(.m4x-sticky) {
+    position: sticky;
+    z-index: var(--m4x-layer-sticky);
+  }
+
+  :where(.m4x-sticky--start) {
+    inset-block-start: var(--_offset);
+  }
+
+  :where(.m4x-sticky--end) {
+    inset-block-end: var(--_offset);
+  }
+}

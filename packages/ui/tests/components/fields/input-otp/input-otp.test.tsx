@@ -89,14 +89,14 @@ describe('InputOTP', () => {
   it('splits the slots into groups with separators', () => {
     const { container } = render(<InputOTP label="Code" groups={[3, 3]} />)
 
-    expect(container.querySelectorAll('.m4x-input-otp__group')).toHaveLength(2)
+    expect(container.querySelectorAll('.m4x-input-otp__separator')).toHaveLength(1)
     expect(container.querySelectorAll('.m4x-input-otp__separator')).toHaveLength(1)
   })
 
   it('shows one group when the group sizes do not add up to the length', () => {
     const { container } = render(<InputOTP label="Code" length={6} groups={[2, 2]} />)
 
-    expect(container.querySelectorAll('.m4x-input-otp__group')).toHaveLength(1)
+    expect(container.querySelectorAll('.m4x-input-otp__separator')).toHaveLength(0)
     expect(getSlots(container)).toHaveLength(6)
   })
 

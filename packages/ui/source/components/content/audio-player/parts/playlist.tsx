@@ -9,6 +9,7 @@ import {
   type MediaControlProps,
 } from '../../../internal/primitives/media/controls.js'
 import { formatTime } from '../../../internal/primitives/media/format.js'
+import { ScrollArea } from '../../scroll-area/index.js'
 import { usePlaylist } from '../context.js'
 
 /** Shown only when there is more than one track. */
@@ -56,28 +57,31 @@ export function Playlist({ className }: MediaControlProps): ReactElement | null 
   }
 
   return (
-    <ol
+    <ScrollArea
       className={classNames('m4x-audio-player__playlist', className)}
-      aria-label={labels.playlist}
+      edgeEffect="blur"
+      scrollbar="auto"
     >
-      {tracks.map((track, position) => (
-        <li key={track.src}>
-          <Button
-            className="m4x-audio-player__track"
-            variant="ghost"
-            size="small"
-            aria-current={position === index || undefined}
-            onClick={() => {
-              select(position)
-            }}
-          >
-            <span className="m4x-audio-player__track-title">{track.title}</span>
-            {track.duration !== undefined && (
-              <span className="m4x-audio-player__track-time">{formatTime(track.duration)}</span>
-            )}
-          </Button>
-        </li>
-      ))}
-    </ol>
+      <ol className="m4x-audio-player__tracks" aria-label={labels.playlist}>
+        {tracks.map((track, position) => (
+          <li key={track.src}>
+            <Button
+              className="m4x-audio-player__track"
+              variant="ghost"
+              size="small"
+              aria-current={position === index || undefined}
+              onClick={() => {
+                select(position)
+              }}
+            >
+              <span className="m4x-audio-player__track-title">{track.title}</span>
+              {track.duration !== undefined && (
+                <span className="m4x-audio-player__track-time">{formatTime(track.duration)}</span>
+              )}
+            </Button>
+          </li>
+        ))}
+      </ol>
+    </ScrollArea>
   )
 }

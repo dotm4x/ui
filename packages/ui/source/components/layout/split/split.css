@@ -1,0 +1,23 @@
+@layer m4x {
+  /*
+   * The narrow child asks for its width and the wide one for the rest, and the wide one wraps under
+   * it when it would get less than half: no breakpoint, so it follows its own container.
+   */
+  :where(.m4x-split) {
+    --_side: 16rem;
+
+    display: flex;
+    flex-wrap: wrap;
+    min-inline-size: 0;
+  }
+
+  :where(.m4x-split--start > :first-child, .m4x-split--end > :last-child) {
+    flex: 1 1 var(--_side);
+    min-inline-size: 0;
+  }
+
+  :where(.m4x-split--start > :not(:first-child), .m4x-split--end > :not(:last-child)) {
+    flex: 999 1 0;
+    min-inline-size: min(50%, 100%);
+  }
+}

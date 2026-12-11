@@ -3,6 +3,7 @@ import { type ComponentPropsWithoutRef, forwardRef, Fragment, type ReactNode, us
 
 import { classNames } from '../../internal/helpers/class-names.js'
 import { omitUndefined } from '../../internal/helpers/omit-undefined.js'
+import { Inline } from '../../layout/inline/index.js'
 import { Field } from '../field/field.js'
 
 import './input-otp.css'
@@ -132,7 +133,7 @@ export const InputOTP = forwardRef<HTMLInputElement, InputOTPProps>(function Inp
             return (
               <Fragment key={start}>
                 {groupIndex > 0 && <span className="m4x-input-otp__separator" aria-hidden="true" />}
-                <span className="m4x-input-otp__group">
+                <Inline align="stretch" wrap={false} render={<span />}>
                   {slots.slice(start, start + size).map((slot, slotIndex) => (
                     <span
                       key={start + slotIndex}
@@ -144,7 +145,7 @@ export const InputOTP = forwardRef<HTMLInputElement, InputOTPProps>(function Inp
                       {slot.hasFakeCaret && <span className="m4x-input-otp__caret" />}
                     </span>
                   ))}
-                </span>
+                </Inline>
               </Fragment>
             )
           })
