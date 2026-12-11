@@ -1,7 +1,7 @@
 name: Publish
 
 # Publishes @dotm4x/ui to npm when main holds a version that npm does not have yet.
-# The tag and the GitHub release are made afterwards with `pnpm release:github`.
+# Once npm serves it, a second job makes the tag and the GitHub release.
 # It signs in to npm with trusted publishing (OIDC), so no token is stored in the repository.
 # The trusted publisher on npmjs.com must name this file: publish.yml.
 on:
@@ -98,3 +98,22 @@ jobs:
         run: |
           npm --version
           npm publish --ignore-scripts --tag "${{ steps.release.outputs.channel }}"
+
+  release:
+    name: Tag and GitHub release
+    needs: publish
+    runs-on: ubuntu-latest
+    # Only this job may write to the repository: the one that publishes to npm cannot.
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_COMMIT: ${{ github.sha }}
+        run: bash scripts/github-release.sh
