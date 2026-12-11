@@ -249,23 +249,7 @@
   }
 
   /* A name over its kind. */
-  .theme-editor__font-option {
-    display: grid;
-  }
-
-  .theme-editor__font-option small {
-    color: var(--m4x-color-text-muted);
-  }
-
   /* A name over its kind. */
-  .theme-editor__font-option {
-    display: grid;
-  }
-
-  .theme-editor__font-option small {
-    color: var(--m4x-color-text-muted);
-  }
-
   .theme-editor__picker {
     display: grid;
     gap: var(--m4x-spacing-3);

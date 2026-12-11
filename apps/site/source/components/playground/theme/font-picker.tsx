@@ -107,16 +107,11 @@ export function FontPicker({
               const font = kindOf(option.value)
 
               return (
-                <Combobox.Item value={option.value}>
-                  <span className="theme-editor__font-option">
-                    {option.label}
-                    {font && (
-                      <small>
-                        {font[1]}
-                        {font[2] ? ', variable' : ''}
-                      </small>
-                    )}
-                  </span>
+                <Combobox.Item
+                  value={option.value}
+                  description={font && `${font[1]}${font[2] ? ', variable' : ''}`}
+                >
+                  {option.label}
                 </Combobox.Item>
               )
             }}

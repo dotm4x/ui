@@ -37,8 +37,10 @@
     display: flex;
     align-items: center;
     gap: var(--m4x-spacing-2);
+    /* Never squeezed by the list: two lines would run into the next option. */
+    flex-shrink: 0;
     min-height: var(--m4x-item-height);
-    padding: var(--m4x-spacing-1) var(--m4x-spacing-3);
+    padding: var(--m4x-spacing-2) var(--m4x-spacing-3);
     border-radius: var(--m4x-radius-sm);
     color: var(--m4x-color-text);
     font-size: var(--m4x-font-size-control);

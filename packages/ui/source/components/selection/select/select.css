@@ -79,6 +79,7 @@
   /* A line under the text of an option. */
   .m4x-select__item-description {
     display: block;
+    margin-block-start: var(--m4x-spacing-1);
     color: var(--m4x-color-text-muted);
     font-size: var(--m4x-font-size-sm);
   }
