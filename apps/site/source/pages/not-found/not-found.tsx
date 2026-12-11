@@ -8,7 +8,7 @@ import './not-found.css'
 /** Shown when no route or page matches the current path. */
 export function NotFound(): ReactElement {
   return (
-    <main className="not-found">
+    <main id="content" className="not-found">
       <Illustration>
         <Illustration.Media>
           <NotFoundDrawing />

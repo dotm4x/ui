@@ -124,6 +124,15 @@ export const navigation: Sketches = {
       </Col>
     </span>
   ),
+  'skip-link': () => (
+    <Col gap={6} w={140}>
+      <Panel w="70%">
+        <B w={60} ink />
+      </Panel>
+      <B w="100%" h={2} />
+      <B w="80%" h={2} />
+    </Col>
+  ),
   stepper: () => (
     <Row gap={4} w={150}>
       <C s={16} ink />

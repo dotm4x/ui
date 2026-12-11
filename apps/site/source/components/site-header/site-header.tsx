@@ -5,6 +5,7 @@ import {
   Github,
   Header,
   NavigationMenu,
+  SkipLink,
 } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
@@ -220,6 +221,7 @@ export function SiteHeader(): ReactElement {
 
   return (
     <>
+      <SkipLink />
       <Header mode="fixed" className="site-header">
         <a className="site-header__brand" href={sitePath('/')} aria-label="dotm4x/ui">
           <Wordmark />

@@ -8,7 +8,7 @@ import './home.css'
 
 export function Home(): ReactElement {
   return (
-    <main className="home">
+    <main id="content" className="home">
       <div className="home__band home__band--opening">
         <Hero />
       </div>

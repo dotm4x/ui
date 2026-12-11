@@ -27,7 +27,7 @@ export function DocumentationLayout({
             <DocumentationNavSheet />
             <DocumentationBreadcrumbs />
           </div>
-          {children}
+          <main id="content">{children}</main>
         </div>
       </div>
     </DocumentationProvider>
