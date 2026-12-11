@@ -448,6 +448,91 @@ describe('Browser Run mockup rendering', () => {
     expect(browser.close).toHaveBeenCalledOnce()
   })
 
+  it.each([
+    [
+      'browser launch',
+      () => browserLauncher.launch.mockReturnValue(new Promise<never>(() => undefined)),
+    ],
+    ['page creation', () => browser.newPage.mockReturnValue(new Promise<never>(() => undefined))],
+    ['viewport setup', () => page.setViewport.mockReturnValue(new Promise<never>(() => undefined))],
+    [
+      'request interception setup',
+      () => page.setRequestInterception.mockReturnValue(new Promise<never>(() => undefined)),
+    ],
+    ['page evaluation', () => page.evaluate.mockReturnValue(new Promise<never>(() => undefined))],
+  ])('times out when %s hangs', async (_operation, stall) => {
+    const { renderMockup } = await import('../source/mockups.js')
+    stall()
+    vi.useFakeTimers()
+
+    try {
+      let failure: unknown
+      const rendering = renderMockup({ tsx: validTsx }, '0.1.0-alpha.7', { fetch })
+      void rendering.catch((error: unknown) => {
+        failure = error
+      })
+      await vi.advanceTimersByTimeAsync(15_000)
+
+      expect(failure).toBeInstanceOf(MockupRenderError)
+      expect((failure as MockupRenderError).code).toBe('timeout')
+      if (_operation !== 'browser launch') {
+        expect(browser.close).toHaveBeenCalledOnce()
+      }
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('closes a Browser Run session that resolves after launch times out', async () => {
+    const { renderMockup } = await import('../source/mockups.js')
+    let resolveLaunch: (value: typeof browser) => void = () => undefined
+    browserLauncher.launch.mockReturnValue(
+      new Promise<typeof browser>((resolve) => {
+        resolveLaunch = resolve
+      }),
+    )
+    vi.useFakeTimers()
+
+    try {
+      let failure: unknown
+      const rendering = renderMockup({ tsx: validTsx }, '0.1.0-alpha.7', { fetch })
+      void rendering.catch((error: unknown) => {
+        failure = error
+      })
+      await vi.advanceTimersByTimeAsync(15_000)
+
+      expect(failure).toBeInstanceOf(MockupRenderError)
+      expect((failure as MockupRenderError).code).toBe('timeout')
+
+      resolveLaunch(browser)
+      await Promise.resolve()
+      await Promise.resolve()
+      expect(browser.close).toHaveBeenCalledOnce()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('does not wait beyond the deadline for browser cleanup', async () => {
+    const { renderMockup } = await import('../source/mockups.js')
+    browser.close.mockReturnValue(new Promise<never>(() => undefined))
+    vi.useFakeTimers()
+
+    try {
+      let failure: unknown
+      const rendering = renderMockup({ tsx: validTsx }, '0.1.0-alpha.7', { fetch })
+      void rendering.catch((error: unknown) => {
+        failure = error
+      })
+      await vi.advanceTimersByTimeAsync(15_000)
+
+      expect(failure).toBeInstanceOf(MockupRenderError)
+      expect((failure as MockupRenderError).code).toBe('timeout')
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('surfaces Browser Run quota errors without retrying another provider', async () => {
     const { renderMockup } = await import('../source/mockups.js')
     browserLauncher.launch.mockRejectedValue(new Error('Browser Run daily quota exceeded'))
