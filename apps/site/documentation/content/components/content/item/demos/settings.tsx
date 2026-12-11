@@ -1,10 +1,10 @@
-import { Item, Select, Stack, Switch } from '@dotm4x/ui'
+import { Item, Select, Switch } from '@dotm4x/ui'
 
 const limits = ['4 hours', '6 hours', '8 hours']
 
 export default function Settings() {
   return (
-    <Stack gap={6} style={{ inlineSize: 'min(100%, 32rem)' }}>
+    <Item.Set style={{ inlineSize: 'min(100%, 32rem)' }}>
       <Item.Group variant="boxed" title="Screen limits">
         <Item pressable>
           <Item.Content>
@@ -65,6 +65,6 @@ export default function Settings() {
           </Item.Actions>
         </Item>
       </Item.Group>
-    </Stack>
+    </Item.Set>
   )
 }

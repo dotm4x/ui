@@ -5,5 +5,6 @@ export type {
   ItemIndicatorProps,
   ItemPartProps,
   ItemRootProps,
+  ItemSetProps,
   ItemVariant,
 } from './item.js'

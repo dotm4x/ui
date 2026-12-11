@@ -1,0 +1,67 @@
+@layer m4x {
+  .m4x-about-dialog__header {
+    align-items: center;
+    text-align: center;
+  }
+
+  .m4x-about-dialog__icon {
+    display: grid;
+    place-items: center;
+    margin-block-end: var(--m4x-spacing-2);
+  }
+
+  .m4x-about-dialog__icon > :where(img, svg) {
+    inline-size: var(--m4x-spacing-16);
+    block-size: var(--m4x-spacing-16);
+  }
+
+  .m4x-about-dialog__version {
+    margin-block-start: var(--m4x-spacing-2);
+    border-radius: var(--m4x-radius-full);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* On a wide screen: a sidebar with the identity, out to the edges, and the rows beside it. */
+  @media (min-width: 40rem) {
+    .m4x-about-dialog__home {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: 0;
+      padding: 0;
+    }
+
+    .m4x-about-dialog__home > .m4x-about-dialog__header {
+      justify-content: center;
+      padding: var(--m4x-spacing-6);
+      border-inline-end: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
+      background: var(--m4x-color-surface-sunken);
+    }
+
+    /* Clear of the close button in the corner, with air between the two. */
+    .m4x-about-dialog__rows {
+      padding: var(--m4x-spacing-16) var(--m4x-spacing-5) var(--m4x-spacing-5);
+    }
+
+    .m4x-about-dialog__home .m4x-about-dialog__icon > :where(img, svg) {
+      inline-size: calc(2 * var(--m4x-spacing-16));
+      block-size: calc(2 * var(--m4x-spacing-16));
+    }
+  }
+
+  .m4x-about-dialog__license {
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-sm);
+    line-height: var(--m4x-line-height-relaxed);
+  }
+
+  .m4x-about-dialog__debug {
+    margin: 0;
+    overflow: auto;
+    padding: var(--m4x-spacing-3);
+    border-radius: var(--m4x-radius-lg);
+    background: var(--m4x-color-surface-sunken);
+    font-family: var(--m4x-font-family-mono);
+    font-size: var(--m4x-font-size-xs);
+    white-space: pre-wrap;
+  }
+}

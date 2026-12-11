@@ -75,10 +75,42 @@
 
   /* A box of rows: one edge around them all, and a line between one and the next. */
   .m4x-item-group--boxed {
+    box-sizing: border-box;
     border: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
     border-radius: var(--m4x-radius-xl);
     background: var(--m4x-color-surface-raised);
     overflow: clip;
+  }
+
+  /*
+   * The highlight sits over the fill of the box and under the rows, which keep no background of
+   * their own over it. In a set it is a child of the set, so it can cross from one box to the next.
+   */
+  .m4x-item-set,
+  .m4x-item-group--boxed {
+    position: relative;
+  }
+
+  .m4x-item-set {
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-4);
+    isolation: isolate;
+  }
+
+  .m4x-item-set .m4x-animated-highlight,
+  .m4x-item-group--boxed > .m4x-animated-highlight {
+    z-index: 1;
+  }
+
+  .m4x-item-group--boxed > .m4x-item {
+    position: relative;
+    z-index: 2;
+  }
+
+  .m4x-item-group--boxed > :where(a, button).m4x-item:hover,
+  .m4x-item-group--boxed > .m4x-item--pressable:hover {
+    background: transparent;
   }
 
   .m4x-item-group--boxed > * + * {
@@ -89,6 +121,17 @@
     min-block-size: calc(var(--m4x-control-size-medium) + var(--m4x-spacing-4));
     border-width: 0;
     border-radius: 0;
+  }
+
+  .m4x-item-group--boxed > .m4x-item:first-child,
+  .m4x-item-group--boxed > .m4x-animated-highlight + .m4x-item {
+    border-start-start-radius: calc(var(--m4x-radius-xl) - var(--m4x-border-width-subtle));
+    border-start-end-radius: calc(var(--m4x-radius-xl) - var(--m4x-border-width-subtle));
+  }
+
+  .m4x-item-group--boxed > .m4x-item:last-child {
+    border-end-start-radius: calc(var(--m4x-radius-xl) - var(--m4x-border-width-subtle));
+    border-end-end-radius: calc(var(--m4x-radius-xl) - var(--m4x-border-width-subtle));
   }
 
   .m4x-item-group--boxed > .m4x-item + .m4x-item {

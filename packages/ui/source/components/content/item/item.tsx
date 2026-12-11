@@ -1,15 +1,23 @@
 import { useRender } from '@base-ui/react/use-render'
 import {
+  createContext,
+  type ForwardedRef,
   forwardRef,
   type HTMLAttributes,
+  type KeyboardEvent,
   type MouseEvent,
   type ReactElement,
   type ReactNode,
+  useCallback,
+  useContext,
   useId,
+  useRef,
 } from 'react'
 
 import { ChevronRight, ExternalLink } from '../../../icons/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
+import { AnimatedHighlight } from '../../internal/primitives/animated-highlight/animated-highlight.js'
+import { useHighlightTarget } from '../../internal/primitives/animated-highlight/use-highlight-target.js'
 
 import './item.css'
 import '../../internal/styles/mirrored.css'
@@ -49,6 +57,9 @@ export type ItemGroupProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
   /** Detail under that heading. */
   description?: ReactNode | undefined
 }
+
+/** Props for `Item.Set`. */
+export type ItemSetProps = HTMLAttributes<HTMLDivElement>
 
 export type ItemIndicatorProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> & {
   /**
@@ -122,21 +133,148 @@ function part(name: string) {
   })
 }
 
+// Whether a set around the group already moves a highlight over its rows.
+const sharedHighlight = createContext(false)
+
+/** The one highlight that travels between the rows that do something, inside the element it is on. */
+function useRowHighlight(enabled: boolean, ref: ForwardedRef<HTMLDivElement>) {
+  const box = useRef<HTMLDivElement | null>(null)
+  const highlight = useHighlightTarget({
+    containerRef: box,
+    enabled,
+    selector: ':is(a, button).m4x-item, .m4x-item--pressable:not(:has(:disabled))',
+  })
+  const setBox = useCallback(
+    (node: HTMLDivElement | null) => {
+      box.current = node
+
+      if (typeof ref === 'function') {
+        ref(node)
+      } else if (ref) {
+        ref.current = node
+      }
+    },
+    [ref],
+  )
+
+  // The arrows move between the rows too, as in a menu; Tab still stops at each one.
+  const handleArrows = (event: KeyboardEvent<HTMLDivElement>) => {
+    const target = event.target as HTMLElement
+
+    if (!enabled || event.defaultPrevented || !target.matches(rowFocus)) {
+      return
+    }
+
+    const rows = [...event.currentTarget.querySelectorAll<HTMLElement>(rowFocus)]
+    const at = rows.indexOf(target)
+    const next = {
+      ArrowDown: rows[(at + 1) % rows.length],
+      ArrowUp: rows.at(at - 1),
+      Home: rows[0],
+      End: rows.at(-1),
+    }[event.key]
+
+    if (next) {
+      event.preventDefault()
+      next.focus()
+    }
+  }
+
+  return { highlight, handleArrows, setBox }
+}
+
+// What takes the focus of a row: the row itself, or the switch or checkbox of a pressable one.
+const rowFocus =
+  ':is(a, button).m4x-item, .m4x-item--pressable input:is([type="checkbox"], [type="radio"]):not(:disabled)'
+
+const ItemSet = forwardRef<HTMLDivElement, ItemSetProps>(function ItemSet(
+  {
+    children,
+    className,
+    onBlurCapture,
+    onFocusCapture,
+    onKeyDown,
+    onPointerLeave,
+    onPointerOver,
+    ...props
+  },
+  ref,
+) {
+  const { highlight, handleArrows, setBox } = useRowHighlight(true, ref)
+
+  return (
+    <sharedHighlight.Provider value>
+      <div
+        {...props}
+        ref={setBox}
+        className={classNames('m4x-item-set', className)}
+        onBlurCapture={(event) => {
+          onBlurCapture?.(event)
+          highlight.handleBlurCapture(event)
+        }}
+        onFocusCapture={(event) => {
+          onFocusCapture?.(event)
+          highlight.handleFocusCapture(event)
+        }}
+        onKeyDown={(event) => {
+          onKeyDown?.(event)
+          handleArrows(event)
+        }}
+        onPointerLeave={(event) => {
+          onPointerLeave?.(event)
+          highlight.handlePointerLeave()
+        }}
+        onPointerOver={(event) => {
+          onPointerOver?.(event)
+          highlight.handlePointerOver(event)
+        }}
+      >
+        <AnimatedHighlight followTargetShape />
+        {children}
+      </div>
+    </sharedHighlight.Provider>
+  )
+})
+
 const Group = forwardRef<HTMLDivElement, ItemGroupProps>(function ItemGroup(
-  { className, description, title, variant = 'plain', ...props },
+  { children, className, description, title, variant = 'plain', ...props },
   ref,
 ) {
   const id = useId()
+  const boxed = variant === 'boxed'
+  const shared = useContext(sharedHighlight)
+  // A box on its own moves its own highlight; inside a set, the set moves one for all of them.
+  const own = boxed && !shared
+  const { highlight, handleArrows, setBox } = useRowHighlight(own, ref)
   const list = (
     <div
       {...props}
-      ref={ref}
-      className={classNames(
-        'm4x-item-group',
-        variant === 'boxed' && 'm4x-item-group--boxed',
-        className,
-      )}
-    />
+      ref={setBox}
+      className={classNames('m4x-item-group', boxed && 'm4x-item-group--boxed', className)}
+      onBlurCapture={(event) => {
+        props.onBlurCapture?.(event)
+        highlight.handleBlurCapture(event)
+      }}
+      onFocusCapture={(event) => {
+        props.onFocusCapture?.(event)
+        highlight.handleFocusCapture(event)
+      }}
+      onKeyDown={(event) => {
+        props.onKeyDown?.(event)
+        handleArrows(event)
+      }}
+      onPointerLeave={(event) => {
+        props.onPointerLeave?.(event)
+        highlight.handlePointerLeave()
+      }}
+      onPointerOver={(event) => {
+        props.onPointerOver?.(event)
+        highlight.handlePointerOver(event)
+      }}
+    >
+      {own && <AnimatedHighlight followTargetShape />}
+      {children}
+    </div>
   )
 
   if (!title && !description) {
@@ -197,6 +335,8 @@ export interface ItemComponent extends ItemRootComponent {
   Description: typeof Description
   /** Controls or a badge at the end. */
   Actions: typeof Actions
+  /** Several groups that share one highlight, so it travels from one to the next. */
+  Set: typeof ItemSet
   /** The current value of a setting, quieter than its name. */
   Value: typeof Value
   /** The icon at the end that tells what pressing the row does. */
@@ -211,6 +351,7 @@ export const Item: ItemComponent = Object.assign(Root, {
   Title,
   Description,
   Actions,
+  Set: ItemSet,
   Value,
   Indicator,
 })

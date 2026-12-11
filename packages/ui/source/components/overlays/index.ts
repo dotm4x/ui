@@ -1,3 +1,4 @@
+export * from './about-dialog/index.js'
 export * from './alert-dialog/index.js'
 export * from './command/index.js'
 export * from './context-menu/index.js'

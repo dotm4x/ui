@@ -102,3 +102,77 @@ describe('Item in a settings list', () => {
     expect(container.firstElementChild).toHaveAttribute('aria-hidden', 'true')
   })
 })
+
+describe('Item boxed highlight', () => {
+  it('marks the row under the pointer, only if it does something', async () => {
+    const user = userEvent.setup()
+    render(
+      <Item.Group variant="boxed">
+        <Item render={<a href="#a" />}>Link row</Item>
+        <Item>Still row</Item>
+      </Item.Group>,
+    )
+
+    await user.hover(screen.getByRole('link'))
+    expect(screen.getByRole('link')).toHaveAttribute('data-highlighted')
+
+    await user.hover(screen.getByText('Still row'))
+    expect(screen.getByText('Still row')).not.toHaveAttribute('data-highlighted')
+  })
+})
+
+describe('Item.Set', () => {
+  it('moves one highlight over the rows of all its boxes', async () => {
+    const user = userEvent.setup()
+    const { container } = render(
+      <Item.Set>
+        <Item.Group variant="boxed">
+          <Item render={<a href="#a" />}>First</Item>
+        </Item.Group>
+        <Item.Group variant="boxed">
+          <Item render={<a href="#b" />}>Second</Item>
+        </Item.Group>
+      </Item.Set>,
+    )
+
+    expect(container.querySelectorAll('.m4x-animated-highlight')).toHaveLength(1)
+
+    await user.hover(screen.getByRole('link', { name: 'First' }))
+    await user.hover(screen.getByRole('link', { name: 'Second' }))
+
+    expect(screen.getByRole('link', { name: 'Second' })).toHaveAttribute('data-highlighted')
+    expect(screen.getByRole('link', { name: 'First' })).not.toHaveAttribute('data-highlighted')
+  })
+})
+
+describe('Item.Set keyboard', () => {
+  it('walks the rows with Tab and the arrows, and the highlight goes along', async () => {
+    const user = userEvent.setup()
+    render(
+      <Item.Set>
+        <Item.Group variant="boxed">
+          <Item render={<a href="#a" />}>First</Item>
+        </Item.Group>
+        <Item.Group variant="boxed">
+          <Item render={<button type="button" />}>Second</Item>
+        </Item.Group>
+      </Item.Set>,
+    )
+    const first = screen.getByRole('link', { name: 'First' })
+    const second = screen.getByRole('button', { name: 'Second' })
+
+    // The pointer rests on one row while the keyboard goes to the other.
+    await user.hover(first)
+    await user.tab()
+    await user.tab()
+    expect(second).toHaveFocus()
+    expect(second).toHaveAttribute('data-highlighted')
+
+    await user.keyboard('{ArrowDown}')
+    expect(first).toHaveFocus()
+    expect(first).toHaveAttribute('data-highlighted')
+
+    await user.keyboard('{End}')
+    expect(second).toHaveFocus()
+  })
+})
