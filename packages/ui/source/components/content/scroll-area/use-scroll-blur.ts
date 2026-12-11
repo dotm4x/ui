@@ -8,15 +8,47 @@ const reach = 1.75
 const clamp = (value: number): number => Math.min(1, Math.max(0, value))
 const smooth = (value: number): number => value * value * (3 - 2 * value)
 
-/** The things to blur one by one: the first level of the content with more than one child. */
-function itemsOf(viewport: HTMLElement): HTMLElement[] {
+// A group has its children one under the other; a row has them side by side.
+function isStack(element: Element): boolean {
+  const children = Array.from(element.children) as HTMLElement[]
+
+  return (
+    children.length > 1 &&
+    children.every((child, index) => {
+      const before = children[index - 1]
+
+      return !before || child.offsetTop >= before.offsetTop + before.offsetHeight
+    })
+  )
+}
+
+/**
+ * The things to blur one by one: what the content holds, and for a group taller than the reach of
+ * the effect, what the group holds in turn. So lists of groups blur row by row.
+ */
+export function itemsOf(viewport: HTMLElement, tallest: number): HTMLElement[] {
   let parent: Element = viewport
 
   while (parent.children.length === 1 && parent.firstElementChild?.children.length) {
     parent = parent.firstElementChild
   }
 
-  return Array.from(parent.children).filter((child) => child instanceof HTMLElement)
+  const split = (element: Element): HTMLElement[] => {
+    if (!(element instanceof HTMLElement)) {
+      return []
+    }
+
+    // A wrapper around a single group is looked through.
+    const only = element.children.length === 1 ? element.firstElementChild : null
+
+    if (element.offsetHeight > tallest && (isStack(element) || (only && isStack(only)))) {
+      return Array.from(element.children).flatMap(split)
+    }
+
+    return [element]
+  }
+
+  return Array.from(parent.children).flatMap(split)
 }
 
 /** How much of an item at `center` is lost to the edges of one axis, from `0` to `1`. */
@@ -68,7 +100,7 @@ export function useScrollBlur(viewport: RefObject<HTMLElement | null>, enabled: 
       const hiddenY = element.scrollHeight - element.clientHeight
 
       // Every position is read before the first style is written.
-      const depths = itemsOf(element).map((item) => {
+      const depths = itemsOf(element, size * reach).map((item) => {
         const rect = item.getBoundingClientRect()
 
         return [

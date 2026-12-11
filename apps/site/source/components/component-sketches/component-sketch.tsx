@@ -59,6 +59,7 @@ export const still: ReadonlySet<string> = new Set([
   'qr-code',
   'separator',
   'shortcut',
+  'shortcuts-dialog',
   'skip-link',
   'stack',
   'stat',

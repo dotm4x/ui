@@ -1,0 +1,65 @@
+---
+title: Shortcuts dialog
+description: The keyboard shortcuts of an application, in groups and with a search.
+tags: [keyboard, shortcuts, hotkeys, help]
+---
+
+## Usage
+
+```tsx
+import { ShortcutsDialog } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <ShortcutsDialog>
+      <ShortcutsDialog.Trigger>Shortcuts</ShortcutsDialog.Trigger>
+      <ShortcutsDialog.Content
+        groups={[{ title: 'General', shortcuts: [{ label: 'Search', keys: ['Ctrl', 'K'] }] }]}
+      />
+    </ShortcutsDialog>
+  )
+}
+```
+
+It shows the shortcuts; running them is up to your application.
+
+## Anatomy
+
+```tsx
+<ShortcutsDialog>
+  <ShortcutsDialog.Trigger />
+  <ShortcutsDialog.Content />
+</ShortcutsDialog>
+```
+
+## Examples
+
+The search reads both the name of an action and its keys, such as `undo` or `ctrl+z`.
+
+<Demo name="default" />
+
+## Parts
+
+### ShortcutsDialog
+
+Holds the open state, as `Dialog` does. It accepts `open`, `defaultOpen`, and `onOpenChange`.
+
+### ShortcutsDialog.Trigger
+
+Opens the dialog, as `Dialog.Trigger`.
+
+### ShortcutsDialog.Content
+
+The window. It accepts the props of `Dialog.Content`.
+
+<ApiProps of="ShortcutsDialog.Content" />
+
+## Types
+
+<ApiTypes />
+
+## Accessibility
+
+- The focus starts on the search, and the list can be scrolled with the keyboard.
+- Each group is named by its title.
+- The words of the dialog follow `LocaleProvider`. The names of your shortcuts are yours.
