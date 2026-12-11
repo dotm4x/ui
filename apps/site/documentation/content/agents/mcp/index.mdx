@@ -1,6 +1,6 @@
 ---
 title: MCP server
-description: Connect your assistant with the MCP server.
+description: Connect your assistant with the MCP server and render UI mockups.
 order: 1
 icon: mcp
 ---
@@ -11,7 +11,7 @@ The dotm4x/ui MCP server answers at one address:
 https://ui.dotm4x.com/mcp
 ```
 
-It is public, needs no account, and only reads. It never touches your files: it answers with text and stylesheets, and your assistant decides what to do with them.
+It is public and needs no account. It reads documentation and can return themes, code examples, and rendered mockup images; it never edits your project files or saves mockup source or images.
 
 ## Connect it
 
@@ -124,6 +124,7 @@ Ask your assistant something like:
 - "Install dotm4x/ui in this project and add a sign in form."
 - "Which dotm4x/ui component lets people pick a date range? Show me how."
 - "Make a theme with a teal accent and large corners, and give me the preview link."
+- "Build a settings screen with dotm4x/ui and return a PNG mockup."
 - "Review this screen against the dotm4x/ui checklist."
 
 ## Tools
@@ -167,6 +168,28 @@ Ask your assistant something like:
 | `list_blocks`          | Lists pieces of products, such as a sign in card.                        |
 | `get_block`            | Gives the code of one.                                                   |
 | `get_review_checklist` | What to verify in an interface after writing it.                         |
+
+### Mockups
+
+| Tool            | What it does                                                        |
+| --------------- | ------------------------------------------------------------------- |
+| `render_mockup` | Renders a static TSX component with optional CSS and returns a PNG. |
+
+## Render a mockup
+
+Give `render_mockup` a TSX component with a default export and optional CSS. It renders at
+1440 × 900 using the exact published `@dotm4x/ui` version described by the MCP, then returns a PNG
+with the package version and dimensions. It refuses to render when the documentation includes
+unpublished UI changes, so the preview does not silently use an older package.
+
+The component can import from `@dotm4x/ui`, `@dotm4x/ui/icons`, and `react`. The renderer blocks
+external resources and requests: CSS `@import` and `url()` are not allowed, and caller source is
+not sent to a CDN. TSX is limited to 32 KiB and CSS to 16 KiB. Each render has a 15-second deadline.
+
+The mockup source and resulting image are not saved. Rendering is limited to three requests per
+client IP per minute, and uses Cloudflare Browser Run Free quota: 10 browser minutes per day, up
+to three concurrent sessions, and one new session every 20 seconds. Quota and rate-limit errors
+are reported by the tool.
 
 ## Limits
 
