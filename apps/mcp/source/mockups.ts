@@ -2,11 +2,14 @@ import type * as BabelStandalone from '@babel/standalone'
 import { launch } from '@cloudflare/puppeteer'
 import type { Browser, BrowserWorker } from '@cloudflare/puppeteer'
 
+import generatedStyles from './ui-styles.generated.json'
+
 const maximumTsxBytes = 32 * 1024
 const maximumCssBytes = 16 * 1024
 const babelUrl = 'https://cdn.jsdelivr.net/npm/@babel/standalone@8.1.6/babel.min.js'
 const reactVersion = '19.3.1'
 const fontVersion = '5.3.0'
+const { uiComponentStyles, uiIconStyles, uiStylePaths } = generatedStyles
 
 export interface MockupInput {
   tsx: string
@@ -47,7 +50,12 @@ export function validateMockupInput(tsx: string, css = ''): void {
   }
 }
 
-export function validateSourceImports(tsx: string, babel: typeof BabelStandalone): void {
+export function validateSourceImports(
+  tsx: string,
+  babel: typeof BabelStandalone,
+  componentStyles: { readonly [key: string]: readonly string[] },
+  iconStyles: { readonly [key: string]: readonly string[] },
+): string[] {
   const result = babel.transform(tsx, {
     filename: 'mockup.tsx',
     sourceType: 'module',
@@ -61,7 +69,9 @@ export function validateSourceImports(tsx: string, babel: typeof BabelStandalone
   }
 
   const allowedSources = new Set(['@dotm4x/ui', '@dotm4x/ui/icons', 'react'])
-  const defaultExport = { found: false }
+  const defaultExport: { found: boolean } = { found: false }
+  const stylesheetPaths = new Set<string>()
+  const namespaceImports = { component: false, icon: false }
 
   const visit = (value: unknown): void => {
     if (Array.isArray(value)) {
@@ -77,10 +87,63 @@ export function validateSourceImports(tsx: string, babel: typeof BabelStandalone
     const node = value as { [key: string]: unknown }
 
     if (node.type === 'ImportDeclaration') {
-      const source = node.source as { value?: unknown } | undefined
+      const importDeclaration = node as {
+        importKind?: unknown
+        source?: { value?: unknown }
+        specifiers?: unknown[]
+      }
+      const source = importDeclaration.source
 
       if (typeof source?.value !== 'string' || !allowedSources.has(source.value)) {
         throw new Error('Only @dotm4x/ui, @dotm4x/ui/icons, and react imports are supported.')
+      }
+
+      if (
+        (source.value === '@dotm4x/ui' || source.value === '@dotm4x/ui/icons') &&
+        importDeclaration.importKind !== 'type'
+      ) {
+        const styles = source.value === '@dotm4x/ui' ? componentStyles : iconStyles
+        const markNamespaceImport = () => {
+          if (source.value === '@dotm4x/ui') {
+            namespaceImports.component = true
+          } else {
+            namespaceImports.icon = true
+          }
+        }
+
+        if (!importDeclaration.specifiers?.length) {
+          markNamespaceImport()
+        }
+
+        for (const value of importDeclaration.specifiers ?? []) {
+          const specifier = value as {
+            imported?: { name?: unknown; value?: unknown }
+            importKind?: unknown
+            type?: unknown
+          }
+
+          if (specifier.importKind === 'type') {
+            continue
+          }
+
+          if (specifier.type === 'ImportNamespaceSpecifier') {
+            markNamespaceImport()
+            continue
+          }
+
+          if (specifier.type === 'ImportSpecifier') {
+            const importedName =
+              typeof specifier.imported?.name === 'string'
+                ? specifier.imported.name
+                : specifier.imported?.value
+
+            if (typeof importedName === 'string') {
+              for (const path of styles[importedName] ?? []) {
+                stylesheetPaths.add(path)
+              }
+            }
+          }
+        }
       }
     }
 
@@ -119,6 +182,20 @@ export function validateSourceImports(tsx: string, babel: typeof BabelStandalone
   if (!defaultExport.found) {
     throw new Error('The TSX source must have a default component export.')
   }
+
+  if (namespaceImports.component) {
+    for (const path of Object.values(componentStyles).flat()) {
+      stylesheetPaths.add(path)
+    }
+  }
+
+  if (namespaceImports.icon) {
+    for (const path of Object.values(iconStyles).flat()) {
+      stylesheetPaths.add(path)
+    }
+  }
+
+  return [...stylesheetPaths].sort()
 }
 
 export function buildMockupHtml(input: MockupInput, version: string): string {
@@ -200,7 +277,22 @@ export function buildMockupHtml(input: MockupInput, version: string): string {
       window.__mockupRoot = root;
       window.__mockupReactDOM = ReactDOM;
       const source = JSON.parse(document.getElementById('mockup-source').textContent);
+      const uiComponentStyles = ${JSON.stringify(uiComponentStyles)};
+      const uiIconStyles = ${JSON.stringify(uiIconStyles)};
+      const componentStylesheetPrefix = ${JSON.stringify(
+        `https://cdn.jsdelivr.net/npm/@dotm4x/ui@${versionPath}/dist/`,
+      )};
+      const __name = (target, value) => Object.defineProperty(target, 'name', { value, configurable: true });
       const validateSourceImports = (${browserValidator});
+
+      const loadComponentStylesheet = (path) => new Promise((resolve, reject) => {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = componentStylesheetPrefix + path;
+        link.onload = resolve;
+        link.onerror = () => reject(new Error('Could not load a UI component stylesheet.'));
+        document.head.append(link);
+      });
 
       const fail = () => {
         root.dataset.mockupError = 'true';
@@ -211,7 +303,13 @@ export function buildMockupHtml(input: MockupInput, version: string): string {
       window.addEventListener('unhandledrejection', fail);
 
       try {
-        validateSourceImports(source.tsx, Babel);
+        const componentStylePaths = validateSourceImports(
+          source.tsx,
+          Babel,
+          uiComponentStyles,
+          uiIconStyles
+        );
+        await Promise.all(componentStylePaths.map(loadComponentStylesheet));
         const compiled = Babel.transform(source.tsx, {
           filename: 'mockup.tsx',
           sourceType: 'module',
@@ -288,26 +386,71 @@ function isAllowedRequest(requestUrl: string, resourceType: string, version: str
     return esmUrls.has(url.href)
   }
 
-  if (resourceType !== 'stylesheet' && resourceType !== 'font') {
-    return false
+  if (resourceType === 'stylesheet') {
+    const uiStylesheetPaths = [
+      'index.css',
+      'fonts.css',
+      'tokens/blur.css',
+      'tokens/borders.css',
+      'tokens/controls.css',
+      'tokens/focus.css',
+      'tokens/layers.css',
+      'tokens/layout.css',
+      'tokens/motion.css',
+      'tokens/colors.css',
+      'tokens/fields.css',
+      'tokens/radii.css',
+      'tokens/shadows.css',
+      'tokens/spacing.css',
+      'tokens/typeface.css',
+    ]
+    const allowedStylesheets = new Set([
+      ...uiStylesheetPaths.map(
+        (path) =>
+          `https://cdn.jsdelivr.net/npm/@dotm4x/ui@${encodeURIComponent(version)}/dist/styles/${path}`,
+      ),
+      `https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@${fontVersion}/index.css`,
+      `https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@${fontVersion}/index.css`,
+      ...uiStylePaths.map(
+        (path) =>
+          `https://cdn.jsdelivr.net/npm/@dotm4x/ui@${encodeURIComponent(version)}/dist/${path}`,
+      ),
+    ])
+
+    return allowedStylesheets.has(url.href)
   }
 
-  if (url.origin !== 'https://cdn.jsdelivr.net') {
-    return false
+  if (resourceType === 'font') {
+    const geistFontFiles = [
+      'geist-cyrillic-ext-wght-normal.woff2',
+      'geist-cyrillic-wght-normal.woff2',
+      'geist-vietnamese-wght-normal.woff2',
+      'geist-latin-ext-wght-normal.woff2',
+      'geist-latin-wght-normal.woff2',
+    ]
+    const geistMonoFontFiles = [
+      'geist-mono-cyrillic-ext-wght-normal.woff2',
+      'geist-mono-cyrillic-wght-normal.woff2',
+      'geist-mono-symbols2-wght-normal.woff2',
+      'geist-mono-vietnamese-wght-normal.woff2',
+      'geist-mono-latin-ext-wght-normal.woff2',
+      'geist-mono-latin-wght-normal.woff2',
+    ]
+    const allowedFonts = new Set([
+      ...geistFontFiles.map(
+        (file) =>
+          `https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@${fontVersion}/files/${file}`,
+      ),
+      ...geistMonoFontFiles.map(
+        (file) =>
+          `https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@${fontVersion}/files/${file}`,
+      ),
+    ])
+
+    return allowedFonts.has(url.href)
   }
 
-  const allowedStylesheetPaths = [
-    `/npm/@dotm4x/ui@${encodeURIComponent(version)}/dist/`,
-    `/npm/@fontsource-variable/geist@${fontVersion}/`,
-    `/npm/@fontsource-variable/geist-mono@${fontVersion}/`,
-  ]
-
-  const allowedExtension = resourceType === 'stylesheet' ? '.css' : '.woff2'
-
-  return (
-    url.pathname.endsWith(allowedExtension) &&
-    allowedStylesheetPaths.some((path) => url.pathname.startsWith(path))
-  )
+  return false
 }
 
 function toRenderError(error: unknown): MockupRenderError {
