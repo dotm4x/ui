@@ -13,11 +13,11 @@ import {
 
 import { ChevronLeft, ChevronRight } from '../../../icons/index.js'
 import { Button } from '../../actions/button/index.js'
+import { AutoSize } from '../../effects/auto-size/auto-size.js'
 import { isRightToLeft } from '../../internal/helpers/is-right-to-left.js'
 import { useLocale } from '../../internal/i18n/context.js'
 import { useMessages } from '../../internal/i18n/messages.js'
 import { AnimatedHighlight } from '../../internal/primitives/animated-highlight/animated-highlight.js'
-import { AutoSize } from '../../internal/primitives/auto-size/auto-size.js'
 
 import {
   addDays,

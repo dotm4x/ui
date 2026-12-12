@@ -1,0 +1,33 @@
+---
+title: Auto size
+description: A box whose size follows its content smoothly.
+tags: [effect, animation]
+---
+
+## Usage
+
+```tsx
+import { AutoSize } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <AutoSize>
+      <Card>Your content</Card>
+    </AutoSize>
+  )
+}
+```
+
+Whatever appears or goes inside it, the page around it moves instead of jumping. It follows the height by default; set `axis` to `horizontal` or `both` to follow the width too.
+
+## Examples
+
+### Default
+
+The effect in a short example.
+
+<Demo name="default" />
+
+## API
+
+<ApiProps of="AutoSize" />

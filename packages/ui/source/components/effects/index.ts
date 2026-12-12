@@ -1,4 +1,4 @@
-export * from './auto-height/index.js'
+export * from './auto-size/index.js'
 export * from './beam-effect/index.js'
 export * from './blur-effect/index.js'
 export * from './click-effect/index.js'

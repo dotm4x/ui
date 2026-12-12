@@ -1,8 +1,8 @@
 import { Autocomplete as BaseAutocomplete } from '@base-ui/react/autocomplete'
 import { type ReactElement, useCallback, useMemo, useState } from 'react'
 
+import { AutoSize } from '../../../effects/auto-size/auto-size.js'
 import { useMessages } from '../../../internal/i18n/messages.js'
-import { AutoSize } from '../../../internal/primitives/auto-size/auto-size.js'
 import { Dialog } from '../../dialog/dialog.js'
 import { commandContext, type CommandContextValue } from '../context.js'
 import { isGroupedCommandList, matchesCommandQuery, rankCommands } from '../helpers/filter.js'

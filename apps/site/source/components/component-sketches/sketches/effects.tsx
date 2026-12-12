@@ -18,7 +18,7 @@ const Subject = ({
 )
 
 export const effects: Sketches = {
-  'auto-height': () => (
+  'auto-size': () => (
     <Panel w={120}>
       <B w={50} ink />
       <Col gap={6} className="sketch-unfold">

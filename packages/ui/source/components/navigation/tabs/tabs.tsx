@@ -2,7 +2,7 @@ import { Tabs as BaseTabs } from '@base-ui/react/tabs'
 import type { ForwardRefExoticComponent, RefAttributes } from 'react'
 import { forwardRef, useLayoutEffect, useRef, useState } from 'react'
 
-import { AutoSize } from '../../internal/primitives/auto-size/auto-size.js'
+import { AutoSize } from '../../effects/auto-size/auto-size.js'
 
 import { tabsPanelContext } from './context.js'
 import { TabsContent } from './parts/content.js'
