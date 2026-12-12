@@ -49,7 +49,7 @@
       "icons/primitives/icon/icon.css"
     ],
     "AuroraBackground": ["components/internal/primitives/backdrop/backdrop.css"],
-    "AutoHeight": ["components/internal/primitives/auto-size/auto-size.css"],
+    "AutoSize": ["components/effects/auto-size/auto-size.css"],
     "Avatar": ["components/content/avatar/avatar.css", "components/content/badge/badge.css"],
     "AvatarGroup": ["components/content/avatar-group/avatar-group.css"],
     "Badge": ["components/content/badge/badge.css"],
@@ -88,8 +88,8 @@
     "Button": ["components/actions/button/button.css"],
     "Calendar": [
       "components/actions/button/button.css",
+      "components/effects/auto-size/auto-size.css",
       "components/internal/primitives/animated-highlight/animated-highlight.css",
-      "components/internal/primitives/auto-size/auto-size.css",
       "components/internal/styles/mirrored.css",
       "components/internal/styles/visually-hidden.css",
       "components/selection/calendar/calendar.css",
@@ -100,10 +100,7 @@
       "components/feedback/callout/callout.css",
       "icons/primitives/icon/icon.css"
     ],
-    "Card": [
-      "components/content/card/card.css",
-      "components/internal/primitives/auto-size/auto-size.css"
-    ],
+    "Card": ["components/content/card/card.css", "components/effects/auto-size/auto-size.css"],
     "Carousel": [
       "components/actions/button/button.css",
       "components/content/carousel/carousel.css",
@@ -143,10 +140,10 @@
     ],
     "ChoicePicker": [
       "components/actions/button/button.css",
+      "components/effects/auto-size/auto-size.css",
       "components/fields/choice-picker/choice-picker.css",
       "components/fields/field/field.css",
       "components/internal/primitives/animated-highlight/animated-highlight.css",
-      "components/internal/primitives/auto-size/auto-size.css",
       "components/internal/primitives/page-stack/page-stack.css",
       "components/internal/styles/mirrored.css",
       "components/navigation/tabs/tabs.css",
@@ -159,7 +156,7 @@
       "components/actions/button/button.css",
       "components/actions/copy-button/copy-button.css",
       "components/content/code-block/code-block.css",
-      "components/internal/primitives/auto-size/auto-size.css",
+      "components/effects/auto-size/auto-size.css",
       "components/internal/styles/visually-hidden.css",
       "components/navigation/tabs/tabs.css",
       "icons/primitives/icon/icon.css"
@@ -193,10 +190,10 @@
     ],
     "ColorSwatch": ["components/content/color-swatch/color-swatch.css"],
     "Combobox": [
+      "components/effects/auto-size/auto-size.css",
       "components/fields/combobox/combobox.css",
       "components/fields/field/field.css",
       "components/internal/primitives/animated-highlight/animated-highlight.css",
-      "components/internal/primitives/auto-size/auto-size.css",
       "components/internal/styles/floating-surface.css",
       "components/internal/styles/option-list.css",
       "icons/primitives/icon/icon.css"
@@ -205,8 +202,8 @@
     "Command": [
       "components/actions/button/button.css",
       "components/content/shortcut/shortcut.css",
+      "components/effects/auto-size/auto-size.css",
       "components/internal/primitives/animated-highlight/animated-highlight.css",
-      "components/internal/primitives/auto-size/auto-size.css",
       "components/internal/primitives/page-stack/page-stack.css",
       "components/internal/styles/mirrored.css",
       "components/overlays/command/command.css",
@@ -250,12 +247,12 @@
       "components/actions/button/button.css",
       "components/content/data-table/data-table.css",
       "components/content/table/table.css",
+      "components/effects/auto-size/auto-size.css",
       "components/feedback/empty/empty.css",
       "components/feedback/spinner/spinner.css",
       "components/fields/field/field.css",
       "components/fields/search-field/search-field.css",
       "components/internal/primitives/animated-highlight/animated-highlight.css",
-      "components/internal/primitives/auto-size/auto-size.css",
       "components/internal/primitives/menu/menu.css",
       "components/internal/styles/floating-surface.css",
       "components/internal/styles/layout.css",
@@ -273,11 +270,11 @@
     ],
     "DataTablePagination": [
       "components/actions/button/button.css",
+      "components/effects/auto-size/auto-size.css",
       "components/feedback/spinner/spinner.css",
       "components/fields/field/field.css",
       "components/fields/search-field/search-field.css",
       "components/internal/primitives/animated-highlight/animated-highlight.css",
-      "components/internal/primitives/auto-size/auto-size.css",
       "components/internal/styles/floating-surface.css",
       "components/internal/styles/mirrored.css",
       "components/internal/styles/option-list.css",
@@ -295,9 +292,9 @@
     ],
     "DatePicker": [
       "components/actions/button/button.css",
+      "components/effects/auto-size/auto-size.css",
       "components/fields/field/field.css",
       "components/internal/primitives/animated-highlight/animated-highlight.css",
-      "components/internal/primitives/auto-size/auto-size.css",
       "components/internal/styles/floating-surface.css",
       "components/internal/styles/mirrored.css",
       "components/internal/styles/visually-hidden.css",
@@ -307,10 +304,10 @@
     ],
     "DateRangePicker": [
       "components/actions/button/button.css",
+      "components/effects/auto-size/auto-size.css",
       "components/fields/date-range-picker/date-range-picker.css",
       "components/fields/field/field.css",
       "components/internal/primitives/animated-highlight/animated-highlight.css",
-      "components/internal/primitives/auto-size/auto-size.css",
       "components/internal/styles/floating-surface.css",
       "components/internal/styles/mirrored.css",
       "components/internal/styles/visually-hidden.css",
@@ -385,8 +382,8 @@
     "Fieldset": ["components/fields/fieldset/fieldset.css"],
     "FileUpload": [
       "components/actions/button/button.css",
+      "components/effects/auto-size/auto-size.css",
       "components/fields/file-upload/file-upload.css",
-      "components/internal/primitives/auto-size/auto-size.css",
       "components/internal/styles/visually-hidden.css",
       "icons/primitives/icon/icon.css"
     ],
@@ -564,7 +561,7 @@
     "OnboardingDrawing": ["components/illustrations/illustrations.css"],
     "Pager": [
       "components/content/card/card.css",
-      "components/internal/primitives/auto-size/auto-size.css",
+      "components/effects/auto-size/auto-size.css",
       "components/internal/styles/mirrored.css",
       "components/navigation/pager/pager.css",
       "icons/primitives/icon/icon.css"
@@ -589,11 +586,11 @@
     "PhoneInput": [
       "components/actions/button/button.css",
       "components/content/shortcut/shortcut.css",
+      "components/effects/auto-size/auto-size.css",
       "components/fields/field/field.css",
       "components/fields/input-group/input-group.css",
       "components/fields/phone-input/phone-input.css",
       "components/internal/primitives/animated-highlight/animated-highlight.css",
-      "components/internal/primitives/auto-size/auto-size.css",
       "components/internal/primitives/page-stack/page-stack.css",
       "components/internal/styles/floating-surface.css",
       "components/internal/styles/mirrored.css",
@@ -629,6 +626,7 @@
       "components/actions/button/button.css",
       "components/actions/toolbar/toolbar.css",
       "components/content/color-swatch/color-swatch.css",
+      "components/effects/auto-size/auto-size.css",
       "components/feedback/skeleton/skeleton.css",
       "components/feedback/spinner/spinner.css",
       "components/fields/color-panel/color-panel.css",
@@ -638,7 +636,6 @@
       "components/fields/rich-text-editor/rich-text-editor.css",
       "components/fields/textarea/textarea.css",
       "components/internal/primitives/animated-highlight/animated-highlight.css",
-      "components/internal/primitives/auto-size/auto-size.css",
       "components/internal/primitives/menu/menu.css",
       "components/internal/styles/floating-surface.css",
       "components/internal/styles/layout.css",
@@ -670,11 +667,11 @@
     "SegmentedControl": ["components/selection/segmented-control/segmented-control.css"],
     "Select": [
       "components/actions/button/button.css",
+      "components/effects/auto-size/auto-size.css",
       "components/feedback/spinner/spinner.css",
       "components/fields/field/field.css",
       "components/fields/search-field/search-field.css",
       "components/internal/primitives/animated-highlight/animated-highlight.css",
-      "components/internal/primitives/auto-size/auto-size.css",
       "components/internal/styles/floating-surface.css",
       "components/internal/styles/option-list.css",
       "components/selection/select/select.css",
@@ -779,10 +776,7 @@
     "SuccessDrawing": ["components/illustrations/illustrations.css"],
     "Sunglasses": [],
     "Surprised": [],
-    "Swap": [
-      "components/effects/swap/swap.css",
-      "components/internal/primitives/auto-size/auto-size.css"
-    ],
+    "Swap": ["components/effects/auto-size/auto-size.css", "components/effects/swap/swap.css"],
     "Switch": ["components/selection/switch/switch.css"],
     "Table": [
       "components/content/table/table.css",
@@ -794,10 +788,7 @@
       "components/navigation/table-of-contents/table-of-contents.css",
       "components/text/heading/heading.css"
     ],
-    "Tabs": [
-      "components/internal/primitives/auto-size/auto-size.css",
-      "components/navigation/tabs/tabs.css"
-    ],
+    "Tabs": ["components/effects/auto-size/auto-size.css", "components/navigation/tabs/tabs.css"],
     "TagsInput": [
       "components/fields/field/field.css",
       "components/fields/tags-input/tags-input.css",
@@ -2201,6 +2192,7 @@
     "components/content/table/table.css",
     "components/content/timeline/timeline.css",
     "components/content/video-player/video-player.css",
+    "components/effects/auto-size/auto-size.css",
     "components/effects/beam-effect/beam-effect.css",
     "components/effects/click-effect/click-effect.css",
     "components/effects/float-effect/float-effect.css",
@@ -2251,7 +2243,6 @@
     "components/fields/voice-recorder/voice-recorder.css",
     "components/illustrations/illustrations.css",
     "components/internal/primitives/animated-highlight/animated-highlight.css",
-    "components/internal/primitives/auto-size/auto-size.css",
     "components/internal/primitives/backdrop/backdrop.css",
     "components/internal/primitives/current-rail/current-rail.css",
     "components/internal/primitives/entrance/entrance.css",

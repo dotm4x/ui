@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from 'vite
 import {
   AutoSize,
   type AutoSizeProps,
-} from '../../../../../source/components/internal/primitives/auto-size/auto-size.js'
+} from '../../../../source/components/effects/auto-size/auto-size.js'
 
 const motionState = vi.hoisted(() => ({ prefersReducedMotion: false }))
 

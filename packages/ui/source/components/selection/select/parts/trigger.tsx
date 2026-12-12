@@ -2,9 +2,9 @@ import { Select as BaseSelect } from '@base-ui/react/select'
 import { forwardRef, useEffect, useRef } from 'react'
 
 import { ChevronDown } from '../../../../icons/index.js'
+import { AutoSize } from '../../../effects/auto-size/auto-size.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { swapValue } from '../../../internal/helpers/swap-value.js'
-import { AutoSize } from '../../../internal/primitives/auto-size/auto-size.js'
 import type {
   SelectIconProps,
   SelectLabelProps,

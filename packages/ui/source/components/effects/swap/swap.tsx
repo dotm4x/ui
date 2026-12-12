@@ -9,7 +9,7 @@ import {
   swapTransition,
   swapTravel,
 } from '../../internal/helpers/swap-motion.js'
-import { AutoSize } from '../../internal/primitives/auto-size/auto-size.js'
+import { AutoSize } from '../auto-size/auto-size.js'
 
 import type { SwapProps } from './types.js'
 

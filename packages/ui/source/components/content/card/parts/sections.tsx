@@ -1,6 +1,6 @@
 import { type ElementType, forwardRef } from 'react'
 
-import { AutoSize } from '../../../internal/primitives/auto-size/auto-size.js'
+import { AutoSize } from '../../../effects/auto-size/auto-size.js'
 import type {
   CardContentProps,
   CardDescriptionProps,
