@@ -18,16 +18,16 @@
   "dependencies": {
     "@cloudflare/puppeteer": "2.0.1",
     "@dotm4x/ui-themes": "workspace:*",
-    "@modelcontextprotocol/server": "2.4.0",
-    "agents": "0.34.1",
+    "@modelcontextprotocol/server": "2.5.0",
+    "agents": "0.37.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@babel/standalone": "8.1.6",
-    "@types/node": "26.6.6",
-    "prettier": "^3.10.0",
+    "@babel/standalone": "8.1.8",
+    "@types/node": "26.6.12",
+    "prettier": "^3.10.3",
     "typescript": "^6.0.3",
-    "vitest": "5.1.0",
-    "wrangler": "^4.170.0"
+    "vitest": "5.1.2",
+    "wrangler": "^4.174.0"
   }
 }
