@@ -53,6 +53,41 @@ describe('SearchField', () => {
     expect(onSubmit).toHaveBeenCalledWith('lamp')
   })
 
+  it('does not also submit an enclosing form when Enter is pressed', async () => {
+    const user = userEvent.setup()
+    const onSubmit = vi.fn()
+    const onFormSubmit = vi.fn((event: { preventDefault: () => void }) => {
+      event.preventDefault()
+    })
+    render(
+      <form onSubmit={onFormSubmit}>
+        <SearchField onSubmit={onSubmit} />
+      </form>,
+    )
+
+    await user.type(screen.getByRole('searchbox', { name: 'Search' }), 'lamp{Enter}')
+
+    expect(onSubmit).toHaveBeenCalledOnce()
+    expect(onSubmit).toHaveBeenCalledWith('lamp')
+    expect(onFormSubmit).not.toHaveBeenCalled()
+  })
+
+  it('lets an enclosing form submit natively when there is no onSubmit', async () => {
+    const user = userEvent.setup()
+    const onFormSubmit = vi.fn((event: { preventDefault: () => void }) => {
+      event.preventDefault()
+    })
+    render(
+      <form onSubmit={onFormSubmit}>
+        <SearchField />
+      </form>,
+    )
+
+    await user.type(screen.getByRole('searchbox', { name: 'Search' }), 'lamp{Enter}')
+
+    expect(onFormSubmit).toHaveBeenCalledOnce()
+  })
+
   it('shows a spinner in place of the clear button while loading', () => {
     render(<SearchField defaultValue="lamp" loading />)
 
