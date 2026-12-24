@@ -26,6 +26,10 @@
     min-width: 0;
   }
 
+  .m4x-tree__size {
+    min-width: 0;
+  }
+
   .m4x-tree__item {
     position: relative;
     display: flex;
@@ -149,9 +153,8 @@
   }
 
   /* The current / selected rows are marked by a segment of the guide line that leads to them.
-     The current row's marker glides between rows; selected rows draw the same marker themselves. */
-  .m4x-tree-root:not([data-current-indicator]) .m4x-tree__row[aria-current='page']::before,
-  .m4x-tree__overlay .m4x-tree__row[data-selected]::before {
+     The current row's marker glides between rows. */
+  .m4x-tree-root:not([data-current-indicator]) .m4x-tree__row[aria-current='page']::before {
     position: absolute;
     inset-block: var(--m4x-spacing-2);
     inset-inline-start: 0;
@@ -159,14 +162,6 @@
     border-radius: var(--m4x-radius-md);
     background: var(--m4x-color-primary);
     content: '';
-  }
-
-  .m4x-tree__overlay .m4x-tree__group .m4x-tree__row[data-selected]::before {
-    inset-inline-start: calc(-1 * (var(--m4x-border-width) + var(--m4x-spacing-2)));
-  }
-
-  .m4x-tree__overlay .m4x-tree--lines .m4x-tree__group .m4x-tree__row[data-selected]::before {
-    inset-inline-start: calc(-1 * (var(--m4x-border-width) + var(--m4x-spacing-4)));
   }
 
   .m4x-tree__row[data-highlighted] {
@@ -221,17 +216,18 @@
 
   .m4x-tree__group-content {
     margin-inline-start: var(--m4x-spacing-3);
-    border-inline-start: var(--m4x-border-width) solid var(--m4x-color-border-strong);
   }
 
   .m4x-tree__group {
+    --_tree-group-inset: var(--m4x-spacing-2);
+
     display: flex;
     flex-direction: column;
     gap: var(--m4x-spacing-1);
     min-width: 0;
     margin: 0;
     padding-block: var(--m4x-spacing-1);
-    padding-inline-start: var(--m4x-spacing-2);
+    padding-inline-start: var(--_tree-group-inset);
     list-style: none;
   }
 
@@ -240,24 +236,149 @@
   }
 
   .m4x-tree--lines .m4x-tree__group {
-    padding-inline-start: var(--m4x-spacing-4);
+    --_tree-group-inset: var(--m4x-spacing-4);
   }
 
-  .m4x-tree--lines .m4x-tree__group > .m4x-tree__item {
-    position: relative;
+  .m4x-tree__group > .m4x-tree__item::after {
+    position: absolute;
+    top: 0;
+    height: calc(100% + var(--m4x-spacing-1));
+    inset-inline-start: calc(-1 * var(--_tree-group-inset));
+    width: var(--m4x-border-width);
+    background: var(--m4x-color-border-strong);
+    content: '';
+    pointer-events: none;
+    transform-origin: top;
+    transition: height var(--m4x-duration-fast) var(--m4x-easing-standard);
+  }
+
+  .m4x-tree__group > .m4x-tree__item:first-child::after {
+    top: calc(-1 * var(--m4x-spacing-1));
+    height: calc(100% + var(--m4x-spacing-1) * 2);
+  }
+
+  .m4x-tree__group > .m4x-tree__item:last-child::after {
+    height: calc(var(--m4x-spacing-10) / 2);
+  }
+
+  .m4x-tree__group > .m4x-tree__item:first-child:last-child::after {
+    height: calc(var(--m4x-spacing-10) / 2 + var(--m4x-spacing-1));
+  }
+
+  .m4x-tree-root[data-tree-branch-transition] .m4x-tree__group > .m4x-tree__item::after {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-tree__group > .m4x-tree__item::after {
+      transition: none;
+    }
+
+    .m4x-tree__group > .m4x-tree__item[data-entering]::after,
+    .m4x-tree__group > .m4x-tree__item[data-exiting]::after,
+    .m4x-tree--lines .m4x-tree__group > .m4x-tree__item[data-entering]::before,
+    .m4x-tree--lines .m4x-tree__group > .m4x-tree__item[data-exiting]::before,
+    .m4x-tree__branch[data-tree-stagger] [data-open] .m4x-tree__item::before,
+    .m4x-tree__branch[data-tree-stagger] [data-open] .m4x-tree__item::after,
+    .m4x-tree__branch[data-tree-stagger] [data-ending-style] .m4x-tree__item::before,
+    .m4x-tree__branch[data-tree-stagger] [data-ending-style] .m4x-tree__item::after {
+      animation: none;
+    }
   }
 
   .m4x-tree--lines .m4x-tree__group > .m4x-tree__item::before {
     position: absolute;
-    inset-inline-start: calc(-1 * var(--m4x-spacing-4));
+    inset-inline-start: calc(-1 * var(--_tree-group-inset));
     top: calc(var(--m4x-spacing-10) / 2 - var(--m4x-border-width) / 2);
-    width: var(--m4x-spacing-4);
+    width: var(--_tree-group-inset);
     border-top: var(--m4x-border-width) solid var(--m4x-color-border-strong);
     content: '';
     pointer-events: none;
   }
 
-  .m4x-tree--compact .m4x-tree__group > .m4x-tree__item::before {
+  .m4x-tree__group > .m4x-tree__item[data-entering]::after {
+    animation: m4x-tree-connector-grow-y calc(var(--m4x-duration-base) / 2)
+      var(--m4x-easing-standard) both;
+  }
+
+  .m4x-tree__group > .m4x-tree__item[data-entering]:last-child:not(:first-child)::after {
+    animation-delay: var(--m4x-duration-fast);
+  }
+
+  .m4x-tree__group > .m4x-tree__item[data-entering]::before {
+    animation: m4x-tree-connector-grow-x calc(var(--m4x-duration-base) / 2)
+      var(--m4x-easing-standard) both;
+    animation-delay: calc(var(--m4x-duration-base) / 2);
+  }
+
+  .m4x-tree__group > .m4x-tree__item[data-entering]:last-child:not(:first-child)::before {
+    animation-delay: calc(var(--m4x-duration-fast) + var(--m4x-duration-base) / 2);
+  }
+
+  .m4x-tree__group > .m4x-tree__item[data-exiting]::after {
+    animation: m4x-tree-connector-shrink-y calc(var(--m4x-duration-base) / 2)
+      var(--m4x-easing-standard) both;
+    animation-delay: calc(var(--m4x-duration-base) / 2);
+  }
+
+  .m4x-tree__group > .m4x-tree__item[data-exiting]::before {
+    animation: m4x-tree-connector-shrink-x calc(var(--m4x-duration-base) / 2)
+      var(--m4x-easing-standard) both;
+  }
+
+  .m4x-tree__branch[data-tree-stagger] [data-open] .m4x-tree__item::after {
+    animation: m4x-tree-connector-grow-y calc(var(--m4x-duration-enter) / 2)
+      var(--m4x-easing-emphasized-decelerate) both;
+    animation-delay: var(--_tree-step-delay, 0s);
+  }
+
+  .m4x-tree--lines .m4x-tree__branch[data-tree-stagger] [data-open] .m4x-tree__item::before {
+    animation: m4x-tree-connector-grow-x calc(var(--m4x-duration-enter) / 2)
+      var(--m4x-easing-emphasized-decelerate) both;
+    animation-delay: calc(var(--_tree-step-delay, 0s) + var(--m4x-duration-enter) / 2);
+  }
+
+  .m4x-tree__branch[data-tree-stagger] [data-ending-style] .m4x-tree__item::after {
+    animation: m4x-tree-connector-shrink-y calc(var(--m4x-duration-exit) / 2)
+      var(--m4x-easing-emphasized-accelerate) both;
+    animation-delay: calc(var(--_tree-step-delay, 0s) + var(--m4x-duration-exit) / 2);
+  }
+
+  .m4x-tree--lines
+    .m4x-tree__branch[data-tree-stagger]
+    [data-ending-style]
+    .m4x-tree__item::before {
+    animation: m4x-tree-connector-shrink-x calc(var(--m4x-duration-exit) / 2)
+      var(--m4x-easing-emphasized-accelerate) both;
+    animation-delay: var(--_tree-step-delay, 0s);
+  }
+
+  @keyframes m4x-tree-connector-grow-y {
+    from {
+      transform: scaleY(0);
+    }
+  }
+
+  @keyframes m4x-tree-connector-shrink-y {
+    to {
+      transform: scaleY(0);
+    }
+  }
+
+  @keyframes m4x-tree-connector-grow-x {
+    from {
+      width: 0;
+    }
+  }
+
+  @keyframes m4x-tree-connector-shrink-x {
+    to {
+      width: 0;
+    }
+  }
+
+  .m4x-tree--compact .m4x-tree__group > .m4x-tree__item::before,
+  .m4x-tree--compact .m4x-tree__group > .m4x-tree__item::after {
     display: none;
   }
 
@@ -287,30 +408,31 @@
   .m4x-tree__branch[data-tree-stagger] [data-open] .m4x-tree__item {
     animation: m4x-tree-submenu-enter var(--m4x-duration-enter)
       var(--m4x-easing-emphasized-decelerate) backwards;
+    animation-delay: var(--_tree-step-delay, 0s);
   }
 
   .m4x-tree__branch[data-tree-stagger] [data-open] .m4x-tree__item:nth-child(1) {
-    animation-delay: calc(var(--_stagger-step) * 0);
+    --_tree-step-delay: calc(var(--_stagger-step) * 0);
   }
 
   .m4x-tree__branch[data-tree-stagger] [data-open] .m4x-tree__item:nth-child(2) {
-    animation-delay: calc(var(--_stagger-step) * 1);
+    --_tree-step-delay: calc(var(--_stagger-step) * 1);
   }
 
   .m4x-tree__branch[data-tree-stagger] [data-open] .m4x-tree__item:nth-child(3) {
-    animation-delay: calc(var(--_stagger-step) * 2);
+    --_tree-step-delay: calc(var(--_stagger-step) * 2);
   }
 
   .m4x-tree__branch[data-tree-stagger] [data-open] .m4x-tree__item:nth-child(4) {
-    animation-delay: calc(var(--_stagger-step) * 3);
+    --_tree-step-delay: calc(var(--_stagger-step) * 3);
   }
 
   .m4x-tree__branch[data-tree-stagger] [data-open] .m4x-tree__item:nth-child(5) {
-    animation-delay: calc(var(--_stagger-step) * 4);
+    --_tree-step-delay: calc(var(--_stagger-step) * 4);
   }
 
   .m4x-tree__branch[data-tree-stagger] [data-open] .m4x-tree__item:nth-child(n + 6) {
-    animation-delay: calc(var(--_stagger-step) * 5);
+    --_tree-step-delay: calc(var(--_stagger-step) * 5);
   }
 
   @keyframes m4x-tree-submenu-enter {
@@ -332,30 +454,31 @@
   .m4x-tree__branch[data-tree-stagger] [data-ending-style] .m4x-tree__item {
     animation: m4x-tree-submenu-exit var(--m4x-duration-exit)
       var(--m4x-easing-emphasized-accelerate) forwards;
+    animation-delay: var(--_tree-step-delay, 0s);
   }
 
   .m4x-tree__branch[data-tree-stagger] [data-ending-style] .m4x-tree__item:nth-last-child(1) {
-    animation-delay: calc(var(--_stagger-step) * 0);
+    --_tree-step-delay: calc(var(--_stagger-step) * 0);
   }
 
   .m4x-tree__branch[data-tree-stagger] [data-ending-style] .m4x-tree__item:nth-last-child(2) {
-    animation-delay: calc(var(--_stagger-step) * 1);
+    --_tree-step-delay: calc(var(--_stagger-step) * 1);
   }
 
   .m4x-tree__branch[data-tree-stagger] [data-ending-style] .m4x-tree__item:nth-last-child(3) {
-    animation-delay: calc(var(--_stagger-step) * 2);
+    --_tree-step-delay: calc(var(--_stagger-step) * 2);
   }
 
   .m4x-tree__branch[data-tree-stagger] [data-ending-style] .m4x-tree__item:nth-last-child(4) {
-    animation-delay: calc(var(--_stagger-step) * 3);
+    --_tree-step-delay: calc(var(--_stagger-step) * 3);
   }
 
   .m4x-tree__branch[data-tree-stagger] [data-ending-style] .m4x-tree__item:nth-last-child(5) {
-    animation-delay: calc(var(--_stagger-step) * 4);
+    --_tree-step-delay: calc(var(--_stagger-step) * 4);
   }
 
   .m4x-tree__branch[data-tree-stagger] [data-ending-style] .m4x-tree__item:nth-last-child(n + 6) {
-    animation-delay: calc(var(--_stagger-step) * 5);
+    --_tree-step-delay: calc(var(--_stagger-step) * 5);
   }
 
   /* Hold the panel open while the items leave, so the collapse does not clip the exit. */

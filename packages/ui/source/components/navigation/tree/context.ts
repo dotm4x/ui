@@ -16,9 +16,11 @@ export interface TreeDragState {
 }
 
 export interface TreeContextValue {
+  addedIds: ReadonlySet<string>
   compact: boolean
   expanded: Set<string>
   focusId: string | null
+  presentIds: ReadonlySet<string>
   setFocusId: (id: string) => void
   setExpanded: (id: string, open: boolean) => void
   selectionEnabled: boolean

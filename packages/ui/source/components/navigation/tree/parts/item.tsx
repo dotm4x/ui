@@ -1,5 +1,6 @@
 'use client'
 
+import { AnimatePresence, useIsPresent, useReducedMotion } from 'motion/react'
 import {
   type ReactElement,
   type ReactNode,
@@ -9,6 +10,7 @@ import {
 } from 'react'
 
 import { ChevronDown } from '../../../../icons/index.js'
+import { durationBase, easingStandard } from '../../../../styles/motion.js'
 import { Collapsible } from '../../../content/collapsible/collapsible.js'
 import { DragLayoutItem } from '../../../internal/primitives/drag/index.js'
 import { Tooltip } from '../../../overlays/tooltip/tooltip.js'
@@ -59,6 +61,7 @@ export interface TreeItemProps {
 export function TreeItem({ node, level }: TreeItemProps): ReactElement {
   const {
     activeId,
+    addedIds,
     compact,
     currentId,
     drag,
@@ -67,6 +70,7 @@ export function TreeItem({ node, level }: TreeItemProps): ReactElement {
     onAction,
     onNavigate,
     onCompactBranchClick,
+    presentIds,
     selectNode,
     selected,
     selectionEnabled,
@@ -75,7 +79,29 @@ export function TreeItem({ node, level }: TreeItemProps): ReactElement {
     tabbableId,
   } = useTreeContext('TreeItem')
   const [beenOpened, setHasBeenOpened] = useState(false)
+  const [entering] = useState(() => addedIds.has(node.id))
+  const presentInList = useIsPresent()
   const contentId = useId()
+  const reduceMotion = useReducedMotion() ?? false
+  const animateItem = drag === null && !reduceMotion
+  const itemMotion = {
+    initial: animateItem && entering ? { opacity: 0, y: 4 } : false,
+    animate: animateItem
+      ? {
+          opacity: 1,
+          y: 0,
+          transition: { duration: durationBase, ease: easingStandard },
+        }
+      : { opacity: 1, y: 0 },
+    exit:
+      animateItem && !presentIds.has(node.id)
+        ? {
+            opacity: 0,
+            y: -4,
+            transition: { duration: durationBase, ease: easingStandard },
+          }
+        : { opacity: 0, transition: { duration: 0 } },
+  }
 
   const branch = Boolean(node.children && node.children.length > 0)
   const expandedState = expanded.has(node.id)
@@ -105,6 +131,8 @@ export function TreeItem({ node, level }: TreeItemProps): ReactElement {
   const itemProps = {
     'data-dragged': pointerDragged ? '' : undefined,
     'data-drop-position': dropPosition,
+    'data-entering': entering ? '' : undefined,
+    'data-exiting': presentInList ? undefined : '',
   }
 
   function withActions(
@@ -152,7 +180,7 @@ export function TreeItem({ node, level }: TreeItemProps): ReactElement {
     )
 
     return (
-      <DragLayoutItem {...itemProps} className="m4x-tree__item">
+      <DragLayoutItem {...itemProps} {...itemMotion} className="m4x-tree__item">
         <Collapsible
           className="m4x-tree__branch"
           data-tree-stagger={beenOpened ? 'true' : undefined}
@@ -163,9 +191,11 @@ export function TreeItem({ node, level }: TreeItemProps): ReactElement {
           </MaybeTooltip>
           <Collapsible.Content className="m4x-tree__group-content" id={contentId}>
             <ul className="m4x-tree__group" hidden={compact || undefined}>
-              {node.children?.map((child) => (
-                <TreeItem key={child.id} level={level + 1} node={child} />
-              ))}
+              <AnimatePresence initial={false}>
+                {node.children?.map((child) => (
+                  <TreeItem key={child.id} level={level + 1} node={child} />
+                ))}
+              </AnimatePresence>
             </ul>
           </Collapsible.Content>
         </Collapsible>
@@ -199,7 +229,7 @@ export function TreeItem({ node, level }: TreeItemProps): ReactElement {
     )
 
     return (
-      <DragLayoutItem {...itemProps} className="m4x-tree__item">
+      <DragLayoutItem {...itemProps} {...itemMotion} className="m4x-tree__item">
         <MaybeTooltip compact={compact} text={text}>
           {withActions(row)}
         </MaybeTooltip>
@@ -225,7 +255,7 @@ export function TreeItem({ node, level }: TreeItemProps): ReactElement {
     )
 
     return (
-      <DragLayoutItem {...itemProps} className="m4x-tree__item">
+      <DragLayoutItem {...itemProps} {...itemMotion} className="m4x-tree__item">
         <MaybeTooltip compact={compact} text={text}>
           {withActions(row)}
         </MaybeTooltip>
@@ -250,7 +280,7 @@ export function TreeItem({ node, level }: TreeItemProps): ReactElement {
     )
 
     return (
-      <DragLayoutItem {...itemProps} className="m4x-tree__item">
+      <DragLayoutItem {...itemProps} {...itemMotion} className="m4x-tree__item">
         <MaybeTooltip compact={compact} text={text}>
           {withActions(row)}
         </MaybeTooltip>
@@ -270,7 +300,7 @@ export function TreeItem({ node, level }: TreeItemProps): ReactElement {
   )
 
   return (
-    <DragLayoutItem {...itemProps} className="m4x-tree__item">
+    <DragLayoutItem {...itemProps} {...itemMotion} className="m4x-tree__item">
       <MaybeTooltip compact={compact} text={text}>
         {withActions(row)}
       </MaybeTooltip>
