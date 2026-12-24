@@ -167,7 +167,7 @@
     "frimousse": "^0.4.0",
     "lexical": "^0.54.0",
     "libphonenumber-js": "^1.13.18",
-    "motion": "^14.14.0",
+    "motion": "^15.0.3",
     "shiki": "^4.6.1",
     "uqr": "^0.1.3"
   },
