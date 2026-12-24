@@ -281,3 +281,103 @@ export const Outliner: StoryCase = {
   },
   render: () => <OutlinerExample />,
 }
+
+const dynamicInitialItems: TreeNode[] = [
+  {
+    id: 'assets',
+    label: 'Assets',
+    icon: <Folder aria-hidden="true" />,
+    children: [
+      { id: 'asset-logo', label: 'Logo.svg', icon: <FileText aria-hidden="true" /> },
+      { id: 'asset-hero', label: 'Hero.png', icon: <FileText aria-hidden="true" /> },
+    ],
+  },
+  {
+    id: 'readme',
+    label: 'README.md',
+    icon: <FileText aria-hidden="true" />,
+  },
+]
+
+function DynamicExample() {
+  const [items, setItems] = useState(dynamicInitialItems)
+  const [nextId, setNextId] = useState(1)
+
+  function addChild() {
+    const id = `asset-${String(nextId)}`
+    setNextId((current) => current + 1)
+    setItems((current) =>
+      current.map((node) =>
+        node.id === 'assets'
+          ? {
+              ...node,
+              children: [
+                ...(node.children ?? []),
+                { id, label: `Asset ${String(nextId)}`, icon: <FileText aria-hidden="true" /> },
+              ],
+            }
+          : node,
+      ),
+    )
+  }
+
+  function removeChild() {
+    setItems((current) =>
+      current.map((node) =>
+        node.id === 'assets' ? { ...node, children: node.children?.slice(0, -1) } : node,
+      ),
+    )
+  }
+
+  function addRoot() {
+    const id = `layer-${String(nextId)}`
+    setNextId((current) => current + 1)
+    setItems((current) => [
+      ...current,
+      { id, label: `Layer ${String(nextId)}`, icon: <Plane aria-hidden="true" /> },
+    ])
+  }
+
+  function removeRoot() {
+    setItems((current) => (current.length > 1 ? current.slice(0, -1) : current))
+  }
+
+  const assets = items.find((node) => node.id === 'assets')
+
+  return (
+    <div style={{ display: 'grid', gap: 12 }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        <Button size="small" variant="outline" onClick={addChild}>
+          Add child
+        </Button>
+        <Button
+          disabled={!assets?.children?.length}
+          size="small"
+          variant="outline"
+          onClick={removeChild}
+        >
+          Remove child
+        </Button>
+        <Button size="small" variant="outline" onClick={addRoot}>
+          Add root
+        </Button>
+        <Button disabled={items.length <= 1} size="small" variant="outline" onClick={removeRoot}>
+          Remove root
+        </Button>
+      </div>
+      <Tree aria-label="Project files" defaultExpandedIds={['assets']} items={items} showLines />
+    </div>
+  )
+}
+
+export const Dynamic: StoryCase = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Adds and removes roots and children while the list resizes and items enter and leave.',
+      },
+    },
+  },
+  render: () => <DynamicExample />,
+}

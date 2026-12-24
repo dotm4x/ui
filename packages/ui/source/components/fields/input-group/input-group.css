@@ -44,6 +44,49 @@
     padding-inline-end: var(--m4x-spacing-3);
   }
 
+  /* Compensate the icon button's own padding so the icon lines up with the addon inset. */
+  .m4x-input-group__addon[data-align='start']:has(> .m4x-button--icon-small:first-child) {
+    padding-inline-start: calc(
+      var(--m4x-spacing-3) - (var(--m4x-control-size-small) - var(--m4x-icon-size-control)) / 2
+    );
+  }
+
+  .m4x-input-group__addon[data-align='start']:has(> .m4x-button--icon:first-child) {
+    padding-inline-start: calc(
+      var(--m4x-spacing-3) - (var(--m4x-control-size-medium) - var(--m4x-icon-size-control)) / 2
+    );
+  }
+
+  .m4x-input-group__addon[data-align='start']:has(> .m4x-button--icon-large:first-child) {
+    padding-inline-start: calc(
+      var(--m4x-spacing-3) - (var(--m4x-control-size-large) - var(--m4x-icon-size-control)) / 2
+    );
+  }
+
+  .m4x-input-group__addon[data-align='end']:has(
+      > .m4x-button--icon-small:not(:has(~ :not(.m4x-visually-hidden)))
+    ) {
+    padding-inline-end: calc(
+      var(--m4x-spacing-3) - (var(--m4x-control-size-small) - var(--m4x-icon-size-control)) / 2
+    );
+  }
+
+  .m4x-input-group__addon[data-align='end']:has(
+      > .m4x-button--icon:not(:has(~ :not(.m4x-visually-hidden)))
+    ) {
+    padding-inline-end: calc(
+      var(--m4x-spacing-3) - (var(--m4x-control-size-medium) - var(--m4x-icon-size-control)) / 2
+    );
+  }
+
+  .m4x-input-group__addon[data-align='end']:has(
+      > .m4x-button--icon-large:not(:has(~ :not(.m4x-visually-hidden)))
+    ) {
+    padding-inline-end: calc(
+      var(--m4x-spacing-3) - (var(--m4x-control-size-large) - var(--m4x-icon-size-control)) / 2
+    );
+  }
+
   .m4x-input-group__addon[data-align='top'],
   .m4x-input-group__addon[data-align='bottom'] {
     flex-basis: 100%;

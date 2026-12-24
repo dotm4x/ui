@@ -103,7 +103,10 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(functi
         return
       }
 
-      onSubmit?.(value)
+      if (onSubmit) {
+        event.preventDefault()
+        onSubmit(value)
+      }
     }
   }
 

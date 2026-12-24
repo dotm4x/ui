@@ -1,5 +1,6 @@
 'use client'
 
+import { AnimatePresence } from 'motion/react'
 import {
   type FocusEvent,
   forwardRef,
@@ -9,11 +10,13 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
 } from 'react'
 
+import { AutoSize } from '../../effects/auto-size/auto-size.js'
 import { Highlight } from '../../effects/highlight/highlight.js'
 import { measureTarget } from '../../effects/highlight/use-animated-highlight.js'
 import { useHighlightTarget } from '../../effects/highlight/use-highlight-target.js'
@@ -36,6 +39,7 @@ import {
 import {
   findFirstId,
   findNode,
+  getAllNodeIds,
   getAncestorIds,
   getDescendantIds,
   getNodeText,
@@ -98,6 +102,66 @@ function positionText(text: Texts, position: TreeDropPosition): string {
   }
 
   return text.inside
+}
+
+interface TreeRowBox {
+  height: number
+  left: number
+  right: number
+  top: number
+}
+
+function measureRowBox(
+  root: HTMLElement,
+  rootRect: DOMRect,
+  candidate: HTMLElement,
+): TreeRowBox | null {
+  const rowRect = candidate.getBoundingClientRect()
+  const layout = measureTarget(root, candidate)
+  const height = layout && layout.height > 0 ? layout.height : rowRect.height
+
+  if (height <= 0) {
+    return null
+  }
+
+  const top = layout && layout.height > 0 ? rootRect.top + layout.top : rowRect.top
+  const itemRect = candidate.closest<HTMLElement>('.m4x-tree__item')?.getBoundingClientRect()
+  const hasItemWidth = itemRect !== undefined && itemRect.width > 0
+
+  return {
+    height,
+    left: hasItemWidth ? itemRect.left : rowRect.left,
+    right: hasItemWidth ? itemRect.right : rowRect.right,
+    top,
+  }
+}
+
+const dragPreviewAttributes = ['data-dragged', 'data-highlighted', 'aria-current'] as const
+
+function createDragPreview(element: HTMLElement): string {
+  const clone = element.cloneNode(true) as HTMLElement
+  const strip = (node: Element) => {
+    for (const attribute of dragPreviewAttributes) {
+      node.removeAttribute(attribute)
+    }
+  }
+
+  strip(clone)
+  clone
+    .querySelectorAll(dragPreviewAttributes.map((attribute) => `[${attribute}]`).join(', '))
+    .forEach(strip)
+  clone.setAttribute('aria-hidden', 'true')
+  clone.setAttribute('inert', '')
+  return clone.outerHTML
+}
+
+const mirroredArrowKeys: { [key: string]: string } = {
+  ArrowLeft: 'ArrowRight',
+  ArrowRight: 'ArrowLeft',
+}
+
+function getTreeKey(key: string, element: Element): string {
+  return (isRightToLeft(element) ? mirroredArrowKeys[key] : undefined) ?? key
 }
 
 /**
@@ -185,6 +249,29 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(
   const settleTokenRef = useRef(0)
   const [dragWidth, setDragWidth] = useState(0)
   const [previewHtml, setPreviewHtml] = useState('')
+  const [branchTransitioning, setBranchTransitioning] = useState(false)
+  const branchTransitionTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+
+  const markBranchTransition = useCallback(() => {
+    setBranchTransitioning(true)
+    clearTimeout(branchTransitionTimer.current)
+    branchTransitionTimer.current = setTimeout(() => {
+      branchTransitionTimer.current = undefined
+      setBranchTransitioning(false)
+    }, 300)
+  }, [])
+
+  const expandedKey = expanded.join('|')
+  const previousExpandedKey = useRef(expandedKey)
+
+  useLayoutEffect(() => {
+    if (previousExpandedKey.current === expandedKey) {
+      return
+    }
+
+    previousExpandedKey.current = expandedKey
+    markBranchTransition()
+  }, [expandedKey, markBranchTransition])
 
   const currentId = useMemo(() => {
     if (!activeId) {
@@ -201,9 +288,27 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(
     return ancestors.find((id) => !expandedSet.has(id)) ?? activeId
   }, [activeId, compact, expandedSet, items])
 
-  const [focusId, setFocusId] = useState<string | null>(activeId ?? findFirstId(items) ?? null)
+  const presentIds = useMemo(() => getAllNodeIds(items), [items])
+  const previousIds = useRef<Set<string> | null>(null)
+  previousIds.current ??= presentIds
+
+  const addedIds = useMemo(
+    () => new Set([...presentIds].filter((id) => !previousIds.current?.has(id))),
+    [presentIds],
+  )
+
+  useEffect(() => {
+    previousIds.current = presentIds
+  }, [presentIds])
+
   const firstId = findFirstId(items)
-  const tabbableId = focusId ?? activeId ?? firstId
+  const [focusId, setFocusId] = useState<string | null>(activeId ?? firstId ?? null)
+  const focusNode = focusId ? findNode(items, focusId) : undefined
+  const activeNode = activeId ? findNode(items, activeId) : undefined
+  const tabbableId =
+    (focusNode && !focusNode.disabled ? focusId : null) ??
+    (activeNode && !activeNode.disabled ? activeId : undefined) ??
+    firstId
 
   const setListRef = useCallback(
     (node: HTMLUListElement | null) => {
@@ -230,6 +335,7 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(
 
       const nextIds = [...next]
       expandedRef.current = nextIds
+      markBranchTransition()
 
       if (expandedIds === undefined) {
         setUncontrolledExpanded(nextIds)
@@ -237,7 +343,7 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(
 
       onExpandedChange?.(nextIds)
     },
-    [expandedIds, onExpandedChange],
+    [expandedIds, markBranchTransition, onExpandedChange],
   )
 
   useEffect(() => {
@@ -290,6 +396,7 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(
     () => () => {
       clearTimeout(typeaheadTimer.current)
       clearTimeout(autoExpandTimerRef.current)
+      clearTimeout(branchTransitionTimer.current)
     },
     [],
   )
@@ -412,6 +519,26 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(
     [items, canMove],
   )
 
+  const commitMove = useCallback(
+    (move: TreeMove, label: string): boolean => {
+      const overNode = findNode(items, move.overId)
+
+      if (!overNode || !canApplyMove(move)) {
+        return false
+      }
+
+      onMove?.(move)
+
+      if (move.position === 'inside') {
+        setExpanded(move.overId, true)
+      }
+
+      setAnnouncement(text.moved(label, getNodeText(overNode), positionText(text, move.position)))
+      return true
+    },
+    [canApplyMove, items, onMove, setExpanded, text],
+  )
+
   const startPointerDrag = useCallback(
     (node: ReturnType<typeof findNode>, event: ReactPointerEvent<HTMLElement>) => {
       if (!moveEnabled || !node || node.disabled || event.button !== 0) {
@@ -475,24 +602,47 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(
         }, 600)
       }
 
+      // Hit-test against the layout from before the preview started reordering, so a target
+      // does not move out from under the pointer while the list rearranges. Expand or collapse
+      // changes the height, which refreshes the snapshot so rows below stay reachable.
+      let rowBoxes = new Map<string, TreeRowBox>()
+      let layoutSize = { height: 0, width: 0 }
+
+      function captureRows(root: HTMLElement, rootRect: DOMRect): void {
+        const next = new Map<string, TreeRowBox>()
+        layoutSize = { height: rootRect.height, width: rootRect.width }
+
+        for (const candidate of getVisibleRows()) {
+          const id = candidate.dataset.treeId
+
+          if (!id || id === activeId || candidate.closest('[data-dragged]')) {
+            continue
+          }
+
+          const box = measureRowBox(root, rootRect, candidate)
+
+          if (box) {
+            next.set(id, box)
+          }
+        }
+
+        rowBoxes = next
+      }
+
       startPointerSession(event, {
         context: { activeId, label },
         threshold: 3,
         onActivate: (_context, pointerEvent) => {
+          const initialRoot = rootRef.current
+          if (initialRoot) {
+            captureRows(initialRoot, initialRoot.getBoundingClientRect())
+          }
+
           dragOverlay.move(pointerEvent.clientX - grabOffsetX, pointerEvent.clientY - grabOffsetY)
           setDragWidth(itemRect.width)
 
           if (itemElement) {
-            const clone = itemElement.cloneNode(true) as HTMLElement
-            clone.removeAttribute('data-dragged')
-            clone.removeAttribute('data-highlighted')
-            clone.querySelectorAll('[data-dragged], [data-highlighted]').forEach((element) => {
-              element.removeAttribute('data-dragged')
-              element.removeAttribute('data-highlighted')
-            })
-            clone.setAttribute('aria-hidden', 'true')
-            clone.setAttribute('inert', '')
-            setPreviewHtml(clone.outerHTML)
+            setPreviewHtml(createDragPreview(itemElement))
           }
 
           updateDrag({ activeId, mode: 'pointer' })
@@ -514,6 +664,10 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(
 
           if (hasPosition) {
             const rootRect = root.getBoundingClientRect()
+            if (rootRect.height !== layoutSize.height || rootRect.width !== layoutSize.width) {
+              captureRows(root, rootRect)
+            }
+
             if (
               rootRect.width > 0 &&
               rootRect.height > 0 &&
@@ -534,25 +688,27 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(
             let closest = Number.POSITIVE_INFINITY
 
             for (const candidate of getVisibleRows()) {
-              if (candidate.dataset.treeId === activeId || candidate.closest('[data-dragged]')) {
+              const candidateId = candidate.dataset.treeId
+
+              if (candidateId === activeId || candidate.closest('[data-dragged]')) {
                 continue
               }
 
-              const rowRect = candidate.getBoundingClientRect()
-              const layout = measureTarget(root, candidate)
-              const height = layout && layout.height > 0 ? layout.height : rowRect.height
-              if (height <= 0) {
+              let box = candidateId ? rowBoxes.get(candidateId) : undefined
+
+              if (!box) {
+                box = measureRowBox(root, rootRect, candidate) ?? undefined
+
+                if (box && candidateId) {
+                  rowBoxes.set(candidateId, box)
+                }
+              }
+
+              if (!box) {
                 continue
               }
 
-              const top = layout && layout.height > 0 ? rootRect.top + layout.top : rowRect.top
-
-              const itemRect = candidate
-                .closest<HTMLElement>('.m4x-tree__item')
-                ?.getBoundingClientRect()
-              const hasItemWidth = itemRect !== undefined && itemRect.width > 0
-              const left = hasItemWidth ? itemRect.left : rowRect.left
-              const right = hasItemWidth ? itemRect.right : rowRect.right
+              const { top, height, left, right } = box
 
               if (
                 pointerX < left ||
@@ -592,16 +748,12 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(
               : 0.5
           let position: TreeDropPosition
 
-          if (overNode.children && overNode.children.length > 0) {
-            if (ratio < 0.25) {
-              position = 'before'
-            } else if (ratio > 0.75) {
-              position = 'after'
-            } else {
-              position = 'inside'
-            }
+          if (ratio < 0.25) {
+            position = 'before'
+          } else if (ratio > 0.75) {
+            position = 'after'
           } else {
-            position = ratio < 0.5 ? 'before' : 'after'
+            position = 'inside'
           }
 
           const move: TreeMove = { activeId, overId, position }
@@ -624,20 +776,23 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(
             currentTarget = { overId, position }
             updateDrag({ activeId, mode: 'pointer', overId, position })
             setAnnouncement(text.over(getNodeText(overNode), positionText(text, position)))
+
+            if (
+              position === 'inside' &&
+              !overNode.children?.length &&
+              !expandedRef.current.includes(overId)
+            ) {
+              setExpanded(overId, true)
+            }
+
             scheduleAutoExpand(overId, overNode, position)
           }
         },
         onDrop: () => {
           clearAutoExpand()
           const moveTarget = currentTarget
-          const overNode = moveTarget ? findNode(items, moveTarget.overId) : undefined
 
-          if (moveTarget && overNode && canApplyMove({ activeId, ...moveTarget })) {
-            onMove({ activeId, ...moveTarget })
-            setAnnouncement(
-              text.moved(label, getNodeText(overNode), positionText(text, moveTarget.position)),
-            )
-          } else {
+          if (!moveTarget || !commitMove({ activeId, ...moveTarget }, label)) {
             setAnnouncement(text.cancelled(label))
           }
 
@@ -695,14 +850,13 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(
       })
     },
     [
-      canApplyMove,
       canMove,
+      commitMove,
       compact,
       dragOverlay,
       getVisibleRows,
       items,
       moveEnabled,
-      onMove,
       setExpanded,
       startPointerSession,
       text,
@@ -740,45 +894,45 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(
 
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault()
+        let move: TreeMove | undefined
 
         if (dragState.overId && dragState.position) {
-          const overNode = findNode(items, dragState.overId)
-          const move: TreeMove = {
+          move = {
             activeId: dragState.activeId,
             overId: dragState.overId,
             position: dragState.position,
           }
+        }
 
-          if (overNode && canApplyMove(move)) {
-            onMove?.(move)
-            setAnnouncement(
-              text.moved(activeLabel, getNodeText(overNode), positionText(text, move.position)),
-            )
-          }
+        if (!move || !commitMove(move, activeLabel)) {
+          setAnnouncement(text.cancelled(activeLabel))
         }
 
         updateDrag(null)
         return true
       }
 
+      const key = getTreeKey(event.key, event.currentTarget)
       const descendants = getDescendantIds(activeNode)
       const candidates = rows.filter((candidate) => {
         const id = candidate.dataset.treeId
         return id !== undefined && id !== dragState.activeId && !descendants.has(id)
       })
       const navigationKey =
-        event.key === 'ArrowUp' ||
-        event.key === 'ArrowDown' ||
-        event.key === 'ArrowLeft' ||
-        event.key === 'ArrowRight'
+        key === 'ArrowUp' || key === 'ArrowDown' || key === 'ArrowLeft' || key === 'ArrowRight'
 
       if (!navigationKey) {
-        return false
+        if (event.key === 'Tab') {
+          return false
+        }
+
+        event.preventDefault()
+        return true
       }
 
       event.preventDefault()
 
-      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      if (key === 'ArrowRight' || key === 'ArrowLeft') {
         if (!dragState.overId) {
           return true
         }
@@ -789,18 +943,16 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(
           return true
         }
 
-        if (event.key === 'ArrowRight') {
-          if (overNode.children && overNode.children.length > 0) {
-            const move: TreeMove = {
-              activeId: dragState.activeId,
-              overId: dragState.overId,
-              position: 'inside',
-            }
+        if (key === 'ArrowRight') {
+          const move: TreeMove = {
+            activeId: dragState.activeId,
+            overId: dragState.overId,
+            position: 'inside',
+          }
 
-            if (canApplyMove(move)) {
-              updateDrag({ ...dragState, position: 'inside' })
-              setAnnouncement(text.over(getNodeText(overNode), positionText(text, 'inside')))
-            }
+          if (canApplyMove(move)) {
+            updateDrag({ ...dragState, position: 'inside' })
+            setAnnouncement(text.over(getNodeText(overNode), positionText(text, 'inside')))
           }
 
           return true
@@ -823,7 +975,7 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(
         return true
       }
 
-      const direction = event.key === 'ArrowDown' ? 1 : -1
+      const direction = key === 'ArrowDown' ? 1 : -1
       const side = direction === 1 ? 'after' : 'before'
       let startIndex = dragState.overId
         ? candidates.findIndex((candidate) => candidate.dataset.treeId === dragState.overId) +
@@ -881,7 +1033,7 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(
 
       return true
     },
-    [canApplyMove, items, onMove, text, updateDrag],
+    [canApplyMove, commitMove, items, text, updateDrag],
   )
 
   const handleBlur = useCallback(
@@ -957,12 +1109,7 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(
       const index = rows.indexOf(row)
 
       // Right opens and Left closes, and the other way round from right to left.
-      const mirrored: { [key: string]: string } = {
-        ArrowLeft: 'ArrowRight',
-        ArrowRight: 'ArrowLeft',
-      }
-      const key =
-        (isRightToLeft(event.currentTarget) ? mirrored[event.key] : undefined) ?? event.key
+      const key = getTreeKey(event.key, event.currentTarget)
 
       switch (key) {
         case 'ArrowDown':
@@ -1094,10 +1241,12 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(
   const context = useMemo<TreeContextValue>(
     () => ({
       activeId,
+      addedIds,
       currentId,
       compact,
       expanded: expandedSet,
       focusId,
+      presentIds,
       setFocusId,
       setExpanded,
       onNavigate,
@@ -1120,12 +1269,14 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(
     }),
     [
       activeId,
+      addedIds,
       compact,
       currentId,
       drag,
       expandedSet,
       focusId,
       moveEnabled,
+      presentIds,
       onNavigate,
       onAction,
       onCompactBranchClick,
@@ -1143,6 +1294,7 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(
       <div
         ref={rootRef}
         className="m4x-tree-root"
+        data-tree-branch-transition={branchTransitioning ? '' : undefined}
         data-tree-dragging={drag ? '' : undefined}
         onPointerOver={handlePointerOver}
         onPointerLeave={handlePointerLeave}
@@ -1153,36 +1305,40 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(
           className="m4x-tree__rail"
           containerRef={rootRef}
           multiple
-          selector=".m4x-tree__row[data-current]:not([data-disabled]):not([data-dragged]), .m4x-tree__row[data-selected]:not([data-disabled]):not([data-dragged])"
+          selector=".m4x-tree__row[data-current]:not([data-disabled]), .m4x-tree__row[data-selected]:not([data-disabled])"
         />
         {highlightEnabled ? <Highlight className="m4x-tree__highlight" followTargetShape /> : null}
-        <ul
-          {...props}
-          ref={setListRef}
-          className={classNames(
-            'm4x-tree',
-            compact && 'm4x-tree--compact',
-            showLines && 'm4x-tree--lines',
-            className,
-          )}
-          dir={dir}
-          lang={lang}
-          style={style}
-          onClickCapture={handleClickCapture}
-          onDragStart={(event) => {
-            if (moveEnabled) {
-              event.preventDefault()
-            }
+        <AutoSize animate={!branchTransitioning} axis="vertical" className="m4x-tree__size">
+          <ul
+            {...props}
+            ref={setListRef}
+            className={classNames(
+              'm4x-tree',
+              compact && 'm4x-tree--compact',
+              showLines && 'm4x-tree--lines',
+              className,
+            )}
+            dir={dir}
+            lang={lang}
+            style={style}
+            onClickCapture={handleClickCapture}
+            onDragStart={(event) => {
+              if (moveEnabled) {
+                event.preventDefault()
+              }
 
-            onDragStart?.(event)
-          }}
-          onFocus={handleFocus}
-          onKeyDown={handleKeyDown}
-        >
-          {renderedItems.map((node) => (
-            <TreeItem key={node.id} level={1} node={node} />
-          ))}
-        </ul>
+              onDragStart?.(event)
+            }}
+            onFocus={handleFocus}
+            onKeyDown={handleKeyDown}
+          >
+            <AnimatePresence initial={false}>
+              {renderedItems.map((node) => (
+                <TreeItem key={node.id} level={1} node={node} />
+              ))}
+            </AnimatePresence>
+          </ul>
+        </AutoSize>
         <span aria-live="polite" className="m4x-visually-hidden" role="status">
           {announcement}
         </span>

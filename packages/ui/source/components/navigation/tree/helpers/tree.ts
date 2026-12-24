@@ -23,11 +23,32 @@ export function getAncestorIds(items: TreeNode[], activeId: string): string[] {
   return walk(items, []) ?? []
 }
 
+/** Returns every node id in the tree. */
+export function getAllNodeIds(items: TreeNode[]): Set<string> {
+  const ids = new Set<string>()
+
+  function walk(nodes: TreeNode[]): void {
+    for (const node of nodes) {
+      ids.add(node.id)
+      walk(node.children ?? [])
+    }
+  }
+
+  walk(items)
+  return ids
+}
+
 /** Returns the first enabled node id in document order. */
 export function findFirstId(items: TreeNode[]): string | undefined {
   for (const node of items) {
     if (!node.disabled) {
       return node.id
+    }
+
+    const child = findFirstId(node.children ?? [])
+
+    if (child) {
+      return child
     }
   }
 
@@ -99,14 +120,6 @@ export function isValidTreeMove(items: TreeNode[], move: TreeMove): boolean {
   // A node cannot land inside or next to its own descendants.
   if (overPath.some((node) => node.id === move.activeId)) {
     return false
-  }
-
-  if (move.position === 'inside') {
-    const over = overPath.at(-1)
-
-    if (!over?.children || over.children.length === 0) {
-      return false
-    }
   }
 
   return true

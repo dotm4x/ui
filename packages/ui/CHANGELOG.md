@@ -1,5 +1,16 @@
 # @dotm4x/ui
 
+## 2.1.1
+
+### Patch Changes
+
+- ba80ad9: `InputGroup.Addon` now aligns an icon-only button with the addon inset instead of adding the button's internal padding on top of it.
+- e6d520e: `SearchField` no longer submits an enclosing form twice when Enter triggers `onSubmit`.
+- fcf9b35: `Tree` keeps its live reorder preview stable under the pointer and shows a single selection indicator that follows the row without duplicating or jumping during drag and layout changes.
+- fcf9b35: `Tree` now keeps a tab stop when the focused node is removed, finds the first enabled row inside disabled branches, mirrors keyboard moving in RTL, and consumes other keys while moving.
+- fcf9b35: `Tree` now lets nodes be moved inside leaf nodes, turning the leaf into a branch, with pointer and keyboard moving.
+- fcf9b35: `Tree` now animates added and removed items with a smoothly resizing list, and its connectors grow from their branch point and retract on removal, respecting reduced motion.
+
 ## 2.1.0
 
 ### Minor Changes
