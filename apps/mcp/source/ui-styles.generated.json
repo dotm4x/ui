@@ -5,6 +5,7 @@
       "components/actions/copy-button/copy-button.css",
       "components/content/item/item.css",
       "components/effects/highlight/highlight.css",
+      "components/feedback/spinner/spinner.css",
       "components/internal/primitives/page-stack/page-stack.css",
       "components/internal/styles/layout.css",
       "components/internal/styles/mirrored.css",
@@ -24,6 +25,7 @@
     ],
     "AlertDialog": [
       "components/actions/button/button.css",
+      "components/feedback/spinner/spinner.css",
       "components/internal/primitives/page-stack/page-stack.css",
       "components/internal/styles/mirrored.css",
       "components/overlays/dialog/dialog.css",
@@ -33,6 +35,7 @@
     "Approval": [
       "components/actions/button/button.css",
       "components/agents/approval/approval.css",
+      "components/feedback/spinner/spinner.css",
       "icons/primitives/icon/icon.css"
     ],
     "AspectRatio": ["components/layout/aspect-ratio/aspect-ratio.css"],
@@ -63,6 +66,7 @@
     "Banner": [
       "components/actions/button/button.css",
       "components/feedback/banner/banner.css",
+      "components/feedback/spinner/spinner.css",
       "icons/primitives/icon/icon.css"
     ],
     "BeamEffect": ["components/effects/beam-effect/beam-effect.css"],
@@ -84,6 +88,7 @@
       "components/actions/button/button.css",
       "components/effects/auto-size/auto-size.css",
       "components/effects/highlight/highlight.css",
+      "components/feedback/spinner/spinner.css",
       "components/internal/primitives/menu/menu.css",
       "components/internal/styles/floating-surface.css",
       "components/internal/styles/mirrored.css",
@@ -93,11 +98,16 @@
     ],
     "BubbleBackground": ["components/internal/primitives/backdrop/backdrop.css"],
     "BuildingDrawing": ["components/illustrations/illustrations.css"],
-    "Button": ["components/actions/button/button.css"],
+    "Button": [
+      "components/actions/button/button.css",
+      "components/feedback/spinner/spinner.css",
+      "icons/primitives/icon/icon.css"
+    ],
     "Calendar": [
       "components/actions/button/button.css",
       "components/effects/auto-size/auto-size.css",
       "components/effects/highlight/highlight.css",
+      "components/feedback/spinner/spinner.css",
       "components/internal/styles/mirrored.css",
       "components/internal/styles/visually-hidden.css",
       "components/selection/calendar/calendar.css",
@@ -106,12 +116,14 @@
     "Callout": [
       "components/actions/button/button.css",
       "components/feedback/callout/callout.css",
+      "components/feedback/spinner/spinner.css",
       "icons/primitives/icon/icon.css"
     ],
     "Card": ["components/content/card/card.css", "components/effects/auto-size/auto-size.css"],
     "Carousel": [
       "components/actions/button/button.css",
       "components/content/carousel/carousel.css",
+      "components/feedback/spinner/spinner.css",
       "components/internal/styles/mirrored.css",
       "icons/primitives/icon/icon.css"
     ],
@@ -139,6 +151,7 @@
     "Checkpoint": [
       "components/actions/button/button.css",
       "components/agents/checkpoint/checkpoint.css",
+      "components/feedback/spinner/spinner.css",
       "icons/primitives/icon/icon.css"
     ],
     "ChoiceGrid": [
@@ -155,6 +168,7 @@
       "components/actions/button/button.css",
       "components/effects/auto-size/auto-size.css",
       "components/effects/highlight/highlight.css",
+      "components/feedback/spinner/spinner.css",
       "components/fields/choice-picker/choice-picker.css",
       "components/fields/field/field.css",
       "components/internal/primitives/page-stack/page-stack.css",
@@ -175,6 +189,7 @@
       "components/actions/copy-button/copy-button.css",
       "components/content/code-block/code-block.css",
       "components/effects/auto-size/auto-size.css",
+      "components/feedback/spinner/spinner.css",
       "components/internal/styles/visually-hidden.css",
       "components/navigation/tabs/tabs.css",
       "icons/primitives/icon/icon.css"
@@ -187,6 +202,7 @@
       "components/actions/button/button.css",
       "components/content/color-swatch/color-swatch.css",
       "components/effects/highlight/highlight.css",
+      "components/feedback/spinner/spinner.css",
       "components/fields/color-panel/color-panel.css",
       "components/fields/field/field.css",
       "components/internal/styles/visually-hidden.css",
@@ -196,6 +212,7 @@
       "components/actions/button/button.css",
       "components/content/color-swatch/color-swatch.css",
       "components/effects/highlight/highlight.css",
+      "components/feedback/spinner/spinner.css",
       "components/fields/color-panel/color-panel.css",
       "components/fields/color-picker/color-picker.css",
       "components/fields/field/field.css",
@@ -222,6 +239,7 @@
       "components/content/shortcut/shortcut.css",
       "components/effects/auto-size/auto-size.css",
       "components/effects/highlight/highlight.css",
+      "components/feedback/spinner/spinner.css",
       "components/internal/primitives/page-stack/page-stack.css",
       "components/internal/styles/mirrored.css",
       "components/overlays/command/command.css",
@@ -232,6 +250,7 @@
     "Composer": [
       "components/actions/button/button.css",
       "components/chat/composer/composer.css",
+      "components/feedback/spinner/spinner.css",
       "components/fields/field/field.css",
       "icons/primitives/icon/icon.css"
     ],
@@ -259,13 +278,20 @@
       "components/actions/button/button.css",
       "components/chat/conversation/conversation.css",
       "components/content/scroll-area/scroll-area.css",
+      "components/feedback/spinner/spinner.css",
       "icons/primitives/icon/icon.css"
     ],
     "CopyButton": [
       "components/actions/button/button.css",
       "components/actions/copy-button/copy-button.css",
+      "components/feedback/spinner/spinner.css",
       "components/internal/styles/visually-hidden.css",
       "icons/primitives/icon/icon.css"
+    ],
+    "Countdown": [
+      "components/content/number-flow/number-flow.css",
+      "components/feedback/countdown/countdown.css",
+      "components/internal/styles/visually-hidden.css"
     ],
     "CreditCard": [
       "components/content/credit-card/credit-card.css",
@@ -301,6 +327,7 @@
     ],
     "DataTableColumnHeader": [
       "components/actions/button/button.css",
+      "components/feedback/spinner/spinner.css",
       "icons/primitives/icon/icon.css"
     ],
     "DataTablePagination": [
@@ -321,6 +348,7 @@
       "components/actions/button/button.css",
       "components/effects/auto-size/auto-size.css",
       "components/effects/highlight/highlight.css",
+      "components/feedback/spinner/spinner.css",
       "components/internal/primitives/menu/menu.css",
       "components/internal/styles/floating-surface.css",
       "components/internal/styles/option-list.css",
@@ -330,6 +358,7 @@
       "components/actions/button/button.css",
       "components/effects/auto-size/auto-size.css",
       "components/effects/highlight/highlight.css",
+      "components/feedback/spinner/spinner.css",
       "components/fields/field/field.css",
       "components/internal/styles/floating-surface.css",
       "components/internal/styles/mirrored.css",
@@ -342,6 +371,7 @@
       "components/actions/button/button.css",
       "components/effects/auto-size/auto-size.css",
       "components/effects/highlight/highlight.css",
+      "components/feedback/spinner/spinner.css",
       "components/fields/date-range-picker/date-range-picker.css",
       "components/fields/field/field.css",
       "components/internal/styles/floating-surface.css",
@@ -353,8 +383,15 @@
     ],
     "DeclinedDrawing": ["components/illustrations/illustrations.css"],
     "DescriptionList": ["components/content/description-list/description-list.css"],
+    "Dial": [
+      "components/internal/primitives/drag/drag.css",
+      "components/internal/styles/layout.css",
+      "components/layout/inline/inline.css",
+      "components/selection/dial/dial.css"
+    ],
     "Dialog": [
       "components/actions/button/button.css",
+      "components/feedback/spinner/spinner.css",
       "components/internal/primitives/page-stack/page-stack.css",
       "components/internal/styles/mirrored.css",
       "components/overlays/dialog/dialog.css",
@@ -366,6 +403,7 @@
       "components/agents/diff/diff.css",
       "components/content/code-block/code-block.css",
       "components/effects/auto-size/auto-size.css",
+      "components/feedback/spinner/spinner.css",
       "components/internal/styles/visually-hidden.css",
       "components/navigation/tabs/tabs.css",
       "icons/primitives/icon/icon.css"
@@ -386,6 +424,7 @@
       "components/actions/button/button.css",
       "components/effects/auto-size/auto-size.css",
       "components/effects/highlight/highlight.css",
+      "components/feedback/spinner/spinner.css",
       "components/internal/primitives/menu/menu.css",
       "components/internal/styles/floating-surface.css",
       "components/internal/styles/option-list.css",
@@ -396,6 +435,7 @@
       "components/actions/toolbar/toolbar.css",
       "components/effects/highlight/highlight.css",
       "components/feedback/skeleton/skeleton.css",
+      "components/feedback/spinner/spinner.css",
       "components/internal/styles/floating-surface.css",
       "components/internal/styles/layout.css",
       "components/internal/styles/visually-hidden.css",
@@ -411,6 +451,7 @@
       "components/actions/toolbar/toolbar.css",
       "components/effects/highlight/highlight.css",
       "components/feedback/skeleton/skeleton.css",
+      "components/feedback/spinner/spinner.css",
       "components/fields/emoji-picker/emoji-picker.css",
       "components/internal/styles/floating-surface.css",
       "components/internal/styles/layout.css",
@@ -430,6 +471,7 @@
     "FileUpload": [
       "components/actions/button/button.css",
       "components/effects/auto-size/auto-size.css",
+      "components/feedback/spinner/spinner.css",
       "components/fields/file-upload/file-upload.css",
       "components/internal/styles/visually-hidden.css",
       "icons/primitives/icon/icon.css"
@@ -463,6 +505,12 @@
     "Headphones": [],
     "HexagonBackground": ["components/internal/primitives/backdrop/backdrop.css"],
     "Highlight": ["components/effects/highlight/highlight.css"],
+    "HoldButton": [
+      "components/actions/button/button.css",
+      "components/actions/hold-button/hold-button.css",
+      "components/feedback/spinner/spinner.css",
+      "icons/primitives/icon/icon.css"
+    ],
     "Horns": [],
     "HoverCard": [
       "components/internal/styles/floating-surface.css",
@@ -490,6 +538,7 @@
     "ImageZoom": [
       "components/actions/button/button.css",
       "components/content/image-zoom/image-zoom.css",
+      "components/feedback/spinner/spinner.css",
       "components/internal/styles/floating-surface.css",
       "components/internal/styles/typography.css",
       "components/text/paragraph/paragraph.css",
@@ -499,11 +548,13 @@
       "components/actions/button/button.css",
       "components/actions/toolbar/toolbar.css",
       "components/content/infinite-canvas/infinite-canvas.css",
+      "components/feedback/spinner/spinner.css",
       "icons/primitives/icon/icon.css"
     ],
     "Inline": ["components/internal/styles/layout.css", "components/layout/inline/inline.css"],
     "InlineEdit": [
       "components/actions/button/button.css",
+      "components/feedback/spinner/spinner.css",
       "components/fields/inline-edit/inline-edit.css",
       "icons/primitives/icon/icon.css"
     ],
@@ -524,12 +575,24 @@
       "components/internal/styles/mirrored.css",
       "icons/primitives/icon/icon.css"
     ],
+    "Kanban": [
+      "components/actions/button/button.css",
+      "components/content/kanban/kanban.css",
+      "components/content/sortable/sortable.css",
+      "components/feedback/empty/empty.css",
+      "components/feedback/spinner/spinner.css",
+      "components/fields/field/field.css",
+      "components/internal/primitives/drag/drag.css",
+      "components/internal/styles/visually-hidden.css",
+      "icons/primitives/icon/icon.css"
+    ],
     "Label": ["components/fields/label/label.css"],
     "Laughing": [],
     "Lightbox": [
       "components/actions/button/button.css",
       "components/content/image-zoom/image-zoom.css",
       "components/content/lightbox/lightbox.css",
+      "components/feedback/spinner/spinner.css",
       "components/internal/styles/floating-surface.css",
       "components/internal/styles/mirrored.css",
       "components/internal/styles/typography.css",
@@ -560,6 +623,7 @@
       "components/content/table/table.css",
       "components/effects/auto-size/auto-size.css",
       "components/effects/highlight/highlight.css",
+      "components/feedback/spinner/spinner.css",
       "components/internal/styles/mirrored.css",
       "components/internal/styles/typography.css",
       "components/internal/styles/visually-hidden.css",
@@ -584,6 +648,7 @@
       "components/actions/button/button.css",
       "components/effects/auto-size/auto-size.css",
       "components/effects/highlight/highlight.css",
+      "components/feedback/spinner/spinner.css",
       "components/internal/primitives/menu/menu.css",
       "components/internal/styles/floating-surface.css",
       "components/internal/styles/morph.css",
@@ -599,6 +664,7 @@
     ],
     "MetaballsBackground": ["components/internal/primitives/backdrop/backdrop.css"],
     "Meter": ["components/feedback/meter/meter.css"],
+    "MeterRing": ["components/feedback/meter-ring/meter-ring.css"],
     "ModelPicker": [
       "components/actions/button/button.css",
       "components/agents/model-picker/model-picker.css",
@@ -626,6 +692,7 @@
     "NotFoundDrawing": ["components/illustrations/illustrations.css"],
     "NumberField": [
       "components/actions/button/button.css",
+      "components/feedback/spinner/spinner.css",
       "components/fields/field/field.css",
       "components/fields/number-field/number-field.css",
       "icons/primitives/icon/icon.css"
@@ -660,6 +727,7 @@
     "ParticlesEffect": ["components/effects/particles-effect/particles-effect.css"],
     "PasswordInput": [
       "components/actions/button/button.css",
+      "components/feedback/spinner/spinner.css",
       "components/fields/field/field.css",
       "components/fields/password-input/password-input.css",
       "icons/primitives/icon/icon.css"
@@ -669,6 +737,7 @@
       "components/content/shortcut/shortcut.css",
       "components/effects/auto-size/auto-size.css",
       "components/effects/highlight/highlight.css",
+      "components/feedback/spinner/spinner.css",
       "components/fields/field/field.css",
       "components/fields/input-group/input-group.css",
       "components/fields/phone-input/phone-input.css",
@@ -680,6 +749,14 @@
       "components/overlays/popover/popover.css",
       "icons/primitives/icon/icon.css"
     ],
+    "PinPad": [
+      "components/actions/button/button.css",
+      "components/feedback/spinner/spinner.css",
+      "components/fields/field/field.css",
+      "components/fields/pin-pad/pin-pad.css",
+      "components/internal/styles/visually-hidden.css",
+      "icons/primitives/icon/icon.css"
+    ],
     "Plan": [
       "components/agents/plan/plan.css",
       "components/content/collapsible/collapsible.css",
@@ -689,8 +766,10 @@
     ],
     "Popover": [
       "components/actions/button/button.css",
+      "components/feedback/spinner/spinner.css",
       "components/internal/styles/floating-surface.css",
-      "components/overlays/popover/popover.css"
+      "components/overlays/popover/popover.css",
+      "icons/primitives/icon/icon.css"
     ],
     "Progress": ["components/feedback/progress/progress.css"],
     "QRCode": ["components/content/qr-code/qr-code.css"],
@@ -698,6 +777,7 @@
       "components/actions/button/button.css",
       "components/agents/questionnaire/questionnaire.css",
       "components/effects/highlight/highlight.css",
+      "components/feedback/spinner/spinner.css",
       "components/fields/field/field.css",
       "components/fields/textarea/textarea.css",
       "components/internal/styles/layout.css",
@@ -806,6 +886,7 @@
     "Sheet": [
       "components/actions/button/button.css",
       "components/content/scroll-area/scroll-area.css",
+      "components/feedback/spinner/spinner.css",
       "components/overlays/sheet/sheet.css",
       "icons/primitives/icon/icon.css"
     ],
@@ -836,7 +917,9 @@
       "components/actions/button/button.css",
       "components/content/collapsible/collapsible.css",
       "components/content/scroll-area/scroll-area.css",
+      "components/effects/auto-size/auto-size.css",
       "components/effects/highlight/highlight.css",
+      "components/feedback/spinner/spinner.css",
       "components/internal/primitives/current-rail/current-rail.css",
       "components/internal/primitives/drag/drag.css",
       "components/internal/styles/disclosure.css",
@@ -853,6 +936,7 @@
     ],
     "SignaturePad": [
       "components/actions/button/button.css",
+      "components/feedback/spinner/spinner.css",
       "components/fields/field/field.css",
       "components/fields/signature-pad/signature-pad.css",
       "components/internal/styles/floating-surface.css",
@@ -921,11 +1005,19 @@
     "Sunglasses": [],
     "Surprised": [],
     "Swap": ["components/effects/auto-size/auto-size.css", "components/effects/swap/swap.css"],
+    "SwipeButton": [
+      "components/actions/swipe-button/swipe-button.css",
+      "components/feedback/spinner/spinner.css",
+      "components/internal/primitives/drag/drag.css",
+      "components/internal/styles/mirrored.css",
+      "icons/primitives/icon/icon.css"
+    ],
     "Switch": ["components/selection/switch/switch.css"],
     "TabStrip": [
       "components/actions/button/button.css",
       "components/effects/auto-size/auto-size.css",
       "components/effects/highlight/highlight.css",
+      "components/feedback/spinner/spinner.css",
       "components/internal/primitives/drag/drag.css",
       "components/internal/primitives/menu/menu.css",
       "components/internal/styles/floating-surface.css",
@@ -1003,6 +1095,7 @@
     "TimePicker": [
       "components/actions/button/button.css",
       "components/effects/highlight/highlight.css",
+      "components/feedback/spinner/spinner.css",
       "components/fields/field/field.css",
       "components/fields/time-picker/time-picker.css",
       "components/internal/primitives/current-rail/current-rail.css",
@@ -1038,7 +1131,12 @@
       "components/navigation/tabs/tabs.css",
       "icons/primitives/icon/icon.css"
     ],
-    "Toolbar": ["components/actions/button/button.css", "components/actions/toolbar/toolbar.css"],
+    "Toolbar": [
+      "components/actions/button/button.css",
+      "components/actions/toolbar/toolbar.css",
+      "components/feedback/spinner/spinner.css",
+      "icons/primitives/icon/icon.css"
+    ],
     "Tooltip": [
       "components/internal/styles/floating-surface.css",
       "components/internal/styles/morph.css",
@@ -1052,12 +1150,14 @@
     "TopographyBackground": ["components/internal/primitives/backdrop/backdrop.css"],
     "Tour": [
       "components/actions/button/button.css",
+      "components/feedback/spinner/spinner.css",
       "components/internal/styles/floating-surface.css",
       "components/internal/styles/layout.css",
       "components/internal/styles/visually-hidden.css",
       "components/layout/inline/inline.css",
       "components/layout/stack/stack.css",
-      "components/overlays/tour/tour.css"
+      "components/overlays/tour/tour.css",
+      "icons/primitives/icon/icon.css"
     ],
     "Trace": [
       "components/agents/trace/trace.css",
@@ -1069,6 +1169,7 @@
     ],
     "Tree": [
       "components/content/collapsible/collapsible.css",
+      "components/effects/auto-size/auto-size.css",
       "components/effects/highlight/highlight.css",
       "components/internal/primitives/current-rail/current-rail.css",
       "components/internal/primitives/drag/drag.css",
@@ -1123,6 +1224,7 @@
     ],
     "WelcomeDialog": [
       "components/actions/button/button.css",
+      "components/feedback/spinner/spinner.css",
       "components/internal/primitives/page-stack/page-stack.css",
       "components/internal/styles/layout.css",
       "components/internal/styles/mirrored.css",
@@ -1136,6 +1238,8 @@
     ],
     "Wink": [],
     "ZoomEffect": ["components/internal/primitives/entrance/entrance.css"],
+    "addKanbanCard": [],
+    "addKanbanColumn": [],
     "bounce": [],
     "boxyShape": [],
     "capsuleShape": [],
@@ -1160,11 +1264,15 @@
     "highlightCode": [],
     "matchesAccept": [],
     "mightAcceptDraggedType": [],
+    "moveKanbanCard": [],
+    "moveKanbanColumn": [],
     "moveTreeNode": [],
     "nubShape": [],
     "organicShape": [],
     "qrCodeToImage": [],
     "qrCodeToSvg": [],
+    "removeKanbanCard": [],
+    "removeKanbanColumn": [],
     "resolveFileSelection": [],
     "roundShape": [],
     "shake": [],
@@ -1173,6 +1281,8 @@
     "sunShape": [],
     "toast": ["components/feedback/toast/toast.css", "icons/primitives/icon/icon.css"],
     "triangleShape": [],
+    "updateKanbanCard": [],
+    "updateKanbanColumn": [],
     "useHeaderScroll": [],
     "useHighlightedCode": [],
     "useInfiniteCanvas": [],
@@ -3397,6 +3507,8 @@
   "uiStylePaths": [
     "components/actions/button/button.css",
     "components/actions/copy-button/copy-button.css",
+    "components/actions/hold-button/hold-button.css",
+    "components/actions/swipe-button/swipe-button.css",
     "components/actions/toolbar/toolbar.css",
     "components/agents/approval/approval.css",
     "components/agents/checkpoint/checkpoint.css",
@@ -3442,6 +3554,7 @@
     "components/content/image-zoom/image-zoom.css",
     "components/content/infinite-canvas/infinite-canvas.css",
     "components/content/item/item.css",
+    "components/content/kanban/kanban.css",
     "components/content/lightbox/lightbox.css",
     "components/content/magnifier/magnifier.css",
     "components/content/markdown/markdown.css",
@@ -3474,7 +3587,9 @@
     "components/effects/tilt-effect/tilt-effect.css",
     "components/feedback/banner/banner.css",
     "components/feedback/callout/callout.css",
+    "components/feedback/countdown/countdown.css",
     "components/feedback/empty/empty.css",
+    "components/feedback/meter-ring/meter-ring.css",
     "components/feedback/meter/meter.css",
     "components/feedback/progress/progress.css",
     "components/feedback/skeleton/skeleton.css",
@@ -3499,6 +3614,7 @@
     "components/fields/number-field/number-field.css",
     "components/fields/password-input/password-input.css",
     "components/fields/phone-input/phone-input.css",
+    "components/fields/pin-pad/pin-pad.css",
     "components/fields/rich-text-editor/rich-text-editor.css",
     "components/fields/search-field/search-field.css",
     "components/fields/signature-pad/signature-pad.css",
@@ -3565,6 +3681,7 @@
     "components/selection/checkbox/checkbox.css",
     "components/selection/choice-grid/choice-grid.css",
     "components/selection/choice-list/choice-list.css",
+    "components/selection/dial/dial.css",
     "components/selection/emoji-grid/emoji-grid.css",
     "components/selection/radio-group/radio-group.css",
     "components/selection/rating/rating.css",
