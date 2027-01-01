@@ -1,4 +1,4 @@
-import { forwardRef, useId, useState } from 'react'
+import { forwardRef, useEffect, useId, useState } from 'react'
 
 import { ChevronDown } from '../../../../icons/index.js'
 import { Button } from '../../../actions/button/button.js'
@@ -8,6 +8,9 @@ import { useSidebarContext } from '../context.js'
 import type { SidebarSubmenuItemProps, SidebarSubmenuProps } from '../types.js'
 
 import { SidebarItem } from './menu.js'
+
+// Longer than the last row of a submenu takes: its steps of delay plus the enter duration.
+const staggerDuration = 600
 
 export const SidebarSubmenu = forwardRef<HTMLDivElement, SidebarSubmenuProps>(
   function SidebarSubmenu(
@@ -23,6 +26,22 @@ export const SidebarSubmenu = forwardRef<HTMLDivElement, SidebarSubmenuProps>(
     const [beenOpened, setHasBeenOpened] = useState(false)
     const openState = open ?? uncontrolledOpen
     const submenuId = useId()
+
+    // The stagger lasts only while the submenu moves. CSS animations start over when the sidebar is
+    // inserted again, such as when a router carries it into the next page.
+    useEffect(() => {
+      if (!beenOpened) {
+        return undefined
+      }
+
+      const timer = setTimeout(() => {
+        setHasBeenOpened(false)
+      }, staggerDuration)
+
+      return () => {
+        clearTimeout(timer)
+      }
+    }, [beenOpened, openState])
 
     const handleOpenChange = (nextOpen: boolean) => {
       // Armed by the first press, so a submenu open from the start does not play on load.

@@ -38,6 +38,9 @@ jobs:
       - name: Type-check
         run: pnpm typecheck
 
+      - name: Check generated files are committed
+        run: git diff --exit-code apps/mcp/source/ui-styles.generated.json
+
       - name: Audit production dependencies
         run: pnpm audit --prod --audit-level=high
 

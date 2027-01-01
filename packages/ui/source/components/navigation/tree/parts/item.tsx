@@ -5,6 +5,7 @@ import {
   type ReactElement,
   type ReactNode,
   type PointerEvent as ReactPointerEvent,
+  useEffect,
   useId,
   useState,
 } from 'react'
@@ -17,6 +18,9 @@ import { Tooltip } from '../../../overlays/tooltip/tooltip.js'
 import { useTreeContext } from '../context.js'
 import { getNodeText } from '../helpers/tree.js'
 import type { TreeNode } from '../types.js'
+
+// Longer than the last row of a branch takes: five steps of delay plus the enter duration.
+const staggerDuration = 600
 
 function RowContent({ branch, node }: { branch: boolean; node: TreeNode }): ReactNode {
   return (
@@ -82,6 +86,23 @@ export function TreeItem({ node, level }: TreeItemProps): ReactElement {
   const [entering] = useState(() => addedIds.has(node.id))
   const presentInList = useIsPresent()
   const contentId = useId()
+  const expandedState = expanded.has(node.id)
+
+  // The stagger lasts only while the branch moves. CSS animations start over when the tree is
+  // inserted again, such as when a router carries it into the next page.
+  useEffect(() => {
+    if (!beenOpened) {
+      return undefined
+    }
+
+    const timer = setTimeout(() => {
+      setHasBeenOpened(false)
+    }, staggerDuration)
+
+    return () => {
+      clearTimeout(timer)
+    }
+  }, [beenOpened, expandedState])
   const reduceMotion = useReducedMotion() ?? false
   const animateItem = drag === null && !reduceMotion
   const itemMotion = {
@@ -104,7 +125,6 @@ export function TreeItem({ node, level }: TreeItemProps): ReactElement {
   }
 
   const branch = Boolean(node.children && node.children.length > 0)
-  const expandedState = expanded.has(node.id)
   const active = activeId === node.id
   const isSelected = selected.has(node.id)
   const dragging = drag?.activeId === node.id
