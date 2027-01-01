@@ -1186,3 +1186,24 @@ describe('Tree', () => {
     })
   })
 })
+
+describe('Tree current marker', () => {
+  it('keeps the same marker when the current row changes, so it can travel', async () => {
+    const items = [
+      { id: 'one', label: 'One', href: '/one' },
+      { id: 'two', label: 'Two', href: '/two' },
+    ]
+    const { container, rerender } = render(<Tree activeId="one" aria-label="Files" items={items} />)
+    const marker = container.querySelector('.m4x-current-rail')
+
+    // Async, so the rail's MutationObserver runs before the assertions.
+    await act(async () => {
+      rerender(<Tree activeId="two" aria-label="Files" items={items} />)
+      await Promise.resolve()
+    })
+
+    expect(screen.getByRole('link', { name: 'Two' })).toHaveAttribute('data-current')
+    expect(marker).not.toBeNull()
+    expect(container.querySelector('.m4x-current-rail')).toBe(marker)
+  })
+})

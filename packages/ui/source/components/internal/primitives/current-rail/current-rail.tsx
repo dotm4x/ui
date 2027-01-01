@@ -121,6 +121,27 @@ function applyPosition(
   }
 }
 
+interface RailTarget {
+  id: number
+  row: HTMLElement
+}
+
+/** A row that gets marked takes over the marker of a row that no longer is, so the marker travels. */
+function assignMarkerIds(previous: RailTarget[], rows: HTMLElement[]): RailTarget[] {
+  if (previous.length === rows.length && previous.every(({ row }, index) => row === rows[index])) {
+    return previous
+  }
+
+  const kept = new Set(rows)
+  const free = previous.filter(({ row }) => !kept.has(row)).map(({ id }) => id)
+  let nextId = Math.max(-1, ...previous.map(({ id }) => id)) + 1
+
+  return rows.map((row) => ({
+    id: previous.find((marker) => marker.row === row)?.id ?? free.shift() ?? nextId++,
+    row,
+  }))
+}
+
 function observeRail(
   container: HTMLElement,
   skip: Element | null,
@@ -300,9 +321,7 @@ export function CurrentRail({
   selector,
 }: CurrentRailProps): ReactElement {
   const anchorRef = useRef<HTMLSpanElement>(null)
-  const markerIds = useRef<WeakMap<HTMLElement, number> | null>(null)
-  const nextMarkerId = useRef(0)
-  const [targets, setTargets] = useState<HTMLElement[]>([])
+  const [targets, setTargets] = useState<RailTarget[]>([])
   const [version, setVersion] = useState(0)
 
   useLayoutEffect(() => {
@@ -324,11 +343,7 @@ export function CurrentRail({
         .map((row) => (resolve ? resolve(row) : row))
         .filter((row): row is HTMLElement => Boolean(row))
 
-      setTargets((previous) =>
-        previous.length === next.length && previous.every((row, index) => row === next[index])
-          ? previous
-          : next,
-      )
+      setTargets((previous) => assignMarkerIds(previous, next))
       setVersion((current) => current + 1)
     }
 
@@ -344,32 +359,16 @@ export function CurrentRail({
     }
   }, [containerRef, multiple, resolve, selector])
 
-  function markerKey(target: HTMLElement): string {
-    if (!multiple) {
-      return 'single'
-    }
-
-    markerIds.current ??= new WeakMap()
-    let id = markerIds.current.get(target)
-    if (id === undefined) {
-      id = nextMarkerId.current
-      nextMarkerId.current += 1
-      markerIds.current.set(target, id)
-    }
-
-    return String(id)
-  }
-
   return (
     <>
       <span ref={anchorRef} hidden />
       {multiple ? (
-        targets.map((target) => (
+        targets.map(({ id, row }) => (
           <CurrentRailMarker
             className={className}
-            key={markerKey(target)}
+            key={id}
             paused={paused}
-            target={target}
+            target={row}
             version={version}
           />
         ))
@@ -377,7 +376,7 @@ export function CurrentRail({
         <CurrentRailMarker
           className={className}
           paused={paused}
-          target={targets[0] ?? null}
+          target={targets[0]?.row ?? null}
           version={version}
         />
       )}
