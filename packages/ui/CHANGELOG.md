@@ -1,5 +1,12 @@
 # @dotm4x/ui
 
+## 2.1.2
+
+### Patch Changes
+
+- 31fe35b: `Tree` moves the current marker to the new row again, instead of redrawing it in place.
+- 54bfd9f: `Tree` branches and `Sidebar.Submenu` opened by hand no longer play their entrance again when they are inserted back into the page, such as after a client-side navigation.
+
 ## 2.1.1
 
 ### Patch Changes
