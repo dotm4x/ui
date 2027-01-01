@@ -1207,3 +1207,22 @@ describe('Tree current marker', () => {
     expect(container.querySelector('.m4x-current-rail')).toBe(marker)
   })
 })
+
+describe('Tree branch stagger', () => {
+  // A stagger left on would replay whenever the tree is inserted into the page again.
+  it('turns the stagger off once the branch has finished moving', () => {
+    vi.useFakeTimers()
+    const items = [{ id: 'group', label: 'Group', children: [{ id: 'leaf', label: 'Leaf' }] }]
+    const { container } = render(<Tree aria-label="Files" items={items} />)
+    const branch = () => container.querySelector('.m4x-tree__branch')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Group' }))
+    expect(branch()).toHaveAttribute('data-tree-stagger')
+
+    act(() => {
+      vi.advanceTimersByTime(1000)
+    })
+    expect(branch()).not.toHaveAttribute('data-tree-stagger')
+    vi.useRealTimers()
+  })
+})

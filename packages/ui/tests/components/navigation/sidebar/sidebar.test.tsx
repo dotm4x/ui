@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 
-import { render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
@@ -328,5 +328,29 @@ describe('Sidebar current marker', () => {
       </Sidebar>,
     )
     expect(container.querySelector('.m4x-sidebar-layout')).toHaveAttribute('data-overlay')
+  })
+})
+
+describe('Sidebar submenu stagger', () => {
+  // A stagger left on would replay whenever the sidebar is inserted into the page again.
+  it('turns the stagger off once the submenu has finished moving', () => {
+    vi.useFakeTimers()
+    const { container } = render(
+      <Sidebar>
+        <Sidebar.Submenu label="Projects">
+          <Sidebar.SubmenuItem href="/alpha">Alpha</Sidebar.SubmenuItem>
+        </Sidebar.Submenu>
+      </Sidebar>,
+    )
+    const submenu = () => container.querySelector('.m4x-sidebar__submenu')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Projects' }))
+    expect(submenu()).toHaveAttribute('data-sidebar-stagger')
+
+    act(() => {
+      vi.advanceTimersByTime(1000)
+    })
+    expect(submenu()).not.toHaveAttribute('data-sidebar-stagger')
+    vi.useRealTimers()
   })
 })
